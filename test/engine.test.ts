@@ -21,6 +21,19 @@ function expectRule(text: string, rule: RuleId, over?: string) {
   return hits;
 }
 
+/** annotations of a corpus verse that fall inside the word spelled `word`
+ *  (matched on base letters, so mark order in the literal does not matter) */
+function annotationsInWord(surah: number, ayah: number, word: string) {
+  const skeleton = (w: string) => [...w.normalize("NFD")].filter((c) => !/\p{M}/u.test(c) && c !== "ـ").join("");
+  const text = getVerseText(surah, ayah);
+  const words = text.split(" ");
+  const i = words.findIndex((w) => skeleton(w) === skeleton(word));
+  expect(i, `${word} in ${surah}:${ayah}`).toBeGreaterThanOrEqual(0);
+  const start = [...words.slice(0, i).join(" ")].length + (i > 0 ? 1 : 0);
+  const end = start + [...words[i]!].length;
+  return annotate(text).filter((x) => x.range[0] >= start && x.range[1] <= end);
+}
+
 function expectNoRule(text: string, rule: RuleId) {
   const anns = annotate(text);
   expect(anns.filter((a) => a.rule === rule)).toHaveLength(0);
@@ -102,6 +115,16 @@ describe("lām rules (tuhfah:24–29, jazariyyah:43)", () => {
     expectRule("بِسْمِ ٱللَّهِ", "lam-jalalah-tarqiq");
     expectNoRule("بِسْمِ ٱللَّهِ", "lam-shamsiyyah");
   });
+  it("ٱللَّهُمَّ is the Name with a suffixed mīm", () => {
+    expectRule("قُلِ ٱللَّهُمَّ", "lam-jalalah-tarqiq");
+  });
+  it("words that only begin like the Name are ordinary shamsiyyah: ٱللَّهْوِ 62:11, ٱللَّهَبِ 77:31", () => {
+    for (const [s, a, word] of [[62, 11, "ٱللَّهْوِ"], [77, 31, "ٱللَّهَبِ"]] as const) {
+      const here = annotationsInWord(s, a, word);
+      expect(here.some((x) => x.rule === "lam-shamsiyyah")).toBe(true);
+      expect(here.some((x) => x.rule.startsWith("lam-jalalah"))).toBe(false);
+    }
+  });
 });
 
 describe("adjacent-consonant idghām (tuhfah:30–34)", () => {
@@ -149,6 +172,24 @@ describe("madd family (tuhfah:35–57)", () => {
     const anns = annotate("هَٰٓؤُلَآءِ");
     expect(anns.filter((a) => a.rule === "madd-munfasil")).toHaveLength(1);
     expect(anns.filter((a) => a.rule === "madd-muttasil")).toHaveLength(1);
+  });
+  it("madd lāzim kalimī: light only in ءَآلْـَٰٔنَ; heavy where the article lām is assimilated", () => {
+    for (const [s, a, word, rule] of [
+      [10, 51, "ءَآلْـَٰٔنَ", "madd-lazim-kalimi-mukhaffaf"], [10, 91, "ءَآلْـَٰٔنَ", "madd-lazim-kalimi-mukhaffaf"],
+      [6, 143, "ءَآلذَّكَرَيْنِ", "madd-lazim-kalimi-muthaqqal"], [27, 59, "ءَآللَّهُ", "madd-lazim-kalimi-muthaqqal"],
+    ] as const) {
+      const here = annotationsInWord(s, a, word).filter((x) => x.rule.startsWith("madd-lazim"));
+      expect(here.map((x) => x.rule), `${word} ${s}:${a}`).toEqual([rule]);
+    }
+  });
+  it("the particle keeps its ruling behind a one-letter prefix: وَيَٰٓـَٔادَمُ, وَهَٰٓؤُلَآءِ, أَهَٰٓؤُلَآءِ", () => {
+    for (const [s, a, word, muttasil] of [
+      [7, 19, "وَيَٰٓـَٔادَمُ", 0], [17, 20, "وَهَٰٓؤُلَآءِ", 1], [6, 53, "أَهَٰٓؤُلَآءِ", 1],
+    ] as const) {
+      const here = annotationsInWord(s, a, word);
+      expect(here.filter((x) => x.rule === "madd-munfasil"), word).toHaveLength(1);
+      expect(here.filter((x) => x.rule === "madd-muttasil"), word).toHaveLength(muttasil);
+    }
   });
   it("badal: ءَامَنُوا۟ (hamzah precedes the madd)", () => {
     expectRule("ءَامَنُوا۟", "madd-badal");
