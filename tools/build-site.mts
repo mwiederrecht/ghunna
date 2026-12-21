@@ -153,6 +153,7 @@ const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; i
   if (covered.size !== all.length) throw new Error("rules page lists unknown rules");
 }
 function ruleCard(id: RuleId, lang: Lang): string {
+  if (id === "naql" || id === "taqlil" || id === "lam-taghliz" || id === "izhar-mutajanisayn" || id === "ibdal-hamzah" || id === "hamzatayn-kalima") throw new Error("Warsh metadata is not part of the Ḥafṣ site catalog");
   const m = RULE_META[id];
   const src = POEMS[m.citation.text as keyof typeof POEMS];
   const couplets = m.citation.lines.map((n) => {

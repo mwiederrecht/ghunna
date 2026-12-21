@@ -27,6 +27,20 @@ export interface RiwayahParams {
   maddMuttasil: number;
   maddLazim: number;
   saktSites: readonly SaktSite[];
+  /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
+  inputProfile?: "tanzil" | "kfgqpc";
+  /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
+  maddLinMahmuz?: 4 | 6;
+  /** Experimental Warsh badal choice in ḥarakāt. */
+  maddBadal?: 2 | 4 | 6;
+  /** Treatment of the final nūn in nūn wa-l-qalam. */
+  noonQalam?: "idgham" | "izhar";
+  /** Treatment of the second open hamzah in one word. */
+  doubleHamzaFath?: "ibdal" | "tashil";
+  /** Special treatment of the wāw of sawʾāt. */
+  sawatLin?: "qasr" | "tawassut";
+  /** Length of the currently supported stop-induced madd cases. */
+  maddArid?: 2 | 4 | 6;
 }
 
 export const HAFS_SHATIBIYYAH: RiwayahParams = {
@@ -36,4 +50,11 @@ export const HAFS_SHATIBIYYAH: RiwayahParams = {
   maddMuttasil: 4,
   maddLazim: 6,
   saktSites: HAFS_SAKT_SITES,
+};
+
+/** Experimental partial implementation: see docs/riwayat/warsh.md. */
+export const WARSH_AZRAQ: RiwayahParams = {
+  id: "warsh-azraq-shatibiyyah",
+  name: { arabic: "ورش عن نافع من طريق الأزرق من الشاطبية", english: "Warsh ʿan Nāfiʿ, al-Azraq (al-Shāṭibiyyah)" },
+  maddMunfasil: 6, maddMuttasil: 6, maddLazim: 6, saktSites: [], inputProfile: "kfgqpc", maddLinMahmuz: 6, maddBadal: 2, noonQalam: "idgham", doubleHamzaFath: "ibdal", sawatLin: "qasr", maddArid: 6,
 };

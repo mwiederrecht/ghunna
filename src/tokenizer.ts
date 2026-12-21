@@ -22,6 +22,7 @@ import {
   SMALL_WAW, SMALL_YEH, SPACE, SUKUN, TATWEEL, TANWIN_MARKS, VOWEL_MARKS,
   WAQF_MARKS, NOON, YEH, WAW, SEEN_SUBST_HIGH, IMALA, TASHIL,
 } from "./chars.js";
+import { tokenizeKfgqpc } from "./riwayat/common/kfgqpc-tokenizer.js";
 
 export type Vowel = "fatha" | "damma" | "kasra";
 export type Tanwin = "fath" | "damm" | "kasr";
@@ -60,6 +61,8 @@ export interface TokenizedVerse {
    *  text variant), attached by preceding word index. */
   signs: Array<{ cp: number; afterWord: number; at: number }>;
   text: string;
+  /** Present only for the separate KFGQPC profile. */
+  profile?: "kfgqpc";
 }
 
 export class TokenizeError extends Error {
@@ -82,7 +85,8 @@ export function isSakin(l: Letter): boolean {
   return l.sukun || (l.vowel === null && l.tanwin === null && !l.shadda && l.silent === null);
 }
 
-export function tokenize(text: string): TokenizedVerse {
+export function tokenize(text: string, opts: { profile?: "tanzil" | "kfgqpc" } = {}): TokenizedVerse {
+  if (opts.profile === "kfgqpc") return tokenizeKfgqpc(text);
   const cps = [...text];
   const words: Word[] = [];
   const signs: TokenizedVerse["signs"] = [];

@@ -6,17 +6,17 @@
  * spec; citations match). `{t}` in a derivation template is replaced with the
  * trigger letters, `{n}` with the following letter, at annotation time.
  */
-import type { RuleId, RuleName, SourceRef } from "../annotation.js";
+import type { HafsRuleId, RuleName, SourceRef } from "../annotation.js";
 
 export interface RuleMeta {
   name: RuleName;
-  citation: SourceRef;
+  citation: SourceRef & { text: "tuhfah" | "jazariyyah" };
   waqfDependent: boolean;
   derivation: string;
   derivationAr: string;
 }
 
-export const RULE_META: Record<RuleId, RuleMeta> = {
+export const RULE_META: Record<HafsRuleId, RuleMeta> = {
   "izhar-halqi": {
     name: { arabic: "الإظهار الحلقي", transliteration: "iẓhār ḥalqī", english: "clear pronunciation (throat letters)" },
     citation: { text: "tuhfah", lines: [7, 8] },

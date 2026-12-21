@@ -50,13 +50,22 @@ export type RuleId =
   | "madd-lazim-harfi-mukhaffaf"
   | "madd-iwad"
   // structural
+  | "naql"
+  | "taqlil"
+  | "lam-taghliz"
+  | "izhar-mutajanisayn"
+  | "ibdal-hamzah"
+  | "hamzatayn-kalima"
   | "hamzat-wasl"
   | "silent"
   | "sakt";
 
+/** Rule catalog used by the original Ḥafṣ engine and site. */
+export type HafsRuleId = Exclude<RuleId, "naql" | "taqlil" | "lam-taghliz" | "izhar-mutajanisayn" | "ibdal-hamzah" | "hamzatayn-kalima">;
+
 export interface SourceRef {
   /** Which classical text: citation targets in docs/sources/. */
-  text: "tuhfah" | "jazariyyah";
+  text: "tuhfah" | "jazariyyah" | "shatibiyyah";
   /** Line number(s) in the numbered source file. */
   lines: number[];
 }
@@ -83,6 +92,10 @@ export interface Annotation {
   citation: SourceRef;
   waqfDependent: boolean;
   confidence: "certain" | "flagged";
+  /** Selected madd duration in ḥarakāt, when a riwāyah pass supplies it. */
+  counts?: number;
+  /** Explicit transmitted alternatives where a choice is applicable. */
+  wajh?: { selected: string; options: string[] };
   /** In 'both' mode: which recitation mode this annotation belongs to.
    *  Absent = applies in both waṣl and waqf. */
   appliesIn?: "wasl" | "waqf";

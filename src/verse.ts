@@ -9,6 +9,7 @@ import type { Annotation } from "./annotation.js";
 import { CORPUS_LINES } from "./corpus-data.js";
 import { annotate, type AnnotateOptions } from "./engine.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
+import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 
 let corpus: Map<string, string> | null = null;
 
@@ -35,6 +36,7 @@ export interface VerseAnnotationResult {
 
 export interface AnnotateVerseOptions {
   riwayah?: RiwayahParams; // default Ḥafṣ/Shāṭibiyyah
+  corpus?: RiwayahCorpus;
   /** "continue" (default): flow into the next verse. "stop": waqf at verse
    *  end. "both": union with appliesIn labels. */
   mode?: "continue" | "stop" | "both";
@@ -63,8 +65,11 @@ export function annotateVerse(
   opts: AnnotateVerseOptions = {}
 ): VerseAnnotationResult {
   const riwayah = opts.riwayah ?? HAFS_SHATIBIYYAH;
-  const text = getVerseText(surah, ayah);
+  if (riwayah.inputProfile === "kfgqpc" && opts.corpus === undefined) throw new TypeError("KFGQPC riwayah requires a caller-supplied corpus");
+  const text = opts.corpus === undefined ? getVerseText(surah, ayah) : opts.corpus.get(surah, ayah);
+  if (text === undefined) throw new RangeError(`No such verse: ${surah}:${ayah}`);
   const engineOpts: AnnotateOptions = {
+    ...(riwayah.inputProfile === "kfgqpc" ? { riwayah } : {}),
     saktAfterWord: riwayah.saktSites
       .filter((s) => s.surah === surah && s.ayah === ayah)
       .map((s) => s.afterWord),

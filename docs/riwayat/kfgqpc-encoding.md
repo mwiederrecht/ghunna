@@ -24,20 +24,21 @@ non-phonological.
   as the Ḥafṣ tashīl case is not justified. Its complete encoding semantics
   remain to be established from an authoritative KFGQPC description.
 - U+0655 appears on a carrier as a hamzah-below sign. U+0656, U+0657 and
-  U+065E occur in vowel/tanwīn contexts, including 2:16, 2:1 and 2:6
-  respectively. Their exact interpretation and interaction with adjacent
-  characters require verification, not assumptions from Unicode names.
-- U+06D2 is used in written yāʾ-shaped forms (e.g. 2:9). U+06E5/U+06E6
-  are small wāw/yāʾ; their function depends on the surrounding word and
-  riwāyah, not merely their Unicode names.
+  U+065E carry kasr, fatḥ and ḍamm tanwīn respectively. Their alternate shapes
+  must not be used to select a tajwīd outcome. Tanwīn attached to an alif
+  seat still needs a complete phonological model.
+- U+06D2 is treated as yāʾ (e.g. 2:9). U+06E5/U+06E6 are small wāw/yāʾ;
+  U+06E7 can be a small yāʾ and U+06E8 a small nūn. Their functions depend on
+  the surrounding word and riwāyah, not merely their Unicode names.
 - U+06D6 occurs as a stop sign; U+06DE as a rubʿ marker; U+06E9 as a
   prostration marker. Their exact segmentation and the interpretation of
-  every other mark are still open. U+06DF, U+06E2, U+06E7 and U+06E8 also
-  need corpus-specific classification before rule derivation.
+  every other mark are still open. U+06DF and U+06E2 are not consulted by
+  predicates; their coverage and contextual interpretation are incomplete.
 
-The pre-existing Tanzil tokenizer is not a Warsh KFGQPC profile. In
-particular, its handling of U+06EA and U+06EC cannot be transplanted unchanged.
-No mark-versus-derivation comparison is claimed yet.
+The separate KFGQPC tokenizer records U+06EA, U+06EC, U+0653, U+06E2 and
+U+06DF as hints, and its rule pass does not consult them. The partial
+mark-to-derivation coverage audit is in `RESIDUE-WARSH.md`. It does not prove
+that the emitted rules or remaining tokenizer semantics are correct.
 
 ## Complete content-codepoint inventory
 

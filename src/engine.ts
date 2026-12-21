@@ -9,7 +9,9 @@
  * Rule *metadata* (names, citations, derivation text) lives in rules/meta.ts;
  * letter classes live in chars.ts; this module is the pattern logic.
  */
-import type { Annotation, RuleId } from "./annotation.js";
+import type { Annotation, HafsRuleId, RuleId } from "./annotation.js";
+import type { RiwayahParams } from "./riwayah.js";
+import { annotateWarshPartial } from "./riwayat/warsh/engine.js";
 import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZA_FAMILY,
@@ -24,6 +26,8 @@ import {
 } from "./tokenizer.js";
 
 export interface AnnotateOptions {
+  /** Riwāyah selection. Warsh support is experimental and incomplete. */
+  riwayah?: RiwayahParams;
   /** Word indices after which a transmitted sakt occurs (riwāyah data). */
   saktAfterWord?: readonly number[];
   /**
@@ -142,6 +146,11 @@ const sliceText = (verse: TokenizedVerse, start: number, end: number) =>
 // ---------- the annotator ----------
 
 export function annotateTokens(verse: TokenizedVerse, opts: AnnotateOptions = {}): Annotation[] {
+  if (opts.riwayah?.id === "warsh-azraq-shatibiyyah") {
+    if (opts.riwayah.inputProfile !== "kfgqpc" || verse.profile !== "kfgqpc") throw new DerivationError("Warsh requires the KFGQPC text profile");
+    return annotateWarshPartial(verse, opts);
+  }
+  if (verse.profile === "kfgqpc" || opts.riwayah?.inputProfile === "kfgqpc") throw new DerivationError("Unsupported KFGQPC riwayah");
   const mode = opts.mode ?? "continue";
   const sakt = new Set(opts.saktAfterWord ?? []);
   const baseStops = new Set(opts.stopAt !== undefined ? [opts.stopAt] : []);
@@ -213,7 +222,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
   const nextLetter = (fi: number): Pos | null => (fi + 1 < flat.length ? flat[fi + 1]! : null);
 
   const emit = (
-    rule: RuleId,
+    rule: HafsRuleId,
     range: [number, number],
     triggerLetters: string,
     nextChar: string | null,
@@ -782,7 +791,7 @@ const MUTAQARIB_PAIRS: ReadonlySet<string> = new Set([
 // ---------- madd analysis ----------
 
 type Emit = (
-  rule: RuleId,
+  rule: HafsRuleId,
   range: [number, number],
   trigger: string,
   next: string | null,
@@ -933,7 +942,7 @@ function emitTabiiOrBadal(
 // ---------- public API ----------
 
 export function annotate(text: string, opts: AnnotateOptions = {}): Annotation[] {
-  return annotateTokens(tokenize(text), opts);
+  return annotateTokens(tokenize(text, opts.riwayah?.inputProfile === "kfgqpc" ? { profile: "kfgqpc" } : {}), opts);
 }
 
 /**
