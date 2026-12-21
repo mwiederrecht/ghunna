@@ -20,3 +20,5 @@ export { getWaqfMarks } from "./waqf.js";
 export type { WaqfMark, WaqfMarkKind } from "./waqf.js";
 export { describeLetter, LETTER_PROFILES } from "./letters.js";
 export type { LetterProfile, SifaInfo, MakhrajInfo } from "./letters.js";
+export { loadRiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
+export type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
