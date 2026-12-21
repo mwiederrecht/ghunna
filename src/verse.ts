@@ -68,8 +68,17 @@ export function annotateVerse(
   if (riwayah.inputProfile === "kfgqpc" && opts.corpus === undefined) throw new TypeError("KFGQPC riwayah requires a caller-supplied corpus");
   const text = opts.corpus === undefined ? getVerseText(surah, ayah) : opts.corpus.get(surah, ayah);
   if (text === undefined) throw new RangeError(`No such verse: ${surah}:${ayah}`);
+  const nextInSurah = riwayah.inputProfile === "kfgqpc" ? opts.corpus?.get(surah, ayah + 1) : undefined;
+  const nextSurahText = riwayah.inputProfile === "kfgqpc" && nextInSurah === undefined ? opts.corpus?.get(surah + 1, 1) : undefined;
+  const boundaryChoice = surah + 1 === 9 ? (riwayah.beforeBaraa ?? "sakt") : (riwayah.surahBoundary ?? "sakt");
+  const followingText = nextInSurah ?? (nextSurahText !== undefined && boundaryChoice === "wasl" ? nextSurahText : undefined);
+  const precedingText = riwayah.inputProfile === "kfgqpc" && ayah > 1 ? opts.corpus?.get(surah, ayah - 1) : undefined;
   const engineOpts: AnnotateOptions = {
     ...(riwayah.inputProfile === "kfgqpc" ? { riwayah } : {}),
+    ...(riwayah.inputProfile === "kfgqpc" ? { verseRef: { surah, ayah } } : {}),
+    ...(followingText !== undefined ? { followingText } : {}),
+    ...(precedingText !== undefined ? { precedingText } : {}),
+    ...(nextSurahText !== undefined ? { nextSurah: surah + 1 } : {}),
     saktAfterWord: riwayah.saktSites
       .filter((s) => s.surah === surah && s.ayah === ayah)
       .map((s) => s.afterWord),

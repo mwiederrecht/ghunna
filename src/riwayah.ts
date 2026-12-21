@@ -31,16 +31,82 @@ export interface RiwayahParams {
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
   maddLinMahmuz?: 4 | 6;
+  /** Līn before a non-hamzah stop: qaṣr means no added extension. */
+  maddLinStop?: "qasr" | 4 | 6;
   /** Experimental Warsh badal choice in ḥarakāt. */
   maddBadal?: 2 | 4 | 6;
+  /** Dhawāt al-yāʾ reading, subject to al-Azraq's taḥrīrāt. */
+  dhawatAlYa?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Treatment of the second open hamzah in one word. */
   doubleHamzaFath?: "ibdal" | "tashil";
+  /** Matching vowels in two words: omit to follow the written form. */
+  doubleHamzaWords?: "ibdal" | "tashil";
+  /** Ḍammah then kasrah across two words. */
+  differentHamzaDammKasr?: "tashil" | "ibdal";
+  /** Treatment of the second hamzah in jāʾa āli. */
+  jaaAlHamza?: "tashil" | "ibdal-2" | "ibdal-6";
+  /** Length before the softened hamzah of al-lāʾī in continuation. */
+  allaiWasl?: 2 | 6;
+  /** Stop on al-lāʾī: replacement, or softening with rawm. */
+  allaiStop?: "ibdal-6" | "rawm-tashil-2" | "rawm-tashil-6";
+  /** The second hamzah in interrogative araʾayta and its inflections. */
+  araayta?: "ibdal" | "tashil";
+  /** Stop on singular araʾayta: general tashīl or the al-Dānī ibdāl transmission. */
+  araaytaStop?: "tashil" | "ibdal-dani";
+  /** Treatment of the hamzah in ha-antum. */
+  haantum?: "ibdal" | "tashil";
+  /** Interrogative hamzah followed by the connecting hamzah of an article. */
+  interrogativeWasl?: "ibdal" | "tashil";
+  /** Ibdāl length in the two interrogative āl-āna sites. */
+  alanIbdalLength?: 2 | 6;
+  /** The second alif of interrogative āl-āna: exception or ordinary badal. */
+  alanBadal?: "qasr-only" | "three-lengths";
+  /** The first madd of ʿādan al-ūlā: two transmitted badal policies. */
+  ulaBadal?: "qasr-only" | "three-lengths";
+  /** Starting an article whose lām has received naql. */
+  startOnNaqlArticle?: "hamzat-wasl" | "lam";
   /** Special treatment of the wāw of sawʾāt. */
   sawatLin?: "qasr" | "tawassut";
   /** Length of the currently supported stop-induced madd cases. */
   maddArid?: 2 | 4 | 6;
+  /** Length of ʿayn in the opening letters of Maryam and al-Shūrā. */
+  fawatihAyn?: 4 | 6;
+  /** Optional fatḥ/taqlīl at al-jār and jabbārīn. */
+  jarJabbar?: "fath" | "taqlil";
+  /** The transmitted exception arākahum in al-Anfāl. */
+  arakahum?: "fath" | "taqlil";
+  /** Boundary between consecutive sūrahs; before Barāʾah basmalah is unavailable. */
+  surahBoundary?: "basmalah" | "sakt" | "wasl";
+  /** The distinct an-Anfāl → Barāʾah boundary has no basmalah. */
+  beforeBaraa?: "waqf" | "sakt" | "wasl";
+  /** Lām separated by alif from ṣād or ṭāʾ. */
+  lamAlifSeparated?: "taghliz" | "tarqiq";
+  /** Originally open lām after ṣād, ṭāʾ or ẓāʾ when made sākin at a stop. */
+  lamStop?: "taghliz" | "tarqiq";
+  /** Two transmitted readings of the possessive yāʾ in maḥyāya. */
+  mahyaya?: "sukun" | "fath";
+  /** Joining the hāʾ of māliyah to halaka. */
+  maliyahHa?: "idgham" | "sakt";
+  /** Joining kitābiyah to innī; coupled to the māliyah hāʾ choice. */
+  kitabiyahHa?: "sukun" | "naql";
+  /** Six optional tanwīn-fatḥ rāʾ words such as dhikran. */
+  raTanwinFath?: "tafkhim" | "tarqiq";
+  /** The two transmissions in ḥayrān. */
+  raHayran?: "tafkhim" | "tarqiq";
+  /** The two stop readings on Miṣr. */
+  raMisrStop?: "tafkhim" | "tarqiq";
+  /** The two stop weights in al-qiṭr. */
+  raQitrStop?: "tafkhim" | "tarqiq";
+  /** The two weights of the sākin rāʾ in firq. */
+  raFirq?: "tafkhim" | "tarqiq";
+  /** The two transmissions in taʾmannā, Yūsuf 12:11. */
+  taamanna?: "ishmam" | "ikhtilas";
+  /** Stop method for the currently supported original-vowel endings. */
+  stopVowel?: "sukun" | "rawm" | "ishmam";
+  /** Two transmitted approaches to rawm/ishmām on pronominal hāʾ. */
+  stopHaKinayah?: "restricted" | "allow-all";
 }
 
 export const HAFS_SHATIBIYYAH: RiwayahParams = {
@@ -56,5 +122,5 @@ export const HAFS_SHATIBIYYAH: RiwayahParams = {
 export const WARSH_AZRAQ: RiwayahParams = {
   id: "warsh-azraq-shatibiyyah",
   name: { arabic: "ورش عن نافع من طريق الأزرق من الشاطبية", english: "Warsh ʿan Nāfiʿ, al-Azraq (al-Shāṭibiyyah)" },
-  maddMunfasil: 6, maddMuttasil: 6, maddLazim: 6, saktSites: [], inputProfile: "kfgqpc", maddLinMahmuz: 6, maddBadal: 2, noonQalam: "idgham", doubleHamzaFath: "ibdal", sawatLin: "qasr", maddArid: 6,
+  maddMunfasil: 6, maddMuttasil: 6, maddLazim: 6, saktSites: [], inputProfile: "kfgqpc", maddLinMahmuz: 4, maddBadal: 4, dhawatAlYa: "taqlil", noonQalam: "idgham", doubleHamzaFath: "ibdal", sawatLin: "qasr", maddArid: 6, fawatihAyn: 6, jarJabbar: "taqlil", surahBoundary: "sakt",
 };

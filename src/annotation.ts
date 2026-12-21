@@ -30,6 +30,7 @@ export type RuleId =
   | "rawm"
   | "ishmam"
   | "waqf-ta-maftuha"
+  | "waqf-ta-marbuta"
   // adjacent-consonant idghām
   | "idgham-mithlayn"
   | "idgham-mutajanisayn"
@@ -44,6 +45,7 @@ export type RuleId =
   | "madd-munfasil"
   | "madd-arid-lissukun"
   | "madd-lin"
+  | "madd-lin-mahmuz"
   | "madd-lazim-kalimi-muthaqqal"
   | "madd-lazim-kalimi-mukhaffaf"
   | "madd-lazim-harfi-muthaqqal"
@@ -53,15 +55,32 @@ export type RuleId =
   | "naql"
   | "taqlil"
   | "lam-taghliz"
+  | "lam-tarqiq"
   | "izhar-mutajanisayn"
   | "ibdal-hamzah"
+  | "tashil-hamzah"
   | "hamzatayn-kalima"
+  | "hamzatayn-kalimatayn"
+  | "dhawat-al-ya"
+  | "sila-mim-jam"
+  | "sila-ha-kinayah"
+  | "qasr-ha-kinayah"
+  | "fath-ra"
+  | "surah-boundary"
+  | "ya-idafah"
+  | "ya-zaidah"
+  | "ishmam-vowel"
+  | "taamanna"
+  | "imala-kubra"
+  | "waqf-vowel"
+  | "idgham-riwayah"
+  | "izhar-riwayah"
   | "hamzat-wasl"
   | "silent"
   | "sakt";
 
 /** Rule catalog used by the original Ḥafṣ engine and site. */
-export type HafsRuleId = Exclude<RuleId, "naql" | "taqlil" | "lam-taghliz" | "izhar-mutajanisayn" | "ibdal-hamzah" | "hamzatayn-kalima">;
+export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "tashil-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "izhar-riwayah">;
 
 export interface SourceRef {
   /** Which classical text: citation targets in docs/sources/. */
@@ -90,12 +109,16 @@ export interface Annotation {
   /** Human-readable why: "nūn sākinah followed by ب → iqlāb". */
   derivation: string;
   citation: SourceRef;
+  /** Additional primary-source references, when a rule combines topics. */
+  otherCitations?: SourceRef[];
   waqfDependent: boolean;
   confidence: "certain" | "flagged";
   /** Selected madd duration in ḥarakāt, when a riwāyah pass supplies it. */
   counts?: number;
   /** Explicit transmitted alternatives where a choice is applicable. */
   wajh?: { selected: string; options: string[] };
+  /** Source for any cross-rule restrictions applied to the listed options. */
+  tahrirat?: string;
   /** In 'both' mode: which recitation mode this annotation belongs to.
    *  Absent = applies in both waṣl and waqf. */
   appliesIn?: "wasl" | "waqf";

@@ -1,0 +1,35 @@
+import type { Annotation } from "../../annotation.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HEH, WAW } from "../../chars.js";
+import type { AnnotateOptions } from "../../engine.js";
+import type { TokenizedVerse } from "../../tokenizer.js";
+import { RHYME_SURAHS } from "./dhawat.js";
+import { inclinationContext } from "../common/inclination-context.js";
+
+/** Mandatory verse-ending taqlīl, excluding tanwīn ʿiwaḍ and hāʾ suffixes. */
+export function headAyahTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+  if (!opts.verseRef || !RHYME_SURAHS.has(opts.verseRef.surah)) return [];
+  const word = verse.words.at(-1);
+  if (!word) return [];
+  const last = word.letters.at(-1);
+  const prev = word.letters.at(-2);
+  const before = word.letters.at(-3);
+  if (!last || !prev) return [];
+  // A final alif of feminine hāʾ is not the underlying ending covered here.
+  if (last.base === ALEF && prev.base === HEH) return [];
+  if (last.tanwin || prev.tanwin || (last.base === ALEF && last.sukun)) return [];
+  if (last.base === ALEF && prev.base === WAW && prev.vowel === null) return [];
+  const seat = last.base === DAGGER_ALIF && prev.base === ALEF_MAKSURA;
+  if (!(seat || last.base === ALEF)) return [];
+  const context = inclinationContext(verse, word, opts);
+  if (context === "none") return [];
+  const start = seat ? before?.start ?? prev.start : prev.start;
+  const chars = [...verse.text];
+  const trigger = chars.slice(start, last.end).join("");
+  return [{ rule: "taqlil",
+    name: { arabic: "تقليل رؤوس الآي", transliteration: "taqlīl ruʾūs al-āy", english: "partial inclination at a verse ending" },
+    range: [start, last.end], trigger: { letters: trigger, description: "partial inclination at a verse ending" },
+    derivation: "this ending alif in one of the eleven sūrahs is read with taqlīl; it is not a tanwīn replacement or feminine hāʾ suffix",
+    citation: { text: "shatibiyyah", lines: context === "waqf" ? [306, 307, 308, 315, 335, 336] : [306, 307, 308, 315] },
+    waqfDependent: context === "waqf", confidence: "certain", wajh: { selected: "taqlil", options: ["taqlil"] },
+    ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) }];
+}

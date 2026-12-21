@@ -17,12 +17,16 @@ non-phonological.
 
 ## What is known and what needs study
 
-- U+0653 is the maddah; U+06EA marks imālah/taqlīl in relevant contexts.
-  They are outcome evidence and must not drive rule predicates.
-- U+06EC must be interpreted by its context. In this corpus it appears, for
-  example, on the initial alif in the articles of 1:1; treating every occurrence
-  as the Ḥafṣ tashīl case is not justified. Its complete encoding semantics
-  remain to be established from an authoritative KFGQPC description.
+- U+0653 is a maddah. U+06EA on a consonant commonly accompanies an inclined
+  vowel, but it also occurs at softened-hamzah sites, including *al-lāʾī*
+  and one spelling of *aʾimmah*. On initial alif, it can accompany a
+  connecting alif or a changed hamzah across words. These are outcome evidence
+  and must not drive rule predicates.
+- U+06EC must be interpreted by context. It appears on initial alifs of
+  articles and at changed hamzahs, and on other letters in cases such as
+  *yuʾākhidh*, *sīʾa* and *taʾmannā*. Treating every occurrence as the Ḥafṣ
+  tashīl case is incorrect. These observations are corpus-specific; the full
+  semantics have not been verified against an authoritative KFGQPC manual.
 - U+0655 appears on a carrier as a hamzah-below sign. U+0656, U+0657 and
   U+065E carry kasr, fatḥ and ḍamm tanwīn respectively. Their alternate shapes
   must not be used to select a tajwīd outcome. Tanwīn attached to an alif
@@ -30,15 +34,24 @@ non-phonological.
 - U+06D2 is treated as yāʾ (e.g. 2:9). U+06E5/U+06E6 are small wāw/yāʾ;
   U+06E7 can be a small yāʾ and U+06E8 a small nūn. Their functions depend on
   the surrounding word and riwāyah, not merely their Unicode names.
+- U+06DF, the rounded zero, often identifies a written carrier omitted in
+  connected recitation, including after naql. It is also found on the wāw
+  carrier in *a-unabbiʾukum* (3:15), so its base is not always initial alif.
+  U+06E2 is a small-mīm outcome sign used for iqlāb. Neither is a rule input.
 - U+06D6 occurs as a stop sign; U+06DE as a rubʿ marker; U+06E9 as a
-  prostration marker. Their exact segmentation and the interpretation of
-  every other mark are still open. U+06DF and U+06E2 are not consulted by
-  predicates; their coverage and contextual interpretation are incomplete.
+  prostration marker. The engine preserves their codepoint offsets but does
+  not use them to decide tajwīd rules.
+
+An initial alif's printed vowel must be interpreted in context. It should not
+be assumed universally to be the vowel used for a fresh start: a connecting
+alif can have a different starting vowel from the written junction context.
+The present lexical classification and fresh-start treatment are incomplete.
 
 The separate KFGQPC tokenizer records U+06EA, U+06EC, U+0653, U+06E2 and
-U+06DF as hints, and its rule pass does not consult them. The partial
-mark-to-derivation coverage audit is in `RESIDUE-WARSH.md`. It does not prove
-that the emitted rules or remaining tokenizer semantics are correct.
+U+06DF as hints, and its rule pass does not consult them. The reproducible
+mark-to-derivation and selected reverse checks are in `RESIDUE-WARSH.md`.
+An overlap between a sign and an annotation does not prove that the annotation
+is linguistically correct or that every unmarked site has been checked.
 
 ## Complete content-codepoint inventory
 

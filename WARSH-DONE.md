@@ -1,79 +1,38 @@
 # Warsh work status — incomplete, experimental
 
-A partial Warsh al-Azraq pass and separate KFGQPC profile are present. **Do not
-use the Warsh output for teaching or production.** Missing annotations do not
-mean that no rule applies. Every emitted Warsh annotation is flagged. The
-pass does not yet satisfy the requested completeness or correctness standard.
-See `docs/riwayat/warsh.md` for the implemented subsets and their limits.
+The worktree contains an expanded Warsh al-Azraq engine, corpus tooling, source citations, tests and audits. **It is not complete or certified for teaching or production.** Both `certain` and `flagged` annotations are emitted; `certain` is the implementation's current assessment, not independent certification. Missing annotations must not be interpreted as the absence of a rule. See `docs/riwayat/warsh.md`, `docs/riwayat/warsh.ar.md`, and `RESIDUE-WARSH.md`.
+
+There is a concrete conflict in the required default policy. Al-Wāfī on Shāṭibiyyah 234 couples sukūn in *kitābiyah innī* with sakt in *māliyah halaka*, and couples naql in the first with idghām in the second. KFGQPC Warsh v10 prints sukūn at 69:18–19 and idghām at 69:28–29. A single globally valid coupled choice cannot reproduce both printed defaults. The implementation follows the first, source-valid pair, which al-Wāfī considers stronger, and rejects the two incompatible pairings. The conflicting requirements need a decision before all can hold simultaneously.
 
 ## Requirements 1–7
 
-1. **Ḥafṣ preservation.** A JSON-string comparison against an archive of commit
-   `3f8334d` covered all 6,236 Ḥafṣ verses with default, `stop`, `both`,
-   `stopAt: 0`, and `startFresh: true`: 31,180 results, zero differences,
-   including property order. The external golden check and every possible
-   `stopAt` position were not run here. All 117 original tests pass unchanged.
-2. **Architecture.** The KFGQPC profile is separate from the default Tanzil
-   profile; Warsh passes and small data sets live under `src/riwayat/warsh/`.
-   This architecture is incomplete: only parts of the shared and Warsh rules
-   are implemented, and the tokenizer still has unresolved phonological cases.
-   `RULE_META` remains the original Ḥafṣ catalog; Warsh-specific metadata is
-   currently separate rather than available through a unified public catalog.
-3. **Input and API.** `WARSH_AZRAQ`, `annotate`, `tokenize`'s `kfgqpc`
-   profile, `loadRiwayahCorpus`, and caller-supplied `annotateVerse` corpora
-   are wired. The tests run every one of 6,214 Warsh verses in `continue`,
-   `stop`, `both`, `stopAt: 0`, and `startFresh` without throwing. This proves
-   only execution, not completeness or correctness.
-4. **Derivation and marks.** The corpus-wide test removes U+06EA, U+06EC,
-   U+0653, U+06E2 and U+06DF and verifies that the partial annotation
-   signatures do not change in continue and stop modes. The reproducible audit
-   in `RESIDUE-WARSH.md` records uncovered offsets. It covers only 78 of 1,877
-   non-initial-alif U+06EA marks, 0 of 39 non-initial-alif U+06EC marks, 2,893
-   of 6,335 maddahs, 199 of 575 small-mīm marks and 0 of 281 rounded-zero
-   marks. Initial-alif U+06EA/U+06EC contexts are deferred, and matching spans
-   are not scholarly validation. The false-positive and all-context audits are
-   incomplete.
-5. **Citations.** Implemented Warsh annotations cite numbered Shāṭibiyyah
-   verses copied into `docs/sources/shatibiyyah.md`. Verse 226 is flagged in
-   the supplied source as having transcription differences. English and
-   Arabic documents describe the implemented subsets, not every requested rule.
-6. **Awjuh.** Partial options cover selected badal, līn mahmūz, sawʾāt,
-   ʿāriḍ, two-hamzah and nūn wa-l-qalam cases. The sawʾāt rule checks its
-   specific līn–badal restriction. General taḥrīrāt and invalid-combination
-   validation are not implemented. The complete badal × līn × dhawāt-al-yāʾ
-   combination table was not established from the inspected local source; the
-   additional classical works named in the brief are not on disk and network
-   access is unavailable.
-7. **Tests and census.** `npx vitest run`: 154 tests pass, including corpus
-   execution, hint-removal invariance, the reproducible partial mark audit,
-   examples and near misses. The census in `reports/warsh-census.md` counts
-   outputs, not the true totals of the riwāyah. Most rule families lack the
-   required teacher tests, source verification, full mismatch verdicts and
-   sanity checks against independently established totals.
+1. **Ḥafṣ preservation — checked for the five requested configurations.** `node --import tsx tools/riwayat/compare-hafs.ts /private/tmp/ghunna-warsh-head` compared the worktree with an archive of `3a3bc9e`: all 6,236 verses in default, `stop`, `both`, `stopAt: 0`, and `startFresh` gave 31,180 byte-identical JSON serializations, including key order. Both SHA-256 digests were `1f0b6eafadf6724c2e1c72b14ccdc1259e30cde20c5a316120e41a79ec4e7172`. The original 117 Ḥafṣ assertions are unchanged. The orchestrator separately reported its earlier external golden check of the same 31,180 records. Arbitrary other `stopAt` positions have not all been exhaustively compared. To reproduce, extract `git archive 3a3bc9e` to a temporary directory and pass that directory to the comparison script.
+2. **Architecture — partially satisfied.** The Tanzil Ḥafṣ tokenizer and execution path remain separate; the KFGQPC tokenizer is a profile, and Warsh-specific passes, tables and options live under `src/riwayat/warsh/`, with selected shared utilities in `src/riwayat/common/`. Full Qālūn reuse has not been demonstrated. `RULE_META` remains the Ḥafṣ catalog; Warsh annotations carry their own metadata rather than being included in a unified catalog.
+3. **Input and API — implemented for the tested modes.** `WARSH_AZRAQ`, `annotate`, the `kfgqpc` tokenizer profile, `loadRiwayahCorpus`, and caller-supplied `annotateVerse` corpora are available. `npm test -- --maxWorkers=1` runs all 6,214 Warsh verses in the five configurations above without throwing. Verse numbering follows the supplied corpus. This is an execution check, not a proof of correct rulings.
+4. **Derivation and marks — corpus coverage recorded, semantic proof incomplete.** The corpus test removes U+06EA, U+06EC, U+0653, U+06E2 and U+06DF and verifies unchanged annotation signatures in continuation and stop. `node --import tsx tools/riwayat/mark-audit.ts` regenerates `RESIDUE-WARSH.md`. Span coverage is 2,569/2,569 U+06EA, 10,056/10,056 U+06EC, 6,333/6,335 maddahs, 574/575 small mīms, and 281/281 rounded zeros. The two maddahs and one small mīm are matched by an explicit joining alternative at sūrah boundaries. Two selected unmarked predictions, eleven selected inclination discrepancies, and inferred naql carriers without the rounded zero are recorded with their evidence. A matching span does not independently validate the ruling; the reverse and semantic audits are incomplete.
+5. **Citations — checked for emitted default corpus annotations, coverage incomplete.** The corpus citation test verifies that emitted continuation and stop annotations cite included Shāṭibiyyah verses. Numbered excerpts are in `docs/sources/shatibiyyah.md`, with transcription-variant notes. The English and Arabic documentation describes implemented rules, options and known limits; it does not establish that every requested rule or exception is covered.
+6. **Awjuh — substantial implementation, not a complete proof.** Named options and validation include the six combinations of the supplied pairwise badal × dhawāt al-yāʾ × līn constraints, the *sawʾāt* restriction, and the coupled hāʾ junctions. Annotations expose the selected option and compatible alternatives in the implemented families. The default 4/4/taqlīl combination is valid but does not meet every printed-default requirement, and the hāʾ default conflict above remains. The order-dependent five-way refinement was not verified and is not enforced.
+7. **Tests and census — broad coverage, not the requested complete proof.** `npm test -- --maxWorkers=1` passed 366 tests in 60 files. After a type-only correction in the new corpus test, its four affected tests were rerun and passed. The regression tests cover the comparison findings in actual verses and near misses. `node --import tsx tools/riwayat/census.ts --write` regenerates `reports/warsh-census.md`: sanity checks cover all 29 opening-letter sūrahs, fourteen first-person yāʾāt before the article, six *nudhurī* sites and four *nakīrī* sites. Current continuation totals include 3,209 naql, 755 single-hamzah ibdāl and 298 līn-mahmūz annotations; these are emitted-output counts, not independent truth totals. Complete teacher-written examples for every rule and site-by-site scholarly verification are not established.
 
 ## Other verification
 
-- `npm run typecheck` reports only the seven pre-existing errors in
-  `tools/build-site.mts`; no other errors were reported.
-- `node --import tsx tools/gen-corpus-module.ts && npm run build
-  --ignore-scripts` succeeded. `npm pack --dry-run --ignore-scripts --cache
-  /private/tmp/ghunna-npm-cache --json` listed no KFGQPC corpus files. The
-  fetcher's real network path remains untested in this offline environment.
-- `node --import tsx tools/riwayat/census.ts` and
-  `node --import tsx tools/riwayat/mark-audit.ts` regenerate the reports.
+- `npm run typecheck` reports the same seven pre-existing errors in `tools/build-site.mts`; no other errors remain.
+- `node --import tsx tools/gen-corpus-module.ts && npm run build --ignore-scripts` succeeds, including declaration generation.
+- `npm pack --dry-run --ignore-scripts --cache /private/tmp/ghunna-npm-cache --json` lists 12 package files and no `vendor`, KFGQPC or Warsh corpus data files.
+- `shasum -a 256 -c SHA256SUMS` in `vendor/riwayat/kfgqpc` verifies all eight local corpus files. The fetcher's remote-download path was not exercised because network access is unavailable.
+- An additional corpus diagnostic checked 34 bare mīms followed by the written alif/maqṣūrah pattern and found no false `izhar-shafawi` at those positions. A diagnostic of currently recognized six-count ibdāl annotations found none without an overlapping lāzim annotation.
+- `git diff --check` passes. No commit was made.
 
 ## Still open:
 
-- Full KFGQPC phonological tokenizer, hamzat al-waṣl, silence and ambiguous hamzah seats.
-- Complete shared nūn/tanwīn, mīm, lām, ghunnah, qalqalah and istiʿlāʾ coverage.
-- Full madd families, precedence, ṣilah, fawātiḥ and exception tables.
-- Most naql, ibdāl, hamzatayn treatments and their stop/start behavior.
-- Dhawāt al-yāʾ, eleven-sūrah verse endings, taqlīl and imālah kubrā.
-- Full al-Azraq rāʾ and lām rules, exceptions and alternative readings.
-- Basmalah junctions, remaining idghām/iẓhār, stop forms and yāʾāt.
-- Complete, source-verified taḥrīrāt and rejection of every invalid combination.
-- Complete mark comparison, including false positives and evidence-backed verdicts.
-- Independent teacher/qāriʾ review and complete rule-by-rule positive/negative tests.
-- Unified rule metadata, compatibility review of the widened rule-id type, and Qālūn reuse validation.
-- English and Arabic documentation for all rules and choices, not just the implemented subset.
-- Network fetch verification and external Ḥafṣ golden-hash comparison.
+- Resolve the mutually incompatible printed-default and globally coupled hāʾ requirements described above.
+- Reconcile the badal/taqlīl default policy with the eleven printed inclination differences and the supplied pairwise restrictions.
+- Verify the order-dependent five-way taḥrīrāt refinement for yāʾ → līn → badal; it is not enforced.
+- Review the 3,102 flagged continuation naql, 2,123 connecting-hamzah and 307 single-hamzah ibdāl annotations in the generated audit, including the independently derived lexical matches.
+- Resolve or adjudicate the two selected unmarked predictions and the reported unmarked naql carriers; audit all other false positives and all `stopAt` positions.
+- Complete and independently verify the remaining shared and Warsh-specific madd, hamzah, inclination, rāʾ, lām, assimilation, yāʾ and stopping rules and exceptions.
+- Complete the stop-vowel and pronominal-hāʾ vocabulary and review all stop and fresh-start interactions.
+- Supply at least three hand-checked verse positives, a justified near miss, and relevant stop/continue tests for every implemented rule.
+- Obtain a qualified Warsh qāriʾ's review of the annotations and resolve all genuinely uncertain sites before teaching or release.
+- Demonstrate Qālūn reuse, decide how Warsh metadata joins the public rule catalog, and complete both language documents for any remaining rules.
+- Exercise the real network-fetch path when network access is available.

@@ -1,40 +1,68 @@
-# Warsh experimental census — incomplete
+# Warsh annotation census
 
-Generated with `node --import tsx tools/riwayat/census.ts`, using the supplied
-6,214-record Warsh v10 corpus and continuation mode. These are **output counts
-of the partial pass**, not totals for the riwāyah. All annotations are flagged.
-Missing rules and sites make comparisons with published complete rule totals
-invalid.
+Generated with `node --import tsx tools/riwayat/census.ts` from 6214 caller-supplied KFGQPC Warsh v10 verses, using the Madani verse count and the default parameter choices. Counts are emitted annotations, not independently established rule totals; overlapping annotations are counted separately. The source text is not reproduced here.
 
-| Rule | Emitted |
-|---|---:|
-| tafkhim-istila | 14,001 |
-| idgham-bighunnah | 3,926 |
-| ikhfa-haqiqi | 3,240 |
-| qalqalah-sughra | 2,929 |
-| madd-muttasil | 1,528 |
-| madd-munfasil | 1,331 |
-| naql | 1,279 |
-| izhar-halqi | 1,082 |
-| idgham-bila-ghunnah | 1,039 |
-| idgham-shafawi | 832 |
-| ibdal-hamzah | 405 |
-| madd-badal | 315 |
-| madd-lin | 298 |
-| lam-taghliz | 253 |
-| iqlab | 199 |
-| izhar-mutlaq | 125 |
-| taqlil | 78 |
-| madd-lazim-kalimi-muthaqqal | 34 |
-| ra-tarqiq | 5 |
-| hamzatayn-kalima | 2 |
-| izhar-mutajanisayn | 1 |
+Sanity checks identify opening-letter annotations in all 29 sūrahs with fawātiḥ (Shāṭibiyyah 176–178), all 14 first-person yāʾāt before the definite article (407–410), all six *nudhurī* sites (437), and all four *nakīrī* sites (438). These check coverage, not the individual recitations.
 
-All 1,528 emitted connected-madd spans contain U+0653; the text contains 6,335
-maddahs overall. All 199 emitted iqlāb spans contain U+06E2; the text contains
-575 such marks overall. These checks are one-directional span comparisons,
-not proof of rule correctness or evidence that unmatched marks are errors.
-The current comparison and all uncovered offsets are in `RESIDUE-WARSH.md`.
-In stop mode, the partial pass also emits 415 `qalqalah-kubra`, 98
-`madd-arid-lissukun`, 32 `rawm`, and 27 `ishmam` annotations. Counts for the
-other implemented categories are unchanged by a verse-end stop in this pass.
+| Rule | Continue | Stop at verse end |
+| --- | ---: | ---: |
+| dhawat-al-ya | 1086 | 1086 |
+| ghunnah-mushaddadah | 4994 | 4994 |
+| hamzat-wasl | 12826 | 12826 |
+| hamzatayn-kalima | 90 | 90 |
+| hamzatayn-kalimatayn | 122 | 122 |
+| ibdal-hamzah | 755 | 755 |
+| idgham-bighunnah | 3928 | 3928 |
+| idgham-bila-ghunnah | 1040 | 1040 |
+| idgham-mithlayn | 87 | 87 |
+| idgham-riwayah | 136 | 136 |
+| idgham-shafawi | 840 | 840 |
+| ikhfa-haqiqi | 5309 | 5309 |
+| ikhfa-shafawi | 496 | 496 |
+| imala-kubra | 1 | 1 |
+| iqlab | 575 | 563 |
+| ishmam-vowel | 3 | 3 |
+| izhar-halqi | 1761 | 1761 |
+| izhar-mutajanisayn | 2 | 2 |
+| izhar-mutlaq | 127 | 127 |
+| izhar-riwayah | 220 | 219 |
+| izhar-shafawi | 5262 | 5231 |
+| lam-jalalah-tafkhim | 1943 | 1943 |
+| lam-jalalah-tarqiq | 561 | 561 |
+| lam-qamariyyah | 4112 | 4112 |
+| lam-shamsiyyah | 2667 | 2667 |
+| lam-taghliz | 267 | 267 |
+| lam-tarqiq | 8 | 8 |
+| madd-arid-lissukun | 0 | 4464 |
+| madd-badal | 1773 | 1722 |
+| madd-iwad | 0 | 904 |
+| madd-lazim-harfi-mukhaffaf | 32 | 32 |
+| madd-lazim-harfi-muthaqqal | 12 | 12 |
+| madd-lazim-kalimi-mukhaffaf | 61 | 61 |
+| madd-lazim-kalimi-muthaqqal | 96 | 96 |
+| madd-lin | 0 | 8 |
+| madd-lin-mahmuz | 298 | 298 |
+| madd-munfasil | 4035 | 3966 |
+| madd-muttasil | 2033 | 2033 |
+| madd-tabii | 36158 | 31702 |
+| naql | 3209 | 3209 |
+| qalqalah-kubra | 0 | 415 |
+| qalqalah-sughra | 3299 | 3297 |
+| qasr-ha-kinayah | 1 | 1 |
+| ra-tafkhim | 7692 | 7769 |
+| ra-tarqiq | 4684 | 4607 |
+| sakt | 1 | 0 |
+| sila-ha-kinayah | 2163 | 2135 |
+| sila-mim-jam | 887 | 877 |
+| silent | 1921 | 1921 |
+| surah-boundary | 113 | 0 |
+| taamanna | 1 | 1 |
+| tafkhim-istila | 14001 | 14001 |
+| taqlil | 800 | 800 |
+| tashil-hamzah | 4 | 4 |
+| waqf-ta-marbuta | 0 | 122 |
+| waqf-vowel | 0 | 1871 |
+| ya-idafah | 193 | 193 |
+| ya-zaidah | 47 | 47 |
+
+The text contains 6335 maddah signs and 575 small mīm signs. Among continuation annotations, 2033 are marked as muttaṣil (2029 overlap a maddah), and 575 are iqlāb (574 overlap a small mīm). These overlap figures are diagnostics, not precision or recall. The full mark audit and limitations are in [RESIDUE-WARSH.md](../RESIDUE-WARSH.md).

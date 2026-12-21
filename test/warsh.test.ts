@@ -23,7 +23,7 @@ describe("experimental Warsh nūn pass", () => {
       const result = annotate(text!, opts);
       const ann = result.find((a) => a.rule === expected);
       expect(ann).toBeDefined();
-      expect(ann!.confidence).toBe("flagged");
+      expect(ann!.confidence).toBe("certain");
       expect(ann!.citation.text).toBe("shatibiyyah");
     }
   });
@@ -63,9 +63,9 @@ describe("experimental Warsh nūn pass", () => {
   it("lists all three badal lengths for the supported ʾāmana family", () => {
     const text = "ءَامَنَ";
     for (const counts of [2, 4, 6] as const) {
-      const ann = annotate(text, { riwayah: { ...WARSH_AZRAQ, maddBadal: counts } }).find((a) => a.rule === "madd-badal")!;
+      const ann = annotate(text, { riwayah: { ...WARSH_AZRAQ, maddBadal: counts, dhawatAlYa: counts === 4 ? "taqlil" : "fath" } }).find((a) => a.rule === "madd-badal")!;
       expect(ann.counts).toBe(counts);
-      expect(ann.wajh!.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
+      expect(ann.wajh!.options).toEqual(counts === 4 ? ["4 ḥarakāt", "6 ḥarakāt"] : ["2 ḥarakāt", "6 ḥarakāt"]);
     }
     expect(annotate("ءَآنذَرْتَهُمْ", opts).some((a) => a.rule === "madd-badal")).toBe(false); // the second hamzah is treated differently
     expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, maddBadal: 3 as 2 } })).toThrow(RangeError);
@@ -73,29 +73,30 @@ describe("experimental Warsh nūn pass", () => {
 
   it("exposes both lengths for the supported shayʾ case", () => {
     const text = "شَےْءٖ";
-    const long = annotate(text, opts).find((a) => a.rule === "madd-lin")!;
+    const longOpts = { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 as const, maddLinMahmuz: 6 as const } };
+    const long = annotate(text, longOpts).find((a) => a.rule === "madd-lin-mahmuz")!;
     expect(long.counts).toBe(6);
-    expect(long.wajh).toEqual({ selected: "6 ḥarakāt", options: ["6 ḥarakāt", "4 ḥarakāt"] });
-    const short = annotate(text, { riwayah: { ...WARSH_AZRAQ, maddLinMahmuz: 4 } }).find((a) => a.rule === "madd-lin")!;
+    expect(long.wajh).toEqual({ selected: "6 ḥarakāt", options: ["4 ḥarakāt", "6 ḥarakāt"] });
+    const short = annotate(text, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6, maddLinMahmuz: 4 } }).find((a) => a.rule === "madd-lin-mahmuz")!;
     expect(short.counts).toBe(4);
-    expect(annotate(text, { ...opts, mode: "stop" }).find((a) => a.rule === "madd-lin")!.wajh).toEqual(long.wajh);
-    expect(annotate("شَيْنٍ", opts).some((a) => a.rule === "madd-lin")).toBe(false); // no hamzah
-    expect(annotate("مَوْئِلاٗ", opts).some((a) => a.rule === "madd-lin")).toBe(false); // transmitted exception
-    expect(annotate("اَ۬لْمَوْءُۥدَةُ", opts).some((a) => a.rule === "madd-lin")).toBe(false); // transmitted exception
+    expect(annotate(text, { ...longOpts, mode: "stop" }).find((a) => a.rule === "madd-lin-mahmuz")!.wajh).toEqual(long.wajh);
+    expect(annotate("شَيْنٍ", opts).some((a) => a.rule === "madd-lin-mahmuz")).toBe(false); // no hamzah
+    expect(annotate("مَوْئِلاٗ", opts).some((a) => a.rule === "madd-lin-mahmuz")).toBe(false); // transmitted exception
+    expect(annotate("اَ۬لْمَوْءُۥدَةُ", opts).some((a) => a.rule === "madd-lin-mahmuz")).toBe(false); // transmitted exception
     expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, maddLinMahmuz: 2 as 4 } })).toThrow(RangeError);
   });
 
   it("enforces the reported sawʾāt līn–badal restriction", () => {
     const text = "سَوْءَٰتُهُمَا";
-    const short = annotate(text, opts).find((a) => a.rule === "madd-lin")!;
+    const short = annotate(text, opts).find((a) => a.rule === "madd-lin-mahmuz")!;
     expect(short.wajh).toEqual({ selected: "qasr", options: ["qasr", "tawassut"] });
     expect(short.counts).toBeUndefined(); // no extra extension in this qasr
-    const medium = annotate(text, { riwayah: { ...WARSH_AZRAQ, sawatLin: "tawassut", maddBadal: 4 } });
-    expect(medium.find((a) => a.rule === "madd-lin")!.counts).toBe(4);
+    const medium = annotate(text, { riwayah: { ...WARSH_AZRAQ, sawatLin: "tawassut", maddBadal: 4, dhawatAlYa: "taqlil" } });
+    expect(medium.find((a) => a.rule === "madd-lin-mahmuz")!.counts).toBe(4);
     expect(medium.find((a) => a.rule === "madd-badal")!.wajh!.options).toEqual(["4 ḥarakāt"]);
     expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, sawatLin: "tawassut", maddBadal: 2 } })).toThrow(RangeError);
     expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, sawatLin: "tawassut", maddBadal: 6 } })).toThrow(RangeError);
-    expect(annotate("سَوْءَةَ", opts).find((a) => a.rule === "madd-lin")!.wajh!.options).toEqual(["6 ḥarakāt", "4 ḥarakāt"]); // ordinary sawʾah
+    expect(annotate("سَوْءَةَ", { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 } }).find((a) => a.rule === "madd-lin-mahmuz")!.wajh!.options).toEqual(["4 ḥarakāt", "6 ḥarakāt"]); // ordinary sawʾah
   });
 
   it("recognizes explicit tanwīn on the final consonant and on an alif seat", () => {
@@ -125,11 +126,13 @@ describe("experimental Warsh nūn pass", () => {
     const text = "اِ۬لْحَمْدُ";
     expect(annotate(text, opts).some((a) => a.rule === "rawm" || a.rule === "ishmam")).toBe(false);
     const stopped = annotate(text, { ...opts, mode: "stop" });
-    expect(stopped.find((a) => a.rule === "rawm")!.wajh!.options).toEqual(["sukun", "rawm", "ishmam"]);
-    expect(stopped.some((a) => a.rule === "ishmam")).toBe(true);
-    expect(annotate(text, { ...opts, mode: "both" }).find((a) => a.rule === "rawm")!.appliesIn).toBe("waqf");
-    expect(annotate("رَبِّ", { ...opts, mode: "stop" }).some((a) => a.rule === "rawm")).toBe(true);
-    expect(annotate("رَبِّ", { ...opts, mode: "stop" }).some((a) => a.rule === "ishmam")).toBe(false);
+    expect(stopped.find((a) => a.rule === "waqf-vowel")!.wajh).toEqual({ selected: "sukun", options: ["sukun", "rawm", "ishmam"] });
+    expect(stopped.some((a) => a.rule === "rawm" || a.rule === "ishmam")).toBe(false);
+    const rawm = { ...WARSH_AZRAQ, stopVowel: "rawm" as const };
+    expect(annotate(text, { riwayah: rawm, mode: "both" }).find((a) => a.rule === "rawm")!.appliesIn).toBe("waqf");
+    expect(annotate("رَبِّ", { riwayah: rawm, mode: "stop" }).some((a) => a.rule === "rawm")).toBe(true);
+    expect(() => annotate("رَبِّ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "ishmam" }, mode: "stop" })).toThrow(/not available/);
+    expect(annotate(text, { riwayah: { ...WARSH_AZRAQ, stopVowel: "ishmam" }, mode: "stop" }).some((a) => a.rule === "ishmam")).toBe(true);
     expect(annotate("رَحْمَةِ", { ...opts, mode: "stop" }).some((a) => a.rule === "rawm")).toBe(false); // tāʾ marbūṭah
   });
 
@@ -237,7 +240,7 @@ describe("experimental Warsh nūn pass", () => {
       expect(annotateVerse(surah, ayah, { ...opts, corpus }).annotations.some((ann) => ann.rule === "hamzatayn-kalima")).toBe(true);
     }
     for (const ayah of [19, 21, 25]) {
-      expect(annotateVerse(7, ayah, { ...opts, corpus }).annotations.some((ann) => ann.rule === "madd-lin" && ann.wajh?.selected === "qasr")).toBe(true);
+      expect(annotateVerse(7, ayah, { ...opts, corpus }).annotations.some((ann) => ann.rule === "madd-lin-mahmuz" && ann.wajh?.selected === "qasr")).toBe(true);
     }
     expect(annotateVerse(11, 42, { ...opts, corpus }).annotations.some((ann) => ann.rule === "izhar-mutajanisayn")).toBe(true);
     const cases: Record<string, string[]> = {
@@ -252,7 +255,7 @@ describe("experimental Warsh nūn pass", () => {
       "madd-munfasil": ["2:3", "2:8", "2:11"],
       "madd-badal": ["2:12", "2:13", "2:25"],
       "idgham-shafawi": ["2:9", "2:18", "2:19"],
-      "madd-lin": ["2:19", "2:28", "2:105"],
+      "madd-lin-mahmuz": ["2:19", "2:28", "2:105"],
       naql: ["2:7", "2:10", "2:93"],
       "ibdal-hamzah": ["2:3", "2:5", "2:12"],
       taqlil: ["2:38", "2:80", "2:125"],
@@ -285,7 +288,8 @@ describe("experimental Warsh nūn pass", () => {
     };
     for (const [rule, refs] of Object.entries(otherCases)) for (const ref of refs) {
       const [s, a] = ref.split(":").map(Number);
-      expect(annotateVerse(s!, a!, { ...opts, corpus, mode: "stop" }).annotations.some((ann) => ann.rule === rule), `${rule} ${ref}`).toBe(true);
+      const riwayah = rule === "rawm" || rule === "ishmam" ? { ...WARSH_AZRAQ, stopVowel: rule as "rawm" | "ishmam" } : WARSH_AZRAQ;
+      expect(annotateVerse(s!, a!, { riwayah, corpus, mode: "stop" }).annotations.some((ann) => ann.rule === rule), `${rule} ${ref}`).toBe(true);
     }
   });
 

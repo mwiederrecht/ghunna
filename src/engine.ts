@@ -28,6 +28,14 @@ import {
 export interface AnnotateOptions {
   /** Riwāyah selection. Warsh support is experimental and incomplete. */
   riwayah?: RiwayahParams;
+  /** Verse context for rules that depend on the sūrah and verse ending. */
+  verseRef?: { surah: number; ayah: number };
+  /** Following text, when known, for rules that cross the end of this text. */
+  followingText?: string;
+  /** Previous text, when known, for rules that cross the start of this text. */
+  precedingText?: string;
+  /** Next sūrah, if the supplied text ends a sūrah and recitation continues. */
+  nextSurah?: number;
   /** Word indices after which a transmitted sakt occurs (riwāyah data). */
   saktAfterWord?: readonly number[];
   /**
