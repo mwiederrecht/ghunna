@@ -106,9 +106,19 @@ because they never digitized the blue class.
 **Verdict:** the print annotates it; the literature names it; both datasets
 dropped it. Engine correct.
 
-## R-002 — Lām of ٱللَّهُمَّ: 6 sites
+## R-002 — Lām of ٱللَّهُمَّ: 5 sites
 
-**Sites:** 3:26, 5:114, 8:32, 10:10, 39:46, 62:11 (all ٱللَّهُمَّ)
+> **Correction, 2026-10-06.** This entry listed six sites, the sixth being
+> 62:11. That verse has ٱللَّهْوِ ("amusement"), not ٱللَّهُمَّ. The engine was
+> wrongly applying the rule for the Name there (and at 77:31 ٱللَّهَبِ), and the
+> reference was right to call both shamsiyyah. Fixed in `src/engine.ts`
+> (`isJalalahLam`). The same day's review also found that the particle rule of
+> R-003 missed six prefixed forms (أَهَٰٓؤُلَآءِ, وَهَٰٓؤُلَآءِ, وَيَٰٓـَٔادَمُ), now fixed,
+> so R-003 has 51 sites and the total is 64 places, 119 spans. The counts
+> elsewhere in this file and in the README predate these fixes;
+> `npm run compare` writes the current list to `reports/`.
+
+**Sites:** 3:26, 5:114, 8:32, 10:10, 39:46 (all ٱللَّهُمَّ)
 **Rules-as-written:** ٱللَّهُمَّ is lafẓ al-jalālah + suffixed mīm; its doubled
 lām follows jazariyyah:43 (tafkhīm after fatḥ/ḍamm, tarqīq after kasr), same as
 ٱللَّه. Not an ordinary shamsiyyah assimilation annotation.

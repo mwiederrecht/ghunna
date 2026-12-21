@@ -12,8 +12,11 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-The bundled Qur'an text is from the Tanzil project (tanzil.net) and is carried
-intact under the Tanzil terms of use; it is not relicensed by this MIT license.
+The bundled Qur'an text is the Tanzil Uthmani text, Copyright (C) 2007-2026
+Tanzil Project (tanzil.net), licensed under Creative Commons Attribution 3.0.
+It is carried intact under the Tanzil terms of use, with Tanzil's copyright
+notice reproduced in src/corpus-data.ts and in the built files; it is not
+relicensed by this MIT license.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

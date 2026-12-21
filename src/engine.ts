@@ -12,7 +12,7 @@
 import type { Annotation, RuleId } from "./annotation.js";
 import { RULE_META } from "./rules/meta.js";
 import {
-  AIN, ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZA_FAMILY,
+  AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZA_FAMILY,
   HAMZAT_WASL, HEH, IKHFA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON,
   QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS,
   DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TEH, THEH, THAL,
@@ -118,6 +118,22 @@ function isPronounced(p: Pos, verse: TokenizedVerse): boolean {
     return false;
   }
   return true;
+}
+
+/**
+ * Is letters[i] the doubled lām of lafẓ al-jalālah? The shape is a lām, a lām
+ * with shaddah, and a vowelled hāʾ that ends the word or is followed only by
+ * the doubled mīm of ٱللَّهُمَّ. The ending is what separates the Name from
+ * ordinary words with the same opening letters: ٱللَّهْوِ (62:11), ٱللَّهَبِ (77:31).
+ */
+function isJalalahLam(letters: readonly Letter[], i: number): boolean {
+  const l = letters[i];
+  if (l === undefined || l.base !== LAM || !l.shadda) return false;
+  if (i < 1 || letters[i - 1]!.base !== LAM) return false;
+  const heh = letters[i + 1];
+  if (heh === undefined || heh.base !== HEH || heh.vowel === null) return false;
+  const rest = letters.slice(i + 2).filter((x) => x.silent === null);
+  return rest.length === 0 || (rest.length === 1 && rest[0]!.base === MEEM && rest[0]!.shadda);
 }
 
 const sliceText = (verse: TokenizedVerse, start: number, end: number) =>
@@ -410,9 +426,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
         if (nl !== null) {
           // lafẓ al-jalālah (ٱللَّه): the doubled lām is owned by the jalālah
           // rule, not annotated as shamsiyyah (mushaf convention)
-          const isJalalah =
-            nl.base === LAM && nl.shadda &&
-            p.idx + 2 < w.letters.length && w.letters[p.idx + 2]!.base === HEH;
+          const isJalalah = isJalalahLam(w.letters, p.idx + 1);
           if (isJalalah) {
             articleLams.add(l); // still an article lām: not mutaqāribayn
           } else if (SHAMSI_LETTERS.has(nl.base) && nl.shadda) {
@@ -432,33 +446,24 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
     }
 
     // --- lafẓ al-jalālah ---
-    if (
-      l.base === LAM && l.shadda &&
-      p.idx >= 1 && w.letters[p.idx - 1]!.base === LAM &&
-      p.idx + 1 < w.letters.length && w.letters[p.idx + 1]!.base === HEH
-    ) {
+    if (isJalalahLam(w.letters, p.idx)) {
       // ... لـلّـه: find the governing preceding vowel (may cross words)
       const heh = w.letters[p.idx + 1]!;
-      const isFinalHeh = p.idx + 2 === w.letters.length ||
-        w.letters.slice(p.idx + 2).every((x) => x.silent !== null || x.base === DAGGER_ALIF ||
-          x.base === MEEM /* ٱللَّهُمَّ */ || x.vowel !== null);
-      if (isFinalHeh) {
-        // governing vowel: the ḥarakah immediately before the jalālah lām.
-        // In the ٱللَّه form the preceding bare article-lām and the hamzat
-        // waṣl are transparent; in the alif-less لِلَّهِ/وَلِلَّهِ form the
-        // preposition lām itself carries the deciding kasrah.
-        let gv: "fatha" | "damma" | "kasra" | null = null;
-        for (let j = fi - 1; j >= 0; j--) {
-          const q = flat[j]!.letter;
-          if (j === fi - 1 && q.base === LAM && q.vowel === null && q.tanwin === null && !q.shadda) continue; // bare article lām
-          if (q.base === HAMZAT_WASL) continue;
-          if (q.vowel !== null) { gv = q.vowel; break; }
-          if (q.tanwin !== null) { gv = q.tanwin === "kasr" ? "kasra" : q.tanwin === "damm" ? "damma" : "fatha"; break; }
-          if (isPronounced(flat[j]!, verse)) break; // pronounced but vowel-less (sākin): start fresh: tafkhīm
-        }
-        const rule: RuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
-        emit(rule, [w.letters[p.idx - 1]!.start, heh.end], sliceText(verse, w.letters[p.idx - 1]!.start, heh.end), null);
+      // governing vowel: the ḥarakah immediately before the jalālah lām.
+      // In the ٱللَّه form the preceding bare article-lām and the hamzat
+      // waṣl are transparent; in the alif-less لِلَّهِ/وَلِلَّهِ form the
+      // preposition lām itself carries the deciding kasrah.
+      let gv: "fatha" | "damma" | "kasra" | null = null;
+      for (let j = fi - 1; j >= 0; j--) {
+        const q = flat[j]!.letter;
+        if (j === fi - 1 && q.base === LAM && q.vowel === null && q.tanwin === null && !q.shadda) continue; // bare article lām
+        if (q.base === HAMZAT_WASL) continue;
+        if (q.vowel !== null) { gv = q.vowel; break; }
+        if (q.tanwin !== null) { gv = q.tanwin === "kasr" ? "kasra" : q.tanwin === "damm" ? "damma" : "fatha"; break; }
+        if (isPronounced(flat[j]!, verse)) break; // pronounced but vowel-less (sākin): start fresh: tafkhīm
       }
+      const rule: RuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
+      emit(rule, [w.letters[p.idx - 1]!.start, heh.end], sliceText(verse, w.letters[p.idx - 1]!.start, heh.end), null);
     }
 
     // --- ghunnah mushaddadah ---
@@ -828,9 +833,15 @@ function annotateMadd(
         // words in ruling: the literature names this munfaṣil ḥukmī, and the
         // qirāʾāt confirm it (readers who shorten munfaṣil shorten هؤلاء).
         // Structural test: dagger alif at index 1 after a word-initial ي/ه.
+        // The particle may itself carry a one-letter prefix: وَيَٰٓـَٔادَمُ (7:19),
+        // وَهَٰٓؤُلَآءِ (17:20), أَهَٰٓؤُلَآءِ (5:53, 6:53, 7:49, 34:40).
+        const particleAt = (i: number) =>
+          l.base === DAGGER_ALIF && p.idx === i + 1 &&
+          (letters[i]!.base === YEH || letters[i]!.base === HEH);
         const isParticle =
-          l.base === DAGGER_ALIF && p.idx === 1 &&
-          (letters[0]!.base === YEH || letters[0]!.base === HEH);
+          particleAt(0) ||
+          (particleAt(1) && letters[0]!.vowel === "fatha" &&
+            (letters[0]!.base === WAW || letters[0]!.base === FEH || letters[0]!.base === ALEF_HAMZA_ABOVE));
         if (isParticle) {
           emit("madd-munfasil", [l.start, nextInWord.end], trigger, String.fromCodePoint(nb));
         } else {
@@ -848,7 +859,16 @@ function annotateMadd(
         continue;
       }
       if (isSakin(nextInWord) && !isMaddLetter(letters, letters.indexOf(nextInWord))) {
-        // original sukūn after madd letter in one word (آلْـَٰٔنَ): rare
+        // An article lām written bare and assimilated into a doubled sun
+        // letter or into the lām of the Name (ءَآلذَّكَرَيْنِ 6:143–144, ءَآللَّهُ
+        // 10:59, 27:59): what follows the madd in recitation is the doubled
+        // letter, so the madd is muthaqqal.
+        const after = letters.slice(letters.indexOf(nextInWord) + 1).find((x) => x.silent === null);
+        if (nb === LAM && !nextInWord.sukun && after !== undefined && after.shadda) {
+          emit("madd-lazim-kalimi-muthaqqal", [l.start, after.end], trigger, String.fromCodePoint(after.base));
+          continue;
+        }
+        // original sukūn after madd letter in one word (ءَآلْـَٰٔنَ 10:51, 10:91)
         emit("madd-lazim-kalimi-mukhaffaf", [l.start, nextInWord.end], trigger, String.fromCodePoint(nb));
         continue;
       }
