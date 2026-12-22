@@ -19,6 +19,9 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **[E]** HadeethEnc, German category list. https://hadeethenc.com/de/browse/category/20
 - **[B]** Bundeszentrale für politische Bildung, Islam-Lexikon, "Koranrezitation". https://www.bpb.de/kurz-knapp/lexika/islam-lexikon/21507/koranrezitation/
 - **[Y]** Google suggestions, hl=de gl=de, 22 Dec 2026: what people type. No numbers are given there and none are claimed here.
+- **[P]** Pronunciation of German, for the comparisons with German sounds: Atlas zur Aussprache des deutschen Gebrauchsstandards, IDS Mannheim, https://prowiki.ids-mannheim.de/bin/view/AADG/WebHome (s, r, long ä); Duden, Das Aussprachewörterbuch, sample pages, p. 12 (glottal stop: rarer in the south, Austria and Switzerland) and p. 22 (tongue-tip r)
+- **[T]** Turkish schoolbook Kur'an-ı Kerim 9, p. 58: "Bir elif miktarı ise sesi iki hareke okuyacak zaman kadar uzatmaktır"; p. 42 "kalın ve ince sesli". https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf
+- **[L]** Wikipedia, "Lesarten des Korans" and "Tadschwīd": "Lesart", "überliefert von". https://de.wikipedia.org/wiki/Lesarten_des_Korans
 
 ## Terms
 
@@ -60,7 +63,11 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **Zählzeit** for a count. The course in [G] says "Zähleinheit". Both mean one haraka, and "Harakat" is explained where a count is explained.
 - **schwer / leicht** for heavy and light. "Dunkel / hell" is named once on the page about these letters.
 - **Schadda, schafawi, Warsch**: the German "sch".
-- The romanised reading uses "sch" for ش and "dsch" for ج. The other letters stay as they are: a German "z" for ز would be read "ts", so the page on the letters says that ز is the voiced "s" of "Sonne".
+- The romanised reading uses "sch" for ش and "dsch" for ج. The other letters stay as they are: a German "z" for ز would be read "ts", so the page on the letters compares ز with the English "zoo". The "s" of "Sonne" is voiced in the north and mostly voiceless in southern Germany, Austria and Switzerland [P], so it is not used alone.
+- **Names of people** follow the German sound: sch, dsch, no final h (Hischam, Dschibril, Ibn Mudschahid, al-Schatibi, al-Maraschi, Atiyya). One exception: **Ibn al-Jazari**, spelled as in the footnotes and in the name of the poem, on every page. Book titles (*al-Nashr*) also stay as in the footnotes, so that a reader can find them there. The footnotes are shared with the English pages and write "al-Shatibi".
+- **Surah names** in the text follow the surah list of the site: at-Tauba. Only sh becomes sch: asch-Schura.
+- **nachfedern** for the qalqalah bounce is our own everyday word; [Q] says "Zurückprallen" and "Rückprall".
+- **Tafel** for a printable chart, never "Tabelle".
 - "du" throughout.
 
 ## Where German-language teaching says something else
@@ -68,4 +75,4 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - [H] gives four, five or six counts for a stop on a word that ends in a long vowel and hamza, and says that Hafs also has a two-count munfasil by other ways. The pages say what their own sources say about each.
 - [M] teaches ikhfa schafawi with the lips close but not firmly closed. The pages name the two ways of teaching this.
 - [A] describes ض as made with the tongue on the hard palate and ظ as a kind of "d". The pages follow the Arabic sources: ض from the side of the tongue, ظ from the tip of the tongue at the edges of the upper front teeth.
-- Many learners with a Turkish background count in elif. One elif is two harakat; see the Turkish term list for its sources.
+- Many learners with a Turkish background count in elif. One elif is two harakat: [T] p. 58.

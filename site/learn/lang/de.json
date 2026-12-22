@@ -55,7 +55,7 @@
   "scripts": "Warum Mushafs verschieden aussehen",
   "tool": "Welche Regel ist das?",
   "practice": "Hören und wählen",
-  "charts": "Tabellen zum Drucken",
+  "charts": "Tafeln zum Drucken",
   "teachers": "Für Lehrerinnen und Lehrer",
   "start": "Wie du anfängst",
   "obligatory": "Ist Tajweed Pflicht?",
@@ -97,7 +97,7 @@
   "scripts": "warum-mushafs-verschieden-aussehen",
   "tool": "welche-tajweed-regel-ist-das",
   "practice": "tajweed-ueben",
-  "charts": "tajweed-tabellen",
+  "charts": "tajweed-tafeln",
   "teachers": "fuer-lehrer",
   "start": "tajweed-lernen",
   "obligatory": "ist-tajweed-pflicht",
@@ -115,7 +115,7 @@
   ],
   "izhar-mutlaq": [
    "Izhar in einem Wort",
-   "Nun und {n} treffen sich in einem einzigen Wort, darum verschmelzen sie nicht: Sprich das Nun klar."
+   "Das Nun steht mit {n} in einem einzigen Wort, darum verschmelzen sie nicht: Sprich das Nun klar."
   ],
   "idgham-bighunnah": [
    "Idgham mit Ghunna",
@@ -151,7 +151,7 @@
   ],
   "lam-shamsiyyah": [
    "Sonnenbuchstabe",
-   "Das Lam von „al-“ steht da, wird aber nicht gesprochen. Dafür wird {n} verdoppelt."
+   "Das Lam von „al-“ steht da, wird aber nicht gesprochen. Es geht ganz in {n} auf, und dieser Buchstabe wird verdoppelt."
   ],
   "lam-jalalah-tafkhim": [
    "Schweres Lam im Namen Allahs",
@@ -199,11 +199,11 @@
   ],
   "idgham-mutajanisayn": [
    "Zwei Buchstaben vom selben Ort",
-   "Der erste verschmilzt mit {n}, das am selben Ort entsteht."
+   "Der erste verschmilzt mit {n}. Beide entstehen am selben Ort."
   ],
   "idgham-mutaqaribayn": [
    "Zwei nahe Buchstaben",
-   "Der erste verschmilzt mit {n}, das ganz in der Nähe entsteht."
+   "Der erste verschmilzt mit {n}. Beide entstehen ganz nah beieinander."
   ],
   "qalqalah-sughra": [
    "Qalqalah",
@@ -272,7 +272,17 @@
  },
  "reciters": {},
  "name": "Deutsch",
- "checked": false,
+ "sources": {
+  "DESS": "<a href=\"https://prowiki.ids-mannheim.de/bin/view/AADG/SimAnlaut\" rel=\"noopener\">Atlas zur Aussprache des deutschen Gebrauchsstandards, IDS Mannheim: s im Anlaut</a>",
+  "DERR": "<a href=\"https://shop.duden.de/media/46/2a/09/1687342706/Leseprobe_9783411911158_Duden_%E2%80%93_Das_Aussprachew%C3%B6rterbuch.PDF\" rel=\"noopener\">Duden, Das Aussprachewörterbuch, Leseprobe, S. 22</a>",
+  "DEAV": "<a href=\"https://de.wikipedia.org/wiki/Auslautverh%C3%A4rtung\" rel=\"noopener\">Wikipedia, Auslautverhärtung</a>",
+  "DENG": "<a href=\"https://de.wikipedia.org/wiki/Stimmhafter_velarer_Nasal\" rel=\"noopener\">Wikipedia, Stimmhafter velarer Nasal</a>",
+  "DEELIF": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Kur’an-ı Kerim 9, Schulbuch des türkischen Bildungsministeriums, S. 58</a>",
+  "DEKALIN": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Kur’an-ı Kerim 9, Schulbuch des türkischen Bildungsministeriums, S. 42</a>",
+  "DEGUN": "<a href=\"https://imamhatipogretmeni.wordpress.com/wp-content/uploads/2015/05/tecvid-bilgisi1.pdf\" rel=\"noopener\">Tecvid Bilgisi, Anadolu İmam-Hatip Lisesi, S. 12</a>",
+  "DEHELL": "<a href=\"https://d1.islamhouse.com/data/de/ih_books/single/de-das-quranische-alphabet-pp.pdf\" rel=\"noopener\">Kastrati und Abazi, Das quranische Alphabet, IslamHouse, S. 66 der PDF-Datei</a>"
+ },
+ "checked": true,
  "count": {
   "one": "{n} Zählzeit",
   "other": "{n} Zählzeiten"
@@ -285,7 +295,7 @@
   "share": "Diese Seite an eine Klasse schicken",
   "copied": "Link kopiert. Füg ihn in den Chat deiner Klasse ein.",
   "print": "Diese Seite drucken",
-  "sheet": "Diese Tabelle drucken",
+  "sheet": "Diese Tafel drucken",
   "ayah": "Ganzer Vers",
   "change": "(drücken, um den Rezitator zu wechseln)",
   "line": "Zeile",

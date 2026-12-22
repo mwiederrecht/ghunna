@@ -2,7 +2,7 @@
  "name": "Deutsch",
  "dir": "ltr",
  "locale": "de_DE",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Regelkatalog",
   "Every rule, with its line.": "Jede Regel, mit ihrer Zeile.",

@@ -6,13 +6,13 @@
 </section>
 
 <section id="problem">
-  <h2>Das Verifikationsproblem</h2>
+  <h2>Das Verifikations&shy;problem</h2>
   <p>Die Bibliothek leitet ihre Annotationen aus den Buchstaben und Diakritika des Textes her. Alle, die sie nutzen, sollten sich fragen, ob diese Herleitungen mit der überlieferten Tradition der Tajweed-Annotation übereinstimmen: mit den farbigen Mushafs, die unter Aufsicht von Gelehrten geprüft und gedruckt wurden. Um das zu beantworten, braucht es eine unabhängige Aufzeichnung dessen, was die Tradition annotiert, einen Weg, beide Aufzeichnungen Span für Span aufeinander auszurichten, und ein diszipliniertes Verfahren für die Stellen, an denen sie voneinander abweichen.</p>
   <p>Ein Grundsatz gilt für das ganze Vorhaben. Die Uthmani-Kodierung enthält gedruckte Aussprachehinweise: das kleine Mim an Iqlab-Stellen, das Madda-Zeichen über Madd, die zu dehnen sind, die kleinen vokallosen Buchstaben. Die Engine darf sie nicht lesen. Sie sind Ergebnismarker, und eine Engine, die Ergebnismarker liest, leitet nichts her, sie schreibt ab. Die Hinweise bleiben der Testseite des Vergleichs vorbehalten, wo sie zu dem gehören, was die Tradition als Ergebnis angibt. Erst diese Trennung macht den Vergleich in beide Richtungen aussagekräftig.</p>
 </section>
 
 <section id="materials">
-  <h2>Das Vergleichsmaterial</h2>
+  <h2>Das Vergleichs&shy;material</h2>
   <h3>Datensatz 1: cpfair/quran-tajweed</h3>
   <p>Die wichtigste maschinenlesbare Referenz ist <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), eine Tabelle von Tajweed-Spans für den ganzen Koran, die nach eigener Angabe auf den farbigen Tajweed-Mushaf von Dar al-Maarifah zurückgeht. Sie umfasst die Familien von Nun sakina und Mim sakina, Ghunna, Qalqalah, die Lam-Regeln, Hamzat al-Wasl, stumme Buchstaben und eine Klassifizierung der Madd. Ihre Span-Indizes sind an einen Snapshot des Tanzil-Textes von 2017 gebunden. Der aktuelle Tanzil-Snapshot, den die Bibliothek mitliefert, weicht leicht davon ab, deshalb überbrückt eine explizite Schicht, die die Indizes Vers für Vers zuordnet, den Unterschied. Jede verbliebene Verschiebung würde als Schein-Diff auftauchen, und es gibt keine.</p>
   <h3>Datensatz 2: die Tajweed-Ausgabe von Quran.com</h3>
