@@ -1,0 +1,75 @@
+<!-- title: Model waqaf | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Model waqaf</p>
+  <h1>Berhenti adalah parameter.</h1>
+  <p class="lede">Beberapa hukum hanya ada ketika berhenti; beberapa hilang karena berhenti. Tabel
+  anotasi yang tetap terpaksa mengasumsikan satu cara berhenti dan menanamnya di dalam. Engine ini
+  menerima konteks bacaan sebagai input.</p>
+</section>
+
+<section id="why">
+  <h2>Mengapa ini penting</h2>
+  <p>Ambil contoh akhir ayat. Kalau qari melanjutkan bacaan, harakat terakhir pada kata terakhir
+  diucapkan dan teksnya mengalir ke ayat berikutnya: idgham bisa terjadi di sambungannya, dan huruf
+  mad di akhir kata sebelum hamzah di ayat berikutnya menjadi mad munfasil. Kalau qari berhenti,
+  huruf terakhir kehilangan harakatnya, dan hukum yang lain muncul tepat di posisi itu: mad ‘aridh
+  lissukun pada huruf mad sebelumnya, mad lin pada huruf lin sebelumnya, qalqalah kubra pada huruf
+  qalqalah terakhir, mad pengganti (‘iwadh) untuk tanwin fathah, serta pilihan berhenti yang
+  diriwayatkan, yaitu raum dan isymam, pada harakat yang hilang. Satu teks, dua anotasi yang berbeda
+  dan sama-sama benar. Alat yang memberi satu jawaban tanpa bertanya berarti sudah memilihkan untuk
+  Anda, diam-diam.</p>
+</section>
+
+<section id="modes">
+  <h2>Mode yang tersedia</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>opsi</th><th>arti</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>default; teks mengalir ke bacaan berikutnya, tanpa berhenti di akhirnya</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>waqaf di akhir teks: hukum berhenti berlaku pada kata terakhir</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>gabungan kedua mode; anotasi yang hanya ada di satu mode membawa <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>berhenti setelah kata ke-n dan lanjut dari kata ke-n+1: hukum berhenti pada kata ke-n, hukum memulai pada kata berikutnya</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>awal teks dianggap sebagai awal bacaan: hamzah washal diucapkan dengan harakat awal hasil derivasi, dan huruf ganda yang terbawa dari idgham lintas ayat dihilangkan</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Apa yang berubah ketika berhenti</h2>
+  <ul>
+    <li><b>mad ‘aridh lissukun</b>: huruf mad sebelum huruf terakhir pada kata tempat berhenti;
+      dua, empat, atau enam harakat ketika berhenti.</li>
+    <li><b>mad lin</b>: wau atau ya mati setelah fathah, sebelum sukun karena berhenti; dengan tiga
+      pilihan panjang yang sama.</li>
+    <li><b>qalqalah kubra</b>: huruf qalqalah di akhir bacaan.</li>
+    <li><b>mad ‘iwadh</b>: tanwin fathah diganti dengan alif dua harakat.</li>
+    <li><b>raum dan isymam</b>: pilihan cara berhenti yang diriwayatkan pada dhammah atau kasrah
+      yang hilang, dikeluarkan sebagai pilihan, bukan kewajiban.</li>
+    <li><b>ta terbuka</b>: kalau ta ta’nits ditulis terbuka dalam rasm, bunyi ta tetap ada ketika
+      berhenti; engine mencatatnya pada mode berhenti.</li>
+    <li>dan sebaliknya, idgham di sambungan ayat, mad munfasil ke ayat berikutnya, dan hukum lintas
+      batas lainnya hanya ada ketika bacaan dilanjutkan.</li>
+  </ul>
+  <p>Kalau dua sebab mad bertemu ketika berhenti (misalnya mad ‘aridh dengan mad muttasil yang sudah
+  ada), aturan prioritas aqwal maddain berlaku: sebab yang lebih kuat yang menentukan.</p>
+</section>
+
+<section id="marks">
+  <h2>Tanda waqaf yang tercetak</h2>
+  <p>Tanda waqaf dalam mushaf adalah petunjuk yang dicetak untuk pembaca: di mana harus berhenti, di
+  mana berhenti lebih baik, boleh, atau tidak disukai, dan di mana ada saktah yang diriwayatkan.
+  Tanda ini tidak bisa disimpulkan dari tulisan dan tidak diperlakukan sebagai hukum; library
+  membawanya sebagai data per ayat lewat <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>tanda</th><th>jenis</th><th>arti</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>harus berhenti</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>berhenti lebih baik (qila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>boleh berhenti (jim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>lanjut lebih baik (shila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>jangan berhenti (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>berhenti di salah satu dari pasangannya, jangan di keduanya</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>jeda tanpa mengambil napas, di tempat yang diriwayatkan</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>tanda sujud</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Empat tempat saktah yang diriwayatkan dalam bacaan Hafs jalur
+  Asy-Syathibiyyah adalah data riwayat (<code>HAFS_SAKT_SITES</code>); saktah mencegah peleburan
+  huruf di tempat itu, dan <code>annotateVerse</code> menerapkannya secara otomatis.</p>
+</section>

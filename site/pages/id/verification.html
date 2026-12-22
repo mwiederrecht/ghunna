@@ -1,0 +1,145 @@
+<!-- title: Verifikasi: metode dan hasil | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Verifikasi</p>
+  <h1>Metode dan hasil.</h1>
+  <p class="lede">Engine derivasi bisa salah dengan cara yang tidak mungkin terjadi pada tabel
+  lookup. Halaman ini menjelaskan persis bagaimana keluaran engine diperiksa, terhadap apa, dan apa
+  hasilnya.</p>
+</section>
+
+<section id="problem">
+  <h2>Apa yang harus dibuktikan</h2>
+  <p>Library ini menyimpulkan anotasi dari huruf dan tanda harakat pada teks. Pertanyaan yang
+  sepatutnya diajukan setiap pemakai adalah apakah derivasi itu sesuai dengan tradisi anotasi tajwid
+  yang sudah diterima: mushaf-mushaf berwarna yang diperiksa dan dicetak di bawah pengawasan para
+  ulama. Untuk menjawabnya, kita perlu catatan independen tentang apa yang dianotasi dalam tradisi
+  itu, cara menyejajarkan kedua catatan span demi span, dan prosedur yang disiplin untuk
+  tempat-tempat yang berbeda.</p>
+  <p>Satu prinsip mengatur semuanya. Encoding teks Utsmani membawa petunjuk pengucapan yang tercetak:
+  mim kecil di tempat iqlab, tanda maddah di atas mad yang harus dipanjangkan, dan huruf-huruf kecil
+  tanpa harakat. Engine dilarang membacanya. Semua itu penanda hasil, dan engine yang membaca
+  penanda hasil tidak menyimpulkan apa-apa; ia hanya menyalin. Petunjuk itu disimpan untuk sisi tes
+  dalam perbandingan, sebagai bagian dari apa yang menurut tradisi seharusnya menjadi hasilnya.
+  Pemisahan inilah yang membuat perbandingannya bermakna dari kedua arah.</p>
+</section>
+
+<section id="materials">
+  <h2>Bahan pembanding</h2>
+  <h3>Dataset 1: cpfair/quran-tajweed</h3>
+  <p>Acuan utama yang bisa dibaca mesin adalah
+  <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0),
+  tabel span tajwid untuk seluruh Al-Qur’an yang menyatakan dirinya berasal dari mushaf tajwid
+  berwarna Dar al-Maarifah. Isinya mencakup kelompok nun mati dan mim mati, ghunnah, qalqalah, hukum
+  lam, hamzah washal, huruf yang tidak dibaca, dan klasifikasi mad. Indeks span-nya terikat pada
+  snapshot teks Tanzil tahun 2017; snapshot Tanzil terbaru yang disertakan library ini sedikit
+  berbeda, jadi sebuah lapisan pemetaan indeks per ayat menjembatani keduanya. Kalau masih ada yang
+  tidak sejajar, itu akan muncul sebagai diff palsu, dan tidak ada satu pun yang muncul.</p>
+  <h3>Dataset 2: edisi tajwid Quran.com</h3>
+  <p>Dataset kedua adalah teks tajwid Quran.com v4 (konvensi anotasi KFGQPC sebagai markup inline).
+  Di beberapa tempat dataset ini lebih kasar: mad muttasil dan mad munfasil digabung menjadi satu
+  kelas panjang wajib, jadi dataset ini netral dalam sebagian perselisihan; di tempat dataset ini
+  memberi keterangan, keterangannya dicatat per titik. Dataset ini diperiksa di setiap titik
+  perbedaan, dan ayat-ayat yang diperselisihkan disimpan di workspace verifikasi privat.</p>
+  <h3>Sumber terakhir: halaman cetak</h3>
+  <p>Kedua dataset mengaku berasal dari konvensi mushaf cetak. Kalau keduanya berbeda dengan engine,
+  atau berbeda satu sama lain, yang diperiksa adalah mushaf tajwid cetakan Dar al-Maarifah itu
+  sendiri: mushaf itu sudah dipindai di archive.org, dan titik-titik yang diperselisihkan dilihat
+  langsung pada gambar halamannya, dengan potongan gambarnya diarsipkan di workspace verifikasi. Ini
+  penting karena dataset adalah hasil digitalisasi, dengan kesalahan digitalisasinya; halaman cetak
+  itulah yang diklaim direkam oleh kedua dataset.</p>
+  <h3>Literatur</h3>
+  <p>Di atas ketiganya ada literatur tajwid yang sudah terbit: kedua syair sumber, kitab-kitab
+  syarahnya, dan rujukan modern yang baku (Al-Mizan fi Ahkam Tajwid Al-Qur’an, Hidayatul Qari,
+  Ghayatul Murid, Syarh Thayyibatin Nasyr, serta literatur fatwa dan pengajaran). Setiap kelompok
+  perbedaan diteliti di sana dua kali, pada 2026-07-11 dan sekali lagi secara terpisah pada
+  2026-07-12. Engine mengikuti kitab; kalau dataset dan kitab berbeda, kitab yang dimenangkan.</p>
+</section>
+
+<section id="procedure">
+  <h2>Prosedur</h2>
+  <p>Sebuah harness diff menjalankan engine pada seluruh 6.236 ayat dan menyejajarkan keluarannya
+  dengan dataset acuan span demi span, dalam dua kerangka bacaan: mode lanjut, dan mode berhenti
+  menurut asumsi berhenti milik oracle itu sendiri. Sebelum sesuatu dihitung sebagai perbedaan,
+  harness mengklasifikasikan dan menyisihkan perbedaan cakupan yang sistematis, yang sama sekali
+  bukan perselisihan tentang hukum:</p>
+  <ul>
+    <li><b>Basmalah di awal.</b> Dataset acuan tidak menganotasi baris basmalah di awal surat;
+      engine menganotasinya. Span ini dikeluarkan dari perbandingan, bukan dihitung sebagai
+      kemenangan.</li>
+    <li><b>Asumsi berhenti di batas ayat.</b> Span yang ada hanya karena kedua pihak mengasumsikan
+      hal yang berbeda di sambungan ayat diklasifikasikan sebagai artefak batas dan dibandingkan
+      secara terpisah dalam masing-masing kerangka.</li>
+    <li><b>Cakupan mad thabi‘i biasa.</b> Acuan hanya menganotasi mad dua harakat biasa dalam
+      keadaan terbatas (alif kecil, shilah); engine menganotasi setiap mad thabi‘i. Perbedaan
+      cakupan seperti ini bukan perbedaan hukum.</li>
+    <li><b>Cakupan fawatihus suwar.</b> Ayat-ayat berisi huruf pembuka melibatkan hukum yang berlaku
+      pada nama huruf, bukan pada huruf yang tertulis; di sana konvensi anotasinya memang berbeda
+      secara struktur (lihat kelompok R-007 di <a href="/id/residue">daftar perbedaan</a>).</li>
+  </ul>
+  <p>Yang tersisa setelah klasifikasi ini adalah perbedaan yang sebenarnya: titik di mana engine dan
+  acuan menetapkan hukum yang berbeda untuk huruf yang sama dengan asumsi yang sama. Setiap titik
+  seperti itu lalu diteliti satu per satu.</p>
+</section>
+
+<section id="results">
+  <h2>Hasil</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>mode lanjut</th><th>mode berhenti</th></tr>
+    <tr><td>kesesuaian pada kategori yang dipetakan</td><td class="mono">99,80%</td><td class="mono">99,82%</td></tr>
+    <tr><td>titik perbedaan, seluruh Al-Qur’an</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>titik yang dijelaskan dan didokumentasikan</td><td class="mono">108 dari 108</td><td class="mono">108 dari 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Ke-108 titik itu terbagi dalam enam kelompok, yang didaftar lengkap di
+  <a href="/id/residue">daftar perbedaan</a>. Temuannya, dengan kata-kata sederhana: di keenam
+  kelompok, literatur yang sudah terbit dan, kalau ada keterangannya, halaman cetak mendukung
+  derivasi engine, bukan anotasi dataset. Tidak ada kelompok yang mengharuskan engine diubah supaya
+  cocok dengan data; satu perbedaan di masa awal (2:72) ternyata adalah cacat pada model huruf engine
+  sendiri, dan didokumentasikan apa adanya.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Akar penyebab sebagian besarnya</h2>
+  <p>Sembilan puluh dari 108 titik berasal dari satu cacat pada dataset acuan, dan cacat itu bukan
+  dugaan; ia terlihat di kode sumber dataset yang dipublikasikan sendiri. cpfair menyertakan
+  decision tree yang dipelajari pengklasifikasinya. Tree untuk mad pertama-tama bercabang pada
+  <code>0_has_maddah</code>, yaitu tanda maddah yang tercetak, lalu membedakan muttasil dari munfasil
+  menurut bentuk tulisan hamzahnya: hamzah yang duduk di atas alif diarahkan ke munfasil, sedangkan
+  hamzah yang berdiri sendiri atau duduk di atas wau, ya, atau garis penyambung diarahkan ke
+  muttasil.</p>
+  <p>Ada dua kesimpulan. Pertama, dataset itu adalah pembaca petunjuk anotasi yang tercetak, bukan
+  derivasi hukum; cabang utamanya memang penanda hasil yang tercetak. Kedua, kriteria tempat duduk
+  hamzah bukanlah hukumnya. Hukumnya bergantung pada apakah huruf mad dan hamzah berada dalam satu
+  kata atau dua kata, dan batas kata pada هَٰٓؤُلَآءِ dan يَٰٓـَٔادَمُ (partikel panggilan dan partikel penunjuk,
+  yang ditulis bersambung) menunjuk ke satu arah, sedangkan tempat duduk hamzahnya menunjuk ke arah
+  lain. Tepat di titik-titik itu, dataset salah mengklasifikasikan ke satu arah, dan pada تَبُوٓأَ, تَنُوٓأُ,
+  dan ٱلسُّوٓأَىٰ, yaitu kata tunggal dengan hamzah di atas alif, dataset salah ke arah sebaliknya.
+  Kriteria yang menghasilkan keluaran benarnya juga menghasilkan kesembilan puluh kesalahannya.
+  Penjelasan lengkapnya, beserta literatur tentang kategori munfasil hukmi, ada di
+  <a href="/id/residue#r-003">kelompok R-003</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Kelas biru yang tidak pernah ada di dataset</h2>
+  <p>Pemeriksaan halaman cetak menghasilkan satu temuan yang mengubah cara melihat beberapa kelompok
+  sekaligus. Cetakan Dar al-Maarifah memakai satu kelas warna, yaitu biru, untuk tafkhim: lam pada
+  nama Allah di tempat tafkhim, huruf-huruf isti‘la, dan sifat ithbaq yang tetap ada pada ṭa yang
+  melebur sebagian dalam بَسَطتَ dan kata-kata sejenisnya. Kedua dataset sama sekali tidak membawa kelas
+  ini. Satu kekosongan itu sekaligus menjelaskan mengapa di dataset tidak ada anotasi lam lafzhul
+  jalalah, tidak ada titik idgham naqish, dan mengapa ٱللَّهُمَّ diperlakukan tidak sama. Engine
+  menyimpulkan seluruh kelompok ini; sejauh yang kami ketahui, library ini adalah implementasi
+  digital pertama untuk hukum tafkhim dan tarqiq, dan beberapa titiknya sudah diperiksa langsung
+  terhadap kelas biru pada cetakan.</p>
+</section>
+
+<section id="limits">
+  <h2>Apa yang dibuktikan verifikasi ini, dan apa yang tidak</h2>
+  <p>Yang dibuktikan: di seluruh Al-Qur’an, dalam kedua kerangka bacaan, derivasi engine sama dengan
+  tradisi anotasi yang diterima di semua tempat ketika keduanya menjawab pertanyaan yang sama,
+  kecuali di 108 titik; dan di titik-titik itu, posisi engine adalah posisi yang didukung literatur
+  yang sudah terbit dan halaman cetak. Verifikasi ini tidak membuktikan kebenaran pada pertanyaan yang
+  tidak dibahas oleh bahan pembanding mana pun, dan tidak menggantikan talaqqi: bacaan yang diterima
+  secara lisan dari guru yang ahli tetap menjadi satu-satunya otoritas dalam cara membaca. Library ini
+  mendokumentasikan hukum; library ini tidak mengesahkan bacaan siapa pun.</p>
+  <p>Pertanyaan teknis dan ilmiah yang masih terbuka dicatat beserta tanda diff yang diperkirakan di
+  <a href="/id/assumptions">asumsi</a>.</p>
+</section>

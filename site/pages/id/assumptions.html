@@ -1,0 +1,47 @@
+<!-- title: Asumsi | nav: assumptions -->
+<section style="padding-bottom: 8px">
+  <p class="label">Asumsi</p>
+  <h1>Kebijakan yang dipilih, dicatat terbuka.</h1>
+  <p class="lede">Setiap pertanyaan terbuka yang dijawab library ini dengan memilih sebuah kebijakan
+  dicatat di sini, beserta tanda diff yang akan menunjukkan kalau kebijakan itu salah.</p>
+  <p>Aturannya: sebuah asumsi baru dihapus kalau sudah terjawab dengan bukti, dan perbedaan yang
+  memang ada di antara para ulama dipindahkan ke <a href="/id/residue">daftar perbedaan</a>, bukan
+  diputuskan diam-diam. Catatan resmi yang terbaru adalah
+  <a href="https://github.com/mwiederrecht/ghunna/blob/main/ASSUMPTIONS.md">ASSUMPTIONS.md</a>
+  di repositori. Ini catatan yang paling menentukan:</p>
+</section>
+
+<section id="entries">
+  <h2>Asumsi yang masih berlaku</h2>
+  <h3>A-001: jalurnya adalah Asy-Syathibiyyah</h3>
+  <p>Mad muttasil dan munfasil empat harakat, dan parameter Asy-Syathibiyyah lainnya. Kalau mushaf
+  acuan mengikuti konvensi jalur yang lain, itu akan muncul sebagai perbedaan panjang mad yang
+  sistematis; tidak ada yang teramati.</p>
+  <h3>A-002: teks acuannya adalah Tanzil Uthmani, snapshot terbaru</h3>
+  <p>Indeks dataset acuan terikat pada snapshot Tanzil tahun 2017 yang sedikit berbeda dari yang
+  terbaru; sebuah lapisan pemetaan indeks per ayat menjembatani keduanya. Kesalahan pemetaan akan
+  muncul sebagai diff palsu dengan indeks yang bergeser, sehingga bisa dibedakan dari kesalahan
+  hukum.</p>
+  <h3>A-004: penerbitan paket menunggu persetujuan pemiliknya</h3>
+  <p>Penerbitan ke npm memerlukan kredensial dan peninjauan dari pembuatnya; library ini tidak
+  menerbitkan dirinya sendiri.</p>
+  <h3>A-006: saktah adalah data riwayat</h3>
+  <p>Empat tempat saktah Hafs dibawa sebagai data yang diriwayatkan dan diterapkan oleh
+  <code>annotateVerse</code>; tempatnya tidak bisa disimpulkan dari tulisan, dan kami tidak
+  berpura-pura menyimpulkannya.</p>
+  <h3>Titik yang diberi tanda, bukan dipilih diam-diam</h3>
+  <p>Kalau riwayatnya mencatat dua cara yang sama-sama boleh (‘ain pada huruf pembuka surat dengan
+  empat atau enam harakat; ra pada فِرْقٍ, berhenti pada مِصْرَ, dan tempat khilaf lain yang serupa),
+  anotasinya dikeluarkan dengan <code>confidence: "flagged"</code> dan kedua caranya dicatat di
+  metadata.</p>
+</section>
+
+<section id="resolved">
+  <h2>Catatan yang sudah selesai</h2>
+  <p>Sebuah catatan hanya ditutup dengan bukti, dan penutupannya ikut dicatat. Dua contoh:
+  A-008 yang dulu (kebijakan untuk mad sebelum hamzah mati) menjadi tidak perlu ketika cacat model
+  huruf di 2:72 ditemukan dan diperbaiki
+  (<a href="/id/residue#r-006">R-006</a>); dan soal cakupan basmalah di awal surat ditutup sebagai
+  klasifikasi harness, bukan perbedaan hukum, seperti dijelaskan di
+  <a href="/id/verification">metodenya</a>.</p>
+</section>

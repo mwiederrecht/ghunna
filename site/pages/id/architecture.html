@@ -1,0 +1,93 @@
+<!-- title: Arsitektur | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Arsitektur</p>
+  <h1>Bagaimana engine ini dibangun.</h1>
+  <p class="lede">Sekitar 2.100 baris TypeScript dalam tiga lapisan: model huruf, interpreter
+  hukum, dan data hukum yang deklaratif dengan rujukannya. Tanpa dependensi runtime.</p>
+</section>
+
+<section id="principles">
+  <h2>Prinsip desain</h2>
+  <ul>
+    <li><b>Simpulkan hanya dari huruf dan tanda harakat.</b> Petunjuk pengucapan yang tercetak
+      dalam encoding Utsmani (mim kecil, maddah, huruf kecil tanpa harakat sebagai penanda hasil)
+      tidak pernah dibaca engine. Semuanya disimpan untuk verifikasi.</li>
+    <li><b>Hukum sebagai data, engine sebagai interpreter.</b> Nama, rujukan, dan template
+      derivasi setiap hukum ada dalam tabel deklaratif (<code>RULE_META</code>); engine menerapkan
+      syarat-syaratnya. Spesifikasi yang ditujukan untuk para ahli
+      (<code>docs/SPEC.md</code>) dijaga tetap sesuai dengan engine lewat tes.</li>
+    <li><b>Yang tidak bisa disimpulkan adalah data, dan diberi label sebagai data.</b> Empat
+      tempat saktah Hafs yang diriwayatkan adalah data riwayat; tanda waqaf cetak adalah data
+      mushaf; pilihan berhenti berdasarkan makna adalah pendapat yang diriwayatkan. Semua ini tidak
+      bisa disimpulkan dari tulisan, jadi library membawanya sebagai data yang jelas, bukan
+      berpura-pura menyimpulkannya.</li>
+    <li><b>Gagal dengan jelas.</b> Codepoint yang tidak dikenal, tanda tanpa huruf, dan input
+      kosong akan melempar error. Kalau sumber meriwayatkan dua bacaan yang sama-sama boleh,
+      anotasinya dikeluarkan dengan <code>confidence: "flagged"</code>, bukan memilih salah satu
+      diam-diam.</li>
+    <li><b>Riwayat adalah parameter.</b> Hafs jalur Asy-Syathibiyyah adalah kumpulan parameter
+      default, bukan asumsi yang di-hard-code. Arsitekturnya memisahkan ushul (parameter hukum)
+      dari farsy (bacaan khusus pada kata tertentu), supaya riwayat lain bisa ditambahkan sebagai
+      kumpulan parameter.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Lapisan 1: model huruf</h2>
+  <p>Tokenizer mengubah string ayat menjadi kata dan huruf, sambil menyelesaikan soal-soal encoding
+  yang menentukan apakah hukum setelahnya bisa benar:</p>
+  <ul>
+    <li>tempat duduk hamzah: hamzah yang ditulis di atas alif, wau, ya, garis penyambung, atau
+      alif kecil adalah satu huruf, yaitu hamzah, dan tempat duduknya bukan huruf tersendiri;</li>
+    <li>alif kecil (alif khanjariyyah) dan huruf shilah kecil sebagai huruf mad bagi huruf
+      sebelumnya;</li>
+    <li>tasydid sebagai huruf ganda, termasuk huruf ganda yang muncul karena idgham di batas kata
+      dan batas ayat;</li>
+    <li>tanwin sebagai nun mati untuk keperluan hukum, yang menempel pada harakat terakhir;</li>
+    <li>urutan combining mark dipertahankan persis seperti yang ditulis Tanzil, dan itulah sebabnya
+      input tidak boleh dinormalisasi dengan NFC.</li>
+  </ul>
+  <p>Satu cacat yang ditemukan selama verifikasi berada di lapisan ini (hamzah di atas alif kecil
+  terbaca sebagai huruf mad, <a href="/id/residue#r-006">R-006</a>). Kesalahan seperti itu
+  bersembunyi di model huruf, bukan di hukumnya. Karena itulah model huruf menjadi lapisan
+  terpisah dengan tesnya sendiri.</p>
+</section>
+
+<section id="engine">
+  <h2>Lapisan 2: interpreter</h2>
+  <p>Engine menelusuri teks yang sudah ditokenisasi dan mengevaluasi syarat setiap kelompok hukum:
+  kelompok nun mati dan mim mati melintasi batas kata, hukum lam beserta bentuk-bentuk sambungan
+  kata sandang “al-”, hukum tafkhim dengan syarat-syarat ra menurut konteksnya, seluruh kelompok
+  mad dengan aturan prioritas aqwal maddain (mad yang lebih kuat) ketika dua sebab berebut satu
+  huruf mad, dan model fawatihus suwar, yaitu huruf-huruf pembuka surat diuraikan menjadi nama yang
+  dibaca, lalu hukum diterapkan di antara nama-nama itu. Konteks bacaan (lanjut, berhenti,
+  berhenti di kata tertentu, mulai baru) masuk sebagai <a href="/id/waqf">parameter yang
+  jelas</a>, dan anotasi yang bergantung pada mode membawa label <code>appliesIn</code> kalau kedua
+  mode diminta.</p>
+</section>
+
+<section id="data">
+  <h2>Lapisan 3: data hukum</h2>
+  <p>Untuk masing-masing dari 41 hukum, <code>RULE_META</code> membawa: nama Arab yang baku,
+  transliterasi, arti dalam bahasa Inggris, template derivasi dalam bahasa Inggris dan Arab,
+  rujukan sumber dengan nomor bait, dan penanda apakah hukum itu bergantung pada waqaf. Transkripsi
+  syair di <code>docs/sources/</code> adalah tujuan rujukannya; <a href="/id/rules">katalog
+  hukum</a> di situs ini dibuat dari tabel tersebut, dan rangkaian tes memastikan spesifikasi,
+  tabel, dan engine tetap sesuai.</p>
+</section>
+
+<section id="numbers">
+  <h2>Ukuran</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>komponen</th><th>baris</th><th>peran</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>interpreter: semua syarat hukum</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>tabel hukum: nama, rujukan, derivasi</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>model huruf</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>tabel codepoint; profil huruf dengan makhraj dan sifat</td></tr>
+    <tr><td>sisanya</td><td class="mono">~300</td><td>API publik, pencarian ayat, tanda waqaf, data riwayat</td></tr>
+    <tr><td>tes</td><td class="mono">692</td><td>117 tes, termasuk kesesuaian spesifikasi dan engine</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Perangkat verifikasinya (harness diff, pemetaan oracle, laporan drift)
+  lebih besar daripada library itu sendiri dan berada di workspace verifikasi privat; library hanya
+  merilis apa yang dijalankan pemakainya.</p>
+</section>
