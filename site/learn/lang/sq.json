@@ -1,0 +1,408 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "th": "th",
+  "dh": "dh",
+  "sh": "sh",
+  "kh": "h",
+  "gh": "g",
+  "j": "xh",
+  "y": "j",
+  "w": "v",
+  "q": "k",
+  "ḥ": "h",
+  "ṣ": "s",
+  "ḍ": "d",
+  "ṭ": "t",
+  "ẓ": "dh",
+  "ʿ": "'",
+  "ʾ": "'",
+  "ā": "aa",
+  "ī": "ii",
+  "ū": "uu",
+  "ē": "ee",
+  "a": "e",
+  "ḥa": "ha",
+  "kha": "ha",
+  "ṣa": "sa",
+  "ḍa": "da",
+  "ṭa": "ta",
+  "ẓa": "dha",
+  "gha": "ga",
+  "qa": "ka",
+  "ʿa": "'a",
+  "ra": "ra",
+  "ray": "rej",
+  "aʿ": "a'",
+  "aʿa": "e'a",
+  "aʿū": "e'uu",
+  "aʿī": "e'ii",
+  "aʿi": "e'i",
+  "aʿu": "e'u",
+  "aṭʿ": "at'",
+  "aṭʿa": "at'a",
+  " ʿ": " ",
+  "-ʿ": "-",
+  " ʾ": " ",
+  "-ʾ": "-",
+  "-ʿa": "-a",
+  " ʿa": " a",
+  "ll": "l-l",
+  "rr": "r-r",
+  "rra": "r-ra",
+  "ny": "n-j",
+  "ghy": "g-j",
+  "sḥ": "s-h",
+  "ṣḥ": "s-h",
+  "ṣh": "s-h",
+  "dḥ": "d-h",
+  "ḍh": "d-h",
+  "tḥ": "t-h",
+  "ṭh": "t-h",
+  "zḥ": "z-h",
+  "zh": "z-h",
+  "sḥa": "s-ha",
+  "ṣḥa": "s-ha",
+  "dḥa": "d-ha",
+  "tḥa": "t-ha",
+  "zḥa": "z-ha"
+ },
+ "mushaf": "sq/",
+ "font": "atkinson",
+ "sources": {
+  "SQELIF": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 24</a>",
+  "SQGUNNE": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 10</a>",
+  "SQIHFA": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 13</a>",
+  "SQLL": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 43</a>",
+  "SQMEDD": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 25-26</a>",
+  "SQRA": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 15-17</a>",
+  "SQSEXHAVEND": "<a href=\"https://www.aig-kreuzlingen.ch/files/mektebi/Bazat_e_texhvidit_Abdurahman_Cetin.pdf\" rel=\"noopener\">Abdurrahman Çetin, përkth. Rejhan Neziri, „Bazat e leximit të Kur'anit – Texhvidi“, Kreuzlingen 2017, f. 51-53</a>",
+  "SQTONE": "<a href=\"https://islammessage.org/sq/article/7844/Texhvidi-i-preferuar-Kuran-p%C3%ABr-t%C3%AB-lexuar\" rel=\"noopener\">Shefqet Krasniqi, „Texhvidi i preferuar Kur'an për të lexuar“, f. 22-23</a>",
+  "SQZGJATIM": "<a href=\"https://islammessage.org/sq/article/7844/Texhvidi-i-preferuar-Kuran-p%C3%ABr-t%C3%AB-lexuar\" rel=\"noopener\">Shefqet Krasniqi, „Texhvidi i preferuar Kur'an për të lexuar“, f. 22-28</a>",
+  "SQHOXHA": "<a href=\"https://fsi-edu.net/wp-content/uploads/2021/11/buletini-7.pdf\" rel=\"noopener\">Safet Hoxha, „Terminologjia në shkencën e kiraeteve dhe nënfushave të saj“, Buletini 7, Fakulteti i Studimeve Islame, Prishtinë 2020, f. 32-34</a>",
+  "SQHOXHAVERSH": "<a href=\"https://fsi-edu.net/wp-content/uploads/2021/11/buletini-7.pdf\" rel=\"noopener\">Safet Hoxha, „Terminologjia në shkencën e kiraeteve dhe nënfushave të saj“, Buletini 7, Fakulteti i Studimeve Islame, Prishtinë 2020, f. 37</a>",
+  "SQTELEGRAM": "<a href=\"https://t.me/s/rregullatetexhuidit\" rel=\"noopener\">Kanali „Rregullat e Texhuidit“</a>"
+ },
+ "poem": {
+  "tuhfah": "Tuhfetul-Etfal",
+  "jazariyyah": "El-Mukaddimetul-Xhezerijje"
+ },
+ "groups": {
+  "ghunnah": "Gunneja",
+  "rules": "Rregullat",
+  "recitations": "Kiraetet",
+  "practice": "Ushtrime",
+  "about": "Rreth faqes"
+ },
+ "pages": {
+  "404": "Faqja nuk u gjet",
+  "home": "Çfarë është gunneja",
+  "how-long": "Sa zgjat gunneja",
+  "heavy-light-ghunnah": "Gunneja e trashë dhe e hollë",
+  "rules": "Të gjitha rregullat",
+  "noon-sakinah": "Nuni sakin dhe tenvini",
+  "izhar": "Idhhari",
+  "idgham": "Idgami",
+  "iqlab": "Iklabi",
+  "ikhfa": "Ihfaja",
+  "meem-sakinah": "Mimi sakin",
+  "qalqalah": "Kalkaleja",
+  "madd": "Meddi (zgjatja)",
+  "madd-hamzah": "Meddi me hemze",
+  "madd-sukoon": "Meddi me sukun",
+  "heavy-light": "Shkronjat e trasha dhe të holla",
+  "ra": "Rregullat e shkronjës ra",
+  "lam": "Rregullat e shkronjës lam",
+  "makharij": "Ku dalin shkronjat",
+  "sifat": "Cilësitë e shkronjave",
+  "idgham-kinds": "Lloje të tjera të idgamit",
+  "waqf": "Ndalja dhe shenjat e saj",
+  "stop-shaddah": "Ndalja mbi teshdid",
+  "hamzat-wasl": "Hemzetul-vasl",
+  "special-words": "Fjalë të veçanta dhe sekteja",
+  "basmalah": "Besmeleja mes sureve",
+  "qiraat": "Dhjetë kiraetet",
+  "prophet": "Si lexonte Pejgamberi ﷺ?",
+  "ahruf": "Shtatë harfet",
+  "hafs-warsh": "Hafsi dhe Vershi",
+  "qiraat-tajweed": "Si ndryshon texhvidi",
+  "scripts": "Pse disa mus'hafe duken ndryshe",
+  "tool": "Cili rregull është ky?",
+  "practice": "Dëgjoni dhe zgjidhni",
+  "charts": "Tabela për t'i printuar",
+  "teachers": "Për mësuesit",
+  "start": "Si të filloni",
+  "obligatory": "A është texhvidi i detyrueshëm?",
+  "about": "Rreth kësaj faqeje",
+  "privacy": "Privatësia"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "sa-zgjat-gunneja",
+  "heavy-light-ghunnah": "gunneja-e-trashe-dhe-e-holle",
+  "rules": "rregullat-e-texhvidit",
+  "noon-sakinah": "nuni-sakin-dhe-tenvini",
+  "izhar": "idhhari",
+  "idgham": "idgami",
+  "iqlab": "iklabi",
+  "ikhfa": "ihfaja",
+  "meem-sakinah": "mimi-sakin",
+  "qalqalah": "kalkaleja",
+  "madd": "meddi",
+  "madd-hamzah": "meddi-me-hemze",
+  "madd-sukoon": "meddi-me-sukun",
+  "heavy-light": "shkronjat-e-trasha-dhe-te-holla",
+  "ra": "rregullat-e-shkronjes-ra",
+  "lam": "rregullat-e-shkronjes-lam",
+  "makharij": "mahrexhet-e-shkronjave",
+  "sifat": "sifatet-e-shkronjave",
+  "idgham-kinds": "llojet-e-idgamit",
+  "waqf": "vakfi-dhe-shenjat-e-ndaljes",
+  "stop-shaddah": "ndalja-mbi-teshdid",
+  "hamzat-wasl": "hemzetul-vasl",
+  "special-words": "fjale-te-vecanta-dhe-sekteja",
+  "basmalah": "besmeleja-mes-sureve",
+  "qiraat": "dhjete-kiraetet",
+  "prophet": "si-lexonte-pejgamberi",
+  "ahruf": "shtate-harfet",
+  "hafs-warsh": "hafsi-dhe-vershi",
+  "qiraat-tajweed": "texhvidi-ne-kiraetet-e-tjera",
+  "scripts": "pse-mushafet-duken-ndryshe",
+  "tool": "cili-rregull-eshte-ky",
+  "practice": "ushtrime",
+  "charts": "tabela-te-texhvidit",
+  "teachers": "per-mesuesit",
+  "start": "si-te-mesoni-texhvidin",
+  "obligatory": "a-eshte-texhvidi-i-detyrueshem",
+  "about": "rreth-nesh",
+  "privacy": "privatesia"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Gunne",
+   "Nun ose mim me teshdid: nxirreni zërin nga hunda dhe mbajeni rreth dy kohë."
+  ],
+  "izhar-halqi": [
+   "Idhhar",
+   "Nun pa zanore (ose tenvin) para shkronjës së fytit {n}: thojeni nunin qartë, pa e mbajtur zërin në hundë."
+  ],
+  "izhar-mutlaq": [
+   "Idhhar brenda një fjale",
+   "Nuni dhe {n} takohen brenda një fjale, prandaj nuk shkrihen: thojeni nunin qartë."
+  ],
+  "idgham-bighunnah": [
+   "Idgam me gunne",
+   "Nuni shkrihet në {n} në fillim të fjalës tjetër dhe gunneja mbahet rreth dy kohë."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idgam pa gunne",
+   "Nuni shkrihet plotësisht në {n}. Nuk mbetet asnjë tingull hundor."
+  ],
+  "iqlab": [
+   "Iklab",
+   "Para ب nuni kthehet në një mim të butë, me gunne që mbahet rreth dy kohë."
+  ],
+  "ikhfa-haqiqi": [
+   "Ihfa",
+   "Para {n} nuni fshihet: gjuha nuk shtyp në vendin e nunit dhe gunneja mbahet rreth dy kohë."
+  ],
+  "ikhfa-shafawi": [
+   "Ihfa e mimit",
+   "Mim me sukun para ب: një mim i butë me gunne që mbahet rreth dy kohë."
+  ],
+  "idgham-shafawi": [
+   "Idgam i mimit",
+   "Mimi me sukun takon një mim tjetër: bëhen një mim i vetëm me gunne të mbajtur."
+  ],
+  "izhar-shafawi": [
+   "Mim i qartë",
+   "Mim me sukun para {n}: mbyllni buzët dhe thojeni qartë, pa e mbajtur gunnen."
+  ],
+  "lam-qamariyyah": [
+   "Shkronjë hënore",
+   "Lami i nyjës „el-“ thuhet qartë para {n}."
+  ],
+  "lam-shamsiyyah": [
+   "Shkronjë diellore",
+   "Lami i nyjës „el-“ shkruhet, por nuk thuhet; në vend të tij dyfishohet {n}."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Lami i trashë në emrin e Allahut",
+   "Zanorja para tij është a ose u, prandaj lami i Emrit lexohet trashë."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Lami i hollë në emrin e Allahut",
+   "Zanorja para tij është i, prandaj lami i Emrit lexohet hollë."
+  ],
+  "tafkhim-istila": [
+   "Shkronjë e trashë",
+   "Një nga shtatë shkronjat që lexohen gjithmonë trashë: pjesa e pasme e gjuhës ngrihet."
+  ],
+  "ra-tafkhim": [
+   "Ra e trashë",
+   "Kjo ra lexohet trashë për shkak të zanores së saj ose të asaj para saj, ose sepse pas saj në të njëjtën fjalë vjen një shkronjë e trashë."
+  ],
+  "ra-tarqiq": [
+   "Ra e hollë",
+   "Kjo ra lexohet hollë për shkak të zanores i, ose të një ja-je para saj kur ndaleni."
+  ],
+  "ra-takrir": [
+   "Ra e dyfishuar",
+   "Mos e dridhni si rr: një prekje e vetme e fortë e gjuhës."
+  ],
+  "bayan-dad-zha": [
+   "Dad pranë dha",
+   "Takohen dy shkronja të afërta: thojeni secilën qartë."
+  ],
+  "rawm": [
+   "Revm (sipas dëshirës kur ndaleni)",
+   "Kur ndaleni, mund të lini të dëgjohet lehtë një pjesë e zanores së fundit."
+  ],
+  "ishmam": [
+   "Ishmam (sipas dëshirës kur ndaleni)",
+   "Kur ndaleni mbi zanoren u, mund t'i rrumbullakosni buzët pa zë."
+  ],
+  "waqf-ta-maftuha": [
+   "Ndalje me t",
+   "Kjo mbaresë shkruhet me ta të hapur, prandaj kur ndaleni këtu mbetet tingulli t."
+  ],
+  "idgham-mithlayn": [
+   "Dy shkronja të njëjta",
+   "E para ka sukun, prandaj të dyja bëhen një shkronjë e dyfishuar."
+  ],
+  "idgham-mutajanisayn": [
+   "Dy shkronja nga i njëjti vend",
+   "E para shkrihet në {n}, që del nga i njëjti vend."
+  ],
+  "idgham-mutaqaribayn": [
+   "Dy shkronja të afërta",
+   "E para shkrihet në {n}, që del nga një vend i afërt."
+  ],
+  "qalqalah-sughra": [
+   "Kalkale",
+   "Një shkronjë nga قطب جد me sukun: lëreni të kërcejë lehtë."
+  ],
+  "qalqalah-kubra": [
+   "Kalkale e fortë",
+   "Ndaleni mbi një shkronjë nga قطب جد: kërcimi është më i fortë."
+  ],
+  "madd-tabii": [
+   "Medd i natyrshëm",
+   "Zanore e gjatë pa asgjë pas saj që ta zgjasë: dy kohë."
+  ],
+  "madd-badal": [
+   "Medd bedel",
+   "Hemzeja vjen para zanores së gjatë: dy kohë te Hafsi."
+  ],
+  "madd-muttasil": [
+   "Medd muttasil (i ngjitur)",
+   "Pas zanores së gjatë vjen hemze në të njëjtën fjalë: katër ose pesë kohë."
+  ],
+  "madd-munfasil": [
+   "Medd munfasil (i ndarë)",
+   "Zanorja e gjatë mbyll një fjalë dhe tjetra fillon me hemze: katër ose pesë kohë."
+  ],
+  "madd-arid-lissukun": [
+   "Medd sepse u ndalët",
+   "Ndalja vendos sukun pas zanores së gjatë: dy, katër ose gjashtë kohë."
+  ],
+  "madd-lin": [
+   "Medd lin (i butë)",
+   "Ndaleni pas një vavi ose ja-je të butë: dy, katër ose gjashtë kohë."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Medd lazim (i domosdoshëm)",
+   "Pas zanores së gjatë vjen shkronjë e dyfishuar në të njëjtën fjalë: gjashtë kohë."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Medd lazim (i domosdoshëm)",
+   "Pas zanores së gjatë vjen shkronjë me sukun të përhershëm: gjashtë kohë."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Medd lazim në një shkronjë hyrëse",
+   "Emri i shkronjës zgjatet gjashtë kohë dhe shkrihet në shkronjën tjetër."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Medd lazim në një shkronjë hyrëse",
+   "Emri i shkronjës zgjatet gjashtë kohë."
+  ],
+  "madd-iwad": [
+   "Ndalje mbi -en",
+   "Kur ndaleni, mbaresa -en bëhet a e gjatë prej dy kohësh (jo mbi ta të rrumbullakët)."
+  ],
+  "hamzat-wasl": [
+   "Elifi lidhës",
+   "Shkruhet, por nuk thuhet kur e lidhni me fjalën para saj."
+  ],
+  "silent": [
+   "Shkronjë e heshtur",
+   "Shkruhet, por nuk thuhet."
+  ],
+  "sakt": [
+   "Sekte",
+   "Ndaleni për një çast pa marrë frymë, pastaj vazhdoni."
+  ]
+ },
+ "reciters": {
+  "6": "Mahmud Halil el-Husari",
+  "13": "Sa'd el-Gamidi",
+  "7": "Mishari Rashid el-Afasi",
+  "9008": "Mahir el-Muajkili",
+  "1": "Abdul-Basit (muxhevved, ngadalë)",
+  "9002": "Muhamed el-Luhajdan",
+  "warsh": "el-Husari (Vershi)",
+  "qalun": "el-Husari (Kaluni)",
+  "duri": "el-Husari (Duri)"
+ },
+ "name": "Shqip",
+ "checked": false,
+ "count": {
+  "one": "{n} kohë",
+  "other": "{n} kohë"
+ },
+ "ui": {
+  "play": "Luaj",
+  "slow": "Më ngadalë",
+  "loop": "Përsërit",
+  "soon": "Po shkruhet",
+  "share": "Dërgojeni këtë faqe një klase",
+  "copied": "Lidhja u kopjua. Ngjiteni në mesazhin për klasën.",
+  "print": "Printo këtë faqe",
+  "sheet": "Printo këtë tabelë",
+  "ayah": "I gjithë ajeti",
+  "change": "(shtypni për të ndërruar lexuesin)",
+  "line": "vargu",
+  "fullPoem": "poema e plotë",
+  "read": "lexojeni",
+  "source": "Burimi",
+  "onPage": "Në këtë faqe",
+  "home": "Gunne",
+  "next": "Mësoni më tej",
+  "sources": "Nga vjen kjo",
+  "skip": "Kalo te përmbajtja",
+  "menu": "Menyja kryesore",
+  "dev": "Për programuesit",
+  "devLong": "Për programuesit: libraria ghunna",
+  "crumb": "Ju jeni këtu",
+  "footer": "Faqja",
+  "teacher": "Texhvidi mësohet me vesh nga një mësues. Përdorini këto faqe për të kuptuar dhe për t'u ushtruar, dhe lexojini një mësuesi që t'ju dëgjojë.",
+  "credit": "Teksti i Kur'anit: Tanzil. Leximet transmetohen nga quranicaudio.com dhe mp3quran.net. Rregullat janë për Hafsin nga Asimi, sipas rrugës së Shatibijjes, përveç kur faqja thotë ndryshe.",
+  "dg": {
+   "nose": "hunda",
+   "mouth": "goja",
+   "tongue": "gjuha",
+   "palate": "qiellza e butë",
+   "lips": "buzët"
+  },
+  "player": {
+   "play": "Luaj",
+   "stop": "Ndalo",
+   "fail": "Ky regjistrim nuk u hap. Provoni një lexues tjetër.",
+   "from": "Leximi nga",
+   "now": "Lexuesi:"
+  }
+ }
+}
