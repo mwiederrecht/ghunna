@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Сура <select name="surah"></select></label><label>Аят <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Я останавливаюсь в конце аята</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Слушать аят</span></button><button type="button" data-prev>Предыдущий аят</button><button type="button" data-next>Следующий аят</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Все правила в этом аяте</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"Не загрузилось. Проверьте соединение и попробуйте ещё раз.","word":"Правила в слове","all":"Все правила в этом аяте. Нажмите на слово, чтобы увидеть только его правила.","none":"Особого правила здесь нет: произносите каждую букву так, как она написана.","learn":"Изучить это правило","src":"Источник:","tuhfah":"«Тухфат аль-атфаль», бейт","jazariyyah":"«Джазария», бейт","next":"следующей буквой"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
