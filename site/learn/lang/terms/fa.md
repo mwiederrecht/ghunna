@@ -19,6 +19,8 @@ Each row gives the word the pages use and a Persian page, opened on 22 December 
 | qalqalah, lighter and stronger | قلقلهٔ صغری، قلقلهٔ کبری | [fa.wikishia.net, قلقله](https://fa.wikishia.net/view/قلقله) |
 | the five letters of qalqalah | قطب جد | the same page |
 | place of a letter | مخرج، مخارج حروف | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید) |
+| connecting hamzah | همزهٔ وصل | [fa.wikifeqh.ir, همزه وصل](https://fa.wikifeqh.ir/همزه_وصل_(صرف_و_نحو)) |
+| the sound of و, made with the two lips | واو (لبی) | [fa.wikifeqh.ir, حروف شفوی](https://fa.wikifeqh.ir/حروف_شفوی) |
 | qualities of letters | صفات حروف | [fa.wikifeqh.ir, صفات حروف](https://fa.wikifeqh.ir/صفات_حروف) |
 | imalah, rawm, ishmam | اماله، روم، اشمام | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید) |
 | stop signs | علامت‌های وقف | [fa.wikifeqh.ir, رموز متاخرین](https://fa.wikifeqh.ir/رموز_متاخرین), [رموز سجاوندی](https://fa.wikifeqh.ir/رموز_سجاوندی) |
@@ -27,7 +29,8 @@ Each row gives the word the pages use and a Persian page, opened on 22 December 
 ## Choices
 
 - The vowels are فتحه، کسره، ضمه. The start page also gives زبر، زیر، پیش once.
-- A count is حرکت. Some teachers count in الف, and books do not all give an alif the same length. The page on how long to hold the ghunna says so.
+- A count is حرکت. Some teachers count in الف ([fa.wikifeqh.ir, مقادیر مد](https://fa.wikifeqh.ir/مقادیر_مد)). The page on how long to hold the ghunna says so and tells the reader to ask the teacher how many counts an alif is.
 - درشت and نازک are the everyday words. تفخیم and ترقیق are given beside them.
+- The place where the tongue touches for a letter is called its مخرج, as in [fa.wikifeqh.ir, احکام حروف](https://fa.wikifeqh.ir/احکام_حروف): in ikhfa the tongue does not meet the مخرج of the noon.
 - The spelling is اخفاء on its own and اخفای before another word (اخفای شفوی).
 - The stop signs are those of the Madinah mushaf, as on the English page. Many older prints use the signs of al-Sajawandi.

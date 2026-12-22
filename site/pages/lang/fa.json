@@ -2,7 +2,7 @@
  "name": "فارسی",
  "dir": "rtl",
  "locale": "fa_IR",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "فهرست احکام",
   "Every rule, with its line.": "همهٔ احکام، هر کدام با بیت خود.",
@@ -38,8 +38,8 @@
   "The full entry: <code>ghunna</code>": "ورودی کامل: <code>ghunna</code>",
   "Includes the bundled Qurʾān text (Tanzil Uthmani, carried intact). Adds <code>annotateVerse</code> and <code>getVerseText</code> on top of everything in the core entry.": "همراه با متن قرآن (Tanzil Uthmani، بدون تغییر). <code>annotateVerse</code> و <code>getVerseText</code> را به همهٔ آنچه در ورودی هسته هست می‌افزاید.",
   "The corpus-free entry: <code>ghunna/core</code>": "ورودی بدون متن: <code>ghunna/core</code>",
-  "The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.": "موتور، بخش‌بند، جدول احکام، کارت حروف و پارامترهای روایت، بدون متن همراه. <code>annotate(text)</code> را با متن خودتان به رمزگذاری Tanzil Uthmani به کار ببرید.",
-  "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.": "ghunna، کتابخانهٔ تجوید: موتوری برای استنباط احکام تجوید کلاسیک. متن عثمانی اعراب‌دار می‌گیرد و احکام را برمی‌گرداند، هر بازه با ارجاع به بیتی از تحفة الأطفال یا مقدمهٔ جزریه.",
+  "The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.": "موتور، توکنایزر، جدول احکام، مشخصات حروف و پارامترهای روایت، بدون متن همراه. <code>annotate(text)</code> را با متن خودتان به رمزگذاری Tanzil Uthmani به کار ببرید.",
+  "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.": "ghunna، کتابخانهٔ تجوید: موتوری برای استنباط احکام تجوید کلاسیک. متن قرآن را به رسم عثمانی و با اعراب می‌گیرد و احکام را برمی‌گرداند، هر بازه با ارجاع به بیتی از تحفة الأطفال یا مقدمهٔ جزریه.",
   "Learn tajweed": "آموزش تجوید",
   "The library": "کتابخانه",
   "Overview": "نمای کلی",
@@ -61,6 +61,6 @@
   "The two source poems in full: Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah, the line-numbered citation targets for every rule ghunna emits.": "متن کامل دو منظومهٔ منبع: تحفة الأطفال و مقدمهٔ جزریه، با شمارهٔ بیت‌هایی که هر حکم ghunna به آن ارجاع می‌دهد.",
   "The full ghunna API, reproduced from the shipped TypeScript declaration files so the reference cannot drift from the code.": "API کامل ghunna، برگرفته از فایل‌های تعریف نوع TypeScript که با بسته عرضه می‌شوند، تا مرجع از کد فاصله نگیرد.",
   "the tajweed library": "کتابخانهٔ تجوید",
-  "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): آوای بینی در تجوید که نام کتابخانه از آن است. مجوز MIT. متن قرآن: Tanzil (بی‌تغییر و با ذکر منبع). هر حکم به بیت خود ارجاع می‌دهد."
+  "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): در تجوید، صدایی که در بینی می‌پیچد؛ نام کتابخانه از همین است. مجوز MIT. متن قرآن: Tanzil (بی‌تغییر و با ذکر منبع). هر حکم به بیت خود ارجاع می‌دهد."
  }
 }
