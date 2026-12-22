@@ -31,4 +31,10 @@ for p in ("tuhfah", "jazariyyah"):
             for what, d in (("missing", x - y), ("extra", y - x)):
                 if d: say(f"{p} {n} {f}: {what}", dict(d))
             if "\u2014" in b: say(f"{p} {n} {f}: em dash")
+for f in ("content/%s/tuhfah.html", "content/%s/jazariyyah.html", "content/%s/poems.html", "content/%s/rules.html", "content/%s/teachers.html", "poems/tuhfah.%s.json", "poems/jazariyyah.%s.json"):
+    try: b = open("site/learn/" + f % L, encoding="utf8").read()
+    except FileNotFoundError: say(f % L + ": not written"); continue
+    for t in ("x-l", "x-a", "a", "li", "p", "ul", "ol"): # every tag that is opened is closed by its own name
+        o, c = len(re.findall(rf"<{t}(?=[ >])[^>]*(?<!/)>", b)), b.count(f"</{t}>")
+        if o != c: say(f % L + f": {o} <{t}> but {c} </{t}>")
 print("same shape as English" if not bad else f"{bad} to look at"); sys.exit(bool(bad))
