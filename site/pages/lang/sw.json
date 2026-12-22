@@ -2,7 +2,7 @@
  "name": "Kiswahili",
  "dir": "ltr",
  "locale": "sw_TZ",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Katalogi ya hukumu",
   "Every rule, with its line.": "Kila hukumu, pamoja na ubeti wake.",

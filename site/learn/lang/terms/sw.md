@@ -11,6 +11,8 @@ Every source below was opened and read on 22 December 2026 unless a line says ot
 - **B3** Bongoclass, lesson 19, madd: https://www.bongoclass.com/tajwid-somo-la-19-hukumu-za-madd-na-aina-zake
 - **B4** Bongoclass, lesson 21, madd far'iy: https://www.bongoclass.com/tajwid-somo-la-21-hukumu-za-madd-far-iy
 - **I** Dar al-Ifta (Egypt), Swahili edition, on reciting with tajwid: https://www.dar-alifta.org/sw/fatwa/details/14577/hukumu-ya-tajwidi-kusoma-qurani-vizuri
+- **B5** Bongoclass, rules of mim sakina: https://bongoclass.com/hukumu-za-mim-sakina-na-tanwinkwenye-hukumu-za-tajwid-2443
+- **W** Wikipedia, Swahili Ajami, table of letter names in Swahili written with Arabic letters: https://en.wikipedia.org/wiki/Swahili_Ajami
 
 ## Terms
 
@@ -18,15 +20,15 @@ Every source below was opened and read on 22 December 2026 unless a line says ot
 |---|---|---|
 | tajwid | tajwidi, tajwiyd | I "Tajwidi"; A title; B2 |
 | ghunna, explained as *mvumo* (hum) from the nose | ghunnah, ghuna | A 11E "ni sauti inayotoka katika pua"; I "ghuna"; B1 "ghunnah inayotokea puani" |
-| nun sakina, mim sakina | nuwn saakinah, miym saakinah | A 14 "herufi ya nuwn isiyokuwa na i'raab"; B1 |
+| nun sakina, mim sakina | nuwn saakinah, miym saakinah; nuni, mimu, lamu as Swahili names of the letters (W) | A 14 "herufi ya nuwn isiyokuwa na i'raab"; B1 "nun sakina"; B5 "mym sakina"; I "Nun", "Mim" |
 | tanwini | tanwin, tanwiyn | A 14; B1 |
-| idhhari (kutamka waziwazi) | idhhar, idhwhaar, idhihaar | A 14A "Kudhihirisha"; I "Idhihaar" |
+| idhhari (kutamka waziwazi) | idhhar, idhwhaar, idhihaar | A 14A "Kudhihirisha"; I "Idhihaar"; B1 "idhhar" and, with the Swahili ending, "idhwhaari" |
 | idghamu bighunna, bila ghunna | idgham, idghaam | A 14B "Kuingiza, Kuchanganya"; I "Idghamu"; B2 |
-| iqlabu | iqlab, iqlaab | A 14C "Kugeuza"; B1 |
+| iqlab | iqlaab | A 14C "Kugeuza"; B1 "iqlab". No source read here writes iqlabu, so the pages do not |
 | ikhfaa | | A 14D "Kuficha"; I |
 | ikhfaa, idghamu, idhhari shafawi | ash-shafawiy | A 15A to 15C |
 | qalqala, ndogo and kubwa | qalqalah, sughraa, kubraa | A 17 "Kugonga" |
-| madda (kuvuta sauti) | madd | A 22 "urefushaji au uongezaji wa sauti"; B3 "kuongeza au kurefusha" |
+| madda (kuvuta sauti) | madd | A 22 "urefushaji au uongezaji wa sauti"; B3 "kuongeza au kurefusha"; B5 "Madda" |
 | madda ya asili | twabiy'iy | A 22; B3 |
 | madda muttaswil, munfaswil | muttasil, munfasil | A 22I, 22J; B4 |
 | madda ya kusimama | 'aaridhw lis-sukuwn | A 22L |
@@ -53,8 +55,8 @@ word for hurry, so the pages write *harakah* and the how-long page tells the two
 
 ## Where local books differ from these pages
 
-- Opening letter ʿayn: B4 gives two, four or six. The pages give six or four, six preferred, by way of al-Shatibiyyah.
-- Clear noon: A 14A describes it as having no ghunna. The pages say a trace of hum remains and is not held.
+- Opening letter ʿayn: A 22Q and B4 give two, four or six. The pages give six or four, six preferred, by way of al-Shatibiyyah, and mention the two with a footnote.
+- Clear noon: A 14A and B1 describe it as having no ghunna. The pages say a trace of hum remains and is not held, and the idhhari page mentions the other wording with a footnote.
 - Idgham with ghunna: A 14B, B1 and I call it incomplete for و and ي only. The pages say so and add that some teachers call all four incomplete.
 - Short pauses: A 13H lists four and two optional ones, the second between al-Anfal and al-Tawbah. The pages treat that second one on the basmalah page.
 - Stop signs: A 13I includes a "do not stop" sign. The pages list the signs of the Madinah mushaf and mention this one below the list.
@@ -64,3 +66,4 @@ word for hurry, so the pages write *harakah* and the how-long page tells the two
 
 Long vowels are doubled (aa, ii, uu), as A and B3 do for *aa*, and as B3 does for all three. th, dh, sh, kh and gh already match Swahili spelling.
 A writes the heavy letters with a w (sw, tw, dhw). The dotted letters ḥ ṣ ḍ ṭ ẓ stay here, so that nobody adds a w sound and ص and س, or ط and ت, can be told apart.
+Because ẓ can be read as the z of *zawadi*, the page on heavy and light letters explains the dots. Writing dh for ẓ would make it look the same as ذ.
