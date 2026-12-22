@@ -20,9 +20,10 @@ Sources, all in Pashto, opened on 22 December 2026. Page numbers are the printed
 | ikhfa | اخفا | اخفاء | S 61: پټول; A 23: پټول |
 | meem sakinah | ساکن میم | میم ساکن | S 64, 65; A 27 |
 | doubled letter | مشدد، شد | تشدید | G 21, on مشدد نون and میم |
-| qalqalah | قلقله | | S 51, 52: قطب جد; Q 49: خوزول |
+| qalqalah | قلقله | | S 51, 52: قطب جد; Q 49: خوزول. The light bounce itself is سپک ټکان on every page |
 | heavy, light | ډک، نری | غټ، باریک; تفخیم، ترقیق | G 18: ډک and نرې; S 79 to 81: ډکه، باريکه; W: «د یو توري ډکوالی او باریکوالی» |
 | place of a letter | مخرج، مخرجونه | مخارج | S 33 to 46 |
+| the gums | وریو (always after a preposition on these pages) | وريو، ورېو | Pashto Wikipedia, <https://ps.wikipedia.org/wiki/ويټامن_سي>: «له وريو وينې بهېدل» |
 | qualities of letters | صفتونه | صفات | S 47 to 52 |
 | natural madd | طبیعي مد | اصلي مد، قصر | S 69: «د يو الف يا دوه حرکتونو په اندازه» |
 | joined, separated madd | متصل مد، منفصل مد | | S 73, 74; Q 36, 37 |
@@ -30,16 +31,18 @@ Sources, all in Pashto, opened on 22 December 2026. Page numbers are the printed
 | soft madd, necessary madd | لین مد، لازم مد | | S 76, 77; Q 36, 37 |
 | joining hamzah | د وصل همزه | وصلي همزه | S 83; A 41: د وصل همزه |
 | sun and moon letters | شمسي توري، قمري توري | | S 79 to 81 |
-| stopping, the stop signs | وقف، د وقف نښې | درېدل، اودرېدل; رموز | S 92 to 94: «د وقف نښې»; Q 43 |
+| stopping, the stop signs | وقف، د وقف نښې | درېدل، اودرېدل; رموز | S 92 to 94: «د وقف نښې»; Q 42, 43 |
 | short pause without breath | سکته | سکت | S 95: «آواز به بندوي ليکن ساه به نه ماتوي» |
 | recitation, transmission | قرائت، روایت | قراءت | S 106 to 111 |
 
 ## Choices
 
 - حرکت also means a vowel sign in Pashto. On these pages it means only a count of time. The vowel signs are always named: زور، زېر، پېښ. The home page and the page on the length of ghunna say so.
-- Pashto teaching often counts in الف. S 67 makes one الف equal to two counts. Q 50 gives ghunna the length of one الف. The pages say this, with a footnote.
-- Q 36 and 37 give the joined and the separated madd two, three or four الف. The madd page says so and keeps to the way of al-Shatibiyyah.
+- Pashto teaching often counts in الف. S 67 (for ghunna) and S 69 (for madd) make one الف equal to two counts. Q 50 gives ghunna the length of one الف. The pages say this, with a footnote.
+- Q 36 and 37 give the joined and the separated madd two, three or four الف, and the necessary madd three, four or five. The madd page says so and keeps to the way of al-Shatibiyyah.
 - Many mushafs used by Pashto readers have the signs ط، ز، ص and لا. The waqf page explains them from S 92 to 94, after the signs of the Madinah mushaf.
 - ډک and نری are the everyday words; تفخیم and ترقیق stand beside them. غټ and باریک are given once.
+- Scholars are named as Pashto readers name them, mostly without the Arabic ال: داني، مرصفي، سیوطي، کسائي. ابن الجزري and محمود خلیل الحصري keep it, and so do titles of books.
+- The page on the ruling of tajweed asks its question in the title (فرض، واجب که مستحب) and does not answer it there.
 - To hold a sound is غزول. راکاږئ is given once on the home page, and اودرېدل once on the waqf page.
 - ض، ط، ظ، ذ، ث، ح and ق often sound like other letters in everyday Pashto, so the page on makharij tells the reader to listen to each pair before trying it.

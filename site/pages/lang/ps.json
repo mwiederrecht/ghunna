@@ -2,7 +2,7 @@
  "name": "پښتو",
  "dir": "rtl",
  "locale": "ps_AF",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "د قاعدو فهرست",
   "Every rule, with its line.": "هره قاعده، له خپل بیت سره.",
@@ -29,7 +29,7 @@
   "The two poems, in full.": "دواړه نظمونه، بشپړ.",
   "Every rule the library emits cites one of these two texts, to the line. The transcriptions below are the library's canonical citation targets.": "هره قاعده چې کتابتون یې ورکوي، له دې دوو متنونو یوه ته، تر بیت پورې، حواله لري. لاندې متنونه د کتابتون د حوالو رسمي ځایونه دي.",
   "Hemistichs are separated by ۞. The transcriptions are also shipped in the repository under <code>docs/sources/</code>, and the rule catalog quotes the relevant couplets beside each rule.": "مصرعې په ۞ سره بېلې شوې دي. دا متنونه په ریپو کې هم په <code>docs/sources/</code> کې شته، او د قاعدو فهرست د هرې قاعدې تر څنګ اړوند بیتونه راوړي.",
-  "By Sulaymān al-Jamzūrī (1198 AH). The standard introductory poem on the rules of nūn sākinah and tanwīn, mīm sākinah, ghunnah, the lām rules, adjacent-consonant idghām, and the madd family. Text from Arabic Wikisource (CC BY-SA), fetched 2026-07-11. The line numbers below are the citation targets used throughout the library.": "د سلیمان الجمزوري (۱۱۹۸ هجري) اثر. د ساکن نون او تنوین، ساکن میم، غنې، د لام د قاعدو، د څنګ په څنګ تورو د ادغام او د مد د ډلې په اړه مشهور لومړنی درسي نظم. متن له عربي ویکي سرچینې (CC BY-SA)، په 2026-07-11 اخیستل شوی. لاندې د بیتونو شمېرې هماغه دي چې په ټول کتابتون کې ورته حواله ورکول کېږي.",
+  "By Sulaymān al-Jamzūrī (1198 AH). The standard introductory poem on the rules of nūn sākinah and tanwīn, mīm sākinah, ghunnah, the lām rules, adjacent-consonant idghām, and the madd family. Text from Arabic Wikisource (CC BY-SA), fetched 2026-07-11. The line numbers below are the citation targets used throughout the library.": "د سلیمان جمزوري (۱۱۹۸ هجري) اثر. د ساکن نون او تنوین، ساکن میم، غنې، د لام د قاعدو، د څنګ په څنګ تورو د ادغام او د مد د ډلې په اړه مشهور لومړنی درسي نظم. متن له عربي ویکي سرچینې (CC BY-SA)، په 2026-07-11 اخیستل شوی. لاندې د بیتونو شمېرې هماغه دي چې په ټول کتابتون کې ورته حواله ورکول کېږي.",
   "By Ibn al-Jazarī (d. 833 AH), the central reference poem of tajweed: articulation points and attributes of the letters, tafkhīm and tarqīq, the rāʾ rules, ḍād and ẓāʾ, the kinds of stop, and the rules of the connective hamzah. Text from Arabic Wikisource (CC BY-SA), fetched 2026-07-11.": "د ابن الجزري (وفات ۸۳۳ هجري) اثر، د تجوید مرکزي مرجع نظم: د تورو مخرجونه او صفتونه، تفخیم او ترقیق، د را قاعدې، ضاد او ظا، د وقف ډولونه، او د وصل د همزې قاعدې. متن له عربي ویکي سرچینې (CC BY-SA)، په 2026-07-11 اخیستل شوی.",
   "API reference": "د API مرجع",
   "The interface, verbatim.": "interface، کټ مټ.",
