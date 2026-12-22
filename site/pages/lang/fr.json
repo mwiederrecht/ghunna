@@ -2,7 +2,7 @@
  "name": "Français",
  "dir": "ltr",
  "locale": "fr_FR",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Catalogue des règles",
   "Every rule, with its line.": "Chaque règle, avec son vers.",
@@ -61,6 +61,6 @@
   "The two source poems in full: Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah, the line-numbered citation targets for every rule ghunna emits.": "Les deux poèmes sources en entier : Tuhfat al-Atfal et al-Muqaddima al-Jazariyya, les cibles de citation numérotées de chaque règle qu’émet ghunna.",
   "The full ghunna API, reproduced from the shipped TypeScript declaration files so the reference cannot drift from the code.": "L’API complète de ghunna, reproduite depuis les fichiers de déclaration TypeScript livrés, afin que la référence ne puisse pas s’écarter du code.",
   "the tajweed library": "la bibliothèque de tajwid",
-  "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>) : la nasalisation du tajwid, qui donne son nom à la bibliothèque. Licence MIT. Texte du Coran : Tanzil (repris tel quel, avec attribution). Chaque règle renvoie à son vers."
+  "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>) : le son nasal du tajwid, qui donne son nom à la bibliothèque. Licence MIT. Texte du Coran : Tanzil (repris tel quel, avec attribution). Chaque règle renvoie à son vers."
  }
 }

@@ -7,14 +7,14 @@
 
 <section id="why">
   <h2>Pourquoi c’est important</h2>
-  <p>Prenons la fin d’un verset. Si le récitateur continue, la dernière voyelle du dernier mot se prononce et le texte coule dans le verset suivant : un idgham peut se former à la jonction, et une lettre de madd en fin de mot devant une hamza au verset suivant devient munfasil. Si le récitateur s’arrête, la dernière lettre perd sa voyelle, et un autre ensemble de règles apparaît exactement à cet endroit : le madd ’arid lis-soukoun sur une lettre de madd précédente, le madd lin sur une lettre de lin précédente, la qalqala koubra sur une lettre de qalqala finale, le madd de substitution (’iwad) pour le tanwin fath, et les options d’arrêt transmises, rawm et ichmam, sur la voyelle perdue. Un seul texte, deux annotations correctes et différentes. Un outil qui renvoie une seule réponse sans rien demander a choisi pour vous, en silence.</p>
+  <p>Prenons la fin d’un verset. Si le récitateur continue, la dernière voyelle du dernier mot se prononce et le texte s’enchaîne avec le verset suivant : un idgham peut se former à la jonction, et une lettre de madd en fin de mot devant une hamza au verset suivant devient munfasil. Si le récitateur s’arrête, la dernière lettre perd sa voyelle, et un autre ensemble de règles apparaît exactement à cet endroit : le madd ’arid lis-soukoun sur une lettre de madd précédente, le madd lin sur une lettre de lin précédente, la qalqala koubra sur une lettre de qalqala finale, le madd de substitution (’iwad) pour le tanwin fath, et les options d’arrêt transmises, rawm et ichmam, sur la voyelle perdue. Un seul texte, deux annotations correctes et différentes. Un outil qui renvoie une seule réponse sans rien demander a choisi pour vous, en silence.</p>
 </section>
 
 <section id="modes">
   <h2>Les modes</h2>
   <div class="scroller"><table class="canon">
     <tr><th>option</th><th>sens</th></tr>
-    <tr><td class="mono">mode: "continue"</td><td>par défaut ; le texte coule dans ce qui suit, sans arrêt à la fin</td></tr>
+    <tr><td class="mono">mode: "continue"</td><td>par défaut ; le texte s’enchaîne avec ce qui suit, sans arrêt à la fin</td></tr>
     <tr><td class="mono">mode: "stop"</td><td>waqf à la fin du texte : les règles d’arrêt se déclenchent sur le dernier mot</td></tr>
     <tr><td class="mono">mode: "both"</td><td>l’union des deux exécutions ; les annotations propres à un mode portent <code>appliesIn: "wasl" | "waqf"</code></td></tr>
     <tr><td class="mono">stopAt: n</td><td>s’arrêter après le mot n et reprendre au mot n+1 : règles d’arrêt au mot n, règles de reprise au mot suivant</td></tr>
@@ -33,7 +33,7 @@
     <li><b>le ta ouvert</b> : là où le ta du féminin est écrit ouvert dans le rasm, l’arrêt garde le son du ta ; le moteur le signale à l’arrêt.</li>
     <li>et dans l’autre sens, l’idgham à la jonction, le munfasil vers le verset suivant et les autres règles qui franchissent une limite n’existent qu’en continuant.</li>
   </ul>
-  <p>Quand deux causes de madd se disputent un arrêt (par exemple ’arid contre un muttasil déjà présent), la priorité d’aqwa al-maddayn s’applique : la cause la plus forte l’emporte.</p>
+  <p>Quand deux causes de madd se font concurrence à un arrêt (par exemple ’arid contre un muttasil déjà présent), la priorité d’aqwa al-maddayn s’applique : la cause la plus forte l’emporte.</p>
 </section>
 
 <section id="marks">

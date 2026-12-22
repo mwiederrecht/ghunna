@@ -9,6 +9,9 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **[D]** Institut Al-Dirassa, page on the ghunna in French. https://al-dirassa.com/fr/the-ghunna-with-the-letters-noon-and-meen
 - **[I]** IslamOnline in French, guide to the qiraat. https://islamonline.net/fr/guide-qiraat-coran/
 - **[R]** Kingdom of Morocco, order on the Mohammed VI Prize for memorisation, declamation and tajwid (French text). https://adala.justice.gov.ma/api/uploads/2024/03/19/Prix%20Mohammed%20VI%20de%20m%C3%A9morisation,%20de%20d%C3%A9clamation,%20de%20tajwid-1710847528751.pdf
+- **[D2]** Institut Al-Dirassa, page on the mim sakina in French. https://al-dirassa.com/fr/the-rules-of-the-letter-meem-as-sakeena
+- **[T]** Institut Tabib, guide "Apprendre le tajwid en ligne". https://institut-tabib.com/guides/apprendre-le-tajwid-en-ligne
+- **[Z]** Talamize, "Tajwid pour débutants : les règles de base expliquées simplement". https://www.talamize.com/tajwid-debutant/
 
 ## Terms
 
@@ -20,6 +23,7 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 | temps (haraka, plural harakat) | harakah, mouvement | [D] "la Ghunna dure deux temps"; [S] "de 2 temps ou harakatayn", "1 temps est la flexion ou l'extension d'un doigt" |
 | noun sakina, tanwin | noûn as-sâkina, nûn sâkinah | [D] "lorsque le Noun Sakina ou le Tanwin est suivi de l'une des lettres" |
 | mim sakina | mîm as-sâkina | [D] "certaines règles du Mim Sakina" |
+| ikhfa chafawi, idgham chafawi, izhar chafawi | ikhfa shafawi, dissimulation labiale | [T] "ikhfa' chafawi, idgham et izhar"; [D2] "Idgham Shafawi, Ikhfa Shafawi et Izhar Shafawi"; [S] "La dissimulation labiale" |
 | chadda | shadda, chaddah | [D] "Lorsqu'un Noun porte une chadda, il doit être prononcé avec une Ghunna claire" |
 | soukoun | sukun, soukoûn | [M] "La lettre est : ou bien sakinah (c'est à dire qu'elle porte un soukoun)" |
 | izhar | idh-har, izhâr | [S] "al-izhâr, la clarification"; [M] "prononcer chaque lettre telle qu'elle est" |
@@ -29,7 +33,7 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 | qalqala | qalqalah | [S] "un fort rebond de la lettre lorsqu'elle porte une soukoûn" |
 | madd | allongement, prolongation | [S] "Règles des prolongations", "L'allongement principal" |
 | madd muttasil, munfasil, lazim, lin | mouttasil, mouttaçil, mounfasil, mounfaçil | [M] "Al-maddou l-mouttasil. La hamzah suit la lettre de madd dans le même mot"; "Al-maddou l-mounfasil. La hamzah suit le madd 'asliyy de la fin du mot précédent" |
-| lettre emphatique (tafkhim), lettre fine (tarqiq) | lettre lourde / légère, grave | [S] "les lettres fines (mouraqaqa) et les lettres emphatiques (moufakhama)"; [I] "« r » est amincie (tarqîq)", "« l » est emphatisée (tafkhîm)" |
+| lettre emphatique (tafkhim), lettre fine (tarqiq) | lettre lourde / légère, grave, épaisse | [T] "lettres emphatiques ou fines", "les prononcer épais (tafkhim) ou fins (tarqiq)"; [S] "les lettres fines (mouraqaqa) et les lettres emphatiques (moufakhama)"; [I] "« r » est amincie (tarqîq)", "« l » est emphatisée (tafkhîm)" |
 | lettres solaires, lettres lunaires | | [S] "Les lettres lunaires", "Les lettres solaires" |
 | point d'articulation (makhraj) | point de sortie, point de prononciation | [M] "LES POINTS D'ARTICULATION DES LETTRES" |
 | cavité nasale (khaychoum) | fosses nasales | [S] "Al khaychoûm : la cavité nasale"; [M] "C'est le fond du nez ; il est le point de prononciation de la ghounnah" |
@@ -47,6 +51,8 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **ghunna** in the text, with "ghounna" named in the page title and first lines, because both are written.
 - **emphatique / fin** for heavy and light. "Lourd / léger" is given once, on the page about these letters.
 - **temps** for a count, with "haraka" explained where a count is explained.
+- **chafawi** in the names of the three mim rules, on the pages and in the player alike.
+- **« n » heard in full** for the endings -an, -in, -oun: explained with "Anne" and "bonne", because French readers may take them for the vowels of "an" and "bon".
 - The romanised reading uses French sounds: ch, ou, oû, â, î.
 - "Vous" throughout.
 

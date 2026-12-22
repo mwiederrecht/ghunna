@@ -39,9 +39,9 @@
   <h2>Résultats</h2>
   <div class="scroller"><table class="canon">
     <tr><th></th><th>mode continu</th><th>mode arrêt</th></tr>
-    <tr><td>accord sur les catégories mises en correspondance</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>accord sur les catégories mises en correspondance</td><td class="mono">99,80 %</td><td class="mono">99,82 %</td></tr>
     <tr><td>points de désaccord, tout le Coran</td><td class="mono">108</td><td class="mono">108</td></tr>
-    <tr><td>points expliqués et documentés</td><td class="mono">108 of 108</td><td class="mono">108 of 108</td></tr>
+    <tr><td>points expliqués et documentés</td><td class="mono">108 sur 108</td><td class="mono">108 sur 108</td></tr>
   </table></div>
   <p style="margin-top:1.2em">Les 108 points se répartissent en six groupes, catalogués en entier dans <a href="/fr/residue">le résidu</a>. Le constat, dit simplement : dans les six groupes, la littérature publiée et, là où elle s’exprime, la page imprimée soutiennent la dérivation du moteur contre l’annotation des jeux de données. Aucun groupe n’a exigé que le moteur change pour s’aligner sur les données ; une divergence du début (2:72) s’est révélée être un défaut du modèle des lettres du moteur lui-même, et est documentée comme telle.</p>
 </section>
@@ -49,7 +49,7 @@
 <section id="root-cause">
   <h2>La cause première de la plupart des écarts</h2>
   <p>Quatre-vingt-dix des 108 points se ramènent à un seul défaut du jeu de données de référence, et ce défaut n’est pas déduit ; il est visible dans la source publiée du jeu de données lui-même. cpfair livre les arbres de décision que son classifieur a appris. Les arbres du madd se ramifient d’abord sur <code>0_has_maddah</code>, le signe de madda imprimé, puis distinguent muttasil et munfasil par la forme écrite de la hamza : une hamza portée par un alif mène à munfasil, tandis qu’une hamza isolée ou portée par un waw, un ya ou une tige mène à muttasil.</p>
-  <p>Deux conclusions en découlent. D’abord, le jeu de données décode des indices d’annotation imprimés, il ne dérive pas des règles ; sa première division est littéralement le marqueur de résultat imprimé. Ensuite, le critère du support de la hamza n’est pas la règle. La règle dépend de ceci : la lettre de madd et la hamza appartiennent-elles à un mot ou à deux ? Or la limite de mot dans هَٰٓؤُلَآءِ et يَٰٓـَٔادَمُ (les particules de l’appel et du démonstratif, écrites attachées) indique un sens, tandis que le support de la hamza indique l’autre. À ces endroits précis, le jeu de données se trompe dans une direction, et à تَبُوٓأَ, تَنُوٓأُ et ٱلسُّوٓأَىٰ, des mots uniques dont la hamza est portée par un alif, il se trompe dans la direction opposée. Le même critère qui reproduit ses sorties correctes reproduit les quatre-vingt-dix erreurs. L’argument complet, avec la littérature sur la catégorie du munfasil houkmi, se trouve dans <a href="/fr/residue#r-003">le groupe R-003 du résidu</a>.</p>
+  <p>Deux conclusions en découlent. D’abord, le jeu de données décode des indices d’annotation imprimés, il ne dérive pas des règles ; sa première division est littéralement le marqueur de résultat imprimé. Ensuite, le critère du support de la hamza n’est pas la règle. La règle dépend de ceci : la lettre de madd et la hamza appartiennent-elles à un mot ou à deux ? Or la limite de mot dans هَٰٓؤُلَآءِ et يَٰٓـَٔادَمُ (les particules de l’appel et du démonstratif, écrites attachées) fait pencher d’un côté, tandis que le support de la hamza fait pencher de l’autre. À ces endroits précis, le jeu de données se trompe dans une direction, et à تَبُوٓأَ, تَنُوٓأُ et ٱلسُّوٓأَىٰ, des mots uniques dont la hamza est portée par un alif, il se trompe dans la direction opposée. Le même critère qui reproduit ses sorties correctes reproduit les quatre-vingt-dix erreurs. L’argument complet, avec la littérature sur la catégorie du munfasil houkmi, se trouve dans <a href="/fr/residue#r-003">le groupe R-003 du résidu</a>.</p>
 </section>
 
 <section id="tafkhim">

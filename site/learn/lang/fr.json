@@ -20,7 +20,7 @@
   "ghunnah": "Ghunna",
   "rules": "Les règles",
   "recitations": "Les lectures",
-  "practice": "S'entraîner",
+  "practice": "S’entraîner",
   "about": "À propos"
  },
  "pages": {
@@ -137,15 +137,15 @@
    "Devant {n}, le noun est caché : la langue ne se pose pas, et le son nasal dure environ deux temps."
   ],
   "ikhfa-shafawi": [
-   "Ikhfa du mim",
+   "Ikhfa chafawi",
    "Mim avec soukoun devant ب : un mim léger, avec un son nasal tenu environ deux temps."
   ],
   "idgham-shafawi": [
-   "Idgham du mim",
+   "Idgham chafawi",
    "Mim avec soukoun devant un autre mim : ils n’en font plus qu’un, avec un son nasal tenu."
   ],
   "izhar-shafawi": [
-   "Mim clair",
+   "Izhar chafawi",
    "Mim avec soukoun devant {n} : fermez les lèvres et dites-le clairement, sans tenir le son nasal."
   ],
   "lam-qamariyyah": [
@@ -178,7 +178,7 @@
   ],
   "ra-takrir": [
    "Ra doublé",
-   "Ne le roulez pas : une seule touche ferme de la langue."
+   "Ne le roulez pas : une seule touche ferme du bout de la langue."
   ],
   "bayan-dad-zha": [
    "Dad à côté de zha",
@@ -233,7 +233,7 @@
    "La voyelle longue finit un mot et une hamza commence le suivant : quatre ou cinq temps."
   ],
   "madd-arid-lissukun": [
-   "Madd dû à l’arrêt",
+   "Madd à l’arrêt",
    "L’arrêt met un soukoun après la voyelle longue : deux, quatre ou six temps."
   ],
   "madd-lin": [
@@ -275,7 +275,7 @@
  },
  "reciters": {},
  "name": "Français",
- "checked": false,
+ "checked": true,
  "count": {
   "one": "{n} temps",
   "many": "{n} temps",
