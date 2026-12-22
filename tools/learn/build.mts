@@ -37,6 +37,15 @@ for (const p of ["tuhfah", "jazariyyah"]) {
   }
 }
 
+/** The poems line by line: the compared text (data/poems) and our own words about each line (poems/<poem>.<lang>.json). */
+interface PoemLine { n: number; a: string; b: string; lessons?: string[] }
+const poemText: Record<string, { lines: PoemLine[]; sections: Array<{ from: number; ar: string | null }> }> = {};
+for (const p of ["tuhfah", "jazariyyah"]) if (existsSync(`${SRC}/data/poems/${p}.json`)) {
+  poemText[p] = JSON.parse(readFileSync(`${SRC}/data/poems/${p}.json`, "utf8"));
+  for (const l of poemText[p]!.lines) { poems[p]!.set(l.n, `${l.a} *** ${l.b}`); for (const x of l.lessons ?? []) if (!PAGES.some((q) => q.id === x)) throw new Error(`${p}:${l.n} names an unknown lesson ${x}`); }
+}
+const poemWords = (p: string, lang: Lang): { sections: Record<string, string>; lines: Record<string, { tr?: string; ex: string }> } => JSON.parse(readFileSync(`${SRC}/poems/${p}.${lang}.json`, "utf8"));
+
 // ---------- assets ----------
 mkdirSync(`${OUT}/a`, { recursive: true });
 const hashed = (name: string, body: string | Uint8Array) => {
@@ -81,7 +90,7 @@ function render(lang: Lang, doc: Doc): string {
   const note = (sid: string): string => {
     if (sid.startsWith("?")) { todo.add(`${where} ${sid}`); return ""; } // a source still to be found: fails --strict
     let html: string, m = sid.match(/^(tuhfah|jazariyyah):([\d,-]+)$/);
-    if (m) html = `${P.poem[m[1] as "tuhfah"]}, ${T.line} ${num(m[2]!)} (<a href="${P.names === "en" ? "" : "/ar"}/developers/sources#${m[1]}">${T.fullPoem}</a>)`;
+    if (m) html = `${P.poem[m[1] as "tuhfah"]}, ${T.line} ${num(m[2]!)} (<a href="${poemText[m[1]!] && docs[lang]!.has(m[1]!) ? `${href(lang, m[1]!)}#line-${m[2]!.match(/\d+/)![0]}` : `${P.names === "en" ? "" : "/ar"}/developers/sources#${m[1]}`}">${T.fullPoem}</a>)`;
     else { const own = P.sources?.[sid]; const s = own ? { en: own, ar: own } as { en: string; ar: string; url?: string } : sources[sid]; if (!s) throw new Error(`${where}: unknown source ${sid}`); html = s.url ? `${s[P.names]} <a href="${s.url}" rel="noopener">${T.read}</a>` : s[P.names]; }
     if (!noteIx.has(html)) { notes.push(html); noteIx.set(html, notes.length); }
     const n = noteIx.get(html)!;
@@ -129,6 +138,16 @@ function render(lang: Lang, doc: Doc): string {
     const o = attrs(a), p = o.t as "tuhfah";
     return `<blockquote class="poem" lang="ar" dir="rtl">${o.n!.split(",").map((n) => { const l = poems[p]!.get(Number(n)); if (!l) throw new Error(`${where}: no line ${p}:${n}`); const [x, y] = l.split(/\s*\*\*\*\s*/); return `<p><span>${x}</span> <span>${y ?? ""}</span></p>`; }).join("")}<footer dir="${P.dir}" lang="${lang}">${P.poem[p]}, ${T.line} ${num(o.n!)}</footer></blockquote>`;
   });
+  // a whole poem, line by line; every line links to the lessons that teach it
+  b = b.replace(/<x-poemlines t="(\w+)"\s*\/>/g, (_, p: string) => {
+    const words = poemWords(p, lang), text = poemText[p]; if (!text) throw new Error(`${where}: no compared text of ${p}`);
+    return text.lines.map((l) => {
+      const w = words.lines[l.n]; if (!w?.ex || (lang !== "ar" && !w.tr)) throw new Error(`${where}: line ${p}:${l.n} has no ${w?.ex ? "translation" : "explanation"}`);
+      const sec = text.sections.find((x) => x.from === l.n), go = (l.lessons ?? []).filter((x) => docs[lang]!.has(x));
+      if (sec && !words.sections[l.n]) throw new Error(`${where}: section at ${p}:${l.n} has no heading`);
+      return `${sec ? `<h2 id="part-${l.n}">${words.sections[l.n]}</h2>` : ""}<div class="pl" id="line-${l.n}"><a class="pn" href="#line-${l.n}" aria-label="${T.line} ${num(l.n)}">${num(l.n)}</a><p class="pt" lang="ar" dir="rtl"><span>${l.a}</span> <span>${l.b}</span></p>${w.tr ? `<p class="ptr">${w.tr}</p>` : ""}<p>${w.ex}</p>${go.length ? `<p class="pg">${T.poemLesson} ${go.map((x) => `<a href="${href(lang, x)}">${P.pages[x]}</a>`).join(T.poemSep)}</p>` : ""}</div>`;
+    }).join("\n");
+  });
   b = b.replace(/<x-dg name="(\w+)">([\s\S]*?)<\/x-dg>/g, (_, n: string, cap: string) => `<figure class="dgf">${diagram(n, esc(cap.replace(/<[^>]+>/g, "").trim()), T.dg, rtl)}<figcaption>${cap.trim()}</figcaption></figure>`);
   b = b.replace(/<x-len>([\s\S]*?)<\/x-len>/g, (_, rows: string) => lengths(rows.trim().split("\n").map((l) => { const [n, fam, label, nt] = l.split("|").map((x) => x.trim()); const q = n!.split("-").map(Number); return { n: q.length > 1 ? [q[0]!, q[1]!] : q[0]!, fam: fam!, label: label!, note: nt }; }), P.counts, num));
   b = b.replace(/<x-cards p="([^"]+)"\s*\/>/g, (_, p: string) => `<ul class="cards">${p.split(",").map((x) => { const d = docs[lang]!.get(x.trim()), pg = PAGES.find((q) => q.id === x.trim()); if (!pg) throw new Error(`${where}: card ${x}`); if (!d) missing.add(`${where} -> ${x}`); return d ? `<li><a href="${link(x.trim())}"><b>${P.pages[pg.id]}</b><span>${d.meta.blurb}</span></a></li>` : `<li class="soon"><b>${P.pages[pg.id]}</b><span>${T.soon}</span></li>`; }).join("")}</ul>`);
@@ -143,6 +162,12 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/\s*<x-s id="([^"]+)"\s*\/>/g, (_, s: string) => s.split(/\s*;\s*/).map(note).join(""));
   b = b.replaceAll("{{dev}}", dev).replace(/\{\{href:([\w-]+)\}\}/g, (_, x: string) => link(x));
   const left = b.match(/<x-[a-z]+[^>]*>/); if (left) throw new Error(`${where}: unhandled ${left[0]}`);
+
+  // a lesson shows the poem lines its rule comes from
+  if (T.poemFrom && !["poems", "tuhfah", "jazariyyah"].includes(id)) {
+    const from = Object.keys(poemText).filter((p) => docs[lang]!.has(p)).map((p) => [p, poemText[p]!.lines.filter((l) => l.lessons?.[0] === id)] as const).filter(([, l]) => l.length);
+    if (from.length) b += `\n<h2 id="poem-lines">${T.poemFrom}</h2>\n` + from.map(([p, ls]) => `<blockquote class="poem" lang="ar" dir="rtl">${ls.map((l) => `<p><span>${l.a}</span> <span>${l.b}</span></p>`).join("")}<footer dir="${P.dir}" lang="${lang}"><a href="${href(lang, p)}#line-${ls[0]!.n}">${P.poem[p as "tuhfah"]}, ${T.line} ${num(ls.length > 1 && ls.at(-1)!.n - ls[0]!.n === ls.length - 1 ? `${ls[0]!.n}-${ls.at(-1)!.n}` : ls.map((l) => l.n).join(", "))}</a></footer></blockquote>`).join("\n");
+  }
 
   // headings get ids; the list of them is the page's own contents
   const toc: Array<[string, string]> = [];

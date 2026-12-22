@@ -136,3 +136,5 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 :is(h1,h2,h3):lang(zh){word-break:keep-all;overflow-wrap:anywhere}
 [lang=hi] .tr,[lang=ar-Deva],:is([lang=bn],[lang=ta],[lang=zh],[lang=hi]) :is(i,em):not([lang=ar-Latn]){font-style:normal}
 h1,h2,h3,b,summary,td,th{overflow-wrap:break-word}@media(max-width:560px){[lang=ta] :is(h1){font-size:1.75rem;line-height:1.3}[lang=ta] h2{font-size:1.35rem}}
+/* a poem line by line */
+.pl{border-top:1px solid var(--line);padding:18px 0 14px;display:grid;grid-template-columns:2.4rem minmax(0,1fr);scroll-margin-top:12px}.pl>*{grid-column:2;margin:.25em 0}.pl>.pn{grid-column:1;grid-row:1/9;color:var(--muted);text-decoration:none;font-weight:700;padding-top:.5em}.pl:target{background:var(--leaf)}.pt{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:1.3rem;line-height:2.1;display:flex;flex-wrap:wrap;gap:0 2em}.ptr{font-family:var(--disp);font-weight:500}.pg{color:var(--muted)}

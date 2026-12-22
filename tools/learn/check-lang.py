@@ -36,6 +36,7 @@ ids = [f[:-5] for f in sorted(os.listdir(f"{C}/en")) if f.endswith(".html")]
 for i in ids:
     if only and i != only: continue
     p = f"{C}/{L}/{i}.html"
+    if i in ("poems", "tuhfah", "jazariyyah") and not os.path.exists(p): continue # not in every language yet
     if not os.path.exists(p): print(f"{i}: not written"); bad += 1; continue
     (em, eb), (m, b) = split(read(f"{C}/en/{i}.html")), split(read(p)); e, t = shape(eb), shape(b); out = []
     for k in ("title", "desc", "blurb"):
