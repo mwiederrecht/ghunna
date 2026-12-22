@@ -74,6 +74,24 @@ Rawm and Ishmam stay in Latin letters, as in [O]. A sound rendering of ishmam lo
 
 Every other letter is shown as the Arabic letter with its romanised name (ta, dal, jeem, zay, seen, sheen, sad, dad, zha, fa, qaf, kaf, ba), because no teaching source that was opened gave a full set of Chinese letter names. The ikhfa and qalqalah pages say that these are not pinyin.
 
+## Terms of the two poems
+
+From [O], the page on madd lazim and arid (https://onlinequran.me/zh/tajweed-rules/madd-lazim-arid), opened 23 Dec 2026: lazim kalimi "在词中", harfi "在章首字母中"; muthaqqal "静符被并读（叠音）", mukhaffaf "静符未被并读"; "分写与连写的词" for maqtu and mawsul; "开口 Ta" for the open ta.
+
+- kalimi, harfi: 词里的, 字母里的, with the romanised name
+- muthaqqal, mukhaffaf: 重的, 轻的. Plain descriptions, UNVERIFIED as terms; not 厚 and 薄, which are heavy and light letters
+- maqtu, mawsul: 分写, 连写
+- the open ta: 张开的 ta, the word of the waqf page
+
+Not found in a Chinese teaching source, so plain descriptions, UNVERIFIED as terms, explained where they first appear:
+
+- 小叠读, 大叠读 (idgham saghir, kabir)
+- 原本的, 派生的 (asli, far'i) for the two kinds of madd. [I] has 基本长音 for the first
+- 应当的, 许可的, 必定的 as the three 类别 of madd, from the names 应当长音, 许可长音 and 必定长音 in [I]. They are not judgements on a reader
+- 作为范本的经本 (al-mushaf al-imam)
+- mithlayn, mutaqaribayn, mutajanisayn, nasb, raf‘ and khayshum stay in Latin letters, with a gloss
+- 句 is one line of a poem, both halves
+
 ## Romanised line
 
 Kept, in the site's usual romanisation. [A] offers "音译" to Chinese readers, and [O] writes its terms in Latin letters. The home page says that it is not pinyin.
