@@ -107,6 +107,17 @@ function render(lang: Lang, doc: Doc): string {
   const roman = (t: string) => { const m = P.translit ?? {}, k = Object.keys(m).sort((a, b) => b.length - a.length); return k.length ? t.replace(new RegExp(k.join("|"), "g"), (x) => m[x]!) : t; };
   const err = (e: unknown) => { throw new Error(`${where}: ${(e as Error).message}`); };
 
+  // a whole poem, line by line; every line links to the lessons that teach it
+  b = b.replace(/<x-poemlines t="(\w+)"\s*\/>/g, (_, p: string) => {
+    const words = poemWords(p, lang), text = poemText[p], ar = (t: string) => `<span class="ar" lang="ar" dir="rtl">${t}</span>`; if (!text) throw new Error(`${where}: no compared text of ${p}`);
+    return text.lines.map((l) => {
+      const w = words.lines[l.no]; if (!w?.ex || (lang !== "ar" && !w.tr)) throw new Error(`${where}: line ${p}:${l.no} has no ${w?.ex ? "translation" : "explanation"}`);
+      const sec = text.sections.find((x) => (x.ed_from ?? x.from) === l.no), go = (l.lessons ?? []).filter((x) => docs[lang]!.has(x));
+      if (sec && !words.sections[l.no]) throw new Error(`${where}: section at ${p}:${l.no} has no heading`);
+      const also = [...new Set(l.v.filter((x) => x.ed !== "R" && x.kind === "letters" && x.for && x.reads).map((x) => `${ar(x.reads)} ${T.poemFor} ${ar(x.for)}`))];
+      return `${sec ? `<h2 id="part-${l.no}">${words.sections[l.no]}</h2>` : ""}<div class="pl" id="line-${l.no}"><a class="pn" href="#line-${l.no}" aria-label="${T.line} ${num(l.no)}">${num(l.no)}</a><p class="pt" lang="ar" dir="rtl"><span>${l.a}</span> <span>${l.b}</span></p>${w.tr ? `<p class="ptr">${w.tr}</p>` : ""}<p>${w.ex}</p>${also.length ? `<p class="pg">${T.poemAlso} ${also.join(T.poemSep)}</p>` : ""}${go.length ? `<p class="pg">${T.poemLesson} ${go.map((x) => `<a href="${href(lang, x)}">${P.pages[x]}</a>`).join(T.poemSep)}</p>` : ""}</div>`;
+    }).join("\n");
+  });
   b = b.replace(/<x-ex ([^>]*?)>([\s\S]*?)<\/x-ex>/g, (_, a: string, inner: string) => {
     try {
       const o = attrs(a), r = parseRef(o.v!, o.w), rules = (o.rule ?? "").split(",").filter(Boolean), stop = "stop" in o;
@@ -142,17 +153,6 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/<x-poem ([^>]*?)\/>/g, (_, a: string) => {
     const o = attrs(a), p = o.t as "tuhfah";
     return `<blockquote class="poem" lang="ar" dir="rtl">${o.n!.split(",").map((n) => { const l = poems[p]!.get(Number(n)); if (!l) throw new Error(`${where}: no line ${p}:${n}`); const [x, y] = l.split(/\s*\*\*\*\s*/); return `<p><span>${x}</span> <span>${y ?? ""}</span></p>`; }).join("")}<footer dir="${P.dir}" lang="${lang}">${P.poem[p]}, ${T.line} ${num(lineNo(p, o.n!))}</footer></blockquote>`;
-  });
-  // a whole poem, line by line; every line links to the lessons that teach it
-  b = b.replace(/<x-poemlines t="(\w+)"\s*\/>/g, (_, p: string) => {
-    const words = poemWords(p, lang), text = poemText[p], ar = (t: string) => `<span class="ar" lang="ar" dir="rtl">${t}</span>`; if (!text) throw new Error(`${where}: no compared text of ${p}`);
-    return text.lines.map((l) => {
-      const w = words.lines[l.no]; if (!w?.ex || (lang !== "ar" && !w.tr)) throw new Error(`${where}: line ${p}:${l.no} has no ${w?.ex ? "translation" : "explanation"}`);
-      const sec = text.sections.find((x) => (x.ed_from ?? x.from) === l.no), go = (l.lessons ?? []).filter((x) => docs[lang]!.has(x));
-      if (sec && !words.sections[l.no]) throw new Error(`${where}: section at ${p}:${l.no} has no heading`);
-      const also = [...new Set(l.v.filter((x) => x.ed !== "R" && x.kind === "letters" && x.for && x.reads).map((x) => `${ar(x.reads)} ${T.poemFor} ${ar(x.for)}`))];
-      return `${sec ? `<h2 id="part-${l.no}">${words.sections[l.no]}</h2>` : ""}<div class="pl" id="line-${l.no}"><a class="pn" href="#line-${l.no}" aria-label="${T.line} ${num(l.no)}">${num(l.no)}</a><p class="pt" lang="ar" dir="rtl"><span>${l.a}</span> <span>${l.b}</span></p>${w.tr ? `<p class="ptr">${w.tr}</p>` : ""}<p>${w.ex}</p>${also.length ? `<p class="pg">${T.poemAlso} ${also.join(T.poemSep)}</p>` : ""}${go.length ? `<p class="pg">${T.poemLesson} ${go.map((x) => `<a href="${href(lang, x)}">${P.pages[x]}</a>`).join(T.poemSep)}</p>` : ""}</div>`;
-    }).join("\n");
   });
   b = b.replace(/<x-dg name="(\w+)">([\s\S]*?)<\/x-dg>/g, (_, n: string, cap: string) => `<figure class="dgf">${diagram(n, esc(cap.replace(/<[^>]+>/g, "").trim()), T.dg, rtl)}<figcaption>${cap.trim()}</figcaption></figure>`);
   b = b.replace(/<x-len>([\s\S]*?)<\/x-len>/g, (_, rows: string) => lengths(rows.trim().split("\n").map((l) => { const [n, fam, label, nt] = l.split("|").map((x) => x.trim()); const q = n!.split("-").map(Number); return { n: q.length > 1 ? [q[0]!, q[1]!] : q[0]!, fam: fam!, label: label!, note: nt }; }), P.counts, num));
