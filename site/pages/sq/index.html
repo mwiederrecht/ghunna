@@ -1,0 +1,82 @@
+<!-- title: ghunna, libraria e texhvidit | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Rregullat e texhvidit, të nxjerra nga teksti.</h1>
+  <p class="lede">Një motor që nxjerr rregullat e texhvidit klasik. Hyn teksti uthmanik me
+  zanore, dalin shënimet e rregullave: çdo segment mban shkronjat që e shkaktojnë, nxjerrjen
+  e rregullit në anglisht dhe arabisht, dhe referencën te vargu i poemës nga e ka burimin.</p>
+  <div class="facts">
+    <span><b>41</b> rregulla</span>
+    <span><b>2</b> burime klasike, të cituara deri te vargu</span>
+    <span><b>99,80%</b> përputhje me datasete të pavarura në të gjithë korpusin</span>
+    <span><b>108</b> vende mospërputhjeje, secili i shqyrtuar dhe i dokumentuar</span>
+    <span><b>117</b> teste</span>
+    <span><b>0</b> varësi në kohën e ekzekutimit</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Çfarë kthen një thirrje</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Fusha e mbuluar është rivajeti i Hafsit nga Asimi, sipas tarikut të Shatibijjes. Libraria
+  është TypeScript i pastër, funksionon njësoj në shfletues dhe në Node, dhe shpërndahet si
+  ESM dhe CJS.</p>
+</section>
+
+<section id="derived">
+  <h2>Të nxjerra, jo të kërkuara në tabelë</h2>
+  <p>Burimet dixhitale ekzistuese të texhvidit janë, me sa dimë pa përjashtim, kodime të një
+  mus'hafi tashmë të shënuar: një tabelë e ngrirë segmentesh me ngjyra, e kopjuar nga një
+  faqe e shtypur. Kjo librari bën të kundërtën. Ajo i zbaton rregullat ashtu siç thuhen në dy
+  poemat klasike të mësimit, <a href="/sq/sources">Tuhfetul-Etfal dhe El-Mukaddimetul-Xhezerijje</a>,
+  dhe e nxjerr çdo shënim vetëm nga shkronjat dhe shenjat diakritike të tekstit.</p>
+  <p>Dallimi ka një formë teknike të saktë. Kodimi uthmanik mban ndihma për shqiptimin që janë
+  të shtypura në mus'haf: mimin e vogël te vendet e iklabit, shenjën e meddit mbi meddet e
+  gjata. Motori nuk i lexon kurrë. Ato ruhen për <a href="/sq/verification">verifikimin</a>, ku
+  rezultati i nxjerrë krahasohet me atë që shtyp tradita e mus'hafit. Një motor nxjerrjeje
+  mund të kontrollohet përballë traditës së shtypur; një kopje e traditës së shtypur nuk mund
+  të kontrollohet përballë asgjëje.</p>
+  <p>Nga kjo dalin tri pasoja. Së pari, çdo shënim mund ta shpjegojë veten: rezultati mban
+  nxjerrjen dhe citimin, jo vetëm një klasë ngjyre. Së dyti, konteksti i leximit bëhet
+  parametër dhe jo një supozim i ngurtësuar; shihni <a href="/sq/waqf">modelin e vakfit</a>.
+  Së treti, familje rregullash që datasetet dixhitale nuk i kanë pasur kurrë, si tefhimi dhe
+  terkiku, mund të nxirren si çdo tjetër; shihni <a href="/sq/rules">katalogun e
+  rregullave</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>E verifikuar përballë traditës së shtypur</h2>
+  <p>Rezultati i motorit mbi të 6236 ajetet krahasohet me dy datasete të pavarura dhe, në çdo
+  vend të diskutueshëm, me fotografi të faqeve të vetë mus'hafit të shtypur të texhvidit
+  Dar al-Maarifah. Përputhja në kategoritë e krahasueshme është 99,80% në mënyrën e vazhdimit
+  dhe 99,82% në mënyrën e ndaljes. 108 vendet e mospërputhjes nuk treten në mesatare: secili
+  klasifikohet, studiohet në literaturën e botuar të texhvidit dhe dokumentohet te
+  <a href="/sq/residue">mospërputhjet e mbetura</a>. Në çdo grup provat i japin të drejtë
+  rregullave siç janë shkruar dhe jo dataseteve, dhe 90 nga 108 vijnë nga një defekt i vetëm e
+  i dallueshëm në klasifikuesin e meddit të datasetit të referencës.</p>
+  <p><a href="/sq/verification">Metoda dhe rezultatet e plota.</a></p>
+</section>
+
+<section id="install">
+  <h2>Instalimi</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/sq/start">Hapat e parë →</a></p>
+</section>

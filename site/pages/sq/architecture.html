@@ -1,0 +1,92 @@
+<!-- title: Arkitektura | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Arkitektura</p>
+  <h1>Si është ndërtuar motori.</h1>
+  <p class="lede">Rreth 2100 rreshta TypeScript në tri shtresa: një model shkronjash, një
+  interpretues rregullash dhe të dhëna deklarative rregullash me citime. Pa varësi në kohën
+  e ekzekutimit.</p>
+</section>
+
+<section id="principles">
+  <h2>Parimet e projektimit</h2>
+  <ul>
+    <li><b>Nxjerrje vetëm nga shkronjat dhe shenjat diakritike.</b> Ndihmat e shtypura për
+      shqiptimin në kodimin uthmanik (mimi i vogël, shenja e meddit, shkronjat e vogla pa
+      zanore si tregues rezultati) motori nuk i lexon kurrë. Ato ruhen për verifikimin.</li>
+    <li><b>Rregullat si të dhëna, motori si interpretues.</b> Emrat, citimi dhe shabllonet e
+      nxjerrjes së çdo rregulli ndodhen në një tabelë deklarative (<code>RULE_META</code>);
+      motori zbaton kushtet. Specifikimi për dijetarët (<code>docs/SPEC.md</code>) mbahet në
+      përputhje me motorin nëpërmjet testeve.</li>
+    <li><b>Ajo që nuk mund të nxirret është e dhënë, dhe shënohet si e tillë.</b> Katër vendet
+      e transmetuara të sektes te Hafsi janë të dhëna të rivajetit; shenjat e shtypura të
+      vakfit janë të dhëna të mus'hafit; parapëlqimet e ndaljes sipas kuptimit janë mendim i
+      transmetuar. Asnjëra nuk nxirret nga drejtshkrimi, prandaj libraria i mban si të dhëna
+      të shprehura qartë, në vend që të shtiret se i nxjerr.</li>
+    <li><b>Dështim me zë të lartë.</b> Codepoint-et e panjohura, shenjat pa shkronjë dhe hyrja
+      bosh hedhin gabim. Aty ku burimet transmetojnë dy lexime të pranuara, shënimi del me
+      <code>confidence: "flagged"</code>, në vend që të zgjidhet njëri në heshtje.</li>
+    <li><b>Rivajeti është parametër.</b> Hafsi sipas Shatibijjes është grupi i parazgjedhur i
+      parametrave, jo një supozim i ngurtësuar në kod. Arkitektura i ndan usulin (parametrat e
+      rregullave) dhe fershin (leximet e fjalëve të veçanta), që rivajete të tjera të mund të
+      shtohen si grupe parametrash.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Shtresa 1: modeli i shkronjave</h2>
+  <p>Tokenizuesi e kthen tekstin e ajetit në fjalë dhe shkronja, dhe zgjidh çështjet e kodimit
+  nga të cilat varet nëse një rregull i mëvonshëm mund të dalë i saktë:</p>
+  <ul>
+    <li>mbajtëset e hemzes: hemzeja e shkruar mbi elif, vav, ja, mbi një bosht ose mbi një elif
+      të ngritur është një shkronjë, hemzeja, dhe mbajtësja nuk është shkronjë më vete;</li>
+    <li>elifi i vogël dhe shkronjat e vogla të silas si zanore medd të shkronjës para tyre;</li>
+    <li>teshdidi si dyfishim, përfshirë dyfishimin që krijon idgami nëpër kufijtë e fjalëve dhe
+      të ajeteve;</li>
+    <li>tenvini si nun sakin për qëllimet e rregullave, i mbajtur te zanorja e fundit;</li>
+    <li>renditja e shenjave kombinuese e ruajtur saktësisht siç e shkruan Tanzil, dhe prandaj
+      hyrja nuk duhet normalizuar me NFC.</li>
+  </ul>
+  <p>Një defekt i gjetur gjatë verifikimit ishte në këtë shtresë (një hemze mbi elif të ngritur
+  e lexuar si shkronjë medd, <a href="/sq/residue#r-006">R-006</a>); gabime të tilla fshihen në
+  modelin e shkronjave, jo te rregullat, dhe për këtë ai është shtresë më vete me testet e
+  veta.</p>
+</section>
+
+<section id="engine">
+  <h2>Shtresa 2: interpretuesi</h2>
+  <p>Motori e përshkon tekstin e tokenizuar dhe vlerëson kushtet e çdo familjeje rregullash:
+  familjet e nunit sakin dhe të mimit sakin nëpër kufijtë e fjalëve, rregullat e lamit me
+  format e ngjitjes së nyjës, rregullat e tefhimit me kushtet e tyre të kontekstit për ra-në,
+  tërë familjen e meddit me përparësinë e meddit më të fortë kur dy shkaqe garojnë për një
+  shkronjë medd, dhe modelin e shkronjave hyrëse, ku shkronjat e fillimit të sureve zbërthehen
+  në emrat me të cilët lexohen dhe rregullat zbatohen nëpër ata emra. Konteksti i leximit
+  (vazhdim, ndalje, ndalje te një fjalë, fillim i ri) hyn si
+  <a href="/sq/waqf">parametra të shprehur qartë</a>, dhe shënimet që varen nga mënyra mbajnë
+  etiketën <code>appliesIn</code> kur kërkohen të dyja mënyrat.</p>
+</section>
+
+<section id="data">
+  <h2>Shtresa 3: të dhënat e rregullave</h2>
+  <p><code>RULE_META</code> mban, për secilin nga 41 rregullat: emrin klasik arab,
+  transliterimin, shpjegimin në anglisht, shabllonet e nxjerrjes në anglisht dhe arabisht,
+  citimin e burimit me numrat e vargjeve dhe treguesin e varësisë nga vakfi. Transkriptimet e
+  poemave te <code>docs/sources/</code> janë vendet ku drejtohen citimet; <a
+  href="/sq/rules">katalogu i rregullave</a> në këtë faqe gjenerohet nga kjo tabelë, dhe një
+  grup testesh kujdeset që specifikimi, tabela dhe motori të përputhen.</p>
+</section>
+
+<section id="numbers">
+  <h2>Përmasat</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>pjesa</th><th>rreshta</th><th>roli</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>interpretuesi: të gjitha kushtet e rregullave</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>tabela e rregullave: emra, citime, nxjerrje</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>modeli i shkronjave</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>tabela codepoint-esh; profile shkronjash me mahrexh dhe sifate</td></tr>
+    <tr><td>pjesa tjetër</td><td class="mono">~300</td><td>API publike, kërkimi i ajeteve, shenjat e vakfit, të dhënat e rivajetit</td></tr>
+    <tr><td>testet</td><td class="mono">692</td><td>117 teste, përfshirë përputhjen specifikim-motor</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Pajisja e verifikimit (mjeti i krahasimit, lidhja me referencën,
+  raportet e shmangieve) është më e madhe se vetë libraria dhe ndodhet në hapësirën private të
+  verifikimit; libraria shpërndan vetëm atë që ekzekuton përdoruesi i saj.</p>
+</section>

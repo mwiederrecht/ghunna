@@ -1,0 +1,75 @@
+<!-- title: Modeli i vakfit | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Modeli i vakfit</p>
+  <h1>Ndalja është parametër.</h1>
+  <p class="lede">Disa rregulla ekzistojnë vetëm në ndalje; disa zhduken me të. Prandaj një
+  tabelë e ngrirë shënimesh duhet ta supozojë një mënyrë ndaljeje dhe ta ngurtësojë. Ky motor,
+  përkundrazi, e merr kontekstin e leximit si hyrje.</p>
+</section>
+
+<section id="why">
+  <h2>Pse ka rëndësi</h2>
+  <p>Merrni fundin e një ajeti. Nëse lexuesi vazhdon, zanorja e fundit e fjalës së fundit thuhet
+  dhe teksti rrjedh te ajeti tjetër: mund të formohet idgam nëpër kufi, dhe një shkronjë medd në
+  fund të fjalës para një hemzeje në ajetin tjetër bëhet munfasil. Nëse lexuesi ndalet, shkronja
+  e fundit e humb zanoren, dhe pikërisht në atë vend shfaqet një grup tjetër rregullash: medd
+  arid lis-sukun mbi një shkronjë medd para saj, medd lin mbi një shkronjë lin para saj, kalkale
+  e fortë mbi një shkronjë të fundit të kalkales, meddi zëvendësues (ivad) për tenvinin me
+  fet'ha, dhe mundësitë e transmetuara të ndaljes, revmi dhe ishmami, mbi zanoren e humbur. Një
+  tekst, dy shënime të sakta dhe të ndryshme. Çdo mjet që kthen një përgjigje të vetme pa pyetur
+  ka zgjedhur për ju, në heshtje.</p>
+</section>
+
+<section id="modes">
+  <h2>Mënyrat</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>opsioni</th><th>kuptimi</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>e parazgjedhura; teksti rrjedh te ajo që vjen pas, pa ndalje në fund</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>vakf në fund të tekstit: rregullat e ndaljes zbatohen te fjala e fundit</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>bashkimi i të dy ekzekutimeve; shënimet që i takojnë vetëm njërës mënyrë mbajnë <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>ndalje pas fjalës n dhe rifillim te fjala n+1: rregullat e ndaljes te fjala n, rregullat e rifillimit te fjala tjetër</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>fillimi i tekstit trajtohet si fillim leximi: hemzetul-vasli thuhet me zanoren e nxjerrë të fillimit, dhe hiqet dyfishimi i sjellë nga idgami mes ajeteve</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Çfarë ndryshon në ndalje</h2>
+  <ul>
+    <li><b>medd arid lis-sukun</b>: një shkronjë medd para shkronjës së fundit të fjalës ku
+      ndalet; dy, katër ose gjashtë kohë në ndalje.</li>
+    <li><b>medd lin</b>: një vav ose ja sakin pas fet'hasë, para sukunit të ndaljes; të njëjtat
+      tri gjatësi.</li>
+    <li><b>kalkale e fortë (kubra)</b>: një shkronjë kalkaleje që e mbyll leximin.</li>
+    <li><b>medd ivad</b>: tenvini me fet'ha zëvendësohet me një elif prej dy kohësh.</li>
+    <li><b>revm dhe ishmam</b>: mundësitë e transmetuara mbi një damme ose kesre të humbur, të
+      nxjerra si mundësi dhe jo si detyrime.</li>
+    <li><b>ta e hapur</b>: aty ku ta-ja femërore shkruhet e hapur në resm, ndalja e ruan
+      tingullin t; motori e shënon këtë në ndalje.</li>
+    <li>dhe në drejtimin tjetër, idgami nëpër kufi, munfasili drejt ajetit tjetër dhe rregulla të
+      ngjashme mes ajeteve ekzistojnë vetëm në vazhdim.</li>
+  </ul>
+  <p>Kur dy shkaqe meddi garojnë në ndalje (për shembull aridi kundrejt një muttasili ekzistues),
+  zbatohet përparësia e meddit më të fortë: vendos shkaku më i fortë.</p>
+</section>
+
+<section id="marks">
+  <h2>Shenjat e shtypura të ndaljes</h2>
+  <p>Shenjat e ndaljes në mus'haf janë udhëzime të shtypura për lexuesin: ku ndalja është e
+  domosdoshme, e parapëlqyer, e lejuar ose e papëlqyer, dhe ku transmetohet një pushim pa frymë.
+  Ato nuk nxirren nga drejtshkrimi dhe nuk trajtohen si rregulla; libraria i mban si të dhëna,
+  për çdo ajet, nëpërmjet <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>shenja</th><th>lloji</th><th>kuptimi</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>ndalje e domosdoshme</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>parapëlqehet ndalja (kila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>ndalja lejohet (xhim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>parapëlqehet vazhdimi (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>mos u ndalni (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>ndaluni te njëra nga dyshja, jo te të dyja</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>pushim pa frymë, në vendet e transmetuara</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>shenja e sexhdes</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Katër vendet e transmetuara të sektes te Hafsi sipas Shatibijjes janë
+  të dhëna të rivajetit (<code>HAFS_SAKT_SITES</code>); sekteja e bllokon shkrirjen nëpër të, dhe
+  <code>annotateVerse</code> i zbaton këto vende vetë.</p>
+</section>

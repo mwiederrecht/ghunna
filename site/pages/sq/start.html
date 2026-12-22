@@ -1,0 +1,138 @@
+<!-- title: Hapat e parë | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Hapat e parë</p>
+  <h1>Instaloni, thirrni, lexoni rezultatin.</h1>
+  <p class="lede">Dy pika hyrjeje: paketa e plotë me tekstin e Kur'anit brenda, dhe një
+  bërthamë pa korpus për ata që e japin vetë tekstin.</p>
+</section>
+
+<section id="install">
+  <h2>Instalimi dhe importimi</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Të dyja versionet shpërndahen si ESM dhe CJS, me deklarime të plota tipash. Nuk ka
+  varësi në kohën e ekzekutimit.</p>
+</section>
+
+<section id="verse">
+  <h2>Shënimi i një ajeti</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Çdo shënim ka këtë formë:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Intervalet janë indekse codepoint-esh, jo njësi UTF-16. Para se ta prisni tekstin,
+  përshkojeni me <code>[...text]</code> ose me një metodë të barasvlershme që i njeh
+  codepoint-et.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Si duket një ajet i tërë</h2>
+  <p>Rezultati është një varg teksti dhe një listë e sheshtë segmentesh, jo një dalje shkronjë
+  për shkronjë. Për suren 36 (Ja-Sin), ajeti 52:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Ajeti ka 108 codepoint-e; thirrja kthen 26 shënime. Ja një përzgjedhje, me tekstin që pret
+  secili interval:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>rregulli</th><th>intervali</th><th>teksti i segmentit</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Tri vërejtje. Segmenti e mbulon shkronjën bashkë me shenjat e saj
+  diakritike, dhe kur rregulli përfshin edhe shkronjën pasuese (iklabi, idgami), segmenti i
+  mbulon të dyja. Segmentet mbivendosen lirisht: ra-ja e dyfishuar e ٱلرَّحْمَٰنُ ndodhet
+  njëherësh në tri shënime, në shkrirjen e nyjës, te ra e trashë dhe te dridhja që duhet
+  fshehur. Dhe shkronjat pa asnjë shënim janë thjesht të qarta; motori nxjerr segmente vetëm
+  aty ku vlen një rregull.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Pamja shkronjë për shkronjë</h2>
+  <p>Për të pyetur çfarë vlen për një shkronjë, filtrojini segmentet sipas pozicionit.
+  <code>annotationsAt</code> bën pikërisht këtë:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Pritini intervalet me <code>[...text].slice(start, end)</code>, kurrë me
+  <code>text.slice()</code>: intervalet janë indekse codepoint-esh, dhe prerja sipas UTF-16 e
+  prish çdo tekst me karaktere jashtë rrafshit bazë.</p>
+</section>
+
+<section id="modes">
+  <h2>Konteksti i leximit</h2>
+  <p>Disa rregulla ekzistojnë vetëm në ndalje dhe disa zhduken me të. Prandaj motori e merr
+  kontekstin e leximit si opsion dhe nuk e supozon:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Mënyra e parazgjedhur është vazhdimi te teksti që vjen pas. Semantika e çdo mënyre
+  përcaktohet te <a href="/sq/waqf">modeli i vakfit</a>.</p>
+</section>
+
+<section id="core">
+  <h2>Bërthama pa korpus</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> pranon të njëjtat opsione mënyre dhe, veç tyre,
+  <code>saktAfterWord</code>, pra vendet e transmetuara të sektes, të cilat
+  <code>annotateVerse</code> i zbaton vetë nga të dhënat e rivajetit.</p>
+</section>
+
+<section id="contract">
+  <h2>Kontrata e hyrjes</h2>
+  <ul>
+    <li>Hyrja është arabishte uthmanike me zanore, në kodimin Tanzil Uthmani. Korpusi i
+      përfshirë është pikërisht ai tekst, i mbajtur i paprekur.</li>
+    <li>Renditja e shenjave kombinuese ruhet. Mos e normalizoni hyrjen me NFC; normalizimi i
+      ndërron vendet shenjave dhe shkatërron dallime prej të cilave varet tokenizuesi.</li>
+    <li>Codepoint-et e panjohura, shenjat pa shkronjë bazë dhe hyrja bosh hedhin
+      <code>TokenizeError</code>. Dështimi është qëllimisht i zhurmshëm: ky është Kur'ani, dhe
+      motori nuk hamendëson në heshtje.</li>
+    <li>Aty ku burimet transmetojnë dy lexime të pranuara për një vend, shënimi del me
+      <code>confidence: "flagged"</code>, në vend që të zgjidhet njëri në heshtje.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Përtej shënimeve</h2>
+  <p>Paketa eksporton edhe pjesët përbërëse: <code>tokenize</code> (modeli i shkronjave:
+  shkronja, fjalë, mbajtëse, zanore), <code>RULE_META</code> (tabela e plotë e rregullave me
+  emra, citime dhe të dy shabllonet e nxjerrjes), <code>describeLetter</code> dhe
+  <code>LETTER_PROFILES</code> (mahrexhi dhe sifatet e çdo shkronje, me citim te vargjet e
+  Xhezerijjes), <code>getWaqfMarks</code> (shenjat e shtypura të ndaljes të mus'hafit të
+  Hafsit si të dhëna), dhe <code>HAFS_SHATIBIYYAH</code> (grupi i parametrave të rivajetit, me
+  katër vendet e transmetuara të sektes). Ndërfaqja e plotë është te
+  <a href="/sq/api">referenca e API-së</a>.</p>
+</section>
