@@ -67,3 +67,13 @@ word for hurry, so the pages write *harakah* and the how-long page tells the two
 Long vowels are doubled (aa, ii, uu), as A and B3 do for *aa*, and as B3 does for all three. th, dh, sh, kh and gh already match Swahili spelling.
 A writes the heavy letters with a w (sw, tw, dhw). The dotted letters ḥ ṣ ḍ ṭ ẓ stay here, so that nobody adds a w sound and ص and س, or ط and ت, can be told apart.
 Because ẓ can be read as the z of *zawadi*, the page on heavy and light letters explains the dots. Writing dh for ẓ would make it look the same as ذ.
+
+## Words added for the two poems (23 Dec 2026)
+
+Not found in the sources above, so plain Swahili or the Arabic name:
+
+- **ya asili na ya tawi** (asli, far'i): *far'iy* is the title of B4; *ya tawi*, of the branch, is its plain meaning.
+- **idghamu ndogo, kubwa** (saghir, kabir): the adjectives A uses for qalqala (A 17).
+- **kalimi, harfi, muthaqqal (nzito), mukhaffaf (nyepesi)**: Arabic names, each explained in the line where it appears.
+- **kutenganisha, kuunganisha** for words written apart or together, and **msahafu mkuu** for al-mushaf al-imam.
+- **fat-ha, kasra, dhamma**: always given with the sound *a*, *i* or *u* where they matter.

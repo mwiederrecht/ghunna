@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Utangulizi",
+  "6": "Nun sakina na tanwini",
+  "17": "Nun na mim zenye shadda",
+  "18": "Mim sakina",
+  "24": "Lam ya “al-” na lam ya kitenzi",
+  "30": "Herufi zinazofanana, zinazokaribiana na za mahali pamoja",
+  "35": "Aina za madda",
+  "42": "Vigawanyo vya madda",
+  "48": "Aina za madda ya lazima",
+  "58": "Tamati"
+ },
+ "lines": {
+  "1": {
+   "tr": "Anasema mwenye kutaraji daima rehema ya Mwingi wa kusamehe: Sulayman, yaani al-Jamzuri.",
+   "ex": "Mshairi anakuambia jina lake. Asili ya familia yake ni Jamzur, nchini Misri. Alilimaliza shairi hili mwaka 1198 H, karibu na mwaka 1784 wa Miladia."
+  },
+  "2": {
+   "tr": "Sifa zote ni za Allah. Namwomba amrehemu Muhammad, jamaa zake na kila anayewafuata.",
+   "ex": "Shairi linaanza kama vitabu vingi vya Kiislamu: kwa kumsifu Allah na kumswalia Mtume ﷺ."
+  },
+  "3": {
+   "tr": "Baada ya hayo: shairi hili ni la mwanafunzi mwenye hamu ya kujifunza. Linahusu nun, tanwini na madda.",
+   "ex": "Tanwini ni sauti ya ziada ya <i>n</i> mwishoni mwa neno, inayoandikwa kwa alama mbili ndogo za irabu. Madda ni irabu ndefu unayoivuta. Njiani shairi linafundisha pia mim na lam."
+  },
+  "4": {
+   "tr": "Nimeliita Tuhfatul Atfaal, zawadi ya watoto. Nimeyapokea haya kutoka kwa mwalimu wetu al-Mihi, mwenye sifa njema.",
+   "ex": "Katika maelezo aliyoyaandika mwenyewe, mshairi anasema kwamba “watoto” hapa ni watu ambao bado ni wageni katika elimu hii. Kwa hiyo zawadi hii ni ya watu wazima pia. Mwalimu wake alikuwa Nur al-Din Ali al-Mihi."
+  },
+  "5": {
+   "tr": "Natumaini litawanufaisha wanafunzi. Natumaini pia ujira, kukubaliwa na thawabu.",
+   "ex": "Anatumaini mambo mawili: kwamba wewe utajifunza kutokana na shairi hili, na kwamba Allah atalikubali kutoka kwake."
+  },
+  "6": {
+   "tr": "Nun isiyo na irabu, na tanwini, zina hukumu nne. Basi pokea maelezo yangu.",
+   "ex": "Hizi mbili zinasikika sawa, kwa hiyo hukumu zake ni zile zile. Tazama herufi inayofuata. Ndiyo inayokuambia utumie ipi kati ya hizo nne."
+  },
+  "7": {
+   "tr": "Ya kwanza ni idhhari, kabla ya herufi sita za koo. Zimepangwa kwa utaratibu, basi zijue.",
+   "ex": "Idhhari maana yake ni kuitamka nun waziwazi, bila kuuvuta mvumo juu yake. Herufi hizo sita zinatajwa katika ubeti unaofuata."
+  },
+  "8": {
+   "tr": "Hamza na <x-a>هـ</x-a>, kisha <x-a>ع</x-a> na <x-a>ح</x-a>, zisizo na nukta, kisha <x-a>غ</x-a> na <x-a>خ</x-a>.",
+   "ex": "Mpangilio huu unapanda kooni. <x-a>ء هـ</x-a> zinatokea chini kabisa, <x-a>ع ح</x-a> katikati na <x-a>غ خ</x-a> juu. Mfano ni <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "Ya pili ni idghamu, katika herufi sita. Walimu wa kisomo wamezikusanya katika neno <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "Idghamu maana yake ni kwamba nun inaingia kwenye herufi inayofuata, na unaitamka herufi hiyo kwa shadda. Herufi hizo sita ni <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Lakini ziko aina mbili. Katika aina moja unaingiza pamoja na ghunna, na herufi zake zinajulikana kwa neno <x-a>يَنْمُو</x-a>.",
+   "ex": "Ghunna ni mvumo unaotoka puani. Kwenye <x-a>ي ن م و</x-a>, ingiza nun na uvute mvumo kiasi cha harakah mbili, kama katika <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Isipokuwa zote mbili zikiwa katika neno moja. Hapo usiingize, kama katika <x-a>دُنْيَا</x-a>, kisha <x-a>صِنْوَان</x-a>.",
+   "ex": "Idghamu ya nun hutokea kati ya maneno mawili tu. Nun na <x-a>و</x-a> au <x-a>ي</x-a> zikiwa ndani ya neno moja, tamka nun waziwazi. Qur’ani ina maneno manne ya aina hii: <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/> na <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "Aina ya pili ni idghamu bila ghunna, katika lam na ra. Nayo ra ipe sifa yake ya kutetema.",
+   "ex": "Kabla ya <x-a>ل</x-a> au <x-a>ر</x-a> nun inatoweka, na hakuna mvumo unaobaki, kama katika <x-q v=\"2:5\" w=\"4-5\"/>. Ra ni herufi inayoweza kutetema. Mshairi anaeleza kwamba lazima uufiche mtetemo huu ra inapokuwa na shadda, kwa hiyo ulimi uguse mara moja tu."
+  },
+  "13": {
+   "tr": "Ya tatu ni iqlab kabla ya ba: nun inageuka kuwa mim, pamoja na ghunna na kuficha.",
+   "ex": "Iqlab maana yake ni kugeuza. Imeandikwa nun, lakini unatamka mim laini na kuvuta mvumo kiasi cha harakah mbili, kama katika <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "Ya nne ni ikhfaa, kabla ya herufi zilizobaki. Ni lazima kwa msomaji bora.",
+   "ex": "Ikhfaa maana yake ni kuficha. Ulimi haugusi mahali pa nun, na unabaki mvumo tu. Kwa Kiarabu ubeti huu unacheza na neno moja, <x-a>الفاضل</x-a>: mara ya kwanza lina maana ya “kilichobaki”, na mara ya pili “mtu bora”."
+  },
+  "15": {
+   "tr": "Ni herufi kumi na tano. Alama yake nimeiweka ndani ya maneno ya ubeti unaofuata.",
+   "ex": "Chukua herufi ya kwanza ya kila neno katika ubeti unaofuata. Hizo ndizo herufi kumi na tano za ikhfaa."
+  },
+  "16": {
+   "tr": "Msifu mwenye kustahiki sifa. Ni mkarimu ulioje mtu aliyepanda daraja! Dumu katika wema, zidi katika uchamungu, wala usimpe dhalimu cheo.",
+   "ex": "Herufi za kwanza ni <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Kabla ya kila moja kati ya hizi, ficha nun na uvute mvumo kiasi cha harakah mbili, kama katika <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Zitamke kwa ghunna mim na nun zikiwa na shadda. Kila moja kati yake iite herufi ya ghunna, inayosikika wazi.",
+   "ex": "Shadda ni alama <x-a>ـّ</x-a>, na maana yake ni kwamba herufi inakaziwa kama mbili. Vuta mvumo kiasi cha harakah mbili kila mara, kama katika <x-q v=\"103:2\" w=\"1\"/> na <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Mim isiyo na irabu inaweza kuja kabla ya herufi za alfabeti, lakini si kabla ya alif laini. Mwenye akili analijua hili.",
+   "ex": "Alif laini ni <i>aa</i> ndefu. Herufi iliyo kabla yake daima ina irabu <i>a</i>, kwa hiyo mim isiyo na irabu haiwezi kukaa hapo kamwe."
+  },
+  "19": {
+   "tr": "Hukumu zake ni tatu, kwa mwenye kuzihifadhi vizuri: ikhfaa, idghamu na idhhari, basi.",
+   "ex": "Ni majina yale yale uliyokutana nayo kwenye nun: ficha, ingiza, au tamka waziwazi. Hapa pia herufi inayofuata ndiyo inayoamua."
+  },
+  "20": {
+   "tr": "Ya kwanza ni ikhfaa kabla ya ba. Iite shafawi, kama wanavyoiita wasomaji.",
+   "ex": "Shafawi maana yake ni “ya midomo”, kwa sababu <x-a>ب</x-a> na <x-a>م</x-a> zote zinatokea midomoni. Ifunge midomo kwa wepesi na uvute mvumo kiasi cha harakah mbili, kama katika <x-q v=\"105:4\" w=\"1-2\"/>. Mshairi anasema kwamba kuficha ndiyo njia iliyochaguliwa. Anataja pia mim ya waziwazi na mim iliyoingizwa, na anaziita rai zote hizo mbili kuwa ngeni."
+  },
+  "21": {
+   "tr": "Ya pili ni idghamu kwenye mim nyingine kama yake. Iite idghamu ndogo, ewe kijana.",
+   "ex": "Mim isiyo na irabu ikikutana na mim ya pili, tamka mim moja yenye shadda pamoja na mvumo, kama katika <x-q v=\"2:10\" w=\"2-3\"/>. Maana ya “ndogo” inaelezwa katika ubeti wa 33."
+  },
+  "22": {
+   "tr": "Ya tatu ni idhhari kabla ya herufi zilizobaki. Hii nayo iite shafawi.",
+   "ex": "Kabla ya herufi nyingine 26, funga midomo na utamke mim waziwazi. Usivute mvumo mrefu."
+  },
+  "23": {
+   "tr": "Kabla ya <x-a>و</x-a> na <x-a>ف</x-a>, jihadhari mim isije ikafichika. Mahali pake ni pamoja na ile ya kwanza, na ni karibu na ile ya pili, basi lijue hili.",
+   "ex": "Mim na <x-a>و</x-a> zote zinatokea midomoni, na <x-a>ف</x-a> inatokea karibu yake. Hilo linafanya iwe rahisi kuimeza mim. Itamke waziwazi katika <x-q v=\"1:7\" w=\"7-8\"/> na <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "Lam ya “al-” ina hali mbili kabla ya herufi. Ya kwanza ni idhhari, basi ijue.",
+   "ex": "“Al-” ni kiambishi cha Kiarabu kinachofanya nomino kuwa maalumu. Wakati mwingine unaisikia <x-a>ل</x-a> yake na wakati mwingine huisikii. Hapa idhhari maana yake ni kwamba unaisikia."
+  },
+  "25": {
+   "tr": "Hiyo ni kabla ya herufi kumi na nne. Zipate katika sentensi hii: “Itafute hija yako, na uiogope iliyo tasa.”",
+   "ex": "Herufi zilizo katika alama <x-a>إبغ حجك وخف عقيمه</x-a> ni <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Kabla yake tamka lam waziwazi, kama katika <x-q v=\"1:2\" w=\"1\"/>. Mshairi anasema kwamba hija “tasa” ni ile iliyoharibiwa na maneno machafu, dhambi na ugomvi."
+  },
+  "26": {
+   "tr": "Hali ya pili ni idghamu, nayo pia ni katika herufi kumi na nne. Basi ikumbuke alama yake.",
+   "ex": "Sasa lam inaingia kwenye herufi inayofuata. Husikii lam. Unasikia herufi inayofuata ikiwa na shadda. Alama yake iko katika ubeti unaofuata."
+  },
+  "27": {
+   "tr": "Kuwa mwema, kisha unga undugu, nawe utafaulu. Kuwa mgeni wa mwenye neema. Acha dhana mbaya, na umtembelee mtu mwenye heshima kwa ajili ya ukarimu wake.",
+   "ex": "Chukua herufi ya kwanza ya kila neno: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Kabla yake lam haitamkwi, kama katika <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "Lam ya kwanza iite qamariyyah, ya mwezi. Lam nyingine iite shamsiyyah, ya jua.",
+   "ex": "Majina haya yanatokana na maneno mawili. Katika <x-a>الْقَمَر</x-a>, mwezi, unaisikia lam. Katika <x-a>الشَّمْس</x-a>, jua, huisikii."
+  },
+  "29": {
+   "tr": "Tamka waziwazi lam ya kitenzi popote ilipo, kama katika <x-a>قُلْ نَعَمْ</x-a>, <x-a>قُلْنَا</x-a> na <x-a>الْتَقَى</x-a>.",
+   "ex": "Kitenzi ni neno la kutenda. Lam yake inabaki wazi, kama katika <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> na <x-q v=\"3:155\" w=\"6\"/>. Mshairi anaongeza katika maelezo yake kwamba inaingizwa kabla ya <x-a>ل</x-a> nyingine au kabla ya <x-a>ر</x-a>, kama katika <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "Herufi mbili zikiafikiana katika sifa na katika mahali zinapotokea, jina linalozifaa zaidi ni mithlayn.",
+   "ex": "Mahali ni pale mdomoni au kooni herufi inapotokea. Sifa ni jinsi inavyosikika, kwa mfano nzito au nyepesi. Mithlayn maana yake ni mbili zinazofanana, kama <x-a>ب</x-a> kisha <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Na zikiwa na mahali panapokaribiana, lakini sifa zake zikitofautiana, zinaitwa",
+   "ex": "Sentensi inakamilika katika ubeti unaofuata. Mfano wa herufi mbili zinazokaribiana ni <x-a>ق</x-a> na <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mutaqaribayn. Au zikiafikiana katika mahali lakini si katika sifa, zinajulikana",
+   "ex": "Mutaqaribayn maana yake ni mbili zinazokaribiana. Nusu ya pili inaanza kundi jingine: herufi za mahali pamoja zinazosikika tofauti, kama <x-a>ت</x-a> na <x-a>ط</x-a>. Jina lake linakuja katika ubeti unaofuata."
+  },
+  "33": {
+   "tr": "kama mutajanisayn. Kisha, katika kila kundi, herufi ya kwanza ikiwa haina irabu, iite ndogo.",
+   "ex": "Mutajanisayn maana yake ni mbili za jinsi moja. Ikiwa ni herufi ya pili tu yenye irabu, kuingiza kunahitaji kazi kidogo, kwa hiyo huitwa idghamu ndogo. Somo linaonyesha ni jozi zipi kati ya hizi zinazoingizwa katika Hafs."
+  },
+  "34": {
+   "tr": "Au herufi zote mbili zikiwa na irabu, katika kundi lolote, sema kwamba kila moja ni kubwa. Ielewe kwa mifano.",
+   "ex": "Inaitwa kubwa kwa sababu inahitaji kazi zaidi. Herufi ya kwanza lazima ipoteze irabu yake kabla ya kuingizwa. Katika masomo yetu ya Hafs, herufi zinazoingizwa ni za idghamu ndogo."
+  },
+  "35": {
+   "tr": "Madda ni ya asili na ya tawi. Ile ya kwanza iite tabii, ya kimaumbile. Nayo ni",
+   "ex": "Madda maana yake ni kuivuta irabu ndefu. Madda ya asili ndiyo irabu ndefu ya kawaida, kwa harakah mbili. Ubeti unaofuata unasema kwa nini inaitwa hivyo."
+  },
+  "36": {
+   "tr": "ile isiyotegemea sababu yoyote, na ambayo bila yake herufi zenyewe hazipatikani.",
+   "ex": "Ukiikata irabu ndefu, haiwi ndefu tena, na neno linaweza kubadilika. Kwa hiyo madda ya asili daima hupata harakah zake mbili."
+  },
+  "37": {
+   "tr": "Herufi yoyote inayokuja baada ya madda, ikiwa si hamza wala sukuni, basi madda ni ya asili.",
+   "ex": "Tazama kinachofuata baada ya irabu ndefu. Ikiwa si hamza (<x-a>ء</x-a>), wala si herufi yenye sukuni (isiyo na irabu), ivute kwa harakah mbili na uendelee."
+  },
+  "38": {
+   "tr": "Nyingine ni madda ya tawi. Hii daima hutegemea sababu, kama hamza au sukuni.",
+   "ex": "Sababu hizi mbili huirefusha irabu ndefu kupita harakah mbili. Beti zinazofuata zinakuambia lini, na vipi."
+  },
+  "39": {
+   "tr": "Herufi zake ni tatu, basi zihifadhi kutoka katika neno <x-a>وَاي</x-a>. Zote zimo katika <x-a>نُوحِيهَا</x-a>.",
+   "ex": "Irabu ndefu ni <i>uu</i>, <i>aa</i> na <i>ii</i>: <x-a>و ا ي</x-a>. Unaweza kuzisikia zote tatu katika neno moja la Qur’ani, <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Kabla ya herufi yaa lazima iwe kasra, na kabla ya waw lazima iwe dhamma. Kabla ya alif ni fat-ha daima.",
+   "ex": "Hizi ndizo irabu tatu fupi: kasra ni <i>i</i>, dhamma ni <i>u</i>, fat-ha ni <i>a</i>. Herufi yaa au waw ni irabu ndefu pale tu isipokuwa na alama yake ya irabu, na irabu fupi inayolingana nayo ikawa kabla yake."
+  },
+  "41": {
+   "tr": "Mbili kati yake ni za lin pia: yaa na waw zisizo na irabu, ikiwa kabla ya kila moja kuna fat-ha iliyo wazi.",
+   "ex": "Lin maana yake ni laini, kama katika <x-q v=\"2:38\" w=\"13\"/> na <x-q v=\"3:96\" w=\"3\"/>. Unapoendelea kusoma, huzivuti. Unaposimama kwenye neno kama hilo, unaweza kuivuta herufi laini kwa harakah mbili, nne au sita."
+  },
+  "42": {
+   "tr": "Madda ina vigawanyo vitatu vya kudumu: ya wajibu, inayoruhusiwa na ya lazima.",
+   "ex": "Kwa Kiarabu ni wajib, jaiz na lazim. Majina haya yanakuambia ni kwa kiasi gani wasomaji wanakubaliana kuirefusha madda hiyo. Beti zinazofuata zinazieleza moja moja."
+  },
+  "43": {
+   "tr": "Ni wajib ikiwa hamza inakuja baada ya madda katika neno hilo hilo. Hii huhesabiwa kuwa muttaswil, iliyoungana.",
+   "ex": "Mfano ni <x-q v=\"2:19\" w=\"4\"/>. Wasomaji wote huirefusha kuliko madda ya asili. Somo letu la Hafs linafundisha harakah nne au tano. Katika maelezo yake mwenyewe mshairi anataja tano kwa Asim, mwalimu wa Hafs."
+  },
+  "44": {
+   "tr": "Inaruhusiwa kuwa ndefu au fupi ikiwa kila moja iko katika neno lake. Hii ni munfaswil, iliyotengana.",
+   "ex": "Irabu ndefu inamalizia neno moja na hamza inaanza linalofuata, kama katika <x-q v=\"108:1\" w=\"1-2\"/>. Wasomaji wanatofautiana, ndiyo maana inaitwa jaiz, inayoruhusiwa. Somo letu la Hafs linafundisha harakah nne au tano."
+  },
+  "45": {
+   "tr": "Ni vivyo hivyo kwa sukuni inayokuja kwa sababu tu umesimama, kama katika <x-a>تَعْلَمُونَ</x-a> na <x-a>نَسْتَعِينُ</x-a>.",
+   "ex": "Hii ni madda aridh lis-sukun. Unakutana nayo mwisho wa karibu kila aya, kama katika <x-q v=\"1:5\" w=\"4\" stop/>. Ivute kwa harakah mbili, nne au sita."
+  },
+  "46": {
+   "tr": "Au hamza inapotangulia kabla ya madda. Hiyo ni badal, kama katika <x-a>آمَنُوا</x-a> na <x-a>إِيمَانًا</x-a>.",
+   "ex": "Mifano katika Qur’ani ni <x-q v=\"2:9\" w=\"4\"/> na <x-q v=\"8:2\" w=\"14\"/>. Mshairi anaiorodhesha kama “inayoruhusiwa” kwa sababu wengine huirefusha katika kisomo cha Warsh. Katika Hafs unaivuta kwa harakah mbili tu."
+  },
+  "47": {
+   "tr": "Ni lazim ikiwa sukuni ni ya kudumu, ukiendelea au ukisimama, baada ya irabu ndefu inayovutwa.",
+   "ex": "Hapa herufi iliyo baada ya irabu ndefu haipati irabu kamwe, kwa hiyo huwezi kuiepuka madda hii ndefu. Wasomaji wote huivuta kwa harakah sita."
+  },
+  "48": {
+   "tr": "Aina za lazim ni nne, kama wasemavyo walimu. Baadhi ziko katika neno, huitwa kalimi, na baadhi katika herufi, huitwa harfi.",
+   "ex": "Kalimi hutokea ndani ya neno la kawaida. Harfi hutokea katika herufi zinazofungua baadhi ya sura, ambazo unazisoma kwa majina yake."
+  },
+  "49": {
+   "tr": "Kila moja kati ya hizo mbili inaweza kuwa nyepesi au nzito. Hizo ni nne, nazo zitaelezwa.",
+   "ex": "Nzito (muthaqqal) maana yake ni kwamba herufi iliyo baada ya irabu ndefu imeingizwa na ina shadda. Nyepesi (mukhaffaf) maana yake ni kwamba haikuingizwa. Hili halihusiani na herufi nzito na nyepesi kama <x-a>ص</x-a> na <x-a>س</x-a>."
+  },
+  "50": {
+   "tr": "Sukuni ikikutana na herufi ya madda katika neno moja, hiyo ni aina ya kalimi.",
+   "ex": "Mifano ni <x-q v=\"80:33\" w=\"3\"/>, ambapo herufi iliyo baada ya irabu ndefu ina shadda, na <x-q v=\"10:51\" w=\"7\"/>, ambapo ina sukuni tu."
+  },
+  "51": {
+   "tr": "Au ikipatikana katika herufi ambayo jina lake lina herufi tatu, na madda iko katikati, hiyo ni aina ya harfi.",
+   "ex": "Mwanzoni mwa <x-q v=\"50:1\" w=\"1\"/> unasema jina la herufi, <x-a>قَافْ</x-a>. Jina hilo lina herufi tatu. <i>Aa</i> ndefu iko katikati na herufi ya mwisho ina sukuni."
+  },
+  "52": {
+   "tr": "Zote mbili ni nzito kukiwa na idghamu. Kila moja ni nyepesi ikiwa hakuna idghamu.",
+   "ex": "Hapa unapata aina zote nne. Katika neno: <x-q v=\"80:33\" w=\"3\"/> ni nzito na <x-q v=\"10:51\" w=\"7\"/> ni nyepesi. Katika herufi: lam ya <x-q v=\"2:1\" w=\"1\"/> ni nzito, kwa sababu mim yake ya mwisho inaingia kwenye mim inayofuata, na <x-q v=\"38:1\" w=\"1\"/> ni nyepesi."
+  },
+  "53": {
+   "tr": "Lazim ya harfi hupatikana mwanzoni mwa sura, na katika herufi nane tu.",
+   "ex": "Hutakutana nayo kamwe katikati ya sura. Herufi hizo nane zinakuja katika ubeti unaofuata."
+  },
+  "54": {
+   "tr": "Zimekusanywa katika maneno <x-a>كَمْ عَسَلْ نَقَصْ</x-a>. Herufi ayn ina njia mbili, na ile ndefu ndiyo inayojulikana zaidi.",
+   "ex": "Alama hii maana yake ni “asali ngapi imepungua!” Herufi ni <x-a>ك م ع س ل ن ق ص</x-a>, zinazovutwa kwa harakah sita. Ayn ni moja ya herufi zinazofungua Maryam <x-q v=\"19:1\" w=\"1\"/> na al-Shura <x-q v=\"42:2\" w=\"1\"/>. Hapo unaweza kuivuta kwa sita au nne, na sita inapendelewa."
+  },
+  "55": {
+   "tr": "Kwa herufi nyingine yoyote, ambayo jina lake halina herufi tatu, madda ni ya asili. Alif haimo.",
+   "ex": "Baadhi ya herufi zina jina fupi linaloishia tu kwa irabu ndefu, kama <x-a>طا</x-a> na <x-a>ها</x-a>. Zivute kwa harakah mbili. Jina la alif halina irabu ndefu ndani yake, kwa hiyo hakuna cha kuvuta."
+  },
+  "56": {
+   "tr": "Hiyo pia ni katika mianzo ya sura, katika herufi za maneno <x-a>حَيٍّ طَاهِرٍ</x-a> tu.",
+   "ex": "Alama hii maana yake ni “aliye hai, aliye safi”. Herufi ni <x-a>ح ي ط هـ ر</x-a>, kila moja kwa harakah mbili. Alif iliyo katika alama hii haihesabiwi hapa, kama ubeti uliotangulia ulivyokuambia. Mfano ni <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Herufi zote kumi na nne za ufunguzi zimekusanywa katika sentensi mashuhuri: “Muunge, kabla ya alfajiri, aliyekukata.”",
+   "ex": "Alama ni <x-a>صله سحيرا من قطعك</x-a>. Ina kila herufi inayofungua sura, mara moja: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Pia ni ushauri mzuri: kuwa wa kwanza kupatana."
+  },
+  "58": {
+   "tr": "Shairi hili limekamilika, kwa sifa za Allah kwa kukamilika kwake, sifa zisizo na mwisho.",
+   "ex": "Mshairi anamalizia kama alivyoanza, kwa kumsifu Allah."
+  },
+  "59": {
+   "tr": "Beti zake ni “harufu nzuri iliyotokea” kwa wenye akili. Tarehe yake ni “bishara njema kwa anayeimudu”.",
+   "ex": "Katika mfumo wa zamani kila herufi ya Kiarabu pia inasimamia namba. Jumlisha herufi za <x-a>نَدٌّ بَدَا</x-a> na utapata 61, idadi ya beti. Jumlisha <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a> na utapata 1198, mwaka wa Hijra ambao alilimaliza."
+  },
+  "60": {
+   "tr": "Kisha rehema na amani ziwe daima juu ya mwisho wa Manabii, Ahmad.",
+   "ex": "Ahmad ni jina la Mtume Muhammad ﷺ. Unalipata katika sura al-Saff, <x-q v=\"61:6\" w=\"23-24\"/>. “Mwisho wa Manabii” maana yake ni kwamba hakuna Nabii baada yake."
+  },
+  "61": {
+   "tr": "Na juu ya jamaa zake, maswahaba wake, kila anayefuata, kila anayesoma na kila anayesikiliza.",
+   "ex": "Dua ya mwisho inawafikia wengi. Uwe unasoma au unasikiliza, unaweza kutumaini kuwa umo ndani yake."
+  }
+ }
+}

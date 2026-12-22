@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Utangulizi",
+  "9": "Mahali herufi zinapotokea",
+  "20": "Sifa za herufi",
+  "27": "Tajwid yenyewe",
+  "34": "Mambo ya kuwa makini nayo",
+  "41": "Herufi ra",
+  "44": "Herufi lam, na hukumu nyingine",
+  "52": "Dhad na dha",
+  "62": "Nun na mim zenye shadda, na mim sakina",
+  "65": "Nun sakina na tanwini",
+  "69": "Madda",
+  "73": "Pa kusimama na pa kuanza",
+  "79": "Maneno yaliyotenganishwa na yaliyounganishwa",
+  "94": "Ta iliyo wazi",
+  "101": "Hamza ya kuunganisha",
+  "104": "Jinsi ya kusimama mwishoni mwa neno"
+ },
+ "lines": {
+  "1": {
+   "tr": "Anasema mwenye kutaraji msamaha wa Mola mwenye kusikia: Muhammad ibn al-Jazari, Mshafii.",
+   "ex": "Mshairi anakuambia jina lake. Alizaliwa mwaka 751 H na akafariki mwaka 833 H, ambao ni mwaka 1429 wa Miladia. Mshafii maana yake ni kwamba alifuata madhehebu ya Imam al-Shafi‘i."
+  },
+  "2": {
+   "tr": "Sifa zote ni za Allah, na Allah amrehemu Nabii wake, mteule wake,",
+   "ex": "Sentensi inaendelea katika ubeti unaofuata, ambapo Mtume ﷺ anatajwa kwa jina."
+  },
+  "3": {
+   "tr": "Muhammad, na jamaa zake na maswahaba wake, na anayefundisha Qur’ani, na anayeipenda.",
+   "ex": "Tazama walio ndani ya dua hii: walimu wa Qur’ani, na kila anayeipenda."
+  },
+  "4": {
+   "tr": "Baada ya hayo: hii ni muqaddimah, utangulizi, kuhusu yale ambayo msomaji wa Qur’ani lazima ayajue.",
+   "ex": "Hapa ndipo shairi lilipopata jina lake, al-Muqaddimah. Watu huongeza “al-Jazariyyah” kwa jina la mshairi, Ibn al-Jazari."
+  },
+  "5": {
+   "tr": "Kwani ni wajibu wa lazima juu yao, kabla ya kuanza, wajue kwanza",
+   "ex": "Sentensi inaendelea kwa beti tatu zaidi. Wafafanuzi wanaueleza “wajibu” huu. Ali al-Qari anasema kwamba kwa sehemu kubwa ni wajibu kama ule wa ufundi wowote, jambo ambalo huwezi kufanya kazi bila yake. Zakariyya al-Ansari anaongeza kwamba ni wajibu wa kidini pia pale ambapo kosa lingeharibu maana au sarufi."
+  },
+  "6": {
+   "tr": "mahali herufi zinapotokea na sifa zake, ili watamke kwa lugha iliyo fasaha zaidi,",
+   "ex": "Mahali pa herufi ni pale mdomoni au kooni inapotokea. Sifa zake ni jinsi inavyosikika. Jifunze yote mawili, na herufi zako zitasikika kama Kiarabu fasaha ambacho Qur’ani iliteremshwa kwacho."
+  },
+  "7": {
+   "tr": "wakiwa wameimudu vizuri tajwid na mahali pa kusimama, na yale yaliyoandikwa katika misahafu:",
+   "ex": "Tajwid maana yake ni kuipa kila herufi haki yake. Msahafu ni nakala ya Qur’ani iliyoandikwa. Ubeti huu na unaofuata ni orodha ya yale ambayo shairi litafundisha."
+  },
+  "8": {
+   "tr": "kila neno lililoandikwa humo kwa kutenganishwa au kwa kuunganishwa, na kila ta ya kike ambayo haikuandikwa kama <x-a>ة</x-a>.",
+   "ex": "Baadhi ya maneno madogo yameandikwa kama maneno mawili mahali pamoja na kama neno moja mahali pengine. Baadhi ya maneno yanaishia kwa <x-a>ت</x-a> iliyo wazi pale unapotarajia <x-a>ة</x-a>. Hili ni muhimu pumzi inapokuishia na ukalazimika kusimama hapo."
+  },
+  "9": {
+   "tr": "Mahali herufi zinapotokea ni kumi na saba, kwa rai iliyochaguliwa na waliozijaribu.",
+   "ex": "Mahali hapa huitwa makhraj. Ili kupajua, tamka herufi isiyo na irabu na uhisi sauti inapokatika. Wanachuoni wengine huhesabu kumi na sita au kumi na nne, lakini herufi hutamkwa vile vile."
+  },
+  "10": {
+   "tr": "Uwazi wa mdomo na koo una alif na dada zake wawili. Hizi ndizo herufi za madda, na zinaishia hewani.",
+   "ex": "Madda maana yake ni irabu ndefu. Irabu tatu ndefu <x-a>ا و ي</x-a> hazigusi sehemu yoyote ya mdomo. Sauti inatiririka hadi pumzi inapokwisha."
+  },
+  "11": {
+   "tr": "Kisha sehemu ya ndani kabisa ya koo ina hamza na <x-a>هـ</x-a>. Kisha katikati yake kuna <x-a>ع</x-a> na <x-a>ح</x-a>.",
+   "ex": "Hamza ni mkato mdogo wa sauti kooni, <x-a>ء</x-a>. Sehemu ya ndani kabisa ni ile iliyo karibu zaidi na kifua."
+  },
+  "12": {
+   "tr": "Sehemu ya koo iliyo karibu zaidi na mdomo ina <x-a>غ</x-a> na jirani yake <x-a>خ</x-a>. Na qaf ni ya nyuma kabisa ya ulimi, juu. Kisha kaf",
+   "ex": "Hii ndiyo sehemu ya juu ya koo, inayopakana na mdomo. Kwa <x-a>ق</x-a>, sehemu ya nyuma ya ulimi inakutana na kaakaa laini lililo juu yake. Mahali pa <x-a>ك</x-a> panakuja katika ubeti unaofuata."
+  },
+  "13": {
+   "tr": "iko chini yake. Katikati ya ulimi ni pa <x-a>ج</x-a>, <x-a>ش</x-a> na <x-a>ي</x-a>. Na dhad ni ya ubavu wa ulimi, unapokaribia",
+   "ex": "“Chini yake” maana yake ni mbele kidogo zaidi mdomoni. Katikati ya ulimi inapanda kuelekea kaakaa kwa <x-a>ج ش ي</x-a>. Hapa <x-a>ي</x-a> ni konsonanti, si irabu ndefu."
+  },
+  "14": {
+   "tr": "magego, upande wa kushoto au wa kulia. Na lam ni kuanzia sehemu ya mbele ya ukingo wa ulimi hadi mwisho wake.",
+   "ex": "Kwa <x-a>ض</x-a>, gandamiza ubavu wa ulimi kandokando ya magego ya juu. Ali al-Qari anasema kwamba upande wa kushoto ni rahisi zaidi na wa kawaida zaidi. Kwa <x-a>ل</x-a>, tumia ukingo wa mbele wa ulimi, dhidi ya ufizi ulio juu ya meno."
+  },
+  "15": {
+   "tr": "Na nun itoeni kwa ncha ya ulimi, chini ya hapo. Ra iko karibu nayo, ikiingia kidogo zaidi kuelekea mgongo wa ulimi.",
+   "ex": "“Chini ya hapo” maana yake ni chini kidogo ya mahali pa lam. Kwa <x-a>ر</x-a>, ncha ya ulimi inakwenda karibu na mahali pa <x-a>ن</x-a>, na sehemu ndogo ya upande wake wa juu inashiriki."
+  },
+  "16": {
+   "tr": "Ta nzito, dal na ta nyepesi ni za ncha ya ulimi na za meno ya mbele ya juu. Na herufi za mluzi zina mahali pake",
+   "ex": "<x-a>ط د ت</x-a> zinatokea mahali pamoja: ncha ya ulimi kwenye mashina ya meno ya mbele ya juu. Herufi za mluzi ni <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "kwenye ncha ya ulimi pia, juu kidogo ya meno ya mbele ya chini. Na <x-a>ظ</x-a>, <x-a>ذ</x-a> na <x-a>ث</x-a> ni za meno ya juu,",
+   "ex": "Kwa <x-a>ص ز س</x-a>, ncha ya ulimi inakaribia meno ya mbele ya chini na kuacha upenyo mwembamba wa hewa. Ubeti unaofuata unakamilisha mahali pa <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "kwenye kingo za vyote viwili. Na ndani ya mdomo wa chini ni mahali pa fa, pamoja na kingo za meno ya mbele ya juu.",
+   "ex": "“Vyote viwili” ni ulimi na meno ya juu, kwa hiyo ncha ya ulimi inagusa kingo za meno hayo kwa <x-a>ظ ذ ث</x-a>. Kwa <x-a>ف</x-a>, meno ya juu yanagusa upande wa ndani wa mdomo wa chini."
+  },
+  "19": {
+   "tr": "Midomo miwili ina <x-a>و</x-a>, <x-a>ب</x-a> na <x-a>م</x-a>. Na ghunna mahali pake ni khayshum, sehemu ya nyuma ya pua.",
+   "ex": "Ghunna ni mvumo ulio katika nun na mim. Ziba pua huku ukivuma, na mvumo unakatika. Hivyo ndivyo unavyojua unakotoka."
+  },
+  "20": {
+   "tr": "Sifa zake ni kuzuia pumzi, kutiririka, kushuka, kufunguka na ugumu wa kutamka. Sasa taja kinyume chake.",
+   "ex": "Hizi ni tano kati ya sifa kumi zinazokuja kwa jozi. Kwa Kiarabu ni jahr, rakhawa, istifal, infitah na ismat. Beti zinazofuata zinataja herufi zenye sifa ya kinyume."
+  },
+  "21": {
+   "tr": "Herufi zenye pumzi zimo katika <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Zile zinazozuiwa zimo katika maneno <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Herufi kumi huacha pumzi itoke: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Hii ni hams, kinyume cha jahr. Katika herufi nane sauti inafungwa: <x-a>أ ج د ق ط ب ك ت</x-a>. Hii ni shidda, kinyume cha rakhawa."
+  },
+  "22": {
+   "tr": "Kati ya kutiririka na kuzuiwa ni herufi za <x-a>لِنْ عُمَرْ</x-a>. Na herufi saba za kuinuka zote zimo katika <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "Katika <x-a>ل ن ع م ر</x-a>, sauti nusu yake inazuiwa na nusu yake inatiririka. Kwa <x-a>خ ص ض غ ط ق ظ</x-a>, sehemu ya nyuma ya ulimi inapanda, na hilo linazifanya kuwa nzito. Hii ni istiʿla, kinyume cha istifal."
+  },
+  "23": {
+   "tr": "Sad, dhad, ta na dha ni herufi zilizofunikwa. Na <x-a>فَرَّ مِنْ لُبِّ</x-a> ni herufi zilizo rahisi kutamka.",
+   "ex": "Kwa <x-a>ص ض ط ظ</x-a>, ulimi unafunika kaakaa kama kifuniko. Hii ni itbaq, kinyume cha infitah. Herufi <x-a>ف ر م ن ل ب</x-a> huteleza kwa urahisi kutoka ncha ya ulimi au midomo. Hii ni idhlaq, kinyume cha ismat."
+  },
+  "24": {
+   "tr": "Herufi za mluzi ni <x-a>ص</x-a>, <x-a>ز</x-a> na <x-a>س</x-a>. Qalqala imo katika <x-a>قُطْبُ جَدٍ</x-a>. Na herufi laini, za lin, ni",
+   "ex": "Sasa zinakuja sifa saba zisizo na kinyume. Mluzi mwembamba huambatana na <x-a>ص ز س</x-a>. Qalqala ni mdundo mdogo kwenye <x-a>ق ط ب ج د</x-a> zisipokuwa na irabu. Herufi za lin ziko katika ubeti unaofuata."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> na <x-a>ي</x-a> zisizo na irabu, kukiwa na fat-ha kabla yake. Na kuelemea, kwa kauli iliyo sahihi, kuko",
+   "ex": "Fat-ha ni irabu fupi <i>a</i>. Kwa hiyo lin ni sauti laini iliyo katika <x-q v=\"2:38\" w=\"13\"/> na <x-q v=\"3:96\" w=\"3\"/>. Kuelemea (inhiraf) ni kwa herufi mbili zilizo katika ubeti unaofuata."
+  },
+  "26": {
+   "tr": "katika lam na ra. Ra imepewa pia sifa ya kutetema. Kuenea ni kwa shin. Na dhad, irefushe.",
+   "ex": "Sauti ya <x-a>ل</x-a> na <x-a>ر</x-a> inapinda kuzunguka ulimi. Kutetema maana yake ni kwamba <x-a>ر</x-a> inaweza kutetema. Hewa ya <x-a>ش</x-a> inaenea mdomoni. Sauti ya <x-a>ض</x-a> inapita ubavuni mwa ulimi."
+  },
+  "27": {
+   "tr": "Kuitekeleza tajwid ni wajibu wa lazima. Asiyeisoma Qur’ani kwa usahihi ana dhambi.",
+   "ex": "Maneno haya yametufikia kwa njia mbili, na zote zinarudishwa kwa mshairi: “asiyeisoma <b>kwa usahihi</b>”, kama yalivyochapishwa hapa, na “asiyeisoma <b>kwa tajwid</b>”. Ya kwanza inalaumu usomaji wenye makosa. Ya pili, ikichukuliwa kwa matamshi yake, inalaumu kuacha tajwid. Zakariyya al-Ansari na Ali al-Qari wanaeleza kwamba dhambi ni usomaji unaoharibu maana au sarufi, na al-Qari anasema kwamba mambo ya kina zaidi yanapendekezwa. Al-Qari anasimulia kwamba mtoto wa mshairi aliyajumuisha pia makosa yaliyofichika. Somo linaeleza wanachuoni wanasema nini kuhusu wajibu huu."
+  },
+  "28": {
+   "tr": "Kwa sababu Allah aliiteremsha Qur’ani pamoja nayo, na hivyo ndivyo ilivyotufikia kutoka kwake.",
+   "ex": "Qur’ani haikuandikwa tu. Tangu mwanzo ilisomwa kwa uangalifu, na kila mwalimu aliipitisha namna hiyo ya kusoma kwa anayemfuata."
+  },
+  "29": {
+   "tr": "Nayo pia ni pambo la kisomo, na uzuri wa utamkaji na usomaji.",
+   "ex": "Tajwid nzuri hupendezesha kisomo chako, kama kito juu ya kitu ambacho tayari ni cha thamani."
+  },
+  "30": {
+   "tr": "Nayo ni kuzipa herufi haki yake, kila sifa iliyo yake, na kile kinachostahiki kutokana na hiyo.",
+   "ex": "“Haki” ya herufi ni kile inachokuwa nacho daima, kama kuinuka kwa ulimi katika <x-a>ص</x-a>. “Kinachostahiki” ni kile kinachotokana na hiyo, kama sauti nzito."
+  },
+  "31": {
+   "tr": "Na ni kuirudisha kila herufi kwenye asili yake, na kuitamka iliyo mfano wake kwa namna ile ile.",
+   "ex": "Asili ni mahali herufi inapotokea. Usibadilikebadilike: ukiitamka <x-a>ق</x-a> vizuri katika neno moja, itamke vizuri vivyo hivyo katika linalofuata."
+  },
+  "32": {
+   "tr": "Iwe imekamilika, bila kujikalifisha, kwa upole katika kutamka, bila kulazimisha.",
+   "ex": "Tekeleza kila hukumu kikamilifu, lakini usizidishe. Tajwid nzuri husikika nyepesi, si iliyokakamaa."
+  },
+  "33": {
+   "tr": "Na hakuna kilicho kati ya kuwa nayo na kuikosa ila mazoezi ya mtu kwa mdomo wake.",
+   "ex": "Huu ndio ubeti wa kukumbuka unapoona ugumu. Tajwid hupatikana kwa kurudia baada ya mwalimu mzuri, tena na tena."
+  },
+  "34": {
+   "tr": "Basi zitamke kwa wepesi herufi za kushuka, na jihadhari usiitamke alif kwa uzito.",
+   "ex": "Herufi za kushuka ni zote isipokuwa <x-a>خ ص ض غ ط ق ظ</x-a>. Ubeti unazungumzia alif yoyote, lakini kitabu cha mshairi mwenyewe, al-Nashr, kinasema kwamba alif hufuata herufi iliyo kabla yake. Somo letu linafundisha hivyo hivyo: ni nzito baada ya herufi nzito, na nyepesi baada ya herufi nyepesi."
+  },
+  "35": {
+   "tr": "Itamke kwa wepesi hamza ya <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> na <x-a>اللَّه</x-a>. Kisha lam ya <x-a>لِلَّهِ</x-a> na <x-a>لَنَا</x-a>,",
+   "ex": "Unayaona haya katika <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> na <x-q v=\"2:7\" w=\"2\"/>, kisha <x-q v=\"1:2\" w=\"2\"/> na <x-q v=\"2:32\" w=\"5\"/>. Usiiache hamza iwe nzito, hata kama herufi inayofuata ni nzito."
+  },
+  "36": {
+   "tr": "na ya <x-a>وَلْيَتَلَطَّفْ</x-a>, ya <x-a>عَلَى اللَّه</x-a> na ya <x-a>وَلَا الض</x-a>. Na mim ya <x-a>مَخْمَصَة</x-a> na ya <x-a>مَرَض</x-a>,",
+   "ex": "Hapa kila herufi nyepesi iko karibu na herufi nzito, kwa hiyo ni rahisi kuifanya nzito kwa makosa. Mahali pake ni <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> na <x-q v=\"2:10\" w=\"3\"/>. Mshairi anakata <x-a>ولا الضالين</x-a> ili tu ienee katika ubeti."
+  },
+  "37": {
+   "tr": "na ba ya <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> na <x-a>بِذِي</x-a>. Na jitahidi kulinda nguvu na sauti iliyo",
+   "ex": "Maneno haya yako katika <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> na <x-q v=\"4:36\" w=\"9\"/>. Itamke ba kwa wepesi, na pia ibaki na nguvu. Ubeti unaofuata unatoa mifano."
+  },
+  "38": {
+   "tr": "ndani yake na ndani ya jim, kama katika <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> na <x-a>الْفَجْر</x-a>.",
+   "ex": "Mahali pake ni <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> na <x-q v=\"2:187\" w=\"42\"/>. Ifunge sauti kabisa na usiruhusu pumzi itoke. Vinginevyo <x-a>ب</x-a> inaanza kusikika kama <x-a>ف</x-a>, na <x-a>ج</x-a> kama <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Idhihirishe herufi ya qalqala isipokuwa na irabu. Na ukisimama juu yake, iwe wazi zaidi.",
+   "ex": "Qalqala ni mdundo mdogo kwenye <x-a>ق ط ب ج د</x-a>. Ni mwepesi katikati ya kisomo chako na wenye nguvu zaidi unaposimama."
+  },
+  "40": {
+   "tr": "Na idhihirishe <x-a>ح</x-a> ya <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> na <x-a>الْحَقّ</x-a>, na <x-a>س</x-a> ya <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> na <x-a>يَسْقُو</x-a>.",
+   "ex": "Zitamke <x-a>ح</x-a> na <x-a>س</x-a> kwa wepesi ingawa kuna herufi nzito karibu. <x-a>س</x-a> ikiwa nzito inageuka kuwa <x-a>ص</x-a>. Mahali pake ni <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> na <x-q v=\"28:23\" w=\"10\"/>. Mshairi anayakata maneno mawili ya mwisho ili yaenee katika ubeti."
+  },
+  "41": {
+   "tr": "Itamke ra kwa wepesi ikiwa na kasra. Ni vivyo hivyo baada ya kasra, ra isipokuwa na irabu,",
+   "ex": "Kasra ni irabu fupi <i>i</i>. Mifano ni <x-q v=\"2:22\" w=\"16\"/>, ambapo ra ina kasra, na <x-q v=\"2:49\" w=\"5\"/>, ambapo inakuja baada ya kasra. Ubeti unaofuata unaweka mipaka."
+  },
+  "42": {
+   "tr": "maadamu haifuatwi na herufi ya kuinuka, na maadamu kasra ni ya asili.",
+   "ex": "Herufi ya kuinuka ikiifuata katika neno hilo hilo, ra inabaki nzito: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> na <x-q v=\"89:14\" w=\"3\"/>. Kasra si ya asili ikiwa imewekwa ili kukusaidia tu kuanza au kuunganisha, kama katika <x-q v=\"89:28\" w=\"1\"/>. Hapo pia ra ni nzito."
+  },
+  "43": {
+   "tr": "Kuna tofauti kuhusu neno <x-a>فِرْق</x-a>, kwa sababu ya kasra iliyomo. Na ufiche mtetemo wa ra inapokuwa na shadda.",
+   "ex": "Neno hili liko katika sura al-Shu‘ara <x-q v=\"26:63\" w=\"11\"/>. Herufi ya kuinuka inakuja baada ya ra, lakini ina kasra, ambayo inaidhoofisha. Kwa hiyo ra inaweza kuwa nzito au nyepesi. Somo letu linasema kwamba nyepesi inajulikana zaidi. Kwa ra yenye shadda, ulimi uguse mara moja tu."
+  },
+  "44": {
+   "tr": "Itamke kwa uzito lam ya jina la Allah, baada ya fat-ha au dhamma, kama katika <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "Dhamma ni irabu fupi <i>u</i>, kama mwishoni mwa neno la kwanza katika <x-q v=\"19:30\" w=\"3-4\"/>. Baada ya kasra, lam ya Jina hili ni nyepesi."
+  },
+  "45": {
+   "tr": "Zitamke kwa uzito herufi za kuinuka, na zile zilizofunikwa zipe nguvu zaidi, kama katika <x-a>قَالَ</x-a> na <x-a>الْعَصَا</x-a>.",
+   "ex": "<x-a>ق</x-a> ya <x-a>قال</x-a> ni ya kuinuka, kwa hiyo ni nzito. <x-a>ص</x-a> ya <x-a>العصا</x-a> ni ya kuinuka na imefunikwa, kwa hiyo ni nzito zaidi. Herufi zilizofunikwa ni <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Idhihirishe sifa ya kufunikwa katika <x-a>أَحَطتُ</x-a> na <x-a>بَسَطتَ</x-a>. Na kuna tofauti kuhusu <x-a>نَخْلُقكُّم</x-a>.",
+   "ex": "Katika <x-q v=\"27:22\" w=\"5\"/> na <x-q v=\"5:28\" w=\"2\"/>, herufi <x-a>ط</x-a> inaingia kwenye <x-a>ت</x-a> lakini inabaki na uzito wake. Katika <x-q v=\"77:20\" w=\"2\"/>, herufi <x-a>ق</x-a> inaingia kwenye <x-a>ك</x-a>. Baadhi ya wasomaji hubakiza alama ndogo ya uzito wake. Kuiingiza kikamilifu ndiko alikopendelea mshairi, na ndiko wanakofanya wengi."
+  },
+  "47": {
+   "tr": "Kuwa makini na sukuni katika <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> na <x-a>الْمَغْضُوب</x-a>, pamoja na <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Sukuni maana yake ni kwamba herufi haina irabu. Usiruhusu irabu ndogo ipenye baada ya <x-a>ل</x-a>, <x-a>ن</x-a>, <x-a>غ</x-a> au <x-a>ل</x-a> ya pili. Mahali pake ni <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> na <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Safisha sauti iliyo wazi ya <x-a>مَحْذُورًا</x-a> na <x-a>عَسَى</x-a>, kwa kuhofia yasichanganywe na <x-a>مَحْظُورًا</x-a> na <x-a>عَصَى</x-a>.",
+   "ex": "Herufi moja nzito hubadilisha neno. <x-q v=\"17:57\" w=\"18\"/> ni kitu cha kuogopwa, na <x-q v=\"17:20\" w=\"12\"/> ni kitu kilichozuiliwa. <x-q v=\"17:79\" w=\"7\"/> maana yake ni “huenda”, na <x-q v=\"20:121\" w=\"12\"/> maana yake ni “na akaasi”."
+  },
+  "49": {
+   "tr": "Zingatia nguvu ya kaf na ta, kama katika <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> na <x-a>فِتْنَة</x-a>.",
+   "ex": "Ifunge sauti kwa kila <x-a>ك</x-a> na kila <x-a>ت</x-a>. Herufi ile ile inapokuja mara mbili, zitamke zote mbili waziwazi, kama katika <x-q v=\"35:14\" w=\"14\"/> na <x-q v=\"16:28\" w=\"2\"/>. Neno la tatu liko katika <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Herufi mbili zikiwa zinafanana au ni za mahali pamoja, na ya kwanza haina irabu, ingiza, kama katika <x-a>قُل رَّبِّ</x-a> na <x-a>بَل لَّا</x-a>. Lakini tenganisha",
+   "ex": "Tamka herufi moja yenye shadda katika <x-q v=\"20:114\" w=\"14-15\"/> na <x-q v=\"23:56\" w=\"5-6\"/>. Ubeti unahesabu <x-a>ل</x-a> na <x-a>ر</x-a> kuwa jinsi moja. Wanachuoni wengi, na somo letu, huziita herufi zinazokaribiana. Kuingiza ni kule kule."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, pamoja na <x-a>قَالُوا وَهُمْ</x-a> na <x-a>قُلْ نَعَمْ</x-a>, na <x-a>سَبِّحْهُ</x-a>, na <x-a>لَا تُزِغْ قُلُوبَ</x-a>, na <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Usiingize hapa. Katika <x-q v=\"32:5\" w=\"10-11\"/> na <x-q v=\"26:96\" w=\"1-2\"/> herufi ya kwanza ni irabu ndefu. Katika <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> na <x-q v=\"37:142\" w=\"1\"/> herufi mbili ziko karibu, lakini kila moja inatamkwa waziwazi."
+  },
+  "52": {
+   "tr": "Itofautishe dhad na dha, kwa kurefuka kwake na kwa mahali pake. Maneno yote yenye dha yanafuata sasa:",
+   "ex": "<x-a>ض</x-a> ni ya ubavu wa ulimi na <x-a>ظ</x-a> ni ya ncha. Zote mbili ni nzito, kwa hiyo watu huzichanganya. Maneno yenye dha ni machache zaidi, kwa hiyo mshairi anaorodhesha familia zake katika beti zinazofuata. Kama neno halimo katika orodha, lina <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "katika maneno ya safari, kivuli, adhuhuri, ukubwa na kuhifadhi; macho (kutolala), kuahirisha, mfupa, mgongo na kutamka;",
+   "ex": "Maneno ya Qur’ani kutoka familia hizi: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> na <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "kilicho dhahiri, moto unaowaka, mwali, kuzuia hasira na dhuluma; kuwa mkali, giza, ukucha, ngoja na kiu;",
+   "ex": "Kutoka familia hizi: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> na <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "alitoa ushindi, dhana kwa namna zake zote, na mawaidha, lakini si <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> iko sawasawa katika al-Nahl na al-Zukhruf;",
+   "ex": "Kutoka familia hizi: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> na <x-q v=\"4:63\" w=\"10\"/>. Neno lililo katika al-Hijr <x-q v=\"15:91\" w=\"4\"/> linafanana na “mawaidha”, lakini lina <x-a>ض</x-a> na maana yake ni “sehemu sehemu”. <x-a>ظل</x-a> hapa maana yake ni “akawa”: al-Nahl <x-q v=\"16:58\" w=\"5\"/> na al-Zukhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "na <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, na katika al-Rum <x-a>ظَلُّوا</x-a>, kama katika al-Hijr; <x-a>ظَلَّتْ</x-a> katika al-Shu‘ara, na <x-a>نَظَلُّ</x-a>;",
+   "ex": "Haya ni maumbo mengine ya kitenzi hicho hicho, “kuwa” au “kuendelea”. Yako katika Ta-Ha <x-q v=\"20:97\" w=\"20\"/>, al-Waqi‘ah <x-q v=\"56:65\" w=\"5\"/>, al-Rum <x-q v=\"30:51\" w=\"6\"/>, al-Hijr <x-q v=\"15:14\" w=\"7\"/>, na mara mbili katika al-Shu‘ara, <x-q v=\"26:4\" w=\"8\"/> na <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, na <x-a>مَحْظُورًا</x-a> pamoja na <x-a>الْمُحْتَظِر</x-a>, na <x-a>كُنتَ فَظًّا</x-a>, na kila neno la kutazama,",
+   "ex": "Mahali pake ni al-Shura <x-q v=\"42:33\" w=\"5\"/>, al-Isra <x-q v=\"17:20\" w=\"12\"/>, al-Qamar <x-q v=\"54:31\" w=\"8\"/> na Al Imran <x-q v=\"3:159\" w=\"8-9\"/>. Lile la al-Shura ni mahali pa tisa na pa mwisho pa kitenzi kilichoanza katika ubeti wa 55. Mfano wa kutazama ni <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "isipokuwa katika “Ole”, katika “Je”, na <x-a>نَاضِرَة</x-a> ya kwanza. Na ghadhabu, lakini si maneno ya al-Ra‘d na Hud, ambayo ni maneno mengine.",
+   "ex": "Maneno matatu kuhusu uso unaong’aa kwa furaha yana <x-a>ض</x-a>: katika al-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, al-Insan <x-q v=\"76:11\" w=\"7\"/> na al-Qiyamah <x-q v=\"75:22\" w=\"3\"/>. Ghadhabu ina <x-a>ظ</x-a>, kama katika <x-q v=\"3:119\" w=\"19\"/>. Maneno ya al-Ra‘d <x-q v=\"13:8\" w=\"8\"/> na Hud <x-q v=\"11:44\" w=\"7\"/> yana <x-a>ض</x-a>, kwa sababu yanahusu maji au matumbo ya uzazi kupungua."
+  },
+  "59": {
+   "tr": "Na fungu, lakini si kuhimiza kuwalisha maskini. Na kuhusu <x-a>ظَنِين</x-a> kuna tofauti mashuhuri.",
+   "ex": "“Fungu” lina <x-a>ظ</x-a>, kama katika <x-q v=\"3:176\" w=\"17\"/>. “Kuhimiza” kuna <x-a>ض</x-a>, katika al-Haqqah <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> na al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. Katika al-Takwir, Hafs na wasomaji wengi wanasoma <x-q v=\"81:24\" w=\"5\"/> kwa <x-a>ض</x-a>: Mtume ﷺ hafanyi ubahili kwa yale anayofunuliwa. Miongoni mwa wasomaji saba wanaojulikana zaidi, Ibn Kathir, Abu Amr na al-Kisai wanalisoma kwa <x-a>ظ</x-a>: Mtume hatuhumiwi kuhusu ufunuo huo."
+  },
+  "60": {
+   "tr": "Na hizo mbili zikikutana, ni lazima kuidhihirisha kila moja: <x-a>أَنقَضَ ظَهْرَكَ</x-a> na <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "“Hizo mbili” ni <x-a>ض</x-a> na <x-a>ظ</x-a>. Katika <x-q v=\"94:3\" w=\"2-3\"/> na <x-q v=\"25:27\" w=\"2-3\"/>, tamka <x-a>ض</x-a> kwa ubavu wa ulimi, kisha <x-a>ظ</x-a> kwa ncha yake. Usiziingize."
+  },
+  "61": {
+   "tr": "Pia katika <x-a>اضْطُرَّ</x-a>, pamoja na <x-a>وَعَظْتَ</x-a> na <x-a>أَفَضْتُمْ</x-a>. Na isafishe <x-a>هـ</x-a> katika <x-a>جِبَاهُهُمْ</x-a> na <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Zidhihirishe <x-a>ض</x-a> na <x-a>ظ</x-a> kabla ya <x-a>ط</x-a> na <x-a>ت</x-a>, na usiziingize: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> na <x-q v=\"2:198\" w=\"10\"/>. Herufi <x-a>هـ</x-a> ni sauti dhaifu inayopotea kwa urahisi, kwa hiyo itamke waziwazi katika <x-q v=\"9:35\" w=\"9\"/> na <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Idhihirishe ghunna ya nun na ya mim zikiwa na shadda. Na ufiche",
+   "ex": "Shadda maana yake ni kwamba herufi inakaziwa kama mbili. Vuta mvumo kiasi cha harakah mbili, kama katika <x-q v=\"103:2\" w=\"1\"/> na <x-q v=\"78:1\" w=\"1\"/>. Hukumu ya pili inamalizika katika ubeti unaofuata."
+  },
+  "63": {
+   "tr": "mim, ikiwa haina irabu, pamoja na ghunna, kabla ya ba. Hili ndilo chaguo la wataalamu wa kisomo.",
+   "ex": "Hii ni ikhfaa shafawi, kuficha midomoni. Ifunge midomo kwa wepesi na uvute mvumo kiasi cha harakah mbili, kama katika <x-q v=\"105:4\" w=\"1-2\"/>. Baadhi ya walimu waliitamka mim waziwazi hapa. Mshairi alipendelea kuificha."
+  },
+  "64": {
+   "tr": "Itamke waziwazi kabla ya herufi zilizobaki. Na kabla ya <x-a>و</x-a> na <x-a>ف</x-a>, jihadhari isije ikafichika.",
+   "ex": "Mim inatokea midomoni, kama <x-a>و</x-a>, na karibu na <x-a>ف</x-a>, kwa hiyo ni rahisi kuimeza. Itamke waziwazi katika <x-q v=\"1:7\" w=\"7-8\"/> na <x-q v=\"2:39\" w=\"8-9\"/>. Kabla ya mim nyingine inaingizwa, kama ubeti wa 50 ulivyofundisha."
+  },
+  "65": {
+   "tr": "Hukumu ya tanwini na nun ni idhhari, idghamu, kugeuza au ikhfaa.",
+   "ex": "Tanwini ni sauti ya ziada ya <i>n</i> mwishoni mwa neno, inayoandikwa kwa alama mbili ndogo za irabu. Ina hukumu nne pamoja na nun isiyo na irabu: itamke waziwazi, iingize, igeuze kuwa herufi nyingine, au ifiche."
+  },
+  "66": {
+   "tr": "Kwenye herufi za koo, itamke waziwazi. Na iingize katika lam na ra, daima bila ghunna.",
+   "ex": "Herufi za koo ni <x-a>ء هـ ع ح غ خ</x-a>, kama katika <x-q v=\"2:62\" w=\"8-9\"/>. Kabla ya <x-a>ل</x-a> au <x-a>ر</x-a> nun inatoweka na haiachi mvumo, kama katika <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "Na iingize pamoja na ghunna katika herufi za <x-a>يُومِنُ</x-a>, isipokuwa zikiwa katika neno moja, kama katika <x-a>دُنْيَا</x-a> na <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Kwenye <x-a>ي و م ن</x-a>, ingiza na uvute mvumo kiasi cha harakah mbili, kama katika <x-q v=\"2:8\" w=\"3-4\"/>. Ndani ya neno moja tamka nun waziwazi, kama katika <x-q v=\"79:38\" w=\"3\"/>. Neno <x-a>عنونوا</x-a> halimo katika Qur’ani. Ni mfano tu wa nun kabla ya <x-a>و</x-a>. Mfano wa Qur’ani yenyewe ni <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Inageuka kabla ya ba, pamoja na ghunna. Na vivyo hivyo ikhfaa hutumika kwenye herufi zilizobaki.",
+   "ex": "Kabla ya <x-a>ب</x-a> nun inakuwa mim laini yenye mvumo. Hii ni iqlab, kama katika <x-q v=\"2:27\" w=\"5-6\"/>. Kabla ya herufi nyingine kumi na tano, ifiche: uinue ulimi na uubakize mvumo, kama katika <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Madda huja ikiwa ya lazima, ya wajibu na inayoruhusiwa. Katika hii ya mwisho, kurefusha na kufupisha vyote vimethibiti.",
+   "ex": "Kwa Kiarabu ni lazim, wajib na jaiz. Irabu ndefu ya asili ina harakah mbili. Hizi tatu zinaweza kuwa ndefu zaidi, kwa sababu ambazo beti zinazofuata zinazitaja."
+  },
+  "70": {
+   "tr": "Ni ya lazima ikiwa baada ya herufi ya madda inakuja herufi isiyo na irabu katika hali zote mbili. Huvutwa kwa urefu kamili.",
+   "ex": "“Hali zote mbili” maana yake ni ukiendelea na ukisimama. Herufi iliyo baada ya irabu ndefu haipati irabu yake kamwe, kama katika <x-q v=\"80:33\" w=\"3\"/>. Ivute kwa harakah sita."
+  },
+  "71": {
+   "tr": "Ni ya wajibu ikija kabla ya hamza, ikiungana nayo, zote mbili zikiwa katika neno moja.",
+   "ex": "Hii ni madda muttaswil, kama katika <x-q v=\"2:19\" w=\"4\"/>. Ubeti hautaji idadi. Somo letu la Hafs linafundisha harakah nne au tano."
+  },
+  "72": {
+   "tr": "Inaruhusiwa ikija imetengana, au ikiwa sukuni imekuja kwa sababu tu umesimama, katika kila hali.",
+   "ex": "Hamza ikianza neno linalofuata, ni madda munfaswil, kama katika <x-q v=\"108:1\" w=\"1-2\"/>. Katika Hafs somo letu linafundisha harakah nne au tano. Unaposimama, kama katika <x-q v=\"1:5\" w=\"4\" stop/>, unaweza kuivuta irabu ndefu kwa mbili, nne au sita."
+  },
+  "73": {
+   "tr": "Na baada ya kuzitamka herufi vizuri, huna budi kujua mahali pa kusimama",
+   "ex": "Kusoma vizuri ni zaidi ya herufi. Ukisimama mahali pasipofaa, msikilizaji anaweza kuelewa kitu kingine."
+  },
+  "74": {
+   "tr": "na pa kuanza. Hivyo visimamo hugawanywa sehemu tatu: tamm, kafi na hasan.",
+   "ex": "Tamm maana yake ni kilichokamilika, kafi ni cha kutosheleza na hasan ni kizuri. Hivi ndivyo visimamo vitatu vizuri. Ubeti wa 77 unaongeza cha nne, kilicho kibaya."
+  },
+  "75": {
+   "tr": "Ni vya maneno yenye maana kamili. Kama hakuna uhusiano na yanayofuata, au kama uhusiano ni wa maana tu, anza na yanayofuata.",
+   "ex": "Ubeti huu unakupa visimamo viwili. Kama hakuna uhusiano wowote, ni kisimamo kilichokamilika. Kama ni mada tu inayoendelea, ni cha kutosheleza. Katika hali zote mbili, simama, pumua, na uendelee na neno linalofuata."
+  },
+  "76": {
+   "tr": "Hivyo ni tamm, kisha kafi. Lakini uhusiano ukiwa wa matamshi ya sentensi, usianzie hapo, isipokuwa mwisho wa aya, ambapo unaruhusiwa. Hicho ndicho hasan.",
+   "ex": "Baada ya <x-q v=\"1:2\" w=\"1-2\"/> unaweza kusimama, kwa sababu kuna maana. Lakini maneno yanayofuata yanahusiana nayo kisarufi, kwa hiyo rudi nyuma kidogo na uunganishe. Mwisho wa aya unaweza kuendelea tu na aya inayofuata."
+  },
+  "77": {
+   "tr": "Kusimama pale maana isipokamilika ni kubaya. Unaweza kusimama hapo ukilazimika, kisha unaanza tena kutoka kabla yake.",
+   "ex": "Mfano ni kusimama kwenye <x-q v=\"1:2\" w=\"1\"/> peke yake: “Sifa zote” bado haituambii lolote. Pumzi ikikuishia, simama, kisha rudi nyuma na uyaunganishe maneno."
+  },
+  "78": {
+   "tr": "Hakuna katika Qur’ani kisimamo kilicho wajibu, wala kilicho haramu, isipokuwa chenye sababu.",
+   "ex": "Zakariyya al-Ansari na Ali al-Qari wanaeleza hivi. Kutosimama mahali fulani si dhambi kwa hilo lenyewe. Kisimamo ni haramu ikiwa mtu anakichagua kwa makusudi ili kutoa maana isiyo sahihi, kwa mfano kusimama baada ya “Hakuna mungu”."
+  },
+  "79": {
+   "tr": "Yajue maneno yaliyoandikwa kwa kutenganishwa na kwa kuunganishwa, na ta, kama yalivyokuja katika msahafu mkuu.",
+   "ex": "Hili linakusaidia pumzi inapokuishia. Maneno mawili madogo yakiwa yameandikwa kwa kutenganishwa, unaweza kusimama kwenye la kwanza. Yakiwa yameandikwa kama neno moja, simama mwishoni tu. Zakariyya al-Ansari anasema kwamba msahafu mkuu ni nakala ya Uthman mwenyewe. Ali al-Qari anasema kwamba ni nakala zote alizozituma."
+  },
+  "80": {
+   "tr": "Basi katika maneno kumi tenganisha <x-a>أَن لَّا</x-a>: pamoja na <x-a>مَلْجَأ</x-a>, na pamoja na <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "“Kwamba si” imeandikwa kama maneno mawili mahali kumi. Mahali pengine kwa kawaida ni neno moja, <x-a>ألا</x-a>. Mahali pa kwanza pawili ni al-Tawbah <x-q v=\"9:118\" w=\"16-18\"/> na Hud <x-q v=\"11:14\" w=\"9-13\"/>. Kuna tofauti kuhusu mahali pamoja katika al-Anbiya <x-q v=\"21:87\" w=\"14-16\"/>. Msahafu wetu umeyaandika kwa kutenganishwa."
+  },
+  "81": {
+   "tr": "na pamoja na <x-a>تَعْبُدُوا</x-a> katika Ya-Sin na ya pili katika Hud; pamoja na <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> na <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "Hizo ni sita zaidi: Ya-Sin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, al-Mumtahanah <x-q v=\"60:12\" w=\"8-10\"/>, al-Hajj <x-q v=\"22:26\" w=\"6-8\"/>, al-Qalam <x-q v=\"68:24\" w=\"1-3\"/> na al-Dukhan <x-q v=\"44:19\" w=\"1-4\"/>. Ile ya kwanza katika Hud imeunganishwa: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "na pamoja na <x-a>أَن لَّا يَقُولُوا</x-a> na <x-a>لَا أَقُولَ</x-a>. Tenganisha <x-a>إِن مَّا</x-a> katika al-Ra‘d. Yenye fat-ha iunganishe. Na <x-a>عَن مَّا</x-a>",
+   "ex": "Mbili za mwisho kati ya kumi ziko katika al-A‘raf: <x-q v=\"7:169\" w=\"24-26\"/> na <x-q v=\"7:105\" w=\"3-5\"/>. “Ikiwa” imeandikwa kwa kutenganishwa katika al-Ra‘d <x-q v=\"13:40\" w=\"1-2\"/>. Yenye fat-ha ni <x-a>أما</x-a>, daima neno moja, kama katika <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "pamoja na <x-a>نُهُوا</x-a>, itenganishe. Tenganisha <x-a>مِن مَّا</x-a> katika al-Rum na al-Nisa. Kuna tofauti kuhusu ile ya al-Munafiqun. Tenganisha <x-a>أَم مَّنْ</x-a> pamoja na <x-a>أَسَّسَ</x-a>,",
+   "ex": "Mahali pake ni al-A‘raf <x-q v=\"7:166\" w=\"3-5\"/>, al-Rum <x-q v=\"30:28\" w=\"8-10\"/>, al-Nisa <x-q v=\"4:25\" w=\"10-12\"/> na al-Tawbah <x-q v=\"9:109\" w=\"10-12\"/>. Katika al-Munafiqun nakala za zamani zilitofautiana. Msahafu wetu umeyaandika kwa kutenganishwa: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "katika Fussilat, katika al-Nisa na katika sura ya dhabihu. Tenganisha <x-a>حَيْثُ مَا</x-a>, na <x-a>أَن لَّمْ</x-a> yenye fat-ha. Na yenye kasra, <x-a>إِنَّ مَا</x-a>",
+   "ex": "Mahali patatu pa <x-a>أم من</x-a> ni Fussilat <x-q v=\"41:40\" w=\"14-15\"/>, al-Nisa <x-q v=\"4:109\" w=\"14-15\"/> na al-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> iko mara mbili katika al-Baqarah: <x-q v=\"2:144\" w=\"15-16\"/> na <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> iko katika al-An‘am <x-q v=\"6:131\" w=\"2-3\"/> na al-Balad <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "katika al-An‘am. Yenye fat-ha itenganishe kabla ya <x-a>يَدْعُونَ</x-a>, mara zote mbili. Kuna tofauti kuhusu zile za al-Anfal na al-Nahl.",
+   "ex": "Yenye kasra ni ya al-An‘am <x-q v=\"6:134\" w=\"1-2\"/>. Mbili zenye fat-ha ni za al-Hajj <x-q v=\"22:62\" w=\"6-8\"/> na Luqman <x-q v=\"31:30\" w=\"6-8\"/>. Zile zenye tofauti ni za al-Anfal <x-q v=\"8:41\" w=\"2\"/> na al-Nahl <x-q v=\"16:95\" w=\"7\"/>. Msahafu wetu umeziunganisha zote mbili."
+  },
+  "86": {
+   "tr": "Tenganisha <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Wanatofautiana kuhusu ile iliyo pamoja na <x-a>رُدُّوا</x-a>, na pia kuhusu <x-a>قُلْ بِئْسَمَا</x-a>. Na kuunganisha ndiyo njia katika",
+   "ex": "Ya kwanza iko katika Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. Ya pili iko katika al-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, na msahafu wetu umeiandika kwa kutenganishwa. Ya tatu iko katika al-Baqarah <x-q v=\"2:93\" w=\"20-22\"/>, na msahafu wetu umeiunganisha. Sentensi inakamilika katika ubeti unaofuata."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> na <x-a>اشْتَرَوْا</x-a>. Tenganisha <x-a>فِي مَا</x-a> pamoja na <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, na <x-a>يَبْلُوَ</x-a> mara zote mbili,",
+   "ex": "<x-a>بئسما</x-a> ni neno moja katika al-A‘raf <x-q v=\"7:150\" w=\"9-10\"/> na al-Baqarah <x-q v=\"2:90\" w=\"1-2\"/>. Kisha yanakuja mahali kumi na moja pa <x-a>في ما</x-a>. Pa kwanza patano ni al-An‘am <x-q v=\"6:145\" w=\"4-6\"/>, al-Nur <x-q v=\"24:14\" w=\"10-12\"/>, al-Anbiya <x-q v=\"21:102\" w=\"5-7\"/>, al-Ma’idah <x-q v=\"5:48\" w=\"37-39\"/> na mwisho wa al-An‘am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "ya pili yenye <x-a>فَعَلْنَ</x-a>, al-Waqi‘ah, al-Rum, zote mbili za al-Zumar, na al-Shu‘ara. Na nyingine ziunganishe.",
+   "ex": "Hizi sita ni al-Baqarah <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqi‘ah <x-q v=\"56:61\" w=\"6-7\"/>, al-Rum <x-q v=\"30:28\" w=\"14-15\"/>, al-Zumar <x-q v=\"39:3\" w=\"21-22\"/> na <x-q v=\"39:46\" w=\"13-14\"/>, na al-Shu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. Mtoto wa mshairi anayaelewa maneno ya mwisho kuwa “unganisha kila mahali isipokuwa hizi kumi na moja”. Al-Qari anasema kwamba ile ya al-Shu‘ara pekee ndiyo inayokubaliwa na wote. Katika nyingine kumi nakala zinatofautiana, na kutenganisha kunapendelewa."
+  },
+  "89": {
+   "tr": "Unganisha <x-a>فَأَيْنَمَا</x-a>, kama ile ya al-Nahl. Tofauti imetajwa katika al-Shu‘ara, al-Ahzab na al-Nisa.",
+   "ex": "“Popote” ni neno moja katika al-Baqarah <x-q v=\"2:115\" w=\"4\"/> na al-Nahl <x-q v=\"16:76\" w=\"15\"/>. Katika mahali patatu penye tofauti, msahafu wetu umeiandika kwa kutenganishwa katika al-Shu‘ara <x-q v=\"26:92\" w=\"3-4\"/>, na umeiunganisha katika al-Ahzab <x-q v=\"33:61\" w=\"2\"/> na al-Nisa <x-q v=\"4:78\" w=\"1\"/>. Kwingineko kote imeandikwa kwa kutenganishwa."
+  },
+  "90": {
+   "tr": "Unganisha <x-a>فَإِلَّمْ</x-a> katika Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> na <x-a>نَجْمَعَ</x-a>, na <x-a>كَيْلَا</x-a> pamoja na <x-a>تَحْزَنُوا</x-a>, na pamoja na <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Mahali pake ni Hud <x-q v=\"11:14\" w=\"1\"/>, al-Kahf <x-q v=\"18:48\" w=\"13-14\"/>, al-Qiyamah <x-q v=\"75:3\" w=\"3-4\"/>, Al Imran <x-q v=\"3:153\" w=\"14-15\"/> na al-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Kila moja imeandikwa kama neno moja, kwa hiyo usisimame katikati yake."
+  },
+  "91": {
+   "tr": "na katika al-Hajj, na pamoja na <x-a>عَلَيْكَ حَرَج</x-a>. Na wametenganisha <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> na <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Mbili za mwisho zilizounganishwa ni al-Hajj <x-q v=\"22:5\" w=\"50\"/> na al-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Zilizoandikwa kwa kutenganishwa ni al-Nur <x-q v=\"24:43\" w=\"31-33\"/>, al-Najm <x-q v=\"53:29\" w=\"2-4\"/>, Ghafir <x-q v=\"40:16\" w=\"1-2\"/> na al-Dhariyat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Tenganisha <x-a>مَالِ</x-a> pamoja na <x-a>هَٰذَا</x-a>, na <x-a>الَّذِينَ</x-a> na <x-a>هَٰؤُلَاءِ</x-a>. Unganisha <x-a>تَحِينَ</x-a> katika msahafu mkuu, lakini hili limesemwa kuwa ni kosa.",
+   "ex": "Ya kwanza imeandikwa kwa kutenganishwa katika al-Kahf <x-q v=\"18:49\" w=\"10-11\"/>, al-Furqan <x-q v=\"25:7\" w=\"2-3\"/>, al-Ma‘arij <x-q v=\"70:36\" w=\"1-2\"/> na al-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. Ya pili iko katika sura Sad. Abu Ubayd alisema kwamba aliiona <x-a>ت</x-a> ikiwa imeunganishwa na <x-a>حين</x-a> katika msahafu huo. Mshairi anasema katika kitabu chake al-Nashr kwamba naye aliiona hivyo. Wanachuoni wengi hawakukubali kuunganisha huku, na msahafu wetu una <x-q v=\"38:3\" w=\"8-9\"/>. Baadhi ya nakala za shairi hapa zinasema “imesemwa: hapana”."
+  },
+  "93": {
+   "tr": "Unganisha <x-a>وَزَنُوهُمْ</x-a> na <x-a>كَالُوهُمْ</x-a>. Vivyo hivyo, usitenganishe neno na <x-a>ال</x-a>, <x-a>يَا</x-a> au <x-a>هَا</x-a>.",
+   "ex": "Katika al-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> hakuna alif baada ya <x-a>و</x-a>, kwa hiyo “wao” ni sehemu ya neno na huwezi kusimama kabla yake. Al-, <i>yaa</i> (ewe) na <i>haa</i> ya kuvuta usikivu nazo ni sehemu ya neno linalofuata, kama katika <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> na <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> katika al-Zukhruf ameiandika kwa ta iliyo wazi, na katika al-A‘raf, al-Rum, Hud, Maryam na al-Baqarah.",
+   "ex": "“Rehema” kwa kawaida huandikwa kwa <x-a>ة</x-a>, na unasimama juu yake kwa <i>h</i>. Katika mahali saba ina <x-a>ت</x-a> iliyo wazi, na Hafs anasimama kwa <i>t</i>: al-Zukhruf <x-q v=\"43:32\" w=\"3\"/> na <x-q v=\"43:32\" w=\"21\"/>, al-A‘raf <x-q v=\"7:56\" w=\"11\"/>, al-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/> na al-Baqarah <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> iko humo pia, na mara tatu katika al-Nahl, mara mbili katika Ibrahim, zote zikiwa za mwisho, na ya pili katika al-Ma’idah, pamoja na <x-a>هَمَّ</x-a>;",
+   "ex": "“Neema” ina <x-a>ت</x-a> iliyo wazi mahali kumi na moja. “Humo” ni al-Baqarah <x-q v=\"2:231\" w=\"27\"/>. Katika al-Nahl ni <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> na <x-q v=\"16:114\" w=\"8\"/>. Katika Ibrahim ni <x-q v=\"14:28\" w=\"6\"/> na <x-q v=\"14:34\" w=\"8\"/>. Katika al-Ma’idah ni <x-q v=\"5:11\" w=\"5\"/>, aya inayohusu watu “waliokusudia” kushambulia."
+  },
+  "96": {
+   "tr": "kisha Luqman na Fatir, kama al-Tur, na Al Imran. <x-a>لَعْنَت</x-a> iko humo na katika al-Nur.",
+   "ex": "Nne za mwisho kati ya kumi na moja ni Luqman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, al-Tur <x-q v=\"52:29\" w=\"4\"/> na Al Imran <x-q v=\"3:103\" w=\"8\"/>. “Laana” ina <x-a>ت</x-a> iliyo wazi katika Al Imran <x-q v=\"3:61\" w=\"22\"/> na al-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "Na <x-a>امْرَأَت</x-a> iko katika Yusuf, Al Imran, al-Qasas na al-Tahrim. <x-a>مَعْصِيَت</x-a> iko tu katika sura inayoanza kwa “Allah amesikia”.",
+   "ex": "“Mke” lina <x-a>ت</x-a> iliyo wazi pale mume wake anapotajwa pamoja naye: Yusuf <x-q v=\"12:30\" w=\"5\"/> na <x-q v=\"12:51\" w=\"18\"/>, Al Imran <x-q v=\"3:35\" w=\"3\"/>, al-Qasas <x-q v=\"28:9\" w=\"2\"/>, na al-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> na <x-q v=\"66:11\" w=\"6\"/>. “Uasi” uko mara mbili katika al-Mujadilah: <x-q v=\"58:8\" w=\"16\"/> na <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> iko katika al-Dukhan. <x-a>سُنَّت</x-a> iko katika Fatir, zote, katika al-Anfal, na nyingine katika Ghafir.",
+   "ex": "“Mti” uko katika al-Dukhan <x-q v=\"44:43\" w=\"2\"/>. “Desturi” ina <x-a>ت</x-a> iliyo wazi mahali patano: tatu katika aya moja ya Fatir, <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> na <x-q v=\"35:43\" w=\"24\"/>, kisha al-Anfal <x-q v=\"8:38\" w=\"15\"/> na Ghafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> katika al-Waqi‘ah, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a>, na <x-a>كَلِمَت</x-a>",
+   "ex": "Kila moja kati ya hizi ina <x-a>ت</x-a> iliyo wazi mahali pamoja: al-Qasas <x-q v=\"28:9\" w=\"4\"/>, al-Waqi‘ah <x-q v=\"56:89\" w=\"3\"/>, al-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> na al-Tahrim <x-q v=\"66:12\" w=\"2\"/>. Mahali pa neno la mwisho panakuja katika ubeti unaofuata."
+  },
+  "100": {
+   "tr": "katikati ya al-A‘raf. Na kila neno wanalotofautiana kama ni la wingi au la umoja linajulikana kwa ta iliyo wazi.",
+   "ex": "Mahali katika al-A‘raf ni <x-q v=\"7:137\" w=\"13\"/>. Sehemu ya pili inatoa kanuni ya jumla. Kama baadhi ya wasomaji wanalisoma neno kwa umoja na wengine kwa wingi, linaandikwa kwa <x-a>ت</x-a> iliyo wazi, kama katika <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> na <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Anza kitenzi chenye hamza ya kuunganisha kwa dhamma, ikiwa herufi ya tatu ya kitenzi hicho ina dhamma.",
+   "ex": "Hamza ya kuunganisha (hamzatul-wasl, <x-a>ٱ</x-a>) hutamkwa pale tu unapoanza na neno hilo. Dhamma ni irabu fupi <i>u</i>. Katika <x-q v=\"2:58\" w=\"3\"/> herufi ya tatu inayo, kwa hiyo anza kwa <i>u</i>. Somo linataja vitenzi vitano ambavyo hata hivyo unavianza kwa <i>i</i>."
+  },
+  "102": {
+   "tr": "Ipe kasra herufi hiyo ikiwa na kasra au fat-ha. Katika nomino, isipokuwa lam ya “al-”, ina kasra pia, na katika",
+   "ex": "Herufi ya tatu ikiwa na <i>i</i> au <i>a</i>, anza kwa <i>i</i>, kama katika <x-q v=\"2:60\" w=\"6\"/> na <x-q v=\"20:24\" w=\"1\"/>. “Al-” huanza kwa <i>a</i>, kama katika <x-q v=\"1:2\" w=\"1\"/>. Al-Qari analisoma neno la mwisho la ubeti huu kuwa “kamili”, si “na katika”."
+  },
+  "103": {
+   "tr": "mwana, pamoja na binti, mwanamume, na mbili, na mwanamke, na jina, pamoja na mbili ya kike.",
+   "ex": "Nomino hizi saba nazo huanza kwa <i>i</i>. Katika Qur’ani zinaonekana hivi: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> na <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Jihadhari usisimame kwa irabu kamili. Ila ukitumia rawm, basi ni sehemu ya irabu,",
+   "ex": "Unasimama kwenye herufi isiyo na irabu. Rawm ni njia ya ziada: unatamka sehemu ndogo ya irabu, kwa sauti ya chini sana hivi kwamba aliye karibu nawe tu ndiye anayeweza kuisikia."
+  },
+  "105": {
+   "tr": "lakini si kwenye fat-ha wala nasb. Na fanya ishmam, ishara ya sauti ya <i>u</i>, kwenye raf‘ na dhamma.",
+   "ex": "Rawm ni ya <i>u</i> na <i>i</i>, si ya <i>a</i>. Ishmam ni ya <i>u</i> pekee: simama bila irabu, kisha viringa midomo bila sauti. Inaonekana, haisikiki. Nasb na raf‘ ni majina ya <i>a</i> na <i>u</i> zinazotokana na sarufi."
+  },
+  "106": {
+   "tr": "Shairi langu, al-Muqaddimah, sasa limefika mwisho. Ni zawadi yangu kwa msomaji wa Qur’ani.",
+   "ex": "Mshairi analiita shairi lote zawadi kwako wewe unayesoma."
+  },
+  "107": {
+   "tr": "Beti zake kwa idadi ni qaf na zay. Anayeimudu tajwid atapata uongofu.",
+   "ex": "Ubeti huu si wa Ibn al-Jazari. Wanachuoni wa baadaye waliuongeza ili kuhesabu beti. Katika mfumo wa zamani herufi husimamia namba: <x-a>ق</x-a> ni 100 na <x-a>ز</x-a> ni 7, kwa hiyo shairi lina beti 107. Beti mbili zilizoongezwa hazimo katika idadi hiyo."
+  },
+  "108": {
+   "tr": "Sifa za Allah ndizo mhuri wake, na baada yake rehema na amani",
+   "ex": "Mhuri hufunga barua. Mshairi analifunga shairi kwa sifa na dua, kama lilivyoanza."
+  },
+  "109": {
+   "tr": "juu ya Mtume mteule, jamaa zake, maswahaba wake na wanaofuata njia yake.",
+   "ex": "Ubeti huu nao uliongezwa na wanachuoni wa baadaye, ili kukamilisha dua ya ubeti uliotangulia. Ndiyo maana nakala zilizochapishwa hazikubaliani juu ya maneno yake, na baadhi zimeuacha."
+  }
+ }
+}

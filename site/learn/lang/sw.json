@@ -25,6 +25,9 @@
   "about": "Kuhusu"
  },
  "pages": {
+  "poems": "Mashairi ya tajwid",
+  "tuhfah": "Tuhfatul Atfaal, ubeti kwa ubeti",
+  "jazariyyah": "Al-Jazariyyah, ubeti kwa ubeti",
   "404": "Ukurasa haukupatikana",
   "home": "Ghunna ni nini",
   "how-long": "Ghunna ivutwe kiasi gani",
@@ -67,6 +70,9 @@
   "privacy": "Faragha"
  },
  "slugs": {
+  "poems": "mashairi-ya-tajwid",
+  "tuhfah": "tuhfatul-atfaal-kiswahili",
+  "jazariyyah": "al-jazariyyah-kiswahili",
   "404": "404",
   "home": "",
   "how-long": "ghunna-harakah-ngapi",
@@ -154,8 +160,15 @@
  "reciters": {},
  "name": "Kiswahili",
  "checked": true,
+ "poemsChecked": false,
  "count": { "one": "harakah {n}", "other": "harakah {n}" },
  "ui": {
+  "poemFrom": "Ubeti wenye hukumu hii",
+  "poemLesson": "Somo:",
+  "poemSep": ", ",
+  "poemAlso": "Baadhi ya matoleo yanasoma",
+  "poemFor": "badala ya",
+  "poemSend": "Tuma ubeti huu",
   "play": "Cheza",
   "slow": "Polepole",
   "loop": "Rudia",
