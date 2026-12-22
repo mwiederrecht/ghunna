@@ -1,6 +1,6 @@
 # Uzbek terms (uz)
 
-Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come from Uzbek teaching sources that were opened and read. Rules come from the site's own Arabic sources, never from this list. Latin script is used throughout; quotations keep the script of their source.
+Written by AI, 22 Dec 2026, and checked the same day by a second AI pass that did not write the pages. The spelling, meaning and usage of each term come from Uzbek teaching sources that were opened and read. Rules come from the site's own Arabic sources, never from this list. Latin script is used throughout; quotations keep the script of their source.
 
 ## Sources
 
@@ -17,6 +17,7 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **[G4]** Guliston Academy, qalqala harflari. https://www.gulistonacademy.com/blog/qalqala-harflari
 - **[G5]** Guliston Academy, Muallim soniy. https://www.gulistonacademy.com/blog/muallim-soniy-nima
 - **[G6]** Guliston Academy, tajvid nima. https://www.gulistonacademy.com/blog/tajvid-nima
+- **[G7]** Guliston Academy, Tuhfatul atfol. https://www.gulistonacademy.com/blog/tuhfatul-atfol
 - **[O]** Odinaxon Muhammad Yusuf, "Муфассал тажвид" (Hilol Nashr, 2014): foreword and table of contents only. https://old.islom.uz/generate/pdf/2248
 - **[T]** Turkish Ministry of Education, Kur'an-ı Kerim 9, p. 58, for the length of one alif. https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf
 
@@ -29,7 +30,7 @@ The Uzbek sources above count in **harakat**, the "counts" of this site. No Uzbe
 - [G1] "G'unna odatda ikki harakat miqdorida qilinadi"
 - [T] one alif: "Bir elif miktarı ise sesi iki hareke okuyacak zaman kadar uzatmaktır."
 
-So the counts on the pages are the same as in Uzbek lessons, and one alif is two of them. The two finger measures do not agree (open **or** close, bend **and** straighten), so the pages tell learners to count *ba-ba*.
+So the counts on the pages are the same as in Uzbek lessons, and one alif is two of them. The two finger measures do not agree (open **or** close, bend **and** straighten), so the pages count in *ba-ba*.
 
 ## Terms
 
@@ -55,9 +56,10 @@ So the counts on the pages are the same as in Uzbek lessons, and one alif is two
 | basmala, istioza | bismilloh | [B] "Истиоза", "басмала" |
 | sakta | sakt | [B] "Сакта қилиш" |
 | hamzai vasl | vasliy hamza | [O] "Қатъий ва васлий ҳамзалар". "Hamzai vasl" as in the Uzbek locale of mushaftajweed |
+| qamariy harf, shamsiy harf | | [G7] "Lomi ta'rif va fe'l lomi – qamariy va shamsiy harflar" |
 | ochiq xato, yashirin xato | lahni jaliy, lahni xofiy | [L] "лаҳни жалий", "лаҳни хофий"; [G6] |
 
-UNVERIFIED in an Uzbek source opened here, taken from the Uzbek locale of mushaftajweed: ravm, ishmom, imola, tashil, naql, taqlil, ivaz mad, qamariy and shamsiy harf, lafzi jalola. Also ours: the names of the stop kinds (tom, kofiy, hasan, qabih).
+UNVERIFIED in an Uzbek source opened here, taken from the Uzbek locale of mushaftajweed: ravm, ishmom, imola, tashil, naql, taqlil, ivaz mad, lafzi jalola. Also ours: the names of the stop kinds (tom, kofiy, hasan, qabih). The checking pass searched old.quran.uz, old.islom.uz and Guliston Academy for all of these again and did not find them. Each one is explained in plain words on the page that teaches it.
 
 ## Choices
 
@@ -66,14 +68,15 @@ UNVERIFIED in an Uzbek source opened here, taken from the Uzbek locale of mushaf
 - **harakat** is the count and also the name of the vowel signs. Where a page means the vowel sound it says "unli"; `how-long` explains both meanings.
 - **ushlab turmoq** for holding a ghunna, **choʻzmoq** for stretching a vowel.
 - Letter names in the traditional Uzbek form: bo, to, so, jim, ho, xo, dol, zol, ro, lom, mim, nun, vov, yo.
-- The romanised reading uses Uzbek letters. Long vowels are doubled (aa, ii, uu), after [A] «чўзиқ “а" (аа)». Letters that Uzbek does not tell apart (ث س ص, ذ ز ض ظ) share a letter, so the reading is a help beside the Arabic, not a replacement.
+- The romanised reading uses Uzbek letters. Long vowels are doubled (aa, ii, uu), after [A] «чўзиқ “а" (аа)». Letters that Uzbek does not tell apart keep a mark: ṯ ḏ, ṣ ḍ ṭ ẓ, ḥ and ʿ (ayn), with ʼ for hamza. If they shared a letter, the line would teach the very mix-up that [G3] calls the most common mistake. `makharij` explains the marks, and the foot of every page says that the line is only a rough help.
+- **dvijok** for "engine" on the developer pages: the everyday word among programmers, with "engine" beside it on the first page.
 - "Siz" throughout.
 
 ## Where Uzbek teaching says something else
 
 - **Qalqala.** [S] lists three levels: large (a doubled letter at a stop), middle (at a stop) and small (inside a word). The page gives this beside the two-level and four-level lists.
-- **Idgham with ghunna.** [N] calls all four letters incomplete (ноқис). The page names both views.
-- **Lips in iqlab.** [N] closes the lips gently and counts leaving them open as a mistake. The page gives both views and cites this one.
-- **Separated madd.** [G2] gives 2, 4 or 5. These pages give four or five for Hafs by al-Shatibiyyah and explain where two comes from.
+- **Idgham with ghunna.** [N] calls all four letters incomplete (ноқис). The page names both views and cites [N].
+- **Lips in iqlab.** [N] closes the lips gently and counts leaving them open as a mistake, and pressing them hard too. The page gives both views and says this of the lesson.
+- **Separated madd.** [G2] gives 2, 4 or 5, and says four or five is the most widespread for Hafs. These pages give four or five for Hafs by al-Shatibiyyah and explain where two comes from.
 - **Basmala in the middle of al-Tawbah.** [B] is content with the istioza alone. The page names this view.
 - **Finger.** See above.

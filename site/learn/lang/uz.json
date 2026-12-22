@@ -5,26 +5,24 @@
  "translit": {
   "j": "j",
   "sh": "sh",
-  "th": "s",
-  "dh": "z",
+  "th": "ṯ",
+  "dh": "ḏ",
   "kh": "x",
   "gh": "gʻ",
-  "ḥ": "h",
-  "ṣ": "s",
-  "ḍ": "z",
-  "ṭ": "t",
-  "ẓ": "z",
+  "ḥ": "ḥ",
+  "ṣ": "ṣ",
+  "ḍ": "ḍ",
+  "ṭ": "ṭ",
+  "ẓ": "ẓ",
   "q": "q",
   "w": "v",
-  "ʿ": "ʼ",
+  "ʿ": "ʿ",
   "ʾ": "ʼ",
   "ā": "aa",
   "ī": "ii",
   "ū": "uu",
   "ē": "ee",
-  " ʿ": " ",
   " ʾ": " ",
-  "-ʿ": "-",
   "-ʾ": "-"
  },
  "mushaf": "uz/",
@@ -275,7 +273,7 @@
   ],
   "madd-iwad": [
    "“-an”da toʻxtash",
-   "Toʻxtaganda “-an” ikki harakatli choʻziq a boʻladi (yumaloq toda emas)."
+   "Toʻxtaganda “-an” ikki harakatli choʻziq a boʻladi. Yumaloq toga (ة) bu tegishli emas."
   ],
   "hamzat-wasl": [
    "Ulovchi alif",
@@ -302,7 +300,7 @@
   "duri": "Husariy (Duriy)"
  },
  "name": "Oʻzbekcha",
- "checked": false,
+ "checked": true,
  "count": {
   "one": "{n} harakat",
   "other": "{n} harakat"
@@ -333,7 +331,7 @@
   "crumb": "Siz shu yerdasiz",
   "footer": "Sayt",
   "teacher": "Tajvid ustozdan eshitib oʻrganiladi. Bu sahifalar tushunish va mashq qilish uchun; oʻqishingizni esa ustozga tinglating.",
-  "credit": "Qurʼon matni: Tanzil. Tilovatlar quranicaudio.com va mp3quran.net saytlaridan eshittiriladi. Sahifada boshqacha aytilmagan boʻlsa, qoidalar Hafs an Osim rivoyatining Shotibiya yoʻli boʻyicha berilgan.",
+  "credit": "Qurʼon matni: Tanzil. Tilovatlar quranicaudio.com va mp3quran.net saytlaridan eshittiriladi. Sahifada boshqacha aytilmagan boʻlsa, qoidalar Hafs an Osim rivoyatining Shotibiya yoʻli boʻyicha berilgan. Lotincha oʻqilish faqat taxminiy yordam: arabcha matnga va qorining ovoziga tayaning.",
   "dg": {
    "nose": "burun",
    "mouth": "ogʻiz",

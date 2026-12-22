@@ -64,13 +64,12 @@
   qoidada keyingi harf ham qatnashsa (iqlob, idgʻom), oraliq ikkalasini ham oladi.
   Oraliqlar bemalol ustma-ust tushadi: ٱلرَّحْمَٰنُ soʻzidagi ikkilangan ro birdaniga uch
   annotatsiya ichida turadi: aniqlik artiklining qoʻshilishi, qalin ro va yashirilgan
-  titrash. Annotatsiyasi yoʻq harflar esa shunchaki aniq oʻqiladi; dvijok faqat qoida
-  ishlaydigan joyda oraliq chiqaradi.</p>
+  titrash. Annotatsiyasi yoʻq harflar esa shunchaki aniq oʻqiladi; dvijok faqat qoida amal qiladigan joyda oraliq chiqaradi.</p>
 </section>
 
 <section id="per-letter">
   <h2>Harflar boʻyicha koʻrinish</h2>
-  <p>Bitta harfga nima tegishli ekanini bilish uchun oraliqlarni oʻrni boʻyicha saralang.
+  <p>Bitta harfga nima tegishli ekanini bilish uchun oraliqlarni oʻrni boʻyicha filtrlang.
   <code>annotationsAt</code> aynan shuni qiladi:</p>
   <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
 
@@ -121,7 +120,7 @@ annotate("مِن رَّبِّهِمْ");
       normallashtirish belgilar oʻrnini almashtiradi va tokenizator tayanadigan farqlarni
       yoʻq qiladi.</li>
     <li>Nomaʼlum kod nuqtalari, asos harfi yoʻq belgilar va boʻsh kirish
-      <code>TokenizeError</code> beradi. Xato ataylab baland ovozda aytiladi: bu Qurʼon, va
+      <code>TokenizeError</code> beradi. Xato ataylab ochiq bildiriladi: bu Qurʼon, va
       dvijok jimgina taxmin qilmaydi.</li>
     <li>Manbalar biror joyda ikki maqbul oʻqishni rivoyat qilgan boʻlsa, annotatsiya jimgina
       bittasini tanlamay, <code>confidence: "flagged"</code> bilan chiqariladi.</li>

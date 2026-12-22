@@ -2,7 +2,7 @@
   "name": "Oʻzbekcha",
   "dir": "ltr",
   "locale": "uz_UZ",
-  "checked": false,
+  "checked": true,
   "text": {
     "Rule catalog": "Qoidalar katalogi",
     "Every rule, with its line.": "Har bir qoida oʻz bayti bilan.",
