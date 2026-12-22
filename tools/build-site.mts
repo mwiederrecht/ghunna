@@ -59,7 +59,7 @@ const LANG: Record<"en" | "ar", {
   },
 };
 
-const framing = (l: Lang) => l === "en" || l === "ar" ? LANG[l] : {
+const framing = (l: Lang) => l === "en" ? { ...LANG.en, tag: T("en", LANG.en.tag, ""), footer: T("en", LANG.en.footer, "") } : l === "ar" ? LANG.ar : {
   htmlLang: l, dir: DEV[l]!.dir, nameFoot: "ghunna", name: DEV[l]!.name, locale: DEV[l]!.locale,
   tag: T(l, LANG.en.tag, ""), footer: T(l, LANG.en.footer, ""),
 };
@@ -199,8 +199,8 @@ function rulesBody(lang: Lang): string {
     "This page is generated from <code>RULE_META</code>, the table the package ships, so the catalog and the code agree by construction.",
     "هذه الصفحة مُولَّدة من <code>RULE_META</code>، الجدول الذي يُشحن مع الحزمة، فيتطابق الفهرس والكود بحكم البناء.")}</p>
   <p>${T(lang,
-    "Each entry gives the canonical Arabic name, transliteration and English gloss, the derivation template in English and Arabic, the citation into the source poem, and the cited couplets verbatim. In the templates, <code>{t}</code> is replaced with the trigger letters and <code>{n}</code> with the following letter at annotation time. Entries marked <i>waqf-dependent</i> change with the recitation mode described in <a href=\"" + relHref(lang, "waqf") + "\">the waqf model</a>.",
-    "كلُّ مدخلٍ يذكر الاسم العربي المعتمد، ونقحرته وترجمته، وقالب الاستنباط بالعربية والإنجليزية، والإحالة إلى المنظومة، والبيت المُحال إليه نصًّا. في القوالب يحلّ <code>{t}</code> محلّ الحرف المُوجِب و<code>{n}</code> محلّ الحرف التالي عند الاستنباط. والمداخل الموسومة <i>متعلّق بالوقف</i> تتغيّر بحسب حال التلاوة الموصوفة في <a href=\"" + relHref(lang, "waqf") + "\">نموذج الوقف</a>.")}</p>
+    "Each entry gives the canonical Arabic name, transliteration and English gloss, the derivation template in English and Arabic, the citation into the source poem, and the cited couplets verbatim. In the templates, <code>{t}</code> is replaced with the trigger letters and <code>{n}</code> with the following letter at annotation time. Entries marked <i>waqf-dependent</i> change with the recitation mode described in <a href=\"/developers/waqf\">the waqf model</a>.",
+    "كلُّ مدخلٍ يذكر الاسم العربي المعتمد، ونقحرته وترجمته، وقالب الاستنباط بالعربية والإنجليزية، والإحالة إلى المنظومة، والبيت المُحال إليه نصًّا. في القوالب يحلّ <code>{t}</code> محلّ الحرف المُوجِب و<code>{n}</code> محلّ الحرف التالي عند الاستنباط. والمداخل الموسومة <i>متعلّق بالوقف</i> تتغيّر بحسب حال التلاوة الموصوفة في <a href=\"/developers/waqf\">نموذج الوقف</a>.")}</p>
 </section>
 `;
   for (const g of GROUPS) {
@@ -364,7 +364,7 @@ export function buildDevelopers(OUT: string, preview: boolean): string[] {
   SHOWN = devLangs();
   for (const lang of SHOWN) {
     const dir = join(PAGES, lang);
-    const made: Record<string, string> = { rules: rulesBody(lang), sources: sourcesBody(lang), api: apiBody(lang).replace("{start}", relHref(lang, "start")).replace("{rules}", relHref(lang, "rules")) };
+    const made: Record<string, string> = { rules: rulesBody(lang).replaceAll('href="/developers/', `href="${lang === "en" ? "" : "/" + lang}/developers/`), sources: sourcesBody(lang), api: apiBody(lang).replace("{start}", relHref(lang, "start")).replace("{rules}", relHref(lang, "rules")) };
     // English and Arabic copies of the generated pages are kept in the repository
     if (lang === "en" || lang === "ar") for (const [id, b] of Object.entries(made)) writeFileSync(join(dir, id + ".html"), `<!-- title: ${titleOf(lang, id)} -->\n` + b);
     for (const id of [...WRITTEN, ...Object.keys(made)]) {

@@ -39,6 +39,8 @@
   "Includes the bundled Qurʾān text (Tanzil Uthmani, carried intact). Adds <code>annotateVerse</code> and <code>getVerseText</code> on top of everything in the core entry.": "",
   "The corpus-free entry: <code>ghunna/core</code>": "",
   "The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.": "",
+  "the tajweed library": "",
+  "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "",
   "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.": "",
   "Learn tajweed": "",
   "The library": "",

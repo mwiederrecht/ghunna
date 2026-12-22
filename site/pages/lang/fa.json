@@ -59,6 +59,8 @@
   "Every open scholarly or engineering question ghunna answered by adopting a policy, logged with the diff signature that would expose it if wrong.": "هر پرسش باز علمی یا مهندسی که ghunna با برگزیدن یک سیاست پاسخ داده، همراه با نشانه‌ای که نادرستی آن را در مقایسه آشکار می‌کند.",
   "Every tajweed rule ghunna derives, generated from RULE_META: Arabic name, transliteration, English and Arabic derivation, and the cited couplet.": "همهٔ احکام تجویدی که ghunna استنباط می‌کند، ساخته‌شده از RULE_META: نام عربی، حرف‌نویسی لاتین، استنباط به انگلیسی و عربی، و بیت ارجاع‌شده.",
   "The two source poems in full: Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah, the line-numbered citation targets for every rule ghunna emits.": "متن کامل دو منظومهٔ منبع: تحفة الأطفال و مقدمهٔ جزریه، با شمارهٔ بیت‌هایی که هر حکم ghunna به آن ارجاع می‌دهد.",
-  "The full ghunna API, reproduced from the shipped TypeScript declaration files so the reference cannot drift from the code.": "API کامل ghunna، برگرفته از فایل‌های تعریف نوع TypeScript که با بسته عرضه می‌شوند، تا مرجع از کد فاصله نگیرد."
+  "The full ghunna API, reproduced from the shipped TypeScript declaration files so the reference cannot drift from the code.": "API کامل ghunna، برگرفته از فایل‌های تعریف نوع TypeScript که با بسته عرضه می‌شوند، تا مرجع از کد فاصله نگیرد.",
+  "the tajweed library": "کتابخانهٔ تجوید",
+  "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): آوای بینی در تجوید که نام کتابخانه از آن است. مجوز MIT. متن قرآن: Tanzil (بی‌تغییر و با ذکر منبع). هر حکم به بیت خود ارجاع می‌دهد."
  }
 }

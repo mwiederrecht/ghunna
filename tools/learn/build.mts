@@ -122,7 +122,7 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/<x-q ([^>]*?)\/>/g, (_, a: string) => {
     try { const o = attrs(a), r = parseRef(o.v!, o.w); return `<span class="qi" lang="ar" dir="rtl">${phrase(r, (o.rule ?? "").split(",").filter(Boolean), "stop" in o, "all" in o)}</span>${"noref" in o ? "" : ` <a class="qr" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a>`}`; } catch (e) { return err(e) as never; }
   });
-  b = b.replace(/<x-tr ([^>]*?)\/>/g, (_, a: string) => { const o = attrs(a); return `<i lang="ar-Latn">${roman(translit(parseRef(o.v!, o.w), "stop" in o))}</i>`; });
+  b = b.replace(/<x-tr ([^>]*?)\/>/g, (_, a: string) => { if (!P.translit) throw new Error(`${where}: this language shows no romanised reading: word it the way the Arabic page does`); const o = attrs(a); return `<i lang="ar-Latn">${roman(translit(parseRef(o.v!, o.w), "stop" in o))}</i>`; });
   b = b.replace(/<x-poem ([^>]*?)\/>/g, (_, a: string) => {
     const o = attrs(a), p = o.t as "tuhfah";
     return `<blockquote class="poem" lang="ar" dir="rtl">${o.n!.split(",").map((n) => { const l = poems[p]!.get(Number(n)); if (!l) throw new Error(`${where}: no line ${p}:${n}`); const [x, y] = l.split(/\s*\*\*\*\s*/); return `<p><span>${x}</span> <span>${y ?? ""}</span></p>`; }).join("")}<footer dir="${P.dir}" lang="${lang}">${P.poem[p]}, ${T.line} ${num(o.n!)}</footer></blockquote>`;
