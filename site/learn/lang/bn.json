@@ -17,6 +17,9 @@
   "about": "পরিচিতি"
  },
  "pages": {
+  "poems": "তাজবীদের কবিতা",
+  "tuhfah": "তুহফাতুল আতফাল, পঙ্‌ক্তি ধরে ধরে",
+  "jazariyyah": "আল-জাযারিয়্যাহ, পঙ্‌ক্তি ধরে ধরে",
   "404": "পাতাটি পাওয়া যায়নি",
   "home": "গুন্নাহ কী",
   "how-long": "গুন্নাহ কতটুকু লম্বা",
@@ -59,6 +62,9 @@
   "privacy": "গোপনীয়তা"
  },
  "slugs": {
+  "poems": "tajwid-er-kobita",
+  "tuhfah": "tuhfatul-atfal-bangla",
+  "jazariyyah": "jazariyyah-bangla",
   "404": "404",
   "home": "",
   "how-long": "gunnah-koto-alif",
@@ -279,11 +285,18 @@
  },
  "name": "বাংলা",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} হরকত",
   "other": "{n} হরকত"
  },
  "ui": {
+  "poemFrom": "কবিতায় এই নিয়ম",
+  "poemLesson": "পাঠ:",
+  "poemSep": ", ",
+  "poemAlso": "কোনো কোনো সংস্করণে",
+  "poemFor": "আছে, আর আমাদের পাঠে",
+  "poemSend": "পঙ্‌ক্তিটি পাঠান",
   "play": "শুনুন",
   "slow": "ধীরে",
   "loop": "বারবার",

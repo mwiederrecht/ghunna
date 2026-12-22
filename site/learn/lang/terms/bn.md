@@ -76,6 +76,22 @@ The pages keep the counts of their Arabic sources and tell the reader about the 
 | খাড়া যবর, খাড়া যের, উল্টা পেশ | | [M], [T] |
 | লাহনে জলী, লাহনে খফী | | [F45-46] |
 
+## Terms of the two poems
+
+| On the pages | Also seen | Source |
+|---|---|---|
+| মাদ্দে লাযিম কালমী, হারফী; মুসাক্কাল (ভারী), মুখাফ্‌ফাফ (হালকা) | হরফী | [D] and [M] "মাদ্দে লাযিম কালমী মুসাক্কাল", "মাদ্দে লাযিম হারফী মুখাফ্‌ফাফ" (read 23 Dec 2026) |
+
+Not found in a Bengali teaching source, so UNVERIFIED as local usage; each is explained in plain Bengali where it first appears:
+
+- ছোট (সগীর) ও বড় (কবীর) ইদগাম: only the second letter has a vowel, or both have
+- শাখা মাদ্দ (ফারয়ী): a madd longer than two counts, for a cause
+- রফা, নসব: a পেশ and a যবর that come from grammar
+- ইমাম মুসহাফ: the leading mushaf of Uthman
+- ইনহিরাফ, ইযলাক, ইসমাত, as on the page about the সিফাত
+
+**“বা”** for the letter is always in quotation marks before হরফ, since বা alone also means "or". **“তা”** is in quotation marks where it could be read as "it".
+
 ## Choices
 
 - **হরকত** is the count, because the bars show counts, and nothing else. Primers also use the word for the vowel signs, so the pages name those signs instead: যবর, যের বা পেশ. **আলিফ** is given beside it where a length matters.
