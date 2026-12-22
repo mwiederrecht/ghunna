@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
 import { letterLedger, letterViolations, lengthConfinedToSeat, renderLedger } from "../tools/riwayat/letter-ledger.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
@@ -62,5 +63,8 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.issues.filter(x => forbidden.has(x.kind))).toEqual([]);
     // This is deliberately a snapshot of unresolved candidates, not an
     // assertion that every provisional category is phonologically correct.
-    expect(renderLedger(result)).toBe(readFileSync("reports/warsh-letter-ledger.md", "utf8"));
+    // A compact digest retains full-output regression checking without writing
+    // another multi-megabyte report to this resource-constrained machine.
+    expect(createHash("sha256").update(renderLedger(result)).digest("hex"))
+      .toBe("5d6c99c2462b3146e3cf61f9ba1061d922071ce70403fd7370f9d6d19ce922d0");
   }, 180_000);

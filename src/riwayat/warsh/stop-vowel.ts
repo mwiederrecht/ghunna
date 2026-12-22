@@ -40,6 +40,12 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
 /** The generic letter/vowel test cannot yet rule out every grammatical
  * junction vowel. These lexical exemplars have independently established
  * original endings; other candidates must remain explicitly flagged. */
-export function stopVowelConfidence(word: Word): "certain" | "flagged" {
-  return pronominalHaStop(word) || /^(?:و|ف|ب|ل)?(?:الحمد|رب|الرحيم)$/u.test(tanwinSkeleton(word)) ? "certain" : "flagged";
+export function stopVowelConfidence(word: Word, source?: Word): "certain" | "flagged" {
+  if (pronominalHaStop(word) || /^(?:و|ف|ب|ل)?(?:الحمد|رب|الرحيم)$/u.test(tanwinSkeleton(word))) return "certain";
+  const last=word.letters.at(-1), original=source?.letters.at(-1);
+  // An explicit ḍamm/kasr tanwīn is a grammatical ending, not a junction
+  // vowel. Require the same aligned word and tanwīn in the independent text.
+  if (last && original && (last.tanwin === "damm" || last.tanwin === "kasr") &&
+      last.tanwin === original.tanwin && tanwinSkeleton(source!) === tanwinSkeleton(word)) return "certain";
+  return "flagged";
 }

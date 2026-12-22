@@ -69,7 +69,7 @@ export function fawatihMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annot
       derivation: naqlOpening ? "before aḥasiba, the final mīm receives naql; its letter-name may retain six counts or shorten to two" : info.length === "ayn" ? "the letter-name ʿayn has the two transmitted līn lengths" :
         info.length === "two" ? "this opening letter's name is a two-count madd" : "this opening letter's name has fixed-sukūn madd of six counts",
       citation: { text: "shatibiyyah", lines: naqlOpening ? [176, 226] : info.length === "two" ? [178] : [176, 177] },
-      waqfDependent: naqlOpening, confidence: info.length === "ayn" ? "flagged" : "certain", counts: count,
+      waqfDependent: naqlOpening, confidence: "certain", counts: count,
       ...(naqlOpening ? { wajh: { selected: `${count} ḥarakāt`, options: ["6 ḥarakāt", "2 ḥarakāt"] } } :
         info.length === "ayn" ? { wajh: { selected: `${count} ḥarakāt`, options: ["6 ḥarakāt", "4 ḥarakāt"] } } : {}) });
     if(naqlOpening && nextWord){

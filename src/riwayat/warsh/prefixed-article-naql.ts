@@ -39,11 +39,20 @@ export function prefixedArticleNaql(verse: TokenizedVerse, opts: AnnotateOptions
         if(!alif&&!separate)continue;
         const start=separate?.start??lam.start,end=separate?.end??carrier.end;
         if(separate&&[...existing,...out].some(a=>a.rule.startsWith("madd-")&&a.range[0]<=separate.start&&a.range[1]>=separate.end))continue;
+        const sourceTail=o.slice(i+4), targetTail=l.slice(i+(separate?4:3));
+        const sameTail=sourceTail.length===targetTail.length && sourceTail.every((letter,j)=>
+          letter.base===targetTail[j]?.base || HAMZA_FAMILY.has(letter.base) && !!targetTail[j] && HAMZA_FAMILY.has(targetTail[j]!.base));
+        const nextSource=sourceTail[0];
+        const stopped=opts.stopAt===word.index || word.index===verse.words.length-1 && opts.mode==="stop";
+        // A final consonant made sākin by a stop needs the combined stop rule.
+        const stopConflict=stopped && targetTail.length===1;
+        if(stopConflict || nextSource && (nextSource.shadda || isSakin(nextSource))) continue;
+        const confirmed=sameTail && !stopConflict && (!nextSource || !!(nextSource.vowel || nextSource.tanwin) && !nextSource.shadda);
         out.push({ rule: "madd-badal", name, range: [start,end],
           trigger: { letters: chars.slice(separate?.start??carrier.start, end).join(""), description: name.english },
           derivation: separate ? "the written long vowel follows the source-confirmed transferred hamzah and retains the badal lengths" :
             "the source form contains a long alif after the transferred hamzah, so the badal lengths remain",
-          citation: { text: "shatibiyyah", lines: [171, 172, 226] }, waqfDependent: false, confidence: "flagged", counts: choices.badal,
+          citation: { text: "shatibiyyah", lines: [171, 172, 226] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged", counts: choices.badal,
           wajh: { selected: `${choices.badal} ḥarakāt`, options: availableBadal(choices).map(x => `${x} ḥarakāt`) }, tahrirat: TAHRIRAT_SOURCE });
       }
     }

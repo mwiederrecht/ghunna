@@ -110,6 +110,22 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
       const leftExact = left?.strength === "exact" && left.sourceIndex === match.sourceIndex - 1;
       const rightExact = right?.strength === "exact" && right.sourceIndex === match.sourceIndex + 1;
       let anchored = naqlQaAnchored || (match.strength === "exact" ? leftExact || rightExact : leftExact && rightExact);
+      // At the beginning of a sūrah there is no preceding word to serve as
+      // a left anchor. Two consecutive exact words on the right establish the
+      // position of an otherwise weak first-word match.
+      const rightSecond = pairs[i + 2];
+      if (!anchored && i === 0 && match.strength === "weak" && rightExact && rightSecond?.strength === "exact" &&
+          rightSecond.sourceIndex === match.sourceIndex + 2) anchored = true;
+      // A bare target alif corresponding exactly to an original qaṭʿ word
+      // can also sit between two changed weak words. Require both outer
+      // exact anchors and all five positions to be consecutive.
+      const leftSecond = pairs[i - 2], originalInitial = source[match.sourceIndex]?.word.letters[0];
+      if (!anchored && match.strength === "exact" && target.word.letters[0]?.base === ALEF &&
+          originalInitial && HAMZA_FAMILY.has(originalInitial.base) && originalInitial.vowel &&
+          left?.strength === "weak" && right?.strength === "weak" && leftSecond?.strength === "exact" &&
+          rightSecond?.strength === "exact" && left.sourceIndex === match.sourceIndex - 1 &&
+          right.sourceIndex === match.sourceIndex + 1 && leftSecond.sourceIndex === match.sourceIndex - 2 &&
+          rightSecond.sourceIndex === match.sourceIndex + 2) anchored = true;
       // An exact predecessor can also be anchored by the next source qaṭʿ
       // word and the exact word after it, with no intervening insertion.
       // This recovers the predecessor only when its full written transfer

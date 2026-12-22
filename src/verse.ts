@@ -7,13 +7,19 @@
  */
 import type { Annotation } from "./annotation.js";
 import { CORPUS_LINES } from "./corpus-data.js";
-import { annotate, type AnnotateOptions } from "./engine.js";
+import { annotate, annotateTokens, type AnnotateOptions } from "./engine.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
-import { tokenize } from "./tokenizer.js";
+import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
 let corpus: Map<string, string> | null = null;
+// Only the most recently requested verse is kept per caller-supplied corpus.
+// This bounded cache speeds repeated parameter choices without exposing the
+// mutable token objects or retaining an additional copy of the corpus.
+const lastWarshVerse = new WeakMap<RiwayahCorpus, {
+  text: string; precedingText: string | undefined; previousIndex: number; tokens: TokenizedVerse;
+}>();
 
 function loadCorpus(): Map<string, string> {
   if (corpus !== null) return corpus;
@@ -75,9 +81,19 @@ export function annotateVerse(
   const boundaryChoice = surah + 1 === 9 ? (riwayah.beforeBaraa ?? "sakt") : (riwayah.surahBoundary ?? "sakt");
   const followingText = nextInSurah ?? (nextSurahText !== undefined && boundaryChoice === "wasl" ? nextSurahText : undefined);
   const precedingText = riwayah.inputProfile === "kfgqpc" && ayah > 1 ? opts.corpus?.get(surah, ayah - 1) : undefined;
+  let prepared: { text: string; precedingText: string | undefined; previousIndex: number; tokens: TokenizedVerse } | undefined;
+  if (riwayah.inputProfile === "kfgqpc" && opts.corpus) {
+    prepared = lastWarshVerse.get(opts.corpus);
+    if (!prepared || prepared.text !== text || prepared.precedingText !== precedingText) {
+      prepared = { text, precedingText,
+        previousIndex: precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1,
+        tokens: tokenize(text, { profile: "kfgqpc" }) };
+      lastWarshVerse.set(opts.corpus,prepared);
+    }
+  }
   const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah) : undefined;
   const previousAligned = aligned && opts.corpus && precedingText && ayah > 1 ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah - 1) : undefined;
-  const previousIndex = precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1;
+  const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);
   const alignedPrevious = previousAligned?.[previousIndex];
   const engineOpts: AnnotateOptions = {
     ...(alignedPrevious ? { alignedPreviousWord: alignedPrevious } : {}),
@@ -98,7 +114,7 @@ export function annotateVerse(
     surah,
     ayah,
     text,
-    annotations: annotate(text, engineOpts),
+    annotations: prepared ? annotateTokens(prepared.tokens, engineOpts) : annotate(text, engineOpts),
     riwayah: riwayah.id,
   };
 }

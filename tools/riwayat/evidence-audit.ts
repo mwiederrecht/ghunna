@@ -157,11 +157,19 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         if(declared){
           const tanzilInitial=aligned?.[word.index]?.letters[0];
           const tanzilMatch=!!tanzilInitial&&HAMZA_FAMILY.has(tanzilInitial.base)&&tanzilInitial.vowel===declared;
-          const independentMatch=!!original&&HAMZA_FAMILY.has(original.base)&&original.vowel===declared;
-          record("cross-vowel-agreement",ref,tanzilMatch,independentMatch,()=>
-            "the two source alignments disagree about the original second-hamzah vowel (206–212; al-Wāfī c129–c131)");
-          if(!tanzilMatch&&!independentMatch)families["cross-vowel-agreement"].notes.push({ref,reason:
-            "neither source word is anchored; Nāfiʿ retains the first hamzah in al-nabīʾ, whereas Ḥafṣ substitutes yāʾ (458–459; al-Wāfī f10)"});
+          if(!original){
+            families["cross-vowel-agreement"].skipped++;
+            families["cross-vowel-agreement"].skippedSites.push({ref,reason:
+              "the independent source word is not anchored, so source agreement cannot be assessed (206–212; al-Wāfī c129–c131)"});
+          }else if(!tanzilInitial){
+            families["cross-vowel-agreement"].skipped++;
+            families["cross-vowel-agreement"].skippedSites.push({ref,reason:
+              "the Tanzil source word is not anchored, so source agreement cannot be assessed (206–212; al-Wāfī c129–c131)"});
+          }else{
+            const independentMatch=HAMZA_FAMILY.has(original.base)&&original.vowel===declared;
+            record("cross-vowel-agreement",ref,tanzilMatch,independentMatch,()=>
+              "the two source alignments disagree about the original second-hamzah vowel (206–212; al-Wāfī c129–c131)");
+          }
         }
         if(!original){
           families["independent-cross-hamza"].skipped++;

@@ -19,7 +19,9 @@ export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions
     const seat = word.letters.at(-1), before = word.letters.at(-2);
     if (!seat || !before || ![ALEF_MAKSURA, YEH].includes(seat.base) || seat.vowel || seat.shadda || seat.sukun) continue;
     const skeleton = tanwinSkeleton(word);
-    const root = ROOTS.find(x => skeleton === x || ((skeleton[0] === "و" || skeleton[0] === "ف") && skeleton.slice(1) === x));
+    const unprefixed = (skeleton[0] === "و" || skeleton[0] === "ف") ? skeleton.slice(1) : skeleton;
+    // The article does not change the underlying yāʾ-derived ending.
+    const root = ROOTS.find(x => unprefixed === x || (!x.startsWith("ال") && unprefixed === `ال${x}`));
     if (!root) continue;
     const head = final && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah);
     const fixed = head || before.base === REH;

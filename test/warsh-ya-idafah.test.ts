@@ -11,7 +11,9 @@ describe("first-person yāʾ before the definite article", () => {
     expect(annotate(text, { riwayah: WARSH_AZRAQ }).find((x) => x.rule === "ya-idafah")?.wajh?.selected).toBe("fath");
     expect(annotate(text, { riwayah: WARSH_AZRAQ, stopAt: 0 }).find((x) => x.rule === "ya-idafah")?.wajh?.selected).toBe("sukun");
     const both = annotate("عَهْدِيَ", { riwayah: WARSH_AZRAQ, mode: "both", followingText: "اَ۬لظَّٰلِمِينَ" });
-    expect(both.filter((x) => x.rule === "ya-idafah").map((x) => [x.wajh?.selected, x.appliesIn])).toEqual([["fath", "wasl"], ["sukun", "waqf"]]);
+    const pair = both.filter((x) => x.rule === "ya-idafah");
+    expect(pair).toHaveLength(1);
+    expect([pair[0]?.contexts?.wasl.wajh?.selected, pair[0]?.contexts?.waqf.wajh?.selected]).toEqual(["fath", "sukun"]);
     expect(annotate("يَهْدِے اَ۬لْقَوْمَ", { riwayah: WARSH_AZRAQ }).some((x) => x.rule === "ya-idafah")).toBe(false); // Root yāʾ is not a first-person suffix.
   });
   it("derives clear first-person yāʾ forms before the three qaṭʿ vowels", () => {

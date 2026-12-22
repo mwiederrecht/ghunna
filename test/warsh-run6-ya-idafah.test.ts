@@ -9,7 +9,9 @@ it.skipIf(!existsSync(path))("identifies ʿaynī before the hamzah in the next v
   const get=(mode:"continue"|"stop"|"both")=>annotateVerse(20,39,{riwayah:WARSH_AZRAQ,corpus,mode}).annotations.filter(x=>x.rule==="ya-idafah"&&x.citation.lines.includes(886));
   expect(get("continue").map(x=>x.wajh?.selected)).toEqual(["fath"]);
   expect(get("stop").map(x=>x.wajh?.selected)).toEqual(["sukun"]);
-  expect(get("both").map(x=>[x.wajh?.selected,x.appliesIn])).toEqual([["fath","wasl"],["sukun","waqf"]]);
+  const both=get("both");
+  expect(both).toHaveLength(1);
+  expect([both[0]?.contexts?.wasl.wajh?.selected,both[0]?.contexts?.waqf.wajh?.selected]).toEqual(["fath","sukun"]);
   // An unrelated occurrence of the same word has no following initial hamzah.
   const near=annotateVerse(20,40,{riwayah:WARSH_AZRAQ,corpus});
   expect(near.annotations.some(x=>x.rule==="ya-idafah"&&x.citation.lines.includes(886))).toBe(false);

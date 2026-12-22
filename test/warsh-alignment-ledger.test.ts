@@ -21,7 +21,9 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.unaligned).toBeGreaterThanOrEqual(0);
     if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){
       expect(result.weakSource.available).toBe(true);
-      expect(result.weakSource.counts).toEqual({exact:1275,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
+      // The additional conservatively anchored words agree in both source
+      // editions; neither a changed spelling nor an unavailable source is hidden.
+      expect(result.weakSource.counts).toEqual({exact:1293,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
       expect(result.weakSource.exceptions.map(x=>`${x.ref}:${x.kind}`)).toEqual([
         "3:48:25:continue:iqlab-sign","3:48:25:stop:iqlab-sign",
         "5:112:36:continue:iqlab-sign","5:112:36:stop:iqlab-sign",

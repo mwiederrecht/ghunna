@@ -36,11 +36,19 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
     }
   }
   const inferredFathSeats = new Set<number>();
+  const confirmedFathSeats = new Set<number>();
   for (const word of verse.words) {
     const seat = word.letters.at(-1);
     const next = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     if (seat?.base === ALEF && seat.vowel === "fatha" && next?.letters[0]?.base === BEH && !hasExplicitArticle(word) &&
-        TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`)) inferredFathSeats.add(seat.start);
+        TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`)) {
+      inferredFathSeats.add(seat.start);
+      const source = opts.alignedSourceWords?.[word.index];
+      // The aligned Tanzil word independently writes the same word form and
+      // its fatḥ tanwīn; the KFGQPC small-mīm hint is never consulted.
+      if (source && tanwinSkeleton(source) === tanwinSkeleton(word) &&
+          source.letters.slice(-2).some(l => l.tanwin === "fath")) confirmedFathSeats.add(seat.start);
+    }
   }
   const fathOrDamm = (l: Letter, after: Letter | undefined) => l.vowel === "fatha" || l.vowel === "damma" ||
     l.tanwin === "fath" || l.tanwin === "damm" || (after && [ALEF, ALEF_MAKSURA].includes(after.base) && (after.tanwin === "fath" ||
@@ -131,14 +139,14 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
         trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
         derivation: reason, citation: { text: "shatibiyyah", lines: emphaticAfter ? [350, 351] :
           optional ? [hayran ? 347 : 346] : emphaticBetween ? [343, 344] : foreign || repeated ? [345] : [343] },
-        waqfDependent: misr, confidence: optional || inferredFathSeats.has(next?.start ?? -1) ? "flagged" : "certain",
+        waqfDependent: misr, confidence: inferredFathSeats.has(next?.start ?? -1) && !confirmedFathSeats.has(next?.start ?? -1) ? "flagged" : "certain",
         ...(optional ? { wajh: { selected, options: ["tafkhim", "tarqiq"] } } : {}) };
       if (!stopped) result.push({ ...annotation, ...(both ? { appliesIn: "wasl" as const } : {}) });
       if (stopped || both) {
         const stopRule = misrChoice === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim";
         result.push({ ...annotation, rule: stopRule, name: RULE_META[stopRule].name,
           derivation: "at a stop on Miṣr both rāʾ weights are transmitted, with tafkhīm preferred",
-          citation: { text: "shatibiyyah", lines: [355, 356, 357] }, confidence: "flagged",
+          citation: { text: "shatibiyyah", lines: [355, 356, 357] }, confidence: "certain",
           wajh: { selected: misrChoice, options: ["tafkhim", "tarqiq"] }, ...(both ? { appliesIn: "waqf" as const } : {}) });
       }
     }
@@ -168,7 +176,7 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
         derivation: firq ? "firq permits either rāʾ weight" : voiced ? "this open or ḍamm rāʾ has no applicable al-Azraq lightening cause" :
           kasra && !blocker ? "sākin rāʾ after an original kasrah is light" : "this sākin rāʾ is heavy under the shared rāʾ rules",
         citation: { text: "shatibiyyah", lines: firq ? [349, 350, 351] : kasra ? [349, 350] : [349, 352, 353] },
-        waqfDependent: false, confidence: firq || inferredFathSeats.has(next?.start ?? -1) ? "flagged" : "certain",
+        waqfDependent: false, confidence: inferredFathSeats.has(next?.start ?? -1) && !confirmedFathSeats.has(next?.start ?? -1) ? "flagged" : "certain",
         ...(firq ? { wajh: { selected, options: ["tarqiq", "tafkhim"] } } : {}) });
     }
   }
@@ -203,7 +211,7 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
       derivation: qitr || misr ? `at a stop on ${qitr ? "qiṭr" : "Miṣr"}, either rāʾ weight is transmitted` :
         light ? "the final rāʾ becomes sākin at the stop and is light after the preceding sound" : "the final rāʾ becomes sākin at the stop and is heavy after the preceding sound",
-      citation: { text: "shatibiyyah", lines: [355, 356, 357] }, waqfDependent: true, confidence: qitr || misr ? "flagged" : "certain",
+      citation: { text: "shatibiyyah", lines: [355, 356, 357] }, waqfDependent: true, confidence: "certain",
       ...(qitr || misr ? { wajh: { selected, options: qitr ? ["tarqiq", "tafkhim"] : ["tafkhim", "tarqiq"] } } : {}),
       ...(both ? { appliesIn: "waqf" as const } : {}) });
   }

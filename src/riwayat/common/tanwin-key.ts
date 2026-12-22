@@ -3,9 +3,13 @@ import type { Word } from "../../tokenizer.js";
 
 /** A lexical comparison key; no mushaf outcome marks participate. */
 export function tanwinSkeleton(word: Word): string {
-  return word.letters.filter((l) => l.base !== DAGGER_ALIF && l.base !== SMALL_WAW && l.base !== SMALL_YEH)
-    .map((l) => l.base === HAMZAT_WASL ? ALEF : l.base === ALEF_MAKSURA ? YEH : HAMZA_FAMILY.has(l.base) ? ALEF : l.base)
-    .map((cp) => String.fromCodePoint(cp)).join("");
+  let key="";
+  for(const letter of word.letters){
+    const base=letter.base;
+    if(base===DAGGER_ALIF||base===SMALL_WAW||base===SMALL_YEH)continue;
+    key+=String.fromCodePoint(base===HAMZAT_WASL?ALEF:base===ALEF_MAKSURA?YEH:HAMZA_FAMILY.has(base)?ALEF:base);
+  }
+  return key;
 }
 
 /** Distinguish e.g. al-yamm (the sea) from the adjective alīm after naql. */

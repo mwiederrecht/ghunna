@@ -1,7 +1,23 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, NOON, TEH, THAL, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, HAMZA_FAMILY, HAMZAT_WASL, NOON, TEH, THAL, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
-import { isSakin, type TokenizedVerse } from "../../tokenizer.js";
+import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Vowel, type Word } from "../../tokenizer.js";
+
+/** The vowel heard immediately before a connecting hamzah. A final madd
+ * drops in this junction, leaving its preceding vowel. Do not guess the
+ * junction vowel after an unrelated final sākin. */
+function precedingVowel(word: Word | undefined): Vowel | undefined {
+  if (!word) return undefined;
+  let i = word.letters.length - 1;
+  const last = word.letters[i], before = word.letters[i - 1];
+  if (last?.base === ALEF && before?.base === WAW && !last.vowel && !last.tanwin) i--;
+  const letter = word.letters[i];
+  if (!letter) return undefined;
+  if (letter.tanwin) return "kasra";
+  if (letter.vowel) return letter.vowel;
+  if (isMaddLetter(word.letters, i) || letter.base === ALEF_MAKSURA) return word.letters[i - 1]?.vowel ?? undefined;
+  return undefined;
+}
 
 /** Starting on iʾti/īdhān and uʾtumin: the sākin root hamzah is replaced
  * following waṣl hamzah and this resulting badal is restricted to qaṣr. */
@@ -10,18 +26,44 @@ export function waslIbdal(verse: TokenizedVerse, opts: AnnotateOptions): Annotat
   for (const word of verse.words) {
     const [alif, replacement, third, fourth] = word.letters;
     const fresh = (word.index === 0 && opts.startFresh) || opts.stopAt === word.index - 1;
-    if (!fresh || alif?.base !== ALEF || !replacement || ![YEH, WAW].includes(replacement.base) || !isSakin(replacement) ||
-        !(third?.base === TEH || (third?.base === THAL && fourth?.base === NOON))) continue;
+    if (alif?.base !== ALEF || !replacement || ![YEH, WAW].includes(replacement.base) || !isSakin(replacement)) continue;
+    const source = opts.alignedSourceWords?.[word.index]?.letters;
+    const anchored = source?.[0]?.base === HAMZAT_WASL && !!source[1] && HAMZA_FAMILY.has(source[1].base) &&
+      isSakin(source[1]) && !!third && source[2]?.base === third.base;
+    // Without an aligned original, retain the existing conservative lexical
+    // shape and flag its inference; an aligned non-match must not fall back.
+    const knownShape = third?.base === TEH || (third?.base === THAL && fourth?.base === NOON);
+    if (!anchored && (source || !knownShape)) continue;
+    if (!fresh) {
+      const previous = word.index > 0 ? verse.words[word.index - 1] : opts.precedingText ?
+        tokenize(opts.precedingText, { profile: "kfgqpc" }).words.at(-1) : undefined;
+      const vowel = precedingVowel(previous);
+      if (!vowel) continue;
+      const sound = vowel === "fatha" ? "alif" : vowel === "damma" ? "wāw" : "yāʾ";
+      const trigger = chars.slice(replacement.start, replacement.end).join("");
+      const name = { arabic: "إبدال الهمز الساكن", transliteration: "ibdāl al-hamz al-sākin", english: "substitution of a sākin hamzah" };
+      const citation = { text: "shatibiyyah" as const, lines: [214] };
+      const confidence = anchored ? "certain" as const : "flagged" as const;
+      out.push({ rule: "ibdal-hamzah", name, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: name.english },
+        derivation: `in connection the connecting hamzah drops and the sākin first radical is replaced by ${sound} matching the preceding ${vowel}`,
+        citation, waqfDependent: true, confidence });
+      const madd = { arabic: "المد الطبيعي", transliteration: "madd ṭabīʿī", english: "natural lengthening" };
+      out.push({ rule: "madd-tabii", name: madd, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: madd.english },
+        derivation: `in connection the substituted ${sound} has its natural two-count length after the preceding ${vowel}`,
+        citation: { text: "shatibiyyah", lines: [168, 214] }, waqfDependent: true, confidence, counts: 2 });
+      continue;
+    }
     const trigger = chars.slice(replacement.start, replacement.end).join("");
     const citation = { text: "shatibiyyah" as const, lines: [173, 174, 214] };
+    const confidence = anchored ? "certain" as const : "flagged" as const;
     const name = { arabic: "إبدال همز البدء", transliteration: "ibdāl hamz al-badʾ", english: "hamzah substitution at a fresh start" };
     out.push({ rule: "ibdal-hamzah", name, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: name.english },
       derivation: "after the connecting hamzah at a fresh start, the sākin root hamzah is replaced by the corresponding madd letter",
-      citation, waqfDependent: true, confidence: "flagged" });
+      citation, waqfDependent: true, confidence });
     const madd = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
     out.push({ rule: "madd-badal", name: madd, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: madd.english },
       derivation: "this badal after a newly pronounced hamzat al-waṣl is restricted to two counts",
-      citation, waqfDependent: true, confidence: "flagged", counts: 2, wajh: { selected: "2 ḥarakāt", options: ["2 ḥarakāt"] } });
+      citation, waqfDependent: true, confidence, counts: 2, wajh: { selected: "2 ḥarakāt", options: ["2 ḥarakāt"] } });
   }
   return out;
 }

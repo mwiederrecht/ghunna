@@ -68,6 +68,12 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
       l.length === 4 && next && tanwinSkeleton(next) === "الذكر";
     const firstQat = initial?.base === ALEF_HAMZA_ABOVE || initial?.base === ALEF &&
       opts.alignedSourceWords?.[word.index]?.letters[0]?.base === ALEF_HAMZA_ABOVE;
+    const original = opts.alignedSourceWords?.[word.index]?.letters.filter(x => ![SMALL_WAW, SMALL_YEH].includes(x.base));
+    const target = l.filter(x => ![SMALL_WAW, SMALL_YEH].includes(x.base));
+    const confirmedCollapsedPair = (vowel: "kasra" | "damma") => !!original && original.length === target.length + 1 &&
+      !!original[0] && HAMZA_FAMILY.has(original[0].base) && original[0].vowel === "fatha" &&
+      !!original[1] && HAMZA_FAMILY.has(original[1].base) && original[1].vowel === vowel &&
+      target.slice(1).every((letter,i) => letter.base === original[i+2]?.base);
     if (firstQat && initial?.vowel === "fatha" && secondLetter &&
         HAMZA_FAMILY.has(secondLetter.base) && (secondLetter.vowel === "kasra" || secondLetter.vowel === "damma") &&
         !(thirdLetter?.base === MEEM && thirdLetter.shadda && l[3]?.base === TEH_MARBUTA)) {
@@ -84,18 +90,23 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
         trigger: { letters: chars.slice(initial.start, initial.end).join(""), description: name.english },
         derivation: unzila || ulqiya ? `in interrogative ${ulqiya ? "a-ulqiya" : "a-unzila"} the second hamzah is softened towards wāw without an inserted alif` :
           `in interrogative ${idha ? "a-idhā" : ilah ? "a-ilāhun maʿa" : "a-inna"}, the second hamzah is softened towards yāʾ without an inserted alif`,
-        citation: { text: "shatibiyyah", lines: unzila || ulqiya ? [183, 184, 195, 200, 201] : [183, 184, 195] }, waqfDependent: false, confidence: ulqiya ? "certain" : "flagged",
+        citation: { text: "shatibiyyah", lines: unzila || ulqiya ? [183, 184, 195, 200, 201] : [183, 184, 195] }, waqfDependent: false,
+        confidence: ulqiya || confirmedCollapsedPair(unzila ? "damma" : "kasra") ? "certain" : "flagged",
         wajh: { selected: "tashil", options: ["tashil"] } });
     }
     const anabbi = initial?.base === ALEF && initial.vowel === "fatha" && secondLetter?.base === WAW && secondLetter.sukun &&
       thirdLetter?.base === NOON && thirdLetter.vowel === "fatha" && l[3]?.base === BEH && l[3].shadda &&
       !!previous && tanwinSkeleton(previous) === "قل";
     if (anabbi && secondLetter) {
+      const confirmed = !!original && original.length === target.length && !!original[0] && HAMZA_FAMILY.has(original[0].base) &&
+        original[0].vowel === "fatha" && !!original[1] && HAMZA_FAMILY.has(original[1].base) && original[1].vowel === "damma" &&
+        target.slice(2).every((letter,i) => letter.base === original[i+2]?.base ||
+          HAMZA_FAMILY.has(letter.base) && !!original[i+2] && HAMZA_FAMILY.has(original[i+2]!.base));
       const name = { arabic: "همز أؤنبئكم", transliteration: "hamz a-unabbiʾukum", english: "hamzahs of a-unabbiʾukum" };
       out.push({ rule: "hamzatayn-kalima", name, range: [secondLetter.start, secondLetter.end],
         trigger: { letters: chars.slice(secondLetter.start, secondLetter.end).join(""), description: name.english },
         derivation: "the second, ḍammah-bearing interrogative hamzah is softened towards wāw without an inserted alif",
-        citation: { text: "shatibiyyah", lines: [183, 184, 195, 200, 201, 226] }, waqfDependent: false, confidence: "flagged",
+        citation: { text: "shatibiyyah", lines: [183, 184, 195, 200, 201, 226] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
         wajh: { selected: "tashil", options: ["tashil"] } });
     }
     for (let i = 0; i + 3 < l.length; i++) {

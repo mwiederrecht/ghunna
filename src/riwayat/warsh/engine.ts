@@ -304,11 +304,14 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (!/^(?:و)?محياي$/u.test(skeleton)) continue;
     const ya = word.letters.at(-1)!, alif = word.letters.at(-2)!;
     if (ya.base !== YEH || alif.base !== ALEF) continue;
+    const original = opts.alignedSourceWords?.[word.index];
+    const confirmed = !!original && tanwinSkeleton(original) === tanwinSkeleton(word) &&
+      [YEH,ALEF_MAKSURA].includes(original.letters.at(-1)?.base ?? -1) && original.letters.at(-2)?.base === ALEF;
     const name = { arabic: "ياء الإضافة في محياي", transliteration: "yāʾ al-iḍāfah fī maḥyāya", english: "possessive yāʾ in maḥyāya" };
     out.push({ rule: "ya-idafah", name, range: [ya.start, ya.end],
       trigger: { letters: sounding(ya.start, ya.end), description: name.english },
       derivation: "Warsh has both sukūn and fatḥ for the final possessive yāʾ of maḥyāya",
-      citation: { text: "shatibiyyah", lines: [413] }, waqfDependent: false, confidence: "flagged",
+      citation: { text: "shatibiyyah", lines: [413] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
       wajh: { selected: mahyaya, options: ["sukun", "fath"] } });
     const stop = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
@@ -321,7 +324,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         trigger: { letters: sounding(alif.start, alif.end), description: meta.name.english },
         derivation: lazim ? "with the sākin possessive yāʾ, the preceding alif has fixed-sukūn madd of six counts" : stopped ?
           "with open yāʾ selected, stopping makes it sākin and creates stop-induced madd" : "with open yāʾ selected, the preceding alif has its ordinary two counts",
-        citation: { text: "shatibiyyah", lines: [176, 413] }, waqfDependent: !lazim, confidence: "flagged", counts: count,
+        citation: { text: "shatibiyyah", lines: [176, 413] }, waqfDependent: !lazim, confidence: confirmed ? "certain" : "flagged", counts: count,
         ...(stopped && !lazim ? { wajh: { selected: `${count} ḥarakāt`, options: ["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"] } } : {}),
         ...(context ? { appliesIn: context } : {}) });
     };
@@ -427,12 +430,16 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const madd = word.letters.at(-2);
     const prev = word.letters.at(-3);
     if (!last || !madd || !prev || last.base !== NOON || madd.base !== YEH || !isSakin(madd) || prev.vowel !== "kasra") continue;
+    const original = opts.alignedSourceWords?.[word.index];
+    const originalLast = original?.letters.at(-1), originalMadd = original?.letters.at(-2), originalBefore = original?.letters.at(-3);
+    const confirmed = !!original && tanwinSkeleton(original) === tanwinSkeleton(word) && originalLast?.base === NOON &&
+      originalMadd?.base === YEH && isSakin(originalMadd) && originalBefore?.vowel === "kasra";
     const meta = RULE_META["madd-arid-lissukun"];
     const trigger = sounding(madd.start, madd.end);
     out.push({ rule: "madd-arid-lissukun", name: meta.name, range: [madd.start, last.end],
       trigger: { letters: trigger, description: meta.name.english },
       derivation: "a madd yāʾ precedes the word-final nūn made sākin by the stop",
-      citation: { text: "shatibiyyah", lines: [176] }, waqfDependent: true, confidence: "flagged",
+      citation: { text: "shatibiyyah", lines: [176] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged",
       counts: aridCounts, wajh: { selected: `${aridCounts} ḥarakāt`, options: ["6 ḥarakāt", "4 ḥarakāt", "2 ḥarakāt"] },
       ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
   }
@@ -454,11 +461,12 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       vowel === "damma" ? ["sukun", "rawm", "ishmam"] : ["sukun", "rawm"];
     const trigger = chars.slice(last.start, last.end).join("");
     if (!choices.includes(stopVowel)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
+    const stopConfidence = stopVowelConfidence(word,opts.alignedSourceWords?.[word.index]);
     const name = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", english: "stop-vowel options" };
     out.push({ rule: "waqf-vowel", name, range: [last.start, last.end],
       trigger: { letters: trigger, description: name.english },
       derivation: "the original final vowel permits the listed stop methods",
-      citation: { text: "shatibiyyah", lines: h ? [367, 368, 369, 370, 374, 375] : [367, 368, 369, 370, 373] }, waqfDependent: true, confidence: stopVowelConfidence(word),
+      citation: { text: "shatibiyyah", lines: h ? [367, 368, 369, 370, 374, 375] : [367, 368, 369, 370, 373] }, waqfDependent: true, confidence: stopConfidence,
       wajh: { selected: stopVowel, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
     if (stopVowel !== "sukun") {
       const meta = RULE_META[stopVowel];
@@ -466,7 +474,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         trigger: { letters: trigger, description: meta.name.english },
         derivation: stopVowel === "rawm" ? "at the stop, a reduced audible portion of the original vowel is selected" : "at the stop, silent lip-rounding after sukūn is selected",
         citation: { text: "shatibiyyah", lines: h ? [367, 368, 369, 370, 374, 375] : stopVowel === "rawm" ? [367, 368, 370] : [367, 369, 370] },
-        waqfDependent: true, confidence: stopVowelConfidence(word), wajh: { selected: stopVowel, options: choices },
+        waqfDependent: true, confidence: stopConfidence, wajh: { selected: stopVowel, options: choices },
         ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
     }
   }
@@ -613,6 +621,11 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const bases = letters.map((l) => String.fromCodePoint(l.base)).join("");
     if (bases === "ءالٰن" && letters[0]?.vowel === "fatha" && letters[2]?.vowel === "fatha") {
       const alif = letters[1]!, lam = letters[2]!, longAlif = letters[3]!;
+      const original = opts.alignedSourceWords?.[word.index]?.letters;
+      const confirmed = !!original && original.length === letters.length + 1 && !!original[0] &&
+        HAMZA_FAMILY.has(original[0].base) && original[0].vowel === "fatha" && original[1]?.base === ALEF &&
+        original[2]?.base === LAM && isSakin(original[2]) && !!original[3] && HAMZA_FAMILY.has(original[3].base) &&
+        original[3].vowel === "fatha" && letters.slice(3).every((l,i)=>l.base===original[i+4]?.base);
       out.push({ rule: "naql", name: NAQL_META.name, range: [lam.start, longAlif.end],
         trigger: { letters: sounding(lam.start, lam.end), description: NAQL_META.name.english },
         derivation: "the original hamzah's vowel is transferred to the article lām in interrogative āl-āna",
@@ -622,7 +635,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       out.push({ rule: "hamzatayn-kalima", name, range: [alif.start, alif.end],
         trigger: { letters: sounding(alif.start, alif.end), description: name.english },
         derivation: "in interrogative āl-āna, the connecting hamzah permits tashīl or ibdāl with two or six counts because naql makes the lām move",
-        citation: { text: "shatibiyyah", lines: [174, 192, 193] }, waqfDependent: false, confidence: "flagged",
+        citation: { text: "shatibiyyah", lines: [174, 192, 193] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
         ...(interrogativeWasl === "ibdal" ? { counts: alanLength } : {}),
         wajh: { selected, options: ["ibdal-2", "ibdal-6", "tashil"] } });
       const badalName = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
@@ -630,7 +643,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       out.push({ rule: "madd-badal", name: badalName, range: [lam.start, longAlif.end],
         trigger: { letters: sounding(longAlif.start, longAlif.end), description: badalName.english },
         derivation: "the second alif in interrogative āl-āna is restricted to qaṣr by some authorities; others retain the ordinary badal lengths",
-        citation: { text: "shatibiyyah", lines: [174, 193, 226] }, waqfDependent: false, confidence: "flagged", counts: badalLength,
+        citation: { text: "shatibiyyah", lines: [174, 193, 226] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged", counts: badalLength,
         wajh: { selected: `${alanBadal}: ${badalLength} ḥarakāt`, options: ["qasr-only: 2 ḥarakāt", ...availableBadal(choices).map((n) => `three-lengths: ${n} ḥarakāt`)] },
         tahrirat: TAHRIRAT_SOURCE });
       continue;
@@ -640,12 +653,16 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (!dhakarayn && !allah) continue;
     const alif = letters[1]!;
     if (![ALEF, DAGGER_ALIF].includes(alif.base)) continue;
+    const original = opts.alignedSourceWords?.[word.index]?.letters;
+    const confirmed = !!original && original.length === letters.length && !!original[0] &&
+      HAMZA_FAMILY.has(original[0].base) && original[0].vowel === "fatha" && original[1]?.base === ALEF &&
+      original[2]?.base === LAM && letters.slice(2).every((l,i)=>l.base===original[i+2]?.base);
     const name = { arabic: "همزة الاستفهام مع الوصل", transliteration: "hamzat al-istifhām maʿ al-waṣl", english: "interrogative and connecting hamzahs" };
     out.push({ rule: "hamzatayn-kalima", name, range: [alif.start, alif.end],
       trigger: { letters: sounding(alif.start, alif.end), description: name.english },
       derivation: interrogativeWasl === "ibdal" ? "the connecting hamzah after the interrogative hamzah becomes alif with six counts before the article's sākin lām" :
         "the connecting hamzah after the interrogative hamzah is softened between hamzah and alif, without inserted alif",
-      citation: { text: "shatibiyyah", lines: [192, 193, 194] }, waqfDependent: false, confidence: "flagged",
+      citation: { text: "shatibiyyah", lines: [192, 193, 194] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
       ...(interrogativeWasl === "ibdal" ? { counts: 6 } : {}), wajh: { selected: interrogativeWasl, options: ["ibdal", "tashil"] } });
     if (interrogativeWasl === "ibdal" && letters[2]) emitIbdalLazim(alif, letters[2]!);
   }
@@ -654,12 +671,17 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (bases !== "هانتم" || word.letters[0]?.base !== HEH || word.letters[0]?.vowel !== "fatha") continue;
     const alif = word.letters[1]!;
     if (alif.base !== ALEF) continue;
+    const original = opts.alignedSourceWords?.[word.index]?.letters.filter(l => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base));
+    const target = word.letters.filter(l => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base));
+    const confirmed = !!original && original.length === target.length && original[0]?.base === HEH &&
+      original[0]?.vowel === "fatha" && !!original[1] && HAMZA_FAMILY.has(original[1].base) && original[1].vowel === "fatha" &&
+      original[2]?.base === NOON && isSakin(original[2]) && target.every((l,i) => i === 1 || l.base === original[i]?.base);
     const name = { arabic: "همز هأنتم", transliteration: "hamz ha-antum", english: "hamzah in ha-antum" };
     out.push({ rule: "hamzatayn-kalima", name, range: [alif.start, alif.end],
       trigger: { letters: sounding(alif.start, alif.end), description: name.english },
       derivation: haantum === "ibdal" ? "the original interrogative hamzah is replaced by hāʾ and the following hamzah by alif before sākin nūn, with six counts" :
         "the original interrogative hamzah is replaced by hāʾ and the following hamzah is softened between hamzah and alif",
-      citation: { text: "shatibiyyah", lines: [559, 560] }, waqfDependent: false, confidence: "flagged",
+      citation: { text: "shatibiyyah", lines: [559, 560] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
       ...(haantum === "ibdal" ? { counts: 6 } : {}), wajh: { selected: haantum, options: ["ibdal", "tashil"] } });
     if (haantum === "ibdal" && word.letters[2]) emitIbdalLazim(alif, word.letters[2]!);
   }
@@ -672,6 +694,15 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const ya = word.letters[raIndex + 2];
     const ta = word.letters[raIndex + 3];
     if (!ra || ra.vowel !== "fatha" || alif?.base !== DAGGER_ALIF || ya?.base !== YEH || !ya.sukun || ta?.base !== TEH) continue;
+    const source = opts.alignedSourceWords?.[word.index]?.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
+    const target = word.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
+    const targetRa = target.findIndex(l => l.base === REH);
+    const confirmed = !!source && source.length === target.length && targetRa >= 0 &&
+      source.slice(0,targetRa).some(l => HAMZA_FAMILY.has(l.base) && l.vowel === "fatha") &&
+      source[targetRa]?.base === REH && !!source[targetRa+1] && HAMZA_FAMILY.has(source[targetRa+1]!.base) &&
+      source[targetRa+1]?.vowel === "fatha" && source[targetRa+2]?.base === YEH && isSakin(source[targetRa+2]!) &&
+      source[targetRa+3]?.base === TEH && target.every((l,i) => i === targetRa+1 || l.base === source[i]?.base ||
+        l.base === ALEF && !!source[i] && HAMZA_FAMILY.has(source[i]!.base));
     const stopSensitive = raIndex + 3 === word.letters.length - 1;
     const stopped = stopSensitive && (opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop"));
     const both = stopSensitive && word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
@@ -682,7 +713,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         derivation: selected !== "tashil" ? "the medial hamzah of interrogative araʾayta is replaced by alif before sākin yāʾ, with six counts" :
           "the medial hamzah of interrogative araʾayta is softened between hamzah and alif" + (context === "waqf" || stopped ? "; al-Dānī also transmits ibdāl at this stop with tawassuṭ of yāʾ" : ""),
         citation: { text: "shatibiyyah", lines: [183, 184, 638] }, waqfDependent: stopSensitive,
-        confidence: "flagged", ...(selected !== "tashil" ? { counts: 6 } : {}),
+        confidence: confirmed ? "certain" : "flagged", ...(selected !== "tashil" ? { counts: 6 } : {}),
         wajh: { selected, options: context === "waqf" || stopped ? ["tashil", "ibdal-dani"] : ["ibdal", "tashil"] },
         ...(context ? { appliesIn: context } : {}) });
       if (selected === "ibdal") emitIbdalLazim(alif, ya, context);
@@ -692,7 +723,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
           trigger: { letters: sounding(ya.start, ya.end), description: linName.english },
           derivation: "al-Dānī's ibdāl at this stop requires tawassuṭ of the yāʾ",
           citation: { text: "shatibiyyah", lines: [183, 184, 638] }, waqfDependent: true,
-          confidence: "flagged", counts: 4, wajh: { selected: "4 ḥarakāt", options: ["4 ḥarakāt"] },
+          confidence: confirmed ? "certain" : "flagged", counts: 4, wajh: { selected: "4 ḥarakāt", options: ["4 ḥarakāt"] },
           ...(context ? { appliesIn: context } : {}) });
       }
     };
@@ -715,6 +746,11 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const ordinary = alignedPair || /^ءا(?:نذرتهم|نتم|نت|سلمتم|قررتم|رباب|سجد|شكر|عجمي)$/u.test(bases) && word.letters[0]?.vowel === "fatha";
     const afterNaql = ["اٰنتم", "اٰشفقتم"].includes(bases);
     if (!ordinary && !afterNaql) continue;
+    const startsAfterStop = (word.index === 0 && !!opts.startFresh) || (word.index > 0 && opts.stopAt === word.index - 1);
+    const naqlPairConfirmed = afterNaql && !!source && !!source[0] && HAMZA_FAMILY.has(source[0].base) &&
+      source[0].vowel === "fatha" && !!source[1] && HAMZA_FAMILY.has(source[1].base) && source[1].vowel === "fatha" &&
+      !!source[2] && source[2].base === word.letters[2]?.base && isSakin(source[2]) &&
+      (startsAfterStop || out.some(a => a.rule === "naql" && a.range[1] === word.letters[0]?.end && a.confidence === "certain"));
     // Aʿjamiyyun is singled out by verse 185. Al-Wāfī's discussion there
     // describes tashīl, while its general rule on 183–184 gives both; keep
     // this interaction flagged until the apparent discrepancy is resolved.
@@ -728,7 +764,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       name: { arabic: "الهمزتان من كلمة", transliteration: "hamzatān min kalimah", english: "two hamzahs in one word" },
       range: [alif.start, alif.end], trigger: { letters: trigger, description: "second open hamzah" },
       derivation: selected === "ibdal" ? "the second open hamzah is replaced by alif before a fixed sākin; the alif is prolonged six counts" : "the second open hamzah is softened between hamzah and alif, without idkhāl",
-      citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : [183, 184] }, waqfDependent: stopSensitive, confidence: !ajami && sourcePairConfirmed ? "certain" : "flagged",
+      citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : naqlPairConfirmed ? [183, 184, 226] : [183, 184] }, waqfDependent: stopSensitive, confidence: !ajami && (sourcePairConfirmed || naqlPairConfirmed) ? "certain" : "flagged",
       ...(selected === "ibdal" ? { counts: 6 } : {}),
       wajh: { selected, options: context === "waqf" || stopped ? ["tashil"] : ["ibdal", "tashil"] },
       ...(context ? { appliesIn: context } : {}) });
@@ -755,6 +791,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const noon = word.letters[i + 2]!;
     if (![YEH, TEH, NOON, MEEM].includes(prev.base) || prev.vowel !== "damma" ||
         waw.base !== WAW || !isSakin(waw) || meem.base !== MEEM || meem.vowel !== "kasra" || noon.base !== NOON) continue;
+    // The source-aligned first-radical pass can already account for this
+    // same written wāw. Keep its independently supported annotation once.
+    if (out.some(a => a.rule === "ibdal-hamzah" && a.range[0] === waw.start && a.range[1] === waw.end)) continue;
     const trigger = chars.slice(waw.start, waw.end).join("");
     out.push({ rule: "ibdal-hamzah",
       name: { arabic: "إبدال الهمز المفرد", transliteration: "ibdāl al-hamz al-mufrad", english: "substitution of a single hamzah" },
@@ -865,7 +904,8 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       out.push({ rule, name: meta.name, range: [source.start, next.end],
         trigger: { letters: trigger, description: meta.name.english },
         derivation: selected === "idgham" ? "the nūn of the opening letter name is merged into the following wāw" : "the nūn of the opening letter name is pronounced clearly before wāw",
-        citation: { text: "shatibiyyah", lines: [281] }, waqfDependent: false, confidence: qalam ? "flagged" : "certain",
+        citation: { text: "shatibiyyah", lines: [281] }, waqfDependent: false,
+        confidence: !qalam || opts.verseRef?.surah === 68 && opts.verseRef.ayah === 1 ? "certain" : "flagged",
         ...(qalam ? { wajh: { selected, options: ["idgham", "izhar"] } } : {}) });
     }
   }
@@ -879,8 +919,15 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const source = last?.tanwin ? last : last?.base === ALEF && beforeLast?.tanwin ? beforeLast : last;
     const next = following.letters[0];
     if (!source || !next || !(source.tanwin || (source.base === NOON && isSakin(source)))) continue;
-    // Fawātiḥ (e.g. يسٓ and نٓ) have riwāyah-specific treatment.
-    if (word.letters.every((l) => l.vowel === null && l.tanwin === null && !l.shadda && !l.sukun)) continue;
+    // Unvocalized fawātiḥ have their own treatment. A word whose initial
+    // hamzah has changed across a word boundary can also be written wholly
+    // without vowels; its final nūn still follows the ordinary partition.
+    const changedInitial = !!word.letters[0] && out.some(a => a.rule === "hamzatayn-kalimatayn" && a.range[1] === word.letters[0]!.end);
+    const original = opts.alignedSourceWords?.[word.index]?.letters;
+    const sourcedInitial = word.letters[0]?.base === ALEF && !!original?.[0] && HAMZA_FAMILY.has(original[0].base) &&
+      !!original[0].vowel && original[1]?.base === word.letters[1]?.base;
+    const unvocalized = word.letters.every((l) => l.vowel === null && l.tanwin === null && !l.shadda && !l.sukun);
+    if (unvocalized && !changedInitial && !sourcedInitial) continue;
     let rule: RuleId;
     let line: number;
     if (THROAT_LETTERS.has(next.base) || HAMZA_FAMILY.has(next.base)) { rule = "izhar-halqi"; line = 289; }
@@ -897,7 +944,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       trigger: { letters: trigger, description: meta.name.english },
       derivation: meta.derivation.replace("{t}", trigger).replace("{n}", nextChar),
       citation: { text: "shatibiyyah", lines: [line] },
-      waqfDependent: false, confidence: "certain",
+      waqfDependent: unvocalized && (changedInitial || sourcedInitial), confidence: "certain",
     });
   }
   // Internal nūn sākinah: yāʾ/wāw in the same word are the iẓhār exception;
@@ -953,6 +1000,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const following = verse.words[word.index + 1]?.letters[0];
     const inferredTanwinSeat = afterHamza?.base === ALEF && afterHamza.vowel === "fatha" &&
       following?.base === BEH && TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`);
+    const original = opts.alignedSourceWords?.[word.index];
+    const confirmedTanwin = inferredTanwinSeat && !!original && tanwinSkeleton(original) === tanwinSkeleton(word) &&
+      original.letters[i+1]?.tanwin === "fath" && HAMZA_FAMILY.has(original.letters[i+1]!.base);
     const tanwinSeat = afterHamza?.base === ALEF && (afterHamza.tanwin === "fath" || inferredTanwinSeat);
     if (!(isMaddLetter(word.letters, i) || daggerSeat) ||
         !HAMZA_FAMILY.has(hamza.base) || (!hamza.vowel && !hamza.tanwin && !tanwinSeat)) continue;
@@ -968,7 +1018,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       derivation: particle ? "a joined vocative or deictic particle meets hamzah in the following word → separated madd, six counts" :
         "a madd letter followed by a vocalized hamzah in the same word → connected madd, six counts for al-Azraq",
       citation: { text: "shatibiyyah", lines: particle ? [168, 169, 170] : [168, 170] },
-      waqfDependent: false, confidence: inferredTanwinSeat ? "flagged" : "certain", counts: 6,
+      waqfDependent: false, confidence: inferredTanwinSeat && !confirmedTanwin ? "flagged" : "certain", counts: 6,
     });
   }
   // Alif before a doubled consonant in a word. Exclude connective alif after
@@ -1125,5 +1175,35 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     return [...stopped, ...markers].sort((a,b)=>a.range[0]-b.range[0]);
   }
   out.sort((a, b) => a.range[0] - b.range[0]);
-  return out;
+  return opts.mode === "both" ? combineContextualRules(out) : out;
+}
+
+/** One span can have the same rule but different connected and stopped
+ * explanations or selections. Preserve both complete readings on a single
+ * top-level annotation, rather than presenting duplicate rule/range pairs. */
+function combineContextualRules(annotations: Annotation[]): Annotation[] {
+  const result: Annotation[] = [], positions = new Map<string, number>();
+  for (const annotation of annotations) {
+    const key = `${annotation.rule}:${annotation.range[0]}:${annotation.range[1]}`;
+    const index = positions.get(key), previous = index === undefined ? undefined : result[index];
+    if (!previous || !previous.appliesIn || !annotation.appliesIn || previous.appliesIn === annotation.appliesIn) {
+      positions.set(key, result.length);
+      result.push(annotation);
+      continue;
+    }
+    const wasl = previous.appliesIn === "wasl" ? previous : annotation;
+    const waqf = previous.appliesIn === "waqf" ? previous : annotation;
+    const { appliesIn: _context, wajh: _wajh, counts: _counts, ...base } = wasl;
+    const sameWajh = JSON.stringify(wasl.wajh) === JSON.stringify(waqf.wajh);
+    result[index!] = {
+      ...base,
+      derivation: `In connection: ${wasl.derivation}; at a stop: ${waqf.derivation}`,
+      confidence: wasl.confidence === "certain" && waqf.confidence === "certain" ? "certain" : "flagged",
+      waqfDependent: true,
+      ...(sameWajh && wasl.wajh ? { wajh: wasl.wajh } : {}),
+      ...(wasl.counts !== undefined && wasl.counts === waqf.counts ? { counts: wasl.counts } : {}),
+      contexts: { wasl, waqf },
+    };
+  }
+  return result;
 }

@@ -17,7 +17,9 @@ describe("the transmitted additional yāʾs", () => {
     expect(annotations("اِ۬لذِے يَسْرِے")).toHaveLength(0); // An ordinary written root yāʾ, outside the transmitted sites.
   });
   it("separates continuation and stop in both mode", () => {
-    expect(annotations("إِذَا يَسْرِۦ", { mode: "both" }).map((a) => [a.appliesIn, a.wajh?.selected])).toEqual([["wasl", "ithbat"], ["waqf", "hadhf"]]);
+    const a = annotations("إِذَا يَسْرِۦ", { mode: "both" });
+    expect(a).toHaveLength(1);
+    expect([a[0]?.contexts?.wasl.wajh?.selected, a[0]?.contexts?.waqf.wajh?.selected]).toEqual(["ithbat", "hadhf"]);
   });
   it("lengthens the retained yāʾ according to the following letter", () => {
     const regular = "أَن تُعَلِّمَنِۦ مِمَّا";

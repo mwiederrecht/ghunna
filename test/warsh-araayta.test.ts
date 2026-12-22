@@ -20,6 +20,7 @@ describe("interrogative araʾayta", () => {
     expect(dani.some((a) => a.rule === "hamzatayn-kalima" && a.wajh?.selected === "ibdal-dani")).toBe(true);
     expect(dani.some((a) => a.rule === "madd-lin" && a.counts === 4)).toBe(true);
     const both = annotate(text, { ...opts, mode: "both" }).filter((a) => a.citation.lines.includes(638));
-    expect(both.map((a) => a.appliesIn)).toEqual(["wasl", "waqf"]);
+    expect(both).toHaveLength(1);
+    expect([both[0]?.contexts?.wasl.wajh?.selected,both[0]?.contexts?.waqf.wajh?.selected]).toEqual(["ibdal","tashil"]);
   });
 });

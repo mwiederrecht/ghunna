@@ -124,4 +124,7 @@ export interface Annotation {
   /** In 'both' mode: which recitation mode this annotation belongs to.
    *  Absent = applies in both waṣl and waqf. */
   appliesIn?: "wasl" | "waqf";
+  /** In Warsh 'both' mode, a single rule and span may have different
+   * explanations or selections in connection and at a stop. */
+  contexts?: { wasl: Annotation; waqf: Annotation };
 }

@@ -1,8 +1,8 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, WAW } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, HEH, TEH, WAW } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
-import { isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
+import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 import { waslFormKey } from "../common/wasl-key.js";
 import { NAQL_PREDECESSOR_FORMS } from "./naql-predecessor-lexicon.js";
@@ -37,11 +37,24 @@ export function naqlBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices:
     const certain = (preceding === "من" && target === "امن") || (preceding === "ابني" && target === "ادم") ||
       (preceding === "ولقد" && target === "اتينا") || (preceding === "من" && /^اوت/u.test(target)) ||
       (preceding === "قد" && /^اوتيت/u.test(target)) || (finalTanwin && preceding === "بلدا" && target === "امنا");
-    const confidence = certain ? "certain" : "flagged";
     const sourceBefore=external?opts.alignedPreviousWord:opts.alignedSourceWords?.[before.index];
     const sourceAfter=opts.alignedSourceWords?.[after.index],sourceHamza=sourceAfter?.letters[0];
     const sourceTransfer=!!sourceBefore&&originallySakin(sourceBefore)&&!!sourceHamza&&
       HAMZA_FAMILY.has(sourceHamza.base)&&sourceHamza.vowel===(longAlif?"fatha":"damma");
+    const confirmedTransfer = sourceTransfer || existing.some(a => a.rule === "naql" && a.confidence === "certain" &&
+      a.range[0] <= first.start && a.range[1] >= first.end);
+    const original = sourceAfter?.letters;
+    const confirmedLong = !!original?.[0] && HAMZA_FAMILY.has(original[0].base) &&
+      original[0].vowel === (longAlif ? "fatha" : "damma") && !!original[1] && isMaddLetter(original,1) &&
+      original[2]?.base === next.base;
+    // In this named farsh, Nāfiʿ has an alif where Ḥafṣ has a short
+    // vowel; the complete aligned word and its vowels identify the form.
+    const farshLong = longAlif && !!original && original.length === 4 && after.letters.length === 5 &&
+      !!original[0] && HAMZA_FAMILY.has(original[0].base) && original[0].vowel === "fatha" &&
+      original[1]?.base === TEH && original[1].vowel === "fatha" && original[2]?.base === WAW && isSakin(original[2]) &&
+      original[3]?.base === HEH && next.base === TEH && next.vowel === "damma" &&
+      after.letters[3]?.base === WAW && after.letters[4]?.base === HEH;
+    const confidence = certain || confirmedTransfer && (confirmedLong || farshLong) ? "certain" : "flagged";
     // The transferred hamzah can be established even where the following
     // letter's badal or two-hamzah treatment still needs its own proof.
     const naqlConfidence=certain||sourceTransfer?"certain":"flagged";
@@ -71,7 +84,7 @@ export function naqlBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices:
       out.push({ rule: "madd-badal", name, range: [alif.start, alif.end],
         trigger: { letters: chars.slice(alif.start, alif.end).join(""), description: name.english },
         derivation: stoppedBefore ? "after a stop the original initial hamzah is restored before this badal letter" : "the original madd letter after the transferred hamzah has the transmitted badal lengths",
-        citation: { text: "shatibiyyah", lines: [171, 172, 226] }, waqfDependent: finalFollower, confidence,
+        citation: { text: "shatibiyyah", lines: farshLong ? [171, 172, 226, 943] : [171, 172, 226] }, waqfDependent: finalFollower, confidence,
         counts: choices.badal, wajh: { selected: `${choices.badal} ḥarakāt`, options: availableBadal(choices).map((n) => `${n} ḥarakāt`) },
         tahrirat: TAHRIRAT_SOURCE, ...(both && stopChanges ? { appliesIn: "wasl" as const } : {}) });
     }
