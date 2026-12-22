@@ -1,0 +1,322 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "jj": "ddsch",
+  "j": "dsch",
+  "sh": "sch"
+ },
+ "mushaf": "de/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfat al-Atfal",
+  "jazariyyah": "al-Muqaddima al-Jazariyya"
+ },
+ "groups": {
+  "ghunnah": "Ghunna",
+  "rules": "Die Regeln",
+  "recitations": "Die Lesarten",
+  "practice": "Üben",
+  "about": "Über die Seite"
+ },
+ "pages": {
+  "404": "Seite nicht gefunden",
+  "home": "Was ist Ghunna?",
+  "how-long": "Wie lange hält man sie?",
+  "heavy-light-ghunnah": "Schwere und leichte Ghunna",
+  "rules": "Alle Regeln",
+  "noon-sakinah": "Nun sakina und Tanwin",
+  "izhar": "Izhar",
+  "idgham": "Idgham",
+  "iqlab": "Iqlab",
+  "ikhfa": "Ikhfa",
+  "meem-sakinah": "Mim sakina",
+  "qalqalah": "Qalqalah",
+  "madd": "Madd (lange Vokale)",
+  "madd-hamzah": "Madd mit Hamza",
+  "madd-sukoon": "Madd mit Sukun",
+  "heavy-light": "Schwere und leichte Buchstaben",
+  "ra": "Die Regeln für Ra",
+  "lam": "Die Regeln für Lam",
+  "makharij": "Wo die Buchstaben entstehen",
+  "sifat": "Eigenschaften der Buchstaben",
+  "idgham-kinds": "Weitere Arten von Idgham",
+  "waqf": "Anhalten und Stoppzeichen",
+  "stop-shaddah": "Anhalten auf einer Schadda",
+  "hamzat-wasl": "Hamzat al-Wasl",
+  "special-words": "Besondere Wörter und Sakt",
+  "basmalah": "Basmala zwischen zwei Suren",
+  "qiraat": "Die zehn Lesarten",
+  "prophet": "Wie rezitierte der Prophet ﷺ?",
+  "ahruf": "Die sieben Ahruf",
+  "hafs-warsh": "Hafs und Warsch",
+  "qiraat-tajweed": "Tajweed in anderen Lesarten",
+  "scripts": "Warum Mushafs verschieden aussehen",
+  "tool": "Welche Regel ist das?",
+  "practice": "Hören und wählen",
+  "charts": "Tabellen zum Drucken",
+  "teachers": "Für Lehrerinnen und Lehrer",
+  "start": "Wie du anfängst",
+  "obligatory": "Ist Tajweed Pflicht?",
+  "about": "Über diese Seite",
+  "privacy": "Datenschutz"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "wie-lange-ghunna-halten",
+  "heavy-light-ghunnah": "schwere-und-leichte-ghunna",
+  "rules": "tajweed-regeln",
+  "noon-sakinah": "nun-sakina-und-tanwin",
+  "izhar": "izhar",
+  "idgham": "idgham",
+  "iqlab": "iqlab",
+  "ikhfa": "ikhfa",
+  "meem-sakinah": "mim-sakina",
+  "qalqalah": "qalqalah",
+  "madd": "madd",
+  "madd-hamzah": "madd-vor-hamza",
+  "madd-sukoon": "madd-vor-sukun",
+  "heavy-light": "schwere-und-leichte-buchstaben",
+  "ra": "regeln-fuer-ra",
+  "lam": "regeln-fuer-lam",
+  "makharij": "makharij",
+  "sifat": "sifat",
+  "idgham-kinds": "arten-von-idgham",
+  "waqf": "waqf-und-stoppzeichen",
+  "stop-shaddah": "anhalten-auf-schadda",
+  "hamzat-wasl": "hamzat-al-wasl",
+  "special-words": "besondere-woerter-bei-hafs",
+  "basmalah": "basmala-zwischen-zwei-suren",
+  "qiraat": "lesarten-des-koran",
+  "prophet": "wie-rezitierte-der-prophet",
+  "ahruf": "sieben-ahruf",
+  "hafs-warsh": "hafs-und-warsch",
+  "qiraat-tajweed": "tajweed-in-anderen-lesarten",
+  "scripts": "warum-mushafs-verschieden-aussehen",
+  "tool": "welche-tajweed-regel-ist-das",
+  "practice": "tajweed-ueben",
+  "charts": "tajweed-tabellen",
+  "teachers": "fuer-lehrer",
+  "start": "tajweed-lernen",
+  "obligatory": "ist-tajweed-pflicht",
+  "about": "ueber-uns",
+  "privacy": "datenschutz"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Ghunna",
+   "Nun oder Mim mit Schadda: Lass den Ton durch die Nase summen und halte ihn etwa zwei Zählzeiten."
+  ],
+  "izhar-halqi": [
+   "Izhar",
+   "Nun ohne Vokal (oder Tanwin) vor dem Kehlbuchstaben {n}: Sprich das Nun klar, ohne das Summen zu halten."
+  ],
+  "izhar-mutlaq": [
+   "Izhar in einem Wort",
+   "Nun und {n} treffen sich in einem einzigen Wort, darum verschmelzen sie nicht: Sprich das Nun klar."
+  ],
+  "idgham-bighunnah": [
+   "Idgham mit Ghunna",
+   "Das Nun verschmilzt mit {n} am Anfang des nächsten Wortes, und du hältst das Summen etwa zwei Zählzeiten."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idgham ohne Ghunna",
+   "Das Nun verschmilzt ganz mit {n}. Vom Summen bleibt nichts übrig."
+  ],
+  "iqlab": [
+   "Iqlab",
+   "Vor ب wird das Nun zu einem weichen Mim, und du hältst das Summen etwa zwei Zählzeiten."
+  ],
+  "ikhfa-haqiqi": [
+   "Ikhfa",
+   "Vor {n} wird das Nun verborgen: Die Zunge drückt nicht an die Nun-Stelle, und du hältst das Summen etwa zwei Zählzeiten."
+  ],
+  "ikhfa-shafawi": [
+   "Ikhfa schafawi",
+   "Mim mit Sukun vor ب: ein weiches Mim, dessen Summen du etwa zwei Zählzeiten hältst."
+  ],
+  "idgham-shafawi": [
+   "Idgham schafawi",
+   "Mim mit Sukun trifft auf ein weiteres Mim: Beide werden zu einem Mim mit gehaltenem Summen."
+  ],
+  "izhar-shafawi": [
+   "Izhar schafawi",
+   "Mim mit Sukun vor {n}: Schließ die Lippen und sprich es klar, ohne das Summen zu halten."
+  ],
+  "lam-qamariyyah": [
+   "Mondbuchstabe",
+   "Das Lam von „al-“ wird vor {n} klar gesprochen."
+  ],
+  "lam-shamsiyyah": [
+   "Sonnenbuchstabe",
+   "Das Lam von „al-“ steht da, wird aber nicht gesprochen. Dafür wird {n} verdoppelt."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Schweres Lam im Namen Allahs",
+   "Der Vokal davor ist a oder u, darum ist das Lam des Namens schwer."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Leichtes Lam im Namen Allahs",
+   "Der Vokal davor ist i, darum ist das Lam des Namens leicht."
+  ],
+  "tafkhim-istila": [
+   "Schwerer Buchstabe",
+   "Einer der sieben Buchstaben, die immer schwer sind: Der hintere Teil der Zunge hebt sich."
+  ],
+  "ra-tafkhim": [
+   "Schweres Ra",
+   "Dieses Ra ist schwer wegen des Vokals auf ihm oder vor ihm, oder weil im selben Wort ein schwerer Buchstabe folgt."
+  ],
+  "ra-tarqiq": [
+   "Leichtes Ra",
+   "Dieses Ra ist leicht wegen eines i-Vokals, oder wegen eines Ya davor, wenn du anhältst."
+  ],
+  "ra-takrir": [
+   "Verdoppeltes Ra",
+   "Roll es nicht: Die Zunge berührt die Stelle ein einziges Mal, und zwar fest."
+  ],
+  "bayan-dad-zha": [
+   "Dad neben Zha",
+   "Zwei ähnliche Buchstaben treffen sich: Sprich jeden für sich klar."
+  ],
+  "rawm": [
+   "Rawm (beim Anhalten möglich)",
+   "Beim Anhalten darfst du einen leisen Teil des letzten Vokals hören lassen."
+  ],
+  "ishmam": [
+   "Ischmam (beim Anhalten möglich)",
+   "Hältst du auf einem u-Vokal an, darfst du die Lippen runden, ohne dass ein Ton kommt."
+  ],
+  "waqf-ta-maftuha": [
+   "Anhalten mit t",
+   "Diese Endung ist mit offenem Ta geschrieben, darum bleibt beim Anhalten das t hörbar."
+  ],
+  "idgham-mithlayn": [
+   "Zweimal derselbe Buchstabe",
+   "Der erste hat Sukun, darum werden beide zu einem verdoppelten Buchstaben."
+  ],
+  "idgham-mutajanisayn": [
+   "Zwei Buchstaben vom selben Ort",
+   "Der erste verschmilzt mit {n}, das am selben Ort entsteht."
+  ],
+  "idgham-mutaqaribayn": [
+   "Zwei nahe Buchstaben",
+   "Der erste verschmilzt mit {n}, das ganz in der Nähe entsteht."
+  ],
+  "qalqalah-sughra": [
+   "Qalqalah",
+   "Ein Buchstabe aus قطب جد mit Sukun: Lass ihn leicht nachfedern."
+  ],
+  "qalqalah-kubra": [
+   "Starke Qalqalah",
+   "Du hältst auf einem Buchstaben aus قطب جد an: Er federt stärker nach."
+  ],
+  "madd-tabii": [
+   "Natürlicher Madd",
+   "Ein langer Vokal, nach dem nichts kommt, was ihn weiter dehnt: zwei Zählzeiten."
+  ],
+  "madd-badal": [
+   "Madd badal",
+   "Die Hamza steht vor dem langen Vokal: bei Hafs zwei Zählzeiten."
+  ],
+  "madd-muttasil": [
+   "Verbundener Madd (muttasil)",
+   "Auf den langen Vokal folgt im selben Wort eine Hamza: vier oder fünf Zählzeiten."
+  ],
+  "madd-munfasil": [
+   "Getrennter Madd (munfasil)",
+   "Ein Wort endet mit dem langen Vokal, das nächste beginnt mit Hamza: vier oder fünf Zählzeiten."
+  ],
+  "madd-arid-lissukun": [
+   "Madd beim Anhalten",
+   "Weil du anhältst, steht nach dem langen Vokal ein Sukun: zwei, vier oder sechs Zählzeiten."
+  ],
+  "madd-lin": [
+   "Weicher Madd (lin)",
+   "Du hältst nach einem weichen Waw oder Ya an: zwei, vier oder sechs Zählzeiten."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Notwendiger Madd (lazim)",
+   "Auf den langen Vokal folgt im selben Wort ein verdoppelter Buchstabe: sechs Zählzeiten."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Notwendiger Madd (lazim)",
+   "Auf den langen Vokal folgt ein Buchstabe mit festem Sukun: sechs Zählzeiten."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Notwendiger Madd in einem Anfangsbuchstaben",
+   "Der Name des Buchstabens wird sechs Zählzeiten gedehnt und verschmilzt mit dem nächsten."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Notwendiger Madd in einem Anfangsbuchstaben",
+   "Der Name des Buchstabens wird sechs Zählzeiten gedehnt."
+  ],
+  "madd-iwad": [
+   "Anhalten auf -an",
+   "Beim Anhalten wird die Endung -an zu einem langen a von zwei Zählzeiten (nicht bei einem runden Ta)."
+  ],
+  "hamzat-wasl": [
+   "Verbindungs-Alif",
+   "Es steht da, ist aber stumm, wenn du vom Wort davor weiterliest."
+  ],
+  "silent": [
+   "Stummer Buchstabe",
+   "Er steht da, wird aber nicht gesprochen."
+  ],
+  "sakt": [
+   "Sakt",
+   "Setz die Stimme einen Moment ab, ohne Luft zu holen, und lies dann weiter."
+  ]
+ },
+ "reciters": {},
+ "name": "Deutsch",
+ "checked": false,
+ "count": {
+  "one": "{n} Zählzeit",
+  "other": "{n} Zählzeiten"
+ },
+ "ui": {
+  "play": "Abspielen",
+  "slow": "Langsamer",
+  "loop": "Wiederholen",
+  "soon": "Wird noch geschrieben",
+  "share": "Diese Seite an eine Klasse schicken",
+  "copied": "Link kopiert. Füg ihn in den Chat deiner Klasse ein.",
+  "print": "Diese Seite drucken",
+  "sheet": "Diese Tabelle drucken",
+  "ayah": "Ganzer Vers",
+  "change": "(drücken, um den Rezitator zu wechseln)",
+  "line": "Zeile",
+  "fullPoem": "das ganze Gedicht",
+  "read": "lesen",
+  "source": "Quelle",
+  "onPage": "Auf dieser Seite",
+  "home": "Ghunna",
+  "next": "Als Nächstes",
+  "sources": "Woher das kommt",
+  "skip": "Zum Inhalt springen",
+  "menu": "Hauptmenü",
+  "dev": "Für Entwickler",
+  "devLong": "Für Entwickler: die ghunna-Bibliothek",
+  "crumb": "Du bist hier",
+  "footer": "Website",
+  "teacher": "Tajweed lernt man mit dem Ohr, bei einer Lehrkraft. Nutze diese Seiten zum Verstehen und Üben, und lass eine Lehrkraft deine Rezitation anhören.",
+  "credit": "Korantext: Tanzil. Die Rezitationen kommen von quranicaudio.com und mp3quran.net. Die Regeln gelten für Hafs nach Asim über den Weg der Schatibiyya, wenn auf einer Seite nichts anderes steht.",
+  "dg": {
+   "nose": "Nase",
+   "mouth": "Mund",
+   "tongue": "Zunge",
+   "palate": "weicher Gaumen",
+   "lips": "Lippen"
+  },
+  "player": {
+   "play": "Abspielen",
+   "stop": "Stopp",
+   "fail": "Diese Aufnahme wurde nicht geladen. Versuch es mit einem anderen Rezitator.",
+   "from": "Rezitation von",
+   "now": "Rezitator:"
+  }
+ }
+}
