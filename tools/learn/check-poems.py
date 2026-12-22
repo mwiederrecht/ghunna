@@ -23,10 +23,10 @@ LETTERS = "\u0621-\u063a\u0641-\u064a"
 # letters, vowel marks, small waw and small ya (a long vowel after a pronoun), one space
 TEXT = re.compile(f"[{LETTERS}][{LETTERS}{VOWELS}\u06e5\u06e6 ]*")
 ON_LETTER = re.compile(f"[{LETTERS}][{VOWELS}]{{0,3}}[\u06e5\u06e6]?")
-COUNT = {"jazariyyah": 109, "tuhfah": 61, "durar": 273, "shatibiyyah-warsh": 255}
-SELECTED = {"shatibiyyah-warsh": 444}  # not the whole poem: chosen lines, none after this number
+COUNT = {"jazariyyah": 109, "tuhfah": 61}
+SELECTED = {}  # not the whole poem: chosen lines, none after this number
 HOW = {"key", "named", "code", "silent"}  # how a chosen line concerns Warsh
-METRE = {"shatibiyyah-warsh": "tawil"}  # the others are rajaz
+METRE = {}  # the others are rajaz
 IN_DOCS = {"jazariyyah", "tuhfah"}  # these also have a plain copy in docs/sources
 OLD_COPY = "9c4feaab33b8d65c5092568831c4dc738abf582f"  # last commit before docs/sources was corrected: edition R
 # Lines whose main text does not fit the metre, on purpose. See NOTES.md.
