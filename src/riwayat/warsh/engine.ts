@@ -953,6 +953,10 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const noon = word.letters[i]!;
     const next = word.letters[i + 1]!;
     if (noon.base !== NOON || !isSakin(noon)) continue;
+    // A bare yāʾ seat under a dagger alif spells a long vowel, so this nūn
+    // carries the (inclined) vowel before it: aghnāhum, ināhu. Contrast
+    // bunyān, whose yāʾ has its own vowel.
+    if (next.base === YEH && isSakin(next) && word.letters[i + 2]?.base === DAGGER_ALIF) continue;
     let rule: HafsRuleId;
     let line: number;
     if (next.base === YEH || next.base === WAW) { rule = "izhar-mutlaq"; line = 288; }

@@ -18,6 +18,8 @@ export function mimRules(verse: TokenizedVerse, opts: AnnotateOptions, existing:
       // preceding consonant to move; do not consult the inclination hint.
       const after = word.letters[i + 1], afterSeat = word.letters[i + 2];
       if (after?.base === DAGGER_ALIF || (after?.base === ALEF_MAKSURA && afterSeat?.base === DAGGER_ALIF)) continue;
+      // Tanwīn written on the maqṣūrah seat belongs to this mīm (ʿaman).
+      if (after?.base === ALEF_MAKSURA && after.tanwin) continue;
       // An inclined fatḥah can be written without a separate vowel sign.
       // Its sourced inclination span identifies the moving consonant.
       if (existing.some((a) => ["dhawat-al-ya", "taqlil", "imala-kubra"].includes(a.rule) && a.range[0] === mim.start)) continue;
