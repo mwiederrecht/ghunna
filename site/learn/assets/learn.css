@@ -133,3 +133,4 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 @font-face{font-family:"Atkinson";src:url("/fonts/noto-extra.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+121,U+181,U+18A,U+198,U+199,U+1B3,U+1B4,U+253,U+257,U+2BB,U+2BC,U+2BE,U+2BF,U+1E0C,U+1E0D,U+1E0F,U+1E24,U+1E25,U+1E62,U+1E63,U+1E6C,U+1E6D,U+1E6F,U+1E92,U+1E93,U+1E96}
 @font-face{font-family:"Literata G";src:url("/fonts/noto-serif-extra.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+181,U+18A,U+198,U+199,U+1B3,U+1B4,U+253,U+257}
 [lang=bn] body,[lang=hi] body,[lang=ta] body{line-height:1.75}
+:is(h1,h2,h3):lang(zh){word-break:keep-all;overflow-wrap:anywhere}
