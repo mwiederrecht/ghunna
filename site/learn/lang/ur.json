@@ -17,6 +17,9 @@
   "about": "تعارف"
  },
  "pages": {
+  "poems": "تجوید کی نظمیں",
+  "tuhfah": "تحفۃ الاطفال، شعر بہ شعر",
+  "jazariyyah": "المقدمۃ الجزریہ، شعر بہ شعر",
   "404": "صفحہ نہیں ملا",
   "home": "غنہ کیا ہے",
   "how-long": "غنہ کی مقدار",
@@ -59,6 +62,9 @@
   "privacy": "رازداری"
  },
  "slugs": {
+  "poems": "tajweed-ki-nazmein",
+  "tuhfah": "tuhfatul-atfal-urdu-tarjuma",
+  "jazariyyah": "muqaddimah-jazariyyah-urdu-tarjuma",
   "404": "404",
   "home": "",
   "how-long": "ghunna-ki-miqdar",
@@ -279,6 +285,7 @@
  },
  "name": "اردو",
  "checked": true,
+ "poemsChecked": false,
  "sources": {
   "URJQ28": "<a href=\"https://archive.org/details/jamal_ul_quran_al_bushra\" rel=\"noopener\">اشرف علی تھانوی، جمال القرآن (مکتبۃ البشریٰ، کراچی)، ص ۲۸</a>",
   "URJQ32": "<a href=\"https://archive.org/details/jamal_ul_quran_al_bushra\" rel=\"noopener\">اشرف علی تھانوی، جمال القرآن (مکتبۃ البشریٰ، کراچی)، ص ۳۲ اور ۳۳</a>",
@@ -295,6 +302,12 @@
   "other": "{n} حرکات"
  },
  "ui": {
+  "poemFrom": "یہ قاعدہ نظموں میں",
+  "poemLesson": "سبق:",
+  "poemSep": "، ",
+  "poemAlso": "کچھ ایڈیشنوں میں",
+  "poemFor": "ہے، جبکہ ہمارے متن میں",
+  "poemSend": "یہ شعر بھیجیں",
   "play": "سنیں",
   "slow": "آہستہ",
   "loop": "دہرائیں",
