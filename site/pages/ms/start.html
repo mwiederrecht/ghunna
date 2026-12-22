@@ -1,0 +1,137 @@
+<!-- title: Mula menggunakan | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Mula menggunakan</p>
+  <h1>Pasang, panggil, baca hasilnya.</h1>
+  <p class="lede">Ada dua pintu masuk: pakej penuh dengan teks al-Quran di dalamnya, dan
+  teras tanpa korpus untuk pemanggil yang membekalkan teks sendiri.</p>
+</section>
+
+<section id="install">
+  <h2>Pasang dan import</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Kedua-dua binaan dibekalkan sebagai ESM dan CJS dengan pengisytiharan jenis yang
+  lengkap. Tiada kebergantungan masa jalan.</p>
+</section>
+
+<section id="verse">
+  <h2>Menganotasi satu ayat</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Setiap anotasi berbentuk begini:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Julat ialah indeks titik kod, bukan unit UTF-16. Lalui teks dengan
+  <code>[...text]</code> atau kaedah setara yang memahami titik kod sebelum memotongnya.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Rupa hasil bagi satu ayat penuh</h2>
+  <p>Hasilnya ialah satu rentetan bersama senarai rentang yang rata, bukan output huruf demi
+  huruf. Bagi surah 36 (Yasin), ayat 52:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Ayat ini 108 titik kod; panggilan memulangkan 26 anotasi. Inilah sebahagiannya, bersama
+  teks yang dipotong oleh setiap julat:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>hukum</th><th>julat</th><th>teks rentang</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Ada tiga perkara di sini. Satu rentang meliputi huruf bersama
+  barisnya, dan apabila hukum itu melibatkan huruf berikutnya (iqlab, idgham), rentangnya
+  meliputi kedua-duanya. Rentang boleh bertindih dengan bebas: ra bersabdu dalam ٱلرَّحْمَٰنُ
+  berada dalam tiga anotasi serentak, iaitu idgham alif lam, ra yang tebal, dan takrir yang
+  disembunyikan. Dan huruf yang tiada anotasi memang dibaca jelas sahaja; enjin
+  mengeluarkan rentang hanya apabila ada hukum yang berlaku.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Paparan setiap huruf</h2>
+  <p>Untuk mengetahui apa yang berlaku pada satu huruf, tapis rentang mengikut kedudukan.
+  Itulah tugas <code>annotationsAt</code>:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Potong julat dengan <code>[...text].slice(start, end)</code>, jangan sekali-kali dengan
+  <code>text.slice()</code>: julat ialah indeks titik kod, dan pemotongan UTF-16 merosakkan
+  mana-mana teks yang ada aksara di luar satah asas.</p>
+</section>
+
+<section id="modes">
+  <h2>Konteks bacaan</h2>
+  <p>Ada hukum yang wujud hanya ketika waqaf, dan ada yang hilang kerananya. Oleh itu enjin
+  menerima konteks bacaan sebagai pilihan, dan tidak mengandaikannya:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Mod lalai ialah menyambung bacaan ke teks berikutnya. Maksud setiap mod diterangkan
+  dalam <a href="/ms/waqf">model waqaf</a>.</p>
+</section>
+
+<section id="core">
+  <h2>Teras tanpa korpus</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> menerima pilihan mod yang sama, ditambah
+  <code>saktAfterWord</code>, iaitu tempat saktah yang diriwayatkan dan yang digunakan oleh
+  <code>annotateVerse</code> secara automatik daripada data riwayat.</p>
+</section>
+
+<section id="contract">
+  <h2>Kontrak input</h2>
+  <ul>
+    <li>Input ialah bahasa Arab Uthmani yang berbaris dalam pengekodan Tanzil Uthmani.
+      Korpus yang disertakan ialah teks itu sendiri, dibawa tanpa ubahan.</li>
+    <li>Susunan tanda gabungan dikekalkan. Jangan normalkan input dengan NFC; normalisasi
+      menyusun semula tanda dan memusnahkan perbezaan yang diperlukan oleh tokenizer.</li>
+    <li>Titik kod yang tidak dikenali, tanda tanpa huruf asas, dan input kosong akan
+      melontarkan <code>TokenizeError</code>. Kegagalan sengaja dibuat lantang: ini
+      al-Quran, dan enjin tidak meneka secara senyap.</li>
+    <li>Apabila sumber meriwayatkan dua bacaan yang diterima bagi satu tempat, anotasi
+      dikeluarkan dengan <code>confidence: "flagged"</code> dan tidak dipilih secara
+      senyap.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Selain anotasi</h2>
+  <p>Pakej ini juga mengeksport blok binaannya: <code>tokenize</code> (model huruf: huruf,
+  kalimah, tempat duduk hamzah, baris), <code>RULE_META</code> (jadual hukum penuh dengan
+  nama, rujukan dan kedua-dua templat penerbitan), <code>describeLetter</code> dan
+  <code>LETTER_PROFILES</code> (makhraj dan sifat setiap huruf, dirujuk kepada bait
+  al-Jazariyyah), <code>getWaqfMarks</code> (tanda waqaf bercetak mushaf Hafs sebagai data),
+  dan <code>HAFS_SHATIBIYYAH</code> (set parameter riwayat, termasuk empat tempat saktah yang
+  diriwayatkan). Permukaan yang lengkap ada dalam <a href="/ms/api">rujukan API</a>.</p>
+</section>

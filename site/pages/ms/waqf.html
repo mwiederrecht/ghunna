@@ -1,0 +1,77 @@
+<!-- title: Model waqaf | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Model waqaf</p>
+  <h1>Waqaf ialah satu parameter.</h1>
+  <p class="lede">Ada hukum yang wujud hanya ketika waqaf; ada yang hilang kerananya. Jadual
+  anotasi yang tetap terpaksa mengandaikan satu cara waqaf dan menanamnya di dalam. Enjin ini
+  pula menerima konteks bacaan sebagai input.</p>
+</section>
+
+<section id="why">
+  <h2>Kenapa ini penting</h2>
+  <p>Fikirkan hujung satu ayat. Jika qari menyambung bacaan, baris terakhir pada kalimah
+  terakhir disebut dan teks mengalir ke ayat berikutnya: idgham boleh terbentuk di sempadan
+  itu, dan huruf mad di hujung kalimah sebelum hamzah dalam ayat berikutnya menjadi
+  munfasil. Jika qari waqaf, huruf terakhir kehilangan barisnya, dan satu set hukum yang lain
+  muncul tepat di situ: mad aridh lissukun pada huruf mad sebelumnya, mad lin pada huruf lin
+  sebelumnya, qalqalah kubra pada huruf qalqalah yang terakhir, mad gantian (iwad) bagi
+  tanwin baris atas, serta pilihan waqaf yang diriwayatkan, raum dan isymam, pada baris yang
+  hilang. Satu teks, dua anotasi yang betul dan berbeza. Mana-mana alat yang memulangkan satu
+  jawapan tanpa bertanya telah memilih bagi pihak anda, secara senyap.</p>
+</section>
+
+<section id="modes">
+  <h2>Mod-modnya</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>pilihan</th><th>maksud</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>lalai; teks mengalir ke bahagian berikutnya, tiada waqaf di hujungnya</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>waqaf di hujung teks: hukum waqaf berlaku pada kalimah terakhir</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>gabungan kedua-dua larian; anotasi yang ada dalam satu mod sahaja membawa <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>waqaf selepas kalimah n dan sambung semula pada kalimah n+1: hukum waqaf pada kalimah n, hukum memulakan bacaan pada kalimah berikutnya</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>anggap permulaan teks sebagai permulaan bacaan: hamzah wasal disebut dengan baris permulaan yang diterbitkan, dan sabdu yang dibawa oleh idgham dari ayat sebelumnya digugurkan</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Apa yang berubah ketika waqaf</h2>
+  <ul>
+    <li><b>mad aridh lissukun</b>: huruf mad sebelum huruf terakhir pada kalimah yang
+      diwaqafkan; dua, empat atau enam harakat ketika waqaf.</li>
+    <li><b>mad lin</b>: waw atau ya sakinah selepas baris atas sebelum sukun waqaf; tiga
+      kadar yang sama.</li>
+    <li><b>qalqalah kubra</b>: huruf qalqalah yang mengakhiri bacaan.</li>
+    <li><b>mad iwad</b>: tanwin baris atas diganti dengan alif dua harakat.</li>
+    <li><b>raum dan isymam</b>: pilihan bacaan yang diriwayatkan pada baris hadapan atau
+      baris bawah yang hilang, dikeluarkan sebagai pilihan dan bukan kewajipan.</li>
+    <li><b>ta terbuka</b>: apabila ta muannath ditulis terbuka dalam rasm, waqaf
+      mengekalkan bunyi ta; enjin mencatatnya ketika waqaf.</li>
+    <li>dan sebaliknya, idgham merentas sempadan ayat, munfasil ke ayat berikutnya, dan hukum
+      rentas sempadan yang serupa wujud hanya ketika menyambung bacaan.</li>
+  </ul>
+  <p>Apabila dua sebab mad bersaing ketika waqaf (misalnya aridh dengan muttasil yang sudah
+  ada), keutamaan aqwa al-maddain digunakan: sebab yang lebih kuat menentukan.</p>
+</section>
+
+<section id="marks">
+  <h2>Tanda waqaf bercetak</h2>
+  <p>Tanda waqaf dalam mushaf ialah panduan bercetak untuk pembaca: di mana waqaf diperlukan,
+  diutamakan, dibolehkan atau tidak digalakkan, dan di mana hentian tanpa nafas
+  diriwayatkan. Tanda ini tidak boleh diterbitkan daripada ejaan dan tidak dianggap sebagai
+  hukum; pustaka membawanya sebagai data bagi setiap ayat, melalui
+  <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>tanda</th><th>jenis</th><th>maksud</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>mesti waqaf</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>waqaf lebih utama (qila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>boleh waqaf (jim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>menyambung lebih utama (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>jangan waqaf (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>waqaf pada salah satu daripada pasangan, bukan kedua-duanya</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>hentian tanpa nafas, di tempat yang diriwayatkan</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>tanda sujud</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Empat tempat saktah Hafs melalui al-Syatibiyyah yang
+  diriwayatkan ialah data riwayat (<code>HAFS_SAKT_SITES</code>); saktah menghalang idgham
+  merentasinya, dan <code>annotateVerse</code> menggunakan tempat-tempat itu secara
+  automatik.</p>
+</section>

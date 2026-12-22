@@ -1,0 +1,94 @@
+<!-- title: Seni bina | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Seni bina</p>
+  <h1>Bagaimana enjin ini dibina.</h1>
+  <p class="lede">Kira-kira 2,100 baris TypeScript dalam tiga lapisan: model huruf,
+  pentafsir hukum, dan data hukum deklaratif bersama rujukannya. Tiada kebergantungan masa
+  jalan.</p>
+</section>
+
+<section id="principles">
+  <h2>Prinsip reka bentuk</h2>
+  <ul>
+    <li><b>Terbitkan daripada huruf dan baris sahaja.</b> Petunjuk sebutan bercetak dalam
+      pengekodan Uthmani (mim kecil, maddah, huruf kecil tidak berbaris sebagai penanda
+      hasil) tidak pernah dibaca oleh enjin. Semuanya disimpan untuk pengesahan.</li>
+    <li><b>Hukum sebagai data, enjin sebagai pentafsir.</b> Nama, rujukan dan templat
+      penerbitan setiap hukum berada dalam jadual deklaratif (<code>RULE_META</code>); enjin
+      melaksanakan syaratnya. Spesifikasi untuk para ulama (<code>docs/SPEC.md</code>)
+      dikekalkan selaras dengan enjin melalui ujian.</li>
+    <li><b>Apa yang tidak boleh diterbitkan ialah data, dan dilabel begitu.</b> Empat tempat
+      saktah Hafs yang diriwayatkan ialah data riwayat; tanda waqaf bercetak ialah data
+      mushaf; pilihan waqaf berdasarkan makna ialah pendapat yang diriwayatkan. Tiada satu
+      pun boleh diterbitkan daripada ejaan, jadi pustaka ini membawanya sebagai data yang
+      jelas dan tidak berpura-pura menerbitkannya.</li>
+    <li><b>Gagal dengan lantang.</b> Titik kod yang tidak dikenali, tanda tanpa huruf dan
+      input kosong akan melontarkan ralat. Apabila sumber meriwayatkan dua bacaan yang
+      diterima, anotasi dikeluarkan dengan <code>confidence: "flagged"</code> dan tidak
+      dipilih secara senyap.</li>
+    <li><b>Riwayat ialah parameter.</b> Hafs melalui al-Syatibiyyah ialah set parameter
+      lalai, bukan andaian yang ditanam dalam kod. Seni bina ini memisahkan usul (parameter
+      hukum) daripada farsy (bacaan khusus bagi kalimah tertentu) supaya riwayat lain boleh
+      ditambah sebagai set parameter.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Lapisan 1: model huruf</h2>
+  <p>Tokenizer menukar rentetan ayat menjadi kalimah dan huruf, dan menyelesaikan persoalan
+  pengekodan yang menentukan sama ada mana-mana hukum selepasnya boleh betul:</p>
+  <ul>
+    <li>tempat duduk hamzah: hamzah yang ditulis di atas alif, waw, ya, garis, atau alif
+      kecil di atas ialah satu huruf, iaitu hamzah, dan tempat duduknya bukan huruf yang
+      berasingan;</li>
+    <li>alif kecil dan huruf silah yang kecil sebagai huruf mad bagi huruf sebelumnya;</li>
+    <li>sabdu sebagai penggandaan huruf, termasuk penggandaan yang berlaku merentas sempadan
+      kalimah dan ayat kerana idgham;</li>
+    <li>tanwin sebagai nun sakinah bagi tujuan hukum, dibawa pada baris terakhir;</li>
+    <li>susunan tanda gabungan dikekalkan tepat seperti yang ditulis oleh Tanzil, dan sebab
+      itulah input tidak boleh dinormalkan dengan NFC.</li>
+  </ul>
+  <p>Satu kecacatan yang ditemui semasa pengesahan berada dalam lapisan ini (hamzah di atas
+  alif kecil dibaca sebagai huruf mad, <a href="/ms/residue#r-006">R-006</a>); model huruf, dan
+  bukan hukumnya, ialah tempat kesilapan seperti itu bersembunyi, dan sebab itulah ia lapisan
+  yang berasingan dengan ujiannya sendiri.</p>
+</section>
+
+<section id="engine">
+  <h2>Lapisan 2: pentafsir</h2>
+  <p>Enjin melalui teks yang sudah ditokenkan dan menilai syarat setiap keluarga hukum:
+  keluarga nun sakinah dan mim sakinah merentas sempadan kalimah, hukum lam dengan bentuk
+  sambungan alif lam, hukum tafkhim dengan syarat kontekstual bagi ra, seluruh keluarga mad
+  dengan keutamaan aqwa al-maddain apabila dua sebab bersaing untuk satu huruf mad, dan model
+  fawatih, di mana huruf pembuka surah dikembangkan kepada nama yang dibaca dan hukum berlaku
+  antara nama-nama itu. Konteks bacaan (sambung, waqaf, waqaf pada kalimah tertentu, mula
+  baharu) masuk sebagai <a href="/ms/waqf">parameter yang jelas</a>, dan anotasi yang bergantung
+  pada mod membawa label <code>appliesIn</code> apabila kedua-dua mod diminta.</p>
+</section>
+
+<section id="data">
+  <h2>Lapisan 3: data hukum</h2>
+  <p><code>RULE_META</code> membawa, bagi setiap satu daripada 41 hukum: nama Arab yang
+  baku, transliterasi, makna dalam bahasa Inggeris, templat penerbitan dalam bahasa Inggeris
+  dan bahasa Arab, rujukan sumber dengan nombor bait, dan penanda kebergantungan pada waqaf.
+  Transkripsi matan dalam <code>docs/sources/</code> ialah sasaran rujukan;
+  <a href="/ms/rules">katalog hukum</a> di laman ini dijana daripada jadual ini, dan satu set
+  ujian memastikan spesifikasi, jadual dan enjin sentiasa sepadan.</p>
+</section>
+
+<section id="numbers">
+  <h2>Saiz bahagiannya</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>komponen</th><th>baris</th><th>peranan</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>pentafsir: semua syarat hukum</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>jadual hukum: nama, rujukan, penerbitan</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>model huruf</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>jadual titik kod; profil huruf dengan makhraj dan sifat</td></tr>
+    <tr><td>selebihnya</td><td class="mono">~300</td><td>API awam, carian ayat, tanda waqaf, data riwayat</td></tr>
+    <tr><td>ujian</td><td class="mono">692</td><td>117 ujian, termasuk keselarasan spesifikasi dengan enjin</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Peralatan pengesahan (alat pembanding diff, pemetaan rujukan,
+  laporan hanyutan) lebih besar daripada pustaka itu sendiri dan berada dalam ruang kerja
+  pengesahan yang tertutup; pustaka ini hanya membekalkan apa yang dijalankan oleh
+  pengguna.</p>
+</section>

@@ -1,0 +1,83 @@
+<!-- title: ghunna, pustaka tajwid | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Hukum tajwid, diterbitkan daripada teks.</h1>
+  <p class="lede">Sebuah enjin yang menerbitkan hukum tajwid klasik. Masukkan teks Uthmani
+  yang berbaris, dan anda mendapat anotasi hukum: setiap rentang membawa huruf pencetusnya,
+  penerbitan hukumnya dalam bahasa Inggeris dan bahasa Arab, serta rujukan kepada bait matan
+  yang menjadi sumbernya.</p>
+  <div class="facts">
+    <span><b>41</b> hukum</span>
+    <span><b>2</b> sumber klasik, dirujuk hingga ke baitnya</span>
+    <span><b>99.80%</b> persetujuan dengan set data bebas bagi seluruh korpus</span>
+    <span><b>108</b> tempat perbezaan, setiap satu diperiksa dan didokumenkan</span>
+    <span><b>117</b> ujian</span>
+    <span><b>0</b> kebergantungan masa jalan</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Apa yang dipulangkan oleh satu panggilan</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Skopnya ialah riwayat Hafs daripada Asim melalui tariq al-Syatibiyyah. Pustaka ini
+  TypeScript tulen, berjalan dengan cara yang sama dalam pelayar dan dalam Node, dan
+  dibekalkan sebagai ESM dan CJS.</p>
+</section>
+
+<section id="derived">
+  <h2>Diterbitkan, bukan dicari dalam jadual</h2>
+  <p>Setakat yang kami tahu, semua sumber tajwid digital yang ada ialah pengekodan sebuah
+  mushaf yang sudah dianotasi: jadual tetap berisi rentang berwarna yang disalin daripada
+  halaman bercetak. Pustaka ini mengambil jalan yang bertentangan. Ia melaksanakan hukum
+  seperti yang dinyatakan dalam dua matan pengajaran yang utama, <a href="/ms/sources">Tuhfatul
+  Atfal dan al-Muqaddimah al-Jazariyyah</a>, dan menerbitkan setiap anotasi daripada huruf
+  dan baris teks itu sahaja.</p>
+  <p>Perbezaan ini ada bentuk teknikal yang tepat. Pengekodan Uthmani membawa petunjuk
+  sebutan yang dicetak dalam mushaf: mim kecil di tempat iqlab, dan tanda maddah di atas mad
+  yang panjang. Enjin ini tidak pernah membacanya. Petunjuk itu disimpan untuk
+  <a href="/ms/verification">pengesahan</a>, di mana hasil penerbitan dibandingkan dengan apa
+  yang dicetak dalam tradisi mushaf. Enjin yang menerbitkan hukum boleh disemak dengan
+  tradisi bercetak; salinan tradisi bercetak tidak boleh disemak dengan apa-apa pun.</p>
+  <p>Ada tiga akibatnya. Pertama, setiap anotasi boleh menerangkan dirinya: output membawa
+  penerbitan dan rujukannya, bukan sekadar kelas warna. Kedua, konteks bacaan menjadi satu
+  parameter, bukan andaian yang ditanam di dalam; lihat <a href="/ms/waqf">model waqaf</a>.
+  Ketiga, keluarga hukum yang tidak pernah ada dalam set data digital, seperti tafkhim dan
+  tarqiq, boleh diterbitkan seperti yang lain; lihat <a href="/ms/rules">katalog hukum</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>Disahkan dengan tradisi bercetak</h2>
+  <p>Output enjin bagi kesemua 6,236 ayat dibandingkan dengan dua set data bebas dan, di
+  setiap tempat yang dipertikaikan, dengan gambar halaman mushaf tajwid cetakan Dar
+  al-Maarifah itu sendiri. Persetujuan bagi kategori yang dipadankan ialah 99.80% dalam mod
+  sambung dan 99.82% dalam mod waqaf. Sebanyak 108 tempat perbezaan tidak dihilangkan dalam
+  purata: setiap satu dikelaskan, dikaji dengan kitab tajwid yang diterbitkan, dan
+  didokumenkan dalam <a href="/ms/residue">baki perbezaan</a>. Dalam setiap kumpulan, bukti
+  menyokong hukum seperti yang tertulis berbanding set data, dan 90 daripada 108 berpunca
+  daripada satu kecacatan yang dapat dikenal pasti dalam pengelas mad set data rujukan.</p>
+  <p><a href="/ms/verification">Kaedah dan hasil sepenuhnya.</a></p>
+</section>
+
+<section id="install">
+  <h2>Pasang</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/ms/start">Mula menggunakan →</a></p>
+</section>

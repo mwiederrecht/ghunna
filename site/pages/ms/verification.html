@@ -1,0 +1,152 @@
+<!-- title: Pengesahan: kaedah dan hasil | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Pengesahan</p>
+  <h1>Kaedah dan hasil.</h1>
+  <p class="lede">Enjin yang menerbitkan hukum boleh tersilap dengan cara yang tidak mungkin
+  berlaku pada jadual carian. Halaman ini menerangkan dengan tepat bagaimana output enjin
+  disemak, dengan apa, dan apa hasilnya.</p>
+</section>
+
+<section id="problem">
+  <h2>Masalah pengesahan</h2>
+  <p>Pustaka ini menerbitkan anotasinya daripada huruf dan baris teks. Soalan yang patut
+  ditanya oleh setiap pengguna ialah sama ada penerbitan itu sepadan dengan tradisi anotasi
+  tajwid yang diterima: mushaf berwarna yang disemak dan dicetak di bawah seliaan ulama.
+  Untuk menjawabnya, perlu ada rekod bebas tentang apa yang dianotasi oleh tradisi itu, cara
+  untuk menjajarkan dua rekod rentang demi rentang, dan prosedur yang berdisiplin bagi tempat
+  yang berbeza.</p>
+  <p>Satu prinsip mengawal seluruh kerja ini. Pengekodan teks Uthmani membawa petunjuk
+  sebutan bercetak: mim kecil di tempat iqlab, tanda maddah di atas mad yang perlu
+  dipanjangkan, dan huruf kecil yang tidak berbaris. Enjin dilarang membacanya. Semua itu
+  penanda hasil, dan enjin yang membaca penanda hasil tidak menerbitkan apa-apa; ia hanya
+  menyalin. Petunjuk itu disimpan untuk pihak ujian dalam perbandingan ini, kerana di situ ia
+  sebahagian daripada hasil yang dinyatakan oleh tradisi. Pemisahan inilah yang menjadikan
+  perbandingan ini bermakna dalam kedua-dua arah.</p>
+</section>
+
+<section id="materials">
+  <h2>Bahan perbandingan</h2>
+  <h3>Set data 1: cpfair/quran-tajweed</h3>
+  <p>Rujukan utama yang boleh dibaca mesin ialah
+  <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0),
+  sebuah jadual rentang tajwid bagi seluruh al-Quran yang menyatakan bahawa ia berasal
+  daripada mushaf tajwid berwarna Dar al-Maarifah. Ia meliputi keluarga nun sakinah dan mim
+  sakinah, ghunnah, qalqalah, hukum lam, hamzah wasal, huruf yang tidak disebut, dan satu
+  pengelasan mad. Indeks rentangnya terikat pada petikan teks Tanzil tahun 2017; petikan
+  Tanzil semasa yang dibawa oleh pustaka ini sedikit berbeza, jadi lapisan pemetaan indeks
+  yang jelas bagi setiap ayat menghubungkan kedua-duanya. Sebarang salah jajaran yang
+  tinggal akan muncul sebagai diff palsu, dan tiada yang muncul.</p>
+  <h3>Set data 2: edisi tajwid Quran.com</h3>
+  <p>Set data kedua ialah teks tajwid Quran.com v4 (kebiasaan anotasi KFGQPC sebagai markup
+  sebaris). Di beberapa tempat ia lebih kasar: ia menggabungkan kelas mad muttasil dan
+  munfasil menjadi satu kelas mad yang wajib dipanjangkan, jadi ia berkecuali dalam sebahagian
+  pertikaian; apabila ia menyatakan sesuatu, kesaksiannya direkodkan bagi setiap tempat. Ia
+  dirujuk di setiap tempat perbezaan, dan ayat yang dipertikaikan disimpan dalam ruang kerja
+  pengesahan yang tertutup.</p>
+  <h3>Sumber terakhir: halaman bercetak</h3>
+  <p>Kedua-dua set data mengaku berasal daripada kebiasaan mushaf bercetak. Apabila set data
+  itu berbeza dengan enjin, atau antara satu sama lain, mushaf tajwid cetakan Dar al-Maarifah
+  itu sendiri dirujuk: mushaf itu diimbas di archive.org, dan tempat yang dipertikaikan
+  diperiksa terus dalam imej halaman, dengan potongan gambarnya disimpan dalam ruang kerja
+  pengesahan. Ini penting kerana set data itu sendiri hasil pendigitalan, dengan kesilapan
+  pendigitalannya; halaman bercetaklah yang diakui dikodkan oleh kedua-duanya.</p>
+  <h3>Kitab-kitab tajwid</h3>
+  <p>Di atas ketiga-tiganya ialah kitab tajwid yang diterbitkan: dua matan sumber, syarahnya,
+  dan rujukan moden yang utama (al-Mizan fi Ahkam Tajwid al-Quran, Hidayat al-Qari, Ghayat
+  al-Murid, Syarh Tayyibat al-Nasyr, serta tulisan fatwa dan pengajaran). Setiap kumpulan
+  perbezaan dikaji dengannya dua kali, pada 2026-07-11 dan sekali lagi secara bebas pada
+  2026-07-12. Enjin mengikut kitab; apabila set data dan kitab berbeza, kitab yang
+  dimenangkan.</p>
+</section>
+
+<section id="procedure">
+  <h2>Prosedurnya</h2>
+  <p>Sebuah alat pembanding diff menjalankan enjin bagi kesemua 6,236 ayat dan menjajarkan
+  outputnya dengan set data rujukan rentang demi rentang, dalam kedua-dua rangka bacaan: mod
+  sambung, dan mod waqaf mengikut andaian waqaf rujukan itu sendiri. Sebelum apa-apa dikira
+  sebagai perbezaan, alat ini mengelaskan dan mengasingkan perbezaan skop yang sistematik,
+  yang langsung bukan pertikaian tentang hukum:</p>
+  <ul>
+    <li><b>Awalan basmalah.</b> Set data rujukan tidak menganotasi baris basmalah di
+      permulaan surah; enjin menganotasinya. Rentang ini dikeluarkan daripada perbandingan,
+      bukan dikira sebagai kemenangan.</li>
+    <li><b>Andaian waqaf di sempadan ayat.</b> Rentang yang wujud hanya kerana kedua-dua
+      pihak mengandaikan kelakuan yang berbeza di sempadan ayat dikelaskan sebagai kesan
+      sempadan dan dibandingkan dalam setiap rangka secara berasingan.</li>
+    <li><b>Skop mad asli biasa.</b> Rujukan menganotasi mad dua harakat yang biasa hanya
+      dalam keadaan terhad (alif kecil, silah); enjin menganotasi setiap mad asli. Perbezaan
+      skop seperti ini bukan perbezaan hukum.</li>
+    <li><b>Skop fawatih.</b> Ayat huruf pembuka melibatkan hukum yang berlaku pada nama
+      huruf, bukan pada huruf yang ditulis; kebiasaan anotasi memang berbeza dari segi
+      struktur di situ (lihat kumpulan R-007 dalam <a href="/ms/residue">baki
+      perbezaan</a>).</li>
+  </ul>
+  <p>Apa yang tinggal selepas pengelasan ini ialah perbezaan yang sebenar: tempat di mana
+  enjin dan rujukan menyatakan hukum yang berlainan pada huruf yang sama dengan andaian yang
+  sama. Setiap tempat itu kemudian dikaji satu demi satu.</p>
+</section>
+
+<section id="results">
+  <h2>Hasil</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>mod sambung</th><th>mod waqaf</th></tr>
+    <tr><td>persetujuan bagi kategori yang dipadankan</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>tempat perbezaan, seluruh al-Quran</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>tempat yang diterangkan dan didokumenkan</td><td class="mono">108 daripada 108</td><td class="mono">108 daripada 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">108 tempat itu terbahagi kepada enam kumpulan, disenaraikan
+  sepenuhnya dalam <a href="/ms/residue">baki perbezaan</a>. Dapatannya, dengan kata yang mudah:
+  dalam keenam-enam kumpulan, kitab yang diterbitkan dan, apabila ia menyatakan sesuatu,
+  halaman bercetak menyokong penerbitan enjin berbanding anotasi set data. Tiada kumpulan
+  yang memerlukan enjin diubah supaya sepadan dengan data; satu perbezaan awal (2:72)
+  ternyata kecacatan dalam model huruf enjin itu sendiri, dan didokumenkan begitu.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Punca bagi kebanyakannya</h2>
+  <p>Sembilan puluh daripada 108 tempat berpunca daripada satu kecacatan dalam set data
+  rujukan, dan kecacatan itu bukan sangkaan; ia kelihatan dalam sumber terbitan set data itu
+  sendiri. cpfair membekalkan pepohon keputusan yang dipelajari oleh pengelasnya. Pepohon mad
+  bercabang dahulu pada <code>0_has_maddah</code>, iaitu tanda maddah bercetak, kemudian
+  membezakan muttasil daripada munfasil dengan bentuk tulisan hamzah: hamzah yang duduk di
+  atas alif dihantar ke munfasil, manakala hamzah yang bersendirian atau yang duduk di atas
+  waw, ya atau garis dihantar ke muttasil.</p>
+  <p>Ada dua kesimpulan. Pertama, set data itu menyahkod petunjuk anotasi bercetak, bukan
+  menerbitkan hukum; cabang akarnya ialah penanda hasil bercetak itu sendiri. Kedua, ukuran
+  tempat duduk hamzah bukan hukumnya. Hukumnya bergantung pada sama ada huruf mad dan hamzah
+  berada dalam satu kalimah atau dua, dan sempadan kalimah dalam هَٰٓؤُلَآءِ dan يَٰٓـَٔادَمُ (huruf seru dan
+  huruf isyarat, yang ditulis bersambung) menunjuk ke satu arah sedangkan tempat duduk hamzah
+  menunjuk ke arah yang lain. Tepat di tempat-tempat itu set data tersalah kelas dalam satu
+  arah, dan pada تَبُوٓأَ, تَنُوٓأُ dan ٱلسُّوٓأَىٰ, iaitu satu kalimah dengan hamzah di atas alif, ia tersalah
+  kelas dalam arah yang bertentangan. Ukuran yang sama yang menghasilkan output betulnya juga
+  menghasilkan kesemua sembilan puluh kesilapan itu. Hujah penuhnya, bersama kitab-kitab
+  tentang kategori munfasil hukmi, ada dalam <a href="/ms/residue#r-003">kumpulan baki
+  R-003</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Kelas biru yang tidak pernah ada dalam set data</h2>
+  <p>Pemeriksaan halaman bercetak menghasilkan satu dapatan yang mengubah cara melihat
+  beberapa kumpulan serentak. Cetakan Dar al-Maarifah menggunakan satu kelas warna, biru,
+  untuk tafkhim: lam pada nama Allah di tempat yang tebal, huruf isti’la, dan itbaq yang
+  dikekalkan pada ta tebal yang diidghamkan separuh dalam بَسَطتَ dan kalimah sekeluarganya.
+  Kedua-dua set data langsung tidak membawa kelas ini. Ketiadaan yang satu ini menerangkan
+  sekali gus kenapa set data tiada anotasi lam jalalah, tiada tempat idgham naqis, dan
+  melayan ٱللَّهُمَّ secara tidak seimbang. Enjin menerbitkan seluruh keluarga itu; setakat yang
+  kami tahu, pustaka ini ialah pelaksanaan digital pertama bagi hukum tafkhim dan tarqiq, dan
+  ia disemak secara rambang terus dengan kelas biru dalam cetakan.</p>
+</section>
+
+<section id="limits">
+  <h2>Apa yang dibuktikan dan tidak dibuktikan oleh pengesahan ini</h2>
+  <p>Ia membuktikan bahawa bagi seluruh al-Quran, dalam kedua-dua rangka bacaan, penerbitan
+  enjin bertepatan dengan tradisi anotasi yang diterima di semua tempat yang kedua-duanya
+  menjawab soalan yang sama, kecuali pada 108 tempat; dan bahawa di tempat-tempat itu,
+  kedudukan enjin ialah yang disokong oleh kitab yang diterbitkan dan halaman bercetak. Ia
+  tidak membuktikan ketepatan bagi soalan yang tidak disentuh oleh mana-mana bahan
+  perbandingan, dan ia tidak menggantikan talaqqi: bacaan yang diterima secara lisan daripada
+  guru yang berkelayakan kekal sebagai satu-satunya sandaran bagi cara membaca. Pustaka ini
+  mendokumenkan hukum; ia tidak mengesahkan bacaan sesiapa.</p>
+  <p>Persoalan kejuruteraan dan ilmiah yang masih terbuka dicatat bersama corak diff yang
+  dijangka dalam <a href="/ms/assumptions">andaian</a>.</p>
+</section>

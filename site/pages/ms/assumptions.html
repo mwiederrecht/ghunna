@@ -1,0 +1,46 @@
+<!-- title: Andaian | nav: assumptions -->
+<section style="padding-bottom: 8px">
+  <p class="label">Andaian</p>
+  <h1>Dasar yang diambil, dicatat secara terbuka.</h1>
+  <p class="lede">Setiap persoalan terbuka yang dijawab oleh pustaka ini dengan mengambil
+  satu dasar dicatat, bersama corak diff yang akan mendedahkan dasar itu jika ia salah.</p>
+  <p>Disiplinnya: satu andaian dibuang hanya apabila diselesaikan dengan bukti, dan kesamaran
+  yang benar-benar bersifat ilmiah dipindahkan ke <a href="/ms/residue">baki perbezaan</a>, bukan
+  diputuskan secara senyap. Rekod semasa yang rasmi ialah
+  <a href="https://github.com/mwiederrecht/ghunna/blob/main/ASSUMPTIONS.md">ASSUMPTIONS.md</a>
+  dalam repositori. Entri yang paling penting:</p>
+</section>
+
+<section id="entries">
+  <h2>Andaian yang masih berjalan</h2>
+  <h3>A-001: tariqnya ialah al-Syatibiyyah</h3>
+  <p>Mad muttasil dan munfasil pada empat harakat, dan selebihnya daripada set parameter
+  al-Syatibiyyah. Jika mushaf rujukan mengikut kebiasaan tariq yang lain, ia akan muncul
+  sebagai perbezaan kadar mad yang sistematik; tiada yang ditemui.</p>
+  <h3>A-002: teks bakunya ialah Tanzil Uthmani, petikan semasa</h3>
+  <p>Indeks set data rujukan terikat pada petikan Tanzil tahun 2017 yang sedikit berbeza
+  daripada yang semasa; lapisan pemetaan indeks yang jelas bagi setiap ayat menghubungkan
+  kedua-duanya. Sebarang ralat pemetaan akan muncul sebagai diff palsu dengan indeks yang
+  teranjak, dan itu membezakannya daripada ralat hukum.</p>
+  <h3>A-004: penerbitan pakej dikawal oleh pengguna</h3>
+  <p>Penerbitan ke npm memerlukan kelayakan log masuk dan semakan pengarang; pustaka ini
+  tidak menerbitkan dirinya sendiri.</p>
+  <h3>A-006: saktah ialah data riwayat</h3>
+  <p>Empat tempat saktah Hafs dibawa sebagai data yang diriwayatkan dan digunakan oleh
+  <code>annotateVerse</code>; tempat itu tidak boleh diterbitkan daripada ejaan, dan tiada
+  penerbitan yang dipura-purakan.</p>
+  <h3>Tempat yang ditanda, bukan pilihan secara senyap</h3>
+  <p>Apabila riwayat merekodkan dua cara yang diterima (ain dalam fawatih pada empat atau
+  enam harakat; ra dalam فِرْقٍ dan waqaf pada مِصْرَ serta tempat khilaf yang serupa), anotasi
+  dikeluarkan dengan <code>confidence: "flagged"</code> dan kedua-dua cara dicatat dalam
+  metadata.</p>
+</section>
+
+<section id="resolved">
+  <h2>Entri yang sudah selesai</h2>
+  <p>Entri ditutup hanya dengan bukti, dan penutupannya direkodkan. Dua contoh: A-008 yang
+  terdahulu (dasar bagi mad sebelum hamzah sakinah) tidak lagi diperlukan apabila kecacatan
+  model huruf pada 2:72 ditemui dan dibaiki (<a href="/ms/residue#r-006">R-006</a>); dan
+  persoalan skop awalan basmalah ditutup sebagai pengelasan alat pembanding, bukan perbezaan
+  hukum, seperti yang diterangkan dalam <a href="/ms/verification">kaedahnya</a>.</p>
+</section>
