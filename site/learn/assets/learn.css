@@ -121,3 +121,5 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 @font-face{font-family:"Vazirmatn";src:url("/fonts/vazirmatn.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :is([lang=fa],[lang=ur]):root{--body:Vazirmatn,Tahoma,sans-serif;--disp:Vazirmatn,Tahoma,sans-serif}
 [data-nu=arabext] .steps li::before{content:counter(s,persian)}[data-nu=arabext] .src ol{list-style:persian}[data-nu=beng] .steps li::before{content:counter(s,bengali)}[data-nu=beng] .src ol{list-style:bengali}[data-nu=deva] .steps li::before{content:counter(s,devanagari)}[data-nu=deva] .src ol{list-style:devanagari}
+/* narrow phones: the globe alone, its name still read out */
+@media(max-width:480px){.langs summary{min-width:44px;justify-content:center}.langs summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.langs svg{width:22px}}
