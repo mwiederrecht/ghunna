@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Surat <select name="surah"></select></label><label>Ayat <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Saya berhenti di akhir ayat</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Putar ayat ini</span></button><button type="button" data-prev>Ayat sebelumnya</button><button type="button" data-next>Ayat berikutnya</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Semua hukum tajwid di ayat ini</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"Bagian ini tidak dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.","word":"Hukum tajwid pada","all":"Semua hukum tajwid di ayat ini. Tekan satu kata untuk melihat hukum pada kata itu saja.","none":"Tidak ada hukum khusus di sini: baca setiap huruf seperti tulisannya.","learn":"Pelajari hukum ini","src":"Sumber:","tuhfah":"Tuhfatul Athfal, bait","jazariyyah":"Al-Jazariyyah, bait","next":"huruf berikutnya"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
