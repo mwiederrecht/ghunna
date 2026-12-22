@@ -389,7 +389,7 @@
  },
  "name": "Shqip",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} kohë",
   "other": "{n} kohë"

@@ -110,3 +110,6 @@ Where Albanian letters mislead:
 - **i rëndë, i lehtë** are only for these kinds of madd; **trashë, hollë** stay for letters.
 - **kategoritë e meddit** for vaxhib, xhaiz and lazim, so that they do not read as religious judgements.
 - **varg** for a line of a poem.
+- "Lë" can mean "leaves behind" or "leaves out", so what stays is **mbetet** or **ruajnë**. "Shpina e gjuhës" can be taken for the back of the tongue, so the place of ra is **ana e sipërme e gjuhës**.
+
+One more search for a teaching source for the first group, on 23 Dec 2026, found none. The poems were checked by a second AI on the same day, line by line beside the Arabic.
