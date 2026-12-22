@@ -55,6 +55,19 @@ Rules come from the site's own Arabic sources, never from this list.
 | இமாலா | | [T] "மேற்குறிபிட்ட மாறுபாட்டை இமாலா என்ற பதத்தால்" |
 | ரிவாயத், ஸக்த், தஸ்ஹீல், ரவ்ம், இஷ்மாம் | | Not found. Each is explained in plain Tamil where it is taught |
 
+## Terms of the two poems
+
+Looked for on 23 Dec 2026 in [I], in the madd and qualities lessons of [L], and in one web search. Not found, so each is a plain transliteration or a plain Tamil word, UNVERIFIED as local usage, and explained where it first appears:
+
+- சிறிய (ஸகீர்), பெரிய (கபீர்) இத்காம்: only the second letter has a vowel, or both have
+- கிளை மத்து (ஃபர்ஈ): a madd longer than two counts, for a cause
+- கலிமீ, ஹர்ஃபீ; கனமான (முஸக்கல்), இலகுவான (முகஃப்ஃபஃப்): the four kinds of மத்து லாஸிம்
+- வாஜிப், ஜாயிஸ், லாஸிம்: the three categories (நிலைகள்) of madd, never judgements on a reader
+- நஸ்ப், ரஃப்உ: an a and a u that come from grammar
+- இமாம் முஸ்ஹஃப்: the leading mushaf of Uthman
+- உயரும், தாழும், மூடிய எழுத்துகள்: the letters of istila, istifal and itbaq
+- அடி is one line of a poem, both halves; பாடல் is the poem. **‘பா’** is in quotation marks, since பா is also a Tamil word for verse.
+
 ## Counting
 
 - These pages count in harakat (ஹரகத்), as [I] does: "2 ஹரகத் அளவு" for the ghunna and "இரண்டு ஹரகத் அளவு" for the natural madd. Those numbers carry over unchanged.
