@@ -1,0 +1,108 @@
+<!-- title: Erste Schritte | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Erste Schritte</p>
+  <h1>Installieren, aufrufen, Ergebnis lesen.</h1>
+  <p class="lede">Zwei Einstiegspunkte: das volle Paket mit eingebundenem Korantext und ein Core ohne Korpus für alle, die ihren eigenen Text mitbringen.</p>
+</section>
+
+<section id="install">
+  <h2>Installieren und importieren</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Beide Builds werden als ESM und CJS mit vollständigen Typdeklarationen ausgeliefert. Es gibt keine Laufzeitabhängigkeiten.</p>
+</section>
+
+<section id="verse">
+  <h2>Einen Vers annotieren</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Jede Annotation hat diese Form:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Bereiche sind Codepoint-Indizes, keine UTF-16-Einheiten. Iteriere mit <code>[...text]</code> oder einer gleichwertigen Methode, die Codepoints beachtet, über den Text, bevor du ihn zerschneidest.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Wie ein ganzer Vers aussieht</h2>
+  <p>Das Ergebnis ist ein String und eine flache Liste von Spans, keine Ausgabe Buchstabe für Buchstabe. Für Sure 36 (Ya-Sin), Vers 52:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Der Vers hat 108 Codepoints, der Aufruf liefert 26 Annotationen. Eine Auswahl, mit dem Text, den jeder Bereich ausschneidet:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>Regel</th><th>Bereich</th><th>Text des Spans</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Drei Beobachtungen. Ein Span umfasst den Buchstaben samt seinen Diakritika, und wo eine Regel den folgenden Buchstaben betrifft (Iqlab, Idgham), umfasst er beide. Spans dürfen sich beliebig überlappen: Das verdoppelte Ra von ٱلرَّحْمَٰنُ liegt in drei Annotationen zugleich, der Assimilation des Artikels, dem schweren Ra und dem verborgenen Rollen. Und Buchstaben ohne Annotation sind einfach klar zu sprechen: Die Engine gibt Spans nur dort aus, wo eine Regel greift.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Die Sicht pro Buchstabe</h2>
+  <p>Willst du wissen, was für einen einzelnen Buchstaben gilt, filtere die Spans nach Position. Genau das macht <code>annotationsAt</code>:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Schneide Bereiche mit <code>[...text].slice(start, end)</code> aus, nie mit <code>text.slice()</code>: Die Bereiche sind Codepoint-Indizes, und Schneiden nach UTF-16 beschädigt jeden Text mit Zeichen außerhalb der Basic Multilingual Plane.</p>
+</section>
+
+<section id="modes">
+  <h2>Rezitationskontext</h2>
+  <p>Manche Regeln gibt es nur bei einer Pause, andere entfallen durch sie. Darum nimmt die Engine den Rezitationskontext als Optionen entgegen, statt ihn anzunehmen:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Standard ist das Weiterlesen in den folgenden Text. Die Semantik jedes Modus ist im <a href="/de/waqf">Waqf-Modell</a> festgelegt.</p>
+</section>
+
+<section id="core">
+  <h2>Der Core ohne Korpus</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> nimmt dieselben Modusoptionen entgegen, dazu <code>saktAfterWord</code>, die überlieferten Sakt-Stellen, die <code>annotateVerse</code> aus den Riwaya-Daten automatisch anwendet.</p>
+</section>
+
+<section id="contract">
+  <h2>Anforderungen an die Eingabe</h2>
+  <ul>
+    <li>Die Eingabe ist vokalisiertes Uthmani-Arabisch in der Tanzil-Uthmani-Kodierung. Der eingebundene Korpus ist genau dieser Text, unverändert übernommen.</li>
+    <li>Die Reihenfolge der kombinierenden Zeichen bleibt erhalten. Normalisiere die Eingabe nicht nach NFC: Das ordnet Zeichen um und zerstört Unterscheidungen, auf die der Tokenizer angewiesen ist.</li>
+    <li>Unbekannte Codepoints, Zeichen ohne Grundbuchstaben und leere Eingaben werfen einen <code>TokenizeError</code>. Dass Fehler laut auffallen, ist Absicht: Das ist der Koran, und die Engine rät nicht stillschweigend.</li>
+    <li>Wo die Quellen für eine Stelle zwei zulässige Lesungen überliefern, wird die Annotation mit <code>confidence: "flagged"</code> ausgegeben, statt stillschweigend eine auszuwählen.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Über Annotationen hinaus</h2>
+  <p>Das Paket exportiert auch die Bausteine: <code>tokenize</code> (das Buchstabenmodell: Buchstaben, Wörter, Trägerbuchstaben, Vokale), <code>RULE_META</code> (die vollständige Regeltabelle mit Namen, Quellenangaben und beiden Herleitungsvorlagen), <code>describeLetter</code> und <code>LETTER_PROFILES</code> (Artikulationsort und Eigenschaften jedes Buchstabens, mit Verweis auf die Zeilen der Jazariyyah), <code>getWaqfMarks</code> (die gedruckten Stoppzeichen des Hafs-Mushaf als Daten) und <code>HAFS_SHATIBIYYAH</code> (der Parametersatz der Riwaya, einschließlich der vier überlieferten Sakt-Stellen). Die gesamte Oberfläche steht in <a href="/de/api">der API-Referenz</a>.</p>
+</section>

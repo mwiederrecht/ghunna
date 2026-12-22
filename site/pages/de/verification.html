@@ -1,0 +1,64 @@
+<!-- title: Verifikation: Methode und Ergebnisse | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Verifikation</p>
+  <h1>Methode und Ergebnisse.</h1>
+  <p class="lede">Eine Engine, die herleitet, kann auf Arten falschliegen, die einer Nachschlagetabelle nicht möglich sind. Diese Seite beschreibt genau, wie die Ausgabe der Engine geprüft wurde, woran und mit welchem Ergebnis.</p>
+</section>
+
+<section id="problem">
+  <h2>Das Verifikationsproblem</h2>
+  <p>Die Bibliothek leitet ihre Annotationen aus den Buchstaben und Diakritika des Textes her. Alle, die sie nutzen, sollten sich fragen, ob diese Herleitungen mit der überlieferten Tradition der Tajweed-Annotation übereinstimmen: mit den farbigen Mushafs, die unter Aufsicht von Gelehrten geprüft und gedruckt wurden. Um das zu beantworten, braucht es eine unabhängige Aufzeichnung dessen, was die Tradition annotiert, einen Weg, beide Aufzeichnungen Span für Span aufeinander auszurichten, und ein diszipliniertes Verfahren für die Stellen, an denen sie voneinander abweichen.</p>
+  <p>Ein Grundsatz gilt für das ganze Vorhaben. Die Uthmani-Kodierung enthält gedruckte Aussprachehinweise: das kleine Mim an Iqlab-Stellen, das Madda-Zeichen über Madd, die zu dehnen sind, die kleinen vokallosen Buchstaben. Die Engine darf sie nicht lesen. Sie sind Ergebnismarker, und eine Engine, die Ergebnismarker liest, leitet nichts her, sie schreibt ab. Die Hinweise bleiben der Testseite des Vergleichs vorbehalten, wo sie zu dem gehören, was die Tradition als Ergebnis angibt. Erst diese Trennung macht den Vergleich in beide Richtungen aussagekräftig.</p>
+</section>
+
+<section id="materials">
+  <h2>Das Vergleichsmaterial</h2>
+  <h3>Datensatz 1: cpfair/quran-tajweed</h3>
+  <p>Die wichtigste maschinenlesbare Referenz ist <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), eine Tabelle von Tajweed-Spans für den ganzen Koran, die nach eigener Angabe auf den farbigen Tajweed-Mushaf von Dar al-Maarifah zurückgeht. Sie umfasst die Familien von Nun sakina und Mim sakina, Ghunna, Qalqalah, die Lam-Regeln, Hamzat al-Wasl, stumme Buchstaben und eine Klassifizierung der Madd. Ihre Span-Indizes sind an einen Snapshot des Tanzil-Textes von 2017 gebunden. Der aktuelle Tanzil-Snapshot, den die Bibliothek mitliefert, weicht leicht davon ab, deshalb überbrückt eine explizite Schicht, die die Indizes Vers für Vers zuordnet, den Unterschied. Jede verbliebene Verschiebung würde als Schein-Diff auftauchen, und es gibt keine.</p>
+  <h3>Datensatz 2: die Tajweed-Ausgabe von Quran.com</h3>
+  <p>Der zweite Datensatz ist der Tajweed-Text v4 von Quran.com (die Annotationskonvention des KFGQPC als Inline-Markup). Er ist stellenweise gröber: Er fasst die Madd-Klassen Muttasil und Munfasil zu einer einzigen Klasse mit Pflichtlänge zusammen und ist darum bei manchen Streitfällen neutral. Wo er etwas aussagt, ist seine Aussage Stelle für Stelle festgehalten. Er wurde an jeder abweichenden Stelle herangezogen, und die strittigen Verse liegen im privaten Verifikations-Workspace.</p>
+  <h3>Letzte Instanz: die gedruckte Seite</h3>
+  <p>Beide Datensätze berufen sich auf Konventionen gedruckter Mushafs. Wo sie von der Engine oder voneinander abweichen, wurde der gedruckte Tajweed-Mushaf von Dar al-Maarifah selbst herangezogen: Er liegt als Scan auf archive.org, und die strittigen Stellen wurden direkt in den Seitenbildern geprüft, mit archivierten Bildausschnitten im Verifikations-Workspace. Das ist wichtig, weil ein Datensatz selbst eine Digitalisierung ist, mit Digitalisierungsfehlern. Die gedruckte Seite ist das, was beide Datensätze zu kodieren beanspruchen.</p>
+  <h3>Die Literatur</h3>
+  <p>Über allen dreien steht die veröffentlichte Tajweed-Literatur: die beiden Lehrgedichte, ihre Kommentare und die modernen Standardwerke (al-Mizan fi Ahkam Tajwid al-Qur’an, Hidayat al-Qari, Ghayat al-Murid, Scharh Tayyibat al-Naschr sowie Fatwas und Unterrichtsliteratur). Jede Gruppe von Abweichungen wurde zweimal daran untersucht, am 2026-07-11 und noch einmal unabhängig davon am 2026-07-12. Die Engine folgt den Büchern. Weichen ein Datensatz und die Bücher voneinander ab, gelten die Bücher.</p>
+</section>
+
+<section id="procedure">
+  <h2>Das Verfahren</h2>
+  <p>Ein Diff-Harness lässt die Engine über alle 6236 Verse laufen und richtet ihre Ausgabe Span für Span am Referenzdatensatz aus, in beiden Rezitationsrahmen: im Weiterlesemodus und im Stoppmodus nach den eigenen Pausenannahmen des Orakels. Bevor irgendetwas als Abweichung zählt, klassifiziert der Harness die systematischen Unterschiede im Umfang, die gar kein Streit über Regeln sind, und legt sie beiseite:</p>
+  <ul>
+    <li><b>Das Basmala-Präfix.</b> Der Referenzdatensatz annotiert die Basmala-Zeile am Surenanfang nicht, die Engine schon. Diese Spans sind vom Vergleich ausgenommen und werden nicht als Erfolge gezählt.</li>
+    <li><b>Pausenannahmen an der Versgrenze.</b> Spans, die es nur gibt, weil beide Seiten an der Naht zwischen zwei Versen Unterschiedliches annehmen, werden als Grenzartefakte klassifiziert und in jedem Rahmen getrennt verglichen.</li>
+    <li><b>Der Umfang des einfachen Madd tabii.</b> Die Referenz annotiert den gewöhnlichen Madd von zwei Zählzeiten nur in bestimmten Fällen (hochgestelltes kleines Alif, Sila), die Engine jeden natürlichen Madd. Solche Unterschiede im Umfang sind keine Abweichungen bei den Regeln.</li>
+    <li><b>Der Umfang der Fawatih.</b> In den Versen mit den Buchstaben am Surenanfang wirken Regeln, die für die Namen der Buchstaben gelten und nicht für die geschriebenen Buchstaben. Die Annotationskonventionen unterscheiden sich dort strukturell (siehe Gruppe R-007 in den <a href="/de/residue">Restfällen</a>).</li>
+  </ul>
+  <p>Was nach dieser Klassifizierung bleibt, ist die echte Abweichung: Stellen, an denen Engine und Referenz unter denselben Annahmen für dieselben Buchstaben verschiedene Regeln behaupten. Jede dieser Stellen wird dann einzeln untersucht.</p>
+</section>
+
+<section id="results">
+  <h2>Ergebnisse</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>Weiterlesemodus</th><th>Stoppmodus</th></tr>
+    <tr><td>Übereinstimmung über die zugeordneten Kategorien</td><td class="mono">99,80 %</td><td class="mono">99,82 %</td></tr>
+    <tr><td>abweichende Stellen, ganzer Koran</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>erklärte und dokumentierte Stellen</td><td class="mono">108 von 108</td><td class="mono">108 von 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Die 108 Stellen verteilen sich auf sechs Gruppen, die in den <a href="/de/residue">Restfällen</a> vollständig aufgeführt sind. Der Befund in klaren Worten: In allen sechs Gruppen stützen die veröffentlichte Literatur und, wo sie etwas aussagt, die gedruckte Seite die Herleitung der Engine gegen die Annotation der Datensätze. In keiner Gruppe musste die Engine an die Daten angepasst werden. Eine frühe Abweichung (2:72) erwies sich als Fehler im Buchstabenmodell der Engine selbst und ist als solcher dokumentiert.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Die Ursache der meisten Fälle</h2>
+  <p>Neunzig der 108 Stellen gehen auf einen einzigen Fehler im Referenzdatensatz zurück, und dieser Fehler ist nicht erschlossen, sondern steht sichtbar in der veröffentlichten Quelle des Datensatzes. cpfair liefert die Entscheidungsbäume mit, die sein Klassifikator gelernt hat. Die Madd-Bäume verzweigen zuerst nach <code>0_has_maddah</code>, dem gedruckten Madda-Zeichen, und unterscheiden dann Muttasil von Munfasil nach der Schreibform der Hamza: Eine Hamza auf Alif führt zu Munfasil, eine freistehende Hamza oder eine auf Waw, Ya oder Verbindungsstrich führt zu Muttasil.</p>
+  <p>Daraus folgt zweierlei. Erstens dekodiert der Datensatz gedruckte Annotationshinweise und leitet keine Regeln her: Seine oberste Verzweigung ist buchstäblich der gedruckte Ergebnismarker. Zweitens ist der Träger der Hamza nicht das Kriterium der Regel. Die Regel hängt davon ab, ob Madd-Buchstabe und Hamza zu einem Wort gehören oder zu zweien, und bei هَٰٓؤُلَآءِ und يَٰٓـَٔادَمُ (Anrede- und Hinweispartikel, zusammengeschrieben) zeigt die Wortgrenze in die eine Richtung und der Träger der Hamza in die andere. Genau an diesen Stellen klassifiziert der Datensatz in der einen Richtung falsch, und bei تَبُوٓأَ, تَنُوٓأُ und ٱلسُّوٓأَىٰ, einzelnen Wörtern mit einer Hamza auf Alif, in der entgegengesetzten. Dasselbe Kriterium, das seine richtigen Ausgaben erzeugt, erzeugt auch alle neunzig Fehler. Die vollständige Argumentation, mit der Literatur zur Kategorie Munfasil hukmi, steht in <a href="/de/residue#r-003">Gruppe R-003 der Restfälle</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Die blaue Klasse, die in den Datensätzen nie vorkam</h2>
+  <p>Die Prüfung der gedruckten Seiten brachte einen Befund, der mehrere Gruppen auf einmal in neues Licht rückt. Der Druck von Dar al-Maarifah verwendet eine Farbklasse, Blau, für Tafkhim: für das Lam im Namen Allahs an Tafkhim-Stellen, für die Istila-Buchstaben und für den erhaltenen Itbaq des teilweise assimilierten Ta (بَسَطتَ und verwandte Wörter). Keiner der beiden Datensätze enthält diese Klasse überhaupt. Allein diese Auslassung erklärt mit einem Schlag, warum den Datensätzen die Annotationen für das Lam im Namen Allahs fehlen, warum ihnen die Stellen mit Idgham naqis fehlen und warum sie ٱللَّهُمَّ ungleich behandeln. Die Engine leitet die ganze Familie her. Unseres Wissens ist diese Bibliothek die erste digitale Implementierung der Regeln von Tafkhim und Tarqiq, und sie wurde stichprobenartig direkt an der blauen Klasse des Drucks überprüft.</p>
+</section>
+
+<section id="limits">
+  <h2>Was diese Verifikation zeigt und was nicht</h2>
+  <p>Sie zeigt, dass die Herleitungen der Engine über den ganzen Koran, in beiden Rezitationsrahmen, überall mit der überlieferten Annotationstradition zusammenfallen, wo beide dieselbe Frage beantworten, außer an 108 Stellen, und dass dort die Position der Engine diejenige ist, die von der veröffentlichten Literatur und der gedruckten Seite gestützt wird. Sie zeigt keine Richtigkeit bei Fragen, zu denen kein Vergleichsmaterial etwas sagt, und sie ersetzt nicht den Talaqqi: Die mündliche Überlieferung der Rezitation durch eine qualifizierte Lehrkraft bleibt die einzige Autorität für die Ausführung. Die Bibliothek dokumentiert Regeln. Sie bescheinigt keine Rezitation.</p>
+  <p>Offene technische und gelehrte Fragen sind mit ihren erwarteten Diff-Signaturen in den <a href="/de/assumptions">Annahmen</a> protokolliert.</p>
+</section>

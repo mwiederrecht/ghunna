@@ -1,0 +1,57 @@
+<!-- title: ghunna, die Tajweed-Bibliothek | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Tajweed-Regeln, hergeleitet.</h1>
+  <p class="lede">Eine Engine, die die Regeln des klassischen Tajweed herleitet. Vokalisierter Uthmani-Text hinein, Regelannotationen heraus: Jeder Span bringt seine auslösenden Buchstaben mit, eine Herleitung auf Englisch und Arabisch und einen Verweis auf die Zeile des Lehrgedichts, aus der er stammt.</p>
+  <div class="facts">
+    <span><b>41</b> Regeln</span>
+    <span><b>2</b> klassische Quellen, auf die Zeile genau zitiert</span>
+    <span><b>99,80 %</b> Übereinstimmung mit unabhängigen Datensätzen über den ganzen Korpus</span>
+    <span><b>108</b> abweichende Stellen, jede untersucht und dokumentiert</span>
+    <span><b>117</b> Tests</span>
+    <span><b>0</b> Laufzeitabhängigkeiten</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Was ein Aufruf zurückgibt</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Der Geltungsbereich ist die Riwaya Hafs nach Asim über den Tariq der Schatibiyya. Die Bibliothek ist reines TypeScript, läuft im Browser genauso wie in Node und wird als ESM und CJS ausgeliefert.</p>
+</section>
+
+<section id="derived">
+  <h2>Hergeleitet, nicht nachgeschlagen</h2>
+  <p>Die vorhandenen digitalen Tajweed-Ressourcen sind, soweit wir wissen ohne Ausnahme, Kodierungen eines bereits annotierten Mushaf: eine feste Tabelle farbiger Spans, abgeschrieben von einer gedruckten Seite. Diese Bibliothek geht den umgekehrten Weg. Sie implementiert die Regeln so, wie sie in den beiden kanonischen Lehrgedichten stehen, <a href="/de/sources">Tuhfat al-Atfal und al-Muqaddimah al-Jazariyyah</a>, und leitet jede Annotation allein aus den Buchstaben und Diakritika des Textes her.</p>
+  <p>Der Unterschied lässt sich technisch genau fassen. Die Uthmani-Kodierung enthält Aussprachehinweise, die im Mushaf gedruckt sind: das kleine Mim an Iqlab-Stellen, das Madda-Zeichen über langen Madd. Die Engine liest sie nie. Sie sind der <a href="/de/verification">Verifikation</a> vorbehalten, bei der die hergeleitete Ausgabe mit dem verglichen wird, was die Mushaf-Tradition druckt. Eine Engine, die herleitet, lässt sich an der gedruckten Tradition prüfen. Eine Abschrift der gedruckten Tradition lässt sich an nichts prüfen.</p>
+  <p>Daraus folgt dreierlei. Erstens kann sich jede Annotation selbst erklären: Die Ausgabe enthält die Herleitung und die Quellenangabe, nicht bloß eine Farbklasse. Zweitens wird der Rezitationskontext zu einem Parameter statt zu einer fest eingebauten Annahme, siehe <a href="/de/waqf">das Waqf-Modell</a>. Drittens lassen sich Regelfamilien, die in den digitalen Datensätzen nie vorkamen, etwa Tafkhim und Tarqiq, genauso herleiten wie alle anderen, siehe <a href="/de/rules">den Regelkatalog</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>Geprüft an der gedruckten Tradition</h2>
+  <p>Die Ausgabe der Engine über alle 6236 Verse wird mit zwei unabhängigen Datensätzen verglichen und an jeder strittigen Stelle mit Seitenfotos des gedruckten Tajweed-Mushaf von Dar al-Maarifah selbst. Die Übereinstimmung über die zugeordneten Kategorien liegt bei 99,80 % im Weiterlesemodus und bei 99,82 % im Stoppmodus. Die 108 abweichenden Stellen werden nicht im Durchschnitt versteckt: Jede ist klassifiziert, anhand der veröffentlichten Tajweed-Literatur untersucht und in den <a href="/de/residue">Restfällen</a> dokumentiert. In jeder Gruppe sprechen die Belege für die Regeln, wie sie geschrieben stehen, und gegen die Datensätze, und 90 der 108 gehen auf einen einzigen, klar benennbaren Fehler im Madd-Klassifikator des Referenzdatensatzes zurück.</p>
+  <p><a href="/de/verification">Methode und Ergebnisse vollständig.</a></p>
+</section>
+
+<section id="install">
+  <h2>Installation</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/de/start">Erste Schritte →</a></p>
+</section>

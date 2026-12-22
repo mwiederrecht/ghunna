@@ -1,0 +1,54 @@
+<!-- title: Architektur | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Architektur</p>
+  <h1>Wie die Engine gebaut ist.</h1>
+  <p class="lede">Rund 2100 Zeilen TypeScript in drei Schichten: ein Buchstabenmodell, ein Regelinterpreter und deklarative Regeldaten mit Quellenangaben. Keine Laufzeitabhängigkeiten.</p>
+</section>
+
+<section id="principles">
+  <h2>Entwurfsprinzipien</h2>
+  <ul>
+    <li><b>Nur aus Buchstaben und Diakritika herleiten.</b> Die gedruckten Aussprachehinweise der Uthmani-Kodierung (kleines Mim, Madda, kleine vokallose Buchstaben als Ergebnismarker) liest die Engine nie. Sie sind der Verifikation vorbehalten.</li>
+    <li><b>Regeln als Daten, Engine als Interpreter.</b> Namen, Quellenangabe und Herleitungsvorlagen jeder Regel liegen in einer deklarativen Tabelle (<code>RULE_META</code>), die Engine implementiert die Bedingungen. Die Spezifikation für Fachgelehrte (<code>docs/SPEC.md</code>) wird durch Tests mit der Engine synchron gehalten.</li>
+    <li><b>Was sich nicht herleiten lässt, sind Daten, und so sind sie auch bezeichnet.</b> Die vier überlieferten Sakt-Stellen von Hafs sind Riwaya-Daten, die gedruckten Waqf-Zeichen sind Mushaf-Daten, Stopp-Empfehlungen nach der Bedeutung sind überlieferte Gelehrtenmeinung. Nichts davon ist aus der Schreibung herleitbar. Darum führt die Bibliothek es als explizite Daten, statt eine Herleitung vorzutäuschen.</li>
+    <li><b>Laut scheitern.</b> Unbekannte Codepoints, verwaiste Zeichen und leere Eingaben werfen Fehler. Wo die Quellen zwei zulässige Lesungen überliefern, wird die Annotation mit <code>confidence: "flagged"</code> ausgegeben, statt stillschweigend eine auszuwählen.</li>
+    <li><b>Die Riwaya ist ein Parameter.</b> Hafs über den Weg der Schatibiyya ist der voreingestellte Parametersatz, keine fest einprogrammierte Annahme. Die Architektur trennt Usul (Regelparameter) von Farsch (wortspezifischen Lesungen), sodass weitere Überlieferungen als Parametersätze hinzukommen können.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Schicht 1: das Buchstabenmodell</h2>
+  <p>Der Tokenizer macht aus dem String eines Verses Wörter und Buchstaben und klärt dabei die Kodierungsfragen, die darüber entscheiden, ob irgendeine spätere Regel richtig sein kann:</p>
+  <ul>
+    <li>Hamza-Träger: Eine Hamza auf Alif, Waw, Ya, einem Verbindungsstrich oder einem hochgestellten Alif ist ein einziger Buchstabe, nämlich die Hamza. Der Träger ist kein eigener Buchstabe;</li>
+    <li>das hochgestellte kleine Alif und die kleinen Sila-Buchstaben als Madd-Vokale des vorhergehenden Buchstabens;</li>
+    <li>Schadda als Gemination, einschließlich der Gemination, die durch Idgham über Wort- und Versgrenzen hinweg entsteht;</li>
+    <li>Tanwin als Nun sakina im Sinne der Regeln, getragen vom letzten Vokal;</li>
+    <li>die Reihenfolge der kombinierenden Zeichen genau so, wie Tanzil sie schreibt. Darum darf die Eingabe nicht nach NFC normalisiert werden.</li>
+  </ul>
+  <p>Ein Fehler, der bei der Verifikation auffiel, saß in dieser Schicht (eine Hamza auf hochgestelltem Alif wurde als Madd-Buchstabe gelesen, <a href="/de/residue#r-006">R-006</a>). Solche Fehler verstecken sich im Buchstabenmodell, nicht in den Regeln. Deshalb ist es eine eigene Schicht mit eigenen Tests.</p>
+</section>
+
+<section id="engine">
+  <h2>Schicht 2: der Interpreter</h2>
+  <p>Die Engine läuft über den tokenisierten Text und wertet die Bedingungen jeder Regelfamilie aus: die Familien von Nun sakina und Mim sakina über Wortgrenzen hinweg, die Lam-Regeln mit den Anschlussformen des Artikels, die Tafkhim-Regeln mit ihren kontextabhängigen Bedingungen für das Ra, die gesamte Madd-Familie mit dem Vorrang des Stärkeren (aqwa al-maddayn), wenn zwei Ursachen um einen Madd-Buchstaben konkurrieren, und das Fawatih-Modell, in dem die Buchstaben am Surenanfang zu ihren gesprochenen Namen aufgelöst werden und die Regeln über diese Namen hinweg gelten. Der Rezitationskontext (weiterlesen, anhalten, nach einem bestimmten Wort anhalten, neu beginnen) kommt über <a href="/de/waqf">explizite Parameter</a> herein, und modusabhängige Annotationen tragen die Kennzeichnung <code>appliesIn</code>, wenn beide Modi angefordert sind.</p>
+</section>
+
+<section id="data">
+  <h2>Schicht 3: die Regeldaten</h2>
+  <p><code>RULE_META</code> enthält für jede der 41 Regeln: den kanonischen arabischen Namen, die Transliteration, die englische Bezeichnung, Herleitungsvorlagen auf Englisch und Arabisch, die Quellenangabe mit Zeilennummern und das Flag für die Waqf-Abhängigkeit. Die Abschriften der Gedichte in <code>docs/sources/</code> sind die Ziele der Quellenangaben. Der <a href="/de/rules">Regelkatalog</a> auf dieser Website wird aus dieser Tabelle erzeugt, und eine Testsuite stellt sicher, dass Spezifikation, Tabelle und Engine übereinstimmen.</p>
+</section>
+
+<section id="numbers">
+  <h2>Größenverhältnisse</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>Komponente</th><th>Zeilen</th><th>Aufgabe</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>der Interpreter: alle Regelbedingungen</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>Regeltabelle: Namen, Quellenangaben, Herleitungen</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>das Buchstabenmodell</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>Codepoint-Tabellen; Buchstabenprofile mit Makhradsch und Sifat</td></tr>
+    <tr><td>Rest</td><td class="mono">~300</td><td>öffentliche API, Verszugriff, Waqf-Zeichen, Riwaya-Daten</td></tr>
+    <tr><td>Tests</td><td class="mono">692</td><td>117 Tests, einschließlich des Abgleichs von Spezifikation und Engine</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Der Verifikationsapparat (Diff-Harness, Orakel-Zuordnung, Drift-Berichte) ist größer als die Bibliothek selbst und liegt im privaten Verifikations-Workspace. Die Bibliothek liefert nur aus, was Anwender ausführen.</p>
+</section>

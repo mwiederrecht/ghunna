@@ -1,0 +1,54 @@
+<!-- title: Das Waqf-Modell | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Das Waqf-Modell</p>
+  <h1>Anhalten ist ein Parameter.</h1>
+  <p class="lede">Manche Regeln gibt es nur bei einer Pause, andere entfallen durch sie. Eine feste Tabelle von Annotationen muss deshalb ein bestimmtes Pausenverhalten annehmen und fest einbauen. Diese Engine nimmt den Rezitationskontext stattdessen als Eingabe entgegen.</p>
+</section>
+
+<section id="why">
+  <h2>Warum das wichtig ist</h2>
+  <p>Nimm das Ende eines Verses. Liest man weiter, wird der letzte Vokal des letzten Wortes gesprochen, und der Text fließt in den nächsten Vers: Über die Naht hinweg kann ein Idgham entstehen, und ein Madd-Buchstabe am Wortende vor einer Hamza im nächsten Vers wird zum Munfasil. Hält man an, verliert der letzte Buchstabe seinen Vokal, und genau an dieser Stelle gilt ein anderer Satz von Regeln: Madd arid lissukun auf einem Madd-Buchstaben davor, Madd lin auf einem Lin-Buchstaben davor, Qalqalah kubra auf einem Qalqalah-Buchstaben am Ende, der Ersatz-Madd (Iwad) für Tanwin Fath und die überlieferten Stopp-Optionen Rawm und Ischmam für den weggefallenen Vokal. Ein Text, zwei richtige und verschiedene Annotationen. Jedes Werkzeug, das ohne Rückfrage eine einzige Antwort liefert, hat stillschweigend für dich entschieden.</p>
+</section>
+
+<section id="modes">
+  <h2>Die Modi</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>Option</th><th>Bedeutung</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>Standard; der Text fließt in das Folgende, kein Anhalten am Ende</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>Waqf am Ende des Textes: Die Stoppregeln greifen beim letzten Wort</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>die Vereinigung beider Läufe; Annotationen, die nur in einem Modus gelten, tragen <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>nach Wort n anhalten und bei Wort n+1 weiterlesen: Stoppregeln bei Wort n, Regeln für den Wiederbeginn beim nächsten Wort</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>den Textanfang als Sprechbeginn behandeln: Hamzat al-Wasl wird mit ihrem hergeleiteten Anfangsvokal gesprochen, und eine Gemination, die durch Idgham aus dem vorigen Vers kommt, entfällt</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Was sich beim Anhalten ändert</h2>
+  <ul>
+    <li><b>Madd arid lissukun</b>: ein Madd-Buchstabe vor dem letzten Buchstaben eines Wortes, auf dem man anhält; zwei, vier oder sechs Zählzeiten bei der Pause.</li>
+    <li><b>Madd lin</b>: ein Waw oder Ya sakina nach Fatha vor dem Sukun der Pause; dieselben drei Längen.</li>
+    <li><b>Qalqalah kubra</b>: ein Qalqalah-Buchstabe am Ende des Gesprochenen.</li>
+    <li><b>Madd iwad</b>: Tanwin Fath, ersetzt durch ein Alif von zwei Zählzeiten.</li>
+    <li><b>Rawm und Ischmam</b>: die überlieferten Ausführungsoptionen für eine weggefallene Damma oder Kasra, ausgegeben als Optionen und nicht als Pflicht.</li>
+    <li><b>Das offene Ta</b>: Wo das weibliche Ta im Rasm offen geschrieben ist, bleibt beim Anhalten der t-Laut erhalten; die Engine vermerkt das beim Stopp.</li>
+    <li>Und in der Gegenrichtung gibt es Idgham über die Naht, Munfasil in den nächsten Vers hinein und ähnliche grenzüberschreitende Regeln nur beim Weiterlesen.</li>
+  </ul>
+  <p>Konkurrieren beim Anhalten zwei Madd-Ursachen (etwa Arid gegen einen bestehenden Muttasil), gilt der Vorrang aqwa al-maddayn: Die stärkere Ursache entscheidet.</p>
+</section>
+
+<section id="marks">
+  <h2>Die gedruckten Stoppzeichen</h2>
+  <p>Die Stoppzeichen des Mushaf sind gedruckte Hilfen für Lesende: wo Anhalten nötig, bevorzugt, erlaubt oder unerwünscht ist und wo eine Pause ohne Atemholen überliefert ist. Sie lassen sich nicht aus der Schreibung herleiten und werden nicht als Regeln behandelt. Die Bibliothek führt sie als Daten pro Vers, abrufbar über <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>Zeichen</th><th>Art</th><th>Bedeutung</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>Anhalten nötig</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>Anhalten bevorzugt (qila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>Anhalten erlaubt (dschim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>Weiterlesen bevorzugt (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>nicht anhalten (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>an einem der beiden anhalten, nicht an beiden</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>Pause ohne Atemholen, überlieferte Stellen</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>Zeichen für die Niederwerfung</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Die vier überlieferten Sakt-Stellen von Hafs über den Weg der Schatibiyya sind Riwaya-Daten (<code>HAFS_SAKT_SITES</code>). Ein Sakt verhindert die Assimilation über ihn hinweg, und <code>annotateVerse</code> wendet die Stellen automatisch an.</p>
+</section>

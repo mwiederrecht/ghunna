@@ -1,0 +1,26 @@
+<!-- title: Annahmen | nav: assumptions -->
+<section style="padding-bottom: 8px">
+  <p class="label">Annahmen</p>
+  <h1>Getroffene Festlegungen, offen protokolliert.</h1>
+  <p class="lede">Jede offene Frage, die die Bibliothek durch eine Festlegung beantwortet hat, ist protokolliert, zusammen mit der Diff-Signatur, an der man erkennen würde, dass die Festlegung falsch ist.</p>
+  <p>Die Disziplin dahinter: Eine Annahme wird erst entfernt, wenn sie durch Belege geklärt ist, und eine echte Meinungsverschiedenheit der Gelehrten wandert in die <a href="/de/residue">Restfälle</a>, statt stillschweigend entschieden zu werden. Maßgeblich und aktuell ist <a href="https://github.com/mwiederrecht/ghunna/blob/main/ASSUMPTIONS.md">ASSUMPTIONS.md</a> im Repository. Die tragenden Einträge:</p>
+</section>
+
+<section id="entries">
+  <h2>Die geltenden Annahmen</h2>
+  <h3>A-001: Der Tariq ist die Schatibiyya</h3>
+  <p>Madd muttasil und munfasil mit vier Zählzeiten und der übrige Parametersatz der Schatibiyya. Folgte der Referenz-Mushaf einer anderen Tariq-Konvention, würde sich das in systematisch abweichenden Madd-Längen zeigen. Beobachtet wurden keine.</p>
+  <h3>A-002: Der kanonische Text ist Tanzil Uthmani, aktueller Snapshot</h3>
+  <p>Die Indizes des Referenzdatensatzes sind an einen Tanzil-Snapshot von 2017 gebunden, der leicht vom aktuellen abweicht. Eine explizite Schicht, die die Indizes Vers für Vers zuordnet, überbrückt das. Jeder Zuordnungsfehler würde als Schein-Diff mit verschobenem Index auftauchen und wäre so von einem Regelfehler zu unterscheiden.</p>
+  <h3>A-004: Das Paket veröffentlicht nur ein Mensch</h3>
+  <p>Für die Veröffentlichung auf npm sind Zugangsdaten und Prüfung der Person nötig, die die Bibliothek verantwortet. Die Bibliothek veröffentlicht sich nicht selbst.</p>
+  <h3>A-006: Sakt sind Riwaya-Daten</h3>
+  <p>Die vier Sakt-Stellen von Hafs werden als überlieferte Daten geführt und von <code>annotateVerse</code> angewendet. Sie lassen sich nicht aus der Schreibung herleiten, und es wird auch keine Herleitung vorgetäuscht.</p>
+  <h3>Markierte Stellen statt stiller Auswahl</h3>
+  <p>Wo die Überlieferung zwei zulässige Arten kennt (das Ain der Fawatih mit vier oder sechs Zählzeiten; das Ra von فِرْقٍ, das Anhalten auf مِصْرَ und ähnliche Khilaf-Stellen), wird die Annotation mit <code>confidence: "flagged"</code> ausgegeben, und beide Arten sind in den Metadaten vermerkt.</p>
+</section>
+
+<section id="resolved">
+  <h2>Geklärte Einträge</h2>
+  <p>Einträge werden nur mit Belegen geschlossen, und der Abschluss wird festgehalten. Zwei Beispiele: Das frühere A-008 (eine Festlegung für einen Madd vor einer Hamza mit Sukun) wurde überflüssig, als der Fehler im Buchstabenmodell bei 2:72 gefunden und behoben wurde (<a href="/de/residue#r-006">R-006</a>). Und die Frage, ob das Basmala-Präfix zum Umfang gehört, wurde als Klassifizierung im Harness und nicht als Regelunterschied abgeschlossen, wie in <a href="/de/verification">der Methode</a> beschrieben.</p>
+</section>
