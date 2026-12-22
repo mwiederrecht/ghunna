@@ -285,7 +285,7 @@
  },
  "name": "فارسی",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} حرکت",
   "other": "{n} حرکت"
