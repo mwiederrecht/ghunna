@@ -152,7 +152,7 @@
  "reciters": {},
  "name": "Bahasa Indonesia",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": { "other": "{n} harakat" },
  "ui": {
   "poemFrom": "Bait syair yang memuat hukum ini",
