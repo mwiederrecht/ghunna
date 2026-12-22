@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Gabatarwa",
+  "9": "Wuraren fitar haruffa",
+  "20": "Sifofin haruffa",
+  "27": "Tajwidi kansa",
+  "34": "Abubuwan da za a kula da su",
+  "41": "Harafin ra",
+  "44": "Harafin lam da wasu hukunce-hukunce",
+  "52": "Dad da za mai kauri",
+  "62": "Nun da mim masu shadda, da mim sakina",
+  "65": "Nun sakina da tanwini",
+  "69": "Madda",
+  "73": "Inda ake tsayawa da inda ake farawa",
+  "79": "Kalmomin da aka rubuta a rabe da a haɗe",
+  "94": "Buɗaɗɗiyar ta",
+  "101": "Alif na haɗawa",
+  "104": "Yadda ake tsayawa a ƙarshen kalma"
+ },
+ "lines": {
+  "1": {
+   "tr": "Mai fatan afuwar Ubangiji mai ji yana cewa: shi ne Muhammad ibn al-Jazari, al-Shafi’i.",
+   "ex": "Mawaƙin yana gaya muku sunansa. An haife shi a 751 bayan hijira, ya rasu a 833 bayan hijira, wato 1429 miladiyya. Al-Shafi’i yana nufin yana bin mazhabar Imam al-Shafi’i."
+  },
+  "2": {
+   "tr": "Yabo ya tabbata ga Allah, kuma Allah Ya yi salati ga AnnabinSa, zaɓaɓɓenSa:",
+   "ex": "Jimlar ta ci gaba a baiti na gaba, inda aka ambaci sunan Annabi ﷺ."
+  },
+  "3": {
+   "tr": "Muhammadu, da iyalinsa, da sahabbansa, da mai koyar da Alƙur’ani, da mai son sa.",
+   "ex": "Ku duba waɗanda suke cikin wannan addu’a: malaman Alƙur’ani, da duk wanda yake son sa."
+  },
+  "4": {
+   "tr": "Bayan haka: wannan muƙaddima ce, wato gabatarwa, ga abin da dole mai karatun Alƙur’ani ya sani.",
+   "ex": "Daga nan waƙar ta samu sunanta, al-Muƙaddima. Mutane suna ƙara “al-Jazariyya” saboda sunan mawaƙin, Ibn al-Jazari."
+  },
+  "5": {
+   "tr": "Domin wajibi ne tabbatacce a kansu, kafin su fara, su san da farko",
+   "ex": "Jimlar ta ci gaba har baiti uku. Masu sharhi sun bayyana wannan “wajibi”. Ali al-Qari ya ce galibi irin wajibin da kowace sana’a take da shi ne, abin da ba a iya yi sai da shi. Zakariyya al-Ansari ya ƙara cewa wajibi ne na addini ma a inda kuskure zai ɓata ma’ana ko nahawu."
+  },
+  "6": {
+   "tr": "wuraren fitar haruffa da sifofinsu, domin su furta da harshe mafi fasaha,",
+   "ex": "Wurin harafi shi ne inda bakinku ko maƙogwaronku yake yin sa. Sifofinsa su ne yadda sautinsa yake. Ku koyi duka biyun, haruffanku za su yi kama da Larabci bayyananne wanda Alƙur’ani ya sauka da shi."
+  },
+  "7": {
+   "tr": "suna masu kyautata tajwidi da wuraren tsayawa, da abin da aka rubuta a cikin mushafai:",
+   "ex": "Tajwidi yana nufin ba kowane harafi haƙƙinsa. Mushafi shi ne kwafin Alƙur’ani da aka rubuta. Wannan baiti da na gaba jeri ne na abin da waƙar za ta koyar."
+  },
+  "8": {
+   "tr": "kowace kalma da aka rubuta a rabe ko a haɗe a cikinsu, da kowace ta ta mace da ba a rubuta ta da <x-a>ة</x-a> ba.",
+   "ex": "Wasu ƙananan kalmomi an rubuta su kalma biyu a wani wuri, kalma ɗaya kuma a wani wuri. Wasu kalmomi suna ƙarewa da buɗaɗɗiyar <x-a>ت</x-a> a inda kuke tsammanin <x-a>ة</x-a>. Wannan yana da muhimmanci idan numfashinku ya ƙare kuma dole ku tsaya a can."
+  },
+  "9": {
+   "tr": "Wuraren fitar haruffa goma sha bakwai ne, a ra’ayin da waɗanda suka gwada su suka zaɓa.",
+   "ex": "Ana kiran wannan wuri makhraj. Domin ku gano shi, ku faɗi harafin ba wasali, ku ji inda sauti ya tsaya. Wasu malamai sun ƙidaya goma sha shida ko goma sha huɗu, amma ana faɗin haruffan ta hanya ɗaya."
+  },
+  "10": {
+   "tr": "Sararin baki da maƙogwaro yana da alif da ’yan’uwansa biyu. Su ne haruffan madda, kuma suna ƙarewa a iska.",
+   "ex": "Madda tana nufin dogon wasali. Dogayen wasula uku <x-a>ا و ي</x-a> ba sa taɓa wani ɓangare na bakinku. Sauti yana gudana har sai numfashi ya ƙare."
+  },
+  "11": {
+   "tr": "Sannan wuri mafi zurfi na maƙogwaro yana da hamza da <x-a>هـ</x-a>. Sannan tsakiyarsa tana da <x-a>ع</x-a> da <x-a>ح</x-a>.",
+   "ex": "Hamza ita ce ɗan yankewar sauti a maƙogwaro, <x-a>ء</x-a>. Wuri mafi zurfi shi ne wanda ya fi kusa da ƙirji."
+  },
+  "12": {
+   "tr": "Wurin maƙogwaro mafi kusa da baki yana da <x-a>غ</x-a> da maƙwabcinsa <x-a>خ</x-a>. Qaf kuma daga can ƙarshen bayan harshe yake, a sama. Sannan kaf",
+   "ex": "Wannan shi ne saman maƙogwaro, wurin da yake kusa da bakinku. Domin <x-a>ق</x-a>, can ƙarshen bayan harshe yana haɗuwa da hanɗar da ke samansa. Wurin <x-a>ك</x-a> yana zuwa a baiti na gaba."
+  },
+  "13": {
+   "tr": "yana ƙasa da shi. Tsakiyar harshe ta <x-a>ج</x-a>, <x-a>ش</x-a> da <x-a>ي</x-a> ce. Dad kuma daga gefen harshe yake, idan gefen ya kusanci",
+   "ex": "“Ƙasa da shi” yana nufin gaba kaɗan a cikin bakinku. Tsakiyar harshe tana ɗagawa zuwa rufin baki domin <x-a>ج ش ي</x-a>. A nan <x-a>ي</x-a> harafi ne mai zaman kansa, ba dogon wasali ba."
+  },
+  "14": {
+   "tr": "haƙoran baya, daga hagu ko daga dama. Lam kuma daga gefen harshe na gaba yake, har zuwa inda ya ƙare.",
+   "ex": "Domin <x-a>ض</x-a>, ku matsa gefen harshe a jikin haƙoran sama na baya. Ali al-Qari ya ce ɓangaren hagu ya fi sauƙi kuma ya fi yawa. Domin <x-a>ل</x-a>, ku yi amfani da gefen harshe na gaba, a jikin dasashin da ke saman haƙora."
+  },
+  "15": {
+   "tr": "Nun kuma ku yi shi daga tsinin harshe, ƙasa da nan. Ra yana kusa da shi, amma ya ɗan shiga ciki ta bayan harshe.",
+   "ex": "“Ƙasa da nan” yana nufin ƙasa kaɗan da wurin lam. Domin <x-a>ر</x-a>, tsinin harshe yana zuwa kusa da wurin <x-a>ن</x-a>, kuma kaɗan daga samansa yana shiga aikin."
+  },
+  "16": {
+   "tr": "Ta mai kauri, da dal, da ta siriri, daga tsinin harshe ne da haƙoran sama na gaba. Haruffan fito kuma wurinsu",
+   "ex": "<x-a>ط د ت</x-a> wurinsu ɗaya ne: tsinin harshe a tushen haƙoran sama na gaba. Haruffan fito su ne <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "shi ma tsinin harshe ne, sama kaɗan da haƙoran ƙasa na gaba. <x-a>ظ</x-a> da <x-a>ذ</x-a> da <x-a>ث</x-a> kuma na haƙoran sama ne,",
+   "ex": "Domin <x-a>ص ز س</x-a>, tsinin harshe yana kusantar haƙoran ƙasa na gaba, ya bar ƙaramar kafa ta fitar iska. Baiti na gaba ya cika bayanin wurin <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "daga gefunan su biyun. Daga cikin leɓen ƙasa kuma fa yake, tare da bakin haƙoran sama na gaba.",
+   "ex": "“Su biyun” su ne harshe da haƙoran sama: domin <x-a>ظ ذ ث</x-a>, tsinin harshe yana taɓa bakin haƙoran. Domin <x-a>ف</x-a>, haƙoran sama suna taɓa cikin leɓen ƙasa."
+  },
+  "19": {
+   "tr": "Leɓɓa biyu suna da <x-a>و</x-a> da <x-a>ب</x-a> da <x-a>م</x-a>. Gunna kuma wurinta shi ne khaishum, can bayan hanci.",
+   "ex": "Gunna ita ce sautin hanci a cikin nun da mim. Ku toshe hancinku yayin da kuke riƙe shi, sai ya tsaya. Ta haka kuke sanin inda yake fitowa."
+  },
+  "20": {
+   "tr": "Sifofinsu su ne: ba numfashi, a sake, a ƙasa, a buɗe, da mai jinkirin furtawa. Yanzu ku faɗi kishiyoyinsu.",
+   "ex": "Waɗannan biyar ne daga cikin sifofi goma da suke zuwa biyu-biyu. A Larabci su ne jahr, rakhawa, istifal, infitah da ismat. Baitoci na gaba suna jero haruffan da suke da kishiyar sifar."
+  },
+  "21": {
+   "tr": "Masu numfashi suna cikin <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Waɗanda ake toshewa suna cikin kalmomin <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Haruffa goma suna barin numfashi ya fita: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Wannan ita ce hams, kishiyar jahr. A haruffa takwas ana rufe sauti: <x-a>أ ج د ق ط ب ك ت</x-a>. Wannan ita ce shidda, kishiyar rakhawa."
+  },
+  "22": {
+   "tr": "Tsakanin waɗanda ake sakewa da waɗanda ake toshewa akwai haruffan <x-a>لِنْ عُمَرْ</x-a>. Haruffan ɗagawa bakwai kuma <x-a>خُصَّ ضَغْطٍ قِظْ</x-a> ya tattara su.",
+   "ex": "A <x-a>ل ن ع م ر</x-a> sauti rabi a riƙe yake, rabi kuma yana gudana. A <x-a>خ ص ض غ ط ق ظ</x-a> can bayan harshe yana ɗagawa, wannan kuma yana sa su zama masu kauri. Wannan ita ce isti’la, kishiyar istifal."
+  },
+  "23": {
+   "tr": "Sad, da dad, da ta mai kauri, da za mai kauri haruffa ne da ake rufewa. <x-a>فَرَّ مِنْ لُبِّ</x-a> kuma su ne masu saurin furtawa.",
+   "ex": "A <x-a>ص ض ط ظ</x-a> harshe yana rufe rufin baki kamar murfi. Wannan ita ce itbaq, kishiyar infitah. Haruffan <x-a>ف ر م ن ل ب</x-a> suna zamewa da sauƙi daga tsinin harshe ko leɓɓa. Wannan ita ce idhlaq, kishiyar ismat."
+  },
+  "24": {
+   "tr": "Haruffan fito su ne <x-a>ص</x-a>, <x-a>ز</x-a> da <x-a>س</x-a>. Ƙalƙala tana cikin <x-a>قُطْبُ جَدٍ</x-a>. Haruffa masu laushi, wato na lin, kuma su ne",
+   "ex": "Yanzu sifofi bakwai marasa kishiya sun zo. Siririn sautin fito yana tare da <x-a>ص ز س</x-a>. Ƙalƙala ɗan girgiza ne a kan <x-a>ق ط ب ج د</x-a> idan ba su da wasali. Haruffan lin suna cikin baiti na gaba."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> da <x-a>ي</x-a> marasa wasali, idan wasalin sama ya zo kafin su. Karkata kuma, a ingantaccen magana, tana",
+   "ex": "Wasalin sama shi ne gajeren <i>a</i>. Don haka lin shi ne sauti mai laushi a <x-q v=\"2:38\" w=\"13\"/> da <x-q v=\"3:96\" w=\"3\"/>. Karkata (inhiraf) ta haruffa biyu ce da suke cikin baiti na gaba."
+  },
+  "26": {
+   "tr": "cikin lam da ra. An kuma ba ra karkarwa. Yaɗuwa ta shin ce. Dad kuma ku tsawaita shi.",
+   "ex": "Sautin <x-a>ل</x-a> da <x-a>ر</x-a> yana zagaye harshe. Karkarwa tana nufin <x-a>ر</x-a> yana iya karkarwa. Iskar <x-a>ش</x-a> tana yaɗuwa a cikin baki. Sautin <x-a>ض</x-a> yana bin gefen harshe."
+  },
+  "27": {
+   "tr": "Yin amfani da tajwidi wajibi ne tabbatacce. Wanda bai karanta Alƙur’ani daidai ba mai zunubi ne.",
+   "ex": "Waɗannan kalmomi sun iso mana ta hanya biyu, kuma duka biyun ana danganta su da mawaƙin: “bai karanta shi <b>daidai</b> ba”, kamar yadda aka buga a nan, da “bai karanta shi <b>da tajwidi</b> ba”. Ta farko tana zargin karatun da ba daidai ba. Ta biyu, idan aka bi lafazinta, tana zargin barin tajwidi. Zakariyya al-Ansari da Ali al-Qari sun bayyana zunubin da cewa karatu ne da yake ɓata ma’ana ko nahawu, al-Qari kuma ya ce ƙananan abubuwa masu zurfi mustahabbi ne. Al-Qari ya ruwaito cewa ɗan mawaƙin ya haɗa har da ɓoyayyun kurakurai. Darasin ya jero abin da malamai suka ce game da wannan wajibi."
+  },
+  "28": {
+   "tr": "Domin da shi Allah Ya saukar da Alƙur’ani, kuma haka ya iso mana daga gare Shi.",
+   "ex": "Ba rubuta Alƙur’ani kawai aka yi ba. Tun daga farko ana karanta shi da kulawa, kuma kowane malami ya miƙa wannan hanyar karatu ga na bayansa."
+  },
+  "29": {
+   "tr": "Shi ne kuma adon tilawa, da kyawun furuci da karatu.",
+   "ex": "Tajwidi mai kyau yana ƙawata karatunku, kamar ado a kan abin da yake da daraja tun da farko."
+  },
+  "30": {
+   "tr": "Shi ne ba haruffa haƙƙinsu, na kowace sifa da suke da ita, da abin da ya cancance su daga gare ta.",
+   "ex": "“Haƙƙin” harafi shi ne abin da kullum yake da shi, kamar ɗagawar harshe a <x-a>ص</x-a>. “Abin da ya cancance shi” shi ne abin da yake biyo bayan haka, kamar sauti mai kauri."
+  },
+  "31": {
+   "tr": "Da mayar da kowane harafi zuwa asalinsa, da furta makamancinsa kamar yadda aka furta shi.",
+   "ex": "Asalin shi ne wurin da ake yin harafin. Ku daidaita: idan kun faɗi <x-a>ق</x-a> da kyau a kalma ɗaya, ku faɗe shi da kyau haka a kalma ta gaba."
+  },
+  "32": {
+   "tr": "Ya zama cikakke, ba tare da takura wa kai ba, da tausasawa wajen furuci, ba tare da wuce iyaka ba.",
+   "ex": "Ku yi kowane hukunci cikakke, amma kada ku wuce iyaka. Tajwidi mai kyau sautinsa mai sauƙi ne, ba mai tauri ba."
+  },
+  "33": {
+   "tr": "Babu wani abu tsakanin samunsa da barinsa sai atisayen mutum da bakinsa.",
+   "ex": "Wannan shi ne baitin da za ku tuna idan abin ya yi wuya. Ana samun tajwidi ne ta maimaitawa bayan malami nagari, sau da yawa."
+  },
+  "34": {
+   "tr": "Don haka ku siriranta haruffan ƙasa, kuma ku kula kada ku ba alif kauri.",
+   "ex": "Haruffan ƙasa su ne duka ban da <x-a>خ ص ض غ ط ق ظ</x-a>. Baitin yana magana a kan kowane alif, amma littafin mawaƙin kansa, al-Nashr, ya ce alif yana bin harafin da ya zo kafin shi. Haka ma darasinmu yake koyarwa: mai kauri bayan harafi mai kauri, siriri bayan harafi siriri."
+  },
+  "35": {
+   "tr": "Ku siriranta hamza a <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> da <x-a>اللَّه</x-a>. Sannan lam a <x-a>لِلَّهِ</x-a> da <x-a>لَنَا</x-a>,",
+   "ex": "Kuna ganin waɗannan a <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> da <x-q v=\"2:7\" w=\"2\"/>, sannan a <x-q v=\"1:2\" w=\"2\"/> da <x-q v=\"2:32\" w=\"5\"/>. Kada ku bar hamza ta yi kauri, ko da harafin da ya biyo ta mai kauri ne."
+  },
+  "36": {
+   "tr": "da a <x-a>وَلْيَتَلَطَّفْ</x-a>, da a <x-a>عَلَى اللَّه</x-a>, da a <x-a>وَلَا الض</x-a>. Da mim na <x-a>مَخْمَصَة</x-a> da na <x-a>مَرَض</x-a>,",
+   "ex": "A nan kowane harafi siriri yana kusa da mai kauri, don haka yana da sauƙi a ba shi kauri bisa kuskure. Wuraren su ne <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> da <x-q v=\"2:10\" w=\"3\"/>. Mawaƙin ya yanke <x-a>ولا الضالين</x-a> ne kawai domin ta dace da baitin."
+  },
+  "37": {
+   "tr": "da harafin “ba” na <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> da <x-a>بِذِي</x-a>. Ku kuma yi ƙoƙarin kiyaye ƙarfi da murya waɗanda suke",
+   "ex": "Kalmomin suna a <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> da <x-q v=\"4:36\" w=\"9\"/>. Ku faɗi harafin “ba” siriri, amma kuma da ƙarfi. Baiti na gaba ya ba da misalai."
+  },
+  "38": {
+   "tr": "cikinsa da cikin jim, kamar a <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> da <x-a>الْفَجْر</x-a>.",
+   "ex": "Wuraren su ne <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> da <x-q v=\"2:187\" w=\"42\"/>. Ku rufe sauti gaba ɗaya, kada ku bar numfashi ya fita. Idan ba haka ba, <x-a>ب</x-a> zai fara kama da <x-a>ف</x-a>, <x-a>ج</x-a> kuma da <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Ku bayyana harafin ƙalƙala idan ba shi da wasali. Idan kuma kun tsaya a kansa, zai fi bayyana.",
+   "ex": "Ƙalƙala ita ce ɗan girgiza a kan <x-a>ق ط ب ج د</x-a>. Tana da sauƙi a tsakiyar karatu, tana kuma fi ƙarfi idan kun tsaya."
+  },
+  "40": {
+   "tr": "Ku kuma bayyana <x-a>ح</x-a> na <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> da <x-a>الْحَقّ</x-a>, da <x-a>س</x-a> na <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> da <x-a>يَسْقُو</x-a>.",
+   "ex": "Ku faɗi <x-a>ح</x-a> da <x-a>س</x-a> sirara, ko da yake harafi mai kauri yana kusa. Idan <x-a>س</x-a> ya yi kauri, yana komawa <x-a>ص</x-a>. Wuraren su ne <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> da <x-q v=\"28:23\" w=\"10\"/>. Mawaƙin ya gajarta kalmomi biyu na ƙarshe domin su dace da baitin."
+  },
+  "41": {
+   "tr": "Ku siriranta ra idan yana da wasalin ƙasa. Haka kuma bayan wasalin ƙasa, idan ra ba shi da wasali,",
+   "ex": "Wasalin ƙasa shi ne gajeren <i>i</i>. Misalai su ne <x-q v=\"2:22\" w=\"16\"/>, inda ra yake da wasalin ƙasa, da <x-q v=\"2:49\" w=\"5\"/>, inda ya zo bayansa. Baiti na gaba ya ba da iyakokin."
+  },
+  "42": {
+   "tr": "matuƙar harafin ɗagawa bai biyo shi ba, kuma matuƙar wasalin ƙasan na asali ne.",
+   "ex": "Harafin ɗagawa da ya biyo ra a cikin kalma ɗaya yana sa ra ya ci gaba da kauri: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> da <x-q v=\"89:14\" w=\"3\"/>. Wasalin ƙasa ba na asali ba ne idan ya zo ne kawai domin ya taimake ku ku fara ko ku haɗa, kamar a <x-q v=\"89:28\" w=\"1\"/>. A nan ma ra mai kauri ne."
+  },
+  "43": {
+   "tr": "Akwai saɓani a kan kalmar <x-a>فِرْق</x-a>, domin akwai wasalin ƙasa a wurin. Ku kuma ɓoye karkarwar ra idan yana da shadda.",
+   "ex": "Kalmar tana cikin Suratush Shu’ara <x-q v=\"26:63\" w=\"11\"/>. Harafin ɗagawa ya biyo ra, amma yana da wasalin ƙasa, wanda yake raunana shi. Don haka ra yana iya zama mai kauri ko siriri. Darasinmu ya ce siririn ya fi shahara. Idan ra yana da shadda, ku bar harshenku ya taɓa sau ɗaya kawai."
+  },
+  "44": {
+   "tr": "Ku ba lam kauri a cikin sunan Allah, bayan wasalin sama ko rufu’a, kamar a <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "Rufu’a ita ce gajeren <i>u</i>, kamar a ƙarshen kalma ta farko a <x-q v=\"19:30\" w=\"3-4\"/>. Bayan wasalin ƙasa, lam na sunan siriri ne."
+  },
+  "45": {
+   "tr": "Ku ba haruffan ɗagawa kauri, waɗanda ake rufewa kuma ku ƙara musu ƙarfi, kamar a <x-a>قَالَ</x-a> da <x-a>الْعَصَا</x-a>.",
+   "ex": "<x-a>ق</x-a> na <x-a>قال</x-a> yana ɗagawa, don haka mai kauri ne. <x-a>ص</x-a> na <x-a>العصا</x-a> yana ɗagawa kuma ana rufe shi, don haka ya fi kauri. Haruffan da ake rufewa su ne <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Ku bayyana rufewar a <x-a>أَحَطتُ</x-a> da <x-a>بَسَطتَ</x-a>. Akwai kuma saɓani a kan <x-a>نَخْلُقكُّم</x-a>.",
+   "ex": "A <x-q v=\"27:22\" w=\"5\"/> da <x-q v=\"5:28\" w=\"2\"/>, <x-a>ط</x-a> yana shiga cikin <x-a>ت</x-a> amma yana riƙe kaurinsa. A <x-q v=\"77:20\" w=\"2\"/>, <x-a>ق</x-a> yana shiga cikin <x-a>ك</x-a>. Wasu masu karatu suna riƙe ɗan burbushin kaurinsa. Shigar da shi gaba ɗaya ne mawaƙin ya fi so, kuma haka yawanci suke yi."
+  },
+  "47": {
+   "tr": "Ku kula da ɗauri a <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> da <x-a>الْمَغْضُوب</x-a>, tare da <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Ɗauri yana nufin harafin ba shi da wasali. Kada ku bar ɗan ƙaramin wasali ya shiga bayan <x-a>ل</x-a>, ko <x-a>ن</x-a>, ko <x-a>غ</x-a>, ko <x-a>ل</x-a> na biyu. Wuraren su ne <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> da <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Ku tsarkake buɗewar sautin <x-a>مَحْذُورًا</x-a> da <x-a>عَسَى</x-a>, don tsoron kada a rikita su da <x-a>مَحْظُورًا</x-a> da <x-a>عَصَى</x-a>.",
+   "ex": "Harafi ɗaya mai kauri yana canja kalma. <x-q v=\"17:57\" w=\"18\"/> abu ne da ake jin tsoronsa, <x-q v=\"17:20\" w=\"12\"/> kuma abu ne da aka hana. <x-q v=\"17:79\" w=\"7\"/> tana nufin “watakila”, <x-q v=\"20:121\" w=\"12\"/> kuma tana nufin “ya kuma saɓa”."
+  },
+  "49": {
+   "tr": "Ku kiyaye ƙarfin kaf da na ta, kamar a <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> da <x-a>فِتْنَة</x-a>.",
+   "ex": "Ku rufe sautin kowane <x-a>ك</x-a> da kowane <x-a>ت</x-a>. Idan harafi ɗaya ya zo sau biyu, ku faɗi duka biyun a fili, kamar a <x-q v=\"35:14\" w=\"14\"/> da <x-q v=\"16:28\" w=\"2\"/>. Kalma ta uku tana a <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Idan haruffa biyu iri ɗaya ne ko jinsi ɗaya, na farko kuma ba shi da wasali, ku yi idgami, kamar a <x-a>قُل رَّبِّ</x-a> da <x-a>بَل لَّا</x-a>. Amma ku raba",
+   "ex": "Ku faɗi harafi ɗaya mai shadda a <x-q v=\"20:114\" w=\"14-15\"/> da <x-q v=\"23:56\" w=\"5-6\"/>. Baitin ya ɗauki <x-a>ل</x-a> da <x-a>ر</x-a> jinsi ɗaya. Malamai da yawa, da darasinmu, suna kiransu haruffa masu kusanci. Idgamin dai ɗaya ne."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, tare da <x-a>قَالُوا وَهُمْ</x-a> da <x-a>قُلْ نَعَمْ</x-a>, da <x-a>سَبِّحْهُ</x-a>, da <x-a>لَا تُزِغْ قُلُوبَ</x-a>, da <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Kada ku yi idgami a nan. A <x-q v=\"32:5\" w=\"10-11\"/> da <x-q v=\"26:96\" w=\"1-2\"/> harafin farko dogon wasali ne. A <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> da <x-q v=\"37:142\" w=\"1\"/> haruffan biyu suna kusa da juna, amma ana faɗin kowannensu a fili."
+  },
+  "52": {
+   "tr": "Ku bambanta dad da za mai kauri, ta tsawaitawarsa da wurin fitarsa. Dukan kalmomin za mai kauri suna tafe:",
+   "ex": "<x-a>ض</x-a> daga gefen harshe ne, <x-a>ظ</x-a> kuma daga tsininsa. Duka biyun masu kauri ne, don haka mutane suna rikita su. Kalmomin za mai kauri sun fi ƙaranci, don haka mawaƙin ya jero danginsu a baitoci na gaba. Idan kalma ba ta cikin jerin, tana da <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "a kalmomin tafiya, da inuwa, da azahar, da girma, da kiyayewa; da farkawa, da jinkirtawa, da ƙashi, da baya, da furuci;",
+   "ex": "Kalmomin Alƙur’ani daga waɗannan dangi: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> da <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "da abin da yake fili, da wuta mai ruruwa, da harshen wuta, da haɗiye fushi, da zalunci; da ku yi tsanani, da duhu, da farce, da ku jira, da ƙishirwa;",
+   "ex": "Daga waɗannan dangi: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> da <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "da ya ba da nasara, da zato ta kowace siga, da wa’azi, amma ban da <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> a al-Nahl da al-Zukhruf ɗaya ne;",
+   "ex": "Daga waɗannan dangi: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> da <x-q v=\"4:63\" w=\"10\"/>. Kalmar da take al-Hijr <x-q v=\"15:91\" w=\"4\"/> tana kama da ta “wa’azi”, amma tana da <x-a>ض</x-a> kuma tana nufin “gutsure-gutsure”. <x-a>ظل</x-a> a nan tana nufin “ya zama”: al-Nahl <x-q v=\"16:58\" w=\"5\"/> da al-Zukhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "da <x-a>ظَلْتَ</x-a>, da <x-a>ظَلْتُمْ</x-a>, da <x-a>ظَلُّوا</x-a> a al-Rum, kamar a al-Hijr; da <x-a>ظَلَّتْ</x-a> a al-Shu’ara, da <x-a>نَظَلُّ</x-a>;",
+   "ex": "Waɗannan ƙarin sigogi ne na wannan aikatau, “zama” ko “ci gaba da yi”. Suna a Taha <x-q v=\"20:97\" w=\"20\"/>, al-Waqi’a <x-q v=\"56:65\" w=\"5\"/>, al-Rum <x-q v=\"30:51\" w=\"6\"/>, al-Hijr <x-q v=\"15:14\" w=\"7\"/>, sau biyu kuma a al-Shu’ara, <x-q v=\"26:4\" w=\"8\"/> da <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "da <x-a>يَظْلَلْنَ</x-a>, da <x-a>مَحْظُورًا</x-a> tare da <x-a>الْمُحْتَظِر</x-a>, da <x-a>كُنتَ فَظًّا</x-a>, da dukan kalmomin kallo,",
+   "ex": "Wuraren su ne al-Shura <x-q v=\"42:33\" w=\"5\"/>, al-Isra <x-q v=\"17:20\" w=\"12\"/>, al-Qamar <x-q v=\"54:31\" w=\"8\"/> da Ali Imran <x-q v=\"3:159\" w=\"8-9\"/>. Kalmar da take al-Shura ita ce wuri na tara kuma na ƙarshe na aikataun da ya fara a baiti na 55. Misalin kallo shi ne <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "sai dai a “Bone ya tabbata”, da “Shin”, da <x-a>نَاضِرَة</x-a> ta farko. Da fushi, amma ban da kalmomin al-Ra’d da Hud, waɗanda wasu kalmomi ne dabam.",
+   "ex": "Kalmomi uku na fuska mai haske da farin ciki suna da <x-a>ض</x-a>: a al-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, al-Insan <x-q v=\"76:11\" w=\"7\"/> da al-Qiyama <x-q v=\"75:22\" w=\"3\"/>. Fushi yana da <x-a>ظ</x-a>, kamar a <x-q v=\"3:119\" w=\"19\"/>. Kalmomin al-Ra’d <x-q v=\"13:8\" w=\"8\"/> da Hud <x-q v=\"11:44\" w=\"7\"/> suna da <x-a>ض</x-a>, domin suna magana ne a kan raguwar ruwa ko ta mahaifa."
+  },
+  "59": {
+   "tr": "Da rabo, amma ban da kwaɗaitar da mutane su ciyar da miskini. A kan <x-a>ظَنِين</x-a> kuma akwai sanannen saɓani.",
+   "ex": "“Rabo” yana da <x-a>ظ</x-a>, kamar a <x-q v=\"3:176\" w=\"17\"/>. “Kwaɗaitarwa” tana da <x-a>ض</x-a>, a al-Haqqa <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> da al-Ma’un <x-q v=\"107:3\" w=\"2\"/>. A al-Takwir, Hafs da yawancin limaman ƙira’a suna karanta <x-q v=\"81:24\" w=\"5\"/> da <x-a>ض</x-a>: Annabi ﷺ ba ya ɓoye abin da aka yi masa wahayi. Daga cikin limaman ƙira’a bakwai da suka fi shahara, Ibn Kathir, da Abu Amr, da al-Kisai suna karanta ta da <x-a>ظ</x-a>: ba a tuhumar Annabi a kan wahayin."
+  },
+  "60": {
+   "tr": "Idan kuma su biyun suka haɗu, dole a bayyana kowanne: <x-a>أَنقَضَ ظَهْرَكَ</x-a> da <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "“Su biyun” su ne <x-a>ض</x-a> da <x-a>ظ</x-a>. A <x-q v=\"94:3\" w=\"2-3\"/> da <x-q v=\"25:27\" w=\"2-3\"/>, ku faɗi <x-a>ض</x-a> daga gefen harshe, sannan <x-a>ظ</x-a> daga tsininsa. Kada ku shigar da ɗaya cikin ɗaya."
+  },
+  "61": {
+   "tr": "Haka ma a <x-a>اضْطُرَّ</x-a>, tare da <x-a>وَعَظْتَ</x-a> da <x-a>أَفَضْتُمْ</x-a>. Ku kuma tsarkake <x-a>هـ</x-a> a <x-a>جِبَاهُهُمْ</x-a> da <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Ku bayyana <x-a>ض</x-a> da <x-a>ظ</x-a> kafin <x-a>ط</x-a> da <x-a>ت</x-a>, kada ku yi idgami: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> da <x-q v=\"2:198\" w=\"10\"/>. <x-a>هـ</x-a> sauti ne mai rauni da yake ɓacewa da sauƙi, don haka ku faɗe shi a fili a <x-q v=\"9:35\" w=\"9\"/> da <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Ku fito da gunnar nun da ta mim a fili idan suna da shadda. Ku kuma ɓoye",
+   "ex": "Shadda tana nufin an ninka harafin. Ku riƙe sautin hanci kamar harka biyu, kamar a <x-q v=\"103:2\" w=\"1\"/> da <x-q v=\"78:1\" w=\"1\"/>. Hukunci na biyu ya cika a baiti na gaba."
+  },
+  "63": {
+   "tr": "mim, idan ba shi da wasali, tare da gunna, kafin harafin “ba”. Wannan shi ne zaɓin masana karatu.",
+   "ex": "Wannan shi ne ihfa’i shafawi, ɓoyewa a leɓɓa. Ku rufe su a hankali, ku riƙe sautin hanci kamar harka biyu, kamar a <x-q v=\"105:4\" w=\"1-2\"/>. Wasu malamai suna faɗin mim a fili a nan. Mawaƙin ya fi son ɓoyewa."
+  },
+  "64": {
+   "tr": "Ku faɗe shi a fili kafin sauran haruffa. Kafin <x-a>و</x-a> da <x-a>ف</x-a> kuma ku kula kada ya ɓoye.",
+   "ex": "Da leɓɓa ake yin mim, kamar <x-a>و</x-a>, kuma yana kusa da <x-a>ف</x-a>, don haka yana da sauƙi a haɗiye shi. Ku faɗe shi a fili a <x-q v=\"1:7\" w=\"7-8\"/> da <x-q v=\"2:39\" w=\"8-9\"/>. Kafin wani mim kuma yana shiga cikinsa, kamar yadda baiti na 50 ya koyar."
+  },
+  "65": {
+   "tr": "Hukuncin tanwini da nun shi ne: izhari, da idgami, da juyawa, da ihfa’i.",
+   "ex": "Tanwini shi ne ƙarin sautin <i>n</i> a ƙarshen kalma, wanda ake rubutawa da ƙananan alamomin wasali biyu. Hukunce-hukunce huɗu sun haɗa shi da nun marar wasali: a faɗe shi a fili, ko a shigar da shi, ko a juya shi zuwa wani harafi, ko a ɓoye shi."
+  },
+  "66": {
+   "tr": "Kafin haruffan maƙogwaro ku faɗe shi a fili. Ku kuma shigar da shi cikin lam da ra, kullum ba gunna.",
+   "ex": "Haruffan maƙogwaro su ne <x-a>ء هـ ع ح غ خ</x-a>, kamar a <x-q v=\"2:62\" w=\"8-9\"/>. Kafin <x-a>ل</x-a> ko <x-a>ر</x-a> nun yana ɓacewa, ba ya barin sautin hanci, kamar a <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "Ku kuma shigar da shi da gunna a haruffan <x-a>يُومِنُ</x-a>, sai dai idan suna cikin kalma ɗaya, kamar a <x-a>دُنْيَا</x-a> da <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Da <x-a>ي و م ن</x-a>, ku shigar da shi ku riƙe sautin hanci kamar harka biyu, kamar a <x-q v=\"2:8\" w=\"3-4\"/>. A cikin kalma ɗaya ku faɗi nun a fili, kamar a <x-q v=\"79:38\" w=\"3\"/>. Kalmar <x-a>عنونوا</x-a> ba ta cikin Alƙur’ani. Misali ce kawai ta nun kafin <x-a>و</x-a>. Misalin Alƙur’ani kansa shi ne <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Juyawa tana faruwa kafin harafin “ba”, da gunna. Haka kuma ake yin ihfa’i kafin haruffan da suka rage.",
+   "ex": "Kafin <x-a>ب</x-a> nun yana zama mim mai laushi tare da sautin hanci. Wannan shi ne iƙlabi, kamar a <x-q v=\"2:27\" w=\"5-6\"/>. Kafin sauran haruffa goma sha biyar ku ɓoye shi: ku ɗaga harshe daga wurinsa ku riƙe sautin hanci, kamar a <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Madda tana zuwa ta dole, da wajiba, da halattacciya. A wannan ta ƙarshe ja da gajartawa duka sun tabbata.",
+   "ex": "A Larabci su ne lazim, wajib da ja’iz. Dogon wasali na asali yana da harka biyu. Waɗannan uku suna iya fin haka tsawo, saboda dalilan da baitoci na gaba suka bayar."
+  },
+  "70": {
+   "tr": "Ta dole ce idan, bayan harafin madda, wani harafi ya zo wanda ba shi da wasali a hali biyu. Ana jan ta cikakken tsawo.",
+   "ex": "“Hali biyu” yana nufin ko kun ci gaba ko kun tsaya. Harafin da ya biyo dogon wasali ba ya taɓa samun wasalin kansa, kamar a <x-q v=\"80:33\" w=\"3\"/>. Ku ja ta harka shida."
+  },
+  "71": {
+   "tr": "Wajiba ce idan ta zo kafin hamza, a haɗe da ita, dukansu a kalma ɗaya.",
+   "ex": "Wannan ita ce madda muttasil, kamar a <x-q v=\"2:19\" w=\"4\"/>. Baitin bai ba da lamba ba. Darasinmu na ruwayar Hafs yana koyar da harka huɗu ko biyar."
+  },
+  "72": {
+   "tr": "Halattacciya ce idan ta zo a rabe, ko kuma idan ɗauri ya zo ne kawai saboda kun tsaya, a kowane hali.",
+   "ex": "Idan hamza ce ta fara kalma ta gaba, madda munfasil ce, kamar a <x-q v=\"108:1\" w=\"1-2\"/>. A ruwayar Hafs darasinmu yana koyar da harka huɗu ko biyar. Idan kun tsaya, kamar a <x-q v=\"1:5\" w=\"4\" stop/>, kuna iya jan dogon wasalin biyu, huɗu ko shida."
+  },
+  "73": {
+   "tr": "Bayan kun kyautata haruffa, dole ku san wuraren tsayawa",
+   "ex": "Karatu mai kyau ya fi haruffa kaɗai. Idan kun tsaya a wurin da bai dace ba, mai sauraro yana iya fahimtar wani abu dabam."
+  },
+  "74": {
+   "tr": "da na farawa. An raba tsayawa kashi uku: tamm, da kafi, da hasan.",
+   "ex": "Tamm tana nufin cikakkiya, kafi tana nufin mai isa, hasan kuma tana nufin mai kyau. Waɗannan su ne tsayawa uku masu kyau. Baiti na 77 ya ƙara ta huɗu, mummuna."
+  },
+  "75": {
+   "tr": "Na maganar da ma’anarta ta cika ne. Idan babu alaƙa da abin da ya biyo, ko idan alaƙar a ma’ana kawai take, ku fara daga abin da ya biyo.",
+   "ex": "Wannan baiti ya ba ku tsayawa biyu. Idan babu alaƙa kwata-kwata, cikakkiya ce. Idan batun ne kawai ya ci gaba, mai isa ce. A duka biyun, ku tsaya, ku ja numfashi, ku ci gaba daga kalma ta gaba."
+  },
+  "76": {
+   "tr": "Waɗannan su ne tamm sannan kafi. Idan kuma alaƙar a lafazi take, kada ku fara daga can, sai dai a ƙarshen ayoyi, inda ya halatta. Wannan ita ce hasan.",
+   "ex": "Bayan <x-q v=\"1:2\" w=\"1-2\"/> kuna iya tsayawa, domin tana da ma’ana. Amma kalmomin da suka biyo suna da alaƙa da ita a nahawu, don haka ku koma baya kaɗan ku haɗa. A ƙarshen aya kuna iya ci gaba kawai da aya ta gaba."
+  },
+  "77": {
+   "tr": "Tsayawa inda ma’ana ba ta cika ba mummuna ce. Ana iya tsayawa a can idan an matsu, sannan a sake farawa daga baya da wurin.",
+   "ex": "Misali shi ne tsayawa a kan <x-q v=\"1:2\" w=\"1\"/> kaɗai: “Yabo” bai gaya mana komai ba tukuna. Idan numfashinku ya ƙare, ku tsaya, sannan ku koma baya ku haɗa kalmomin."
+  },
+  "78": {
+   "tr": "Babu tsayawar da take wajibi a Alƙur’ani, babu kuma wadda take haramun, sai wadda take da dalili.",
+   "ex": "Zakariyya al-Ansari da Ali al-Qari sun bayyana shi haka. Ƙin tsayawa a wani wuri ba zunubi ba ne a kansa. Tsayawa tana zama haramun idan mutum ya zaɓe ta da gangan domin ya ba da ma’anar ƙarya, kamar tsayawa bayan “Babu abin bautawa”."
+  },
+  "79": {
+   "tr": "Ku san kalmomin da aka rubuta a rabe da a haɗe, da buɗaɗɗiyar ta, kamar yadda suka zo a mushafin jagora.",
+   "ex": "Wannan yana taimako idan numfashinku ya ƙare. Idan an rubuta ƙananan kalmomi biyu a rabe, kuna iya tsayawa a kan ta farko. Idan an rubuta su kamar kalma ɗaya, ku tsaya a ƙarshe kawai. Zakariyya al-Ansari ya ce mushafin jagora shi ne kwafin Usman na kansa. Ali al-Qari ya ce yana nufin dukan kwafen da ya aika."
+  },
+  "80": {
+   "tr": "Don haka ku raba <x-a>أَن لَّا</x-a> a kalmomi goma: tare da <x-a>مَلْجَأ</x-a>, da kuma <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "“Cewa kada” an rubuta ta kalma biyu a wurare goma. A sauran wurare galibi kalma ɗaya ce, <x-a>ألا</x-a>. Wurare biyu na farko su ne al-Tauba <x-q v=\"9:118\" w=\"16-18\"/> da Hud <x-q v=\"11:14\" w=\"9-13\"/>. An yi saɓani a kan wani wuri a al-Anbiya <x-q v=\"21:87\" w=\"14-16\"/>. Mushafinmu ya rubuta ta a rabe."
+  },
+  "81": {
+   "tr": "da <x-a>تَعْبُدُوا</x-a> a Yasin, da ta biyu a Hud; da <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> da <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "Waɗannan sun ƙara shida: Yasin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, al-Mumtahana <x-q v=\"60:12\" w=\"8-10\"/>, al-Hajj <x-q v=\"22:26\" w=\"6-8\"/>, al-Qalam <x-q v=\"68:24\" w=\"1-3\"/> da al-Dukhan <x-q v=\"44:19\" w=\"1-4\"/>. Ta farko a Hud a haɗe take: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "da <x-a>أَن لَّا يَقُولُوا</x-a> da <x-a>لَا أَقُولَ</x-a>. Ku raba <x-a>إِن مَّا</x-a> a al-Ra’d. Mai wasalin sama ku haɗa ta. <x-a>عَن مَّا</x-a> kuma",
+   "ex": "Biyu na ƙarshe a cikin goman duka a al-A’raf suke: <x-q v=\"7:169\" w=\"24-26\"/> da <x-q v=\"7:105\" w=\"3-5\"/>. “Idan” an rubuta ta a rabe a al-Ra’d <x-q v=\"13:40\" w=\"1-2\"/>. Mai wasalin sama ita ce <x-a>أما</x-a>, kullum kalma ɗaya, kamar a <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "tare da <x-a>نُهُوا</x-a>, ku raba ta. Ku raba <x-a>مِن مَّا</x-a> a al-Rum da al-Nisa. Akwai saɓani a kan ta al-Munafiqun. Ku raba <x-a>أَم مَّنْ</x-a> tare da <x-a>أَسَّسَ</x-a>,",
+   "ex": "Wuraren su ne al-A’raf <x-q v=\"7:166\" w=\"3-5\"/>, al-Rum <x-q v=\"30:28\" w=\"8-10\"/>, al-Nisa <x-q v=\"4:25\" w=\"10-12\"/> da al-Tauba <x-q v=\"9:109\" w=\"10-12\"/>. A al-Munafiqun tsofaffin kwafe sun bambanta. Mushafinmu ya rubuta ta a rabe: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "a Fussilat, da al-Nisa, da surar yanka. Ku raba <x-a>حَيْثُ مَا</x-a>, da <x-a>أَن لَّمْ</x-a> mai wasalin sama. Mai wasalin ƙasa kuma, <x-a>إِنَّ مَا</x-a>,",
+   "ex": "Wurare uku na <x-a>أم من</x-a> su ne Fussilat <x-q v=\"41:40\" w=\"14-15\"/>, al-Nisa <x-q v=\"4:109\" w=\"14-15\"/> da al-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> ta zo sau biyu a al-Baƙara: <x-q v=\"2:144\" w=\"15-16\"/> da <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> tana a al-An’am <x-q v=\"6:131\" w=\"2-3\"/> da al-Balad <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "a al-An’am. Mai wasalin sama ku raba ta kafin <x-a>يَدْعُونَ</x-a>, sau biyu. Akwai saɓani a kan ta al-Anfal da ta al-Nahl.",
+   "ex": "Mai wasalin ƙasa ita ce ta al-An’am <x-q v=\"6:134\" w=\"1-2\"/>. Biyu masu wasalin sama su ne al-Hajj <x-q v=\"22:62\" w=\"6-8\"/> da Luqman <x-q v=\"31:30\" w=\"6-8\"/>. Waɗanda aka yi saɓani a kansu su ne al-Anfal <x-q v=\"8:41\" w=\"2\"/> da al-Nahl <x-q v=\"16:95\" w=\"7\"/>. Mushafinmu ya haɗa duka biyun."
+  },
+  "86": {
+   "tr": "Ku raba <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Sun bambanta a kan wadda take tare da <x-a>رُدُّوا</x-a>, da kuma a kan <x-a>قُلْ بِئْسَمَا</x-a>. Haɗawa kuma ita ce hanyar",
+   "ex": "Ta farko tana a Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. Ta biyu tana a al-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, an rubuta ta a rabe a mushafinmu. Ta uku tana a al-Baƙara <x-q v=\"2:93\" w=\"20-22\"/>, a haɗe a mushafinmu. Jimlar ta ƙare a baiti na gaba."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> da <x-a>اشْتَرَوْا</x-a>. Ku raba <x-a>فِي مَا</x-a> tare da <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, da <x-a>يَبْلُوَ</x-a> sau biyu,",
+   "ex": "<x-a>بئسما</x-a> kalma ɗaya ce a al-A’raf <x-q v=\"7:150\" w=\"9-10\"/> da al-Baƙara <x-q v=\"2:90\" w=\"1-2\"/>. Sannan wurare goma sha ɗaya na <x-a>في ما</x-a> suna zuwa. Biyar na farko su ne al-An’am <x-q v=\"6:145\" w=\"4-6\"/>, al-Nur <x-q v=\"24:14\" w=\"10-12\"/>, al-Anbiya <x-q v=\"21:102\" w=\"5-7\"/>, al-Ma’ida <x-q v=\"5:48\" w=\"37-39\"/> da ƙarshen al-An’am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "da ta biyu tare da <x-a>فَعَلْنَ</x-a>, da al-Waqi’a, da al-Rum, da biyun al-Zumar, da al-Shu’ara. Sauran kuma ku haɗa su.",
+   "ex": "Waɗannan shida su ne al-Baƙara <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqi’a <x-q v=\"56:61\" w=\"6-7\"/>, al-Rum <x-q v=\"30:28\" w=\"14-15\"/>, al-Zumar <x-q v=\"39:3\" w=\"21-22\"/> da <x-q v=\"39:46\" w=\"13-14\"/>, da al-Shu’ara <x-q v=\"26:146\" w=\"2-3\"/>. Ɗan mawaƙin ya fahimci kalmomin ƙarshe da cewa “ku haɗa kowane wuri ban da waɗannan goma sha ɗaya”. Al-Qari ya ce ta al-Shu’ara kaɗai aka haɗu a kanta. A sauran goman kwafe sun bambanta, kuma an fi son rabawa."
+  },
+  "89": {
+   "tr": "Ku haɗa <x-a>فَأَيْنَمَا</x-a>, kamar ta al-Nahl. An ruwaito saɓani a al-Shu’ara, da al-Ahzab, da al-Nisa.",
+   "ex": "“Duk inda” kalma ɗaya ce a al-Baƙara <x-q v=\"2:115\" w=\"4\"/> da al-Nahl <x-q v=\"16:76\" w=\"15\"/>. A wurare uku na saɓani, mushafinmu ya rubuta ta a rabe a al-Shu’ara <x-q v=\"26:92\" w=\"3-4\"/>, ya kuma haɗa ta a al-Ahzab <x-q v=\"33:61\" w=\"2\"/> da al-Nisa <x-q v=\"4:78\" w=\"1\"/>. A ko’ina kuma ban da nan a rabe take."
+  },
+  "90": {
+   "tr": "Ku haɗa <x-a>فَإِلَّمْ</x-a> a Hud, da <x-a>أَلَّن نَّجْعَلَ</x-a> da <x-a>نَجْمَعَ</x-a>, da <x-a>كَيْلَا</x-a> tare da <x-a>تَحْزَنُوا</x-a>, da kuma tare da <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Wuraren su ne Hud <x-q v=\"11:14\" w=\"1\"/>, al-Kahf <x-q v=\"18:48\" w=\"13-14\"/>, al-Qiyama <x-q v=\"75:3\" w=\"3-4\"/>, Ali Imran <x-q v=\"3:153\" w=\"14-15\"/> da al-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. An rubuta kowacce kamar kalma ɗaya, don haka kada ku tsaya a tsakiyarta."
+  },
+  "91": {
+   "tr": "da a al-Hajj, da kuma tare da <x-a>عَلَيْكَ حَرَج</x-a>. Suna kuma raba <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> da <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Biyu na ƙarshe da aka haɗa su ne al-Hajj <x-q v=\"22:5\" w=\"50\"/> da al-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Waɗanda aka rubuta a rabe su ne al-Nur <x-q v=\"24:43\" w=\"31-33\"/>, al-Najm <x-q v=\"53:29\" w=\"2-4\"/>, Ghafir <x-q v=\"40:16\" w=\"1-2\"/> da al-Dhariyat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Ku raba <x-a>مَالِ</x-a> tare da <x-a>هَٰذَا</x-a>, da <x-a>الَّذِينَ</x-a>, da <x-a>هَٰؤُلَاءِ</x-a>. Ku haɗa <x-a>تَحِينَ</x-a> a mushafin jagora, amma an ce wannan kuskure ne.",
+   "ex": "Ta farko an rubuta ta a rabe a al-Kahf <x-q v=\"18:49\" w=\"10-11\"/>, al-Furqan <x-q v=\"25:7\" w=\"2-3\"/>, al-Ma’arij <x-q v=\"70:36\" w=\"1-2\"/> da al-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. Ta biyu tana a Suratu Sad. Abu Ubaid ya ce ya ga <x-a>ت</x-a> a haɗe da <x-a>حين</x-a> a wannan mushafin. Mawaƙin ya ce a littafinsa al-Nashr shi ma ya gan ta haka. Yawancin malamai ba su karɓi wannan haɗawa ba, kuma mushafinmu yana da <x-q v=\"38:3\" w=\"8-9\"/>. Wasu kwafen waƙar suna da “an ce: a’a” a nan."
+  },
+  "93": {
+   "tr": "Ku haɗa <x-a>وَزَنُوهُمْ</x-a> da <x-a>كَالُوهُمْ</x-a>. Haka kuma kada ku raba kalma da <x-a>ال</x-a>, ko <x-a>يَا</x-a>, ko <x-a>هَا</x-a>.",
+   "ex": "A al-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> babu alif bayan <x-a>و</x-a>, don haka “su” ɓangare ne na kalmar, kuma ba za ku iya tsayawa kafin ta ba. “Al-”, da <i>yaa</i> (ya kai), da <i>haa</i> ta jan hankali su ma na kalma ta gaba ne, kamar a <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> da <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> a al-Zukhruf ya rubuta ta da buɗaɗɗiyar ta, da kuma a al-A’raf, al-Rum, Hud, Maryam da al-Baƙara.",
+   "ex": "“Rahama” galibi ana rubuta ta da <x-a>ة</x-a>, kuma ana tsayawa a kanta da <i>h</i>. A wurare bakwai tana da buɗaɗɗiyar <x-a>ت</x-a>, Hafs kuma yana tsayawa da <i>t</i>: al-Zukhruf <x-q v=\"43:32\" w=\"3\"/> da <x-q v=\"43:32\" w=\"21\"/>, al-A’raf <x-q v=\"7:56\" w=\"11\"/>, al-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/> da al-Baƙara <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> ma tana can, da sau uku a al-Nahl, da sau biyu a Ibrahim, dukansu na ƙarshe, da ta biyu a al-Ma’ida, tare da <x-a>هَمَّ</x-a>;",
+   "ex": "“Ni’ima” tana da buɗaɗɗiyar <x-a>ت</x-a> a wurare goma sha ɗaya. “Can” ita ce al-Baƙara <x-q v=\"2:231\" w=\"27\"/>. A al-Nahl su ne <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> da <x-q v=\"16:114\" w=\"8\"/>. A Ibrahim su ne <x-q v=\"14:28\" w=\"6\"/> da <x-q v=\"14:34\" w=\"8\"/>. A al-Ma’ida ita ce <x-q v=\"5:11\" w=\"5\"/>, ayar mutanen da suka “yi niyyar” kai hari."
+  },
+  "96": {
+   "tr": "sannan Luqman da Fatir, kamar al-Tur, da Ali Imran. <x-a>لَعْنَت</x-a> tana can da kuma a al-Nur.",
+   "ex": "Huɗu na ƙarshe a cikin goma sha ɗayan su ne Luqman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, al-Tur <x-q v=\"52:29\" w=\"4\"/> da Ali Imran <x-q v=\"3:103\" w=\"8\"/>. “La’ana” tana da buɗaɗɗiyar <x-a>ت</x-a> a Ali Imran <x-q v=\"3:61\" w=\"22\"/> da al-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "<x-a>امْرَأَت</x-a> kuma tana a Yusuf, Ali Imran, al-Qasas da al-Tahrim. <x-a>مَعْصِيَت</x-a> kuma a surar da ta fara da “Haƙiƙa Allah Ya ji” kaɗai take.",
+   "ex": "“Mata” (matar aure) tana da buɗaɗɗiyar <x-a>ت</x-a> idan an ambaci mijinta tare da ita: Yusuf <x-q v=\"12:30\" w=\"5\"/> da <x-q v=\"12:51\" w=\"18\"/>, Ali Imran <x-q v=\"3:35\" w=\"3\"/>, al-Qasas <x-q v=\"28:9\" w=\"2\"/>, da al-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> da <x-q v=\"66:11\" w=\"6\"/>. “Saɓo” ya zo sau biyu a al-Mujadala: <x-q v=\"58:8\" w=\"16\"/> da <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> tana a al-Dukhan. <x-a>سُنَّت</x-a> tana a Fatir, dukansu, da al-Anfal, da wata kuma a Ghafir.",
+   "ex": "“Bishiya” tana a al-Dukhan <x-q v=\"44:43\" w=\"2\"/>. “Hanya” (sunna) tana da buɗaɗɗiyar <x-a>ت</x-a> a wurare biyar: uku a aya ɗaya ta Fatir, <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> da <x-q v=\"35:43\" w=\"24\"/>, sannan al-Anfal <x-q v=\"8:38\" w=\"15\"/> da Ghafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, da <x-a>جَنَّت</x-a> a al-Waqi’a, da <x-a>فِطْرَت</x-a>, da <x-a>بَقِيَّت</x-a>, da <x-a>ابْنَت</x-a>, da <x-a>كَلِمَت</x-a>",
+   "ex": "Kowace ɗaya daga cikin waɗannan tana da buɗaɗɗiyar <x-a>ت</x-a> a wuri ɗaya: al-Qasas <x-q v=\"28:9\" w=\"4\"/>, al-Waqi’a <x-q v=\"56:89\" w=\"3\"/>, al-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> da al-Tahrim <x-q v=\"66:12\" w=\"2\"/>. Wurin kalmar ƙarshe yana zuwa a baiti na gaba."
+  },
+  "100": {
+   "tr": "a tsakiyar al-A’raf. Duk kuma kalmar da aka bambanta a kanta, jam’i ko tilo, an san ta da buɗaɗɗiyar ta.",
+   "ex": "Wurin al-A’raf shi ne <x-q v=\"7:137\" w=\"13\"/>. Kashi na biyu ya ba da hukunci na gaba ɗaya. Idan wasu limaman ƙira’a sun karanta kalma a matsayin tilo, wasu kuma a matsayin jam’i, ana rubuta ta da buɗaɗɗiyar <x-a>ت</x-a>, kamar a <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> da <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Ku fara aikatau mai alif na haɗawa da rufu’a, idan harafi na uku na aikataun yana da rufu’a.",
+   "ex": "Ana faɗin alif na haɗawa (hamzar wasli, <x-a>ٱ</x-a>) ne kawai idan kun fara da kalmar. Rufu’a ita ce gajeren <i>u</i>. A <x-q v=\"2:58\" w=\"3\"/> harafi na uku yana da ita, don haka ku fara da <i>u</i>. Darasin ya jero aikatau biyar da duk da haka ake fara su da <i>i</i>."
+  },
+  "102": {
+   "tr": "Ku ba shi wasalin ƙasa idan harafin nan yana da wasalin ƙasa ko na sama. A sunaye ma, ban da lam na “al-”, wasalin ƙasa yake da shi, da kuma a",
+   "ex": "Idan harafi na uku yana da <i>i</i> ko <i>a</i>, ku fara da <i>i</i>, kamar a <x-q v=\"2:60\" w=\"6\"/> da <x-q v=\"20:24\" w=\"1\"/>. Kalmar “al-” tana farawa da <i>a</i>, kamar a <x-q v=\"1:2\" w=\"1\"/>. Al-Qari ya karanta kalmar ƙarshe ta wannan baiti da ma’anar “cikakke”, ba “da kuma a” ba."
+  },
+  "103": {
+   "tr": "ɗa, tare da ’ya, da namiji, da biyu, da mace, da suna, tare da biyu ta mace.",
+   "ex": "Waɗannan sunaye bakwai ma da <i>i</i> suke farawa. A Alƙur’ani ga yadda suke: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> da <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Ku guji tsayawa da cikakken wasali. Sai dai idan kun yi raumi, to da wani ɓangare na wasalin,",
+   "ex": "Ana tsayawa ne a kan harafi marar wasali. Raumi wata ƙarin hanya ce: kuna faɗin ɗan ɓangare na wasalin, a hankali sosai har wanda yake kusa da ku ne kaɗai zai ji."
+  },
+  "105": {
+   "tr": "sai dai a wasalin sama ko nasb. Ku kuma yi ishmami, wato nuna alamar sautin <i>u</i>, a raf’ da rufu’a.",
+   "ex": "Raumi na <i>u</i> da <i>i</i> ne, ba na <i>a</i> ba. Ishmami na <i>u</i> ne kaɗai: ku tsaya ba wasali, sannan ku zagaye leɓɓa ba tare da sauti ba. Ana ganinsa, ba a jin sa. Nasb da raf’ sunayen <i>a</i> da <i>u</i> ne waɗanda nahawu yake kawowa."
+  },
+  "106": {
+   "tr": "Waƙata, al-Muƙaddima, yanzu ta zo ƙarshe. Kyauta ce daga gare ni zuwa ga mai karatun Alƙur’ani.",
+   "ex": "Mawaƙin ya kira waƙar gaba ɗaya kyauta gare ku, ku masu karatu."
+  },
+  "107": {
+   "tr": "Baitocinta a ƙidaya harafin qaf ne da harafin zai. Wanda ya kyautata tajwidi zai samu shiriya.",
+   "ex": "Wannan baiti ba na Ibn al-Jazari ba ne. Malaman da suka zo daga baya ne suka ƙara shi domin su ƙidaya baitocin. A tsohon tsarin haruffa suna wakiltar lambobi: <x-a>ق</x-a> ita ce 100, <x-a>ز</x-a> kuma 7, don haka waƙar tana da baitoci 107. Baitoci biyu da aka ƙara ba sa cikin wannan lamba."
+  },
+  "108": {
+   "tr": "Yabon Allah shi ne hatiminta, bayansa kuma salati da sallama",
+   "ex": "Hatimi yana rufe wasiƙa. Mawaƙin ya rufe waƙar da yabo da addu’a, kamar yadda ta fara."
+  },
+  "109": {
+   "tr": "ga Annabi zaɓaɓɓe, da iyalinsa, da sahabbansa, da masu bin tafarkinsa.",
+   "ex": "Wannan baiti ma malaman da suka zo daga baya ne suka ƙara shi, domin ya cika addu’ar da take cikin baitin da ya zo kafin shi. Shi ya sa bugu-bugu ba su haɗu a kan kalmominsa ba, wasu kuma ba su sa shi ba."
+  }
+ }
+}

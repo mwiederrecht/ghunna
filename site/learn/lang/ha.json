@@ -23,6 +23,9 @@
   "about": "Game da mu"
  },
  "pages": {
+  "poems": "Waƙoƙin tajwidi",
+  "tuhfah": "Tuhfatul Atfal, baiti bayan baiti",
+  "jazariyyah": "Al-Jazariyya, baiti bayan baiti",
   "404": "Ba a sami shafin ba",
   "home": "Mene ne gunna",
   "how-long": "Tsawon gunna",
@@ -65,6 +68,9 @@
   "privacy": "Sirri"
  },
  "slugs": {
+  "poems": "wakokin-tajwidi",
+  "tuhfah": "tuhfatul-atfal-da-hausa",
+  "jazariyyah": "al-jazariyya-da-hausa",
   "404": "404",
   "home": "",
   "how-long": "tsawon-gunna",
@@ -152,8 +158,15 @@
  "reciters": {},
  "name": "Hausa",
  "checked": true,
+ "poemsChecked": false,
  "count": { "one": "harka {n}", "other": "harka {n}" },
  "ui": {
+  "poemFrom": "Baitin wannan hukunci",
+  "poemLesson": "Darasi:",
+  "poemSep": ", ",
+  "poemAlso": "A wasu bugu an rubuta",
+  "poemFor": "maimakon",
+  "poemSend": "Aika wannan baiti",
   "play": "Kunna",
   "slow": "A hankali",
   "loop": "Maimaita",

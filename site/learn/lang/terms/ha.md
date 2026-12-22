@@ -71,3 +71,15 @@ No Hausa source we could open says how many counts a madda or a gunna has. The p
 - "gaba" is the next letter ("harafin gaba"). For the letter before, write "da ya zo kafin shi", never "da ke gabansa".
 - "bar" can mean keep or leave out. Write "riƙe" for keep and "ba a faɗin" for drop.
 - The letter name ba reads like the negative "ba". Write "harafin “ba”".
+
+## Words added for the two poems (23 Dec 2026)
+
+None of these was found in, or looked up again in, the sources above. They are plain Hausa words or the Arabic name in Hausa spelling.
+
+- **baiti, baitoci** for a line of a poem (as on the pages already), **mawaƙi** the poet, **sharhi** a commentary.
+- **madda ta reshe** (far'i). The natural madd stays **madda ta asali**; in the poem's own line it is also **ta ɗabi'a**, and the note says that they are the same.
+- **ƙaramin idgami, babban idgami** (saghir, kabir).
+- **kalimi, harfi**; **mai nauyi** (muthaqqal) and **marar nauyi** (mukhaffaf). **Mai kauri, siriri** stay for letters.
+- **rukuni** for the three categories of madd, so that they do not read as judgements.
+- **haruffan ɗagawa** for the raised letters, not "haruffan sama", because wasalin sama is the fatha.
+- **a rabe, a haɗe** (maqtu', mawsul); **mushafin jagora** (al-mushaf al-imam).
