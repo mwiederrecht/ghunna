@@ -29,7 +29,7 @@ The Home Ministry (KDN) guides to rasm and coloured tajwid, and the JAKIM and sc
 | baris atas, baris bawah, baris hadapan | fathah, kasrah, dammah; baris depan | [UA] "fathah (baris atas)", "dammah (baris hadapan)", "kasrah (baris bawah)"; [JUD] "baris di hadapan (dammah)" |
 | izhar halqi | izhar halki | [UM2] "Izhar Halqi"; [UA] "sebutan nun sakinah atau tanwin dengan jelas" |
 | idgham maal ghunnah, idgham bila ghunnah | ma'al ghunnah, bighunnah | [OJIE] "Idgham ma`al Ghunnah", "Idgham bi la Ghunnah" |
-| iqlab | | [JUD] "menukar bunyi huruf nun mati ... kepada bunyi huruf mim, serta kekal dengungnya" |
+| iqlab | | [JUD] "menukar bunyi huruf nun mati (nun sakinah) atau baris dua (tanwin)" |
 | ikhfa haqiqi | ikhfa', ikhfak hakiki | [UM2] "Ikhfa' Haqiqi"; [JUD] "bunyian antara idgham dan izhar tanpa bersabdu" |
 | ikhfa syafawi, idgham mithlain (mim), izhar syafawi | idgham syafawi | [UA] "Ikhfa syafawi ialah menyamarkan bunyi mim sakinah"; [OJIE] "Ikhfa' Syafawi" |
 | huruf halqi (from the tekak) | huruf halkum | [UA] "enam huruf halkum"; "Al-Halq (Tekak)" |
