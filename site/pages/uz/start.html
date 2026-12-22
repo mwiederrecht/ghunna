@@ -1,0 +1,141 @@
+<!-- title: Ishni boshlash | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Ishni boshlash</p>
+  <h1>Oʻrnating, chaqiring, natijani oʻqing.</h1>
+  <p class="lede">Ikki kirish nuqtasi bor: Qurʼon matni bilan birga keladigan toʻliq paket va
+  oʻz matnini beradiganlar uchun matnsiz yadro.</p>
+</section>
+
+<section id="install">
+  <h2>Oʻrnatish va import qilish</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Ikkala yigʻma ham ESM va CJS koʻrinishida, tur eʼlonlari toʻliq holda tarqatiladi. Ish
+  vaqtidagi bogʻliqliklar yoʻq.</p>
+</section>
+
+<section id="verse">
+  <h2>Oyatni annotatsiyalash</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Har bir annotatsiyaning koʻrinishi quyidagicha:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Oraliqlar UTF-16 birliklarida emas, kod nuqtalari indekslarida beriladi. Kesib olishdan
+  oldin matnni <code>[...text]</code> bilan yoki kod nuqtalarini hisobga oladigan shunga
+  oʻxshash usul bilan aylanib chiqing.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Butun oyat qanday koʻrinadi</h2>
+  <p>Natija harfma-harf chiqish emas, bitta satr va oraliqlarning tekis roʻyxatidir.
+  36-suraning (Yosin) 52-oyati uchun:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Oyat 108 kod nuqtasidan iborat; chaqiruv 26 ta annotatsiya qaytaradi. Ulardan bir
+  qismi, har bir oraliq kesib oladigan matn bilan:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>qoida</th><th>oraliq</th><th>oraliq matni</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Uch kuzatuv. Oraliq harfni belgilari bilan birga qamraydi,
+  qoidada keyingi harf ham qatnashsa (iqlob, idgʻom), oraliq ikkalasini ham oladi.
+  Oraliqlar bemalol ustma-ust tushadi: ٱلرَّحْمَٰنُ soʻzidagi ikkilangan ro birdaniga uch
+  annotatsiya ichida turadi: aniqlik artiklining qoʻshilishi, qalin ro va yashirilgan
+  titrash. Annotatsiyasi yoʻq harflar esa shunchaki aniq oʻqiladi; dvijok faqat qoida
+  ishlaydigan joyda oraliq chiqaradi.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Harflar boʻyicha koʻrinish</h2>
+  <p>Bitta harfga nima tegishli ekanini bilish uchun oraliqlarni oʻrni boʻyicha saralang.
+  <code>annotationsAt</code> aynan shuni qiladi:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Oraliqlarni <code>[...text].slice(start, end)</code> bilan kesing, hech qachon
+  <code>text.slice()</code> bilan emas: oraliqlar kod nuqtalari indekslaridir, UTF-16
+  boʻyicha kesish asosiy tekislikdan tashqaridagi belgilari bor har qanday matnni
+  buzadi.</p>
+</section>
+
+<section id="modes">
+  <h2>Tilovat holati</h2>
+  <p>Baʼzi qoidalar faqat toʻxtaganda paydo boʻladi, baʼzilari esa toʻxtash tufayli
+  yoʻqoladi. Shuning uchun dvijok tilovat holatini taxmin qilmaydi, uni parametr sifatida
+  oladi:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Standart rejim keyingi matnga ulab davom etishdir. Har bir rejimning maʼnosi
+  <a href="/uz/waqf">vaqf modelida</a> belgilangan.</p>
+</section>
+
+<section id="core">
+  <h2>Matnsiz yadro</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> oʻsha rejim parametrlarini va yana
+  <code>saktAfterWord</code> ni qabul qiladi. Bu rivoyat qilingan sakta oʻrinlari boʻlib,
+  <code>annotateVerse</code> ularni rivoyat maʼlumotlaridan oʻzi qoʻllaydi.</p>
+</section>
+
+<section id="contract">
+  <h2>Kirish shartlari</h2>
+  <ul>
+    <li>Kirish Tanzil Uthmani kodlashidagi harakatli Usmoniy arab matnidir. Paketdagi matn
+      aynan shu, hech oʻzgartirilmagan.</li>
+    <li>Birikuvchi belgilar tartibi saqlanadi. Kirishni NFC bilan normallashtirmang:
+      normallashtirish belgilar oʻrnini almashtiradi va tokenizator tayanadigan farqlarni
+      yoʻq qiladi.</li>
+    <li>Nomaʼlum kod nuqtalari, asos harfi yoʻq belgilar va boʻsh kirish
+      <code>TokenizeError</code> beradi. Xato ataylab baland ovozda aytiladi: bu Qurʼon, va
+      dvijok jimgina taxmin qilmaydi.</li>
+    <li>Manbalar biror joyda ikki maqbul oʻqishni rivoyat qilgan boʻlsa, annotatsiya jimgina
+      bittasini tanlamay, <code>confidence: "flagged"</code> bilan chiqariladi.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Annotatsiyadan tashqari</h2>
+  <p>Paket tarkibiy qismlarni ham eksport qiladi: <code>tokenize</code> (harf modeli:
+  harflar, soʻzlar, tayanchlar, unlilar), <code>RULE_META</code> (nomlari, manbaga
+  havolalari va ikki tildagi izoh qoliplari bilan toʻliq qoidalar jadvali),
+  <code>describeLetter</code> va <code>LETTER_PROFILES</code> (har bir harfning maxraji va
+  sifatlari, Jazariya baytlariga havola bilan), <code>getWaqfMarks</code> (Hafs
+  mushafining bosma toʻxtash belgilari maʼlumot sifatida) va
+  <code>HAFS_SHATIBIYYAH</code> (rivoyat parametrlari toʻplami, rivoyat qilingan toʻrt
+  sakta oʻrni bilan). Toʻliq roʻyxat <a href="/uz/api">API maʼlumotnomasida</a>.</p>
+</section>

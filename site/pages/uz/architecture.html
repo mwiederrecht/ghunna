@@ -1,0 +1,94 @@
+<!-- title: Arxitektura | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Arxitektura</p>
+  <h1>Dvijok qanday qurilgan.</h1>
+  <p class="lede">Uch qatlamda taxminan 2 100 satr TypeScript: harf modeli, qoida
+  interpretatori va manbaga havolali deklarativ qoida maʼlumotlari. Ish vaqtidagi
+  bogʻliqliklar yoʻq.</p>
+</section>
+
+<section id="principles">
+  <h2>Loyihalash tamoyillari</h2>
+  <ul>
+    <li><b>Faqat harflar va belgilardan keltirib chiqarish.</b> Usmoniy kodlashdagi bosma
+      talaffuz ishoralarini (kichik mim, madda, natijani bildiruvchi kichik harakatsiz
+      harflar) dvijok hech qachon oʻqimaydi. Ular tekshiruv uchun saqlanadi.</li>
+    <li><b>Qoidalar maʼlumot, dvijok interpretator.</b> Har bir qoidaning nomlari, manbaga
+      havolasi va izoh qoliplari deklarativ jadvalda (<code>RULE_META</code>) turadi;
+      shartlarni dvijok amalga oshiradi. Olimlar oʻqishi uchun yozilgan spetsifikatsiya
+      (<code>docs/SPEC.md</code>) dvijok bilan testlar orqali mos holda saqlanadi.</li>
+    <li><b>Keltirib chiqarib boʻlmaydigan narsa maʼlumotdir va shunday deb
+      belgilanadi.</b> Hafsning rivoyat qilingan toʻrt sakta oʻrni rivoyat maʼlumoti; bosma
+      vaqf belgilari mushaf maʼlumoti; maʼnoga asoslangan toʻxtash afzalliklari
+      yetkazilgan fikr. Bularning hech birini imlodan keltirib chiqarib boʻlmaydi, shuning
+      uchun kutubxona ularni keltirib chiqargandek koʻrsatmaydi, ochiq maʼlumot sifatida
+      olib yuradi.</li>
+    <li><b>Xatoni ochiq bildirish.</b> Nomaʼlum kod nuqtalari, egasiz belgilar va boʻsh
+      kirish xato beradi. Manbalar ikki maqbul oʻqishni rivoyat qilgan joyda annotatsiya
+      jimgina bittasini tanlamay, <code>confidence: "flagged"</code> bilan
+      chiqariladi.</li>
+    <li><b>Rivoyat parametrdir.</b> Shotibiya yoʻlidagi Hafs kodga tikilgan taxmin emas,
+      standart parametrlar toʻplami. Arxitektura usul (qoida parametrlari) bilan farshni
+      (alohida soʻzlarning oʻqilishi) ajratadi, shunda boshqa rivoyatlarni parametrlar
+      toʻplami sifatida qoʻshish mumkin.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>1-qatlam: harf modeli</h2>
+  <p>Tokenizator oyat satrini soʻzlar va harflarga aylantiradi va keyingi qoidalar toʻgʻri
+  chiqishini hal qiladigan kodlash savollarini yechadi:</p>
+  <ul>
+    <li>hamza tayanchlari: alif, vov, yo, tishcha yoki ustki alif ustida yozilgan hamza
+      bitta harf, yaʼni hamzadir, tayanch alohida harf emas;</li>
+    <li>kichik ustki alif va kichik sila harflari oldingi harfning mad unlisi sifatida;</li>
+    <li>tashdid ikkilanish sifatida, jumladan idgʻom soʻz va oyat chegaralarida hosil
+      qilgan ikkilanish;</li>
+    <li>tanvin qoidalar uchun oxirgi unli bilan keladigan nun sokin sifatida;</li>
+    <li>birikuvchi belgilar tartibi aynan Tanzil yozganidek saqlanadi, kirishni NFC bilan
+      normallashtirish mumkin emasligi shundan.</li>
+  </ul>
+  <p>Tekshiruvda topilgan bitta nuqson shu qatlamda edi (ustki alifli hamza mad harfi deb
+  oʻqilgan, <a href="/uz/residue#r-006">R-006</a>); bunday xatolar qoidalarda emas, harf
+  modelida yashirinadi, shuning uchun u oʻz testlari bor alohida qatlamdir.</p>
+</section>
+
+<section id="engine">
+  <h2>2-qatlam: interpretator</h2>
+  <p>Dvijok tokenlangan matn boʻylab yurib, har bir qoidalar oilasining shartlarini
+  tekshiradi: soʻz chegaralari osha nun sokin va mim sokin oilalari, artiklning qoʻshilish
+  shakllari bilan lom qoidalari, roning kontekst shartlari bilan tafxim qoidalari, ikki
+  sabab bitta mad harfi uchun raqobat qilganda ikki madning kuchlisi ustunligi (aqvol
+  maddayn) bilan toʻliq mad oilasi va favotih modeli: unda sura boshidagi harflar
+  oʻqiladigan nomlariga yoyiladi va qoidalar nomlar orasida ishlaydi. Tilovat holati
+  (davom etish, toʻxtash, soʻzda toʻxtash, yangidan boshlash)
+  <a href="/uz/waqf">ochiq parametrlar</a> sifatida kiradi, ikkala rejim soʻralganda esa
+  rejimga bogʻliq annotatsiyalar <code>appliesIn</code> belgisini oladi.</p>
+</section>
+
+<section id="data">
+  <h2>3-qatlam: qoida maʼlumotlari</h2>
+  <p><code>RULE_META</code> 41 qoidaning har biri uchun quyidagilarni saqlaydi: asosiy
+  arabcha nom, transliteratsiya, inglizcha izoh, ingliz va arab tilidagi izoh qoliplari,
+  bayt raqamlari bilan manbaga havola va vaqfga bogʻliqlik belgisi.
+  <code>docs/sources/</code> dagi nazm matnlari havolalar koʻrsatadigan joydir; bu saytdagi
+  <a href="/uz/rules">qoidalar katalogi</a> shu jadvaldan yaratiladi, testlar toʻplami esa
+  spetsifikatsiya, jadval va dvijok bir-biriga mos boʻlishini taʼminlaydi.</p>
+</section>
+
+<section id="numbers">
+  <h2>Hajmi</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>qism</th><th>satr</th><th>vazifasi</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>interpretator: qoidalarning hamma shartlari</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>qoidalar jadvali: nomlar, havolalar, izohlar</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>harf modeli</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>kod nuqtalari jadvallari; maxraj va sifatlari bilan harf profillari</td></tr>
+    <tr><td>qolgani</td><td class="mono">~300</td><td>ochiq API, oyat qidirish, vaqf belgilari, rivoyat maʼlumotlari</td></tr>
+    <tr><td>testlar</td><td class="mono">692</td><td>117 test, jumladan spetsifikatsiya va dvijok mosligi</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Tekshiruv vositalari (farqlarni solishtirish muhiti, namuna
+  toifalarini moslashtirish, siljish hisobotlari) kutubxonaning oʻzidan katta va yopiq
+  tekshiruv ish muhitida turadi; kutubxona faqat foydalanuvchi ishga tushiradigan narsani
+  tarqatadi.</p>
+</section>

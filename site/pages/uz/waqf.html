@@ -1,0 +1,76 @@
+<!-- title: Vaqf modeli | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Vaqf modeli</p>
+  <h1>Toʻxtash parametrdir.</h1>
+  <p class="lede">Baʼzi qoidalar faqat toʻxtaganda paydo boʻladi, baʼzilari toʻxtash tufayli
+  yoʻqoladi. Shuning uchun oʻzgarmas annotatsiyalar jadvali bitta toʻxtash holatini taxmin
+  qilib, uni ichiga tikib qoʻyishga majbur. Bu dvijok esa tilovat holatini kirish sifatida
+  oladi.</p>
+</section>
+
+<section id="why">
+  <h2>Bu nega muhim</h2>
+  <p>Oyat oxirini olaylik. Qori davom etsa, oxirgi soʻzning oxirgi unlisi aytiladi va matn
+  keyingi oyatga ulanib ketadi: chegarada idgʻom hosil boʻlishi mumkin, soʻz oxiridagi mad
+  harfidan keyin keyingi oyat hamza bilan boshlansa, u munfasil boʻladi. Qori toʻxtasa,
+  oxirgi harf unlisini yoʻqotadi va aynan shu joyda boshqa qoidalar toʻplami paydo boʻladi:
+  oldingi mad harfida oriz lis-sukun mad, oldingi lin harfida lin mad, oxirgi qalqala
+  harfida qalqalai kubro, fathali tanvin oʻrniga ivaz mad va yoʻqolgan unlida rivoyat
+  qilingan toʻxtash usullari ravm va ishmom. Bitta matn, ikki toʻgʻri va har xil
+  annotatsiya. Soʻramasdan bitta javob qaytaradigan har qanday vosita siz uchun jimgina
+  tanlab boʻlgan.</p>
+</section>
+
+<section id="modes">
+  <h2>Rejimlar</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>parametr</th><th>maʼnosi</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>standart; matn keyingisiga ulanadi, oxirida toʻxtash yoʻq</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>matn oxirida vaqf: toʻxtash qoidalari oxirgi soʻzda ishlaydi</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>ikkala natijaning birlashmasi; faqat bitta rejimga xos annotatsiyalar <code>appliesIn: "wasl" | "waqf"</code> ni oladi</td></tr>
+    <tr><td class="mono">stopAt: n</td><td>n-soʻzdan keyin toʻxtab, n+1-soʻzdan davom etish: n-soʻzda toʻxtash qoidalari, keyingi soʻzda qayta boshlash qoidalari</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>matn boshini nutq boshi deb olish: hamzai vasl keltirib chiqarilgan boshlangʻich unlisi bilan aytiladi, oyatlararo idgʻomdan kelgan ikkilanish tashlanadi</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Toʻxtaganda nima oʻzgaradi</h2>
+  <ul>
+    <li><b>oriz lis-sukun mad</b>: toʻxtalgan soʻzning oxirgi harfidan oldingi mad harfi;
+      toʻxtaganda ikki, toʻrt yoki olti harakat.</li>
+    <li><b>lin mad</b>: toʻxtash sukunidan oldin, fathadan keyin kelgan sokin vov yoki yo;
+      uzunligi oʻsha uchtasidan biri.</li>
+    <li><b>qalqalai kubro</b>: nutqni tugatadigan qalqala harfi.</li>
+    <li><b>ivaz mad</b>: fathali tanvin oʻrniga ikki harakatli alif.</li>
+    <li><b>ravm va ishmom</b>: yoʻqolgan zamma yoki kasradagi rivoyat qilingan ijro
+      usullari, majburiyat emas, imkoniyat sifatida chiqariladi.</li>
+    <li><b>ochiq to</b>: muannas to rasmda ochiq yozilgan joyda toʻxtash to tovushini
+      saqlaydi; dvijok buni toʻxtaganda qayd etadi.</li>
+    <li>teskari yoʻnalishda esa chegaradagi idgʻom, keyingi oyatga oʻtadigan munfasil va
+      shunga oʻxshash chegara osha qoidalar faqat davom etganda bor.</li>
+  </ul>
+  <p>Toʻxtaganda ikki mad sababi raqobat qilsa (masalan, oriz mavjud muttasil bilan), ikki
+  madning kuchlisi ustunligi (aqvol maddayn) ishlaydi: kuchliroq sabab hal qiladi.</p>
+</section>
+
+<section id="marks">
+  <h2>Bosma toʻxtash belgilari</h2>
+  <p>Mushafning toʻxtash belgilari oʻquvchi uchun bosilgan yoʻl-yoʻriqdir: qayerda toʻxtash
+  shart, afzal, mumkin yoki nomaqbul, qayerda nafassiz toʻxtalish rivoyat qilingan. Ularni
+  imlodan keltirib chiqarib boʻlmaydi va ular qoida deb olinmaydi; kutubxona ularni oyatma-oyat
+  maʼlumot sifatida <code>getWaqfMarks</code> orqali beradi:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>belgi</th><th>turi</th><th>maʼnosi</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>toʻxtash shart</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>toʻxtash afzal (qilo)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>toʻxtash mumkin (jim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>davom etish afzal (silo)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>toʻxtamang (lo)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>juftning ikkalasida emas, bittasida toʻxtang</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>nafassiz toʻxtalish, rivoyat qilingan oʻrinlar</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>sajda belgisi</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Shotibiya yoʻlidagi Hafsning rivoyat qilingan toʻrt sakta oʻrni
+  rivoyat maʼlumotidir (<code>HAFS_SAKT_SITES</code>); sakta oʻzi orqali qoʻshilishni
+  toʻsadi va <code>annotateVerse</code> bu oʻrinlarni oʻzi qoʻllaydi.</p>
+</section>

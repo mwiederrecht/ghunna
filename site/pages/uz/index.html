@@ -1,0 +1,84 @@
+<!-- title: ghunna, tajvid kutubxonasi | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Tajvid qoidalari matnning oʻzidan keltirib chiqariladi.</h1>
+  <p class="lede">Klassik tajvid uchun qoida keltirib chiqaruvchi dvijok. Kirishda harakatli
+  Usmoniy matn, chiqishda qoida annotatsiyalari: har bir oraliq qoidani yuzaga keltirgan
+  harflarni, ingliz va arab tilidagi izohni hamda qoida olingan nazm baytiga havolani
+  oʻzi bilan olib yuradi.</p>
+  <div class="facts">
+    <span><b>41</b> qoida</span>
+    <span><b>2</b> klassik manba, baytigacha koʻrsatilgan</span>
+    <span><b>99,80%</b> mustaqil maʼlumotlar toʻplamlari bilan butun matnda moslik</span>
+    <span><b>108</b> farqli joy, har biri tekshirilgan va hujjatlashtirilgan</span>
+    <span><b>117</b> test</span>
+    <span><b>0</b> ish vaqtidagi bogʻliqlik</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Chaqiruv nima qaytaradi</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Qamrovi: Hafs an Osim rivoyati, Shotibiya yoʻli. Kutubxona sof TypeScriptʼda
+  yozilgan, brauzerda ham, Nodeʼda ham bir xil ishlaydi, ESM va CJS koʻrinishida
+  tarqatiladi.</p>
+</section>
+
+<section id="derived">
+  <h2>Jadvaldan olinmaydi, keltirib chiqariladi</h2>
+  <p>Mavjud raqamli tajvid manbalari, biz bilganlarining hammasi, allaqachon
+  annotatsiyalangan mushafning kodlangan nusxasidir: bosma sahifadan koʻchirilgan rangli
+  oraliqlarning oʻzgarmas jadvali. Bu kutubxona teskari yoʻldan boradi. U qoidalarni ikki
+  asosiy oʻquv nazmida, <a href="/uz/sources">Tuhfatul atfol va Muqaddimatul
+  Jazariyada</a> aytilganidek amalga oshiradi va har bir annotatsiyani faqat matnning
+  harflari va belgilaridan keltirib chiqaradi.</p>
+  <p>Bu farqning aniq texnik koʻrinishi bor. Usmoniy kodlashda mushafda bosilgan talaffuz
+  ishoralari bor: iqlob joylaridagi kichik mim, uzun madlar ustidagi madda belgisi. Dvijok
+  ularni hech qachon oʻqimaydi. Ular <a href="/uz/verification">tekshiruv</a> uchun
+  saqlanadi, u yerda keltirib chiqarilgan natija mushaf anʼanasida bosilgani bilan
+  solishtiriladi. Qoida keltirib chiqaruvchi dvijokni bosma anʼana bilan tekshirish mumkin;
+  bosma anʼananing koʻchirmasini esa hech narsa bilan tekshirib boʻlmaydi.</p>
+  <p>Bundan uch natija chiqadi. Birinchidan, har bir annotatsiya oʻzini tushuntira oladi:
+  chiqishda faqat rang sinfi emas, izoh va manbaga havola ham bor. Ikkinchidan, tilovat
+  holati kodga tikib qoʻyilgan taxmin emas, parametrdir; <a href="/uz/waqf">vaqf
+  modeliga</a> qarang. Uchinchidan, raqamli toʻplamlarda umuman boʻlmagan qoidalar oilasini,
+  masalan tafxim va tarqiqni ham qolganlari kabi keltirib chiqarish mumkin;
+  <a href="/uz/rules">qoidalar katalogiga</a> qarang.</p>
+</section>
+
+<section id="verified">
+  <h2>Bosma anʼana bilan tekshirilgan</h2>
+  <p>Dvijokning 6 236 oyatning hammasi boʻyicha natijasi ikki mustaqil maʼlumotlar toʻplami
+  bilan, har bir bahsli joyda esa Dar al-Maarifah nashridagi bosma tajvidli mushaf
+  sahifalarining suratlari bilan solishtiriladi. Moslashtirilgan toifalarda uygʻunlik davom
+  etish rejimida 99,80%, toʻxtash rejimida 99,82%. Mos kelmagan 108 joy oʻrtacha songa
+  yashirilmagan: har biri tasniflangan, nashr etilgan tajvid adabiyoti boʻyicha oʻrganilgan
+  va <a href="/uz/residue">qoldiqda</a> hujjatlashtirilgan. Har bir guruhda dalillar
+  toʻplamlarni emas, yozilgan qoidalarni quvvatlaydi va 108 tadan 90 tasi namuna
+  toʻplamdagi mad tasniflagichining bitta aniq nuqsoniga borib taqaladi.</p>
+  <p><a href="/uz/verification">Usul va natijalar toʻliq holda.</a></p>
+</section>
+
+<section id="install">
+  <h2>Oʻrnatish</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/uz/start">Ishni boshlash →</a></p>
+</section>
