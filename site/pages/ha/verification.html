@@ -1,0 +1,151 @@
+<!-- title: Tantancewa: hanya da sakamako | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Tantancewa</p>
+  <h1>Hanya da sakamako.</h1>
+  <p class="lede">Injin da yake fitar da hukunci zai iya yin kuskure ta hanyoyin da teburi ba zai iya ba. Wannan
+  shafi yana bayyana daidai yadda aka duba abin da injin ya fitar, da me aka kwatanta shi, da abin da ya
+  biyo baya.</p>
+</section>
+
+<section id="problem">
+  <h2>Matsalar tantancewa</h2>
+  <p>Laburaren yana fitar da annotation daga haruffa da wasulan rubutu. Tambayar da kowane mai amfani
+  ya kamata ya yi ita ce ko waɗannan sun dace da al’adar da aka gada ta yi wa tajwidi
+  alama: mushafai masu launi da aka duba aka buga ƙarƙashin kulawar
+  malamai. Amsa wannan tambaya tana buƙatar kundi mai zaman kansa na abin da
+  al’adar take yi wa alama, hanyar daidaita kundi biyun span bayan span, da tsari
+  mai ƙa’ida ga wuraren da suka yi saɓani.</p>
+  <p>Ƙa’ida ɗaya ce take mulkin aikin duka. Encoding na rubutun Uthmani yana ɗauke da alamomin
+  furuci da aka buga: ƙaramin mim a wuraren iƙlabi, alamar madda a kan
+  maddar da za a ƙara ja, da ƙananan haruffa marasa wasali. An hana injin
+  karanta su. Alamomin sakamako ne, kuma injin da yake karanta alamomin sakamako
+  ba ya fitar da komai; kwafa yake yi. An ajiye alamomin ne a ɓangaren gwaji na
+  kwatancen, inda suke cikin abin da al’adar ta ce ya kamata sakamakon ya zama.
+  Wannan rabuwar ce ta sa kwatancen yake da ma’ana ta kowane ɓangare.</p>
+</section>
+
+<section id="materials">
+  <h2>Kayan kwatancen</h2>
+  <h3>Dataset na 1: cpfair/quran-tajweed</h3>
+  <p>Babban abin kwatantawa da na’ura take iya karantawa shi ne
+  <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0),
+  teburin span na tajwidi ga dukan Alƙur’ani, wanda ya ce ya samo asali daga mushafin tajwidi mai launi na
+  Dar al-Maarifah. Ya ƙunshi rukunin nun sakina da mim sakina, gunna,
+  ƙalƙala, hukunce-hukuncen lam, hamzar wasli, haruffa marasa sauti, da rarraba madda. An ɗaura index
+  ɗinsa da snapshot na rubutun Tanzil na 2017; snapshot na Tanzil na yanzu
+  da laburaren yake amfani da shi ya ɗan bambanta, don haka wani mataki na index mapping, aya-aya,
+  yana haɗa biyun. Da akwai sauran rashin daidaito, da ya fito a matsayin diff na ƙarya, kuma ba
+  a sami ko ɗaya ba.</p>
+  <h3>Dataset na 2: bugun tajwidi na Quran.com</h3>
+  <p>Dataset na biyu shi ne rubutun tajwidi na Quran.com v4 (tsarin alamomin KFGQPC
+  a matsayin inline markup). A wasu wurare bai kai na farko zurfi ba: ya haɗa rukunin madda muttasil da
+  munfasil zuwa rukunin tsawon dole ɗaya, don haka ba ya goyon bayan kowa a wasu
+  saɓani; a inda yake magana, ana rubuta shaidarsa wuri-wuri. An duba shi a
+  kowane wurin saɓani, kuma ayoyin da ake saɓani a kansu suna ajiye a workspace na
+  tantancewa mai zaman kansa.</p>
+  <h3>Madogara ta ƙarshe: shafin da aka buga</h3>
+  <p>Dataset biyun suna cewa sun samo asali ne daga tsarin mushafai da aka buga. A inda suka saɓa
+  da injin, ko da juna, an duba mushafin tajwidi na Dar al-Maarifah da aka buga
+  da kansa: an yi scan ɗin mushafin a archive.org, an kuma duba wuraren saɓanin
+  a hotunan shafukan kai tsaye, aka ajiye yankunan hotunan a workspace na
+  tantancewa. Wannan yana da muhimmanci domin dataset shi ma aikin mai da abu dijital ne, yana da
+  nasa kurakurai; shafin da aka buga shi ne abin da dataset biyun suke cewa sun ɗauka.</p>
+  <h3>Littattafai</h3>
+  <p>A saman ukun nan akwai littattafan tajwidi da aka wallafa: waƙoƙin asali biyu,
+  sharhohinsu, da manyan littattafan zamani (al-Mizan fi Ahkam Tajwid al-Quran,
+  Hidayat al-Qari, Ghayat al-Murid, Sharh Tayyibat al-Nashr, da fatawoyi da littattafan
+  koyarwa). An bincika kowane rukunin saɓani a cikinsu sau biyu, a 2026-07-11
+  da kuma a 2026-07-12 a wani bincike dabam. Injin yana bin littattafai; a inda dataset
+  da littattafai suka saɓa, littattafai ne suke da nasara.</p>
+</section>
+
+<section id="procedure">
+  <h2>Matakan aikin</h2>
+  <p>Diff harness yana gudanar da injin a kan ayoyi 6,236 duka, yana daidaita abin da ya fitar da
+  dataset na kwatanci span bayan span, a yanayin karatu biyu: yanayin ci gaba, da
+  yanayin tsayawa bisa zaton tsayawa na dataset ɗin. Kafin a ƙidaya wani abu a matsayin
+  saɓani, harness yana rarraba ya ware bambance-bambancen iyakar aiki
+  waɗanda ba saɓani a kan hukunci ba ne kwata-kwata:</p>
+  <ul>
+    <li><b>Basmalar farkon sura.</b> Dataset ɗin ba ya yi wa layin basmala
+      na farkon surori alama; injin yana yi. An cire waɗannan span daga
+      kwatancen, ba a ƙidaya su a matsayin nasara ba.</li>
+    <li><b>Zaton tsayawa a iyakar aya.</b> Span da suke nan kawai domin ɓangarorin biyu
+      sun yi zato daban-daban a mahaɗar ayoyi an rarraba su a matsayin abin da iyaka ta
+      haifar, ana kuma kwatanta su a cikin kowane yanayi dabam.</li>
+    <li><b>Iyakar madda ta asali.</b> Dataset ɗin yana yi wa madda mai harka biyu alama
+      a wasu yanayi kaɗan ne kawai (ƙaramin alif na tsaye, sila); injin yana yi wa kowace
+      madda ta asali. Irin waɗannan bambance-bambancen iyaka ba saɓanin hukunci ba ne.</li>
+    <li><b>Iyakar fawatih.</b> Ayoyin haruffan buɗe sura suna da hukunce-hukuncen da suke aiki a kan
+      sunayen haruffa, ba a kan haruffan da aka rubuta ba; tsarin alamomi ya bambanta
+      a can tun daga tushe (duba rukunin R-007 a <a href="/ha/residue">ragowar bambance-bambance</a>).</li>
+  </ul>
+  <p>Abin da ya rage bayan wannan rarrabawa shi ne saɓani na gaskiya: wuraren da
+  injin da dataset suke faɗin hukunce-hukunce daban-daban a kan haruffa ɗaya bisa
+  zato ɗaya. Sannan ana bincika kowane irin wannan wuri shi kaɗai.</p>
+</section>
+
+<section id="results">
+  <h2>Sakamako</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>yanayin ci gaba</th><th>yanayin tsayawa</th></tr>
+    <tr><td>daidaito a rukunonin da aka haɗa</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>wuraren saɓani, dukan Alƙur’ani</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>wuraren da aka bayyana aka rubuta</td><td class="mono">108 cikin 108</td><td class="mono">108 cikin 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Wurare 108 sun kasu rukuni shida, an jera su gaba ɗaya a
+  <a href="/ha/residue">ragowar bambance-bambance</a>. Abin da aka gano, a fili: a dukan rukuni shida
+  littattafan da aka wallafa, da shafin da aka buga a inda yake magana, suna goyon bayan abin da injin
+  ya fitar a kan alamar dataset. Babu rukunin da ya sa aka canja injin domin ya
+  dace da data; wani bambanci na farko-farko (2:72) ya zama kuskure ne a tsarin haruffan
+  injin da kansa, kuma an rubuta shi haka.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Tushen yawancinsu</h2>
+  <p>Casa’in daga cikin wurare 108 suna komawa ga kuskure ɗaya a dataset na kwatanci, kuma
+  ba zato ba ne; ana ganin kuskuren a source ɗin da dataset ya wallafa da kansa. cpfair
+  yana bayar da decision tree da classifier ɗinsa ya koya. Tree na madda suna fara rabuwa da
+  <code>0_has_maddah</code>, wato alamar madda da aka buga, sannan suna bambanta muttasil da
+  munfasil ta siffar rubutun hamza: hamza a kan alif tana kaiwa
+  munfasil, hamza ita kaɗai ko a kan wau, ya ko layi kuma tana kaiwa
+  muttasil.</p>
+  <p>Abubuwa biyu sun biyo baya. Na farko, dataset ɗin mai karanta alamomin da aka buga ne,
+  ba mai fitar da hukunci ba; rabuwarsa ta farko ita ce ainihin alamar sakamako
+  da aka buga. Na biyu, kujerar hamza ba ita ce hukuncin ba. Hukuncin yana kan
+  ko harafin madda da hamza suna cikin kalma ɗaya ko biyu, kuma iyakar
+  kalma a هَٰٓؤُلَآءِ da يَٰٓـَٔادَمُ (kalmomin kira da na nuni, da aka rubuta
+  a haɗe) tana nuna wani abu, kujerar hamza kuma tana nuna akasinsa. A daidai waɗannan wuraren
+  dataset ɗin ya yi kuskure ta ɓangare ɗaya, a تَبُوٓأَ, تَنُوٓأُ da ٱلسُّوٓأَىٰ,
+  kalmomi guda-guda masu hamza a kan alif, kuma ya yi kuskure ta ɗaya ɓangaren.
+  Ma’aunin da yake samar da amsoshinsa na daidai shi ne yake samar da dukan kurakurai casa’in.
+  Cikakkiyar hujjar, tare da littattafai a kan munfasil hukmi, tana
+  <a href="/ha/residue#r-003">rukunin R-003</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Launin shuɗi da dataset ba su taɓa ɗauka ba</h2>
+  <p>Duba shafukan da aka buga ya fito da abu ɗaya da ya bayyana rukunoni da yawa
+  a lokaci guda. Bugun Dar al-Maarifah yana amfani da launi ɗaya, shuɗi, don tafkhim: lam na
+  sunan Allah a wuraren tafkhim, haruffan isti’la, da itbaq ɗin da ya rage na
+  ta mai kauri da ya shiga ba gaba ɗaya ba a بَسَطتَ da ’yan’uwanta. Babu dataset ɗin da yake ɗauke da
+  wannan launi. Wannan rashi ɗaya ya bayyana, a lokaci guda, rashin annotation na
+  sunan Allah a dataset, rashin wuraren idgami tauyayye, da rashin daidaitonsu a kan
+  ٱللَّهُمَّ. Injin yana fitar da rukunin gaba ɗaya; iya saninmu wannan laburare shi ne
+  na farko da ya aiwatar da hukunce-hukuncen tafkhim da tarƙiƙi a dijital, kuma an
+  gwada wasu wurare kai tsaye da launin shuɗi na bugun.</p>
+</section>
+
+<section id="limits">
+  <h2>Abin da wannan tantancewa ta tabbatar da abin da ba ta tabbatar ba</h2>
+  <p>Ta tabbatar da cewa a dukan Alƙur’ani, a yanayin karatu biyu, abin da
+  injin ya fitar ya dace da al’adar alamomin da aka gada a duk inda
+  biyun suke magana a kan tambaya ɗaya, sai a wurare 108; kuma a waɗannan wuraren
+  matsayin injin shi ne littattafan da aka wallafa da shafin da aka buga suke goyon baya.
+  Ba ta tabbatar da daidaito a kan tambayoyin da babu ɗaya daga kayan kwatancen da ya
+  taɓo ba, kuma ba ta maye gurbin talaƙƙi: karɓar karatu baki da baki
+  daga ƙwararren malami har yanzu shi ne kaɗai madogara a kan yadda ake karatu.
+  Laburaren yana rubuta hukunce-hukunce; ba ya ba da shaidar iya karatu.</p>
+  <p>Buɗaɗɗun tambayoyi na injiniya da na ilimi da suka rage an rubuta su tare da irin
+  diff ɗin da ake tsammani a <a href="/ha/assumptions">zato da aka ɗauka</a>.</p>
+</section>

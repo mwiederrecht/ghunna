@@ -1,0 +1,93 @@
+<!-- title: Yadda aka gina shi | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Yadda aka gina shi</p>
+  <h1>Yadda aka gina injin.</h1>
+  <p class="lede">Kusan layi 2,100 na TypeScript a mataki uku: tsarin haruffa, interpreter
+  na hukunce-hukunce, da data na hukunce-hukunce tare da madogarai. Babu runtime
+  dependency.</p>
+</section>
+
+<section id="principles">
+  <h2>Ƙa’idojin gini</h2>
+  <ul>
+    <li><b>A fitar daga haruffa da wasula kaɗai.</b> Injin ba ya karanta alamomin furuci da aka buga
+      a encoding na Uthmani (ƙaramin mim, alamar madda, ƙananan haruffa marasa wasali da suke nuna
+      sakamako). An ajiye su ne don tantancewa.</li>
+    <li><b>Hukunce-hukunce data ne, injin interpreter ne.</b> Sunayen kowane hukunci, madogararsa da
+      template na dalilinsa suna cikin teburi (<code>RULE_META</code>); injin kuma yana
+      aiwatar da sharuɗan. Test suna tabbatar da cewa bayanin da aka rubuta domin malamai
+      (<code>docs/SPEC.md</code>) ya dace da injin.</li>
+    <li><b>Abin da ba a iya fitarwa data ne, kuma ana kiran sa haka.</b> Wuraren sakta huɗu na Hafs
+      data ce ta ruwaya; alamomin waƙafi da aka buga data ce ta mushafi; fifikon tsayawa bisa
+      ma’ana kuma ra’ayi ne da aka ruwaito. Ba a iya fitar da ko ɗaya daga cikinsu daga
+      rubutun haruffa, don haka laburaren yana ɗauke da su a matsayin data a fili,
+      ba ya yin kamar ya fitar da su.</li>
+    <li><b>Kuskure ya fito fili.</b> Codepoint da ba a sani ba, alama marar harafi da input marar komai suna jefa error.
+      A inda madogarai suka ruwaito karatu biyu da aka yarda da su, ana fitar da annotation
+      da <code>confidence: "flagged"</code>, ba a zaɓi ɗaya a asirce ba.</li>
+    <li><b>Ruwaya parameter ce.</b> Hafs ta hanyar al-Shatibiyya shi ne jerin parameter
+      na asali, ba zato da aka ƙulla a cikin code ba. Tsarin ya raba usul
+      (parameter na hukunce-hukunce) da farsh (karatun takamaiman kalmomi) domin a iya ƙara
+      wasu ruwayoyi a matsayin jerin parameter.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Mataki na 1: tsarin haruffa</h2>
+  <p>Tokenizer yana mai da string na aya zuwa kalmomi da haruffa, yana warware tambayoyin encoding
+  waɗanda daidaiton kowane hukunci na gaba ya dogara da su:</p>
+  <ul>
+    <li>kujerun hamza: hamzar da aka rubuta a kan alif, wau, ya, layi, ko ƙaramin
+      alif na sama harafi ɗaya ce, wato hamza, kujerar kuma ba harafi dabam ba ce;</li>
+    <li>ƙaramin alif na tsaye da ƙananan haruffan sila a matsayin wasulan madda na harafin
+      da ya gabace su;</li>
+    <li>shadda a matsayin ninka harafi, har da ninkawar da idgami yake kawowa tsakanin kalmomi
+      da tsakanin ayoyi;</li>
+    <li>tanwini a matsayin nun sakina a hukunce-hukunce, a haɗe da wasalin ƙarshe;</li>
+    <li>ana kiyaye jerin combining mark daidai yadda Tanzil ya rubuta shi, shi ya sa ba a
+      yi wa input NFC normalization.</li>
+  </ul>
+  <p>Wani kuskure da aka gano yayin tantancewa a wannan matakin yake (an karanta hamza mai ƙaramin alif na sama
+  a matsayin harafin madda, <a href="/ha/residue#r-006">R-006</a>); a tsarin haruffa, ba a hukunce-hukunce ba,
+  irin waɗannan kurakurai suke ɓoyewa, shi ya sa aka mai da shi mataki dabam mai
+  nasa test.</p>
+</section>
+
+<section id="engine">
+  <h2>Mataki na 2: interpreter</h2>
+  <p>Injin yana bin rubutun da aka raba yana duba sharuɗan kowane rukunin hukunce-hukunce:
+  rukunin nun sakina da mim sakina tsakanin kalmomi, hukunce-hukuncen lam da
+  siffofin haɗuwar al-, hukunce-hukuncen tafkhim da sharuɗansu a kan
+  ra, dukan rukunin madda da fifikon aqwa al-maddayn idan dalilai biyu suka
+  yi karo a kan harafin madda ɗaya, da tsarin fawatih, inda ake buɗe haruffan farkon surori
+  zuwa sunayen da ake karanta su da su, hukunce-hukunce kuma suna aiki tsakanin sunayen. Yanayin karatu
+  (ci gaba, tsayawa, tsayawa a kalma, sabon farawa) yana shiga a matsayin
+  <a href="/ha/waqf">parameter a fili</a>, kuma annotation da suka dogara da mode suna ɗauke da
+  alamar <code>appliesIn</code> idan an nemi mode biyun.</p>
+</section>
+
+<section id="data">
+  <h2>Mataki na 3: data na hukunce-hukunce</h2>
+  <p><code>RULE_META</code> yana ɗauke da waɗannan ga kowane daga hukunce-hukunce 41: sunan Larabci,
+  transliteration, ma’ana a Turanci, template na dalili a Turanci da Larabci, madogara
+  da lambobin baitoci, da alamar ko hukuncin ya dogara da waƙafi. Rubutun waƙoƙin da ke
+  <code>docs/sources/</code> su ne inda madogarai suke nunawa; ana samar da
+  <a href="/ha/rules">kundin hukunce-hukunce</a> na wannan shafi daga wannan teburin, kuma
+  test suna tabbatar da cewa bayani, teburi da injin sun dace da juna.</p>
+</section>
+
+<section id="numbers">
+  <h2>Girman sassan</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>sashe</th><th>layuka</th><th>aiki</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>interpreter: dukan sharuɗan hukunce-hukunce</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>teburin hukunce-hukunce: sunaye, madogarai, dalilai</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>tsarin haruffa</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>teburin codepoint; bayanan haruffa da makhraji da sifofi</td></tr>
+    <tr><td>sauran</td><td class="mono">~300</td><td>public API, neman aya, alamomin waƙafi, data na ruwaya</td></tr>
+    <tr><td>test</td><td class="mono">692</td><td>test 117, har da daidaiton bayani da injin</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Kayan tantancewa (diff harness, haɗin da dataset, rahotannin
+  sauyi) sun fi laburaren girma, kuma suna cikin workspace na tantancewa mai zaman kansa;
+  laburaren yana ɗauke da abin da mai amfani yake buƙata kaɗai.</p>
+</section>

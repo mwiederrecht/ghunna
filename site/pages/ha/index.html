@@ -1,0 +1,78 @@
+<!-- title: ghunna, laburaren tajwidi | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Hukunce-hukuncen tajwidi, daga rubutu kai tsaye.</h1>
+  <p class="lede">Injin ne da yake fitar da hukunce-hukuncen tajwidi na gargajiya. Ana ba shi rubutun Uthmani
+  mai wasula, yana mayar da annotation na hukunce-hukunce: kowane span yana ɗauke da haruffan da suka jawo shi, bayanin
+  dalili a Turanci da Larabci, da lambar baitin waƙar da hukuncin ya fito daga gare ta.</p>
+  <div class="facts">
+    <span>hukunci <b>41</b></span>
+    <span>tsofaffin madogarai <b>2</b>, har zuwa lambar baiti</span>
+    <span>daidaito da dataset masu zaman kansu <b>99.80%</b></span>
+    <span>wuraren bambanci <b>108</b>, an duba kowanne an rubuta shi</span>
+    <span>test <b>117</b></span>
+    <span>runtime dependency <b>0</b></span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Abin da kira ɗaya yake mayarwa</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Iyakar aikin ita ce ruwayar Hafs daga Asim ta hanyar al-Shatibiyya. Laburaren TypeScript ne
+  zalla, yana aiki iri ɗaya a burauza da Node, kuma ana bayar da shi a matsayin ESM da CJS.</p>
+</section>
+
+<section id="derived">
+  <h2>Ana fitar da su, ba ana duba su a tebur ba</h2>
+  <p>Iya saninmu, dukan kayan tajwidi na dijital da ake da su kwafin mushafi ne da aka riga aka yi wa alama:
+  tsayayyen teburin span masu launi da aka kwafo daga shafin da aka buga. Wannan laburare yana bin akasin hanyar.
+  Yana aiwatar da hukunce-hukuncen kamar yadda aka faɗe su a waƙoƙi biyu na koyarwa,
+  <a href="/ha/sources">Tuhfatul Atfal da al-Muƙaddimatul Jazariyya</a>, yana kuma fitar da kowane annotation
+  daga haruffa da wasulan rubutun kaɗai.</p>
+  <p>Bambancin yana da takamaimiyar siffa ta fasaha. Encoding na Uthmani yana ɗauke da alamomin furuci
+  da aka buga a mushafi: ƙaramin mim a wuraren iƙlabi, da alamar madda a kan dogayen madda. Injin ba ya
+  karanta su ko kaɗan. An ajiye su ne don <a href="/ha/verification">tantancewa</a>, inda ake kwatanta abin da injin
+  ya fitar da abin da al’adar mushafi take bugawa. Injin da yake fitar da hukunci ana iya gwada shi da
+  mushafin da aka buga; kwafin mushafin da aka buga kuwa ba a iya gwada shi da komai.</p>
+  <p>Abubuwa uku sun biyo bayan haka. Na farko, kowane annotation zai iya bayyana kansa: yana ɗauke da
+  dalili da madogara, ba launi kaɗai ba. Na biyu, yanayin karatu ya zama parameter, ba zato da aka gina a ciki ba;
+  duba <a href="/ha/waqf">tsarin waƙafi</a>. Na uku, rukunonin hukunce-hukuncen da dataset na dijital ba su taɓa
+  ɗauka ba, kamar rukunin tafkhim da tarƙiƙi, ana iya fitar da su kamar sauran;
+  duba <a href="/ha/rules">kundin hukunce-hukunce</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>An tantance da mushafin da aka buga</h2>
+  <p>Ana kwatanta abin da injin ya fitar a ayoyi 6,236 duka da dataset biyu masu zaman kansu, kuma a kowane
+  wurin da aka sami saɓani, da hotunan shafukan mushafin tajwidi na Dar al-Maarifah da kansa. Daidaito a
+  rukunonin da aka haɗa shi ne 99.80% a yanayin ci gaba, da 99.82% a yanayin tsayawa. Ba a ɓoye wuraren
+  saɓani 108 a cikin matsakaita ba: an rarraba kowanne, an bincika shi a littattafan tajwidi da aka wallafa,
+  an kuma rubuta shi a <a href="/ha/residue">ragowar bambance-bambance</a>. A kowane rukuni hujja tana goyon bayan
+  hukuncin yadda aka rubuta shi a kan dataset, kuma 90 daga cikin 108 suna komawa ga kuskure ɗaya da aka gano
+  a madd classifier na dataset ɗin.</p>
+  <p><a href="/ha/verification">Hanya da sakamako gaba ɗaya.</a></p>
+</section>
+
+<section id="install">
+  <h2>Shigarwa</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/ha/start">Yadda ake farawa →</a></p>
+</section>
