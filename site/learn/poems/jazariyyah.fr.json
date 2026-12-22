@@ -36,7 +36,7 @@
   },
   "5": {
    "tr": "Car c’est pour eux un devoir ferme, avant de commencer, de savoir d’abord",
-   "ex": "La phrase continue pendant trois vers encore. Les commentateurs expliquent ce « devoir ». Selon Ali al-Qari, il s’agit surtout du devoir propre à un métier, de ce dont on ne peut se passer. Zakariyya al-Ansari ajoute que c’est aussi un devoir religieux là où une erreur abîmerait le sens ou la grammaire."
+   "ex": "La phrase continue sur trois vers encore. Les commentateurs expliquent ce « devoir ». Selon Ali al-Qari, il s’agit surtout du devoir propre à un métier, de ce dont on ne peut se passer. Zakariyya al-Ansari ajoute que c’est aussi un devoir religieux là où une erreur abîmerait le sens ou la grammaire."
   },
   "6": {
    "tr": "les points d’articulation des lettres et leurs caractéristiques, pour parler dans la plus claire des langues.",
@@ -55,7 +55,7 @@
    "ex": "Cet endroit s’appelle un makhraj. Pour en trouver un, dites une lettre sans voyelle et sentez où le son s’arrête. D’autres savants en comptent seize ou quatorze, mais les lettres se disent de la même façon."
   },
   "10": {
-   "tr": "Au vide de la bouche et de la gorge, l’alif et ses deux sœurs. Ce sont les lettres de madd, et elles finissent dans l’air.",
+   "tr": "Au vide de la bouche et de la gorge, reviennent l’alif et ses deux sœurs. Ce sont les lettres de madd, et elles finissent dans l’air.",
    "ex": "Madd veut dire voyelle longue. Les trois voyelles longues <x-a>ا و ي</x-a> ne touchent aucune partie de la bouche. Le son coule jusqu’à ce que le souffle s’arrête."
   },
   "11": {
@@ -64,14 +64,14 @@
   },
   "12": {
    "tr": "Sa partie la plus proche a <x-a>غ</x-a> et son voisin <x-a>خ</x-a>. Et le qaf vient de tout au fond de la langue, en haut. Puis le kaf",
-   "ex": "La partie la plus proche de la gorge est celle qui touche à la bouche. Pour <x-a>ق</x-a>, l’arrière de la langue rejoint le palais mou au-dessus de lui. La place de <x-a>ك</x-a> vient au vers suivant."
+   "ex": "« La plus proche » est la partie de la gorge qui touche à la bouche. Pour <x-a>ق</x-a>, l’arrière de la langue rejoint le palais mou au-dessus de lui. La place de <x-a>ك</x-a> vient au vers suivant."
   },
   "13": {
    "tr": "est plus bas. Le milieu est pour <x-a>ج</x-a>, <x-a>ش</x-a> et <x-a>ي</x-a>. Et le dad vient du côté de la langue, quand il s’approche",
    "ex": "« Plus bas » veut dire un peu plus en avant dans la bouche. Le milieu de la langue se lève vers le palais pour <x-a>ج ش ي</x-a>. Ici, <x-a>ي</x-a> est la consonne, pas la voyelle longue."
   },
   "14": {
-   "tr": "des molaires, à gauche ou à droite. Et le lam vient de la partie la plus proche du côté, jusqu’à son bout.",
+   "tr": "des molaires, à gauche ou à droite. Et le lam vient du bord de la langue, depuis sa partie la plus en avant jusqu’à son bout.",
    "ex": "Pour <x-a>ض</x-a>, appuyez le côté de la langue le long des molaires du haut. Ali al-Qari dit que le côté gauche est plus facile et plus courant. Pour <x-a>ل</x-a>, servez-vous du bord avant de la langue, contre la gencive au-dessus des dents."
   },
   "15": {
@@ -291,7 +291,7 @@
    "ex": "Devant <x-a>ب</x-a>, le noun devient un mim léger, avec un son nasal. C’est l’iqlab, comme dans <x-q v=\"2:27\" w=\"5-6\"/>. Devant les quinze autres lettres, cachez-le : écartez la langue et gardez le son nasal, comme dans <x-q v=\"2:9\" w=\"8\"/>."
   },
   "69": {
-   "tr": "Le madd est nécessaire, exigé ou permis. Dans ce dernier, l’allongement et le court sont tous deux établis.",
+   "tr": "Le madd est nécessaire, exigé ou permis. Dans ce dernier, le long et le court sont tous deux établis.",
    "ex": "En arabe : lazim, wajib et ja’iz. Une voyelle longue naturelle a deux temps. Ces trois-là peuvent durer plus, pour une raison que donnent les vers suivants."
   },
   "70": {
@@ -319,7 +319,7 @@
    "ex": "Ce vers vous donne deux arrêts. Sans aucun lien, l’arrêt est complet. Si seul le sujet continue, il est suffisant. Après l’un et l’autre, arrêtez-vous, respirez et continuez au mot suivant."
   },
   "76": {
-   "tr": "Ce sont le tamm, puis le kafi. Mais si le lien est dans la phrase elle-même, ne reprenez pas là, sauf à la fin des versets, où c’est permis. Celui-là est le hasan.",
+   "tr": "Ce sont le tamm, puis le kafi. Mais si le lien est dans la construction de la phrase, ne reprenez pas là, sauf à la fin des versets, où c’est permis. Celui-là est le hasan.",
    "ex": "Après <x-q v=\"1:2\" w=\"1-2\"/>, vous pouvez vous arrêter, car cela a un sens. Mais les mots suivants en dépendent par la grammaire. Revenez donc un peu en arrière et enchaînez. À la fin d’un verset, vous pouvez simplement reprendre au verset suivant."
   },
   "77": {
@@ -443,7 +443,7 @@
    "ex": "Le poète appelle tout son poème un présent pour vous qui récitez."
   },
   "107": {
-   "tr": "Ses vers sont qaf et zay en nombre. Celui qui maîtrise le tajwid obtiendra la bonne voie.",
+   "tr": "Ses vers sont qaf et zay en nombre. Celui qui maîtrise le tajwid trouvera la bonne voie.",
    "ex": "Ce vers n’est pas d’Ibn al-Jazari. Des savants venus plus tard l’ont ajouté pour compter les vers. Dans l’ancien système, les lettres valent des nombres : <x-a>ق</x-a> vaut 100 et <x-a>ز</x-a> vaut 7, le poème a donc 107 vers. Les deux vers ajoutés ne sont pas dans ce nombre."
   },
   "108": {

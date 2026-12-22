@@ -17,7 +17,7 @@
    "ex": "Le poète vous dit son nom. Sa famille venait de Jamzour, en Égypte. Il a terminé ce poème en 1198 de l’hégire, vers 1784."
   },
   "2": {
-   "tr": "Louange à Allah. Je Lui demande de bénir Muhammad, sa famille et tous ceux qui l’ont suivi.",
+   "tr": "Louange à Allah. Je Lui demande de bénir Muhammad, sa famille et tous ceux qui le suivent.",
    "ex": "Le poème s’ouvre comme beaucoup de livres musulmans : une louange à Allah et une prière pour le Prophète ﷺ."
   },
   "3": {
@@ -117,7 +117,7 @@
    "ex": "Cette fois, le lam se fond dans la lettre suivante. On n’entend pas de lam. On entend la lettre suivante doublée. Le code est au vers suivant."
   },
   "27": {
-   "tr": "Sois bon, puis prends soin des liens de famille, et tu réussiras. Sois l’hôte d’un homme généreux. Laisse les mauvais soupçons, et rends visite à une personne noble pour sa bonté.",
+   "tr": "Sois bon, puis prends soin des liens de famille, et tu réussiras. Sois l’invité d’un homme généreux. Laisse les mauvais soupçons, et rends visite à une personne noble pour sa bonté.",
    "ex": "Prenez la première lettre de chaque mot : <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Devant elles, le lam est muet, comme dans <x-q v=\"1:3\" w=\"1\"/>."
   },
   "28": {
@@ -129,7 +129,7 @@
    "ex": "Le lam qui fait partie d’un verbe reste clair, comme dans <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> et <x-q v=\"3:155\" w=\"6\"/>. Le poète ajoute dans son commentaire qu’il se fond devant un autre <x-a>ل</x-a> ou devant un <x-a>ر</x-a>, comme dans <x-q v=\"20:114\" w=\"14-15\"/>."
   },
   "30": {
-   "tr": "Si deux lettres s’accordent dans leurs caractéristiques et dans leur point d’articulation, le nom qui leur convient est mithlayn.",
+   "tr": "Si deux lettres s’accordent dans leurs caractéristiques et dans leur point d’articulation, le nom qui leur convient le mieux est mithlayn.",
    "ex": "Le point d’articulation est l’endroit où la lettre se forme. Les caractéristiques sont sa façon de sonner, par exemple emphatique ou fine. Mithlayn veut dire deux semblables, comme <x-a>ب</x-a> puis <x-a>ب</x-a>."
   },
   "31": {
@@ -146,7 +146,7 @@
   },
   "34": {
    "tr": "Ou si les deux lettres ont une voyelle, dans n’importe quel groupe, dites que chacun est grand. Comprenez-le par des exemples.",
-   "ex": "On l’appelle grand parce qu’il demande plus de travail. La première lettre doit perdre sa voyelle avant de se fondre. Dans nos leçons sur Hafs, les idgham sont des petits."
+   "ex": "On l’appelle grand parce qu’il demande plus de travail. La première lettre doit perdre sa voyelle avant de se fondre. Dans nos leçons sur Hafs, les lettres qui se fondent sont du type « petit »."
   },
   "35": {
    "tr": "Le madd est de deux sortes : d’origine et dérivé. Appelez le premier naturel. C’est",
@@ -166,7 +166,7 @@
   },
   "39": {
    "tr": "Ses lettres sont trois, retenez-les donc, dans le mot <x-a>وَاي</x-a>. Elles sont toutes dans <x-a>نُوحِيهَا</x-a>.",
-   "ex": "Les voyelles longues sont ou, a et i : <x-a>و ا ي</x-a>. On les entend toutes les trois dans un seul mot du Coran, <x-q v=\"11:49\" w=\"5\"/>."
+   "ex": "Les voyelles longues sont <i>oû</i>, <i>â</i> et <i>î</i> : <x-a>و ا ي</x-a>. On les entend toutes les trois dans un seul mot du Coran, <x-q v=\"11:49\" w=\"5\"/>."
   },
   "40": {
    "tr": "Une kasra avant le ya et une damma avant le waw, c’est la condition. Avant l’alif, il y a toujours une fatha.",
@@ -237,7 +237,7 @@
    "ex": "Le code veut dire « vivant, pur ». Les lettres sont <x-a>ح ي ط هـ ر</x-a>, de deux temps chacune. L’alif du code ne compte pas ici, comme le vers précédent vous l’a dit. Un exemple : <x-q v=\"20:1\" w=\"1\"/>."
   },
   "57": {
-   "tr": "Les quatorze lettres d’ouverture sont toutes réunies dans une phrase connue : « Renoue avec lui avant l’aube, avec celui qui a rompu avec toi. »",
+   "tr": "Les quatorze lettres d’ouverture sont toutes réunies dans une phrase connue : « Renoue, avant l’aube, avec celui qui a rompu avec toi. »",
    "ex": "Le code est <x-a>صله سحيرا من قطعك</x-a>. Il contient une seule fois chaque lettre qui ouvre une sourate : <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. C’est aussi un bon conseil : soyez le premier à faire la paix."
   },
   "58": {

@@ -282,7 +282,7 @@
  "reciters": {},
  "name": "Français",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} temps",
   "many": "{n} temps",
