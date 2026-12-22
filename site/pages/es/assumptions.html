@@ -1,0 +1,26 @@
+<!-- title: Supuestos | nav: assumptions -->
+<section style="padding-bottom: 8px">
+  <p class="label">Supuestos</p>
+  <h1>Criterios adoptados, a la vista.</h1>
+  <p class="lede">Cada cuestión abierta que la biblioteca resolvió adoptando un criterio queda registrada, con la señal de diff que delataría ese criterio si fuera erróneo.</p>
+  <p>La disciplina: un supuesto solo se retira cuando se resuelve con pruebas, y una ambigüedad que es de verdad cosa de especialistas pasa al <a href="/es/residue">residuo</a> en lugar de decidirse en silencio. El registro canónico y vigente es <a href="https://github.com/mwiederrecht/ghunna/blob/main/ASSUMPTIONS.md">ASSUMPTIONS.md</a>, en el repositorio. Las entradas de las que más depende el resto:</p>
+</section>
+
+<section id="entries">
+  <h2>Los supuestos vigentes</h2>
+  <h3>A-001: la vía (tariq) es al-Shatibiyya</h3>
+  <p>Madd muttasil y munfasil de cuatro tiempos y el resto del conjunto de parámetros de la Shatibiyya. Si el mushaf de referencia siguiera la convención de otra vía, se vería como diferencias sistemáticas en la duración del madd; no se observó ninguna.</p>
+  <h3>A-002: el texto canónico es Tanzil Uthmani, instantánea actual</h3>
+  <p>Los índices del conjunto de datos de referencia están fijados a una instantánea de Tanzil de 2017 que difiere un poco de la actual; una capa explícita de mapeo de índices, aleya por aleya, las enlaza. Cualquier error de mapeo aparecería como diffs espurios con los índices desplazados, y eso lo distingue de un error de regla.</p>
+  <h3>A-004: la publicación del paquete depende de una persona</h3>
+  <p>Publicar en npm requiere las credenciales y la revisión de su autora; la biblioteca no se publica sola.</p>
+  <h3>A-006: el sakt es un dato de la riwaya</h3>
+  <p>Los cuatro lugares de sakt de Hafs se llevan como datos transmitidos y los aplica <code>annotateVerse</code>; no se pueden derivar de la ortografía, y no se finge ninguna derivación.</p>
+  <h3>Lugares marcados en lugar de elecciones silenciosas</h3>
+  <p>Donde la transmisión registra dos formas admisibles (la ayn de los fawatih con cuatro o seis tiempos; la ra de فِرْقٍ, la pausa en مِصْرَ y lugares de khilaf semejantes), la anotación se emite con <code>confidence: "flagged"</code> y las dos formas se indican en los metadatos.</p>
+</section>
+
+<section id="resolved">
+  <h2>Entradas resueltas</h2>
+  <p>Las entradas solo se cierran con pruebas, y el cierre queda registrado. Dos ejemplos: la antigua A-008 (un criterio para un madd ante hamza sakina) dejó de hacer falta cuando se encontró y corrigió el defecto del modelo de letras en 2:72 (<a href="/es/residue#r-006">R-006</a>); y la cuestión del alcance del prefijo de la basmala se cerró como una clasificación del arnés y no como una diferencia de regla, tal como se describe en <a href="/es/verification">el método</a>.</p>
+</section>

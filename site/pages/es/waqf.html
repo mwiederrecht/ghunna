@@ -1,0 +1,54 @@
+<!-- title: El modelo del waqf | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">El modelo del waqf</p>
+  <h1>Parar es un parámetro.</h1>
+  <p class="lede">Varias reglas solo existen en una pausa; varias desaparecen al hacerla. Una tabla fija de anotaciones tiene que suponer, por tanto, un único comportamiento de pausa y dejarlo fijado. Este motor recibe el contexto de recitación como entrada.</p>
+</section>
+
+<section id="why">
+  <h2>Por qué importa</h2>
+  <p>Piensa en el final de una aleya. Si el recitador continúa, la última vocal de la palabra final se pronuncia y el texto fluye hacia la aleya siguiente: puede formarse un idgham en la juntura, y una letra de madd al final de palabra ante una hamza de la aleya siguiente se vuelve munfasil. Si el recitador para, la última letra pierde su vocal y en esa misma posición aparece un conjunto distinto de reglas: madd arid lissukun en una letra de madd anterior, madd lin en una letra de lin anterior, qalqala kubra en una letra de qalqala final, el madd de sustitución (iwad) en lugar del tanwin de fatha, y las opciones de pausa transmitidas, rawm e ishmam, sobre la vocal perdida. Un texto, dos anotaciones correctas y distintas. Cualquier herramienta que devuelva una sola respuesta sin preguntar ha elegido por ti, en silencio.</p>
+</section>
+
+<section id="modes">
+  <h2>Los modos</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>opción</th><th>significado</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>por defecto; el texto fluye hacia lo que sigue, sin parar al final</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>waqf al final del texto: las reglas de pausa se activan en la última palabra</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>la unión de las dos ejecuciones; las anotaciones exclusivas de un modo llevan <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>parar después de la palabra n y seguir en la palabra n+1: reglas de pausa en la palabra n, reglas de reanudación en la siguiente</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>tratar el comienzo del texto como comienzo de la emisión: la hamzat al-wasl se pronuncia con la vocal inicial derivada, y se elimina la geminación heredada de un idgham entre aleyas</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Qué cambia al parar</h2>
+  <ul>
+    <li><b>madd arid lissukun</b>: una letra de madd antes de la letra final de la palabra en la que se para; dos, cuatro o seis tiempos en la pausa.</li>
+    <li><b>madd lin</b>: una waw o una ya sakina después de fatha, antes del sukún de pausa; las mismas tres duraciones.</li>
+    <li><b>qalqala kubra</b>: una letra de qalqala que termina la emisión.</li>
+    <li><b>madd iwad</b>: el tanwin de fatha sustituido por un alif de dos tiempos.</li>
+    <li><b>rawm e ishmam</b>: las opciones de ejecución transmitidas sobre una damma o una kasra perdidas, emitidas como opciones y no como obligaciones.</li>
+    <li><b>la ta abierta</b>: donde la ta femenina se escribe abierta en el rasm, la pausa conserva el sonido de la ta; el motor lo indica al parar.</li>
+    <li>y en sentido contrario, el idgham en la juntura, el munfasil hacia la aleya siguiente y otras reglas similares que cruzan el límite solo existen al continuar.</li>
+  </ul>
+  <p>Cuando dos causas de madd compiten en una pausa (por ejemplo, arid frente a un muttasil ya presente), se aplica la prioridad de aqwa al-maddayn: gobierna la causa más fuerte.</p>
+</section>
+
+<section id="marks">
+  <h2>Los signos de pausa impresos</h2>
+  <p>Los signos de pausa del mushaf son una guía impresa para quien lee: dónde es obligatorio, preferible, permitido o desaconsejado parar, y dónde se transmite una pausa sin respirar. No se pueden derivar de la ortografía y no se tratan como reglas; la biblioteca los lleva como datos, por aleya, a través de <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>signo</th><th>tipo</th><th>significado</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>hay que parar</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>es preferible parar (qila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>se permite parar (yim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>es preferible continuar (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>no parar (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>parar en uno de los dos, no en ambos</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>pausa sin respirar, lugares transmitidos</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>signo de prosternación</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Los cuatro lugares transmitidos de sakt en Hafs por al-Shatibiyya son datos de la riwaya (<code>HAFS_SAKT_SITES</code>); un sakt bloquea la asimilación a través de él, y <code>annotateVerse</code> aplica esos lugares automáticamente.</p>
+</section>

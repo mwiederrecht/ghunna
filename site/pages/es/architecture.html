@@ -1,0 +1,54 @@
+<!-- title: Arquitectura | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Arquitectura</p>
+  <h1>Cómo está construido el motor.</h1>
+  <p class="lede">Unas 2100 líneas de TypeScript en tres capas: un modelo de letras, un intérprete de reglas y datos de reglas declarativos con citas. Sin dependencias en tiempo de ejecución.</p>
+</section>
+
+<section id="principles">
+  <h2>Principios de diseño</h2>
+  <ul>
+    <li><b>Derivar solo de letras y diacríticos.</b> El motor nunca lee las indicaciones de pronunciación impresas en la codificación uthmani (la mim pequeña, la madda, las letras pequeñas sin vocal como marcas de resultado). Se reservan para la verificación.</li>
+    <li><b>Las reglas son datos; el motor, un intérprete.</b> Los nombres, la cita y las plantillas de derivación de cada regla viven en una tabla declarativa (<code>RULE_META</code>); el motor implementa las condiciones. Unos tests mantienen sincronizada con el motor la especificación dirigida a los especialistas (<code>docs/SPEC.md</code>).</li>
+    <li><b>Lo que no se puede derivar es un dato, y se etiqueta como tal.</b> Los cuatro lugares transmitidos de sakt en Hafs son datos de la riwaya; los signos de waqf impresos son datos del mushaf; las preferencias de pausa basadas en el sentido son opinión transmitida. Nada de esto se puede derivar de la ortografía, así que la biblioteca lo lleva como datos explícitos en lugar de fingir que lo deriva.</li>
+    <li><b>Fallar de forma ruidosa.</b> Los puntos de código desconocidos, las marcas huérfanas y la entrada vacía lanzan un error. Donde las fuentes transmiten dos lecturas admisibles, la anotación se emite con <code>confidence: "flagged"</code> en vez de elegir una en silencio.</li>
+    <li><b>La riwaya es un parámetro.</b> Hafs por al-Shatibiyya es el conjunto de parámetros por defecto, no una suposición grabada en el código. La arquitectura separa los usul (parámetros de las reglas) del farsh (lecturas propias de cada palabra) para poder añadir otras transmisiones como conjuntos de parámetros.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Capa 1: el modelo de letras</h2>
+  <p>El tokenizador convierte la cadena de una aleya en palabras y letras, y resuelve las cuestiones de codificación de las que depende que cualquier regla posterior pueda acertar:</p>
+  <ul>
+    <li>los soportes de la hamza: una hamza escrita sobre alif, waw, ya, un trazo o un alif superíndice es una sola letra, la hamza, y el soporte no es una letra aparte;</li>
+    <li>el alif daga y las letras pequeñas de la sila, como vocales de madd de la letra anterior;</li>
+    <li>la shadda como geminación, incluida la que crea el idgham entre palabras y entre aleyas;</li>
+    <li>el tanwin como una nun sakina a efectos de las reglas, llevada por la vocal final;</li>
+    <li>el orden de las marcas combinantes, conservado exactamente como lo escribe Tanzil; por eso la entrada no debe normalizarse a NFC.</li>
+  </ul>
+  <p>Un defecto encontrado durante la verificación estaba en esta capa (una hamza sobre alif superíndice leída como letra de madd, <a href="/es/residue#r-006">R-006</a>); es en el modelo de letras, y no en las reglas, donde se esconden esos errores, y por eso es una capa separada con sus propios tests.</p>
+</section>
+
+<section id="engine">
+  <h2>Capa 2: el intérprete</h2>
+  <p>El motor recorre el texto tokenizado y evalúa las condiciones de cada familia de reglas: las familias de la nun sakina y la mim sakina a través de los límites de palabra; las reglas de la lam con las formas de unión del artículo; las reglas de tafkhim con sus condiciones contextuales sobre la ra; la familia completa del madd, con la prioridad de aqwa al-maddayn cuando dos causas compiten por una misma letra de madd; y el modelo de los fawatih, en el que las letras de apertura se expanden a los nombres con que se recitan y las reglas se aplican entre esos nombres. El contexto de recitación (continuar, parar, parar en una palabra, comienzo nuevo) entra como <a href="/es/waqf">parámetros explícitos</a>, y las anotaciones que dependen del modo llevan la etiqueta <code>appliesIn</code> cuando se piden los dos modos.</p>
+</section>
+
+<section id="data">
+  <h2>Capa 3: los datos de las reglas</h2>
+  <p><code>RULE_META</code> lleva, para cada una de las 41 reglas: el nombre árabe canónico, la transliteración, la glosa inglesa, las plantillas de derivación en inglés y en árabe, la cita de la fuente con los números de verso y el indicador de dependencia del waqf. Las transcripciones de los poemas en <code>docs/sources/</code> son los destinos de las citas; el <a href="/es/rules">catálogo de reglas</a> de este sitio se genera a partir de esta tabla, y una batería de tests obliga a que la especificación, la tabla y el motor coincidan.</p>
+</section>
+
+<section id="numbers">
+  <h2>Proporciones</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>componente</th><th>líneas</th><th>función</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>el intérprete: todas las condiciones de las reglas</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>tabla de reglas: nombres, citas, derivaciones</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>el modelo de letras</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>tablas de puntos de código; perfiles de letras con makhraj y sifat</td></tr>
+    <tr><td>resto</td><td class="mono">~300</td><td>API pública, búsqueda de aleyas, signos de waqf, datos de la riwaya</td></tr>
+    <tr><td>tests</td><td class="mono">692</td><td>117 tests, incluida la sincronía entre especificación y motor</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">El aparato de verificación (arnés de diff, mapeo del oráculo, informes de deriva) es más grande que la propia biblioteca y vive en el espacio de trabajo privado de verificación; la biblioteca distribuye solo lo que ejecuta quien la usa.</p>
+</section>

@@ -1,0 +1,57 @@
+<!-- title: ghunna, la biblioteca de tajwid | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Reglas de tajwid, derivadas.</h1>
+  <p class="lede">Un motor de derivación para el tajwid clásico. Entra texto uthmani vocalizado y salen anotaciones de reglas: cada tramo lleva sus letras desencadenantes, una derivación en inglés y en árabe, y la cita del verso del poema del que procede.</p>
+  <div class="facts">
+    <span><b>41</b> reglas</span>
+    <span><b>2</b> fuentes clásicas, citadas por verso</span>
+    <span><b>99.80%</b> de coincidencia en el corpus con conjuntos de datos independientes</span>
+    <span><b>108</b> lugares de divergencia, cada uno examinado y documentado</span>
+    <span><b>117</b> tests</span>
+    <span><b>0</b> dependencias en tiempo de ejecución</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Qué devuelve una llamada</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>El alcance es la riwaya de Hafs de Asim por la vía (tariq) de al-Shatibiyya. La biblioteca es TypeScript puro, se ejecuta igual en el navegador y en Node, y se distribuye como ESM y CJS.</p>
+</section>
+
+<section id="derived">
+  <h2>Derivadas, no buscadas en una tabla</h2>
+  <p>Los recursos digitales de tajwid existentes son, sin ninguna excepción que conozcamos, codificaciones de un mushaf ya anotado: una tabla fija de tramos de color transcrita de una página impresa. Esta biblioteca sigue el camino contrario. Implementa las reglas tal como las enuncian los dos poemas didácticos canónicos, <a href="/es/sources">Tuhfat al-Atfal y al-Muqaddima al-Jazariyya</a>, y deriva cada anotación solo de las letras y los diacríticos del texto.</p>
+  <p>La distinción tiene una forma técnica precisa. La codificación uthmani lleva las indicaciones de pronunciación impresas en el mushaf: la mim pequeña en los lugares de iqlab, el signo de madda sobre los madd largos. El motor nunca las lee. Se reservan para la <a href="/es/verification">verificación</a>, donde la salida derivada se compara con lo que imprime la tradición del mushaf. Un motor de derivación se puede contrastar con la tradición impresa; una transcripción de la tradición impresa no se puede contrastar con nada.</p>
+  <p>De ahí se siguen tres consecuencias. Primera: cada anotación puede explicarse a sí misma, porque la salida lleva la derivación y la cita, no solo una clase de color. Segunda: el contexto de recitación pasa a ser un parámetro y no una suposición fija; consulta <a href="/es/waqf">el modelo del waqf</a>. Tercera: las familias de reglas que los conjuntos de datos digitales nunca incluyeron, como la de tafkhim y tarqiq, se pueden derivar como cualquier otra; consulta <a href="/es/rules">el catálogo de reglas</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>Verificadas frente a la tradición impresa</h2>
+  <p>La salida del motor sobre las 6236 aleyas se compara con dos conjuntos de datos independientes y, en cada lugar en disputa, con fotografías de las páginas del propio mushaf de tajwid impreso por Dar al-Maarifah. La coincidencia en las categorías mapeadas es del 99.80% en modo de continuación y del 99.82% en modo de parada. Los 108 lugares de desacuerdo no se diluyen en un promedio: cada uno está clasificado, investigado en la literatura publicada sobre tajwid y documentado en <a href="/es/residue">el residuo</a>. En todos los grupos, las pruebas favorecen a las reglas tal como están escritas frente a los conjuntos de datos, y 90 de los 108 se reducen a un único defecto identificable en el clasificador de madd del conjunto de datos de referencia.</p>
+  <p><a href="/es/verification">Método y resultados completos.</a></p>
+</section>
+
+<section id="install">
+  <h2>Instalación</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/es/start">Primeros pasos →</a></p>
+</section>
