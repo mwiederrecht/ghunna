@@ -122,7 +122,7 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 :is([lang=fa],[lang=ur],[lang=ps]):root{--body:Vazirmatn,Tahoma,sans-serif;--disp:Vazirmatn,Tahoma,sans-serif}
 [data-nu=arabext] .steps li::before{content:counter(s,persian)}[data-nu=arabext] .src ol{list-style:persian}[data-nu=beng] .steps li::before{content:counter(s,bengali)}[data-nu=beng] .src ol{list-style:bengali}[data-nu=deva] .steps li::before{content:counter(s,devanagari)}[data-nu=deva] .src ol{list-style:devanagari}
 /* narrow phones: the globe alone, its name still read out */
-@media(max-width:480px){.langs summary{min-width:44px;justify-content:center}.langs summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.langs svg{width:22px}}
+@media(max-width:480px){.top{column-gap:12px}.side{gap:6px}.langs summary{min-width:44px;justify-content:center}.langs summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.langs svg{width:22px}}
 @font-face{font-family:"Noto Bengali";src:url("/fonts/noto-beng.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Tamil";src:url("/fonts/noto-taml.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Devanagari";src:url("/fonts/noto-deva.woff2") format("woff2");font-weight:400 700;font-display:swap}
