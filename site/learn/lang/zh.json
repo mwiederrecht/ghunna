@@ -285,7 +285,7 @@
  },
  "name": "简体中文",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "other": "{n} 拍"
  },
