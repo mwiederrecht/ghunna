@@ -15,7 +15,7 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 | Term used here | Also written | Source and quotation |
 |---|---|---|
 | tajwid | tajwîd, tadjwîd, tajweed | [R] "Prix national Mohammed VI du tajwid du Saint Coran suivant la tradition marocaine"; [S] writes "tadjwîd" |
-| ghunna | ghounna, ghounnah, ghunnah | [D] "La Ghunna est une nasalisation qui sort de la cavité nasale. Elle concerne principalement les lettres Noun et Mim."; [M] "La ghounnah est toujours prononcée avec une durée de deux harakah"; [S] "La ghounna dans le noûn et le mîm" |
+| ghunna | ghounna, ghounnah, ghunnah | [D] "La Ghunna est une nasalisation qui sort de la cavité nasale. Elle concerne principalement les lettres Noun et Mim."; [M] "La ghounnah est toujours prononcée avec une durée de deux harakah"; [S] "La ghounna (…) dans le noûn et le mîm" |
 | son nasal, nasalisation | nasillement | [D] "La Ghunna en Tajwid : nasalisation du Noun et du Mim"; [S] "ne pas faire la ghounna (nasillement)" |
 | temps (haraka, plural harakat) | harakah, mouvement | [D] "la Ghunna dure deux temps"; [S] "de 2 temps ou harakatayn", "1 temps est la flexion ou l'extension d'un doigt" |
 | noun sakina, tanwin | noûn as-sâkina, nûn sâkinah | [D] "lorsque le Noun Sakina ou le Tanwin est suivi de l'une des lettres" |
