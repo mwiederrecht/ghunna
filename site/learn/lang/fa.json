@@ -17,6 +17,9 @@
   "about": "دربارهٔ ما"
  },
  "pages": {
+  "poems": "منظومه‌های تجوید",
+  "tuhfah": "تحفة الأطفال، بیت به بیت",
+  "jazariyyah": "مقدمهٔ جزریه، بیت به بیت",
   "404": "صفحه پیدا نشد",
   "home": "غنه چیست",
   "how-long": "مقدار غنه",
@@ -59,6 +62,9 @@
   "privacy": "حریم خصوصی"
  },
  "slugs": {
+  "poems": "manzumeh-tajvid",
+  "tuhfah": "tarjomeh-tohfat-al-atfal",
+  "jazariyyah": "tarjomeh-jazariyeh",
   "404": "404",
   "home": "",
   "how-long": "meghdar-ghonneh",
@@ -279,11 +285,18 @@
  },
  "name": "فارسی",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} حرکت",
   "other": "{n} حرکت"
  },
  "ui": {
+  "poemFrom": "این قاعده در منظومه‌ها",
+  "poemLesson": "درس:",
+  "poemSep": "، ",
+  "poemAlso": "در بعضی چاپ‌ها آمده است:",
+  "poemFor": "به جای",
+  "poemSend": "فرستادن این بیت",
   "play": "پخش",
   "slow": "آهسته‌تر",
   "loop": "تکرار",

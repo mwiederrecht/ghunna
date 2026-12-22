@@ -25,6 +25,11 @@ Each row gives the word the pages use and a Persian page, opened on 22 December 
 | imalah, rawm, ishmam | اماله، روم، اشمام | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید) |
 | stop signs | علامت‌های وقف | [fa.wikifeqh.ir, رموز متاخرین](https://fa.wikifeqh.ir/رموز_متاخرین), [رموز سجاوندی](https://fa.wikifeqh.ir/رموز_سجاوندی) |
 | the ten readers | قاریان ده‌گانه | [fa.wikishia.net, قاریان دهگانه](https://fa.wikishia.net/view/قاریان_دهگانه) |
+| the four kinds of necessary madd | مد لازم کلمی مثقل، کلمی مخفف، حرفی مثقل، حرفی مخفف | [fa.wikifeqh.ir, مد لازم](https://fa.wikifeqh.ir/مد_لازم): «مد لازم کلمی مثقل : دآبة» (this row and the next four were read on 23 December 2026) |
+| branched madd | مد فرعی | the same page: «مد لازم از اقسام مد فرعی یا غیرطبیعی» |
+| small and big idgham; alike, one place, close | ادغام صغیر، ادغام کبیر؛ متماثلین، متجانسین، متقاربین | [fa.wikishia.net, ادغام](https://fa.wikishia.net/view/ادغام): «در ادغام صغیر، حرف اول ساکن است» |
+| the open ta | تاء کشیده (also تاء مبسوطه) | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید): «تاء مبسوطه (یعنی کشیده)» |
+| the leading mushaf | مصحف امام | [fa.wikishia.net, مصحف عثمانی](https://fa.wikishia.net/view/مصحف_عثمانی): «مصحف‌های عثمانی یا برخی از آنها را مصحف امام هم خوانده‌اند» |
 
 ## Choices
 
