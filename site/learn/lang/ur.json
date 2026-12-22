@@ -54,7 +54,7 @@
   "charts": "چھاپنے کے چارٹ",
   "teachers": "اساتذہ کے لیے",
   "start": "تجوید کیسے سیکھیں",
-  "obligatory": "کیا تجوید فرض ہے؟",
+  "obligatory": "کیا تجوید واجب ہے؟",
   "about": "اس سائٹ کے بارے میں",
   "privacy": "رازداری"
  },
@@ -103,7 +103,7 @@
  "rules": {
   "ghunnah-mushaddadah": [
    "غنہ",
-   "نون یا میم پر تشدید ہے: آواز ناک میں لے جائیں اور تقریباً دو حرکات تک روکیں۔"
+   "نون یا میم پر تشدید ہے: آواز ناک میں لے جائیں اور تقریباً دو حرکات تک ٹھہرائیں۔"
   ],
   "izhar-halqi": [
    "اظہارِ حلقی",
@@ -163,7 +163,7 @@
   ],
   "ra-tafkhim": [
    "پُر را",
-   "یہ را اپنی یا اپنے سے پہلے کی حرکت کی وجہ سے پُر ہے، یا اس لیے کہ اسی کلمے میں اس کے بعد پُر حرف ہے۔"
+   "یہ را اپنے یا اپنے سے پہلے کے زبر یا پیش کی وجہ سے پُر ہے، یا اس لیے کہ اسی کلمے میں اس کے بعد پُر حرف ہے۔"
   ],
   "ra-tarqiq": [
    "باریک را",
@@ -179,7 +179,7 @@
   ],
   "rawm": [
    "روم (وقف میں اختیاری)",
-   "وقف کرتے ہوئے آپ آخری حرکت کا ہلکا سا حصہ سنا سکتے ہیں۔"
+   "وقف کرتے ہوئے آپ آخری پیش یا زیر کا ہلکا سا حصہ سنا سکتے ہیں۔"
   ],
   "ishmam": [
    "اشمام (وقف میں اختیاری)",
@@ -206,7 +206,7 @@
    "قطب جد کا ایک حرف ساکن ہے: اسے ہلکی سی جنبش کے ساتھ پڑھیں۔"
   ],
   "qalqalah-kubra": [
-   "بڑا قلقلہ",
+   "قلقلہ کبریٰ",
    "آپ قطب جد کے ایک حرف پر وقف کر رہے ہیں: جنبش زیادہ زور دار ہے۔"
   ],
   "madd-tabii": [
@@ -278,7 +278,18 @@
   "duri": "محمود خلیل الحصری (الدوری)"
  },
  "name": "اردو",
- "checked": false,
+ "checked": true,
+ "sources": {
+  "URJQ28": "<a href=\"https://archive.org/details/jamal_ul_quran_al_bushra\" rel=\"noopener\">اشرف علی تھانوی، جمال القرآن (مکتبۃ البشریٰ، کراچی)، ص ۲۸</a>",
+  "URJQ32": "<a href=\"https://archive.org/details/jamal_ul_quran_al_bushra\" rel=\"noopener\">اشرف علی تھانوی، جمال القرآن (مکتبۃ البشریٰ، کراچی)، ص ۳۲ اور ۳۳</a>",
+  "URFT9": "<a href=\"https://www.dawateislami.net/bookslibrary/ur/faizan-e-tajveed/page-9\" rel=\"noopener\">المدینۃ العلمیہ، فیضانِ تجوید، اصطلاحات</a>",
+  "URFT30": "<a href=\"https://www.dawateislami.net/bookslibrary/ur/faizan-e-tajveed/page-30\" rel=\"noopener\">المدینۃ العلمیہ، فیضانِ تجوید، سبق ۱۹، مدِ اصلی کی مقدار</a>",
+  "URFT31": "<a href=\"https://www.dawateislami.net/bookslibrary/ur/faizan-e-tajveed/page-31\" rel=\"noopener\">المدینۃ العلمیہ، فیضانِ تجوید، سبق ۱۹، مدِ متصل اور منفصل کی مقدار</a>",
+  "URFT39": "<a href=\"https://www.dawateislami.net/bookslibrary/ur/faizan-e-tajveed/page-39\" rel=\"noopener\">المدینۃ العلمیہ، فیضانِ تجوید، سبق ۲۶، قرآنی رموزِ اوقاف</a>",
+  "URMUH": "<a href=\"https://forum.mohaddis.com/threads/12999/\" rel=\"noopener\">محدث فورم، رموز اوقاف</a>؛ <a href=\"https://www.dawateislami.net/bookslibrary/ur/faizan-e-tajveed/page-39\" rel=\"noopener\">فیضانِ تجوید، سبق ۲۶</a>",
+  "URMM": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters، آج کے مصحفوں میں فرق (۲۰۲۴، انگریزی)</a>",
+  "URALPH": "<a href=\"https://en.wikipedia.org/wiki/Urdu_alphabet\" rel=\"noopener\">ویکیپیڈیا (انگریزی)، اردو حروفِ تہجی، حروف کی آوازوں کا جدول</a>"
+ },
  "count": {
   "one": "{n} حرکت",
   "other": "{n} حرکات"

@@ -2,7 +2,7 @@
  "name": "اردو",
  "dir": "rtl",
  "locale": "ur_PK",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "قاعدوں کی فہرست",
   "Every rule, with its line.": "ہر قاعدہ، اپنے شعر کے ساتھ۔",
