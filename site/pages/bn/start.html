@@ -1,0 +1,108 @@
+<!-- title: শুরু করুন -->
+<section style="padding-bottom: 8px">
+  <p class="label">শুরু করুন</p>
+  <h1>ইনস্টল করুন, কল করুন, ফল পড়ুন।</h1>
+  <p class="lede">ঢোকার পথ দুটি: কুরআনের পাঠসহ পুরো প্যাকেজ, আর পাঠ ছাড়া একটি কোর, যাঁরা নিজেদের পাঠ দেবেন তাঁদের জন্য।</p>
+</section>
+
+<section id="install">
+  <h2>ইনস্টল ও ইমপোর্ট</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>দুটি বিল্ডই ESM ও CJS দুইভাবে আসে, সঙ্গে পুরো টাইপ ডিক্লারেশন। কোনো রানটাইম ডিপেনডেন্সি নেই।</p>
+</section>
+
+<section id="verse">
+  <h2>একটি আয়াতের অ্যানোটেশন</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>প্রতিটি অ্যানোটেশনের গঠন এমন:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>রেঞ্জগুলো কোডপয়েন্টের ইনডেক্স, UTF-16 ইউনিটের নয়। স্লাইস করার আগে পাঠটি <code>[...text]</code> দিয়ে, বা কোডপয়েন্ট বোঝে এমন কোনো উপায়ে ভেঙে নিন।</p>
+</section>
+
+<section id="whole-verse">
+  <h2>পুরো একটি আয়াত দেখতে কেমন</h2>
+  <p>ফলে থাকে একটি স্ট্রিং আর স্প্যানের একটি সমতল তালিকা, হরফ ধরে ধরে আউটপুট নয়। সূরা ৩৬ (ইয়াসীন), আয়াত ৫২ এর জন্য:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>আয়াতটিতে ১০৮টি কোডপয়েন্ট, আর কলটি ২৬টি অ্যানোটেশন ফেরত দেয়। তার কয়েকটি, প্রতিটি রেঞ্জ যে অংশটি কেটে আনে সেটিসহ:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>নিয়ম</th><th>রেঞ্জ</th><th>স্প্যানের পাঠ</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">তিনটি বিষয় খেয়াল করুন। স্প্যানে হরফের সঙ্গে তার হরকতের চিহ্নও থাকে, আর যে নিয়মে পরের হরফ জড়িত (ইকলাব, ইদগাম) সেখানে স্প্যানে দুটিই থাকে। স্প্যানগুলো একটি আরেকটির উপর পড়তে পারে: ٱلرَّحْمَٰنُ শব্দের তাশদীদওয়ালা রা একসঙ্গে তিনটি অ্যানোটেশনে আছে, আল-এর লামের ইদগাম, পোর রা, আর রা-এর লুকানো কাঁপন। আর যে হরফে কোনো অ্যানোটেশন নেই, তা সাধারণভাবে স্পষ্ট পড়া হয়। ইঞ্জিন স্প্যান দেয় শুধু সেখানে, যেখানে কোনো নিয়ম খাটে।</p>
+</section>
+
+<section id="per-letter">
+  <h2>একটি হরফ ধরে দেখা</h2>
+  <p>একটি হরফে কোন কোন নিয়ম খাটে জানতে হলে অবস্থান ধরে স্প্যানগুলো ফিল্টার করুন। <code>annotationsAt</code> ঠিক এই কাজটিই করে:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>রেঞ্জ কাটুন <code>[...text].slice(start, end)</code> দিয়ে, কখনও <code>text.slice()</code> দিয়ে নয়। রেঞ্জগুলো কোডপয়েন্টের ইনডেক্স, আর basic plane এর বাইরের অক্ষর আছে এমন পাঠ UTF-16 ধরে কাটলে নষ্ট হয়ে যায়।</p>
+</section>
+
+<section id="modes">
+  <h2>কীভাবে পড়া হচ্ছে</h2>
+  <p>কিছু নিয়ম আসে শুধু থামলে, আর কিছু নিয়ম থামলে চলে যায়। তাই ইঞ্জিন এটি নিজে ধরে নেয় না, অপশন হিসেবে নেয়:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>ডিফল্ট মোড হলো পরের পাঠের সঙ্গে মিলিয়ে পড়া। প্রতিটি মোড ঠিক কী করে, তা <a href="/bn/waqf">ওয়াকফের মডেলে</a> লেখা আছে।</p>
+</section>
+
+<section id="core">
+  <h2>পাঠ ছাড়া কোর</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> একই মোডের অপশন নেয়, সঙ্গে <code>saktAfterWord</code>, অর্থাৎ বর্ণনায় আসা সাকতার জায়গাগুলো। <code>annotateVerse</code> রিওয়ায়াতের ডেটা থেকে এগুলো নিজেই প্রয়োগ করে।</p>
+</section>
+
+<section id="contract">
+  <h2>ইনপুটের শর্ত</h2>
+  <ul>
+    <li>ইনপুট হবে হরকতসহ উসমানী আরবি, Tanzil Uthmani এনকোডিংয়ে। প্যাকেজের সঙ্গের পাঠটি ঠিক সেটিই, কোনো বদল ছাড়া।</li>
+    <li>যুক্ত চিহ্নগুলোর ক্রম যেমন আছে তেমনই থাকে। ইনপুটে NFC নরমালাইজেশন চালাবেন না। তাতে চিহ্নের ক্রম বদলে যায়, আর টোকেনাইজার যেসব তফাতের উপর নির্ভর করে তা হারিয়ে যায়।</li>
+    <li>অজানা কোডপয়েন্ট, মূল হরফ ছাড়া চিহ্ন, আর খালি ইনপুটে <code>TokenizeError</code> আসে। ইচ্ছা করেই ভুলটি এভাবে সামনে আনা হয়: এটি কুরআন, ইঞ্জিন এখানে চুপচাপ আন্দাজ করে না।</li>
+    <li>কোনো জায়গায় সূত্রগুলো দুটি গ্রহণযোগ্য পড়া বর্ণনা করলে, ইঞ্জিন চুপচাপ একটি বেছে নেয় না। অ্যানোটেশনটি <code>confidence: "flagged"</code> সহ দেয়।</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>অ্যানোটেশনের বাইরে</h2>
+  <p>প্যাকেজটি তার ভেতরের অংশগুলোও এক্সপোর্ট করে: <code>tokenize</code> (হরফের মডেল: হরফ, শব্দ, হামযার বাহক, হরকত), <code>RULE_META</code> (নিয়মের পুরো টেবিল, নাম, সূত্র ও কারণের দুই ভাষার টেমপ্লেটসহ), <code>describeLetter</code> ও <code>LETTER_PROFILES</code> (প্রতিটি হরফের মাখরাজ ও সিফাত, আল-জাযারিয়্যাহর লাইনের সূত্রসহ), <code>getWaqfMarks</code> (হাফসের মুসহাফে ছাপা থামার চিহ্ন, ডেটা হিসেবে), আর <code>HAFS_SHATIBIYYAH</code> (রিওয়ায়াতের প্যারামিটার সেট, বর্ণনায় আসা চারটি সাকতার জায়গাসহ)। সবকিছু একসঙ্গে আছে <a href="/bn/api">API রেফারেন্সে</a>।</p>
+</section>
