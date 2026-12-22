@@ -76,8 +76,8 @@
   "ar": "<a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">ابن الجزري، التمهيد في علم التجويد، ص ١٥٩</a>؛ <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ١٢٥</a>"
  },
  "H20": {
-  "en": "Embong, Mohd Yasin and Azmi, Synesis 15(1), 2023",
-  "ar": "Embong وآخرون، مجلة Synesis، ٢٠٢٣"
+  "en": "<a href=\"https://seer.ucp.br/seer/index.php/synesis/article/download/2407/3398/9895\" rel=\"noopener\">Embong, Mohd Yasin and Azmi, Synesis 15(1), 2023</a>",
+  "ar": "<a href=\"https://seer.ucp.br/seer/index.php/synesis/article/download/2407/3398/9895\" rel=\"noopener\">Embong وآخرون، مجلة Synesis، ٢٠٢٣</a>"
  },
  "H21": {
   "en": "<a href=\"https://so03.tci-thaijo.org/index.php/liberalarts/index\" rel=\"noopener\">Kraisame and Samoh, Journal of Liberal Arts (Thammasat) 22(2), 2022</a>",
@@ -682,5 +682,33 @@
  "H173": {
   "en": "<a href=\"https://shamela.ws/book/22869/451\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 499</a>",
   "ar": "<a href=\"https://shamela.ws/book/22869/451\" rel=\"noopener\">المرصفي، هداية القاري، ص ٤٩٩</a>"
+ },
+ "MUSHAF": {
+  "en": "Madinah mushaf (1440 AH), notes at the back: <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n613_w900.jpg\" rel=\"noopener\">page ز</a>, <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n614_w900.jpg\" rel=\"noopener\">page ح</a>, <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n615_w900.jpg\" rel=\"noopener\">page ط</a>",
+  "ar": "مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف: <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n613_w900.jpg\" rel=\"noopener\">ص ز</a>، <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n614_w900.jpg\" rel=\"noopener\">ص ح</a>، <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n615_w900.jpg\" rel=\"noopener\">ص ط</a>"
+ },
+ "BALBAN": {
+  "en": "Ibn Balban al-Dimashqi (d. 1083 AH), <i>Bughyat al-Mustafid</i>, chapter on the places of the letters: <a href=\"https://shamela.ws/book/17674\" rel=\"noopener\">Shamela 17674</a>",
+  "ar": "ابن بلبان الدمشقي (ت ١٠٨٣هـ)، بغية المستفيد في علم التجويد، باب مخارج الحروف وصفاتها: <a href=\"https://shamela.ws/book/17674\" rel=\"noopener\">الشاملة ١٧٦٧٤</a>"
+ },
+ "BINBAZ": {
+  "en": "Ibn Baz, <a href=\"https://binbaz.org.sa/fatwas/21214/ما-حكم-تجويد-القران-الكريم\" rel=\"noopener\">answer on the ruling of tajweed</a>",
+  "ar": "ابن باز، <a href=\"https://binbaz.org.sa/fatwas/21214/ما-حكم-تجويد-القران-الكريم\" rel=\"noopener\">ما حكم تجويد القرآن الكريم؟</a>"
+ },
+ "IFTA": {
+  "en": "Dar al-Ifta, Egypt, <a href=\"https://www.dar-alifta.org/ar/fatwaresearch/details/103/\" rel=\"noopener\">research fatwa on tajweed</a>, 25 March 2014",
+  "ar": "دار الإفتاء المصرية، <a href=\"https://www.dar-alifta.org/ar/fatwaresearch/details/103/\" rel=\"noopener\">حكم تجويد القرآن</a>، ٢٥ مارس ٢٠١٤"
+ },
+ "MAWSUAH": {
+  "en": "The Kuwaiti encyclopedia of fiqh, quoted at <a href=\"https://www.alukah.net/fatawa_counsels/0/153477/\" rel=\"noopener\">Alukah</a>",
+  "ar": "الموسوعة الفقهية الكويتية، نقلًا عن <a href=\"https://www.alukah.net/fatawa_counsels/0/153477/\" rel=\"noopener\">الألوكة</a>"
+ },
+ "UTHAYMEEN": {
+  "en": "Ibn Uthaymeen, al-Liqa al-Shahri, quoted at <a href=\"https://www.alukah.net/fatawa_counsels/0/153477/\" rel=\"noopener\">Alukah</a>",
+  "ar": "ابن عثيمين، اللقاء الشهري، نقلًا عن <a href=\"https://www.alukah.net/fatawa_counsels/0/153477/\" rel=\"noopener\">الألوكة</a>"
+ },
+ "TWOREWARDS": {
+  "en": "<a href=\"https://sunnah.com/bukhari:4937\" rel=\"noopener\">Sahih al-Bukhari 4937</a>, from Aishah",
+  "ar": "<a href=\"https://sunnah.com/bukhari:4937\" rel=\"noopener\">صحيح البخاري ٤٩٣٧</a>، عن عائشة رضي الله عنها"
  }
 }

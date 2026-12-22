@@ -47,6 +47,7 @@ export const PAGES: Page[] = [
   { id: "start", slug: "how-to-learn-tajweed", group: "practice", en: "How to start learning", ar: "كيف أتعلم التجويد" },
   { id: "obligatory", slug: "is-tajweed-obligatory", group: "practice", en: "Is tajweed obligatory?", ar: "حكم التجويد" },
   { id: "about", slug: "about", group: "about", en: "About this site", ar: "عن الموقع" },
+  { id: "404", slug: "404", group: "about", en: "Page not found", ar: "الصفحة غير موجودة" },
   { id: "privacy", slug: "privacy", group: "about", en: "Privacy", ar: "الخصوصية" },
 ];
 export const href = (lang: Lang, slug: string) => (lang === "en" ? "/" + slug : slug ? "/ar/" + slug : "/ar/");

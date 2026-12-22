@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { buildSync } from "esbuild";
 import { esc, parseRef, phrase, plain, translit, annsIn } from "./quran.mts";
-import { clip, RECITERS, saveClips } from "./clips.mts";
+import { clip, RECITERS, saveClips, publish, unchecked } from "./clips.mts";
 import { diagram, lengths } from "./diagrams.mts";
 import { GROUPS, PAGES, RULE_PAGE, href, type Lang, type Page } from "./pages.mts";
 import { TEXT } from "./text.mts";
@@ -96,7 +96,7 @@ function render(lang: Lang, doc: Doc): string {
       if (!rules.length && !("free" in o)) throw new Error(`example ${o.v} names no rule`);
       examples++;
       const k = `e${Object.keys(clips).length + 1}`, cl: Record<string, number[]> = {};
-      for (const rec of RECITERS) { const c = clip(rec.id, r); if (c) cl[rec.id] = c; }
+      for (const rec of RECITERS) { const c = clip(rec.id, r); if (c) { cl[rec.id] = c; publish(rec.id, r); } }
       if (!Object.keys(cl).length) throw new Error(`no recording for ${o.v} ${o.w ?? ""}`);
       clips[k] = [r.s, cl]; scripts.add("player");
       const full = r.w1 === 1 && r.w2 === parseRef(o.v!).w2;
@@ -155,7 +155,7 @@ function render(lang: Lang, doc: Doc): string {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(doc.meta.title!)}</title>
-<meta name="description" content="${esc(doc.meta.desc!)}">
+${id === "404" ? '<meta name="robots" content="noindex">\n' : ""}<meta name="description" content="${esc(doc.meta.desc!)}">
 ${PREVIEW ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${url}">
 ${hasOther ? `<link rel="alternate" hreflang="${lang}" href="${url}"><link rel="alternate" hreflang="${other}" href="${SITE + href(other, doc.page.slug)}"><link rel="alternate" hreflang="x-default" href="${SITE + href("en", doc.page.slug)}">` : ""}
 <meta property="og:type" content="${id === "home" ? "website" : "article"}"><meta property="og:site_name" content="ghunna"><meta property="og:title" content="${esc(doc.meta.title!)}"><meta property="og:description" content="${esc(doc.meta.desc!)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -187,6 +187,7 @@ for (const lang of ["en", "ar"] as Lang[]) for (const doc of docs[lang].values()
   const file = join(OUT, lang === "ar" ? "ar" : "", (doc.page.slug || "index") + ".html");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, render(lang, doc)); n++;
+  if (doc.page.id === "404") continue; // served with status 404; never listed
   const both = docs.en.has(doc.page.id) && docs.ar.has(doc.page.id);
   urls.push({ u: SITE + href(lang, doc.page.slug), alt: both ? (["en", "ar"] as Lang[]).map((l) => [l, SITE + href(l, doc.page.slug)]) : undefined });
 }
@@ -202,5 +203,7 @@ writeFileSync(join(OUT, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  R
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(({ u, alt }) => `<url><loc>${u}</loc>${(alt ?? []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${n} learning pages, ${examples} checked examples, ${saveClips()} clips${PREVIEW ? ", preview (noindex)" : ""}`);
+const open = unchecked();
+if (open) { console.log(`clips not yet checked by listening: ${open} (run tools/learn/check-clips.py)`); if (process.argv.includes("--strict") || process.argv.includes("--deploy")) process.exit(1); }
 if (missing.size) { console.log(`links to pages not written yet (${missing.size}):`, [...new Set([...missing].map((x) => x.split("-> ")[1]))].join(", ")); if (process.argv.includes("--strict")) process.exit(1); }
 if (todo.size) { console.log(`claims without a source yet (${todo.size}):`, [...todo].join("; ")); if (process.argv.includes("--strict")) process.exit(1); }

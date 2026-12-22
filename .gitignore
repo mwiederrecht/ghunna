@@ -3,3 +3,5 @@ dist/
 site/public/
 vendor/reference/
 paper/
+site/clips-to-check.json
+site/clip-results.json

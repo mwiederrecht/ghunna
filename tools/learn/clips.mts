@@ -5,6 +5,7 @@
  * site/learn/data/clips.json is refilled; without it the committed cache is used.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { getVerseText } from "../../src/index.js";
 import type { Ref } from "./quran.mts";
 
 export const RECITERS: Array<{ id: string; en: string; ar: string; host: string; style?: string; url: string }> = [
@@ -23,7 +24,6 @@ const files = new Map<string, any>();
 /** [from, to, ayah from, ayah to] in ms, or null when this reciter has no clean single reading of the phrase. */
 export function clip(rec: string, r: Ref): number[] | null {
   const k = `${rec}/${r.s}:${r.a}:${r.w1}-${r.w2}`;
-  used.add(k);
   if (DIR) {
     const f = `${DIR}/${rec}/${String(r.s).padStart(3, "0")}.json`;
     if (!files.has(f)) files.set(f, existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null);
@@ -33,8 +33,25 @@ export function clip(rec: string, r: Ref): number[] | null {
     if (v && segs.length === r.w2 - r.w1 + 1 && segs.every((x: number[], i: number) => x[0] === r.w1 + i))
       cache[k] = [segs[0][1], segs.at(-1)[2], v[1], v[2]];
   }
-  return cache[k] ?? null;
+  const c = cache[k] ?? null;
+  return c && CHECKS[k]?.ok === false && CHECKS[k].at === c[0] + "-" + c[1] ? null : c; // heard and found wrong: never offered
 }
+/**
+ * Every clip we publish is listened to by speech recognition (tools/learn/check-clips.py),
+ * and the verdict is kept here. A failed clip is not offered; an unchecked one stops a deploy.
+ */
+const CHECKFILE = "site/learn/data/clip-checks.json";
+const CHECKS: Record<string, { ok: boolean; at: string }> = existsSync(CHECKFILE) ? JSON.parse(readFileSync(CHECKFILE, "utf8")) : {};
+const listed = new Map<string, any>();
+/** the clip is really on a page: keep it, and list it for checking */
+export function publish(rec: string, r: Ref): void {
+  const k = `${rec}/${r.s}:${r.a}:${r.w1}-${r.w2}`, c = cache[k]; if (!c) return;
+  used.add(k);
+  if (CHECKS[k]?.at === c[0] + "-" + c[1]) return;
+  const x = RECITERS.find((y) => y.id === rec)!;
+  listed.set(k, { k, url: x.url.replace("{nnn}", String(r.s).padStart(3, "0")).replace("{n}", String(r.s)), t: c, w: [r.w1, r.w2], text: getVerseText(r.s, r.a).split(" ").slice(r.a === 1 && r.s !== 1 && r.s !== 9 ? 4 : 0) });
+}
+export function unchecked(): number { writeFileSync("site/clips-to-check.json", JSON.stringify([...listed.values()])); return listed.size; }
 export function saveClips(): number {
   const keep = Object.fromEntries([...used].sort().filter((k) => cache[k]).map((k) => [k, cache[k]!]));
   if (DIR) writeFileSync(CACHE, JSON.stringify(keep));
