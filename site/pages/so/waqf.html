@@ -1,0 +1,54 @@
+<!-- title: Qaabka waqfiga -->
+<section style="padding-bottom: 8px">
+  <p class="label">Qaabka waqfiga</p>
+  <h1>Istaaggu waa parameter.</h1>
+  <p class="lede">Dhowr xeer waxay jiraan oo keliya marka la istaago; dhowrna way baaba’aan marka la istaago. Sidaas darteed jadwal calaamadayn oo go’an waa inuu maleeyaa hal hab istaag oo uu gudaha ku dhisaa. Engine-kani beddelkeeda xaaladda akhriska wuxuu u qaataa gelin.</p>
+</section>
+
+<section id="why">
+  <h2>Sababta ay muhiim u tahay</h2>
+  <p>Ka fikir dhammaadka aayad. Haddii qaarigu sii socdo, shaqalka ugu dambeeya ee erayga dambe waa la dhahaa, qoraalkuna wuxuu ku qulqulaa aayadda xigta: idqaam ayaa ka samaysmi kara isku-xirka, xaraf mad ah oo eray dhammaadkiis ah oo ka horreeya hamso aayadda xigta ku jirtana wuxuu noqdaa munfasil. Haddii qaarigu istaago, xarafka ugu dambeeya shaqalkiisa ayuu luminayaa, xeerar kale ayaana isla booskaas ka soo baxa: mad caarid lis-sukuun oo saaran xarafka madka ah ee ka horreeya, mad liin oo saaran xaraf liin ah oo ka horreeya, qalqala kubraa oo saaran xaraf qalqala ah oo dhammaadka ah, madka beddelka (ciwad) ee tanwiinta fatxada, iyo ikhtiyaarrada istaagga ee la soo gudbiyay, rawm iyo ishmaam, oo saaran shaqalka lumay. Hal qoraal, laba calaamadayn oo sax ah oo kala duwan. Qalab kasta oo hal jawaab soo celiya isagoo aan ku weydiin, adiga ayuu kuu doortay, si aamusnaan ah.</p>
+</section>
+
+<section id="modes">
+  <h2>Mode-yada</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>option</th><th>macne</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>kan caadiga ah; qoraalku wuxuu ku qulqulaa waxa ku xiga, dhammaadkiisana laguma istaago</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>waqfi dhammaadka qoraalka: xeerarka istaaggu waxay ka shaqeeyaan erayga ugu dambeeya</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>isku-darka labada socodsiin; calaamadaynta hal mode u gaar ah waxay sidataa <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>istaag erayga n ka dib oo ka sii wad erayga n+1: xeerarka istaagga erayga n, xeerarka sii wadidda erayga xiga</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>bilowga qoraalka ula dhaqan bilow hadal: hamsatul wasl waxaa lagu dhahaa shaqalka bilowga ee la soo saaray, laba-laabidda ka timid idqaamka labada aayadoodna waa la tuuraa</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Waxa isbeddela marka la istaago</h2>
+  <ul>
+    <li><b>mad caarid lis-sukuun</b>: xaraf mad ah oo ka horreeya xarafka ugu dambeeya ee eray lagu istaagay; laba, afar ama lix xarako marka la istaago.</li>
+    <li><b>mad liin</b>: woow ama ya’ reeban oo fatxa ka dambeeya kana horreeya sukuunka istaagga; isla saddexda dherer.</li>
+    <li><b>qalqala kubraa</b>: xaraf qalqala ah oo hadalka ku dhammaado.</li>
+    <li><b>mad ciwad</b>: tanwiinta fatxada oo lagu beddelo alif laba xarako ah.</li>
+    <li><b>rawm iyo ishmaam</b>: ikhtiyaarrada akhriska ee la soo gudbiyay ee dumma ama kasra lumay, waxaana loo soo saaraa ikhtiyaar, ee waajib looma soo saaro.</li>
+    <li><b>ta’da furan</b>: halka ta’da dheddigga lagu qoray qaab furan rasmka, istaaggu wuxuu hayaa codka ta’da; engine-ku wuu xusaa marka la istaago.</li>
+    <li>dhinaca kalena, idqaamka isku-xirka, munfasilka gala aayadda xigta, iyo xeerarka la midka ah ee xuduudaha ka gudba waxay jiraan oo keliya sii socoshada.</li>
+  </ul>
+  <p>Meesha laba sababood oo mad ah ay ku tartamaan marka la istaago (tusaale ahaan caarid iyo mutasil jira), waxaa khuseeya mudnaanta aqwaa al-maddayn: sababta xoogga badan ayaa xukunta.</p>
+</section>
+
+<section id="marks">
+  <h2>Calaamadaha istaagga ee daabacan</h2>
+  <p>Calaamadaha istaagga ee musxafku waa hagid loo daabacay akhristaha: halka istaaggu lagama maarmaan yahay, la door bido, la oggol yahay ama aan la jeclayn, iyo halka hakad aan neefsasho lahayn la soo gudbiyay. Higgaadda lagama soo saari karo, xeerarna looma tiriyo; maktabaddu waxay u sidaa xog ahaan, aayad kasta, iyadoo la adeegsanayo <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>calaamad</th><th>nooc</th><th>macne</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>istaaggu waa lagama maarmaan</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>istaagga ayaa la door bidaa (qilaa)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>istaaggu waa la oggol yahay (jiim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>sii socoshada ayaa la door bidaa (silaa)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>ha istaagin (laa)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>ku istaag labada midkood, ee labadaba ha ku istaagin</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>hakad aan neefsasho lahayn, meelaha la soo gudbiyay</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>calaamadda sujuudda</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Afarta meelood ee saktiga ee Xafs dariiqa ash-Shaadibiyya waa xog riwaayadeed (<code>HAFS_SAKT_SITES</code>); saktigu wuxuu xannibaa idqaamka ka gudbi lahaa, waxaana meelaha si toos ah u dabaqda <code>annotateVerse</code>.</p>
+</section>

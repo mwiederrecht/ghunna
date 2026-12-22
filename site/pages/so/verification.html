@@ -1,0 +1,64 @@
+<!-- title: Hubinta: habka iyo natiijooyinka -->
+<section style="padding-bottom: 8px">
+  <p class="label">Hubinta</p>
+  <h1>Habka iyo natiijooyinka.</h1>
+  <p class="lede">Engine wax soo saara wuxuu u khaldami karaa siyaabo aan jadwal raadin u khaldami karin. Boggani wuxuu si sax ah u sharxayaa sida natiijada engine-ka loo hubiyay, waxa lagu barbar dhigay, iyo waxa ka soo baxay.</p>
+</section>
+
+<section id="problem">
+  <h2>Dhibaatada hubinta</h2>
+  <p>Maktabaddu calaamadaynteeda waxay ka soo saartaa xarfaha iyo calaamadaha qoraalka. Su’aasha ay tahay in isticmaale kasta is weydiiyo waa in soo-saaridyadaasi waafaqsan yihiin dhaqanka la dhaxlay ee calaamadaynta tajwiidka: musxafyada midabka leh ee la eegay oo lagu daabacay kormeer cilmiyeed. Jawaabta su’aashaasi waxay u baahan tahay diiwaan madax bannaan oo muujinaya waxa dhaqanku calaamadeeyo, hab labada diiwaan span span loogu beego, iyo nidaam adag oo loogu talagalay meelaha ay ku kala duwan yihiin.</p>
+  <p>Hal mabda’ ayaa hawsha oo dhan xukuma. Encoding-ka qoraalka Cuthmaaniga wuxuu sidaa tilmaamo dhawaaq oo daabacan: miimka yar ee la saaro meelaha iqlaabka, calaamadda maddada ee la saaro madadka la dheereeyo, iyo xarfaha yaryar ee aan shaqalka lahayn. Engine-ka waa laga mamnuucay inuu akhriyo. Waa calaamado natiijo, engine akhriya calaamadaha natiijaduna waxba ma soo saaro; wuu guuriyaa. Tilmaamaha waxaa loo hayaa dhinaca tijaabada ee barbardhigga, halkaas oo ay ka mid yihiin waxa dhaqanku sheego inay natiijadu noqoto. Kala soocan ayaa barbardhigga macne u yeela labada jiho.</p>
+</section>
+
+<section id="materials">
+  <h2>Agabka barbardhigga</h2>
+  <h3>Dataset 1: cpfair/quran-tajweed</h3>
+  <p>Tixraaca ugu weyn ee mashiinku akhriyi karo waa <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), jadwal span-yo tajwiid ah oo Quraanka oo dhan ah oo sheegaya inuu ka soo jeedo musxafka tajwiidka midabka leh ee Dar al-Maarifah. Wuxuu daboolaa qoysaska nuunka reeban iyo miimka reeban, ghunnada, qalqalada, xeerarka laamka, hamsatul wasl, aamusnaanta, iyo kala-saarid mad. Tirsiyada span-yadiisu waxay ku xiran yihiin snapshot 2017 ah oo qoraalka Tanzil ah; snapshot-ka hadda ee Tanzil ee maktabaddu sidato wax yar ayuu ka duwan yahay, markaa lakab cad oo aayad kasta tirsiyada isku beega ayaa labada isku xira. Isku-beegid la’aan kasta oo haray waxay u soo bixi lahayd farqiyo been ah, midna ma jiro.</p>
+  <h3>Dataset 2: daabacaadda tajwiidka ee Quran.com</h3>
+  <p>Dataset-ka labaad waa qoraalka tajwiidka ee Quran.com v4 (habka calaamadaynta ee KFGQPC oo markup inline ah). Meelaha qaar wuu ka faahfaahsan yar yahay: madadka mutasilka iyo munfasilka wuxuu ku daraa hal nooc oo dherer waajib ah, markaa murannada qaar dhexdhexaad ayuu ka yahay; meesha uu ka hadlo, markhaatigiisa meel kasta waa lagu diiwaangeliyay. Meel kasta oo farqi ka jiro waa lagala tashaday, aayadaha lagu muransan yahayna waxay ku jiraan workspace-ka hubinta ee gaarka ah.</p>
+  <h3>Isha ugu dambaysa: bogga daabacan</h3>
+  <p>Labada dataset waxay sheegtaan inay ka soo jeedaan hababka musxafka daabacan. Meesha ay ku khilaafaan engine-ka, ama iyagu isku khilaafaan, waxaa lala tashaday musxafka tajwiidka ee daabacan ee Dar al-Maarifah laftiisa: musxafku scan ahaan ayuu ku yaal archive.org, meelaha lagu muransan yahayna si toos ah ayaa loogu eegay sawirrada bogagga, goyn sawirro ahna waxaa lagu kaydiyay workspace-ka hubinta. Tani waa muhiim waayo dataset-ku laftiisu waa dhijitaalayn, khaladaad dhijitaalayn leh; bogga daabacan ayaa ah waxa labada dataset sheegtaan inay koodheeyeen.</p>
+  <h3>Suugaanta cilmiga</h3>
+  <p>Saddexdaas oo dhan waxaa ka sarreeya suugaanta tajwiidka ee la daabacay: labada gabay ee isha ah, sharraxaadahooda, iyo tixraacyada casriga ah ee caadiga ah (al-Miizaan fii Axkaam Tajwiid al-Qur’aan, Hidaayat al-Qaari, Ghaayat al-Muriid, Sharx Dayyibat an-Nashr, iyo suugaanta fatwada iyo waxbaridda). Koox kasta oo farqi ah laba jeer ayaa lagu baaray, 2026-07-11 iyo mar kale oo madax bannaan 2026-07-12. Engine-ku buugaagta ayuu raacaa; meesha dataset iyo buugaagtu ku kala duwan yihiin, buugaagta ayaa guulaysata.</p>
+</section>
+
+<section id="procedure">
+  <h2>Nidaamka</h2>
+  <p>Diff harness ayaa engine-ka ku dul socodsiiya dhammaan 6,236 aayadood, natiijadiisana span span ayuu ugu beegaa dataset-ka tixraaca, labada xaaladood ee akhriska: habka sii socoshada, iyo habka istaagga oo ku salaysan sida oracle-ku laftiisu istaagga u qaatay. Ka hor inta aan wax loo tirin farqi, harness-ku wuu kala saaraa oo dhinac dhigaa kala duwanaanshaha nidaamsan ee baaxadda, oo aan ahayn muran xeer:</p>
+  <ul>
+    <li><b>Basmalada hore.</b> Dataset-ka tixraacu ma calaamadeeyo sadarka basmalada ee furitaanka suuradaha; engine-ku wuu calaamadeeyaa. Span-yadaas barbardhigga waa laga saaray, ee looma tirin guulo.</li>
+    <li><b>Istaagga loo qaatay xuduudda aayadda.</b> Span-yo u jira oo keliya in labada dhinac ay male kala duwan ka qabaan waxa dhaca isku-xirka aayadda waxaa loo kala saaray wax ka dhashay xuduudda, waxaana lagu barbar dhigay xaalad kasta gaarkeeda.</li>
+    <li><b>Baaxadda madka dabiiciga ah.</b> Tixraacu madka caadiga ah ee laba xarako wuxuu ku calaamadeeyaa xaalado xaddidan oo keliya (alifka yar, silada); engine-ku wuxuu calaamadeeyaa mad dabiici kasta. Farqiyada baaxadda ee noocan ah khilaaf xeer ma aha.</li>
+    <li><b>Baaxadda fawaatixda.</b> Aayadaha xarfaha furitaanka waxaa ku jira xeerar khuseeya magacyada xarfaha ee aan khusayn xarfaha qoran; hababka calaamadaynta qaab-dhismeed ahaan ayay halkaas ku kala duwan yihiin (eeg kooxda R-007 ee <a href="/so/residue">haraaga</a>).</li>
+  </ul>
+  <p>Waxa ka hara kala-saaridan waa farqiga dhabta ah: meelaha engine-ka iyo tixraacu ay isla xarfaha, isla xaaladihii la qaatay, ka sheegaan xeerar kala duwan. Meel kasta oo caynkaas ah gaarkeed ayaa loo baaray.</p>
+</section>
+
+<section id="results">
+  <h2>Natiijooyinka</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>habka sii socoshada</th><th>habka istaagga</th></tr>
+    <tr><td>waafaqsanaanta qaybaha la isku beegay</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>meelaha farqiga, Quraanka oo dhan</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>meelaha la sharxay oo la diiwaangeliyay</td><td class="mono">108 of 108</td><td class="mono">108 of 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">108-da meelood waxay galaan lix kooxood, oo dhammaantood ku taxan <a href="/so/residue">haraaga</a>. Natiijada, si cad: lixda kooxoodba suugaanta la daabacay, iyo meesha uu ka hadlo bogga daabacan, waxay taageeraan soo-saaridda engine-ka, ee ma taageeraan calaamadaynta dataset-yada. Kooxna uma baahan in engine-ka loo beddelo si uu xogta u waafaqo; hal farqi oo hore (2:72) wuxuu noqday cillad ku jirta qaabka xarafka ee engine-ka laftiisa, sidaas ayaana loo diiwaangeliyay.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Asalka badankeeda</h2>
+  <p>Sagaashan ka mid ah 108-da meelood waxay ku soo ururaan hal cillad oo ku jirta dataset-ka tixraaca, cilladdaasina lama malayn; waxay ka muuqataa isha la daabacay ee dataset-ka laftiisa. cpfair wuxuu la yimaadaa geedaha go’aanka ee kala-saarihiisu bartay. Geedaha madku marka hore waxay ku laantaan <code>0_has_maddah</code>, calaamadda maddada ee daabacan, ka dibna mutasilka iyo munfasilka waxay ku kala saaraan qaabka qoran ee hamsada: hamso alif saaran waxay u gudubtaa munfasil, hamso keligeed taagan ama saaran woow, ya’ ama jirridna waxay u gudubtaa mutasil.</p>
+  <p>Laba gunaanad ayaa ka dhasha. Kow, dataset-ku wuxuu furfuraa tilmaamo calaamadayn oo daabacan, ee xeerar ma soo saaro; laantiisa ugu horraysa waa calaamadda natiijada ee daabacan lafteeda. Laba, shuruudda kursiga hamsadu xeerka ma aha. Xeerku wuxuu ku xiran yahay in xarafka madka iyo hamsadu ay ka tirsan yihiin hal eray ama laba, xuduudda erayga ee هَٰٓؤُلَآءِ iyo يَٰٓـَٔادَمُ (qurubyada yeerista iyo tilmaanta, oo isku qoran) dhinac ayay tilmaamaysaa halka kursiga hamsadu uu tilmaamayo dhinaca kale. Isla meelahaas ayuu dataset-ku si khaldan ugu kala saaraa hal jiho, تَبُوٓأَ, تَنُوٓأُ iyo ٱلسُّوٓأَىٰ, oo ah erayo keli ah oo hamsadoodu alif saaran tahayna, jihada lidka ah ayuu ugu khaldamaa. Isla shuruudda soo saarta natiijooyinkiisa saxda ah ayaa soo saarta sagaashanka khalad oo dhan. Doodda oo buuxda, oo ay la jirto suugaanta qaybta munfasil xukmi, waxay ku jirtaa <a href="/so/residue#r-003">kooxda haraaga R-003</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Nooca buluugga ah ee dataset-yadu aysan weligood sidin</h2>
+  <p>Baaridda bogagga daabacan waxay soo saartay hal ogaansho oo dhowr kooxood hal mar si cusub u sharxaya. Daabacaadda Dar al-Maarifah waxay tafkhiimka u isticmaashaa nooc midab, buluug: laamka magaca Allaah meelaha tafkhiimka, xarfaha isticlaaga, iyo idbaaqa la hayo ee ta’da culus ee qayb ahaan milantay ee بَسَطتَ iyo qoyskiisa. Labada dataset midna noocan ma sido. Ka tagiddaas keliya ayaa hal mar sharxaysa calaamadaynta maqan ee laamka magaca Allaah ee dataset-yada, meelaha maqan ee idqaamka naaqiska ah, iyo sida aan isu dheellitirnayn ee ay ula dhaqmaan ٱللَّهُمَّ. Engine-ku qoyska oo dhan ayuu soo saaraa; inta aan ognahay maktabaddani waa fulinta dhijitaalka ah ee ugu horraysa ee xeerarka tafkhiimka iyo tarqiiqa, waxaana si toos ah meelo laga hubiyay nooca buluugga ah ee daabacaadda.</p>
+</section>
+
+<section id="limits">
+  <h2>Waxa hubintani caddaynayso iyo waxa aysan caddaynayn</h2>
+  <p>Waxay caddaynaysaa in Quraanka oo dhan, labada xaaladood ee akhriska, soo-saaridyada engine-ku ay la jaan qaadaan dhaqanka calaamadaynta ee la dhaxlay meel kasta oo labadu ka hadlaan isla su’aal, marka laga reebo 108 meelood; iyo in meelahaas mawqifka engine-ku yahay kan ay suugaanta la daabacay iyo bogga daabacan taageeraan. Ma caddaynayso saxnaan su’aalo aan agabka barbardhiggu midna ka hadlin, mana beddesho talaqqiga: gudbinta afka ah ee akhriska ee laga qaato macallin aqoon leh ayaa weli ah awoodda keliya ee akhriska. Maktabaddu xeerarka ayay diiwaangelisaa; akhris ma shahaadayso.</p>
+  <p>Su’aalaha farsamo iyo cilmiyeed ee weli furan waxay, iyagoo leh diff signature-ka laga filayo, ku diiwaangashan yihiin <a href="/so/assumptions">bogga waxa loo qaatay</a>.</p>
+</section>

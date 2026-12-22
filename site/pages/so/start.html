@@ -1,0 +1,108 @@
+<!-- title: Bilowga -->
+<section style="padding-bottom: 8px">
+  <p class="label">Bilowga</p>
+  <h1>Rakib, u yeer, natiijada akhri.</h1>
+  <p class="lede">Laba meelood oo laga galo: xirmada buuxda oo qoraalka Quraanku la socdo, iyo core aan qoraal lahayn oo loogu talagalay kuwa qoraalkooda keensada.</p>
+</section>
+
+<section id="install">
+  <h2>Rakibid iyo import</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Labada build waxay ku yimaadaan ESM iyo CJS, iyagoo leh type declarations buuxa. Dependency runtime ah ma jiro.</p>
+</section>
+
+<section id="verse">
+  <h2>Calaamadaynta aayad</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Calaamadayn kastaa waxay leedahay qaabkan:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Range-yadu waa tirsiga codepoint-yada, ee ma aha unug-yada UTF-16. Qoraalka ku dhex mar <code>[...text]</code> ama hab la mid ah oo codepoint-yada garanaya ka hor intaadan goyn.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Sida aayad dhammaystiran u eg tahay</h2>
+  <p>Natiijadu waa hal string iyo liis fidsan oo span-yo ah, ee ma aha natiijo xaraf xaraf ah. Suuradda 36 (Yaa-Siin), aayadda 52:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Aayaddu waa 108 codepoint; call-ku wuxuu soo celiyaa 26 calaamadayn. Waa kuwan qaar, oo leh qoraalka range kastaa goynayo:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>xeer</th><th>range</th><th>qoraalka span-ka</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Saddex arrimood. Span wuxuu daboolaa xarafka iyo calaamadihiisa, marka xeerku khuseeyo xaraf ku xigana (iqlaab, idqaam) span-ku labadaba wuu daboolaa. Span-yadu si xor ah ayay isu dul fuulaan: ra’da laba-laaban ee ٱلرَّحْمَٰنُ waxay ku jirtaa saddex calaamadayn isku mar, idqaamka “al-”, ra’da culus, iyo gariirka la qariyo. Xarfaha aan calaamadayn lahaynna waa cad yihiin oo keliya; engine-ku wuxuu span soo saaraa oo keliya halka xeer khuseeyo.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Aragtida xaraf xaraf</h2>
+  <p>Si aad u weydiiso waxa hal xaraf khuseeya, span-yada ku shaandhee booska. <code>annotationsAt</code> sidaas ayay samaysaa:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Range-yada ku goy <code>[...text].slice(start, end)</code>, marnabana ha isticmaalin <code>text.slice()</code>: range-yadu waa tirsiga codepoint-yada, goynta UTF-16-na waxay kharribtaa qoraal kasta oo ay ku jiraan xarfo ka baxsan basic plane.</p>
+</section>
+
+<section id="modes">
+  <h2>Xaaladda akhriska</h2>
+  <p>Dhowr xeer waxay jiraan oo keliya marka la istaago, dhowrna way baaba’aan marka la istaago. Sidaas darteed engine-ku xaaladda akhriska wuxuu u qaataa options, ee ma malaynayo:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Mode-ka caadiga ah waa sii socoshada qoraalka xiga. Macnaha mode kasta wuxuu ku qeexan yahay <a href="/so/waqf">qaabka waqfiga</a>.</p>
+</section>
+
+<section id="core">
+  <h2>Core-ka aan qoraalka lahayn</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> waxay aqbashaa isla mode options-ka iyo <code>saktAfterWord</code>, meelaha saktiga ee la soo gudbiyay ee <code>annotateVerse</code> si toos ah ugu dabaqdo xogta riwaayadda.</p>
+</section>
+
+<section id="contract">
+  <h2>Heshiiska gelinta</h2>
+  <ul>
+    <li>Gelintu waa Carabi Cuthmaani ah oo shaqallo leh, encoding-ka Tanzil Uthmani. Qoraalka la socda waa isla kaas, oo aan waxba laga beddelin.</li>
+    <li>Isku xigga combining marks waa la ilaaliyaa. Gelinta ha ku samayn NFC normalization; normalization-ku calaamadaha ayuu kala wareejiyaa, wuxuuna baabi’iyaa farqiyo tokenizer-ku ku tiirsan yahay.</li>
+    <li>Codepoint-yo aan la aqoon, calaamado aan xaraf saldhig ah lahayn, iyo gelin madhan waxay tuuraan <code>TokenizeError</code>. Fashilku si ula kac ah ayuu u cad yahay: kani waa Quraanka, engine-kuna si aamusnaan ah wax uma maleeyo.</li>
+    <li>Meesha ilaha ay ka soo gudbiyeen laba akhris oo la oggol yahay, calaamadaynta waxaa lagu soo saaraa <code>confidence: "flagged"</code> halkii si aamusnaan ah loo dooran lahaa.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Wax ka badan calaamadayn</h2>
+  <p>Xirmadu waxay kaloo dhoofisaa qaybaha dhismaha: <code>tokenize</code> (qaabka xarafka: xarfo, erayo, kuraas, shaqallo), <code>RULE_META</code> (jadwalka xeerarka oo buuxa, magacyo, tixraacyo iyo labada template ee soo-saaridda), <code>describeLetter</code> iyo <code>LETTER_PROFILES</code> (meesha uu ka soo baxo iyo sifooyinka xaraf kasta, oo lagu tixraacay baydadka al-Jazariyyah), <code>getWaqfMarks</code> (calaamadaha istaagga ee ku daabacan musxafka Xafs oo xog ahaan ah), iyo <code>HAFS_SHATIBIYYAH</code> (parameter-yada riwaayadda, oo ay ku jiraan afarta meelood ee saktiga ee la soo gudbiyay). Interface-ka oo dhan wuxuu ku yaal <a href="/so/api">tixraaca API-ga</a>.</p>
+</section>

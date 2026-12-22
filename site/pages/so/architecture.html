@@ -1,0 +1,54 @@
+<!-- title: Qaab-dhismeedka -->
+<section style="padding-bottom: 8px">
+  <p class="label">Qaab-dhismeedka</p>
+  <h1>Sida engine-ka loo dhisay.</h1>
+  <p class="lede">Ilaa 2,100 sadar oo TypeScript ah oo saddex lakab ah: qaab xaraf, turjumaan xeer, iyo xog xeerar oo declarative ah oo tixraacyo leh. Dependency runtime ah ma jiro.</p>
+</section>
+
+<section id="principles">
+  <h2>Mabaadi’da naqshadda</h2>
+  <ul>
+    <li><b>Ka soo saar xarfaha iyo calaamadaha oo keliya.</b> Tilmaamaha dhawaaqa ee ku daabacan encoding-ka Cuthmaaniga (miimka yar, maddada, xarfaha yaryar ee aan shaqalka lahayn oo natiijo tilmaamaya) engine-ku weligiis ma akhriyo. Waxaa loo hayaa hubinta.</li>
+    <li><b>Xeerarku waa xog, engine-kuna waa turjumaan.</b> Magacyada, tixraaca iyo template-yada soo-saaridda ee xeer kasta waxay ku jiraan jadwal declarative ah (<code>RULE_META</code>); engine-ku wuxuu fuliyaa shuruudaha. Qeexidda loogu talagalay culimada (<code>docs/SPEC.md</code>) tijaabooyin ayaa engine-ka la waafajiya.</li>
+    <li><b>Waxa aan la soo saari karin waa xog, sidaasna waa loo calaamadeeyay.</b> Afarta meelood ee saktiga ee Xafs waa xog riwaayadeed; calaamadaha waqfiga ee daabacan waa xog musxaf; door-bididda istaagga ee macnaha ku dhisan waa ra’yi la soo gudbiyay. Midna higgaadda lagama soo saari karo, markaa maktabaddu waxay u sidaa xog cad halkii ay iska dhigi lahayd inay soo saarayso.</li>
+    <li><b>Si cad u fashil.</b> Codepoint-yo aan la aqoon, calaamado agoon ah iyo gelin madhan error ayay tuuraan. Meesha ilaha ay ka soo gudbiyeen laba akhris oo la oggol yahay, calaamadaynta waxaa lagu soo saaraa <code>confidence: "flagged"</code> halkii si aamusnaan ah mid loo dooran lahaa.</li>
+    <li><b>Riwaayaddu waa parameter.</b> Xafs ee dariiqa ash-Shaadibiyya waa parameter-yada caadiga ah, ee ma aha male adag oo koodhka ku dhisan. Qaab-dhismeedku wuxuu kala saaraa usuul (parameter-yada xeerarka) iyo farsh (akhrisyada eray gaar ah), si riwaayado kale loogu dari karo parameter ahaan.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Lakabka 1: qaabka xarafka</h2>
+  <p>Tokenizer-ku string-ga aayadda wuxuu u beddelaa erayo iyo xarfo, wuxuuna xalliyaa su’aalaha encoding-ka ee go’aamiya in xeer kasta oo dambe sax noqon karo:</p>
+  <ul>
+    <li>kuraasta hamsada: hamso ku qoran alif, woow, ya’, jirrid, ama alif kor saaran waa hal xaraf, hamsada, kursiguna xaraf gooni ah ma aha;</li>
+    <li>alifka yar ee kor saaran iyo xarfaha yaryar ee silada oo ah shaqallo mad oo xarafka ka horreeya leeyahay;</li>
+    <li>shaddadu waa laba-laabid, oo ay ku jirto laba-laabidda idqaamku ka abuuro xuduudaha erayada iyo aayadaha;</li>
+    <li>tanwiintu xeerarka dartood waa nuun reeban, oo ku jirta shaqalka ugu dambeeya;</li>
+    <li>isku xigga combining marks waxaa loo ilaaliyaa sida Tanzil u qoray, taas ayaana ah sababta aan gelinta loogu samayn NFC normalization.</li>
+  </ul>
+  <p>Hal cillad oo hubinta lagu helay ayaa lakabkan ku jirtay (hamso alif kor saaran oo loo akhriyay xaraf mad, <a href="/so/residue#r-006">R-006</a>); khaladaadka noocaas ah waxay ku dhuuntaan qaabka xarafka, ee xeerarka kuma dhuuntaan, sidaas darteed waa lakab gooni ah oo tijaabooyinkiisa leh.</p>
+</section>
+
+<section id="engine">
+  <h2>Lakabka 2: turjumaanka</h2>
+  <p>Engine-ku wuxuu dul maraa qoraalka la kala jaray wuxuuna qiimeeyaa shuruudaha qoys kasta oo xeerar ah: qoysaska nuunka reeban iyo miimka reeban ee xuduudaha erayada, xeerarka laamka iyo qaababka “al-” ku xirmo, xeerarka tafkhiimka iyo shuruudaha ra’da ee ku xiran deriska, qoyska madka oo dhan iyo mudnaanta aqwaa al-maddayn marka laba sababood ay ku tartamaan hal xaraf oo mad ah, iyo qaabka fawaatixda, halkaas oo xarfaha furitaanka loo ballaariyo magacyadooda la akhriyo, xeerarkuna ay khuseeyaan magacyada dhexdooda. Xaaladda akhriska (sii socosho, istaag, istaag eray, bilow cusub) waxay ku soo gashaa <a href="/so/waqf">parameter-yo cad</a>, calaamadaynta mode ku xiranna waxay sidataa <code>appliesIn</code> marka labada mode la weydiiyo.</p>
+</section>
+
+<section id="data">
+  <h2>Lakabka 3: xogta xeerarka</h2>
+  <p><code>RULE_META</code> waxay 41-ka xeer mid kasta u sidaa: magaca Carabiga ee rasmiga ah, transliteration, sharraxaad Ingiriisi ah, template-yada soo-saaridda ee Ingiriisi iyo Carabi, tixraaca isha oo lambarrada baydadka leh, iyo calanka ku xirnaanta waqfiga. Qoraallada gabayada ee ku jira <code>docs/sources/</code> waa bartilmaameedka tixraacyada; <a href="/so/rules">liiska xeerarka</a> ee boggan waxaa laga soo saaray jadwalkan, tijaabooyin ayaana hubiya in qeexidda, jadwalka iyo engine-ku isku raacsan yihiin.</p>
+</section>
+
+<section id="numbers">
+  <h2>Cabbirrada</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>qayb</th><th>sadarro</th><th>door</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>turjumaanka: shuruudaha xeerarka oo dhan</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>jadwalka xeerarka: magacyo, tixraacyo, soo-saaridyo</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>qaabka xarafka</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>jadwallada codepoint-yada; xogta xarafka, makhrajka iyo sifooyinka</td></tr>
+    <tr><td>inta kale</td><td class="mono">~300</td><td>API-ga guud, raadinta aayadda, calaamadaha waqfiga, xogta riwaayadda</td></tr>
+    <tr><td>tijaabooyin</td><td class="mono">692</td><td>117 tijaabo, oo ay ku jirto isku waafajinta qeexidda iyo engine-ka</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Qalabka hubinta (diff harness, isku-beegidda oracle-ka, warbixinnada leexashada) wuu ka weyn yahay maktabadda laftigeeda, wuxuuna ku jiraa workspace-ka hubinta ee gaarka ah; maktabaddu waxay la timaaddaa oo keliya waxa isticmaaluhu socodsiiyo.</p>
+</section>
