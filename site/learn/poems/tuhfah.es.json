@@ -7,7 +7,7 @@
   "24": "La lam de «al-» y la lam del verbo",
   "30": "Letras iguales, cercanas o del mismo lugar",
   "35": "Los tipos de madd",
-  "42": "Los juicios del madd",
+  "42": "Las categorías del madd",
   "48": "Los tipos de madd lazim",
   "58": "Palabras finales"
  },
@@ -17,7 +17,7 @@
    "ex": "El poeta te dice su nombre. Su familia venía de Jamzur, en Egipto. Terminó este poema en el año 1198 de la hégira, hacia 1784."
   },
   "2": {
-   "tr": "Alabado sea Allah. Le pido que bendiga a Muhammad, a su familia y a todos los que lo siguieron.",
+   "tr": "Alabado sea Allah. Le pido que bendiga a Muhammad, a su familia y a todos los que lo siguen.",
    "ex": "El poema empieza como muchos libros musulmanes: con una alabanza a Allah y una oración por el Profeta ﷺ."
   },
   "3": {
@@ -177,7 +177,7 @@
    "ex": "Lin significa suavidad, como en <x-q v=\"2:38\" w=\"13\"/> y <x-q v=\"3:96\" w=\"3\"/>. Mientras sigues leyendo, no las alargas. Cuando paras en una palabra así, puedes mantener la letra suave dos, cuatro o seis tiempos."
   },
   "42": {
-   "tr": "El madd tiene tres juicios constantes: obligado, permitido y necesario.",
+   "tr": "El madd tiene tres categorías constantes: obligado, permitido y necesario.",
    "ex": "En árabe son wajib, ja’iz y lazim. Te dicen hasta qué punto coinciden los lectores en alargar ese madd. Los versos siguientes los explican uno por uno."
   },
   "43": {
