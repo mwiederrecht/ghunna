@@ -2,7 +2,7 @@ import type { Lang } from "./pages.mts";
 /** Short interface texts. English and Arabic are written separately. */
 export const TEXT: Record<Lang, any> = {
   en: {
-    poemFrom: "The poem line behind this rule", poemLesson: "The lesson:", poemSep: ", ",
+    poemFrom: "The poem line behind this rule", poemLesson: "The lesson:", poemSep: ", ", poemAlso: "Some editions read", poemFor: "for",
     play: "Play", slow: "Slower", loop: "Repeat", soon: "Being written", share: "Send this page to a class", copied: "Link copied. Paste it to your class.", print: "Print this page", sheet: "Print this chart", ayah: "Whole ayah", change: "(press to change reciter)", line: "line", fullPoem: "the poem in full", read: "read it", source: "Source",
     counts: (n: string) => `${n} count${n === "1" ? "" : "s"}`, onPage: "On this page", home: "Ghunna", next: "Learn next", sources: "Where this comes from", skip: "Skip to the page",
     menu: "Main", dev: "For developers", devLong: "For developers: the ghunna library", crumb: "You are here", footer: "Site",
@@ -12,7 +12,7 @@ export const TEXT: Record<Lang, any> = {
     player: { play: "Play", stop: "Stop", fail: "This recording did not load. Try another reciter.", from: "Recitation from", now: "Reciter:" },
   },
   ar: {
-    poemFrom: "البيت الذي فيه هذا الحكم", poemLesson: "الدرس:", poemSep: "، ",
+    poemFrom: "البيت الذي فيه هذا الحكم", poemLesson: "الدرس:", poemSep: "، ", poemAlso: "وفي بعض النسخ", poemFor: "بدل",
     play: "استمع", slow: "أبطأ", loop: "كرر", soon: "قيد الإعداد", share: "أرسل هذه الصفحة إلى طلابك", copied: "نُسخ الرابط، ألصقه لطلابك.", print: "اطبع الصفحة", sheet: "اطبع هذه اللوحة", ayah: "الآية كاملة", change: "(اضغط لتغيير القارئ)", line: "البيت", fullPoem: "المنظومة كاملة", read: "الرابط", source: "المصدر",
     counts: (n: string) => (n === "١" ? "حركة" : n === "٢" ? "حركتان" : `${n} حركات`), onPage: "في هذه الصفحة", home: "الغنة", next: "تابع التعلم", sources: "المصادر", skip: "انتقل إلى المحتوى",
     menu: "القائمة الرئيسة", dev: "للمطورين", devLong: "للمطورين: مكتبة غُنّة البرمجية", crumb: "موضعك في الموقع", footer: "روابط الموقع",

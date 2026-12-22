@@ -37,13 +37,16 @@ for (const p of ["tuhfah", "jazariyyah"]) {
   }
 }
 
-/** The poems line by line: the compared text (data/poems) and our own words about each line (poems/<poem>.<lang>.json). */
-interface PoemLine { n: number; a: string; b: string; lessons?: string[] }
-const poemText: Record<string, { lines: PoemLine[]; sections: Array<{ from: number; ar: string | null }> }> = {};
+/** The poems line by line: the compared text (data/poems) and our own words about each line (poems/<poem>.<lang>.json).
+ *  Readers see the number their printed copy has; the library's rules and our footnotes keep the repo's older number. */
+interface PoemLine { n: number | null; ed_n?: number; no: number; a: string; b: string; lessons?: string[]; v: Array<{ ed: string; for: string; reads: string; kind: string }> }
+const poemText: Record<string, { lines: PoemLine[]; sections: Array<{ from: number; ed_from?: number; ar: string | null }> }> = {};
+const printed: Record<string, Map<number, number>> = {};
 for (const p of ["tuhfah", "jazariyyah"]) if (existsSync(`${SRC}/data/poems/${p}.json`)) {
-  poemText[p] = JSON.parse(readFileSync(`${SRC}/data/poems/${p}.json`, "utf8"));
-  for (const l of poemText[p]!.lines) { poems[p]!.set(l.n, `${l.a} *** ${l.b}`); for (const x of l.lessons ?? []) if (!PAGES.some((q) => q.id === x)) throw new Error(`${p}:${l.n} names an unknown lesson ${x}`); }
+  const t = poemText[p] = JSON.parse(readFileSync(`${SRC}/data/poems/${p}.json`, "utf8")); printed[p] = new Map();
+  for (const l of t.lines as PoemLine[]) { l.no = l.ed_n ?? l.n!; if (l.n) { poems[p]!.set(l.n, `${l.a} *** ${l.b}`); printed[p]!.set(l.n, l.no); } for (const x of l.lessons ?? []) if (!PAGES.some((q) => q.id === x)) throw new Error(`${p}:${l.no} names an unknown lesson ${x}`); }
 }
+const lineNo = (p: string, ns: string) => ns.replace(/\d+/g, (n) => String(printed[p]?.get(Number(n)) ?? n));
 const poemWords = (p: string, lang: Lang): { sections: Record<string, string>; lines: Record<string, { tr?: string; ex: string }> } => JSON.parse(readFileSync(`${SRC}/poems/${p}.${lang}.json`, "utf8"));
 
 // ---------- assets ----------
@@ -90,7 +93,7 @@ function render(lang: Lang, doc: Doc): string {
   const note = (sid: string): string => {
     if (sid.startsWith("?")) { todo.add(`${where} ${sid}`); return ""; } // a source still to be found: fails --strict
     let html: string, m = sid.match(/^(tuhfah|jazariyyah):([\d,-]+)$/);
-    if (m) html = `${P.poem[m[1] as "tuhfah"]}, ${T.line} ${num(m[2]!)} (<a href="${poemText[m[1]!] && docs[lang]!.has(m[1]!) ? `${href(lang, m[1]!)}#line-${m[2]!.match(/\d+/)![0]}` : `${P.names === "en" ? "" : "/ar"}/developers/sources#${m[1]}`}">${T.fullPoem}</a>)`;
+    if (m) html = `${P.poem[m[1] as "tuhfah"]}, ${T.line} ${num(lineNo(m[1]!, m[2]!))} (<a href="${poemText[m[1]!] && docs[lang]!.has(m[1]!) ? `${href(lang, m[1]!)}#line-${lineNo(m[1]!, m[2]!).match(/\d+/)![0]}` : `${P.names === "en" ? "" : "/ar"}/developers/sources#${m[1]}`}">${T.fullPoem}</a>)`;
     else { const own = P.sources?.[sid]; const s = own ? { en: own, ar: own } as { en: string; ar: string; url?: string } : sources[sid]; if (!s) throw new Error(`${where}: unknown source ${sid}`); html = s.url ? `${s[P.names]} <a href="${s.url}" rel="noopener">${T.read}</a>` : s[P.names]; }
     if (!noteIx.has(html)) { notes.push(html); noteIx.set(html, notes.length); }
     const n = noteIx.get(html)!;
@@ -138,16 +141,17 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/<x-tr ([^>]*?)\/>/g, (_, a: string) => { if (!P.translit) throw new Error(`${where}: this language shows no romanised reading: word it the way the Arabic page does`); const o = attrs(a); return `<i class="tr" lang="${SCR}">${roman(translit(parseRef(o.v!, o.w), "stop" in o))}</i>`; });
   b = b.replace(/<x-poem ([^>]*?)\/>/g, (_, a: string) => {
     const o = attrs(a), p = o.t as "tuhfah";
-    return `<blockquote class="poem" lang="ar" dir="rtl">${o.n!.split(",").map((n) => { const l = poems[p]!.get(Number(n)); if (!l) throw new Error(`${where}: no line ${p}:${n}`); const [x, y] = l.split(/\s*\*\*\*\s*/); return `<p><span>${x}</span> <span>${y ?? ""}</span></p>`; }).join("")}<footer dir="${P.dir}" lang="${lang}">${P.poem[p]}, ${T.line} ${num(o.n!)}</footer></blockquote>`;
+    return `<blockquote class="poem" lang="ar" dir="rtl">${o.n!.split(",").map((n) => { const l = poems[p]!.get(Number(n)); if (!l) throw new Error(`${where}: no line ${p}:${n}`); const [x, y] = l.split(/\s*\*\*\*\s*/); return `<p><span>${x}</span> <span>${y ?? ""}</span></p>`; }).join("")}<footer dir="${P.dir}" lang="${lang}">${P.poem[p]}, ${T.line} ${num(lineNo(p, o.n!))}</footer></blockquote>`;
   });
   // a whole poem, line by line; every line links to the lessons that teach it
   b = b.replace(/<x-poemlines t="(\w+)"\s*\/>/g, (_, p: string) => {
-    const words = poemWords(p, lang), text = poemText[p]; if (!text) throw new Error(`${where}: no compared text of ${p}`);
+    const words = poemWords(p, lang), text = poemText[p], ar = (t: string) => `<span class="ar" lang="ar" dir="rtl">${t}</span>`; if (!text) throw new Error(`${where}: no compared text of ${p}`);
     return text.lines.map((l) => {
-      const w = words.lines[l.n]; if (!w?.ex || (lang !== "ar" && !w.tr)) throw new Error(`${where}: line ${p}:${l.n} has no ${w?.ex ? "translation" : "explanation"}`);
-      const sec = text.sections.find((x) => x.from === l.n), go = (l.lessons ?? []).filter((x) => docs[lang]!.has(x));
-      if (sec && !words.sections[l.n]) throw new Error(`${where}: section at ${p}:${l.n} has no heading`);
-      return `${sec ? `<h2 id="part-${l.n}">${words.sections[l.n]}</h2>` : ""}<div class="pl" id="line-${l.n}"><a class="pn" href="#line-${l.n}" aria-label="${T.line} ${num(l.n)}">${num(l.n)}</a><p class="pt" lang="ar" dir="rtl"><span>${l.a}</span> <span>${l.b}</span></p>${w.tr ? `<p class="ptr">${w.tr}</p>` : ""}<p>${w.ex}</p>${go.length ? `<p class="pg">${T.poemLesson} ${go.map((x) => `<a href="${href(lang, x)}">${P.pages[x]}</a>`).join(T.poemSep)}</p>` : ""}</div>`;
+      const w = words.lines[l.no]; if (!w?.ex || (lang !== "ar" && !w.tr)) throw new Error(`${where}: line ${p}:${l.no} has no ${w?.ex ? "translation" : "explanation"}`);
+      const sec = text.sections.find((x) => (x.ed_from ?? x.from) === l.no), go = (l.lessons ?? []).filter((x) => docs[lang]!.has(x));
+      if (sec && !words.sections[l.no]) throw new Error(`${where}: section at ${p}:${l.no} has no heading`);
+      const also = [...new Set(l.v.filter((x) => x.ed !== "R" && x.kind === "letters" && x.for && x.reads).map((x) => `${ar(x.reads)} ${T.poemFor} ${ar(x.for)}`))];
+      return `${sec ? `<h2 id="part-${l.no}">${words.sections[l.no]}</h2>` : ""}<div class="pl" id="line-${l.no}"><a class="pn" href="#line-${l.no}" aria-label="${T.line} ${num(l.no)}">${num(l.no)}</a><p class="pt" lang="ar" dir="rtl"><span>${l.a}</span> <span>${l.b}</span></p>${w.tr ? `<p class="ptr">${w.tr}</p>` : ""}<p>${w.ex}</p>${also.length ? `<p class="pg">${T.poemAlso} ${also.join(T.poemSep)}</p>` : ""}${go.length ? `<p class="pg">${T.poemLesson} ${go.map((x) => `<a href="${href(lang, x)}">${P.pages[x]}</a>`).join(T.poemSep)}</p>` : ""}</div>`;
     }).join("\n");
   });
   b = b.replace(/<x-dg name="(\w+)">([\s\S]*?)<\/x-dg>/g, (_, n: string, cap: string) => `<figure class="dgf">${diagram(n, esc(cap.replace(/<[^>]+>/g, "").trim()), T.dg, rtl)}<figcaption>${cap.trim()}</figcaption></figure>`);
@@ -167,8 +171,10 @@ function render(lang: Lang, doc: Doc): string {
 
   // a lesson shows the poem lines its rule comes from
   if (T.poemFrom && !["poems", "tuhfah", "jazariyyah"].includes(id)) {
-    const from = Object.keys(poemText).filter((p) => docs[lang]!.has(p)).map((p) => [p, poemText[p]!.lines.filter((l) => l.lessons?.[0] === id)] as const).filter(([, l]) => l.length);
-    if (from.length) b += `\n<h2 id="poem-lines">${T.poemFrom}</h2>\n` + from.map(([p, ls]) => `<blockquote class="poem" lang="ar" dir="rtl">${ls.map((l) => `<p><span>${l.a}</span> <span>${l.b}</span></p>`).join("")}<footer dir="${P.dir}" lang="${lang}"><a href="${href(lang, p)}#line-${ls[0]!.n}">${P.poem[p as "tuhfah"]}, ${T.line} ${num(ls.length > 1 && ls.at(-1)!.n - ls[0]!.n === ls.length - 1 ? `${ls[0]!.n}-${ls.at(-1)!.n}` : ls.map((l) => l.n).join(", "))}</a></footer></blockquote>`).join("\n");
+    const from = Object.keys(poemText).filter((p) => docs[lang]!.has(p)).map((p) => [p, poemText[p]!.lines.filter((l) => l.lessons?.includes(id))] as const).filter(([, l]) => l.length);
+    const runs = (ns: number[]) => ns.reduce<number[][]>((r, n) => { const x = r.at(-1); if (x && x[1] === n - 1) x[1] = n; else r.push([n, n]); return r; }, []).map(([a, z]) => (a === z ? num(a!) : `${num(a!)}-${num(z!)}`)).join(T.poemSep);
+    // a long passage: its first four lines here, the rest one tap away
+    if (from.length) b += `\n<h2 id="poem-lines">${T.poemFrom}</h2>\n` + from.map(([p, ls]) => `<blockquote class="poem" lang="ar" dir="rtl">${ls.slice(0, 4).map((l) => `<p><span>${l.a}</span> <span>${l.b}</span></p>`).join("")}<footer dir="${P.dir}" lang="${lang}"><a href="${href(lang, p)}#line-${ls[0]!.no}">${P.poem[p as "tuhfah"]}, ${T.line} ${runs(ls.map((l) => l.no))}</a></footer></blockquote>`).join("\n");
   }
 
   // headings get ids; the list of them is the page's own contents
