@@ -4,11 +4,10 @@ Each term below was read in the source named. Quotations are short and verbatim.
 
 Sources, all in Russian and written for learners:
 
-- **U**: umma.ru, tajweed lessons 4 to 18 (Moscow). https://umma.ru/category/tadzhvid
+- **U**: umma.ru, tajweed lessons 4 to 18 (Moscow). https://umma.ru/tadzhvid
 - **A**: azan.kz, course of 23 tajweed lessons by Azamat Abu Bayazid (Almaty, Kazakhstan). https://azan.kz/durus/view/urok-1-vvedenie-3096
 - **G**: islam.global, "Основные правила таджвида". https://islam.global/obshchestvo/obrazovanie/osnovnye-pravila-tadzhvida/
 - **M**: im-galiya.ru, teaching programme of the subject "Правила чтения Корана (Таджвид)". https://im-galiya.ru/ (file ОПД.02.01)
-- **T**: the Russian term list of mushaftajweed.com, which these pages agree with.
 
 | Here | People also type | Source and quotation |
 |---|---|---|
