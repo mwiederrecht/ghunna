@@ -68,8 +68,13 @@ for url, xs in by.items():
         for tr in range(4):
             try: urllib.request.urlretrieve(url, f); break
             except Exception as e:
-                if tr == 3: raise
+                gone = getattr(e, "code", 0) == 404
+                if tr == 3 and not gone: raise
+                if gone: break
                 time.sleep(5)
+        if not os.path.exists(f):  # the host no longer has this recording: its clips are not offered
+            for x in xs: done[x["k"]] = dict(ok=False, at=f'{x["t"][0]}-{x["t"][1]}', margin=0, other="recording missing", v=2, tried=True); seen += 1; bad += 1; print("recording missing", x["k"], url, flush=True)
+            json.dump(dict(sorted(done.items())), open(OUT, "w", encoding="utf8"), ensure_ascii=False, indent=0); continue
         end = max(x["t"][3] for x in xs) / 1000 + 3
         raw = subprocess.run(["/opt/homebrew/bin/ffmpeg", "-v", "error", "-i", f, "-t", str(end), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     A = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
