@@ -269,8 +269,12 @@
   ]
  },
  "reciters": {},
+ "sources": {
+  "ESMANUAL": "<a href=\"https://islammessage.org/book_file/8985.pdf\" rel=\"noopener\">Breve introducción al tajwid, págs. 31 (ikhfa de la mim), 50 (signos de pausa) y 53 (sakt)</a>",
+  "ESRAE": "<a href=\"https://www.rae.es/dpd/r\" rel=\"noopener\">Real Academia Española y ASALE, Diccionario panhispánico de dudas, «r»</a>"
+ },
  "name": "Español",
- "checked": false,
+ "checked": true,
  "count": {
   "one": "{n} tiempo",
   "many": "{n} tiempos",

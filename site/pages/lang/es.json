@@ -2,7 +2,7 @@
  "name": "Español",
  "dir": "ltr",
  "locale": "es_ES",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Catálogo de reglas",
   "Every rule, with its line.": "Cada regla, con su verso.",

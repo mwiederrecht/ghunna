@@ -9,13 +9,18 @@ What each term on the Spanish pages is, where it was found, and why it was chose
 - **[I1]** Islam Q&A in Spanish, on the seven ahruf. https://islamqa.info/es/answers/5142
 - **[I2]** Islam Q&A in Spanish, on the mushaf in tajwid colours. https://islamqa.info/es/answers/95430
 - **[I3]** Islam Q&A in Spanish, on reciting with tajwid. https://islamqa.info/es/answers/67586
+- **[T]** *Las Reglas*, a Spanish tajwid site. https://taywid.wordpress.com/las-reglas/
+- **[A]** *Reglas de Tajwid para Principiantes*, Quran Online Academy, in Spanish. https://elquranonlineacademy.com/es/blog/tajweed-rules-beginners/
+- **[R]** Real Academia Española y ASALE, *Diccionario panhispánico de dudas*, "r". https://www.rae.es/dpd/r
+
+[T], [A] and [R] were opened by the second reader. [T] writes "ijfā’", "ghunnah", "Tafjīm" and counts in "cuentas"; [A] writes "Ikhfa", "Ghunnah", "tiempos" and "Siete letras son siempre pesadas".
 
 ## Terms
 
 | Term used here | Also written | Source and quotation |
 |---|---|---|
 | ghunna | ghunnah, gunna, gunnah | [B] "Ghunnah es el sonido nasal emitido al decir las letras (ن) y mim (م)"; its summary writes "Idgham con gunnah" |
-| tajwid | taywid, tayuid, tayuwid | [B] title; [I2] "Musjaf at-Taywid"; [I3] "recitar con un tayuid apropiado" |
+| tajwid | taywid, tayuid, tayuwid (*taywid* is named on the page of all the rules) | [B] title; [I2] "Musjaf at-Taywid"; [I3] "recitar con un tayuid apropiado" |
 | tiempo (count) | haraka, harakat, alif | [B] "una duración de dos tiempos (igual a la longitud de una vocal larga)"; "2 harakat, también llamado 'un alif'" |
 | nun sakina, mim sakina | nun sakinah, nūn con sukūn | [B] "nun sakinah" |
 | tanwin | tanuīn, nunación | [B] "Tanwin indica una letra nun no escrita"; [Q] "Tanuīn (es decir: Nunación): Un nūn adicional con un sukūn" |
@@ -49,20 +54,21 @@ What each term on the Spanish pages is, where it was found, and why it was chose
 - **ghunna, ikhfa, idgham**, not *gunna, ijfa, idgam*. The Spanish letter *j* gives the sound of خ better, and Spanish texts use both. The manual we found writes *gh* and *kh*, the site is called ghunna, and people often search with the English spelling. The pages for ghunna and ikhfa name the other spelling in their title.
 - The final *-h* of *ghunnah, qalqalah, basmalah* is dropped. It is not heard in Spanish.
 - **tiempos**: a Spanish reader understands it at once. The word *haraka* is explained where counting is taught.
-- **gruesa / fina**: short, and both words work for a letter in Spain and in Latin America. *Pesada* and *liviana* are named once on the page about heavy and light letters.
+- **gruesa / fina**: short, and both words work for a letter in Spain and in Latin America. *Pesada*, *liviana* and *ligera* are named once on the page about heavy and light letters.
 - Long vowels are described as "*a* larga", "*i* larga" and "*u* larga". The spellings *aa, ee, oo* mean something else to a Spanish reader.
-- In the romanised Quran words, ج is written **ŷ**, as Spanish Arabists do. A plain *j* would be read like خ. The rest of the system is the same as on the English pages. In running text the letter is called *yim*.
+- In the romanised Quran words, ج is written **ŷ**, as Spanish Arabists do. A plain *j* would be read like خ. The rest of the system is the same as on the English pages. In running text the letter is called *yim*. Names and terms keep *j* (al-Jazari, jahr, mutajanisayn, tajwid), as in the footnotes. The page about the places of the letters explains both, and how to read *h, z, kh, gh, sh, th, dh* and the dotted letters.
+- **al-Bukhari** is written with *kh* like every other name; *al-Bujari* is given once on each page that cites him. *Yibril* and *Hiyaz* are the usual Spanish forms.
 - The reader is addressed as *tú*. Examples of sounds use words that are said alike in Spain and Latin America. Where they are not (the *z* of *zapato*), the page says which one is meant.
 - ث: the *z* of *zapato* as said in Madrid. ذ: near the soft *d* of *cada*. The back *n* of *banco* and *tango* stands where English has "ng".
-- ر: the single tap of *cara*, never the rolled *rr* of *perro*.
+- ر: the single tap of *cara*, never the rolled *rr* of *perro* or of the start of *rosa* [R].
 
 ## Where teaching says something else
 
 The pages follow the English and Arabic pages in all of these.
 
-- **Ikhfa of the mim.** [B] asks for a tiny opening between the lips. The page about iqlab gives both views.
-- **Sakt.** [B] lists five places, 69:28 among them, and does not say that this one is optional. The page has four, and says that 69:28 is optional.
-- **The sign ج.** [B] says it is better to stop, though going on is allowed. The page follows the Madinah mushaf: both are equal.
+- **Ikhfa of the mim.** [B] asks for a tiny opening between the lips. The page about iqlab gives both views, and the page about mim sakina cites [B].
+- **Sakt.** [B] lists five places, 69:28 among them, and does not say that this one is optional. The page has four, says that 69:28 is optional, and cites [B] for the count of five.
+- **The sign ج.** [B] says it is better to stop, though going on is allowed. The page follows the Madinah mushaf (both are equal) and mentions the difference with a footnote.
 - **Sun letters.** [B] gives the doubled letter two or three harakat. The page gives no number.
 - **Madd muttasil.** [B] gives four or five for Hafs and mentions views from three to six. The page has four or five.
 - **Basmala inside a surah.** [B] leaves it to the reader, with one exception. The page says it is better to say it.
