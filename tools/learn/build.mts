@@ -150,6 +150,8 @@ function render(lang: Lang, doc: Doc): string {
   });
   const tocHtml = toc.length > 2 ? `<nav class="toc" aria-label="${T.onPage}"><b>${T.onPage}</b><ul>${toc.map(([h, t]) => `<li><a href="#${h}">${t}</a></li>`).join("")}</ul></nav>` : "";
   b = b.replace("<!--toc-->", tocHtml);
+  // wide screens: the same list stays beside the text
+  const side = tocHtml && !["home", "tool", "practice", "charts", "rules"].includes(id) ? tocHtml.replace('class="toc"', 'class="toc aside"') : "";
 
   const g = GROUPS[doc.page.group]!, hub = PAGES.find((p) => p.slug === g.hub)!;
   const trail: Array<[string, string]> = id === "home" ? [] : [[T.home, href(lang, "home")], ...(hub.id !== id && docs[lang]!.has(hub.id) && doc.page.group !== "ghunnah" && doc.page.group !== "about" ? [[P.groups[doc.page.group]!, href(lang, hub.id)] as [string, string]] : []), [P.pages[id]!, href(lang, id)]];
@@ -186,8 +188,9 @@ ${hasOther ? here.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE
 <body class="p-${id}">
 <a class="skip" href="#main">${T.skip}</a>
 <header class="top"><a class="wm" href="${href(lang, "home")}"><span class="wm-ar" lang="ar" aria-hidden="true">غُنَّة</span><span>ghunna</span></a><nav class="main" aria-label="${T.menu}">${nav}</nav><div class="side"><a href="${dev}">${T.dev}</a>${!hasOther ? "" : here.length === 2 ? here.filter((l) => l !== lang).map((l) => `<a href="${href(l, id)}" lang="${l}" hreflang="${l}">${PACKS[l]!.name}</a>`).join("") : `<details class="langs"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>${P.name}</summary><ul>${here.map((l) => `<li><a href="${href(l, id)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ""}>${PACKS[l]!.name}</a></li>`).join("")}</ul></details>`}</div></header>
-<main id="main">
+<main id="main"${side ? ' class="has-side"' : ""}>
 ${trail.length ? `<nav class="crumb" aria-label="${T.crumb}">${trail.map(([n, u], i) => (i === trail.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${u}">${n}</a>`)).join(" <span aria-hidden=\"true\">/</span> ")}</nav>` : ""}
+${side}
 ${b}
 ${pass}
 ${nextHtml}
