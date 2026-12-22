@@ -73,7 +73,10 @@ for (const lang of LANGS) for (const page of PAGES) {
   if (!m) throw new Error(`${f}: no front matter`);
   const meta = Object.fromEntries(m[1]!.split("\n").map((l) => [l.slice(0, l.indexOf(":")).trim(), l.slice(l.indexOf(":") + 1).trim()]));
   for (const k of ["title", "desc", "blurb"]) if (!meta[k]) throw new Error(`${f}: no ${k}`);
-  docs[lang]!.set(page.id, { page, meta, body: raw.slice(m[0].length) });
+  // poem pages of a language wait for their own check ("poemsChecked" in its json); so do the places that mention them
+  const poemsOn = lang === "en" || lang === "ar" || (PACKS[lang] as { poemsChecked?: boolean }).poemsChecked || process.argv.includes("--all");
+  if (!poemsOn && ["poems", "tuhfah", "jazariyyah"].includes(page.id)) continue;
+  docs[lang]!.set(page.id, { page, meta, body: poemsOn ? raw.slice(m[0].length) : raw.slice(m[0].length).replace(/<!--poems-->[\s\S]*?<!--\/poems-->\n?/g, "") });
 }
 const attrs = (s: string) => Object.fromEntries([...s.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1]!, m[2] ?? ""]));
 let examples = 0;
