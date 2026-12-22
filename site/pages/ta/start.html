@@ -1,0 +1,136 @@
+<!-- title: தொடங்குவது எப்படி | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">தொடங்குவது எப்படி</p>
+  <h1>நிறுவுங்கள், அழையுங்கள், முடிவைப் படியுங்கள்.</h1>
+  <p class="lede">இரண்டு entry points உள்ளன: குர்ஆன் உரையையும் சேர்த்த முழு package; சொந்த உரையைக் கொடுப்பவர்களுக்கு,
+  உரை இல்லாத core.</p>
+</section>
+
+<section id="install">
+  <h2>நிறுவுதலும் import செய்தலும்</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>இரண்டு build களும் ESM, CJS வடிவங்களில், முழு type declarations உடன் வருகின்றன. Runtime
+  dependencies எதுவும் இல்லை.</p>
+</section>
+
+<section id="verse">
+  <h2>ஒரு வசனத்துக்கு annotation இடுதல்</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>ஒவ்வொரு annotation உம் இந்த வடிவில் இருக்கும்:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Range கள் codepoint எண்கள்; UTF-16 units அல்ல. வெட்டுவதற்கு முன்
+  <code>[...text]</code> மூலமோ, codepoint அறிந்த அதுபோன்ற வேறு முறையாலோ உரையைக் கடந்து செல்லுங்கள்.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>முழு வசனம் எப்படித் தெரியும்</h2>
+  <p>முடிவு என்பது ஒரு string உம், span களின் ஒரு தட்டையான பட்டியலும்; எழுத்து எழுத்தான output அல்ல.
+  சூரா 36 (யாஸீன்), வசனம் 52 க்கு:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>இந்த வசனம் 108 codepoints; அழைப்பு 26 annotations தருகிறது. அவற்றில் சில, ஒவ்வொரு range உம் வெட்டி
+  எடுக்கும் உரையுடன்:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>விதி</th><th>range</th><th>span உரை</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">கவனிக்க மூன்று விஷயங்கள். ஒரு span, எழுத்தையும் அதன் குறிகளையும் சேர்த்து உள்ளடக்கும்;
+  அடுத்த எழுத்தும் சம்பந்தப்படும் விதிகளில் (இக்லாப், இத்காம்) இரண்டு எழுத்துகளையும் உள்ளடக்கும். Span கள்
+  தாராளமாக ஒன்றன்மேல் ஒன்று வரலாம்: ٱلرَّحْمَٰنُ என்பதில் இரட்டித்த ரா ஒரே நேரத்தில் மூன்று annotations உள்ளே
+  இருக்கிறது: ‘அல்’லின் லாம் இணைவது, கனமான ரா, மறைக்கப்படும் அதிர்வு. மேலும், annotation இல்லாத எழுத்துகள்
+  வெறுமனே தெளிவாக ஓதப்படுபவை; ஒரு விதி பொருந்தும் இடத்தில் மட்டுமே engine span தருகிறது.</p>
+</section>
+
+<section id="per-letter">
+  <h2>எழுத்து எழுத்தான பார்வை</h2>
+  <p>ஓர் எழுத்துக்கு எவை பொருந்தும் என்று கேட்க, span களை இடத்தை வைத்து வடிகட்டுங்கள்.
+  <code>annotationsAt</code> அதையே செய்கிறது:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Range களை <code>[...text].slice(start, end)</code> மூலம் வெட்டுங்கள்; ஒருபோதும்
+  <code>text.slice()</code> வேண்டாம்: range கள் codepoint எண்கள்; UTF-16 வெட்டு, basic plane க்கு வெளியே உள்ள
+  எழுத்துருக்கள் கொண்ட எந்த உரையையும் சிதைத்துவிடும்.</p>
+</section>
+
+<section id="modes">
+  <h2>ஓதும் சூழல்</h2>
+  <p>சில விதிகள் நிறுத்தும்போது மட்டுமே இருக்கும்; சில, நிறுத்தினால் மறைந்துவிடும். அதனால் engine ஓதும் சூழலை
+  அனுமானிக்காமல், options ஆகப் பெற்றுக்கொள்கிறது:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>இயல்பான mode, அடுத்து வரும் உரையோடு தொடர்ந்து ஓதுவது. ஒவ்வொரு mode இன் துல்லியமான பொருளும்
+  <a href="/ta/waqf">வக்ஃப் மாதிரி</a> பக்கத்தில் வரையறுக்கப்பட்டுள்ளது.</p>
+</section>
+
+<section id="core">
+  <h2>உரை இல்லாத core</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> அதே mode options ஐ ஏற்கிறது; கூடுதலாக
+  <code>saktAfterWord</code> ஐயும் ஏற்கிறது. அது அறிவிக்கப்பட்ட ஸக்த் இடங்களைக் குறிக்கும்;
+  <code>annotateVerse</code> அவற்றை ரிவாயத் தரவிலிருந்து தானாகவே பயன்படுத்துகிறது.</p>
+</section>
+
+<section id="contract">
+  <h2>Input ஒப்பந்தம்</h2>
+  <ul>
+    <li>Input என்பது Tanzil Uthmani encoding இல் உள்ள, உயிர்க்குறியிட்ட உஸ்மானீ அரபு உரை. உடன் வரும் உரை
+      துல்லியமாக அதுவே; எந்த மாற்றமும் இல்லாமல் வைக்கப்பட்டுள்ளது.</li>
+    <li>Combining marks இன் வரிசை பாதுகாக்கப்படுகிறது. Input ஐ NFC-normalize செய்ய வேண்டாம்; normalization
+      குறிகளின் வரிசையை மாற்றி, tokenizer நம்பியிருக்கும் வேறுபாடுகளை அழித்துவிடும்.</li>
+    <li>அறியாத codepoints, அடிப்படை எழுத்து இல்லாத குறிகள், காலி input ஆகியவை
+      <code>TokenizeError</code> எழுப்பும். பிழை சத்தமாக வெளிப்படுவது வேண்டுமென்றே செய்தது: இது குர்ஆன்;
+      engine அமைதியாக ஊகிப்பதில்லை.</li>
+    <li>ஓர் இடத்துக்கு ஏற்கத்தக்க இரண்டு ஓதல்களை மூலங்கள் அறிவிக்கும்போது, annotation
+      <code>confidence: "flagged"</code> உடன் தரப்படுகிறது; அமைதியாக ஒன்றைத் தேர்ந்தெடுப்பதில்லை.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Annotation க்கு அப்பால்</h2>
+  <p>Package அதன் கட்டுமானப் பகுதிகளையும் export செய்கிறது: <code>tokenize</code> (எழுத்து மாதிரி:
+  எழுத்துகள், சொற்கள், ஹம்ஸாவின் இருக்கைகள், உயிர் ஒலிகள்), <code>RULE_META</code> (பெயர்கள், மேற்கோள்கள், இரண்டு
+  derivation templates கொண்ட முழு விதி அட்டவணை), <code>describeLetter</code> மற்றும்
+  <code>LETTER_PROFILES</code> (ஒவ்வோர் எழுத்தின் பிறப்பிடமும் தன்மைகளும், அல்-ஜஸரிய்யாவின் வரிகளை மேற்கோள்
+  காட்டி), <code>getWaqfMarks</code> (ஹஃப்ஸ் முஸ்ஹஃபின் அச்சிடப்பட்ட நிறுத்தல் குறியீடுகள், தரவாக), மேலும்
+  <code>HAFS_SHATIBIYYAH</code> (ரிவாயத்தின் parameter தொகுப்பு; அறிவிக்கப்பட்ட நான்கு ஸக்த் இடங்களும்
+  இதில் உண்டு). முழுமையான பட்டியல்
+  <a href="/ta/api">API குறிப்பில்</a> உள்ளது.</p>
+</section>
