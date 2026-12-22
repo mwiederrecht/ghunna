@@ -1,0 +1,57 @@
+<!-- title: ghunna، د تجوید کتابتون -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>د تجوید قاعدې، له متنه استنباط شوې.</h1>
+  <p class="lede">د کلاسیک تجوید د استنباط انجن. عثماني متن له زور، زېر او پېښ سره ورکړئ، د قاعدو annotation ترې واخلئ: هر span هغه توري لري چې د قاعدې سبب دي، په انګلیسي او عربي یې استنباط، او د هغه منظوم کتاب بیت چې قاعده ترې راغلې ده.</p>
+  <div class="facts">
+    <span><b>۴۱</b> قاعدې</span>
+    <span><b>۲</b> کلاسیکې سرچینې، تر بیت پورې حواله</span>
+    <span><b>۹۹٫۸۰٪</b> له خپلواکو ډېټاسېټونو سره برابروالی</span>
+    <span><b>۱۰۸</b> د توپیر ځایونه، هر یو څېړل شوی او ثبت شوی</span>
+    <span><b>۱۱۷</b> ټېسټونه</span>
+    <span><b>۰</b> runtime dependency</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>یو call څه بېرته راکوي</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>ساحه یې له عاصم څخه د حفص روایت دی، د شاطبیې په طریقه. کتابتون سوچه TypeScript دی، په براوزر او Node کې یو شان چلېږي، او د ESM او CJS په بڼو خپرېږي.</p>
+</section>
+
+<section id="derived">
+  <h2>استنباط شوې، له جدوله نه دي راایستل شوې</h2>
+  <p>تر کومه چې موږ خبر یو، د تجوید ټولې اوسنۍ ډیجیټلي سرچینې د داسې مصحف کاپي دي چې مخکې نښه شوی دی: د رنګه spanونو ثابت جدول، چې له چاپي مخه را نقل شوی. دا کتابتون برعکس لار نیسي. قاعدې داسې پلې کوي لکه څنګه چې په دوو مشهورو درسي نظمونو، <a href="/ps/sources">تحفة الأطفال او المقدمة الجزرية</a>، کې راغلې دي، او هره annotation یوازې د متن له تورو او زور، زېر، پېښ استنباطوي.</p>
+  <p>دا توپیر کره تخنیکي بڼه لري. عثماني encoding د تلفظ هغه اشارې لري چې په مصحف کې چاپ دي: د اقلاب په ځایونو کې وړوکی میم، او پر اوږدو مدونو د مد نښه. انجن یې هېڅکله نه لولي. دا د <a href="/ps/verification">تایید</a> لپاره ساتل شوې دي، چې هلته استنباط شوې پایله د مصحف له چاپ سره پرتله کېږي. د استنباط انجن له چاپي دود سره پرتله کېدای شي؛ د چاپي دود کاپي له هېڅ شي سره نه شي پرتله کېدای.</p>
+  <p>درې پایلې ترې راوځي. لومړی، هره annotation ځان تشریح کولای شي: پایله استنباط او حواله لري، نه یوازې رنګ. دوهم، د تلاوت حال پارامټر کېږي، نه پټ فرض؛ <a href="/ps/waqf">د وقف ماډل</a> وګورئ. درېیم، د قاعدو هغه ډلې چې ډیجیټلي ډېټاسېټونو هېڅکله نه درلودې، لکه تفخیم او ترقیق، د نورو په شان استنباط کېدای شي؛ <a href="/ps/rules">د قاعدو فهرست</a> وګورئ.</p>
+</section>
+
+<section id="verified">
+  <h2>له چاپي دود سره تایید شوی</h2>
+  <p>د انجن پایله په ټولو ۶۲۳۶ آیتونو کې له دوو خپلواکو ډېټاسېټونو سره پرتله شوې، او په هر شخړه ییز ځای کې د دار المعرفة د چاپي تجویدي مصحف د مخونو له عکسونو سره. په برابرو شویو ډولونو کې برابروالی د دوام په حالت کې ۹۹٫۸۰٪ او د وقف په حالت کې ۹۹٫۸۲٪ دی. د توپیر ۱۰۸ ځایونه په اوسط کې نه دي پټ شوي: هر یو ډلبندي شوی، د تجوید په خپرو شویو کتابونو کې څېړل شوی، او په <a href="/ps/residue">پاتې توپیرونو</a> کې ثبت شوی. په هره ډله کې شواهد د ډېټاسېټونو پر ځای د لیکلو قاعدو ملاتړ کوي، او له ۱۰۸ څخه ۹۰ د مرجع ډېټاسېټ د مد په classifier کې یوې څرګندې نیمګړتیا ته ورګرځي.</p>
+  <p><a href="/ps/verification">بشپړه طریقه او پایلې.</a></p>
+</section>
+
+<section id="install">
+  <h2>نصب</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/ps/start">پیل ←</a></p>
+</section>

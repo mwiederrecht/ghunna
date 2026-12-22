@@ -1,0 +1,108 @@
+<!-- title: پیل -->
+<section style="padding-bottom: 8px">
+  <p class="label">پیل</p>
+  <h1>نصب یې کړئ، call یې کړئ، پایله یې ولولئ.</h1>
+  <p class="lede">دوه entry point لري: بشپړ پکېج چې د قرآن متن ورسره دی، او بې متنه core د هغو لپاره چې خپل متن ورکوي.</p>
+</section>
+
+<section id="install">
+  <h2>نصب او import</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>دواړه buildونه د ESM او CJS په بڼه، د typeونو له بشپړ تعریف سره، خپرېږي. runtime dependency نه لري.</p>
+</section>
+
+<section id="verse">
+  <h2>د یوه آیت annotation</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>هره annotation دا بڼه لري:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>rangeونه د codepoint شمېرې دي، نه د UTF-16 واحدونه. د متن له پرې کولو مخکې پرې د <code>[...text]</code> یا بلې داسې طریقې له لارې وګرځئ چې codepoint پېژني.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>یو ټول آیت څنګه ښکاري</h2>
+  <p>پایله یو string او د spanونو ساده لېست دی، نه توری په توری. د ۳۶ سورت (یس) ۵۲ آیت لپاره:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>آیت ۱۰۸ codepointه دی؛ call ۲۶ annotationونه بېرته راکوي. یو څو یې، له هغه متن سره چې هر range یې پرې کوي:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>قاعده</th><th>range</th><th>د span متن</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">درې خبرې. یو span توری له خپلو نښو سره رانغاړي، او چېرته چې قاعده ورپسې توري ته هم اړه لري (اقلاب، ادغام)، span دواړه رانغاړي. spanونه یو پر بل راتلای شي: د ٱلرَّحْمَٰنُ مشدده را په یوه وخت کې په دریو annotationونو کې ده: د «ال» د لام ادغام، ډکه را، او د رپېدو پټول. او هغه توري چې annotation نه لري، عادي ویل کېږي؛ انجن یوازې هلته span ورکوي چې قاعده وي.</p>
+</section>
+
+<section id="per-letter">
+  <h2>توری په توری کتل</h2>
+  <p>د دې لپاره چې وپوښتئ پر یوه توري کومه قاعده چلېږي، spanونه د ځای له مخې filter کړئ. <code>annotationsAt</code> کټ مټ همدا کوي:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>rangeونه د <code>[...text].slice(start, end)</code> په مرسته پرې کړئ، هېڅکله د <code>text.slice()</code> په مرسته نه: rangeونه د codepoint شمېرې دي، او د UTF-16 پرې کول هر هغه متن خرابوي چې له basic plane بهر توري لري.</p>
+</section>
+
+<section id="modes">
+  <h2>د تلاوت حال</h2>
+  <p>څو قاعدې یوازې په وقف کې شته، او څو نورې په وقف سره له منځه ځي. ځکه انجن د تلاوت حال د optionونو په توګه اخلي او پخپله یې نه فرضوي:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>default حالت ورپسې متن ته دوام دی. د هر حالت مانا په <a href="/ps/waqf">د وقف ماډل</a> کې راغلې ده.</p>
+</section>
+
+<section id="core">
+  <h2>بې متنه core</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> هماغه د حالت optionونه مني، او ورسره <code>saktAfterWord</code> هم، یعنې د سکتې نقل شوي ځایونه چې <code>annotateVerse</code> یې پخپله د روایت له معلوماتو پلي کوي.</p>
+</section>
+
+<section id="contract">
+  <h2>د input شرطونه</h2>
+  <ul>
+    <li>input باید عثماني عربي متن وي، له زور، زېر او پېښ سره، په Tanzil Uthmani encoding. له پکېج سره چې کوم متن دی، کټ مټ هماغه دی، بې بدلونه.</li>
+    <li>د یو ځای کېدونکو نښو ترتیب ساتل کېږي. input په NFC مه normalize کوئ؛ دا د نښو ترتیب بدلوي او هغه توپیرونه له منځه وړي چې tokenizer ورته اړتیا لري.</li>
+    <li>ناپېژندل شوي codepointونه، بې توري نښې، او تش input <code>TokenizeError</code> ورکوي. ناکامي په قصد سره څرګنده ده: دا قرآن دی، او انجن په پټه اټکل نه کوي.</li>
+    <li>چېرته چې سرچینې د یوه ځای دوه جائز لوستل نقلوي، annotation له <code>confidence: "flagged"</code> سره ورکول کېږي، نه دا چې په پټه یو وټاکل شي.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>له annotation هاخوا</h2>
+  <p>پکېج خپلې بنسټیزې برخې هم export کوي: <code>tokenize</code> (د تورو ماډل: توري، کلمې، د همزې کرسۍ، زور، زېر، پېښ)، <code>RULE_META</code> (د قاعدو بشپړ جدول، له نومونو، حوالو او د استنباط له دواړو قالبونو سره)، <code>describeLetter</code> او <code>LETTER_PROFILES</code> (د هر توري مخرج او صفتونه، د الجزرية د بیتونو له حوالې سره)، <code>getWaqfMarks</code> (د حفص د مصحف د وقف چاپي نښې د ډېټا په توګه)، او <code>HAFS_SHATIBIYYAH</code> (د روایت پارامټرونه، د سکتې له څلورو نقل شویو ځایونو سره). بشپړ لېست په <a href="/ps/api">د API مرجع</a> کې دی.</p>
+</section>
