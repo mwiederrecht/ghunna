@@ -2,7 +2,7 @@
  "name": "Türkçe",
  "dir": "ltr",
  "locale": "tr_TR",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Kural kataloğu",
   "Every rule, with its line.": "Her kural, dayandığı beyitle.",

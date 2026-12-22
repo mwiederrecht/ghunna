@@ -297,7 +297,7 @@
    "İlki sakindir, bu yüzden ikisi tek bir şeddeli harf olur."
   ],
   "idgham-mutajanisayn": [
-   "Mahreci bir iki harf",
+   "Mahreci aynı iki harf",
    "İlk harf, aynı yerden çıkan {n} harfine katılır."
   ],
   "idgham-mutaqaribayn": [
@@ -381,7 +381,21 @@
   "duri": "el-Husarî (Dûrî)"
  },
  "name": "Türkçe",
- "checked": false,
+ "checked": true,
+ "sources": {
+  "TRELIF": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 9 ders kitabı, s. 58</a>",
+  "TRHAREKE": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 9 ders kitabı, s. 50</a>",
+  "TRPARMAK": "<a href=\"https://imamhatipogretmeni.wordpress.com/wp-content/uploads/2015/05/tecvid-bilgisi1.pdf\" rel=\"noopener\">Tecvid Bilgisi, Anadolu İmam-Hatip Lisesi ders notu, s. 3</a>",
+  "TRGUNNE": "<a href=\"https://imamhatipogretmeni.wordpress.com/wp-content/uploads/2015/05/tecvid-bilgisi1.pdf\" rel=\"noopener\">Tecvid Bilgisi, Anadolu İmam-Hatip Lisesi ders notu, s. 7-11</a>",
+  "TRTAKRIB": "<a href=\"https://mushaflariinceleme.diyanet.gov.tr/Documents/KUR%E2%80%99AN%20T%C4%B0LAVET%C4%B0NDE%20MED%20%C3%96L%C3%87%C3%9CLER%C4%B0%20VE%20UYGULAMA%20USULLER%C4%B0%20%28Talip%20AKBAL%29.pdf\" rel=\"noopener\">Talip Akbal, Kur’an Tilavetinde Med Ölçüleri ve Uygulama Usulleri, s. 18</a>",
+  "TRTERTIL": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-10sinif-ders-kitabi_20261003_085703_158.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 10 ders kitabı, s. 27-28</a>",
+  "TRVACIP": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-10sinif-ders-kitabi_20261003_085703_158.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 10 ders kitabı, s. 28 ve 50</a>",
+  "TRSECAVEND": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-10sinif-ders-kitabi_20261003_085703_158.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 10 ders kitabı, s. 24</a>",
+  "TRDURAK": "<a href=\"https://www.islamveihsan.com/kuran-i-kerimdeki-duraklar.html\" rel=\"noopener\">İslam ve İhsan, Kur’an-ı Kerim’deki Duraklar</a>",
+  "TRMISLEYN": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-11sinif-ders-kitabi_20261003_204913_494.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 11 ders kitabı, s. 54</a>",
+  "TRLAM": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-11sinif-ders-kitabi_20261003_204913_494.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 11 ders kitabı, s. 49-50</a>",
+  "TRSES": "<a href=\"https://acikders.ankara.edu.tr/pluginfile.php/39227/mod_resource/content/0/6.%20Hafta.pdf\" rel=\"noopener\">İclâl Ergenç, Türkçenin Ses Dizgesi, Ankara Üniversitesi ders notu, s. 5-8</a>"
+ },
  "count": {
   "one": "{n} hareke",
   "other": "{n} hareke"

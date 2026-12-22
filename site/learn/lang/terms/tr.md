@@ -13,6 +13,11 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **[11]** MEB, Kur'an-ı Kerim 11. https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-11sinif-ders-kitabi_20261003_204913_494.pdf
 - **[B]** "Tecvid Bilgisi, Anadolu İmam-Hatip Lisesi", 2015, taken from the MEB textbooks for years 9 and 10. https://imamhatipogretmeni.wordpress.com/wp-content/uploads/2015/05/tecvid-bilgisi1.pdf
 - **[V]** İslam ve İhsan, "Kur'an-ı Kerim'deki Duraklar" (credits Fatih Çollak). https://www.islamveihsan.com/kuran-i-kerimdeki-duraklar.html
+- **[E]** Diyanet, same place as [M], Osman Egin, "Kur'an Tilavetinde Sıfat-ı Huruf"
+- **[Ç]** Fatma Çakır, article on words whose tajweed analysis is mistaken because of their spelling, Batman Akademi Dergisi 6/2 (2022). https://dergipark.org.tr/en/download/article-file/2647964
+- **[D]** İclâl Ergenç, "Türkçenin Ses Dizgesi", Ankara University course notes. https://acikders.ankara.edu.tr/pluginfile.php/39227/mod_resource/content/0/6.%20Hafta.pdf
+
+A second pass (AI, 22 Dec 2026) opened [M], [İ], [H], [9], [10], [11], [B] and [V] again, and added [E], [Ç] and [D]. Footnotes for sentences about Turkish practice are under `sources` in `tr.json`.
 
 ## How length is counted
 
@@ -20,6 +25,8 @@ One **elif** is two **hareke** (the "counts" of this site).
 
 - [M] "İki harekenin bir elif olduğunu"; "Bir parmak kaldıracak kadar"; "Elif diyecek kadar"
 - [9] "Bir elif miktarı ise sesi iki hareke okuyacak zaman kadar uzatmaktır."
+- [9] p. 58, [10] p. 19 one elif: "bir parmak kaldırma veya indirme süresi"
+- [H] p. 65 one elif: "bir parmak kaldırma ve indirme süresini ya da bir elif diyecek kadar"
 - [B] "işaret parmağını kaldırıp indirinceye kadar geçen süredir"
 - [9] one hareke: "bir parmağı açacak veya kapatacak kadar geçen zaman"
 
@@ -43,15 +50,15 @@ So 2 counts are 1 elif, 4 to 5 are 2 to 2.5 elif, 6 are 3 elif.
 | dudak ihfası (ihfa-i şefevi) | ihfai şefevi | [11] "Dudak İhfası (İhfai Şefevi)" |
 | izhar-ı şefevi | izharı şefevi, dudak izharı | [11] "Sakin Mimin İzharı (İzharı Şefevi)" |
 | idgam-ı misleyn, mütecaniseyn, mütekaribeyn | | [B] "Mahreçleri aynı, sıfatları farklı"; "Mahreçleri yakın olan harflerin" |
-| kalkale | | [11] "harflerin mahrecinin kuvvetli bir şekilde sarsılmasına ve vurgulu bir tonla okunmasına kalkale denir" |
+| kalkale | | [E] "harfin sâkin halini telaffuz ederken çıkış yerinin titretilmesi"; [11] "harflerin mahrecinin kuvvetli bir şekilde sarsılmasına ve vurgulu bir tonla okunmasına kalkale denir" |
 | med, medd-i tabiî, muttasıl, munfasıl, ârız, lîn, lâzım | medditabii, meddimuttasıl ... | [M] "Medd-i tabiî"; [H] "Medditabii", "Meddimuttasıl" |
 | kalın, ince | tefhim, terkik | [9] "Kalın sesli harfler", "İnce sesli harfler" |
-| şemsî, kamerî harf | idgam-ı şemsiyye, izhar-ı kameriyye | [9] "Kur'an alfabesinde harfler, kamerî ve şemsî harf olmak üzere ikiye ayrılır" |
+| şemsî, kamerî harf | idgam-ı şemsiyye, izhar-ı kameriyye | [Ç] "izhâr-ı kameriyye", "idğâm-ı şemsiyye"; [9] "Kur'an alfabesinde harfler, kamerî ve şemsî harf olmak üzere ikiye ayrılır" |
 | lafzatullah | Allah lafzı | [B] "Lafzatullah “Allah lafzı” demektir." |
 | mahreç, sıfat | çıkış yeri | [9] "Mahreç (Çıkış Yeri)" |
 | vakıf, vasıl | vakf, vasl, durak | [H] "Vakıf ... nefes alacak kadar bir süre sesi kesmektir"; [B] "vasıl" |
 | secavend | durak işareti | [V] "Vakıf işaretine “secâvend” de denilir." |
-| vasıl hemzesi | hemze-i vasl | [11] "esreli vasıl hemzesi" |
+| vasıl hemzesi | hemze-i vasl | [11] "esreli vasıl hemzesi"; "hemze-i vasl": Recep Koyuncu, NEÜ İlahiyat Fakültesi Dergisi 44 (2017), https://dergipark.org.tr/download/article-file/415232 |
 | sekte | sekt | [B] "sesi bir müddet kesip nefes almaksızın devam etmektir" |
 | imale, işmam, teshil | imâle, işmâm, teshîl | [10] "“ra” harfi imale ile okunur"; "“işmam” yapılır"; "“teshil” ile yani yumuşatılarak" |
 | peltek harfler (ث ذ ظ) | | [9] "alfabesindeki üç harf peltektir" |
@@ -61,14 +68,14 @@ So 2 counts are 1 elif, 4 to 5 are 2 to 2.5 elif, 6 are 3 elif.
 ## Choices
 
 - Plain spelling (gunne, ihfa, iklab, idgam) in the text, as in the school books and as people type it.
-- **hareke** is the count, because the bars show counts. **Elif** is given next to it.
+- **hareke** is the count, because the bars show counts. It is also the name of the vowel signs, so where a page means the vowel sound it says "kısa ses" or names üstün, esre or ötre when the two could be confused; `how-long` explains both meanings. **Elif** is given next to it.
 - **vasıl hemzesi** for hamzat al-wasl, with "hemze-i vasl" named once.
 - The romanised reading uses Turkish letters: c, ş, ğ, â, î, û; a light letter takes e, i, ü and a heavy one a, ı, u.
 - "Siz" throughout.
 
 ## Where Turkish teaching says something else
 
-- **Joined, separated and necessary madd.** [H] and [10]: four elif in slow recitation for all three; [10]: four elif for the necessary madd at every speed. That is eight counts. These pages follow al-Shatibiyyah as their Arabic sources give it: four or five counts, and six. [M] says that the measures are approximate ("takrib").
-- **Ghunna.** [B] and [11]: ihfa is held one elif; idgam with gunne, iklab and both meem rules one and a half elif. [İ] lists "1.5 elif miktarı", "bir eliften çok iki eliften az" and others in Turkish books. These pages say about two counts, and that teachers differ.
-- **Finger.** Raising and lowering a finger is one elif, two counts. Opening or closing it once is one hareke, one count.
-- **Stop signs.** Mushafs printed in Turkey use the secavend signs ([V]), which are not all the same as those of the Madinah mushaf.
+- **Joined, separated and necessary madd.** [H] and [10]: four elif in slow recitation for all three; [10] p. 27-28: four elif for the necessary madd at every speed. That is eight counts. These pages follow al-Shatibiyyah as their Arabic sources give it: four or five counts, and six. [M] says that the measures are approximate ("takrib").
+- **Ghunna.** [B]: ihfa is held one elif; idgam with gunne, iklab, a noon or meem with shaddah, and both meem rules one and a half elif. [11] p. 54-55 gives one and a half elif for both meem rules. [İ] p. 22 reasons to the same lengths. [İ] lists "1.5 elif miktarı", "bir eliften çok iki eliften az" and others in Turkish books. These pages say about two counts, and that teachers differ.
+- **Finger.** The books differ. For one elif, [H] and [B] raise and lower the finger; [9] p. 58 and [10] p. 19 raise or lower it. [9] p. 50 gives one opening or closing to one hareke. They agree that one elif is two hareke, so the pages rest on that and tell learners to count syllables.
+- **Stop signs.** Mushafs printed in Turkey use the secavend signs ([10] p. 24, [V]), which are not all the same as those of the Madinah mushaf.
