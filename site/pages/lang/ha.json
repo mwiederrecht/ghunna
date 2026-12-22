@@ -2,7 +2,7 @@
  "name": "Hausa",
  "dir": "ltr",
  "locale": "ha_NG",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Kundin hukunce-hukunce",
   "Every rule, with its line.": "Kowane hukunci, da baitinsa.",

@@ -1,6 +1,6 @@
 # Hausa terms (ha)
 
-Written by AI, 22 Dec 2026. Rules come from the site's own Arabic sources, never from this list. Terms marked "not found" have no Hausa source here that spells them: the form on the site is the Arabic name in ordinary Hausa spelling.
+Written by AI, 22 Dec 2026. Checked by a second AI agent on the same day. Rules come from the site's own Arabic sources, never from this list. Terms marked "not found" have no Hausa source here that spells them: the form on the site is the Arabic name in ordinary Hausa spelling.
 
 ## Sources
 
@@ -12,6 +12,7 @@ Written by AI, 22 Dec 2026. Rules come from the site's own Arabic sources, never
 - **[BARGERY]** G. P. Bargery, A Hausa-English Dictionary (1934), online. http://maguzawa.dyndns.ws/
 - **[SABO-R]** M. K. Sabo, "An Assessment of Riwayat (Narrations) and their spread in Hausaland", 2022. https://directresearchpublisher.org/drjsses/files/2022/11/PUBLICATIONDRJSSES863075214.pdf
 - **[SABO-S]** M. K. Sabo, "The Contribution of Some Individual Scholars on Ilm Al-Tajwid in Hausaland", 2022. https://ae.sprinpub.com/sjaes/article/download/sjaes-1-4-4-41-50/81/164
+- **[JIPA]** R. G. Schuh and L. D. Yalwa, "Hausa", Journal of the International Phonetic Association 23(2), 1993, pp. 77 to 82. https://doi.org/10.1017/S0025100300004886
 - **[HADE]** hadeethenc.com, Hausa subject headings. https://hadeethenc.com/ha/browse/category/20
 - **[SUNNAH]** sunnah.global, Hausa subject headings. https://sunnah.global/hadeeth/ha/categories
 - **[WIKISHIA]** "Tilawar Alkur'ani". https://ha.wikishia.net/view/Tilawar_Alkur'ani
@@ -42,11 +43,13 @@ No Hausa source we could open says how many counts a madda or a gunna has. The p
 | wasalin sama (fatha) | wasali sama, wasalin bisa | [MISRA] "akan kira shi wasali sama" |
 | wasalin ƙasa (kasra) | wasali kasa | [MISRA] "wasali kasa"; [AJAMI] "Wasalin ƙasa" |
 | rufu’a (damma) | | [MISRA] "ana kiransa rufu'a"; [BARGERY] "sign … for the vowel u" |
-| ɗauri (sukun) | sukuni, jazma | [MISRA] "sautin jazma … dauri"; [BARGERY] "A small circle placed over a consonant to denote a closed syllable" |
+| ɗauri (sukun), glossed at first use on a page | sukuni, jazma | [MISRA] "sautin jazma … dauri"; [BARGERY] "A small circle placed over a consonant to denote a closed syllable" |
 | faɗuwar wasali (tanwin) | | [AJAMI] "Faɗuwan wasula sama"; [MISRA] "faduwar wasulla sama" |
 | shadda | daddage, tashdid | [AJAMI] "Shadda/daddage"; [BARGERY] "Doubling of a consonant, and the sign" |
 | harafi, haruffa | baƙi | [BARGERY] "A letter of the alphabet"; [GUZURI] "harafi" |
 | haruffa bakwai (ahruf) | | [SUNNAH] "HARUFFA BAKWAI" |
+| limamin ƙira’a, limaman ƙira’a (the ten readers) | | not found; used so that "masu karatu" always means people who recite today |
+| buɗaɗɗiyar ta, rufaffiyar ta | | not found; both feminine, plain words |
 | ƙira’a, ƙira’o’i | kira’a | [HADE] "ƘIRA'AT DA TAJWIDI"; [GUZURI] "kira'ah" |
 | waƙafi | wakafi, tsayawa | [BARGERY] "'Pause' at the end of an Arabic sentence"; [WIKISHIA] "waƙafi" |
 | isti’aza, basmala | bismilla | [GUZURI] "Hukuncin isti'aza da basmala" |
@@ -61,4 +64,10 @@ No Hausa source we could open says how many counts a madda or a gunna has. The p
 
 - Final n: [RUMBU] "/ŋ/ alama ce ta furucin baƙin /n/ … can, kan, ran, nan, don". Used to warn that the Arabic nun is made with the tip of the tongue.
 - Hamza: [RUMBU] gives "ba'a, ra'ayi, sa'a".
-- ƙ is not qaf: [RUMBU] lists /ƙ/ with /k/, /g/ (back of the tongue with the soft palate).
+- ƙ is not qaf: [RUMBU] lists /ƙ/ with /k/, /g/ (back of the tongue with the soft palate); [JIPA] p. 79 calls it a "velar ejective", so the throat closes for a moment. [JIPA] p. 79 also gives the final nasal as velar for many speakers.
+
+## Wording that was read two ways
+
+- "gaba" is the next letter ("harafin gaba"). For the letter before, write "da ya zo kafin shi", never "da ke gabansa".
+- "bar" can mean keep or leave out. Write "riƙe" for keep and "ba a faɗin" for drop.
+- The letter name ba reads like the negative "ba". Write "harafin “ba”".
