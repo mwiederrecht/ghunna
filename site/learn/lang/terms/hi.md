@@ -59,6 +59,17 @@ So 2 counts are 1 alif, 4 to 5 are 2 to 2.5 alif, 6 are 3 alif.
 
 मद्दे असली (तबई), मद्दे बदल, मद्दे इवज़, रौम, इश्माम and the names of the qualities of the letters other than जहर, इस्तिअला and क़लक़ला are written the way the same words are said in Urdu. They were not found in the Hindi pages opened here, and three more web searches on 22 Dec 2026 found no Hindi page that uses them. Each is explained in plain words where it is used.
 
+## Terms of the two poems
+
+These come from the lines of the poems. Two web searches on 23 Dec 2026 found no Hindi teaching page that uses them, so the spelling is a plain transliteration, UNVERIFIED as local usage, and each is explained in plain Hindi where it first appears.
+
+- इदग़ामे सग़ीर (छोटा), कबीर (बड़ा): only the second letter has a vowel, or both have
+- मद्दे फ़रई: a madd longer than two counts, for a cause
+- कलिमी, हर्फ़ी; मुसक़्क़ल (भारी), मुख़फ़्फ़फ़ (हल्का): the four kinds of मद्दे लाज़िम
+- रफ़ा, नस्ब: a पेश and a ज़बर that come from grammar
+- मुसहफ़े इमाम: the leading mushaf of Uthman
+- दर्जे: the three categories of madd (वाजिब, जायज़, लाज़िम)
+
 ## हरकत has two meanings
 
 In Hindi teaching books हरकत is both a vowel sign ([M4]) and a count ([M11]). On these pages it is the count. For the vowel signs the pages say ज़बर, ज़ेर या पेश. The page on length says this once in words.

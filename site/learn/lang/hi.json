@@ -17,6 +17,9 @@
   "about": "परिचय"
  },
  "pages": {
+  "poems": "तजवीद की नज़्में",
+  "tuhfah": "तोहफ़तुल अतफ़ाल, शेर-दर-शेर",
+  "jazariyyah": "मुक़द्दमा जज़रिय्या, शेर-दर-शेर",
   "404": "पेज नहीं मिला",
   "home": "ग़ुन्ना क्या है",
   "how-long": "ग़ुन्ना कितना लंबा हो",
@@ -59,6 +62,9 @@
   "privacy": "प्राइवेसी"
  },
  "slugs": {
+  "poems": "tajweed-ki-nazmen",
+  "tuhfah": "tohfatul-atfal-hindi",
+  "jazariyyah": "muqaddama-jazariyya-hindi",
   "404": "404",
   "home": "",
   "how-long": "ghunna-kitna-lamba",
@@ -279,6 +285,7 @@
  },
  "name": "हिंदी",
  "checked": true,
+ "poemsChecked": false,
  "sources": {
   "HIMAKH": "<a href=\"https://data2.dawateislami.net/Data/Books/Download/hi/pdf/2012/526-1.pdf?fn=madani-qaida\" rel=\"noopener\">मदनी क़ाइदा (हिंदी), मजलिसे मद्रसतुल मदीना, अहमदाबाद, हुरूफ़ के मख़ारिज</a>",
   "HIHURUF": "<a href=\"https://data2.dawateislami.net/Data/Books/Download/hi/pdf/2012/526-1.pdf?fn=madani-qaida\" rel=\"noopener\">मदनी क़ाइदा (हिंदी), मजलिसे मद्रसतुल मदीना, अहमदाबाद, सबक़ 1, पेज 1</a>",
@@ -299,6 +306,12 @@
   "other": "{n} हरकत"
  },
  "ui": {
+  "poemFrom": "नज़्म में यह क़ायदा",
+  "poemLesson": "सबक़:",
+  "poemSep": ", ",
+  "poemAlso": "कुछ एडिशनों में",
+  "poemFor": "है, जबकि हमारी इबारत में",
+  "poemSend": "यह शेर भेजें",
   "play": "सुनें",
   "slow": "आहिस्ता",
   "loop": "दोहराएँ",
