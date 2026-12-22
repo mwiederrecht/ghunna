@@ -4,6 +4,13 @@ document.querySelectorAll<HTMLButtonElement>("[data-send]").forEach((b) => b.add
   if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: document.title, url }); } catch {} return; }
   try { await navigator.clipboard.writeText(url); said.textContent = b.dataset.send!; } catch { said.textContent = url; }
 }));
+// One line of a poem: the line, what it says, and the link to it.
+document.querySelectorAll<HTMLButtonElement>("[data-line]").forEach((b) => b.addEventListener("click", async () => {
+  const l = b.closest(".pl")!, url = `${location.origin}${location.pathname}#${l.id}`, said = b.parentElement!.querySelector("[role=status]")!;
+  const text = [...l.querySelectorAll(".pt span"), ...l.querySelectorAll(".ptr")].map((e) => e.textContent!.trim()).join("\n");
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ text: `${text}\n${url}` }); } catch {} return; }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); said.textContent = document.querySelector<HTMLElement>("[data-send]")!.dataset.send!; } catch { said.textContent = url; }
+}));
 document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => print()));
 // A chart can be printed on its own.
 document.querySelectorAll<HTMLElement>(".sheet").forEach((sheet) => {
