@@ -490,7 +490,7 @@
 "at": "905220-908426",
 "margin": -0.1,
 "other": "end cut",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "1/2:13:13-17": {
@@ -515,6 +515,47 @@
 "other": "word after",
 "v": 2
 },
+"1/3:122:2-3": {
+"ok": true,
+"at": "5564986-5570766",
+"margin": 1.1,
+"other": "first word missing",
+"v": 2,
+"tried": true,
+"use": [
+5564986,
+5570686
+]
+},
+"1/41:44:9-9": {
+"ok": false,
+"at": "1669786-1673706",
+"margin": -15.1,
+"other": "start cut",
+"v": 2,
+"tried": true
+},
+"1/43:39:4-5": {
+"ok": true,
+"at": "1086446-1089666",
+"margin": 2.8,
+"other": "first word missing",
+"v": 2
+},
+"1/54:2:7-7": {
+"ok": true,
+"at": "27666-34345",
+"margin": 6.4,
+"other": "end cut",
+"v": 2
+},
+"1/55:39:8-8": {
+"ok": true,
+"at": "615526-623900",
+"margin": 5.2,
+"other": "word before",
+"v": 2
+},
 "1/5:61:5-6": {
 "ok": true,
 "at": "4185486-4188386",
@@ -527,6 +568,20 @@
 "at": "87726-90226",
 "margin": 4.2,
 "other": "start cut",
+"v": 2
+},
+"1/75:12:4-4": {
+"ok": true,
+"at": "118806-124840",
+"margin": 2.2,
+"other": "start cut",
+"v": 2
+},
+"1/75:27:1-3": {
+"ok": true,
+"at": "277320-285635",
+"margin": 3.3,
+"other": "last word missing",
 "v": 2
 },
 "1/77:20:2-2": {
@@ -599,6 +654,14 @@
 "other": "end cut",
 "v": 2
 },
+"1/7:176:20-21": {
+"ok": false,
+"at": "7913546-7924586",
+"margin": -10.6,
+"other": "first word missing",
+"v": 3,
+"tried": true
+},
 "1/80:12:2-2": {
 "ok": true,
 "at": "101426-103726",
@@ -662,6 +725,13 @@
 "other": "start cut",
 "v": 2
 },
+"1/87:9:1-4": {
+"ok": true,
+"at": "101615-111445",
+"margin": 0.4,
+"other": "end cut",
+"v": 2
+},
 "1/88:17:2-2": {
 "ok": true,
 "at": "161666-164626",
@@ -702,7 +772,7 @@
 "at": "209526-211366",
 "margin": -3.7,
 "other": "first word missing",
-"v": 2
+"v": 3
 },
 "1/89:28:1-1": {
 "ok": false,
@@ -873,7 +943,7 @@
 "at": "63986-66406",
 "margin": -11.7,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "1/96:9:3-3": {
@@ -1011,6 +1081,54 @@
 "ok": true,
 "at": "37186-38306",
 "margin": 2.6,
+"other": "word before",
+"v": 2
+},
+"13/102:4:1-1": {
+"ok": true,
+"at": "13466-14626",
+"margin": 2.0,
+"other": "word after",
+"v": 2
+},
+"13/102:6:1-1": {
+"ok": true,
+"at": "22766-24906",
+"margin": 2.9,
+"other": "start cut",
+"v": 2
+},
+"13/102:7:2-2": {
+"ok": true,
+"at": "28806-30866",
+"margin": 2.9,
+"other": "start cut",
+"v": 2
+},
+"13/102:8:2-2": {
+"ok": false,
+"at": "35546-37666",
+"margin": -7.4,
+"other": "word before",
+"v": 2,
+"tried": true
+},
+"13/102:8:3-4": {
+"ok": true,
+"at": "37666-39186",
+"margin": 1.2,
+"other": "last word missing",
+"v": 2,
+"tried": true,
+"use": [
+37666,
+39106
+]
+},
+"13/103:2:2-2": {
+"ok": true,
+"at": "7486-9326",
+"margin": 1.1,
 "other": "word before",
 "v": 2
 },
@@ -1625,7 +1743,7 @@
 "at": "13026-14246",
 "margin": -0.3,
 "other": "word before",
-"v": 2
+"v": 3
 },
 "13/112:4:3-3": {
 "ok": true,
@@ -1815,7 +1933,7 @@
 "at": "769226-771346",
 "margin": -15.9,
 "other": "first word missing",
-"v": 2
+"v": 3
 },
 "13/1:1:1-2": {
 "ok": true,
@@ -1892,7 +2010,7 @@
 "at": "409455-411266",
 "margin": -3.8,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "13/2:13:13-17": {
@@ -1917,6 +2035,42 @@
 "other": "first word missing",
 "v": 2
 },
+"13/3:122:2-3": {
+"ok": false,
+"at": "2420246-2423646",
+"margin": -1.5,
+"other": "first word missing",
+"v": 3
+},
+"13/41:44:9-9": {
+"ok": false,
+"at": "711646-713386",
+"margin": -18.0,
+"other": "start cut",
+"v": 2,
+"tried": true
+},
+"13/43:39:4-5": {
+"ok": true,
+"at": "460806-462286",
+"margin": 2.7,
+"other": "first word missing",
+"v": 2
+},
+"13/54:2:7-7": {
+"ok": true,
+"at": "15666-17230",
+"margin": 6.0,
+"other": "end cut",
+"v": 2
+},
+"13/55:39:8-8": {
+"ok": true,
+"at": "256026-259540",
+"margin": 3.9,
+"other": "word before",
+"v": 2
+},
 "13/5:61:5-6": {
 "ok": true,
 "at": "1637566-1638826",
@@ -1929,6 +2083,20 @@
 "at": "37586-38986",
 "margin": 4.7,
 "other": "word after",
+"v": 2
+},
+"13/75:12:4-4": {
+"ok": true,
+"at": "53386-55000",
+"margin": 4.7,
+"other": "start cut",
+"v": 2
+},
+"13/75:27:1-3": {
+"ok": true,
+"at": "113286-116760",
+"margin": 5.1,
+"other": "first word missing",
 "v": 2
 },
 "13/77:20:2-2": {
@@ -2020,7 +2188,8 @@
 "at": "3355886-3357986",
 "margin": -3.5,
 "other": "last word missing",
-"v": 2
+"v": 3,
+"tried": true
 },
 "13/7:189:20-21": {
 "ok": true,
@@ -2065,12 +2234,19 @@
 "other": "word after",
 "v": 2
 },
+"13/82:19:4-5": {
+"ok": true,
+"at": "93286-95806",
+"margin": 2.6,
+"other": "last word missing",
+"v": 2
+},
 "13/83:15:3-4": {
 "ok": false,
 "at": "92246-93526",
 "margin": -6.7,
 "other": "first word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "13/83:25:2-3": {
@@ -2177,6 +2353,34 @@
 "at": "31826-33166",
 "margin": 3.5,
 "other": "word after",
+"v": 2
+},
+"13/87:5:2-2": {
+"ok": true,
+"at": "17186-19386",
+"margin": 7.2,
+"other": "start cut",
+"v": 2
+},
+"13/87:7:3-3": {
+"ok": true,
+"at": "26426-27866",
+"margin": 1.9,
+"other": "word after",
+"v": 2
+},
+"13/87:9:1-4": {
+"ok": true,
+"at": "37580-41500",
+"margin": 4.8,
+"other": "first word missing",
+"v": 2
+},
+"13/87:9:2-3": {
+"ok": true,
+"at": "38506-39866",
+"margin": 4.9,
+"other": "first word missing",
 "v": 2
 },
 "13/88:15:1-1": {
@@ -2361,9 +2565,9 @@
 "13/90:5:2-3": {
 "ok": false,
 "at": "23706-25366",
-"margin": -8.0,
+"margin": -7.6,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "13/90:5:3-4": {
@@ -2378,7 +2582,7 @@
 "at": "33346-34066",
 "margin": -3.7,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "13/90:8:2-3": {
@@ -2442,6 +2646,41 @@
 "at": "25766-27986",
 "margin": 3.5,
 "other": "word after",
+"v": 2
+},
+"13/92:19:4-5": {
+"ok": true,
+"at": "80266-82706",
+"margin": 2.3,
+"other": "first word missing",
+"v": 2
+},
+"13/92:20:2-2": {
+"ok": true,
+"at": "84926-86846",
+"margin": 2.8,
+"other": "start cut",
+"v": 2
+},
+"13/92:2:1-1": {
+"ok": true,
+"at": "7686-10126",
+"margin": 3.2,
+"other": "start cut",
+"v": 2
+},
+"13/92:5:2-3": {
+"ok": false,
+"at": "22986-24106",
+"margin": -0.7,
+"other": "first word missing",
+"v": 2
+},
+"13/92:8:2-3": {
+"ok": true,
+"at": "32606-34046",
+"margin": 1.3,
+"other": "first word missing",
 "v": 2
 },
 "13/93:10:2-2": {
@@ -2611,7 +2850,7 @@
 "at": "30246-31366",
 "margin": -3.7,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "13/96:9:3-3": {
@@ -2852,6 +3091,50 @@
 "at": "55906-58050",
 "margin": 1.5,
 "other": "word before",
+"v": 2
+},
+"6/102:4:1-1": {
+"ok": true,
+"at": "18246-19746",
+"margin": 4.0,
+"other": "word after",
+"v": 2
+},
+"6/102:6:1-1": {
+"ok": true,
+"at": "36945-39506",
+"margin": 9.1,
+"other": "end cut",
+"v": 2
+},
+"6/102:7:2-2": {
+"ok": true,
+"at": "44306-47646",
+"margin": 3.1,
+"other": "start cut",
+"v": 2
+},
+"6/102:8:2-2": {
+"ok": false,
+"at": "53846-56706",
+"margin": -9.5,
+"other": "word before",
+"v": 2,
+"tried": true
+},
+"6/102:8:3-4": {
+"ok": false,
+"at": "56706-58726",
+"margin": -8.8,
+"other": "last word missing",
+"v": 2,
+"tried": true
+},
+"6/103:2:2-2": {
+"ok": true,
+"at": "4286-6986",
+"margin": 1.9,
+"other": "start cut",
 "v": 2
 },
 "6/104:1:1-2": {
@@ -3729,7 +4012,7 @@
 "at": "1679990-1681506",
 "margin": -1.6,
 "other": "first word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "6/27:22:5-5": {
@@ -3744,7 +4027,7 @@
 "at": "726655-730266",
 "margin": -1.0,
 "other": "end cut",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "6/2:13:13-17": {
@@ -3769,6 +4052,43 @@
 "other": "word after",
 "v": 2
 },
+"6/3:122:2-3": {
+"ok": true,
+"at": "4064686-4070146",
+"margin": 1.9,
+"other": "first word missing",
+"v": 3
+},
+"6/41:44:9-9": {
+"ok": false,
+"at": "1103646-1106866",
+"margin": -17.1,
+"other": "start cut",
+"v": 2,
+"tried": true
+},
+"6/43:39:4-5": {
+"ok": false,
+"at": "864726-867226",
+"margin": -3.9,
+"other": "word after",
+"v": 3,
+"tried": true
+},
+"6/54:2:7-7": {
+"ok": true,
+"at": "20486-23807",
+"margin": 10.1,
+"other": "end cut",
+"v": 2
+},
+"6/55:39:8-8": {
+"ok": true,
+"at": "477026-483280",
+"margin": 4.3,
+"other": "word before",
+"v": 2
+},
 "6/5:61:5-6": {
 "ok": true,
 "at": "3049126-3051486",
@@ -3781,6 +4101,20 @@
 "at": "64246-66706",
 "margin": 2.8,
 "other": "word after",
+"v": 2
+},
+"6/75:12:4-4": {
+"ok": true,
+"at": "76546-79620",
+"margin": 5.3,
+"other": "start cut",
+"v": 2
+},
+"6/75:27:1-3": {
+"ok": true,
+"at": "185925-193000",
+"margin": 5.8,
+"other": "first word missing",
 "v": 2
 },
 "6/77:20:2-2": {
@@ -3876,16 +4210,18 @@
 "6/7:176:20-21": {
 "ok": false,
 "at": "5716866-5718946",
-"margin": -5.2,
+"margin": -5.1,
 "other": "first word missing",
-"v": 2
+"v": 3,
+"tried": true
 },
 "6/7:189:20-21": {
 "ok": false,
 "at": "6094506-6096586",
 "margin": -3.7,
 "other": "word after",
-"v": 2
+"v": 3,
+"tried": true
 },
 "6/80:12:2-2": {
 "ok": true,
@@ -3923,12 +4259,19 @@
 "other": "word after",
 "v": 2
 },
+"6/82:19:4-5": {
+"ok": true,
+"at": "157766-161546",
+"margin": 1.8,
+"other": "word after",
+"v": 2
+},
 "6/83:15:3-4": {
 "ok": false,
 "at": "153006-155506",
 "margin": -1.0,
 "other": "first word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "6/83:25:2-3": {
@@ -4040,6 +4383,35 @@
 "at": "46946-48966",
 "margin": 3.5,
 "other": "word after",
+"v": 2
+},
+"6/87:5:2-2": {
+"ok": true,
+"at": "29446-32246",
+"margin": 9.3,
+"other": "start cut",
+"v": 2
+},
+"6/87:7:3-3": {
+"ok": false,
+"at": "44746-46726",
+"margin": -8.3,
+"other": "word after",
+"v": 2,
+"tried": true
+},
+"6/87:9:1-4": {
+"ok": true,
+"at": "66486-74460",
+"margin": 0.9,
+"other": "end cut",
+"v": 2
+},
+"6/87:9:2-3": {
+"ok": true,
+"at": "68306-70806",
+"margin": 5.0,
+"other": "first word missing",
 "v": 2
 },
 "6/88:15:1-1": {
@@ -4240,7 +4612,7 @@
 "at": "50306-51866",
 "margin": -2.7,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "6/90:8:2-3": {
@@ -4304,6 +4676,41 @@
 "at": "36950-40146",
 "margin": 4.4,
 "other": "last word missing",
+"v": 2
+},
+"6/92:19:4-5": {
+"ok": true,
+"at": "136606-139860",
+"margin": 3.1,
+"other": "first word missing",
+"v": 2
+},
+"6/92:20:2-2": {
+"ok": true,
+"at": "143666-146506",
+"margin": 0.1,
+"other": "end cut",
+"v": 2
+},
+"6/92:2:1-1": {
+"ok": true,
+"at": "5915-8366",
+"margin": 8.9,
+"other": "start cut",
+"v": 2
+},
+"6/92:5:2-3": {
+"ok": true,
+"at": "29666-32066",
+"margin": 1.4,
+"other": "first word missing",
+"v": 2
+},
+"6/92:8:2-3": {
+"ok": true,
+"at": "50006-52246",
+"margin": 2.9,
+"other": "first word missing",
 "v": 2
 },
 "6/93:10:2-2": {
@@ -4724,6 +5131,48 @@
 "at": "37006-38246",
 "margin": 2.5,
 "other": "first word missing",
+"v": 2
+},
+"7/102:4:1-1": {
+"ok": true,
+"at": "12800-14486",
+"margin": 4.5,
+"other": "word after",
+"v": 2
+},
+"7/102:6:1-1": {
+"ok": true,
+"at": "26165-28326",
+"margin": 8.3,
+"other": "end cut",
+"v": 2
+},
+"7/102:7:2-2": {
+"ok": true,
+"at": "33346-36046",
+"margin": 5.6,
+"other": "end cut",
+"v": 2
+},
+"7/102:8:2-2": {
+"ok": true,
+"at": "41886-44126",
+"margin": 0.4,
+"other": "start cut",
+"v": 2
+},
+"7/102:8:3-4": {
+"ok": true,
+"at": "44126-45766",
+"margin": 1.2,
+"other": "last word missing",
+"v": 2
+},
+"7/103:2:2-2": {
+"ok": true,
+"at": "2986-5546",
+"margin": 0.9,
+"other": "start cut",
 "v": 2
 },
 "7/104:1:1-2": {
@@ -5610,7 +6059,7 @@
 "at": "466890-469166",
 "margin": -2.8,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "7/2:13:13-17": {
@@ -5635,6 +6084,42 @@
 "other": "first word missing",
 "v": 2
 },
+"7/3:122:2-3": {
+"ok": true,
+"at": "2842606-2847006",
+"margin": 0.1,
+"other": "first word missing",
+"v": 3
+},
+"7/41:44:9-9": {
+"ok": false,
+"at": "877526-879946",
+"margin": -17.4,
+"other": "start cut",
+"v": 2,
+"tried": true
+},
+"7/43:39:4-5": {
+"ok": true,
+"at": "570166-571666",
+"margin": 3.0,
+"other": "first word missing",
+"v": 2
+},
+"7/54:2:7-7": {
+"ok": true,
+"at": "13746-15323",
+"margin": 12.7,
+"other": "end cut",
+"v": 2
+},
+"7/55:39:8-8": {
+"ok": true,
+"at": "334426-339000",
+"margin": 5.0,
+"other": "word before",
+"v": 2
+},
 "7/5:61:5-6": {
 "ok": true,
 "at": "2096386-2097906",
@@ -5647,6 +6132,20 @@
 "at": "43086-45086",
 "margin": 4.1,
 "other": "word after",
+"v": 2
+},
+"7/75:12:4-4": {
+"ok": true,
+"at": "58146-60168",
+"margin": 3.7,
+"other": "start cut",
+"v": 2
+},
+"7/75:27:1-3": {
+"ok": true,
+"at": "128692-134097",
+"margin": 7.6,
+"other": "first word missing",
 "v": 2
 },
 "7/77:20:2-2": {
@@ -5726,6 +6225,22 @@
 "other": "end cut",
 "v": 2
 },
+"7/7:176:20-21": {
+"ok": false,
+"at": "4189626-4191926",
+"margin": -4.0,
+"other": "last word missing",
+"v": 3,
+"tried": true
+},
+"7/7:189:20-21": {
+"ok": false,
+"at": "4481346-4483026",
+"margin": -7.3,
+"other": "word after",
+"v": 3,
+"tried": true
+},
 "7/80:12:2-2": {
 "ok": true,
 "at": "49666-51666",
@@ -5762,12 +6277,19 @@
 "other": "word after",
 "v": 2
 },
+"7/82:19:4-5": {
+"ok": true,
+"at": "117206-120466",
+"margin": 1.5,
+"other": "word after",
+"v": 2
+},
 "7/83:15:3-4": {
 "ok": false,
 "at": "111026-112446",
 "margin": -3.3,
 "other": "first word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "7/83:25:2-3": {
@@ -5872,6 +6394,39 @@
 "ok": true,
 "at": "35026-36786",
 "margin": 5.7,
+"other": "first word missing",
+"v": 2
+},
+"7/87:5:2-2": {
+"ok": true,
+"at": "17346-19866",
+"margin": 6.6,
+"other": "start cut",
+"v": 2
+},
+"7/87:7:3-3": {
+"ok": true,
+"at": "26926-29026",
+"margin": 1.6,
+"other": "word after",
+"v": 2,
+"tried": true,
+"use": [
+26926,
+28946
+]
+},
+"7/87:9:1-4": {
+"ok": true,
+"at": "41275-46189",
+"margin": 4.2,
+"other": "end cut",
+"v": 2
+},
+"7/87:9:2-3": {
+"ok": true,
+"at": "42286-44306",
+"margin": 5.0,
 "other": "first word missing",
 "v": 2
 },
@@ -6057,7 +6612,7 @@
 "at": "21586-23186",
 "margin": -0.1,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "7/90:5:3-4": {
@@ -6072,7 +6627,7 @@
 "at": "31566-32366",
 "margin": -4.4,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "7/90:8:2-3": {
@@ -6136,6 +6691,41 @@
 "at": "23325-25626",
 "margin": 3.8,
 "other": "word after",
+"v": 2
+},
+"7/92:19:4-5": {
+"ok": true,
+"at": "84686-87786",
+"margin": 2.9,
+"other": "first word missing",
+"v": 2
+},
+"7/92:20:2-2": {
+"ok": true,
+"at": "89786-92586",
+"margin": 0.8,
+"other": "word before",
+"v": 2
+},
+"7/92:2:1-1": {
+"ok": true,
+"at": "3280-5206",
+"margin": 6.7,
+"other": "start cut",
+"v": 2
+},
+"7/92:5:2-3": {
+"ok": true,
+"at": "18686-19966",
+"margin": 0.4,
+"other": "word before",
+"v": 2
+},
+"7/92:8:2-3": {
+"ok": true,
+"at": "30186-31666",
+"margin": 0.4,
+"other": "first word missing",
 "v": 2
 },
 "7/93:10:2-2": {
@@ -6305,7 +6895,7 @@
 "at": "27786-29006",
 "margin": -6.0,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "7/96:9:3-3": {
@@ -6908,7 +7498,7 @@
 "at": "847266-849566",
 "margin": -18.0,
 "other": "first word missing",
-"v": 2
+"v": 3
 },
 "9002/1:1:1-2": {
 "ok": true,
@@ -6969,9 +7559,9 @@
 "9002/23:93:1-2": {
 "ok": false,
 "at": "1062239-1063046",
-"margin": -5.2,
+"margin": -1.9,
 "other": "first word missing",
-"v": 2
+"v": 3
 },
 "9002/27:22:5-5": {
 "ok": true,
@@ -6985,7 +7575,7 @@
 "at": "389906-391526",
 "margin": -2.3,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "9002/2:13:13-17": {
@@ -7010,6 +7600,42 @@
 "other": "first word missing",
 "v": 2
 },
+"9002/3:122:2-3": {
+"ok": true,
+"at": "2396946-2399666",
+"margin": 0.1,
+"other": "first word missing",
+"v": 2
+},
+"9002/41:44:9-9": {
+"ok": false,
+"at": "733266-734386",
+"margin": -16.3,
+"other": "start cut",
+"v": 2,
+"tried": true
+},
+"9002/43:39:4-5": {
+"ok": true,
+"at": "465706-466906",
+"margin": 2.4,
+"other": "first word missing",
+"v": 2
+},
+"9002/54:2:7-7": {
+"ok": true,
+"at": "13706-14940",
+"margin": 6.7,
+"other": "start cut",
+"v": 2
+},
+"9002/55:39:8-8": {
+"ok": true,
+"at": "247386-252295",
+"margin": 4.9,
+"other": "word before",
+"v": 2
+},
 "9002/5:61:5-6": {
 "ok": true,
 "at": "1857266-1858446",
@@ -7021,6 +7647,20 @@
 "ok": true,
 "at": "34706-36326",
 "margin": 4.1,
+"other": "first word missing",
+"v": 2
+},
+"9002/75:12:4-4": {
+"ok": true,
+"at": "53786-55200",
+"margin": 4.7,
+"other": "start cut",
+"v": 2
+},
+"9002/75:27:1-3": {
+"ok": true,
+"at": "119146-125000",
+"margin": 5.7,
 "other": "first word missing",
 "v": 2
 },
@@ -7094,6 +7734,22 @@
 "other": "start cut",
 "v": 2
 },
+"9002/7:176:20-21": {
+"ok": false,
+"at": "3512746-3514686",
+"margin": -6.4,
+"other": "last word missing",
+"v": 3,
+"tried": true
+},
+"9002/7:189:20-21": {
+"ok": false,
+"at": "3766586-3767886",
+"margin": -8.3,
+"other": "word after",
+"v": 3,
+"tried": true
+},
 "9002/80:12:2-2": {
 "ok": true,
 "at": "48506-50726",
@@ -7156,6 +7812,13 @@
 "at": "6706-8150",
 "margin": 5.2,
 "other": "start cut",
+"v": 2
+},
+"9002/87:9:1-4": {
+"ok": true,
+"at": "36760-40500",
+"margin": 1.9,
+"other": "end cut",
 "v": 2
 },
 "9002/88:17:2-2": {
@@ -7369,7 +8032,7 @@
 "at": "27920-28926",
 "margin": -4.3,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "9002/96:9:3-3": {
@@ -7849,7 +8512,7 @@
 "at": "745086-746646",
 "margin": -15.4,
 "other": "first word missing",
-"v": 2
+"v": 3
 },
 "9008/1:1:1-2": {
 "ok": true,
@@ -7910,9 +8573,9 @@
 "9008/23:93:1-2": {
 "ok": false,
 "at": "856166-856946",
-"margin": -5.3,
+"margin": -3.9,
 "other": "first word missing",
-"v": 2
+"v": 3
 },
 "9008/27:22:5-5": {
 "ok": true,
@@ -7926,7 +8589,7 @@
 "at": "352486-354066",
 "margin": -2.1,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "9008/2:13:13-17": {
@@ -7951,12 +8614,53 @@
 "other": "first word missing",
 "v": 2
 },
+"9008/3:122:2-3": {
+"ok": true,
+"at": "2173486-2176926",
+"margin": 1.5,
+"other": "first word missing",
+"v": 2,
+"tried": true,
+"use": [
+2173646,
+2176926
+]
+},
+"9008/41:44:9-9": {
+"ok": false,
+"at": "657726-659406",
+"margin": -13.9,
+"other": "start cut",
+"v": 2,
+"tried": true
+},
+"9008/43:39:4-5": {
+"ok": false,
+"at": "415426-416646",
+"margin": -3.9,
+"other": "end cut",
+"v": 3
+},
+"9008/54:2:7-7": {
+"ok": true,
+"at": "14466-15770",
+"margin": 6.8,
+"other": "start cut",
+"v": 2
+},
+"9008/55:39:8-8": {
+"ok": true,
+"at": "214326-217580",
+"margin": 3.2,
+"other": "word before",
+"v": 2
+},
 "9008/5:61:5-6": {
 "ok": false,
 "at": "1674806-1676106",
 "margin": 0,
 "other": "recording missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "9008/68:7:5-6": {
@@ -7964,6 +8668,20 @@
 "at": "33366-35226",
 "margin": 1.5,
 "other": "word after",
+"v": 2
+},
+"9008/75:12:4-4": {
+"ok": true,
+"at": "47126-48600",
+"margin": 3.2,
+"other": "start cut",
+"v": 2
+},
+"9008/75:27:1-3": {
+"ok": true,
+"at": "103486-106840",
+"margin": 5.7,
+"other": "last word missing",
 "v": 2
 },
 "9008/77:20:2-2": {
@@ -8036,6 +8754,14 @@
 "other": "start cut",
 "v": 2
 },
+"9008/7:176:20-21": {
+"ok": false,
+"at": "3087046-3088926",
+"margin": -3.5,
+"other": "last word missing",
+"v": 3,
+"tried": true
+},
 "9008/80:12:2-2": {
 "ok": true,
 "at": "42886-44626",
@@ -8098,6 +8824,13 @@
 "at": "5366-6760",
 "margin": 6.7,
 "other": "start cut",
+"v": 2
+},
+"9008/87:9:1-4": {
+"ok": true,
+"at": "33706-37320",
+"margin": 4.5,
+"other": "end cut",
 "v": 2
 },
 "9008/88:17:2-2": {
@@ -8308,9 +9041,9 @@
 "9008/96:7:1-2": {
 "ok": false,
 "at": "27386-28386",
-"margin": -12.2,
+"margin": -10.0,
 "other": "last word missing",
-"v": 2,
+"v": 3,
 "tried": true
 },
 "9008/96:9:3-3": {
@@ -8374,6 +9107,56 @@
 "at": "31886-33226",
 "margin": 5.4,
 "other": "start cut",
+"v": 2
+},
+"warsh/107:5": {
+"ok": true,
+"at": "48670-58170",
+"margin": 7.1,
+"other": "end cut",
+"v": 2
+},
+"warsh/108:1": {
+"ok": true,
+"at": "8200-16310",
+"margin": 9.8,
+"other": "first word missing",
+"v": 2
+},
+"warsh/1:3": {
+"ok": true,
+"at": "24100-28160",
+"margin": 5.9,
+"other": "first word missing",
+"v": 2
+},
+"warsh/2:8": {
+"ok": true,
+"at": "157010-177060",
+"margin": 9.4,
+"other": "start cut",
+"v": 2
+},
+"warsh/87:9": {
+"ok": false,
+"at": "72750-78630",
+"margin": -0.5,
+"other": "end cut",
+"v": 3,
+"tried": true
+},
+"warsh/91:15": {
+"ok": true,
+"at": "122340-127510",
+"margin": 1.9,
+"other": "last word missing",
+"v": 2
+},
+"warsh/99:1": {
+"ok": true,
+"at": "10110-16050",
+"margin": 6.0,
+"other": "end cut",
 "v": 2
 }
 }

@@ -130,7 +130,7 @@ function render(lang: Lang, doc: Doc): string {
       for (const rec of RECITERS) { const c = clip(rec.id, r); if (c) { cl[rec.id] = c; publish(rec.id, r); } }
       // no reciter's clip of these words passed the listening check: offer the whole ayah, heard the same way, and say so
       const whole = !Object.keys(cl).length;
-      if (whole) { const v = parseRef(o.v!); for (const rec of RECITERS) { const c = clip(rec.id, v); if (c) { cl[rec.id] = c; publish(rec.id, v); } } }
+      if (whole) { const v = parseRef(o.v!); for (const rec of RECITERS) { const c = clip(rec.id, v); if (c && c[1]! - c[0]! < 28000 /* the checker hears 30 seconds at a time */) { cl[rec.id] = c; publish(rec.id, v); } } }
       const mute = !Object.keys(cl).length; // nor the ayah: the words stay, without a button
       if (whole && !mute) wholes.add(`${o.v} ${o.w ?? ""}`.trim());
       if (mute) silent.add(`${o.v} ${o.w ?? ""}`.trim()); else { clips[k] = [r.s, cl]; scripts.add("player"); }

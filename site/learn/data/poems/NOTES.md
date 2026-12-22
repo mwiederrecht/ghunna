@@ -102,6 +102,21 @@ images again (23 December 2026): the Tuhfah with A, B, C and D, al-Jazariyyah wi
 - Readings were added at al-Jazariyyah 40 and at Tuhfah 7, 27, 37, 41, 46, 48, 50 and 51.
 - The hashes of al-Jazariyyah A to D and of Tuhfah D changed with these corrections.
 
+## Against old copies
+
+On 23 December 2026 every line was also compared once with copies older than any modern edition. Only
+the wording was compared for the Tuhfah, because that print has no vowels.
+
+- Tuhfat al-Atfal: Cairo, al-Maymaniyya, 1317 AH (1900), https://archive.org/details/AAlexandrina-164086.
+  The wording is the same except in four lines, where the print has `أدغما` (10), `كان` (11), `حروفها` (39)
+  and `تاريخه` (59). Line 3 is misprinted there and a word in 36 is unclear.
+- Al-Jazariyyah: the same print, and an undated vowelled manuscript,
+  https://archive.org/details/abusalim604_gmail_20131223_0433. Each differs from the main text in places
+  where the other agrees with it. Both differ from it at `n` 77 (`وجب`) and 78 (`في مصحف الإمام`), and both
+  lack `n` 107 and 108, the lines added later. At 48, 89 and 102 the difference is spelling.
+
+The main text was not changed for these: the editions above rest on older manuscripts there.
+
 ## Limits
 
 - Editions A to E of al-Jazariyyah and A to D of the Tuhfah are page images. They were read by eye.
