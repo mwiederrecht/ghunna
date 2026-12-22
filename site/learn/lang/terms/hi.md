@@ -1,6 +1,6 @@
 # Hindi terms (hi)
 
-Written by AI, 22 Dec 2026. The spelling, meaning and use of each term come from Hindi pages that were opened and read on that day. Rules come from the site's own Arabic sources, never from this list. No reader has checked these pages yet.
+Written by AI, 22 Dec 2026. The spelling, meaning and use of each term come from Hindi pages that were opened and read on that day. Rules come from the site's own Arabic sources, never from this list. On the same day a second AI pass, separate from the one that wrote the pages, compared every page with the English, opened again every page of [M] that a footnote uses, and corrected the pages and this list. No person has read them.
 
 ## Sources
 
@@ -42,7 +42,10 @@ So 2 counts are 1 alif, 4 to 5 are 2 to 2.5 alif, 6 are 3 alif.
 | बारीक | तरक़ीक़; हल्का | [M28] "बारीक पढ़ना"; [E] "हल्का बनाकर" |
 | क़लक़ला | क़ल्क़ला | [M18] "क़ल्क़ला ख़ूब ज़ाहिर होगा"; [R] "आवाज़ में जुंबिश होती है" |
 | मद; मद्दे मुत्तसिल, मुनफ़सिल, आरिज़, लीन, लाज़िम | मुन्फ़सिल | [M30] all five named with their lengths |
-| खड़ा ज़बर, खड़ी ज़ेर, उल्टा पेश | खड़ी हरकात | [M13] |
+| खड़ा ज़बर, खड़ा ज़ेर, उल्टा पेश | खड़ी हरकात | [M13] "खड़े ज़बर, खड़े ज़ेर और उल्टे पेश को खड़ी हरकात कहते हैं" |
+| ज़ाइद अलिफ़ (small circle on the alif) | | [M32] six words where it is read at a stop and not in joining, one with both ways at a stop, the rest never read |
+| सिफ़ात, जहर | सिफ़ते | [E] "हुरूफ़ की मुख़्तलिफ़ सिफ़ते भी होती हैं। जैसे: इस्तेलाअ, जहर, क़लक़ला" |
+| इस्तिअला | इस्तेलाअ | [E] as above |
 | मख़रज, मख़ारिज | मख़्रज | [M] "जिस जगह से हर्फ़ अदा होता है उसे मख़्रज कहते हैं" |
 | ख़ैशूम | नाक का बांसा | [M] "ख़ैशूम (नाक का बांसा)" |
 | शम्सी, क़मरी हर्फ़ | हुरूफ़े शम्सी, हुरूफ़े क़मरी | [E] |
@@ -54,10 +57,18 @@ So 2 counts are 1 alif, 4 to 5 are 2 to 2.5 alif, 6 are 3 alif.
 
 ## Names not found in a Hindi teaching source
 
-मद्दे असली (तबई), मद्दे बदल, मद्दे इवज़, रौम and the names of the qualities of the letters are written the way the same words are said in Urdu. They were not found in the Hindi books opened here.
+मद्दे असली (तबई), मद्दे बदल, मद्दे इवज़, रौम, इश्माम and the names of the qualities of the letters other than जहर, इस्तिअला and क़लक़ला are written the way the same words are said in Urdu. They were not found in the Hindi pages opened here, and three more web searches on 22 Dec 2026 found no Hindi page that uses them. Each is explained in plain words where it is used.
+
+## हरकत has two meanings
+
+In Hindi teaching books हरकत is both a vowel sign ([M4]) and a count ([M11]). On these pages it is the count. For the vowel signs the pages say ज़बर, ज़ेर या पेश. The page on length says this once in words.
+
+## No reading line
+
+The learning pages show no Devanagari spelling of the Quran words, as on the Urdu and Bengali pages. Hindi readers drop the last unwritten "a" of a word, so a word ending in a short ज़बर would be read without it, and several Arabic letters share one Devanagari letter. Where a caption needs a word, it says which letter to listen for.
 
 ## Stop signs in Indian mushafs
 
-[M35] names them: ○ आयत; मीम "वक़्फ़े लाज़िम"; तोय "वक़्फ़े मुत्लक़"; जीम "वक़्फ़े जाइज़"; ज़ा "वक़्फ़े मुजव्वज़"; साद "वक़्फ़े मुरख़्ख़स"; लाम-अलिफ़.
+[M35] names them: ○ आयत; मीम "वक़्फ़े लाज़िम"; तोए "वक़्फ़े मुत्लक़"; जीम "वक़्फ़े जाइज़"; ज़ा "वक़्फ़े मुजव्वज़"; साद "वक़्फ़े मुरख़्ख़स"; लाम-अलिफ़.
 
 For जीम this book says stopping is better and going on is allowed. The Madinah mushaf says both are equal. The waqf page says so.

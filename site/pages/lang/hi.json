@@ -1,8 +1,8 @@
 {
- "name": "हिन्दी",
+ "name": "हिंदी",
  "dir": "ltr",
  "locale": "hi_IN",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "क़ायदों की सूची",
   "Every rule, with its line.": "हर क़ायदा, अपने शेर के साथ।",
@@ -41,7 +41,7 @@
   "The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.": "इंजन, tokenizer, क़ायदों का टेबल, हर्फ़ों की प्रोफ़ाइल और रिवायत के पैरामीटर, क़ुरआन के टेक्स्ट के बिना। Tanzil Uthmani encoding वाले अपने input के साथ <code>annotate(text)</code> इस्तेमाल करें।",
   "the tajweed library": "तजवीद की लाइब्रेरी",
   "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.": "<b>ghunna</b> (<span class=\"ar\">غُنّة</span>): तजवीद में नाक से निकलने वाली आवाज़; लाइब्रेरी का नाम इसी पर है। MIT लाइसेंस। क़ुरआन का टेक्स्ट: Tanzil (बिना किसी बदलाव के, हवाले के साथ)। हर क़ायदा अपने शेर का हवाला देता है।",
-  "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.": "ghunna, तजवीद की लाइब्रेरी: क्लासिकल तजवीद का derivation इंजन। हरकतों वाला उस्मानी टेक्स्ट दें, क़ायदों के annotation लें, हर span पर तोहफ़तुल अतफ़ाल या मुक़द्दमा जज़रिय्या के शेर का हवाला।",
+  "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.": "ghunna, तजवीद की लाइब्रेरी: क्लासिकल तजवीद का derivation इंजन। ज़बर, ज़ेर, पेश लगा उस्मानी टेक्स्ट दें, क़ायदों के annotation लें, हर span पर तोहफ़तुल अतफ़ाल या मुक़द्दमा जज़रिय्या के शेर का हवाला।",
   "Learn tajweed": "तजवीद सीखें",
   "The library": "लाइब्रेरी",
   "Overview": "एक नज़र में",
