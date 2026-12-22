@@ -4,7 +4,6 @@
  "names": "en",
  "translit": {
   "sh": "sy",
-  "dh": "dz",
   "ʿayn": "ʿain"
  },
  "mushaf": "ms/",
@@ -148,8 +147,12 @@
   "sakt": ["Saktah", "Berhenti seketika tanpa mengambil nafas, kemudian teruskan."]
  },
  "reciters": {},
+ "sources": {
+  "MSMAMNUK": "<a href=\"https://ejournal.um.edu.my/index.php/JUD/article/download/4214/2061\" rel=\"noopener\">Daud Ismail dan lain-lain, Dabt Mushaf Uthmani, Jurnal Usuluddin 20 (2005), Universiti Malaya, h. 138</a>",
+  "MSBH": "<a href=\"https://www.bharian.com.my/rencana/agama/2019/07/588867/berguru-dalami-ilmu-tajwid\" rel=\"noopener\">Berita Harian, Berguru dalami ilmu tajwid, 25 Julai 2019</a>"
+ },
  "name": "Bahasa Melayu",
- "checked": false,
+ "checked": true,
  "count": {
   "other": "{n} harakat"
  },

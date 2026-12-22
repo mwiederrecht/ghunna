@@ -2,7 +2,7 @@
  "name": "Bahasa Melayu",
  "dir": "ltr",
  "locale": "ms_MY",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Katalog hukum",
   "Every rule, with its line.": "Setiap hukum, dengan baitnya.",
