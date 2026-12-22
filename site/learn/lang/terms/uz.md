@@ -58,8 +58,13 @@ So the counts on the pages are the same as in Uzbek lessons, and one alif is two
 | hamzai vasl | vasliy hamza | [O] "Қатъий ва васлий ҳамзалар". "Hamzai vasl" as in the Uzbek locale of mushaftajweed |
 | qamariy harf, shamsiy harf | | [G7] "Lomi ta'rif va fe'l lomi – qamariy va shamsiy harflar" |
 | ochiq xato, yashirin xato | lahni jaliy, lahni xofiy | [L] "лаҳни жалий", "лаҳни хофий"; [G6] |
+| asliy mad, farʼiy mad | | [G2] "Madd far'iy – madd harfidan keyin hamza yoki sukun kelgani sababli ko'proq cho'ziladigan madd"; [G7] "asliy va far'iy madd" |
+| kalimiy, harfiy; musaqqal, muxaffaf | | [G7] "Madd lozim turlari – kalimiy va harfiy, musaqqal va muxaffaf" |
+| sogʻir (kichik) idgʻom | | [M] "Идғом мислайни соғир" |
 
 UNVERIFIED in an Uzbek source opened here, taken from the Uzbek locale of mushaftajweed: ravm, ishmom, imola, tashil, naql, taqlil, ivaz mad, lafzi jalola. Also ours: the names of the stop kinds (tom, kofiy, hasan, qabih). The checking pass searched old.quran.uz, old.islom.uz and Guliston Academy for all of these again and did not find them. Each one is explained in plain words on the page that teaches it.
+
+For the poems, not found in an Uzbek source on 23 Dec 2026 and so our own choice: kabir (katta) idgʻom, bosh mushaf for al-mushaf al-imam, and ajratib / qoʻshib yozilgan for maqtuʼ and mavsul.
 
 ## Choices
 

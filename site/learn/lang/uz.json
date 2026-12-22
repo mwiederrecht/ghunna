@@ -39,6 +39,9 @@
   "about": "Sayt haqida"
  },
  "pages": {
+  "poems": "Tajvid nazmlari",
+  "tuhfah": "Tuhfatul atfol, baytma-bayt",
+  "jazariyyah": "Muqaddimatul Jazariya, baytma-bayt",
   "404": "Sahifa topilmadi",
   "home": "Gʻunna nima",
   "how-long": "Gʻunna qancha choʻziladi",
@@ -81,6 +84,9 @@
   "privacy": "Maxfiylik"
  },
  "slugs": {
+  "poems": "tajvid-nazmlari",
+  "tuhfah": "tuhfatul-atfol-tarjimasi",
+  "jazariyyah": "jazariya-tarjimasi",
   "404": "404",
   "home": "",
   "how-long": "gunna-necha-harakat",
@@ -301,11 +307,18 @@
  },
  "name": "Oʻzbekcha",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} harakat",
   "other": "{n} harakat"
  },
  "ui": {
+  "poemFrom": "Bu qoida nazmlarda",
+  "poemLesson": "Dars:",
+  "poemSep": ", ",
+  "poemAlso": "Baʼzi nashrlarda",
+  "poemFor": "deb yozilgan, bizning matnda esa",
+  "poemSend": "Bu baytni yuborish",
   "play": "Tinglash",
   "slow": "Sekinroq",
   "loop": "Takrorlash",

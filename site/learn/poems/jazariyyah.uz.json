@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Kirish",
+  "9": "Maxrajlar",
+  "20": "Harflarning sifatlari",
+  "27": "Tajvid haqida",
+  "34": "Ehtiyot boʻlinadigan oʻrinlar",
+  "41": "Ro harfi",
+  "44": "Lom harfi va boshqa qoidalar",
+  "52": "Zod va zo",
+  "62": "Tashdidli nun va mim, mim sokin",
+  "65": "Nun sokin va tanvin",
+  "69": "Mad",
+  "73": "Vaqf va ibtido",
+  "79": "Ajratib va qoʻshib yozilgan soʻzlar",
+  "94": "Ochiq to",
+  "101": "Hamzai vasl",
+  "104": "Soʻz oxirida qanday toʻxtaladi"
+ },
+ "lines": {
+  "1": {
+   "tr": "Eshituvchi Robbining avfidan umidvor boʻlgan Muhammad ibn Jazariy Shofiʼiy shunday deydi:",
+   "ex": "Shoir oʻzini tanishtiradi. U hijriy 751-yilda tugʻilgan va hijriy 833-yilda, milodiy 1429-yilda vafot etgan. Shofiʼiy degani fiqhda imom Shofiʼiy mazhabida boʻlgan degani."
+  },
+  "2": {
+   "tr": "Allohga hamd boʻlsin. Alloh Oʻz paygʻambariga, Oʻzi tanlagan zotga salavot yoʻllasin:",
+   "ex": "Gap keyingi baytda davom etadi, u yerda Paygʻambar ﷺ ning ismlari aytiladi."
+  },
+  "3": {
+   "tr": "Muhammadga, u zotning oilasi va sahobalariga, Qurʼonni oʻrgatuvchiga va uni sevuvchiga.",
+   "ex": "Bu duoda kimlar borligiga qarang: Qurʼon ustozlari va uni sevadigan har bir kishi."
+  },
+  "4": {
+   "tr": "Soʻng: bu muqaddima, yaʼni Qurʼon oʻquvchisi bilishi kerak boʻlgan narsalarga kirish.",
+   "ex": "Nazmning Muqaddima degan nomi shu yerdan olingan. Shoir Ibn Jazariyga nisbat berib, unga “Jazariya” soʻzi qoʻshiladi."
+  },
+  "5": {
+   "tr": "Chunki ularga oʻqishni boshlashdan oldin, eng avvalo, bilish qatʼiy vojib:",
+   "ex": "Gap yana uch baytda davom etadi. Sharh yozganlar bu “vojib”ni tushuntirgan. Ali Qorining aytishicha, bu asosan shu ilmning oʻzi talab qiladigan, usiz boʻlmaydigan narsa. Zakariyo Ansoriy qoʻshadi: xato maʼnoni yoki grammatikani buzadigan joyda bu diniy vojib hamdir."
+  },
+  "6": {
+   "tr": "harflarning maxrajlari va sifatlarini, toki eng fasih tilda talaffuz qilsinlar,",
+   "ex": "Harfning maxraji uni ogʻiz yoki tomoqning qayeri chiqarishidir. Sifatlari esa uning qanday eshitilishi. Ikkalasini oʻrgansangiz, harflaringiz Qurʼon nozil boʻlgan ravshan arab tilidagidek eshitiladi."
+  },
+  "7": {
+   "tr": "tajvidni va toʻxtash joylarini puxta oʻrganib, mushaflarda nima qanday yozilganini ham bilib:",
+   "ex": "Tajvid har bir harfga haqqini berishdir. Mushaf Qurʼonning yozma nusxasi. Bu bayt va keyingisi nazm nimalarni oʻrgatishini sanaydi."
+  },
+  "8": {
+   "tr": "ulardagi ajratib yoki qoʻshib yozilgan har bir soʻzni va <x-a>ة</x-a> bilan yozilmagan muannas belgisi toni.",
+   "ex": "Baʼzi kichik soʻzlar bir joyda ikki soʻz, boshqa joyda bir soʻz qilib yozilgan. Baʼzi soʻzlar siz <x-a>ة</x-a> kutgan joyda ochiq <x-a>ت</x-a> bilan tugaydi. Nafasingiz yetmay, oʻsha yerda toʻxtashga majbur boʻlsangiz, buning ahamiyati bor."
+  },
+  "9": {
+   "tr": "Harflarning maxrajlari oʻn yettita, sinab koʻrgan kishi tanlagan fikrga koʻra.",
+   "ex": "Bu joy maxraj deyiladi. Uni topish uchun harfni unlisiz ayting va tovush qayerda toʻxtashini his qiling. Boshqa olimlar oʻn olti yoki oʻn toʻrtta sanaydi, lekin harflar bir xil aytiladi."
+  },
+  "10": {
+   "tr": "Boʻshliqdan alif va uning ikki singlisi chiqadi. Bular mad harflari, ular havoda tugaydi.",
+   "ex": "Mad choʻziq unli degani. Uchta choʻziq unli <x-a>ا و ي</x-a> ogʻizning hech bir joyiga tegmaydi. Tovush nafas tugaguncha oqib chiqadi."
+  },
+  "11": {
+   "tr": "Keyin halqning eng ichkarisidan hamza va <x-a>هـ</x-a>. Soʻng uning oʻrtasidan <x-a>ع</x-a> va <x-a>ح</x-a>.",
+   "ex": "Hamza ovozdagi kichik toʻsilish, <x-a>ء</x-a>. Eng ichkarisi koʻkrakka eng yaqin joyi."
+  },
+  "12": {
+   "tr": "Halqning eng yaqin joyidan <x-a>غ</x-a> va uning qoʻshnisi <x-a>خ</x-a>. Qof esa tilning eng orqasidan, yuqorida. Keyin kof",
+   "ex": "Halqning eng yaqin joyi ogʻizga tutash qismi. <x-a>ق</x-a> da tilning orqasi ustidagi yumshoq tanglayga tegadi. <x-a>ك</x-a> ning joyi keyingi baytda."
+  },
+  "13": {
+   "tr": "undan pastroqdan. Tilning oʻrtasidan <x-a>ج</x-a>, <x-a>ش</x-a> va <x-a>ي</x-a>. Zod esa til yonidan chiqadi, u yaqinlashganda",
+   "ex": "“Pastroq” ogʻizda biroz oldinroq degani. <x-a>ج ش ي</x-a> uchun tilning oʻrtasi tanglayga koʻtariladi. Bu yerda <x-a>ي</x-a> choʻziq unli emas, undosh yo."
+  },
+  "14": {
+   "tr": "oziq tishlarga, chapdan yoki oʻngdan. Lom esa yonning eng yaqin qismidan to oxirigacha.",
+   "ex": "<x-a>ض</x-a> uchun tilning yonini yuqori oziq tishlar boʻylab bosing. Ali Qori chap tomoni osonroq va koʻproq uchraydi, deydi. <x-a>ل</x-a> uchun tilning oldingi chetini tishlar ustidagi milkka tekkizing."
+  },
+  "15": {
+   "tr": "Nunni til uchidan, undan pastroqda chiqaring. Ro esa unga yaqin, til ustiga qarab biroz ichkariroqda.",
+   "ex": "“Undan pastroqda” lomning joyidan sal pastda degani. <x-a>ر</x-a> da til uchi <x-a>ن</x-a> ning joyiga yaqin boradi va tilning ustki tomoni ham biroz qoʻshiladi."
+  },
+  "16": {
+   "tr": "Qalin to, dol va ingichka to til uchidan va yuqori old tishlardan. Hushtaksimon harflarning joyi esa",
+   "ex": "<x-a>ط د ت</x-a> harflarining joyi bitta: til uchi yuqori old tishlar tubida. Hushtaksimon harflar: <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "yana til uchi va pastki old tishlarning usti. <x-a>ظ</x-a>, <x-a>ذ</x-a> va <x-a>ث</x-a> yuqori tishlarga tegishli,",
+   "ex": "<x-a>ص ز س</x-a> da til uchi pastki old tishlarga yaqinlashadi va havoga tor tirqish qoldiradi. Keyingi bayt <x-a>ظ ذ ث</x-a> ning joyini toʻldiradi."
+  },
+  "18": {
+   "tr": "ikkalasining uchidan. Labning ichidan esa yuqori old tishlarning uchi bilan fo chiqadi.",
+   "ex": "“Ikkalasi” til va yuqori tishlardir. Demak, <x-a>ظ ذ ث</x-a> da til uchi oʻsha tishlarning uchiga tegadi. <x-a>ف</x-a> da yuqori tishlar pastki labning ichiga tegadi."
+  },
+  "19": {
+   "tr": "Ikki labdan <x-a>و</x-a>, <x-a>ب</x-a> va <x-a>م</x-a>. Gʻunnaning maxraji esa xayshum, yaʼni burunning orqa tomoni.",
+   "ex": "Gʻunna nun va mimdagi burun ovozi. Gʻunna qilayotganda burningizni qising, u toʻxtaydi. Uning qayerdan chiqishini shundan bilasiz."
+  },
+  "20": {
+   "tr": "Ularning sifatlari jahr, raxova, istifola, infitoh va ismot. Endi ziddini ayting.",
+   "ex": "Bular juft-juft keladigan oʻnta sifatning beshtasi. Maʼnolari shu tartibda: nafassiz, oqadigan, past, ochiq va ogʻirroq aytiladigan. Keyingi baytlar qarama-qarshi sifatli harflarni sanaydi."
+  },
+  "21": {
+   "tr": "Hams harflari <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a> da. Shidda harflari <x-a>أَجِدْ قَطٍ بَكَتْ</x-a> soʻzlarida.",
+   "ex": "Oʻn harf nafasni chiqarib turadi: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Bu hams, jahrning ziddi. Sakkiz harfda tovush toʻsiladi: <x-a>أ ج د ق ط ب ك ت</x-a>. Bu shidda, raxovaning ziddi."
+  },
+  "22": {
+   "tr": "Raxova bilan shidda orasida <x-a>لِنْ عُمَرْ</x-a> harflari. Yettita koʻtarilgan harfni <x-a>خُصَّ ضَغْطٍ قِظْ</x-a> jamlaydi.",
+   "ex": "<x-a>ل ن ع م ر</x-a> da tovush yarim toʻsiladi, yarim oqadi. <x-a>خ ص ض غ ط ق ظ</x-a> da tilning orqasi koʻtariladi va shu ularni qalin qiladi. Bu istiʼlo, istifolaning ziddi."
+  },
+  "23": {
+   "tr": "Sod, zod, qalin to va zo itboq harflaridir. Izloq harflari esa <x-a>فَرَّ مِنْ لُبِّ</x-a> da.",
+   "ex": "<x-a>ص ض ط ظ</x-a> da til tanglayni qopqoqdek yopadi. Bu itboq, infitohning ziddi. <x-a>ف ر م ن ل ب</x-a> harflari til uchidan yoki lablardan oson sirgʻalib chiqadi. Bu izloq, ismotning ziddi."
+  },
+  "24": {
+   "tr": "Hushtaksimon harflar <x-a>ص</x-a>, <x-a>ز</x-a> va <x-a>س</x-a>. Qalqala <x-a>قُطْبُ جَدٍ</x-a> da. Lin harflari esa",
+   "ex": "Endi ziddi yoʻq yetti sifat keladi. <x-a>ص ز س</x-a> bilan birga ingichka hushtak eshitiladi. Qalqala <x-a>ق ط ب ج د</x-a> harflari unlisiz boʻlgandagi yengil silkinishdir. Lin harflari keyingi baytda."
+  },
+  "25": {
+   "tr": "unlisi yoʻq <x-a>و</x-a> va <x-a>ي</x-a>, ulardan oldin fatha kelganda. Inhirof esa, toʻgʻri fikrga koʻra,",
+   "ex": "Fatha qisqa <i>a</i>. Demak, lin <x-q v=\"2:38\" w=\"13\"/> va <x-q v=\"3:96\" w=\"3\"/> dagi yumshoq tovush. Inhirof ogʻish degani, u keyingi baytdagi ikki harfning sifati."
+  },
+  "26": {
+   "tr": "lom va roda bor. Roga takrir ham berilgan. Tafashshiy shin uchun. Zodni esa choʻzib, istitola bilan ayting.",
+   "ex": "<x-a>ل</x-a> va <x-a>ر</x-a> tovushi tilni aylanib oʻtadi. Takrir <x-a>ر</x-a> titrab ketishi mumkin degani. <x-a>ش</x-a> havosi ogʻiz boʻylab yoyiladi. <x-a>ض</x-a> tovushi tilning yoni boʻylab yuradi."
+  },
+  "27": {
+   "tr": "Tajvidga amal qilish qatʼiy lozim. Qurʼonni toʻgʻri oʻqimagan kishi gunohkor.",
+   "ex": "Bu soʻzlar bizga ikki xil yetib kelgan, ikkalasi ham shoirdan naql qilingan: bu yerdagidek “<b>toʻgʻri</b> oʻqimagan” va “<b>tajvid bilan</b> oʻqimagan”. Birinchisi notoʻgʻri oʻqishni qoralaydi. Ikkinchisi, soʻzma-soʻz olinsa, tajvidni tark etishni qoralaydi. Zakariyo Ansoriy va Ali Qori bu gunohni maʼnoni yoki grammatikani buzadigan oʻqish deb tushuntiradi, Ali Qori nozik qoidalarni mustahab deydi. Ali Qorining xabar berishicha, shoirning oʻgʻli yashirin xatolarni ham qoʻshgan. Olimlar bu vojib haqida nima deganini dars koʻrsatadi."
+  },
+  "28": {
+   "tr": "Chunki Alloh Qurʼonni u bilan nozil qilgan va u Undan bizga shunday yetib kelgan.",
+   "ex": "Qurʼon faqat yozib qoldirilmagan. U boshidan eʼtibor bilan oʻqib kelingan va har bir ustoz shu oʻqishni keyingisiga yetkazgan."
+  },
+  "29": {
+   "tr": "U yana tilovatning bezagi, ado va qiroatning ziynatidir.",
+   "ex": "Yaxshi tajvid oʻqishingizni chiroyli qiladi. U shundoq ham qimmatli narsaga taqilgan taqinchoqqa oʻxshaydi."
+  },
+  "30": {
+   "tr": "U harflarga haqqini, yaʼni oʻziga xos har bir sifatini, hamda shundan kelib chiqadiganini berishdir.",
+   "ex": "Harfning “haqqi” unda har doim bor narsa, masalan <x-a>ص</x-a> da tilning koʻtarilishi. “Kelib chiqadigani” esa shuning natijasi, masalan qalin tovush."
+  },
+  "31": {
+   "tr": "Va har birini asliga qaytarish hamda oʻxshashini ham xuddi shunday aytishdir.",
+   "ex": "Asli harf chiqadigan joy. Bir tekis oʻqing: <x-a>ق</x-a> ni bir soʻzda yaxshi aytsangiz, keyingisida ham shunday yaxshi ayting."
+  },
+  "32": {
+   "tr": "Toʻliq, oʻzini qiynamasdan, talaffuzda muloyim, zoʻriqmasdan.",
+   "ex": "Har bir qoidani toʻliq bajaring, lekin oshirib yubormang. Yaxshi tajvid yengil eshitiladi, zoʻrma-zoʻraki emas."
+  },
+  "33": {
+   "tr": "Uni egallash bilan tark etish orasida kishining oʻz ogʻzi bilan mashq qilishidan boshqa narsa yoʻq.",
+   "ex": "Qiyin tuyulganda shu baytni eslang. Tajvid yaxshi ustozdan keyin qayta-qayta takrorlash bilan keladi."
+  },
+  "34": {
+   "tr": "Istifola harflarini ingichka ayting va alif talaffuzini qalin qilishdan ehtiyot boʻling.",
+   "ex": "Istifola harflari <x-a>خ ص ض غ ط ق ظ</x-a> dan boshqa hammasi. Bayt har qanday alif haqida gapiradi, lekin shoirning oʻz kitobi “An-Nashr”da alif oʻzidan oldingi harfga ergashadi, deyilgan. Darsimiz ham shuni oʻrgatadi: qalin harfdan keyin qalin, ingichka harfdan keyin ingichka."
+  },
+  "35": {
+   "tr": "<x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> va <x-a>اللَّه</x-a> dagi hamzani ingichka ayting. Keyin <x-a>لِلَّهِ</x-a> va <x-a>لَنَا</x-a> dagi lomni ham,",
+   "ex": "Bularni <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> va <x-q v=\"2:7\" w=\"2\"/> da, keyin <x-q v=\"1:2\" w=\"2\"/> va <x-q v=\"2:32\" w=\"5\"/> da koʻrasiz. Keyingi harf qalin boʻlsa ham, hamza qalin boʻlib ketmasin."
+  },
+  "36": {
+   "tr": "<x-a>وَلْيَتَلَطَّفْ</x-a> da, <x-a>عَلَى اللَّه</x-a> da va <x-a>وَلَا الض</x-a> dagi lomni ham. Yana <x-a>مَخْمَصَة</x-a> va <x-a>مَرَض</x-a> dagi mimni,",
+   "ex": "Bu yerda har bir ingichka harf qalin harfga yaqin turibdi, shuning uchun uni adashib qalin aytish oson. Joylari: <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> va <x-q v=\"2:10\" w=\"3\"/>. Shoir <x-a>ولا الضالين</x-a> ni faqat vazn uchun qisqartirgan."
+  },
+  "37": {
+   "tr": "<x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> va <x-a>بِذِي</x-a> dagi boni ham. Shidda va jahrni saqlashga harakat qiling: ular",
+   "ex": "Bu soʻzlar <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> va <x-q v=\"4:36\" w=\"9\"/> da. Boni ingichka ayting, lekin kuchini ham saqlang. Keyingi bayt misollar beradi."
+  },
+  "38": {
+   "tr": "boda va jimda bor, <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> va <x-a>الْفَجْر</x-a> dagi kabi.",
+   "ex": "Joylari: <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> va <x-q v=\"2:187\" w=\"42\"/>. Tovushni toʻliq toʻsing va nafas chiqarmang. Aks holda <x-a>ب</x-a> harfi <x-a>ف</x-a> ga, <x-a>ج</x-a> esa <x-a>ش</x-a> ga oʻxshab qoladi."
+  },
+  "39": {
+   "tr": "Qalqala harfi unlisiz boʻlsa, uni aniq ayting. Vaqfda boʻlsa, yana ham aniqroq boʻladi.",
+   "ex": "Qalqala <x-a>ق ط ب ج د</x-a> harflaridagi yengil silkinish. U oʻqish oʻrtasida yengil, toʻxtaganda kuchliroq boʻladi."
+  },
+  "40": {
+   "tr": "<x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> va <x-a>الْحَقّ</x-a> dagi <x-a>ح</x-a> ni, <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> va <x-a>يَسْقُو</x-a> dagi <x-a>س</x-a> ni ham aniq ayting.",
+   "ex": "Yaqinida qalin harf boʻlsa ham, <x-a>ح</x-a> va <x-a>س</x-a> ingichka qolsin. <x-a>س</x-a> qalin boʻlsa, <x-a>ص</x-a> ga aylanib qoladi. Joylari: <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> va <x-q v=\"28:23\" w=\"10\"/>. Shoir oxirgi ikki soʻzni vazn uchun qisqartirgan."
+  },
+  "41": {
+   "tr": "Ro kasrali boʻlsa, uni ingichka ayting. Kasradan keyin unlisiz kelganda ham shunday,",
+   "ex": "Kasra qisqa <i>i</i>. Misollar: <x-q v=\"2:22\" w=\"16\"/>, unda roning oʻzi kasrali, va <x-q v=\"2:49\" w=\"5\"/>, unda ro kasradan keyin kelgan. Shartlarini keyingi bayt aytadi."
+  },
+  "42": {
+   "tr": "agar u koʻtarilgan harfdan oldin kelmasa va kasra asliy boʻlsa.",
+   "ex": "Shu soʻzda rodan keyin koʻtarilgan harf kelsa, ro qalin qoladi: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> va <x-q v=\"89:14\" w=\"3\"/>. Kasra faqat boshlash yoki ulash uchun qoʻyilgan boʻlsa, asliy emas, <x-q v=\"89:28\" w=\"1\"/> dagi kabi. Bunda ham ro qalin."
+  },
+  "43": {
+   "tr": "<x-a>فِرْق</x-a> soʻzida ixtilof bor, chunki unda kasra mavjud. Ro tashdidli boʻlsa, takririni yashiring.",
+   "ex": "Bu soʻz Shuaro surasida: <x-q v=\"26:63\" w=\"11\"/>. Rodan keyin koʻtarilgan harf keladi, lekin u kasrali va bu uni kuchsizlantiradi. Shuning uchun ro qalin ham, ingichka ham boʻlishi mumkin. Darsimizda ingichkasi mashhurroq, deyilgan. Ikkilangan roda til faqat bir marta tegsin."
+  },
+  "44": {
+   "tr": "Alloh lafzidagi lomni fatha yoki zammadan keyin qalin ayting, <x-a>عَبْدُ اللَّه</x-a> dagi kabi.",
+   "ex": "Zamma qisqa <i>u</i>, <x-q v=\"19:30\" w=\"3-4\"/> dagi birinchi soʻz oxirida boʻlgani kabi. Kasradan keyin bu lom ingichka."
+  },
+  "45": {
+   "tr": "Koʻtarilgan harflarni qalin ayting, itboq harflariga esa koʻproq kuch bering, <x-a>قَالَ</x-a> va <x-a>الْعَصَا</x-a> dagi kabi.",
+   "ex": "<x-a>قال</x-a> dagi <x-a>ق</x-a> koʻtarilgan, shuning uchun u qalin. <x-a>العصا</x-a> dagi <x-a>ص</x-a> ham koʻtarilgan, ham yopiq, shuning uchun u qalinroq. Itboq harflari: <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "<x-a>أَحَطتُ</x-a> va <x-a>بَسَطتَ</x-a> dagi itboqni aniq bildiring. <x-a>نَخْلُقكُّم</x-a> da esa ixtilof bor.",
+   "ex": "<x-q v=\"27:22\" w=\"5\"/> va <x-q v=\"5:28\" w=\"2\"/> da <x-a>ط</x-a> harfi <x-a>ت</x-a> ga qoʻshiladi, lekin qalinligini saqlaydi. <x-q v=\"77:20\" w=\"2\"/> da <x-a>ق</x-a> harfi <x-a>ك</x-a> ga qoʻshiladi. Baʼzi qorilar qalinligidan iz qoldiradi. Shoir butunlay qoʻshib yuborishni afzal koʻrgan, koʻpchilik ham shunday qiladi."
+  },
+  "47": {
+   "tr": "<x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> va <x-a>الْمَغْضُوب</x-a> dagi, shuningdek <x-a>ضَلَلْنَا</x-a> dagi sukunga eʼtibor bering.",
+   "ex": "Sukun harfda unli yoʻq degani. <x-a>ل</x-a>, <x-a>ن</x-a>, <x-a>غ</x-a> yoki ikkinchi <x-a>ل</x-a> dan keyin kichik unli qoʻshilib qolmasin. Joylari: <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> va <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "<x-a>مَحْذُورًا</x-a> va <x-a>عَسَى</x-a> ning infitohini toza saqlang, toki ular <x-a>مَحْظُورًا</x-a> va <x-a>عَصَى</x-a> bilan aralashib ketmasin.",
+   "ex": "Bitta qalin harf soʻzni oʻzgartiradi. <x-q v=\"17:57\" w=\"18\"/> qoʻrqiladigan narsa, <x-q v=\"17:20\" w=\"12\"/> esa toʻsib qoʻyilgan narsa. <x-q v=\"17:79\" w=\"7\"/> “shoyadki”, <x-q v=\"20:121\" w=\"12\"/> esa “va u itoatsizlik qildi” degani."
+  },
+  "49": {
+   "tr": "Kof va ingichka to harflaridagi shiddaga eʼtibor bering, <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> va <x-a>فِتْنَة</x-a> dagi kabi.",
+   "ex": "Har bir <x-a>ك</x-a> va har bir <x-a>ت</x-a> da tovushni toʻsing. Bir harf ikki marta kelsa, ikkalasini ham aniq ayting, <x-q v=\"35:14\" w=\"14\"/> va <x-q v=\"16:28\" w=\"2\"/> dagi kabi. Uchinchi soʻz <x-q v=\"2:102\" w=\"32\"/> da."
+  },
+  "50": {
+   "tr": "Ikki harf bir xil yoki jinsdosh boʻlib, birinchisi unlisiz boʻlsa, qoʻshing, <x-a>قُل رَّبِّ</x-a> va <x-a>بَل لَّا</x-a> dagi kabi. Lekin aniq ayting:",
+   "ex": "<x-q v=\"20:114\" w=\"14-15\"/> va <x-q v=\"23:56\" w=\"5-6\"/> da bitta ikkilangan harf ayting. Bayt <x-a>ل</x-a> bilan <x-a>ر</x-a> ni jinsdosh deb sanaydi. Koʻp olimlar va bizning darsimiz ularni yaqin harflar deb ataydi. Qoʻshilishi bir xil."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a> ni, <x-a>قَالُوا وَهُمْ</x-a> va <x-a>قُلْ نَعَمْ</x-a> bilan birga, <x-a>سَبِّحْهُ</x-a> ni ham, <x-a>لَا تُزِغْ قُلُوبَ</x-a> va <x-a>فَالْتَقَمْ</x-a> ni ham.",
+   "ex": "Bu yerda qoʻshmang. <x-q v=\"32:5\" w=\"10-11\"/> va <x-q v=\"26:96\" w=\"1-2\"/> da birinchi harf choʻziq unli. <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> va <x-q v=\"37:142\" w=\"1\"/> da ikki harf bir-biriga yaqin, lekin har biri aniq aytiladi."
+  },
+  "52": {
+   "tr": "Zodni istitolasi va maxraji bilan zodan farqlang. Zoli soʻzlarning hammasi mana keladi:",
+   "ex": "<x-a>ض</x-a> tilning yonidan, <x-a>ظ</x-a> uchidan chiqadi. Ikkalasi ham qalin, shuning uchun odamlar ularni chalkashtiradi. Zoli soʻzlar kamroq, shuning uchun shoir keyingi baytlarda ularning oʻzaklarini sanaydi. Soʻz bu roʻyxatda boʻlmasa, unda <x-a>ض</x-a> bor."
+  },
+  "53": {
+   "tr": "safar, soya, peshin, ulugʻlik va saqlash; uygʻoqlik, muhlat berish, suyak, orqa va soʻz aytish maʼnosidagi soʻzlarda;",
+   "ex": "Bu oʻzaklardan Qurʼondagi soʻzlar: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> va <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "oshkora, alangali olov, alanga, gʻazabni yutish va zulm; qattiq boʻlish, zulmat, tirnoq, kutish va chanqoq;",
+   "ex": "Bu oʻzaklardan: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> va <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "gʻalaba berish, har qanday shaklda gumon va vaʼz, lekin <x-a>عِضِينَ</x-a> emas. <x-a>ظَلَّ</x-a> Nahl va Zuxrufda bir xil;",
+   "ex": "Bu oʻzaklardan: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> va <x-q v=\"4:63\" w=\"10\"/>. Hijr surasidagi soʻz <x-q v=\"15:91\" w=\"4\"/> “vaʼz”ga yaqin koʻrinadi, lekin unda <x-a>ض</x-a> bor va u “boʻlak-boʻlak” degani. <x-a>ظل</x-a> bu yerda “boʻlib qoldi” degani: Nahl <x-q v=\"16:58\" w=\"5\"/> va Zuxruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "<x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a> va Rumda <x-a>ظَلُّوا</x-a>, Hijrdagi kabi; Shuaroda <x-a>ظَلَّتْ</x-a> va <x-a>نَظَلُّ</x-a>;",
+   "ex": "Bular ham oʻsha “boʻlib qolmoq” yoki “davom etmoq” feʼlining shakllari. Joylari: Toho <x-q v=\"20:97\" w=\"20\"/>, Voqea <x-q v=\"56:65\" w=\"5\"/>, Rum <x-q v=\"30:51\" w=\"6\"/>, Hijr <x-q v=\"15:14\" w=\"7\"/> va Shuaroda ikki marta, <x-q v=\"26:4\" w=\"8\"/> va <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, yana <x-a>مَحْظُورًا</x-a> bilan <x-a>الْمُحْتَظِر</x-a>, <x-a>كُنتَ فَظًّا</x-a> va qarash maʼnosidagi hamma soʻzlar,",
+   "ex": "Joylari: Shoʻro <x-q v=\"42:33\" w=\"5\"/>, Isro <x-q v=\"17:20\" w=\"12\"/>, Qamar <x-q v=\"54:31\" w=\"8\"/> va Oli Imron <x-q v=\"3:159\" w=\"8-9\"/>. Shoʻrodagisi 55-baytda boshlangan feʼlning toʻqqizinchi va oxirgi joyi. Qarashga misol: <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "faqat “Voy boʻlsin”, “Kelmadimi” suralaridagisi va birinchi <x-a>نَاضِرَة</x-a> bundan mustasno. Gʻazab ham zo bilan, lekin Raʼd va Huddagisi emas, ular boshqa soʻzlar.",
+   "ex": "Yorugʻ, shod yuz haqidagi uch soʻzda <x-a>ض</x-a> bor: Mutoffifin <x-q v=\"83:24\" w=\"4\"/>, Inson <x-q v=\"76:11\" w=\"7\"/> va Qiyomat <x-q v=\"75:22\" w=\"3\"/>. Gʻazabda <x-a>ظ</x-a> bor, <x-q v=\"3:119\" w=\"19\"/> dagi kabi. Raʼd <x-q v=\"13:8\" w=\"8\"/> va Hud <x-q v=\"11:44\" w=\"7\"/> dagi soʻzlarda <x-a>ض</x-a> bor, chunki ular bachadon yoki suvning kamayishi haqida."
+  },
+  "59": {
+   "tr": "Nasiba ham zo bilan, lekin taom berishga undash emas. <x-a>ظَنِين</x-a> haqida esa mashhur ixtilof bor.",
+   "ex": "“Nasiba”da <x-a>ظ</x-a> bor, <x-q v=\"3:176\" w=\"17\"/> dagi kabi. “Undash”da <x-a>ض</x-a> bor: Haqqa <x-q v=\"69:34\" w=\"2\"/>, Fajr <x-q v=\"89:18\" w=\"2\"/> va Moʻun <x-q v=\"107:3\" w=\"2\"/>. Takvir surasida Hafs va koʻpchilik qorilar <x-q v=\"81:24\" w=\"5\"/> ni <x-a>ض</x-a> bilan oʻqiydi: Paygʻambar ﷺ oʻzlariga vahiy qilingan narsada baxil emaslar. Mashhur yetti qoridan Ibn Kasir, Abu Amr va Kisoiy uni <x-a>ظ</x-a> bilan oʻqiydi: u zot bunda ayblanmaydilar."
+  },
+  "60": {
+   "tr": "Ikkalasi uchrashsa, har birini aniq aytish lozim: <x-a>أَنقَضَ ظَهْرَكَ</x-a> va <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "“Ikkalasi” <x-a>ض</x-a> va <x-a>ظ</x-a>. <x-q v=\"94:3\" w=\"2-3\"/> va <x-q v=\"25:27\" w=\"2-3\"/> da avval <x-a>ض</x-a> ni tilning yonidan, keyin <x-a>ظ</x-a> ni uchidan ayting. Ularni qoʻshmang."
+  },
+  "61": {
+   "tr": "<x-a>اضْطُرَّ</x-a> da ham, <x-a>وَعَظْتَ</x-a> va <x-a>أَفَضْتُمْ</x-a> bilan birga. <x-a>جِبَاهُهُمْ</x-a> va <x-a>عَلَيْهِمْ</x-a> dagi <x-a>هـ</x-a> ni toza ayting.",
+   "ex": "<x-a>ض</x-a> va <x-a>ظ</x-a> harflarini <x-a>ط</x-a> va <x-a>ت</x-a> dan oldin aniq ayting va qoʻshib yubormang: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> va <x-q v=\"2:198\" w=\"10\"/>. <x-a>هـ</x-a> kuchsiz tovush, u oson yoʻqoladi. Shuning uchun uni <x-q v=\"9:35\" w=\"9\"/> va <x-q v=\"1:7\" w=\"4\"/> da aniq ayting."
+  },
+  "62": {
+   "tr": "Nun va mim tashdidli boʻlsa, gʻunnasini oshkor qiling. Va yashiring",
+   "ex": "Tashdid harf ikkilangan degani. Gʻunnani taxminan ikki harakat ushlab turing, <x-q v=\"103:2\" w=\"1\"/> va <x-q v=\"78:1\" w=\"1\"/> dagi kabi. Ikkinchi qoida keyingi baytda tugaydi."
+  },
+  "63": {
+   "tr": "unlisiz mimni, bodan oldin, gʻunna bilan. Ado ahlining tanlagan fikri shu.",
+   "ex": "Bu ixfoi shafaviy, yaʼni labda yashirish. Lablarni yengil yoping va gʻunnani taxminan ikki harakat ushlab turing, <x-q v=\"105:4\" w=\"1-2\"/> dagi kabi. Baʼzi ustozlar bu yerda mimni aniq aytgan. Shoir yashirishni afzal koʻrgan."
+  },
+  "64": {
+   "tr": "Qolgan harflar oldida uni aniq ayting. <x-a>و</x-a> va <x-a>ف</x-a> oldida yashirinib qolishidan ehtiyot boʻling.",
+   "ex": "Mim lablardan chiqadi, <x-a>و</x-a> ham shunday, <x-a>ف</x-a> esa yaqin joydan. Shuning uchun uni yutib yuborish oson. Uni <x-q v=\"1:7\" w=\"7-8\"/> va <x-q v=\"2:39\" w=\"8-9\"/> da aniq ayting. Boshqa mimdan oldin u qoʻshiladi, 50-bayt oʻrgatganidek."
+  },
+  "65": {
+   "tr": "Tanvin va nunning hukmi izhor, idgʻom, qalb yoki ixfodir.",
+   "ex": "Tanvin soʻz oxiridagi qoʻshimcha <i>n</i> boʻlib, unli belgisini ikki marta qoʻyish bilan yoziladi. Uning unlisi yoʻq nun bilan toʻrtta umumiy qoidasi bor: aniq aytish, qoʻshish, boshqa harfga aylantirish yoki yashirish."
+  },
+  "66": {
+   "tr": "Halq harflarida aniq ayting. Lom va roga esa har doim gʻunnasiz qoʻshing.",
+   "ex": "Halq harflari: <x-a>ء هـ ع ح غ خ</x-a>, <x-q v=\"2:62\" w=\"8-9\"/> dagi kabi. <x-a>ل</x-a> yoki <x-a>ر</x-a> dan oldin nun yoʻqoladi va gʻunna qolmaydi, <x-q v=\"2:5\" w=\"4-5\"/> dagi kabi."
+  },
+  "67": {
+   "tr": "<x-a>يُومِنُ</x-a> harflarida gʻunna bilan qoʻshing, faqat bir soʻzda boʻlsa, unday emas, <x-a>دُنْيَا</x-a> va <x-a>عَنْوَنُوا</x-a> dagi kabi.",
+   "ex": "<x-a>ي و م ن</x-a> harflarida qoʻshing va gʻunnani taxminan ikki harakat ushlab turing, <x-q v=\"2:8\" w=\"3-4\"/> dagi kabi. Bir soʻz ichida nunni aniq ayting, <x-q v=\"79:38\" w=\"3\"/> dagi kabi. <x-a>عنونوا</x-a> soʻzi Qurʼonda yoʻq. U faqat <x-a>و</x-a> dan oldingi nunga misol. Qurʼonning oʻzidagi misol: <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Qalb bo oldida, gʻunna bilan boʻladi. Qolgan harflar oldida esa ixfo qilinadi.",
+   "ex": "<x-a>ب</x-a> dan oldin nun gʻunnali yumshoq mimga aylanadi. Bu iqlob, <x-q v=\"2:27\" w=\"5-6\"/> dagi kabi. Qolgan oʻn besh harfdan oldin uni yashiring: tilni joyidan uzoqroq tuting va gʻunnani saqlang, <x-q v=\"2:9\" w=\"8\"/> dagi kabi."
+  },
+  "69": {
+   "tr": "Mad lozim, vojib va joiz boʻladi. Joizida choʻzish ham, qisqa oʻqish ham sobit.",
+   "ex": "Lozim undan qochib boʻlmaydigan, vojib shart, joiz ruxsat etilgan degani. Tabiiy mad ikki harakat. Bu uchtasi keyingi baytlarda aytiladigan sababga koʻra uzunroq boʻlishi mumkin."
+  },
+  "70": {
+   "tr": "Mad harfidan keyin ikki holatda ham unlisiz harf kelsa, u lozim. U toʻliq choʻziladi.",
+   "ex": "“Ikki holat” davom etsangiz ham, toʻxtasangiz ham degani. Choʻziq unlidan keyingi harfning hech qachon oʻz unlisi boʻlmaydi, <x-q v=\"80:33\" w=\"3\"/> dagi kabi. Olti harakat choʻzing."
+  },
+  "71": {
+   "tr": "U hamzadan oldin, unga tutash kelsa va ikkalasi bir soʻzda jamlansa, vojib.",
+   "ex": "Bu muttasil mad, <x-q v=\"2:19\" w=\"4\"/> dagi kabi. Baytda son aytilmagan. Hafs haqidagi darsimiz toʻrt yoki besh harakatni oʻrgatadi."
+  },
+  "72": {
+   "tr": "Ajralib kelsa yoki sukun faqat toʻxtaganingiz uchun paydo boʻlsa, har qanday holda joiz.",
+   "ex": "Hamza keyingi soʻzni boshlasa, bu munfasil mad, <x-q v=\"108:1\" w=\"1-2\"/> dagi kabi. Hafsda darsimiz toʻrt yoki besh harakatni oʻrgatadi. Toʻxtaganingizda, <x-q v=\"1:5\" w=\"4\" stop/> dagi kabi, choʻziq unlini ikki, toʻrt yoki olti harakat choʻzishingiz mumkin."
+  },
+  "73": {
+   "tr": "Harflarni chiroyli qilganingizdan keyin, vaqf joylarini ham bilishingiz shart",
+   "ex": "Yaxshi oʻqish faqat harflardan iborat emas. Notoʻgʻri joyda toʻxtasangiz, tinglovchi boshqa narsani tushunishi mumkin."
+  },
+  "74": {
+   "tr": "va ibtidoni ham. Vaqflar uchga boʻlinadi: tom, kofiy va hasan.",
+   "ex": "Ibtido oʻqishni boshlash degani. Tom toʻliq, kofiy yetarli, hasan yaxshi degani. Bular uchta yaxshi toʻxtash. 77-bayt toʻrtinchisini, yomonini qoʻshadi."
+  },
+  "75": {
+   "tr": "Ular maʼnosi toʻliq soʻzlarda boʻladi. Keyingisi bilan bogʻliqlik boʻlmasa yoki faqat maʼnoda boʻlsa, oʻsha yerdan boshlang.",
+   "ex": "Bu bayt ikki xil toʻxtashni beradi. Hech qanday bogʻliqlik boʻlmasa, bu toʻliq toʻxtash. Faqat mavzu davom etsa, bu yetarli toʻxtash. Ikkalasida ham toʻxtang, nafas oling va keyingi soʻzdan davom eting."
+  },
+  "76": {
+   "tr": "Bular tom, keyin kofiy. Bogʻliqlik lafzda boʻlsa, oʻsha yerdan boshlamang, faqat oyatlarning oxirida bunga ruxsat bering. Bunisi hasan.",
+   "ex": "<x-q v=\"1:2\" w=\"1-2\"/> dan keyin toʻxtash mumkin, chunki maʼno bor. Lekin keyingi soʻzlar grammatik jihatdan unga bogʻliq, shuning uchun biroz orqaga qaytib, ulang. Oyat oxirida esa shunchaki keyingi oyatga oʻtsangiz boʻladi."
+  },
+  "77": {
+   "tr": "Maʼnosi toʻliq boʻlmagan joyda toʻxtash qabihdir. Unda faqat majbur boʻlganda toʻxtaladi va undan oldinroqdan boshlanadi.",
+   "ex": "Bunga misol faqat <x-q v=\"1:2\" w=\"1\"/> da toʻxtash: “Hamd” hali bizga hech narsa aytmaydi. Nafasingiz yetmasa, toʻxtang, keyin orqaga qaytib, soʻzlarni ulang."
+  },
+  "78": {
+   "tr": "Qurʼonda vojib boʻlgan vaqf ham, harom boʻlgani ham yoʻq, faqat sababi bori bundan mustasno.",
+   "ex": "Zakariyo Ansoriy va Ali Qori buni shunday tushuntiradi. Toʻxtash joyida toʻxtamaslikning oʻzi gunoh emas. Kimdir yolgʻon maʼno berish uchun ataylab toʻxtasa, bu harom, masalan “Iloh yoʻq” dan keyin toʻxtash."
+  },
+  "79": {
+   "tr": "Ajratib va qoʻshib yozilgan soʻzlarni hamda toni bosh mushafda qanday kelgan boʻlsa, shunday biling.",
+   "ex": "Bu nafasingiz yetmaganda yordam beradi. Ikki kichik soʻz ajratib yozilgan boʻlsa, birinchisida toʻxtashingiz mumkin. Bir soʻz qilib yozilgan boʻlsa, faqat oxirida toʻxtang. Zakariyo Ansoriy bosh mushaf Usmonning oʻz nusxasi, deydi. Ali Qori esa bu u yuborgan hamma nusxalar, deydi."
+  },
+  "80": {
+   "tr": "Oʻnta soʻzda <x-a>أَن لَّا</x-a> ni ajrating: <x-a>مَلْجَأ</x-a> bilan va <x-a>لَا إِلَٰهَ إِلَّا</x-a> bilan,",
+   "ex": "“Yoʻqligini” yoki “qilmaslikni” maʼnosidagi bu birikma oʻn joyda ikki soʻz qilib yozilgan. Boshqa joylarda u odatda bitta soʻz: <x-a>ألا</x-a>. Birinchi ikki joy Tavba <x-q v=\"9:118\" w=\"16-18\"/> va Hud <x-q v=\"11:14\" w=\"9-13\"/>. Anbiyodagi bir joyda ixtilof bor: <x-q v=\"21:87\" w=\"14-16\"/>. Mushafimizda u ajratib yozilgan."
+  },
+  "81": {
+   "tr": "Yosindagi va Huddagi ikkinchi <x-a>تَعْبُدُوا</x-a> bilan; <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> va <x-a>تَعْلُوا عَلَى</x-a> bilan,",
+   "ex": "Shu bilan yana oltita qoʻshiladi: Yosin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, Mumtahana <x-q v=\"60:12\" w=\"8-10\"/>, Haj <x-q v=\"22:26\" w=\"6-8\"/>, Qalam <x-q v=\"68:24\" w=\"1-3\"/> va Duxon <x-q v=\"44:19\" w=\"1-4\"/>. Huddagi birinchisi qoʻshib yozilgan: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "<x-a>أَن لَّا يَقُولُوا</x-a> va <x-a>لَا أَقُولَ</x-a> bilan ham. Raʼdda <x-a>إِن مَّا</x-a> ni ajrating. Fathalisini qoʻshing. <x-a>عَن مَّا</x-a> ni",
+   "ex": "Oʻntaning oxirgi ikkitasi Aʼrofda: <x-q v=\"7:169\" w=\"24-26\"/> va <x-q v=\"7:105\" w=\"3-5\"/>. “Agar” maʼnosidagisi Raʼdda ajratib yozilgan: <x-q v=\"13:40\" w=\"1-2\"/>. Fathalisi <x-a>أما</x-a>, u har doim bitta soʻz, <x-q v=\"6:143\" w=\"14\"/> dagi kabi."
+  },
+  "83": {
+   "tr": "<x-a>نُهُوا</x-a> bilan kelganda ajrating. Rum va Nisoda <x-a>مِن مَّا</x-a> ni ajrating. Munofiqundagisida ixtilof bor. <x-a>أَسَّسَ</x-a> bilan kelgan <x-a>أَم مَّنْ</x-a> ni ajrating,",
+   "ex": "Joylari: Aʼrof <x-q v=\"7:166\" w=\"3-5\"/>, Rum <x-q v=\"30:28\" w=\"8-10\"/>, Niso <x-q v=\"4:25\" w=\"10-12\"/> va Tavba <x-q v=\"9:109\" w=\"10-12\"/>. Munofiqunda qadimgi nusxalar har xil boʻlgan. Mushafimizda u ajratib yozilgan: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "Fussilatda, Nisoda va qurbonlik surasida. <x-a>حَيْثُ مَا</x-a> ni va fathali <x-a>أَن لَّمْ</x-a> ni ajrating. Kasrali <x-a>إِنَّ مَا</x-a> ni esa",
+   "ex": "<x-a>أم من</x-a> ning uch joyi: Fussilat <x-q v=\"41:40\" w=\"14-15\"/>, Niso <x-q v=\"4:109\" w=\"14-15\"/> va Soffot <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> Baqarada ikki marta kelgan: <x-q v=\"2:144\" w=\"15-16\"/> va <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> esa Anʼom <x-q v=\"6:131\" w=\"2-3\"/> va Balad <x-q v=\"90:7\" w=\"2-3\"/> da."
+  },
+  "85": {
+   "tr": "Anʼomda ajrating. Fathalisini <x-a>يَدْعُونَ</x-a> oldida, ikkala joyda ham ajrating. Anfol va Nahldagilarida ixtilof bor.",
+   "ex": "Kasralisi Anʼomda: <x-q v=\"6:134\" w=\"1-2\"/>. Fathali ikkitasi Haj <x-q v=\"22:62\" w=\"6-8\"/> va Luqmon <x-q v=\"31:30\" w=\"6-8\"/>. Ixtilofli boʻlganlari Anfol <x-q v=\"8:41\" w=\"2\"/> va Nahl <x-q v=\"16:95\" w=\"7\"/>. Mushafimizda ikkalasi ham qoʻshib yozilgan."
+  },
+  "86": {
+   "tr": "<x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a> ni ajrating. <x-a>رُدُّوا</x-a> bilan kelganida va <x-a>قُلْ بِئْسَمَا</x-a> da ham ixtilof qilishgan. Qoʻshib yozilishini ayting:",
+   "ex": "Birinchisi Ibrohimda: <x-q v=\"14:34\" w=\"3-5\"/>. Ikkinchisi Nisoda: <x-q v=\"4:91\" w=\"8-10\"/>, u mushafimizda ajratib yozilgan. Uchinchisi Baqarada: <x-q v=\"2:93\" w=\"20-22\"/>, u mushafimizda qoʻshib yozilgan. Gap keyingi baytda tugaydi."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> va <x-a>اشْتَرَوْا</x-a> bilan kelganlarida. <x-a>فِي مَا</x-a> ni ajrating: <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a> va ikkala joydagi <x-a>يَبْلُوَ</x-a> bilan,",
+   "ex": "<x-a>بئسما</x-a> Aʼrof <x-q v=\"7:150\" w=\"9-10\"/> va Baqara <x-q v=\"2:90\" w=\"1-2\"/> da bitta soʻz. Keyin <x-a>في ما</x-a> ning oʻn bir joyi keladi. Birinchi beshtasi Anʼom <x-q v=\"6:145\" w=\"4-6\"/>, Nur <x-q v=\"24:14\" w=\"10-12\"/>, Anbiyo <x-q v=\"21:102\" w=\"5-7\"/>, Moida <x-q v=\"5:48\" w=\"37-39\"/> va Anʼomning oxiri <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "ikkinchi <x-a>فَعَلْنَ</x-a> bilan, Voqeada, Rumda, Zumardagi ikkalasida va Shuaroda. Boshqalarini esa qoʻshing.",
+   "ex": "Bu oltitasi Baqara <x-q v=\"2:240\" w=\"18-20\"/>, Voqea <x-q v=\"56:61\" w=\"6-7\"/>, Rum <x-q v=\"30:28\" w=\"14-15\"/>, Zumar <x-q v=\"39:3\" w=\"21-22\"/> va <x-q v=\"39:46\" w=\"13-14\"/>, hamda Shuaro <x-q v=\"26:146\" w=\"2-3\"/>. Shoirning oʻgʻli oxirgi soʻzlarni “shu oʻn birtadan boshqa har joyda qoʻshing” deb tushungan. Ali Qorining aytishicha, faqat Shuarodagisida ittifoq bor. Qolgan oʻntasida nusxalar har xil, ajratish afzal."
+  },
+  "89": {
+   "tr": "<x-a>فَأَيْنَمَا</x-a> ni qoʻshing, Nahldagisi kabi. Shuaro, Ahzob va Nisodagisida ixtilof aytilgan.",
+   "ex": "“Qayerda boʻlsa ham” Baqara <x-q v=\"2:115\" w=\"4\"/> va Nahl <x-q v=\"16:76\" w=\"15\"/> da bitta soʻz. Ixtilofli uch joyga kelsak, mushafimizda u Shuaroda ajratib yozilgan: <x-q v=\"26:92\" w=\"3-4\"/>, Ahzob <x-q v=\"33:61\" w=\"2\"/> va Niso <x-q v=\"4:78\" w=\"1\"/> da esa qoʻshib yozilgan. Qolgan hamma joyda u ajratilgan."
+  },
+  "90": {
+   "tr": "Huddagi <x-a>فَإِلَّمْ</x-a> ni, <x-a>أَلَّن نَّجْعَلَ</x-a> va <x-a>نَجْمَعَ</x-a> ni qoʻshing. <x-a>تَحْزَنُوا</x-a> va <x-a>تَأْسَوْا عَلَى</x-a> bilan kelgan <x-a>كَيْلَا</x-a> ni ham,",
+   "ex": "Joylari: Hud <x-q v=\"11:14\" w=\"1\"/>, Kahf <x-q v=\"18:48\" w=\"13-14\"/>, Qiyomat <x-q v=\"75:3\" w=\"3-4\"/>, Oli Imron <x-q v=\"3:153\" w=\"14-15\"/> va Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Har biri bitta soʻz qilib yozilgan, shuning uchun oʻrtasida toʻxtamang."
+  },
+  "91": {
+   "tr": "Hajda va <x-a>عَلَيْكَ حَرَج</x-a> bilan kelganda ham. <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> va <x-a>يَوْمَ هُمْ</x-a> ni esa ajratishgan.",
+   "ex": "Qoʻshib yozilganlarning oxirgi ikkitasi Haj <x-q v=\"22:5\" w=\"50\"/> va Ahzob <x-q v=\"33:50\" w=\"54-57\"/>. Ajratib yozilganlari Nur <x-q v=\"24:43\" w=\"31-33\"/>, Najm <x-q v=\"53:29\" w=\"2-4\"/>, Gʻofir <x-q v=\"40:16\" w=\"1-2\"/> va Zoriyot <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "<x-a>مَالِ</x-a> ni <x-a>هَٰذَا</x-a>, <x-a>الَّذِينَ</x-a> va <x-a>هَٰؤُلَاءِ</x-a> oldida ajrating. Bosh mushafda <x-a>تَحِينَ</x-a> ni qoʻshing, lekin bu xato deyilgan.",
+   "ex": "Birinchisi Kahf <x-q v=\"18:49\" w=\"10-11\"/>, Furqon <x-q v=\"25:7\" w=\"2-3\"/>, Maorij <x-q v=\"70:36\" w=\"1-2\"/> va Niso <x-q v=\"4:78\" w=\"30-31\"/> da ajratib yozilgan. Ikkinchisi Sod surasida. Abu Ubayd oʻsha mushafda <x-a>ت</x-a> ni <x-a>حين</x-a> ga qoʻshilgan holda koʻrganini aytgan. Shoir ham “An-Nashr” kitobida uni shunday koʻrganini aytadi. Koʻpchilik olimlar bu qoʻshilishni qabul qilmagan, mushafimizda <x-q v=\"38:3\" w=\"8-9\"/> yozilgan. Nazmning baʼzi nusxalarida bu yerda “yoʻq, deyilgan” deb keladi."
+  },
+  "93": {
+   "tr": "<x-a>وَزَنُوهُمْ</x-a> va <x-a>كَالُوهُمْ</x-a> ni qoʻshing. Shuningdek, soʻzni <x-a>ال</x-a>, <x-a>يَا</x-a> va <x-a>هَا</x-a> dan ajratmang.",
+   "ex": "Mutoffifinda, <x-q v=\"83:3\" w=\"2-4\"/> da, <x-a>و</x-a> dan keyin alif yoʻq. Demak, “ularga” soʻzning bir qismi va undan oldin toʻxtab boʻlmaydi. “Al-”, <i>yaa</i> (ey) va diqqatni tortuvchi <i>haa</i> ham keyingi soʻzga tegishli, <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> va <x-q v=\"4:78\" w=\"31\"/> dagi kabi."
+  },
+  "94": {
+   "tr": "Zuxrufdagi <x-a>رَحْمَت</x-a> ni u ochiq to bilan yozgan, Aʼrof, Rum, Hud, Maryam va Baqaradagisini ham.",
+   "ex": "“Rahmat” odatda <x-a>ة</x-a> bilan yoziladi va unda <i>h</i> bilan toʻxtaysiz. Yetti joyda u ochiq <x-a>ت</x-a> bilan yozilgan va Hafs <i>t</i> bilan toʻxtaydi: Zuxruf <x-q v=\"43:32\" w=\"3\"/> va <x-q v=\"43:32\" w=\"21\"/>, Aʼrof <x-q v=\"7:56\" w=\"11\"/>, Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/> va Baqara <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> ham oʻsha yerda, Nahlda uchta, Ibrohimda ikkita, hammasi oxirgilari, va Moidadagi ikkinchisi, <x-a>هَمَّ</x-a> bilan kelgani;",
+   "ex": "“Neʼmat” oʻn bir joyda ochiq <x-a>ت</x-a> bilan yozilgan. “Oʻsha yer” Baqaradir: <x-q v=\"2:231\" w=\"27\"/>. Nahlda ular <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> va <x-q v=\"16:114\" w=\"8\"/>. Ibrohimda <x-q v=\"14:28\" w=\"6\"/> va <x-q v=\"14:34\" w=\"8\"/>. Moidada <x-q v=\"5:11\" w=\"5\"/>, bu hujum qilishni “niyat qilgan” qavm haqidagi oyat."
+  },
+  "96": {
+   "tr": "keyin Luqmon va Fotir, Tur kabi, hamda Oli Imron. <x-a>لَعْنَت</x-a> oʻsha yerda va Nurda.",
+   "ex": "Oʻn birtaning oxirgi toʻrttasi Luqmon <x-q v=\"31:31\" w=\"8\"/>, Fotir <x-q v=\"35:3\" w=\"4\"/>, Tur <x-q v=\"52:29\" w=\"4\"/> va Oli Imron <x-q v=\"3:103\" w=\"8\"/>. “Laʼnat” ochiq <x-a>ت</x-a> bilan Oli Imron <x-q v=\"3:61\" w=\"22\"/> va Nur <x-q v=\"24:7\" w=\"3\"/> da yozilgan."
+  },
+  "97": {
+   "tr": "<x-a>امْرَأَت</x-a> Yusuf, Oli Imron, Qasas va Tahrimda. <x-a>مَعْصِيَت</x-a> esa faqat “Alloh eshitdi” deb boshlanadigan surada.",
+   "ex": "“Xotin” eri bilan birga aytilganda ochiq <x-a>ت</x-a> bilan yoziladi: Yusuf <x-q v=\"12:30\" w=\"5\"/> va <x-q v=\"12:51\" w=\"18\"/>, Oli Imron <x-q v=\"3:35\" w=\"3\"/>, Qasas <x-q v=\"28:9\" w=\"2\"/>, Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> va <x-q v=\"66:11\" w=\"6\"/>. “Itoatsizlik” Mujodalada ikki marta: <x-q v=\"58:8\" w=\"16\"/> va <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> Duxonda. <x-a>سُنَّت</x-a> Fotirda, hammasi, Anfolda va yana biri Gʻofirda.",
+   "ex": "“Daraxt” Duxonda: <x-q v=\"44:43\" w=\"2\"/>. “Yoʻl” ochiq <x-a>ت</x-a> bilan besh joyda: uchtasi Fotirning bitta oyatida, <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> va <x-q v=\"35:43\" w=\"24\"/>, keyin Anfol <x-q v=\"8:38\" w=\"15\"/> va Gʻofir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, Voqeadagi <x-a>جَنَّت</x-a>, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a> va <x-a>كَلِمَت</x-a>,",
+   "ex": "Bularning har biri bir joyda ochiq <x-a>ت</x-a> bilan yozilgan: Qasas <x-q v=\"28:9\" w=\"4\"/>, Voqea <x-q v=\"56:89\" w=\"3\"/>, Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> va Tahrim <x-q v=\"66:12\" w=\"2\"/>. Oxirgi soʻzning joyi keyingi baytda."
+  },
+  "100": {
+   "tr": "u Aʼrofning oʻrtasida. Koʻplik yoki birlik ekanida ixtilof boʻlgan har bir soʻz ochiq to bilan maʼlum.",
+   "ex": "Aʼrofdagi joyi <x-q v=\"7:137\" w=\"13\"/>. Ikkinchi qismi umumiy qoida beradi. Bir soʻzni baʼzi qorilar birlikda, boshqalari koʻplikda oʻqisa, u ochiq <x-a>ت</x-a> bilan yoziladi, <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> va <x-q v=\"77:33\" w=\"2\"/> dagi kabi."
+  },
+  "101": {
+   "tr": "Hamzai vasl bilan boshlangan feʼlning uchinchi harfi zammali boʻlsa, uni zamma bilan boshlang.",
+   "ex": "Hamzai vasl (<x-a>ٱ</x-a>) faqat oʻqishni shu soʻzdan boshlaganingizda aytiladi. Zamma qisqa <i>u</i>. <x-q v=\"2:58\" w=\"3\"/> da uchinchi harf zammali, shuning uchun <i>u</i> bilan boshlang. Dars baribir <i>i</i> bilan boshlanadigan besh feʼlni sanaydi."
+  },
+  "102": {
+   "tr": "Oʻsha harf kasrali yoki fathali boʻlsa, unga kasra bering. “Al-”dan boshqa otlarda ham u kasrali, va yana",
+   "ex": "Uchinchi harfda <i>i</i> yoki <i>a</i> boʻlsa, <i>i</i> bilan boshlang, <x-q v=\"2:60\" w=\"6\"/> va <x-q v=\"20:24\" w=\"1\"/> dagi kabi. “Al-” esa <i>a</i> bilan boshlanadi, <x-q v=\"1:2\" w=\"1\"/> dagi kabi. Ali Qori baytning oxirgi soʻzini “va yana” emas, “toʻliq” deb tushunadi."
+  },
+  "103": {
+   "tr": "oʻgʻil, qiz, erkak, ikki, ayol, ism va muannas ikki soʻzlarida.",
+   "ex": "Bu yetti ot ham <i>i</i> bilan boshlanadi. Qurʼonda ular shunday koʻrinadi: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> va <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Toʻliq harakat bilan toʻxtashdan ehtiyot boʻling. Ravm qilsangiz, unda harakatning bir qismi bilan,",
+   "ex": "Bu yerda harakat unli degani. Toʻxtaganda oxirgi harf unlisiz aytiladi. Ravm qoʻshimcha bir yoʻl: unlining kichik bir qismini shunday past aytasizki, uni faqat yaqiningizdagi odam eshitadi."
+  },
+  "105": {
+   "tr": "faqat fatha yoki nasbda emas. Raf va zammada esa <i>u</i> tovushiga ishora qilib ishmom qiling.",
+   "ex": "Ravm <i>u</i> va <i>i</i> uchun, <i>a</i> uchun emas. Ishmom faqat <i>u</i> uchun: unlisiz toʻxtaysiz, keyin lablarni tovushsiz yumaloqlaysiz. U koʻrinadi, eshitilmaydi. Nasb va raf grammatika tufayli kelgan <i>a</i> va <i>u</i> ning nomlaridir."
+  },
+  "106": {
+   "tr": "Muqaddima nazmim nihoyasiga yetdi. U mendan Qurʼon oʻquvchisiga sovgʻadir.",
+   "ex": "Shoir butun nazmni sizga, Qurʼon oʻquvchisiga sovgʻa deb ataydi."
+  },
+  "107": {
+   "tr": "Baytlarining soni qof va zoy. Tajvidni yaxshi egallagan kishi toʻgʻri yoʻlga erishadi.",
+   "ex": "Bu bayt Ibn Jazariyniki emas. Uni baytlarni sanash uchun keyingi olimlar qoʻshgan. Qadimgi hisobda harflar sonni bildiradi: <x-a>ق</x-a> 100, <x-a>ز</x-a> esa 7, demak nazmda 107 bayt bor. Qoʻshilgan ikki bayt bu songa kirmaydi."
+  },
+  "108": {
+   "tr": "Allohga hamd uning muhridir, undan keyin esa salavot va salom",
+   "ex": "Muhr xatni yopadi. Shoir nazmini qanday boshlagan boʻlsa, shunday, hamd va duo bilan yopadi."
+  },
+  "109": {
+   "tr": "tanlangan Paygʻambarga, u zotning oilasi va sahobalariga hamda yoʻliga ergashganlarga boʻlsin.",
+   "ex": "Bu baytni ham oldingi baytdagi duoni toʻldirish uchun keyingi olimlar qoʻshgan. Shuning uchun bosma nusxalar uning soʻzlarida bir xil emas, baʼzilarida u umuman yoʻq."
+  }
+ }
+}
