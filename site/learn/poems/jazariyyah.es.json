@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Introducción",
+  "9": "De dónde salen las letras",
+  "20": "Las cualidades de las letras",
+  "27": "El tajwid",
+  "34": "Algunas cosas que cuidar",
+  "41": "La letra ra",
+  "44": "La letra lam y otras reglas",
+  "52": "Dad y zha",
+  "62": "Nun y mim con shadda, y mim sakina",
+  "65": "Nun sakina y tanwin",
+  "69": "El madd",
+  "73": "Dónde parar y dónde empezar",
+  "79": "Palabras escritas separadas y palabras escritas juntas",
+  "94": "La ta abierta",
+  "101": "El alif de unión",
+  "104": "Cómo parar al final de una palabra"
+ },
+ "lines": {
+  "1": {
+   "tr": "Así habla quien espera el perdón de un Señor que oye: Muhammad ibn al-Jazari, el shafií.",
+   "ex": "El poeta te dice su nombre. Nació en el año 751 de la hégira y murió en el 833, que es el 1429. Shafií quiere decir que seguía la escuela jurídica del imam al-Shafi‘i."
+  },
+  "2": {
+   "tr": "Alabado sea Allah, y que Allah bendiga a Su Profeta, el que Él escogió:",
+   "ex": "La frase sigue en el verso siguiente, donde se nombra al Profeta ﷺ."
+  },
+  "3": {
+   "tr": "Muhammad, y a su familia y sus compañeros, y a quien enseña el Corán y a quien lo ama.",
+   "ex": "Mira quién está en esta oración: los que enseñan el Corán y todos los que lo aman."
+  },
+  "4": {
+   "tr": "Y ahora: esto es una muqaddima, una introducción a lo que debe saber quien lee el Corán.",
+   "ex": "De aquí toma el poema su nombre, al-Muqaddima. Se le añade «al-Jazariyya» por el poeta, Ibn al-Jazari."
+  },
+  "5": {
+   "tr": "Pues es para ellos un deber firme, antes de empezar, saber primero",
+   "ex": "La frase sigue durante tres versos más. Los comentaristas explican este «deber». Ali al-Qari dice que es sobre todo el tipo de deber que tiene un oficio, algo de lo que no puedes prescindir. Zakariyya al-Ansari añade que es también un deber religioso allí donde un error estropearía el sentido o la gramática."
+  },
+  "6": {
+   "tr": "los lugares de las letras y sus cualidades, para hablar en la más clara de las lenguas.",
+   "ex": "El lugar de una letra es donde la boca o la garganta la forma. Sus cualidades son cómo suena. Aprende las dos cosas y tus letras sonarán como el árabe claro en que descendió el Corán."
+  },
+  "7": {
+   "tr": "Que aprendan con cuidado el tajwid y los lugares donde parar, y lo que está escrito en los mushafs:",
+   "ex": "Tajwid es dar a cada letra lo que le corresponde. Un mushaf es un ejemplar escrito del Corán. Este verso y el siguiente son la lista de lo que el poema va a enseñar."
+  },
+  "8": {
+   "tr": "toda palabra que en ellos se escribe separada o junta, y toda ta femenina que no se escribe con <x-a>ة</x-a>.",
+   "ex": "Algunas palabras pequeñas se escriben como dos en un lugar y como una sola en otro. Algunas palabras terminan en una <x-a>ت</x-a> abierta donde esperas una <x-a>ة</x-a>. Importa cuando te quedas sin aire y tienes que parar ahí."
+  },
+  "9": {
+   "tr": "Los lugares de las letras son diecisiete, según la opinión que elige quien los ha puesto a prueba.",
+   "ex": "Ese lugar se llama makhraj. Para encontrar uno, di una letra sin vocal y siente dónde se corta el sonido. Otros sabios cuentan dieciséis o catorce, pero las letras se dicen igual."
+  },
+  "10": {
+   "tr": "El espacio abierto tiene el alif y sus dos hermanas. Son las letras de madd, y terminan en el aire.",
+   "ex": "Madd significa vocal larga. Las tres vocales largas <x-a>ا و ي</x-a> no tocan ninguna parte de la boca. El sonido fluye hasta que se acaba el aire."
+  },
+  "11": {
+   "tr": "Luego, lo más hondo de la garganta tiene la hamza y la <x-a>هـ</x-a>. Después, su medio tiene la <x-a>ع</x-a> y la <x-a>ح</x-a>.",
+   "ex": "La hamza es el pequeño corte de la voz, <x-a>ء</x-a>. Lo más hondo es la parte más cercana al pecho."
+  },
+  "12": {
+   "tr": "Su parte más cercana tiene la <x-a>غ</x-a> y su vecina la <x-a>خ</x-a>. Y la qaf sale de lo más atrás de la lengua, arriba. Luego la kaf",
+   "ex": "La parte más cercana de la garganta es la que está junto a la boca. Para la <x-a>ق</x-a>, la parte de atrás de la lengua toca el paladar blando que tiene encima. El lugar de la <x-a>ك</x-a> viene en el verso siguiente."
+  },
+  "13": {
+   "tr": "está más abajo. El centro es para la <x-a>ج</x-a>, la <x-a>ش</x-a> y la <x-a>ي</x-a>. Y la dad sale del lado de la lengua, cuando se acerca",
+   "ex": "«Más abajo» quiere decir un poco más adelante en la boca. El centro de la lengua sube hacia el paladar para <x-a>ج ش ي</x-a>. Aquí la <x-a>ي</x-a> es la consonante, no la vocal larga."
+  },
+  "14": {
+   "tr": "a las muelas, por la izquierda o por la derecha. Y la lam sale de la parte más cercana del lado hasta su extremo.",
+   "ex": "Para la <x-a>ض</x-a>, apoya el lado de la lengua a lo largo de las muelas de arriba. Ali al-Qari dice que el lado izquierdo es más fácil y más común. Para la <x-a>ل</x-a>, usa el borde delantero de la lengua, contra la encía que hay encima de los dientes."
+  },
+  "15": {
+   "tr": "Y la nun hazla con la punta de la lengua, por debajo. La ra está cerca de ella, un poco más adentro, hacia el dorso de la lengua.",
+   "ex": "«Por debajo» quiere decir justo debajo del lugar de la lam. Para la <x-a>ر</x-a>, la punta de la lengua se acerca al lugar de la <x-a>ن</x-a>, y participa un poco de su dorso."
+  },
+  "16": {
+   "tr": "La ta gruesa, la dal y la ta fina salen de la punta y de los dientes delanteros de arriba. Y las letras que silban tienen su lugar",
+   "ex": "<x-a>ط د ت</x-a> comparten un mismo lugar: la punta de la lengua en la raíz de los dientes delanteros de arriba. Las letras que silban son <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "también en la punta, justo por encima de los dientes delanteros de abajo. Y la <x-a>ظ</x-a>, la <x-a>ذ</x-a> y la <x-a>ث</x-a> son de los de arriba,",
+   "ex": "Para <x-a>ص ز س</x-a>, la punta se acerca a los dientes delanteros de abajo y deja un paso estrecho para el aire. El verso siguiente completa el lugar de <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "en el borde de ambos. Y del interior del labio sale la fa, con el borde de los dientes delanteros de arriba.",
+   "ex": "«Ambos» son la lengua y los dientes de arriba, así que la punta de la lengua toca su borde para <x-a>ظ ذ ث</x-a>. Para la <x-a>ف</x-a>, los dientes de arriba tocan el interior del labio de abajo."
+  },
+  "19": {
+   "tr": "Los dos labios tienen la <x-a>و</x-a>, la <x-a>ب</x-a> y la <x-a>م</x-a>. Y la ghunna tiene su lugar en el khayshum, el fondo de la nariz.",
+   "ex": "La ghunna es el sonido nasal de la nun y la mim. Tápate la nariz mientras la mantienes y se corta. Así sabes de dónde sale."
+  },
+  "20": {
+   "tr": "Sus cualidades son: sin aire, continuas, bajas, abiertas y lentas de decir. Nombra ahora las contrarias.",
+   "ex": "Son cinco de las diez cualidades que van por parejas. En árabe son jahr, rakhawa, istifal, infitah e ismat. Los versos siguientes enumeran las letras que tienen la cualidad contraria."
+  },
+  "21": {
+   "tr": "Las letras con aire están en <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Las cortadas están en las palabras <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Diez letras dejan correr el aire: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Esto es hams, lo contrario de jahr. En ocho letras el sonido se corta: <x-a>أ ج د ق ط ب ك ت</x-a>. Esto es shidda, lo contrario de rakhawa."
+  },
+  "22": {
+   "tr": "Entre las continuas y las cortadas están las letras de <x-a>لِنْ عُمَرْ</x-a>. Las siete letras elevadas caben todas en <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "En <x-a>ل ن ع م ر</x-a> el sonido queda medio retenido y medio continuo. Para <x-a>خ ص ض غ ط ق ظ</x-a>, la parte de atrás de la lengua sube, y eso las hace gruesas. Esto es isti‘la, lo contrario de istifal."
+  },
+  "23": {
+   "tr": "La sad, la dad, la ta gruesa y la zha son letras cerradas. Y <x-a>فَرَّ مِنْ لُبِّ</x-a> contiene las rápidas.",
+   "ex": "Para <x-a>ص ض ط ظ</x-a>, la lengua cubre el techo de la boca como una tapa. Esto es itbaq, lo contrario de abierta. Las letras <x-a>ف ر م ن ل ب</x-a> salen con facilidad de la punta de la lengua o de los labios. Esto es idhlaq, lo contrario de lenta de decir."
+  },
+  "24": {
+   "tr": "Las letras que silban son la <x-a>ص</x-a>, la <x-a>ز</x-a> y la <x-a>س</x-a>. La qalqala está en <x-a>قُطْبُ جَدٍ</x-a>. Y las letras suaves, las de lin, son",
+   "ex": "Ahora vienen las siete cualidades sin contrario. Un silbido fino acompaña a <x-a>ص ز س</x-a>. La qalqala es un pequeño rebote en <x-a>ق ط ب ج د</x-a> cuando no llevan vocal. Las letras de lin están en el verso siguiente."
+  },
+  "25": {
+   "tr": "la <x-a>و</x-a> y la <x-a>ي</x-a> sin vocal, cuando delante hay una fatha. Y el desvío se atribuye, con razón,",
+   "ex": "La fatha es una a corta. Así que lin es el sonido suave de <x-q v=\"2:38\" w=\"13\"/> y <x-q v=\"3:96\" w=\"3\"/>. El desvío (inhiraf) pertenece a las dos letras del verso siguiente."
+  },
+  "26": {
+   "tr": "a la lam y la ra. A la ra se le da además el temblor. La expansión es de la shin. Y la dad, prolóngala.",
+   "ex": "El sonido de la <x-a>ل</x-a> y la <x-a>ر</x-a> se desvía alrededor de la lengua. Temblor quiere decir que la <x-a>ر</x-a> puede temblar. El aire de la <x-a>ش</x-a> se reparte por la boca. El sonido de la <x-a>ض</x-a> recorre el lado de la lengua."
+  },
+  "27": {
+   "tr": "Aplicar el tajwid es un deber firme. Quien no recita correctamente el Corán comete un pecado.",
+   "ex": "Estas palabras nos llegaron de dos formas, y las dos se remontan al poeta: «no recita <b>correctamente</b>», como se imprime aquí, y «no recita <b>con tajwid</b>». La primera censura la lectura equivocada. La segunda, tomada al pie de la letra, censura dejar el tajwid. Zakariyya al-Ansari y Ali al-Qari explican el pecado como leer de un modo que estropea el sentido o la gramática, y al-Qari llama recomendables a los puntos más finos. Al-Qari cuenta que el hijo del poeta incluía también los errores ocultos. La lección expone lo que dicen los sabios sobre este deber."
+  },
+  "28": {
+   "tr": "Porque con él hizo descender Allah el Corán, y así nos llegó desde Él.",
+   "ex": "El Corán no solo se puso por escrito. Desde el principio se recitó con cuidado, y cada maestro transmitió esa forma de recitar al siguiente."
+  },
+  "29": {
+   "tr": "Es también el adorno de la recitación, y la belleza de pronunciar y de leer.",
+   "ex": "Un buen tajwid embellece tu lectura, como una joya sobre algo que ya es valioso."
+  },
+  "30": {
+   "tr": "Es dar a las letras su derecho, cada cualidad que les pertenece, y lo que de ahí les corresponde.",
+   "ex": "El «derecho» de una letra es lo que tiene siempre, como la lengua elevada en la <x-a>ص</x-a>. «Lo que le corresponde» es lo que resulta de ello, como el sonido grueso."
+  },
+  "31": {
+   "tr": "Y es devolver cada letra a su origen, y decir su semejante de la misma manera.",
+   "ex": "El origen es el lugar donde se forma la letra. Sé constante: si dices bien una <x-a>ق</x-a> en una palabra, dila igual de bien en la siguiente."
+  },
+  "32": {
+   "tr": "Que sea completo, sin afectación, con suavidad al pronunciar y sin forzar.",
+   "ex": "Haz cada regla entera, pero no te pases. El buen tajwid suena fácil, no rígido."
+  },
+  "33": {
+   "tr": "Y entre tenerlo y dejarlo no hay nada más que la práctica de cada uno con su propia boca.",
+   "ex": "Recuerda este verso cuando te cueste. El tajwid se consigue repitiendo detrás de un buen profesor, una y otra vez."
+  },
+  "34": {
+   "tr": "Haz finas, pues, las letras bajas, y guárdate de hacer grueso el alif.",
+   "ex": "Las letras bajas son todas menos <x-a>خ ص ض غ ط ق ظ</x-a>. El verso habla de cualquier alif, pero el propio libro del poeta, al-Nashr, dice que el alif sigue a la letra que tiene delante. Nuestra lección enseña lo mismo: grueso después de una letra gruesa, fino después de una fina."
+  },
+  "35": {
+   "tr": "Haz fina la hamza de <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> y <x-a>اللَّه</x-a>. Luego la lam de <x-a>لِلَّهِ</x-a> y <x-a>لَنَا</x-a>,",
+   "ex": "Las ves en <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> y <x-q v=\"2:7\" w=\"2\"/>, y luego en <x-q v=\"1:2\" w=\"2\"/> y <x-q v=\"2:32\" w=\"5\"/>. No dejes que la hamza engorde, aunque la letra que viene después sea gruesa."
+  },
+  "36": {
+   "tr": "y en <x-a>وَلْيَتَلَطَّفْ</x-a>, en <x-a>عَلَى اللَّه</x-a> y en <x-a>وَلَا الض</x-a>. Y la mim de <x-a>مَخْمَصَة</x-a> y de <x-a>مَرَض</x-a>,",
+   "ex": "Aquí cada letra fina está cerca de una gruesa, así que es fácil hacerla gruesa sin querer. Los lugares son <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> y <x-q v=\"2:10\" w=\"3\"/>. El poeta corta <x-a>ولا الضالين</x-a> solo para que quepa en el verso."
+  },
+  "37": {
+   "tr": "y la ba de <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> y <x-a>بِذِي</x-a>. Y procura conservar la fuerza y la voz que hay",
+   "ex": "Las palabras están en <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> y <x-q v=\"4:36\" w=\"9\"/>. Deja la ba fina, pero también fuerte. El verso siguiente da ejemplos."
+  },
+  "38": {
+   "tr": "en ella y en la yim, como en <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> y <x-a>الْفَجْر</x-a>.",
+   "ex": "Los lugares son <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> y <x-q v=\"2:187\" w=\"42\"/>. Corta el sonido del todo y no dejes salir aire. Si no, la <x-a>ب</x-a> empieza a sonar como <x-a>ف</x-a>, y la <x-a>ج</x-a> como <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Deja clara una letra de qalqala cuando no lleva vocal. Y si paras en ella, es más clara todavía.",
+   "ex": "La qalqala es el pequeño rebote de <x-a>ق ط ب ج د</x-a>. Es leve en medio de la lectura y más fuerte cuando paras."
+  },
+  "40": {
+   "tr": "Y deja clara la <x-a>ح</x-a> de <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> y <x-a>الْحَقّ</x-a>, y la <x-a>س</x-a> de <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> y <x-a>يَسْقُو</x-a>.",
+   "ex": "Mantén finas la <x-a>ح</x-a> y la <x-a>س</x-a> aunque haya cerca una letra gruesa. Si la <x-a>س</x-a> se vuelve gruesa, se convierte en <x-a>ص</x-a>. Los lugares son <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> y <x-q v=\"28:23\" w=\"10\"/>. El poeta acorta las dos últimas palabras para que quepan en el verso."
+  },
+  "41": {
+   "tr": "Haz fina la ra cuando lleva kasra. También después de una kasra, cuando la ra no lleva vocal,",
+   "ex": "La kasra es una i corta. Ejemplos son <x-q v=\"2:22\" w=\"16\"/>, donde la ra lleva kasra, y <x-q v=\"2:49\" w=\"5\"/>, donde viene después de una. El verso siguiente da los límites."
+  },
+  "42": {
+   "tr": "siempre que no venga después una letra elevada, y que la kasra sea original.",
+   "ex": "Una letra elevada después, en la misma palabra, deja gruesa la ra: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> y <x-q v=\"89:14\" w=\"3\"/>. Una kasra no es original cuando solo está para ayudarte a empezar o a enlazar, como en <x-q v=\"89:28\" w=\"1\"/>. Entonces la ra también es gruesa."
+  },
+  "43": {
+   "tr": "Hay diferencia sobre la palabra <x-a>فِرْق</x-a>, porque en ella hay una kasra. Y esconde el temblor de la ra cuando lleva shadda.",
+   "ex": "La palabra está en al-Shu‘ara <x-q v=\"26:63\" w=\"11\"/>. Después de la ra viene una letra elevada, pero lleva kasra, y eso la debilita. Así que la ra puede ser gruesa o fina. Nuestra lección dice que la fina es más conocida. En una ra doble, que la lengua toque una sola vez."
+  },
+  "44": {
+   "tr": "Haz gruesa la lam del nombre de Allah después de una fatha o una damma, como en <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "La damma es una u corta, como al final de la primera palabra de <x-q v=\"19:30\" w=\"3-4\"/>. Después de una kasra, la lam del Nombre es fina."
+  },
+  "45": {
+   "tr": "Haz gruesas las letras elevadas, y da más fuerza a las cerradas, como en <x-a>قَالَ</x-a> y <x-a>الْعَصَا</x-a>.",
+   "ex": "La <x-a>ق</x-a> de <x-a>قال</x-a> es elevada, así que es gruesa. La <x-a>ص</x-a> de <x-a>العصا</x-a> es elevada y cerrada, así que es más gruesa. Las letras cerradas son <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Deja claro el sonido cerrado en <x-a>أَحَطتُ</x-a> y <x-a>بَسَطتَ</x-a>. Y hay diferencia sobre <x-a>نَخْلُقكُّم</x-a>.",
+   "ex": "En <x-q v=\"27:22\" w=\"5\"/> y <x-q v=\"5:28\" w=\"2\"/> la <x-a>ط</x-a> se funde con la <x-a>ت</x-a> pero conserva su grosor. En <x-q v=\"77:20\" w=\"2\"/> la <x-a>ق</x-a> entra en la <x-a>ك</x-a>. Algunos lectores conservan un rastro de su grosor. Fundirla del todo es lo que prefería el poeta, y lo que hace la mayoría."
+  },
+  "47": {
+   "tr": "Cuida el sukún en <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> y <x-a>الْمَغْضُوب</x-a>, y también en <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "El sukún quiere decir que la letra no lleva vocal. No dejes que se cuele una vocal pequeña después de la <x-a>ل</x-a>, la <x-a>ن</x-a>, la <x-a>غ</x-a> o la segunda <x-a>ل</x-a>. Los lugares son <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> y <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Mantén puro el sonido abierto de <x-a>مَحْذُورًا</x-a> y <x-a>عَسَى</x-a>, para no confundirlas con <x-a>مَحْظُورًا</x-a> y <x-a>عَصَى</x-a>.",
+   "ex": "Una sola letra gruesa cambia la palabra. <x-q v=\"17:57\" w=\"18\"/> es algo temido, y <x-q v=\"17:20\" w=\"12\"/> es algo negado. <x-q v=\"17:79\" w=\"7\"/> significa «quizá», y <x-q v=\"20:121\" w=\"12\"/> significa «y desobedeció»."
+  },
+  "49": {
+   "tr": "Cuida la fuerza de la kaf y de la ta, como en <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> y <x-a>فِتْنَة</x-a>.",
+   "ex": "Corta el sonido en cada <x-a>ك</x-a> y en cada <x-a>ت</x-a>. Cuando la misma letra viene dos veces, di las dos con claridad, como en <x-q v=\"35:14\" w=\"14\"/> y <x-q v=\"16:28\" w=\"2\"/>. La tercera palabra está en <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Cuando dos letras son iguales o de la misma clase, y la primera no lleva vocal, fúndelas, como en <x-a>قُل رَّبِّ</x-a> y <x-a>بَل لَّا</x-a>. Pero separa",
+   "ex": "Di una sola letra doble en <x-q v=\"20:114\" w=\"14-15\"/> y <x-q v=\"23:56\" w=\"5-6\"/>. El verso cuenta la <x-a>ل</x-a> y la <x-a>ر</x-a> como una misma clase. Muchos sabios, y nuestra lección, las llaman letras cercanas. Se funden igual."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, con <x-a>قَالُوا وَهُمْ</x-a> y <x-a>قُلْ نَعَمْ</x-a>, y <x-a>سَبِّحْهُ</x-a>, y <x-a>لَا تُزِغْ قُلُوبَ</x-a>, y <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Aquí no fundas. En <x-q v=\"32:5\" w=\"10-11\"/> y <x-q v=\"26:96\" w=\"1-2\"/> la primera letra es una vocal larga. En <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> y <x-q v=\"37:142\" w=\"1\"/> las dos letras están cerca una de otra, pero cada una se dice con claridad."
+  },
+  "52": {
+   "tr": "Distingue la dad de la zha por su prolongación y por su lugar. Ahora vienen todas las palabras con zha:",
+   "ex": "La <x-a>ض</x-a> sale del lado de la lengua y la <x-a>ظ</x-a> de la punta. Las dos son gruesas, y por eso se confunden. Las palabras con zha son menos, así que el poeta enumera sus familias en los versos siguientes. Si una palabra no es de la lista, lleva <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "en las palabras del viaje, la sombra, el mediodía, la grandeza y el guardar; despierta, aplaza, hueso, espalda y expresión;",
+   "ex": "Palabras del Corán de estas familias: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> y <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "lo visible, el fuego ardiente, la llama, contener la ira y la injusticia; sé duro, oscuridad, uña, espera y sed;",
+   "ex": "De estas familias: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> y <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "dio la victoria, suponer en todas sus formas, y aconsejar, pero no <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> está en al-Nahl y al-Zukhruf por igual;",
+   "ex": "De estas familias: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> y <x-q v=\"4:63\" w=\"10\"/>. La palabra de al-Hijr <x-q v=\"15:91\" w=\"4\"/> se parece a «aconsejar», pero lleva <x-a>ض</x-a> y significa «en partes». Aquí <x-a>ظل</x-a> significa «se volvió»: al-Nahl <x-q v=\"16:58\" w=\"5\"/> y al-Zukhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "y <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, y en al-Rum <x-a>ظَلُّوا</x-a>, como en al-Hijr; <x-a>ظَلَّتْ</x-a> en al-Shu‘ara, y <x-a>نَظَلُّ</x-a>;",
+   "ex": "Son más formas del mismo verbo, «volverse» o «seguir». Están en Ta-Ha <x-q v=\"20:97\" w=\"20\"/>, al-Waqi‘a <x-q v=\"56:65\" w=\"5\"/>, al-Rum <x-q v=\"30:51\" w=\"6\"/>, al-Hijr <x-q v=\"15:14\" w=\"7\"/>, y dos veces en al-Shu‘ara, <x-q v=\"26:4\" w=\"8\"/> y <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, y <x-a>مَحْظُورًا</x-a> con <x-a>الْمُحْتَظِر</x-a>, y <x-a>كُنتَ فَظًّا</x-a>, y todas las palabras de mirar,",
+   "ex": "Los lugares son al-Shura <x-q v=\"42:33\" w=\"5\"/>, al-Isra <x-q v=\"17:20\" w=\"12\"/>, al-Qamar <x-q v=\"54:31\" w=\"8\"/> y Al Imran <x-q v=\"3:159\" w=\"8-9\"/>. En al-Shura está el noveno y último lugar del verbo que empezó en el verso 55. Un ejemplo de mirar es <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "salvo en «¡Ay!», en «¿Acaso no?» y la primera <x-a>نَاضِرَة</x-a>. Y la rabia, pero no las palabras de al-Ra‘d y Hud, que son otras palabras.",
+   "ex": "Tres palabras sobre un rostro radiante y feliz llevan <x-a>ض</x-a>: en al-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, al-Insan <x-q v=\"76:11\" w=\"7\"/> y al-Qiyama <x-q v=\"75:22\" w=\"3\"/>. La rabia lleva <x-a>ظ</x-a>, como en <x-q v=\"3:119\" w=\"19\"/>. Las palabras de al-Ra‘d <x-q v=\"13:8\" w=\"8\"/> y Hud <x-q v=\"11:44\" w=\"7\"/> llevan <x-a>ض</x-a>, porque hablan del agua que baja o de lo que mengua en los vientres."
+  },
+  "59": {
+   "tr": "Y la parte, pero no el animar a dar de comer. Y sobre <x-a>ظَنِين</x-a> la diferencia es bien conocida.",
+   "ex": "«Parte» lleva <x-a>ظ</x-a>, como en <x-q v=\"3:176\" w=\"17\"/>. «Animar» lleva <x-a>ض</x-a>, en al-Haqqa <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> y al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. En al-Takwir, Hafs y la mayoría de los lectores dicen <x-q v=\"81:24\" w=\"5\"/> con <x-a>ض</x-a>: el Profeta ﷺ no se guarda lo que se le revela. Entre los siete lectores más conocidos, Ibn Kathir, Abu Amr y al-Kisai la leen con <x-a>ظ</x-a>: no se sospecha de él en eso."
+  },
+  "60": {
+   "tr": "Y si las dos se encuentran, hay que dejar clara cada una: <x-a>أَنقَضَ ظَهْرَكَ</x-a> y <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "«Las dos» son la <x-a>ض</x-a> y la <x-a>ظ</x-a>. En <x-q v=\"94:3\" w=\"2-3\"/> y <x-q v=\"25:27\" w=\"2-3\"/>, di la <x-a>ض</x-a> con el lado de la lengua y luego la <x-a>ظ</x-a> con la punta. No las fundas."
+  },
+  "61": {
+   "tr": "También en <x-a>اضْطُرَّ</x-a>, con <x-a>وَعَظْتَ</x-a> y <x-a>أَفَضْتُمْ</x-a>. Y deja pura la <x-a>هـ</x-a> en <x-a>جِبَاهُهُمْ</x-a> y <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Di claras la <x-a>ض</x-a> y la <x-a>ظ</x-a> ante la <x-a>ط</x-a> y la <x-a>ت</x-a>, y no las fundas: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> y <x-q v=\"2:198\" w=\"10\"/>. La <x-a>هـ</x-a> es un sonido débil que se pierde con facilidad, así que dila con claridad en <x-q v=\"9:35\" w=\"9\"/> y <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Haz que se oiga la ghunna de la nun y de la mim cuando llevan shadda. Y oculta",
+   "ex": "La shadda quiere decir que la letra es doble. Mantén el sonido nasal unos dos tiempos, como en <x-q v=\"103:2\" w=\"1\"/> y <x-q v=\"78:1\" w=\"1\"/>. La segunda regla termina en el verso siguiente."
+  },
+  "63": {
+   "tr": "la mim, si no lleva vocal, con ghunna, ante una ba. Es la opción elegida por la gente de la recitación.",
+   "ex": "Esto es ikhfa shafawi, ocultar en los labios. Júntalos con suavidad y mantén el sonido nasal unos dos tiempos, como en <x-q v=\"105:4\" w=\"1-2\"/>. Algunos maestros decían aquí la mim con claridad. El poeta prefería ocultarla."
+  },
+  "64": {
+   "tr": "Dila con claridad ante las demás letras. Y ante la <x-a>و</x-a> y la <x-a>ف</x-a>, cuida de que no se oculte.",
+   "ex": "La mim se hace con los labios, como la <x-a>و</x-a>, y cerca de la <x-a>ف</x-a>, así que es fácil tragársela. Dila con claridad en <x-q v=\"1:7\" w=\"7-8\"/> y <x-q v=\"2:39\" w=\"8-9\"/>. Ante otra mim se funde, como enseñó el verso 50."
+  },
+  "65": {
+   "tr": "La regla del tanwin y de la nun resulta ser esta: izhar, idgham, cambio o ikhfa.",
+   "ex": "El tanwin es la «n» que se añade al final de una palabra, escrita con dos pequeños signos de vocal. Comparte cuatro reglas con la nun sin vocal: decirla con claridad, fundirla, convertirla en otra letra u ocultarla."
+  },
+  "66": {
+   "tr": "Ante las letras de la garganta, dila con claridad. Y fúndela con la lam y la ra, siempre sin ghunna.",
+   "ex": "Las letras de la garganta son <x-a>ء هـ ع ح غ خ</x-a>, como en <x-q v=\"2:62\" w=\"8-9\"/>. Ante <x-a>ل</x-a> o <x-a>ر</x-a> la nun desaparece y no deja sonido nasal, como en <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "Y fúndela con ghunna en las letras de <x-a>يُومِنُ</x-a>, salvo que estén en una sola palabra, como <x-a>دُنْيَا</x-a> y <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Con <x-a>ي و م ن</x-a>, funde y mantén el sonido nasal unos dos tiempos, como en <x-q v=\"2:8\" w=\"3-4\"/>. Dentro de una sola palabra di la nun con claridad, como en <x-q v=\"79:38\" w=\"3\"/>. La palabra <x-a>عنونوا</x-a> no está en el Corán. Es solo un ejemplo de nun ante una <x-a>و</x-a>. El ejemplo del propio Corán es <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Se convierte ante la ba, con ghunna. Y del mismo modo se hace ikhfa con las letras que quedan.",
+   "ex": "Ante <x-a>ب</x-a> la nun se convierte en una mim suave con sonido nasal. Esto es iqlab, como en <x-q v=\"2:27\" w=\"5-6\"/>. Ante las otras quince letras, ocúltala: aparta la lengua y conserva el sonido nasal, como en <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "El madd puede ser necesario, obligado o permitido. En este último, tanto alargar como dejar corto están establecidos.",
+   "ex": "En árabe son lazim, wajib y ja’iz. Una vocal larga natural tiene dos tiempos. Estas tres pueden durar más, por un motivo que dan los versos siguientes."
+  },
+  "70": {
+   "tr": "Es necesario cuando, después de una letra de madd, viene una que no lleva vocal en los dos estados. Se estira toda su medida.",
+   "ex": "«Los dos estados» son seguir leyendo o parar. La letra que sigue a la vocal larga nunca lleva vocal propia, como en <x-q v=\"80:33\" w=\"3\"/>. Mantén seis tiempos."
+  },
+  "71": {
+   "tr": "Es obligado cuando viene antes de una hamza, unido a ella, con las dos cosas en una sola palabra.",
+   "ex": "Esto es madd muttasil, como en <x-q v=\"2:19\" w=\"4\"/>. El verso no da ningún número. Nuestra lección sobre Hafs enseña cuatro o cinco tiempos."
+  },
+  "72": {
+   "tr": "Es permitido cuando viene separado, o cuando el sukún está solo porque paras, en todos los casos.",
+   "ex": "Cuando la hamza empieza la palabra siguiente, es madd munfasil, como en <x-q v=\"108:1\" w=\"1-2\"/>. En Hafs, nuestra lección enseña cuatro o cinco tiempos. Cuando paras, como en <x-q v=\"1:5\" w=\"4\" stop/>, puedes mantener la vocal larga dos, cuatro o seis."
+  },
+  "73": {
+   "tr": "Y después de haber embellecido las letras, tienes que conocer las pausas",
+   "ex": "Leer bien es más que letras. Si paras en mal sitio, quien te escucha puede entender otra cosa."
+  },
+  "74": {
+   "tr": "y los comienzos. Se dividen, entonces, en tres: tamm, kafi y hasan.",
+   "ex": "Tamm significa completa, kafi significa suficiente y hasan significa buena. Son las tres pausas buenas. El verso 77 añade una cuarta, la fea."
+  },
+  "75": {
+   "tr": "Son para las palabras cuyo sentido está completo. Si no hay vínculo con lo que sigue, o si el vínculo es solo de sentido, empieza por lo que sigue.",
+   "ex": "Este verso te da dos pausas. Sin ningún vínculo, la pausa es completa. Si solo continúa el tema, es suficiente. Después de las dos, para, respira y sigue con la palabra siguiente."
+  },
+  "76": {
+   "tr": "Estas son la tamm y luego la kafi. Pero si el vínculo está en las propias palabras, no empieces ahí, salvo al final de las aleyas, donde se permite. Esa es la hasan.",
+   "ex": "Después de <x-q v=\"1:2\" w=\"1-2\"/> puedes parar, porque tiene sentido. Pero las palabras siguientes dependen de ellas por la gramática, así que retrocede un poco y enlaza. Al final de una aleya puedes seguir sin más con la siguiente."
+  },
+  "77": {
+   "tr": "Parar donde el sentido no está completo es feo. Se puede parar ahí por necesidad, y después se empieza desde antes.",
+   "ex": "Un ejemplo es parar solo en <x-q v=\"1:2\" w=\"1\"/>: «La alabanza» todavía no nos dice nada. Si te quedas sin aire, para, y luego retrocede y une las palabras."
+  },
+  "78": {
+   "tr": "No hay en el Corán ninguna pausa que sea obligatoria, ni ninguna prohibida, salvo la que tiene un motivo.",
+   "ex": "Zakariyya al-Ansari y Ali al-Qari lo explican así. Saltarse una pausa no es un pecado en sí mismo. Una pausa está prohibida si alguien la elige a propósito para dar un sentido falso, como parar después de «No hay dios»."
+  },
+  "79": {
+   "tr": "Conoce lo que se escribe separado y junto, y la ta, tal como aparecen en el mushaf modelo.",
+   "ex": "Esto te ayuda cuando te quedas sin aire. Si dos palabras pequeñas están escritas separadas, puedes parar en la primera. Si están escritas como una sola, para solo al final. Zakariyya al-Ansari dice que el mushaf modelo es el ejemplar del propio Uthman. Ali al-Qari dice que son todas las copias que envió."
+  },
+  "80": {
+   "tr": "Separa, pues, en diez expresiones <x-a>أَن لَّا</x-a>: con <x-a>مَلْجَأ</x-a>, y con <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "«Que no» se escribe en dos palabras en diez lugares. En los demás suele ser una sola palabra, <x-a>ألا</x-a>. Los dos primeros lugares son al-Tawba <x-q v=\"9:118\" w=\"16-18\"/> y Hud <x-q v=\"11:14\" w=\"9-13\"/>. Sobre un lugar de al-Anbiya <x-q v=\"21:87\" w=\"14-16\"/> hay discusión. Nuestro mushaf lo escribe separado."
+  },
+  "81": {
+   "tr": "y con <x-a>تَعْبُدُوا</x-a> en Yasin y el segundo de Hud; con <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> y <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "Con estos son seis más: Yasin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, al-Mumtahana <x-q v=\"60:12\" w=\"8-10\"/>, al-Hajj <x-q v=\"22:26\" w=\"6-8\"/>, al-Qalam <x-q v=\"68:24\" w=\"1-3\"/> y al-Dukhan <x-q v=\"44:19\" w=\"1-4\"/>. El primero de Hud va junto: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "y con <x-a>أَن لَّا يَقُولُوا</x-a> y <x-a>لَا أَقُولَ</x-a>. Separa <x-a>إِن مَّا</x-a> en al-Ra‘d. Une el que lleva fatha. Y <x-a>عَن مَّا</x-a>",
+   "ex": "Los dos últimos de los diez están en al-A‘raf: <x-q v=\"7:169\" w=\"24-26\"/> y <x-q v=\"7:105\" w=\"3-5\"/>. «Si» se escribe separado en al-Ra‘d <x-q v=\"13:40\" w=\"1-2\"/>. El que lleva fatha es <x-a>أما</x-a>, siempre una sola palabra, como en <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "con <x-a>نُهُوا</x-a>, sepáralo. Separa <x-a>مِن مَّا</x-a> en al-Rum y al-Nisa. El de al-Munafiqun está discutido. Separa <x-a>أَم مَّنْ</x-a> con <x-a>أَسَّسَ</x-a>,",
+   "ex": "Los lugares son al-A‘raf <x-q v=\"7:166\" w=\"3-5\"/>, al-Rum <x-q v=\"30:28\" w=\"8-10\"/>, al-Nisa <x-q v=\"4:25\" w=\"10-12\"/> y al-Tawba <x-q v=\"9:109\" w=\"10-12\"/>. En al-Munafiqun las copias antiguas diferían. Nuestro mushaf lo escribe separado: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "en Fussilat, en al-Nisa y en la sura del sacrificio. Separa <x-a>حَيْثُ مَا</x-a>, y <x-a>أَن لَّمْ</x-a> con fatha. Y con kasra, <x-a>إِنَّ مَا</x-a>",
+   "ex": "Los tres lugares de <x-a>أم من</x-a> son Fussilat <x-q v=\"41:40\" w=\"14-15\"/>, al-Nisa <x-q v=\"4:109\" w=\"14-15\"/> y al-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> está dos veces en al-Baqara: <x-q v=\"2:144\" w=\"15-16\"/> y <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> está en al-An‘am <x-q v=\"6:131\" w=\"2-3\"/> y al-Balad <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "en al-An‘am. Con fatha, sepáralo ante <x-a>يَدْعُونَ</x-a>, las dos veces. Los de al-Anfal y al-Nahl están discutidos.",
+   "ex": "El que lleva kasra es al-An‘am <x-q v=\"6:134\" w=\"1-2\"/>. Los dos que llevan fatha son al-Hajj <x-q v=\"22:62\" w=\"6-8\"/> y Luqman <x-q v=\"31:30\" w=\"6-8\"/>. Los discutidos son al-Anfal <x-q v=\"8:41\" w=\"2\"/> y al-Nahl <x-q v=\"16:95\" w=\"7\"/>. Nuestro mushaf une los dos."
+  },
+  "86": {
+   "tr": "Separa <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Difieren sobre el que va con <x-a>رُدُّوا</x-a>, y también sobre <x-a>قُلْ بِئْسَمَا</x-a>. Y se escribe junto en",
+   "ex": "El primero está en Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. El segundo está en al-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, escrito separado en nuestro mushaf. El tercero está en al-Baqara <x-q v=\"2:93\" w=\"20-22\"/>, junto en nuestro mushaf. La frase termina en el verso siguiente."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> y <x-a>اشْتَرَوْا</x-a>. Separa <x-a>فِي مَا</x-a> con <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, y <x-a>يَبْلُوَ</x-a> las dos veces,",
+   "ex": "<x-a>بئسما</x-a> es una sola palabra en al-A‘raf <x-q v=\"7:150\" w=\"9-10\"/> y al-Baqara <x-q v=\"2:90\" w=\"1-2\"/>. Después vienen once lugares de <x-a>في ما</x-a>. Los cinco primeros son al-An‘am <x-q v=\"6:145\" w=\"4-6\"/>, al-Nur <x-q v=\"24:14\" w=\"10-12\"/>, al-Anbiya <x-q v=\"21:102\" w=\"5-7\"/>, al-Ma’ida <x-q v=\"5:48\" w=\"37-39\"/> y el final de al-An‘am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "el segundo con <x-a>فَعَلْنَ</x-a>, al-Waqi‘a, al-Rum, los dos de al-Zumar y al-Shu‘ara. Y une los demás.",
+   "ex": "Estos seis son al-Baqara <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqi‘a <x-q v=\"56:61\" w=\"6-7\"/>, al-Rum <x-q v=\"30:28\" w=\"14-15\"/>, al-Zumar <x-q v=\"39:3\" w=\"21-22\"/> y <x-q v=\"39:46\" w=\"13-14\"/>, y al-Shu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. El hijo del poeta entiende las últimas palabras así: «une en todas partes menos en estos once lugares». Al-Qari dice que solo hay acuerdo sobre el de al-Shu‘ara. En los otros diez las copias difieren, y se prefiere separado."
+  },
+  "89": {
+   "tr": "Une <x-a>فَأَيْنَمَا</x-a>, como el de al-Nahl. Se cuenta una diferencia en al-Shu‘ara, al-Ahzab y al-Nisa.",
+   "ex": "«Dondequiera que» es una sola palabra en al-Baqara <x-q v=\"2:115\" w=\"4\"/> y al-Nahl <x-q v=\"16:76\" w=\"15\"/>. De los tres lugares discutidos, nuestro mushaf lo escribe separado en al-Shu‘ara <x-q v=\"26:92\" w=\"3-4\"/>, y junto en al-Ahzab <x-q v=\"33:61\" w=\"2\"/> y al-Nisa <x-q v=\"4:78\" w=\"1\"/>. En todos los demás va separado."
+  },
+  "90": {
+   "tr": "Une <x-a>فَإِلَّمْ</x-a> en Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> y <x-a>نَجْمَعَ</x-a>, y <x-a>كَيْلَا</x-a> con <x-a>تَحْزَنُوا</x-a>, y con <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Los lugares son Hud <x-q v=\"11:14\" w=\"1\"/>, al-Kahf <x-q v=\"18:48\" w=\"13-14\"/>, al-Qiyama <x-q v=\"75:3\" w=\"3-4\"/>, Al Imran <x-q v=\"3:153\" w=\"14-15\"/> y al-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Cada uno se escribe como una sola palabra, así que no pares en medio."
+  },
+  "91": {
+   "tr": "y en al-Hajj, y con <x-a>عَلَيْكَ حَرَج</x-a>. Y separan <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> y <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Los dos últimos que van juntos son al-Hajj <x-q v=\"22:5\" w=\"50\"/> y al-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Se escriben separados al-Nur <x-q v=\"24:43\" w=\"31-33\"/>, al-Najm <x-q v=\"53:29\" w=\"2-4\"/>, Ghafir <x-q v=\"40:16\" w=\"1-2\"/> y al-Dhariyat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Separa <x-a>مَالِ</x-a> con <x-a>هَٰذَا</x-a>, con <x-a>الَّذِينَ</x-a> y con <x-a>هَٰؤُلَاءِ</x-a>. Une <x-a>تَحِينَ</x-a> en el mushaf modelo, aunque de esto se dijo que era un error.",
+   "ex": "La primera se escribe separada en al-Kahf <x-q v=\"18:49\" w=\"10-11\"/>, al-Furqan <x-q v=\"25:7\" w=\"2-3\"/>, al-Ma‘arij <x-q v=\"70:36\" w=\"1-2\"/> y al-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. La segunda está en la sura Sad. Abu Ubayd dijo que vio la <x-a>ت</x-a> unida a <x-a>حين</x-a> en ese mushaf. El poeta dice en su libro al-Nashr que él también la vio así. La mayoría de los sabios no aceptó esta unión, y nuestro mushaf tiene <x-q v=\"38:3\" w=\"8-9\"/>. Algunas copias del poema dicen aquí «se dijo: no»."
+  },
+  "93": {
+   "tr": "Une <x-a>وَزَنُوهُمْ</x-a> y <x-a>كَالُوهُمْ</x-a>. Del mismo modo, no separes una palabra de <x-a>ال</x-a>, de <x-a>يَا</x-a> ni de <x-a>هَا</x-a>.",
+   "ex": "En al-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> no hay alif después de la <x-a>و</x-a>, así que «les» forma parte de la palabra y no puedes parar antes. «Al-» (el, la), <i>ya</i> (oh) y la <i>ha</i> que llama la atención pertenecen también a la palabra siguiente, como en <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> y <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> en al-Zukhruf la escribió con ta abierta, y en al-A‘raf, al-Rum, Hud, Maryam y al-Baqara.",
+   "ex": "«Misericordia» se escribe normalmente con <x-a>ة</x-a>, y al parar en ella se dice una <i>h</i>. En siete lugares lleva una <x-a>ت</x-a> abierta, y Hafs para con una <i>t</i>: al-Zukhruf <x-q v=\"43:32\" w=\"3\"/> y <x-q v=\"43:32\" w=\"21\"/>, al-A‘raf <x-q v=\"7:56\" w=\"11\"/>, al-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/> y al-Baqara <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> está ahí también, y tres veces en al-Nahl, dos en Ibrahim, todas las últimas, y la segunda de al-Ma’ida, con <x-a>هَمَّ</x-a>;",
+   "ex": "«Favor» lleva una <x-a>ت</x-a> abierta en once lugares. «Ahí» es al-Baqara <x-q v=\"2:231\" w=\"27\"/>. En al-Nahl son <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> y <x-q v=\"16:114\" w=\"8\"/>. En Ibrahim son <x-q v=\"14:28\" w=\"6\"/> y <x-q v=\"14:34\" w=\"8\"/>. En al-Ma’ida es <x-q v=\"5:11\" w=\"5\"/>, la aleya sobre la gente que «planeó» atacar."
+  },
+  "96": {
+   "tr": "luego Luqman y Fatir, como al-Tur, y Al Imran. <x-a>لَعْنَت</x-a> está ahí y en al-Nur.",
+   "ex": "Los cuatro últimos de los once son Luqman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, al-Tur <x-q v=\"52:29\" w=\"4\"/> y Al Imran <x-q v=\"3:103\" w=\"8\"/>. «Maldición» lleva una <x-a>ت</x-a> abierta en Al Imran <x-q v=\"3:61\" w=\"22\"/> y al-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "Y <x-a>امْرَأَت</x-a> está en Yusuf, Al Imran, al-Qasas y al-Tahrim. <x-a>مَعْصِيَت</x-a> está solo en la sura que empieza «Allah ha oído».",
+   "ex": "«Esposa» lleva una <x-a>ت</x-a> abierta cuando se nombra con ella a su marido: Yusuf <x-q v=\"12:30\" w=\"5\"/> y <x-q v=\"12:51\" w=\"18\"/>, Al Imran <x-q v=\"3:35\" w=\"3\"/>, al-Qasas <x-q v=\"28:9\" w=\"2\"/>, y al-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> y <x-q v=\"66:11\" w=\"6\"/>. «Desobediencia» está dos veces en al-Mujadila: <x-q v=\"58:8\" w=\"16\"/> y <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> está en al-Dukhan. <x-a>سُنَّت</x-a> está en Fatir, todas las veces, en al-Anfal, y otra en Ghafir.",
+   "ex": "«Árbol» está en al-Dukhan <x-q v=\"44:43\" w=\"2\"/>. «Proceder» lleva una <x-a>ت</x-a> abierta en cinco lugares: tres en una sola aleya de Fatir <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> y <x-q v=\"35:43\" w=\"24\"/>, y luego al-Anfal <x-q v=\"8:38\" w=\"15\"/> y Ghafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> en al-Waqi‘a, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a>, y <x-a>كَلِمَت</x-a>",
+   "ex": "Cada una de estas lleva una <x-a>ت</x-a> abierta en un solo lugar: al-Qasas <x-q v=\"28:9\" w=\"4\"/>, al-Waqi‘a <x-q v=\"56:89\" w=\"3\"/>, al-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> y al-Tahrim <x-q v=\"66:12\" w=\"2\"/>. El lugar de la última palabra viene en el verso siguiente."
+  },
+  "100": {
+   "tr": "en medio de al-A‘raf. Y toda palabra en la que difieren, en plural o en singular, se conoce con la ta abierta.",
+   "ex": "El lugar de al-A‘raf es <x-q v=\"7:137\" w=\"13\"/>. La segunda parte da una regla general. Si unos lectores leen una palabra en singular y otros en plural, se escribe con una <x-a>ت</x-a> abierta, como en <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> y <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Empieza con damma un verbo que tiene alif de unión, si la tercera letra del verbo lleva damma.",
+   "ex": "El alif de unión (hamzat al-wasl, <x-a>ٱ</x-a>) solo se dice cuando empiezas por esa palabra. La damma es una u corta. En <x-q v=\"2:58\" w=\"3\"/> la tercera letra lleva una, así que empieza con <i>u</i>. La lección enumera cinco verbos en los que, aun así, empiezas con <i>i</i>."
+  },
+  "102": {
+   "tr": "Dale una kasra cuando esa letra lleva kasra o fatha. En los nombres, aparte de la lam de «al-», lleva también kasra, y en",
+   "ex": "Si la tercera letra lleva <i>i</i> o <i>a</i>, empieza con <i>i</i>, como en <x-q v=\"2:60\" w=\"6\"/> y <x-q v=\"20:24\" w=\"1\"/>. «Al-» empieza con <i>a</i>, como en <x-q v=\"1:2\" w=\"1\"/>. Al-Qari lee la última palabra de este verso como «completa», no como «y en»."
+  },
+  "103": {
+   "tr": "hijo, con hija, hombre y dos, y mujer, y nombre, con el dos femenino.",
+   "ex": "Estos siete nombres también empiezan con <i>i</i>. En el Corán aparecen así: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> y <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Guárdate de parar con la vocal entera. Pero si haces rawm, entonces una parte de la vocal,",
+   "ex": "Se para en una letra sin vocal. El rawm es otra forma: dices una pequeña parte de la vocal, tan bajo que solo puede oírla quien está cerca de ti."
+  },
+  "105": {
+   "tr": "salvo con fatha o con nasb. Y haz ishmam, una señal hacia el sonido <i>u</i>, en el raf‘ y la damma.",
+   "ex": "El rawm es para la <i>u</i> y la <i>i</i>, no para la <i>a</i>. El ishmam es solo para la <i>u</i>: para sin vocal y luego redondea los labios sin ningún sonido. Se ve, no se oye. Nasb y raf‘ son los nombres de una <i>a</i> y una <i>u</i> que vienen de la gramática."
+  },
+  "106": {
+   "tr": "Ha llegado a su fin mi poema, la Muqaddima. Es un regalo de mi parte para quien lee el Corán.",
+   "ex": "El poeta llama a todo el poema un regalo para ti, que recitas."
+  },
+  "107": {
+   "tr": "Sus versos son qaf y zay en número. Quien domine el tajwid ganará el buen camino.",
+   "ex": "Este verso no es de Ibn al-Jazari. Lo añadieron sabios posteriores para contar los versos. En el sistema antiguo las letras valen números: la <x-a>ق</x-a> es 100 y la <x-a>ز</x-a> es 7, así que el poema tiene 107 versos. Los dos versos añadidos no entran en ese número."
+  },
+  "108": {
+   "tr": "La alabanza a Allah es su sello, y después la bendición y la paz.",
+   "ex": "Un sello cierra una carta. El poeta cierra el poema con una alabanza y una oración, igual que empezó."
+  },
+  "109": {
+   "tr": "Sobre el Profeta escogido, su familia, sus compañeros y quienes siguen su camino.",
+   "ex": "Este verso también lo añadieron sabios posteriores, para completar la oración del verso anterior. Por eso las ediciones impresas no coinciden en sus palabras, y algunas no lo incluyen."
+  }
+ }
+}
