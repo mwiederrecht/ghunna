@@ -66,10 +66,10 @@
   },
   "14": {
    "tr": "Yang keempat ikhfa, sebelum huruf-huruf yang tinggal. Ini wajib bagi pembaca yang mulia.",
-   "ex": "Ikhfa bermaksud menyembunyikan. Lidah tidak menekan tempat nun, dan yang tinggal hanya dengung. Dalam bahasa Arab, bait ini bermain dengan satu perkataan, <x-a>الفاضل</x-a>: mula-mula maksudnya “yang berbaki”, kemudian “orang yang mulia”."
+   "ex": "Ikhfa bermaksud menyembunyikan. Lidah tidak menyentuh tempat nun, dan yang tinggal hanya dengung. Dalam bahasa Arab, bait ini bermain dengan satu perkataan, <x-a>الفاضل</x-a>: mula-mula maksudnya “yang berbaki”, kemudian “orang yang mulia”."
   },
   "15": {
-   "tr": "Bilangannya lima belas. Kodnya telah aku masukkan ke dalam perkataan-perkataan bait ini:",
+   "tr": "Bilangannya lima belas. Kodnya telah aku masukkan ke dalam perkataan-perkataan bait berikutnya:",
    "ex": "Ambil huruf pertama setiap perkataan dalam bait berikutnya. Itulah lima belas huruf ikhfa."
   },
   "16": {
@@ -109,7 +109,7 @@
    "ex": "“Al-” diletakkan di awal kata nama Arab untuk menunjukkan sesuatu yang tertentu. Kadang-kadang bunyi <x-a>ل</x-a> kedengaran dan kadang-kadang tidak. Di sini, izhar bermaksud lam itu kedengaran."
   },
   "25": {
-   "tr": "Iaitu sebelum empat belas huruf. Pelajarilah daripada ayat ini: “Carilah hajimu, dan takutilah haji yang tidak berbuah.”",
+   "tr": "Iaitu sebelum empat belas huruf. Pelajarilah daripada ungkapan ini: “Carilah hajimu, dan takutilah haji yang tidak berbuah.”",
    "ex": "Huruf dalam kod <x-a>إبغ حجك وخف عقيمه</x-a> ialah <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Sebut lam dengan jelas sebelumnya, seperti dalam <x-q v=\"1:2\" w=\"1\"/>. Penyair berkata bahawa haji yang “tidak berbuah” ialah haji yang dirosakkan oleh kata-kata lucah, dosa dan pertengkaran."
   },
   "26": {
@@ -134,7 +134,7 @@
   },
   "31": {
    "tr": "Dan jika makhrajnya berdekatan sedangkan sifatnya berbeza, kedua-duanya digelar",
-   "ex": "Ayat ini disempurnakan dalam bait berikutnya. Satu contoh dua huruf yang berdekatan ialah <x-a>ق</x-a> dan <x-a>ك</x-a>."
+   "ex": "Kata-kata ini disempurnakan dalam bait berikutnya. Satu contoh dua huruf yang berdekatan ialah <x-a>ق</x-a> dan <x-a>ك</x-a>."
   },
   "32": {
    "tr": "mutaqaribain. Atau jika kedua-duanya sama pada makhraj tetapi tidak pada sifat, ia dikenali",
@@ -178,7 +178,7 @@
   },
   "42": {
    "tr": "Mad ada tiga hukum yang tetap: wajib, jaiz dan lazim.",
-   "ex": "Wajib bermaksud mesti dipanjangkan, jaiz bermaksud dibolehkan, dan lazim bermaksud tidak dapat dielakkan. Nama ini menunjukkan sejauh mana para imam qiraat sepakat untuk memanjangkan mad itu lagi. Bait-bait berikutnya menerangkannya satu demi satu."
+   "ex": "Wajib bermaksud mesti dipanjangkan, jaiz bermaksud dibolehkan, dan lazim bermaksud tidak dapat dielakkan. Nama ini menunjukkan sejauh mana para imam qiraat sepakat untuk membaca mad itu lebih panjang. Bait-bait berikutnya menerangkannya satu demi satu."
   },
   "43": {
    "tr": "Ia wajib jika hamzah datang selepas huruf mad dalam satu kalimah. Ini dikira sebagai muttasil, yang bersambung.",
@@ -237,7 +237,7 @@
    "ex": "Kod ini bermaksud “yang hidup, yang suci”. Hurufnya ialah <x-a>ح ي ط هـ ر</x-a>, dua harakat setiap satu. Alif dalam kod ini tidak dikira, seperti yang disebut dalam bait sebelumnya. Satu contoh ialah <x-q v=\"20:1\" w=\"1\"/>."
   },
   "57": {
-   "tr": "Empat belas huruf pembuka surah dikumpulkan oleh ayat yang masyhur ini: “Hubungilah, pada waktu sahur, orang yang memutuskan hubungan denganmu.”",
+   "tr": "Empat belas huruf pembuka surah dikumpulkan oleh ungkapan yang masyhur ini: “Hubungilah, pada waktu sahur, orang yang memutuskan hubungan denganmu.”",
    "ex": "Kodnya ialah <x-a>صله سحيرا من قطعك</x-a>. Di dalamnya ada setiap huruf yang membuka surah, sekali sahaja: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Ia juga nasihat yang baik: jadilah orang pertama yang berdamai."
   },
   "58": {

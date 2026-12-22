@@ -63,7 +63,7 @@ The Home Ministry (KDN) guides to rasm and coloured tajwid, and the JAKIM and sc
 | talaqqi | musyafahah | [OJIE] "perlu diambil secara talaqqi dan musyafahah" |
 
 The two poems also use words that were not found in a Malaysian source on 23 Dec 2026, so they are our own choice:
-idgham saghir and kabir (the poem's own Arabic words, each explained as kecil and besar), mushaf al-Imam, huruf za (ظ), ta terbuka, and ditulis berpisah / bersambung for maqtu’ and mausul.
+idgham saghir and kabir (the poem's own Arabic words, each explained as kecil and besar), mushaf al-Imam, huruf za (ظ), ta terbuka, and ditulis berpisah / bersambung for maqtu’ and mausul. The checking pass searched once more on 23 Dec 2026 and could open no Malaysian page that uses them, so the plain wording stays.
 
 ## Counting
 

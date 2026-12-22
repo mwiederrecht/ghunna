@@ -159,7 +159,7 @@
  },
  "name": "Bahasa Melayu",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "other": "{n} harakat"
  },
