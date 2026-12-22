@@ -7,6 +7,7 @@ import { tokenize } from "../../src/tokenizer.js";
 import { waslFormKey } from "../../src/riwayat/common/wasl-key.js";
 
 const eligible = new Map<string, Set<number>>(), other = new Map<string, Set<number>>();
+const eligibleFinal = new Map<string, Set<number>>(), otherFinal = new Map<string, Set<number>>();
 const prefixes = new Set([WAW, FEH, ALEF, ALEF_HAMZA_ABOVE, YEH, NOON, TEH, MEEM]);
 for (const line of readFileSync("vendor/quran-uthmani-current.txt", "utf8").split("\n")) {
   const parts = line.split("|"); if (parts.length !== 3) continue;
@@ -19,6 +20,8 @@ for (const line of readFileSync("vendor/quran-uthmani-current.txt", "utf8").spli
       if (!isCandidate && letter.base !== ALEF) continue;
       const map = isCandidate ? eligible : other;
       const indexes = map.get(key) ?? new Set<number>(); indexes.add(i); map.set(key, indexes);
+      const finalMap = isCandidate ? eligibleFinal : otherFinal, finalKey = waslFormKey(word, true);
+      const finalIndexes = finalMap.get(finalKey) ?? new Set<number>(); finalIndexes.add(i); finalMap.set(finalKey, finalIndexes);
     }
   }
 }
@@ -27,5 +30,10 @@ for (const [key, indexes] of eligible) for (const index of indexes) {
   if (!other.get(key)?.has(index)) entries.push(`  [${JSON.stringify(key)}, ${index}],`);
 }
 entries.sort();
-if (process.argv.includes("--write")) writeFileSync("src/riwayat/warsh/fatha-ibdal-lexicon.ts", `/** Independently sourced unambiguous forms; see tools/riwayat/ibdal-fatha-study.ts. */\nexport const FATHA_IBDAL_FORMS: ReadonlyMap<string, number> = new Map([\n${entries.join("\n")}\n]);\n`);
-console.log(`Unambiguous candidates: ${entries.length}`);
+const finalEntries: string[] = [];
+for (const [key, indexes] of eligibleFinal) for (const index of indexes) {
+  if (!otherFinal.get(key)?.has(index)) finalEntries.push(`  [${JSON.stringify(key)}, ${index}],`);
+}
+finalEntries.sort();
+if (process.argv.includes("--write")) writeFileSync("src/riwayat/warsh/fatha-ibdal-lexicon.ts", `/** Independently sourced unambiguous forms; see tools/riwayat/ibdal-fatha-study.ts. */\nexport const FATHA_IBDAL_FORMS: ReadonlyMap<string, number> = new Map([\n${entries.join("\n")}\n]);\nexport const FATHA_IBDAL_FINAL_FORMS: ReadonlyMap<string, number> = new Map([\n${finalEntries.join("\n")}\n]);\n`);
+console.log(`Unambiguous candidates: ${entries.length}; final-vowel independent: ${finalEntries.length}`);

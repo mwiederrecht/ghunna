@@ -12,6 +12,9 @@ describe("Warsh opening-letter names", () => {
       expect(annotate(text, { ...opts, verseRef: { surah: s, ayah: 1 } }).some((a) => a.rule === "taqlil" && a.citation.lines.includes(741))).toBe(true);
     }
     expect(annotate("طَه۪ مَآ", opts).some((a) => a.rule === "imala-kubra")).toBe(false); // no verse reference
+    for (const mode of ["continue", "stop", "both"] as const) {
+      expect(annotate("طَه۪ مَآ", { ...opts, mode, verseRef: { surah: 20, ayah: 1 } }).some((a) => a.rule === "imala-kubra")).toBe(true);
+    }
   });
   it("derives the six-count names and their assimilation", () => {
     const anns = annotate("أَلَٓمِّٓۖ ذَٰلِكَ", { riwayah: WARSH_AZRAQ, verseRef: { surah: 2, ayah: 1 } });

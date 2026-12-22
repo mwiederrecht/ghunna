@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, HAMZA, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, HAMZA, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
@@ -27,13 +27,26 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const unzila = initial?.base === ALEF && initial.vowel === "fatha" && secondLetter?.base === NOON &&
       thirdLetter?.base === ZAIN && thirdLetter.vowel === "kasra" && l[3]?.base === LAM && l[3].vowel === "fatha" &&
       l.length === 4 && next && tanwinSkeleton(next) === "عليه";
-    if (initial && (idha || ilah || inna || unzila)) {
+    const ulqiya = initial?.base === ALEF && initial.vowel === "fatha" && secondLetter?.base === LAM &&
+      thirdLetter?.base === QAF && thirdLetter.vowel === "kasra" && l[3]?.base === YEH && l[3].vowel === "fatha" &&
+      l.length === 4 && next && tanwinSkeleton(next) === "الذكر";
+    if (initial?.base === ALEF_HAMZA_ABOVE && initial.vowel === "fatha" && secondLetter &&
+        HAMZA_FAMILY.has(secondLetter.base) && (secondLetter.vowel === "kasra" || secondLetter.vowel === "damma") &&
+        !(thirdLetter?.base === MEEM && thirdLetter.shadda && l[3]?.base === TEH_MARBUTA)) {
+      const name = { arabic: "تسهيل الهمزة الثانية", transliteration: "tashīl al-hamzah al-thāniyah", english: "softening the second hamzah" };
+      out.push({ rule: "hamzatayn-kalima", name, range: [secondLetter.start, secondLetter.end],
+        trigger: { letters: chars.slice(secondLetter.start, secondLetter.end).join(""), description: name.english },
+        derivation: "the second, kasrah- or ḍammah-bearing hamzah in one word is softened without idkhāl",
+        citation: { text: "shatibiyyah", lines: [183, 184, 195] }, waqfDependent: false, confidence: "certain",
+        wajh: { selected: "tashil", options: ["tashil"] } });
+    }
+    if (initial && (idha || ilah || inna || unzila || ulqiya)) {
       const name = { arabic: "تسهيل الهمزة الثانية", transliteration: "tashīl al-hamzah al-thāniyah", english: "softening the second hamzah" };
       out.push({ rule: "hamzatayn-kalima", name, range: [initial.start, initial.end],
         trigger: { letters: chars.slice(initial.start, initial.end).join(""), description: name.english },
-        derivation: unzila ? "in interrogative a-unzila the second hamzah is softened towards wāw without an inserted alif" :
+        derivation: unzila || ulqiya ? `in interrogative ${ulqiya ? "a-ulqiya" : "a-unzila"} the second hamzah is softened towards wāw without an inserted alif` :
           `in interrogative ${idha ? "a-idhā" : ilah ? "a-ilāhun maʿa" : "a-inna"}, the second hamzah is softened towards yāʾ without an inserted alif`,
-        citation: { text: "shatibiyyah", lines: unzila ? [183, 184, 195, 200, 201] : [183, 184, 195] }, waqfDependent: false, confidence: "flagged",
+        citation: { text: "shatibiyyah", lines: unzila || ulqiya ? [183, 184, 195, 200, 201] : [183, 184, 195] }, waqfDependent: false, confidence: ulqiya ? "certain" : "flagged",
         wajh: { selected: "tashil", options: ["tashil"] } });
     }
     const anabbi = initial?.base === ALEF && initial.vowel === "fatha" && secondLetter?.base === WAW && secondLetter.sukun &&

@@ -21,7 +21,8 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     const rawm = opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah) !== null;
     const afterNext = word.letters[i + 2];
-    const nextIsLast = next && (i + 1 === word.letters.length - 1 ||
+    const deletedYa = afterNext?.base === SMALL_YEH && existing.some((a) => a.rule === "ya-zaidah" && a.range[0] === afterNext.start && a.wajh?.selected === "hadhf");
+    const nextIsLast = next && (i + 1 === word.letters.length - 1 || (deletedYa && i + 2 === word.letters.length - 1) ||
       (next.base === HEH && i + 2 === word.letters.length - 1 && !!afterNext && [SMALL_WAW, SMALL_YEH].includes(afterNext.base))) && next.tanwin !== "fath";
     if (nextIsLast && stopped && !rawm) continue; // stop-induced sukūn has a stronger rule
     if (!next && !stopped) {

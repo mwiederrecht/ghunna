@@ -43,6 +43,13 @@ export interface RiwayahParams {
   doubleHamzaFath?: "ibdal" | "tashil";
   /** Matching vowels in two words: omit to follow the written form. */
   doubleHamzaWords?: "ibdal" | "tashil";
+  /** Special third reading in hāʾulāʾi in at 2:30 (Madani count). */
+  haulaiIn?: "ibdal" | "tashil" | "ibdal-ya";
+  /** Special readings of al-bighāʾi in aradna (24:33). */
+  bighaiIn?: "tashil" | "ibdal-ya" | "ibdal-2" | "ibdal-6";
+  /** Length when an originally sākin consonant after the changed hamzah
+   * acquires a temporary vowel in the specified cross-word contexts. */
+  sameHamzaMovingSakin?: 2 | 6;
   /** Ḍammah then kasrah across two words. */
   differentHamzaDammKasr?: "tashil" | "ibdal";
   /** Treatment of the second hamzah in jāʾa āli. */

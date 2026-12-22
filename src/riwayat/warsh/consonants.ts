@@ -4,7 +4,7 @@ import type { AnnotateOptions } from "../../engine.js";
 import { isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
-const FEMININE_VERBS = new Set(["انبتت", "نضجت", "حصرت", "حرمت", "حملت", "اقلت", "مضت", "رحبت", "انزلت", "بعدت", "جاات", "خلت", "خبت", "كانت", "وجبت", "هدمت", "كذبت", "نزلت"]);
+const FEMININE_VERBS = new Set(["انبتت", "نضجت", "حصرت", "حرمت", "حملت", "اقلت", "مضت", "رحبت", "انزلت", "بعدت", "جاات", "خلت", "خبت", "كانت", "وجبت", "هدمت", "كذبت", "نزلت", "ودت", "قالت", "همت"]);
 const JUSSIVE_BA_FA = new Set(["يغلب|فسوف", "تعجب|فعجب", "اذهب|فمن", "فاذهب|فان", "يتب|فاولاك"]);
 
 /** Selected particle and feminine-tāʾ rules from Shāṭibiyyah 259–276. */
@@ -16,7 +16,13 @@ export function riwayahConsonants(verse: TokenizedVerse, opts: AnnotateOptions):
     for (let i = 0; i + 1 < word.letters.length; i++) {
       const source = word.letters[i]!, ta = word.letters[i + 1]!;
       if (!isSakin(source) || ta.base !== TEH) continue;
-      if (source.base === THAL && /(?:اتخذت|اخذت)/u.test(skeleton)) {
+      if (source.base === DAL) {
+        const name = { arabic: "إدغام المتجانسين", transliteration: "idghām mutajānisayn", english: "merging homorganic consonants" };
+        out.push({ rule: "idgham-riwayah", idghamFamily: "mutajanisayn", name, range: [source.start, ta.end],
+          trigger: { letters: chars.slice(source.start, ta.end).join(""), description: name.english },
+          derivation: "a sākin dāl merges into a following tāʾ in the same word",
+          citation: { text: "shatibiyyah", lines: [274, 275] }, waqfDependent: false, confidence: "certain" });
+      } else if (source.base === THAL && /(?:اتخذت|اخذت)/u.test(skeleton)) {
         const name = { arabic: "إدغام الذال في التاء", transliteration: "idghām al-dhāl fī al-tāʾ", english: "merging dhāl into tāʾ" };
         out.push({ rule: "idgham-riwayah", name, range: [source.start, ta.end],
           trigger: { letters: chars.slice(source.start, ta.end).join(""), description: name.english },
@@ -76,11 +82,15 @@ export function riwayahConsonants(verse: TokenizedVerse, opts: AnnotateOptions):
     else if ((halbal || qul) && [REH, LAM].includes(next.base)) { merge = true; lines = [274, 275]; reason = "the lām of qul, bal or hal merges into following rāʾ or lām"; }
     if (merge === null) continue;
     const rule = merge ? "idgham-riwayah" : "izhar-riwayah";
+    const family = merge && source.base === next.base ? "mithlayn" : merge &&
+      [TEH, DAL, TAH].includes(source.base) && [TEH, DAL, TAH].includes(next.base) ? "mutajanisayn" :
+      merge && source.base === LAM && next.base === REH ? "mutaqaribayn" : undefined;
     const name = merge ? { arabic: "الإدغام", transliteration: "idghām", english: "consonant merging" } :
       { arabic: "الإظهار", transliteration: "iẓhār", english: "clear consonant" };
     out.push({ rule, name, range: [source.start, final ? source.end : next.end],
       trigger: { letters: chars.slice(source.start, source.end).join(""), description: name.english },
       derivation: reason, citation: { text: "shatibiyyah", lines }, waqfDependent: true, confidence: "certain",
+      ...(family ? { idghamFamily: family } : {}),
       ...(final && opts.mode === "both" ? { appliesIn: "wasl" as const } : {}) });
   }
   return out;

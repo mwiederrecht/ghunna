@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, MEEM, NOON, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -19,6 +19,22 @@ export function identicalConsonants(verse: TokenizedVerse, opts: AnnotateOptions
     if (atBoundary && (opts.stopAt === word.index || (finalWord && opts.mode === "stop"))) continue;
     const nextWord = atBoundary ? verse.words[word.index + 1] ?? (finalWord ? following : undefined) : undefined;
     const next = internal ?? nextWord?.letters[0];
+    // In ʿaṣaw wa-kānū and related forms the written final alif is silent;
+    // the preceding wāw is līn, not a long wāw, and merges into next wāw.
+    const waw = word.letters[i - 1], beforeWaw = word.letters[i - 2];
+    if (atBoundary && first.base === ALEF && next?.base === WAW && waw?.base === WAW &&
+        isSakin(waw) && beforeWaw?.vowel === "fatha") {
+      const meta = RULE_META["idgham-mithlayn"];
+      out.push({ rule: "idgham-mithlayn", name: meta.name, range: [waw.start, finalWord ? waw.end : next.end],
+        trigger: { letters: chars.slice(waw.start, waw.end).join(""), description: meta.name.english },
+        derivation: "a word-final sākin wāw al-līn merges into the following wāw; the written final alif is silent",
+        citation: { text: "shatibiyyah", lines: [276] }, waqfDependent: true, confidence: "certain",
+        ...(finalWord && opts.mode === "both" ? { appliesIn: "wasl" as const } : {}) });
+      continue;
+    }
+    // Article lām before lexical lām belongs to the sun-lām pass.
+    if (first.base === LAM && internal?.base === LAM && internal.shadda &&
+        (word.letters[i - 1]?.base === ALEF || (i === 1 && word.letters[0]?.base === LAM && word.letters[0]?.vowel === "kasra"))) continue;
     // The doubled article/root lām of the divine name belongs to the
     // jalālah pass, as in the original engine's annotation convention.
     if (first.base === 0x0644 && internal?.base === 0x0644 && internal.shadda &&

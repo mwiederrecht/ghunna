@@ -17,6 +17,9 @@ describe("special hamzah and nūn forms", () => {
     const text = "تَامَ۬نَّا";
     expect(annotate(text, opts).find((a) => a.rule === "taamanna")?.wajh).toEqual({ selected: "ishmam", options: ["ishmam", "ikhtilas"] });
     expect(annotate(text.replace("۬", ""), { riwayah: { ...WARSH_AZRAQ, taamanna: "ikhtilas" } }).find((a) => a.rule === "taamanna")?.wajh?.selected).toBe("ikhtilas");
+    for (const mode of ["continue", "stop", "both"] as const)
+      expect(annotate(text, { ...opts, mode }).some((a) => a.rule === "taamanna")).toBe(true);
+    expect(annotate("ءَامَنَّا", opts).some((a) => a.rule === "taamanna")).toBe(false); // Different word, with one nūn sequence.
   });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("softens the second hamzah of aʾimmah at all five sites", () => {
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));

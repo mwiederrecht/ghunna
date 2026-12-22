@@ -10,7 +10,7 @@ export function jalalahLam(verse: TokenizedVerse, opts: AnnotateOptions): Annota
   for (const word of verse.words) {
     const letters = word.letters;
     const skeleton = letters.filter((l) => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)).map((l) => String.fromCodePoint(l.base)).join("");
-    if (!/^(?:و|ف|ب|ك|ل)?(?:الله|لله)$/u.test(skeleton)) continue;
+    if (!/^(?:و|ف|ب|ك|ل)?(?:الله|لله)م?$/u.test(skeleton)) continue;
     const index = letters.findIndex((l, i) => l.base === LAM && l.shadda && letters[i + 1]?.base === HEH);
     if (index < 0) continue;
     const lam = letters[index]!, heh = letters[index + 1]!;

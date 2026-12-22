@@ -17,6 +17,7 @@ export function renderWarshMarkAudit(): string {
   const flagged = new Map<string, string[]>();
   const flaggedStops = new Map<string, string[]>();
   const unmarked: string[] = [];
+  const unmarkedCrossLazim: string[] = [];
   const unmarkedInclination: string[] = [];
   const unmarkedNaql: string[] = [];
   const unmarkedWawNaql: string[] = [];
@@ -58,7 +59,10 @@ for (const row of rows) {
       else if (ann.derivation.includes("qul ī")) unmarkedIiNaql.push(ref);
       else unmarkedNaql.push(ref);
     }
-    if (markedMaddRules.has(ann.rule) && !ann.citation.lines.includes(966) && (ann.rule !== "hamzatayn-kalima" || ann.counts === 6) && !span.includes("ٓ")) unmarked.push(`${ref} ${ann.rule}`);
+    if (markedMaddRules.has(ann.rule) && !ann.citation.lines.includes(966) && (ann.rule !== "hamzatayn-kalima" || ann.counts === 6) && !span.includes("ٓ")) {
+      if (ann.rule.startsWith("madd-lazim-") && ann.citation.lines.includes(206)) unmarkedCrossLazim.push(`${ref} ${ann.rule}`);
+      else unmarked.push(`${ref} ${ann.rule}`);
+    }
     const inclined = ann.rule === "taqlil" || ann.rule === "imala-kubra" || (ann.rule === "dhawat-al-ya" && ann.wajh?.selected === "taqlil");
     if (inclined && !span.includes("۪")) {
       const prior = tokens.words.flatMap((w) => w.letters).find((l) => l.end === ann.range[0]);
@@ -123,6 +127,12 @@ const unmarkedSection = `## Derived sites without the expected mark\n\n` +
   `At 43:58 the independently supplied KFGQPC Ḥafṣ text writes tanwīn/iqlāb in the same phrase; the Warsh small mīm is absent. ` +
   `At 6:70 the six-count separated madd crosses a written stop sign and has no maddah. ` +
   `Both deserve qāriʾ review; the mark itself is not used as a rule trigger.\n\n`;
+const crossLazimSection = `## Cross-word ibdāl madd without a written maddah\n\n` +
+  `${unmarkedCrossLazim.length} selected six-count annotations lack U+0653 in their span: ${unmarkedCrossLazim.join(", ") || "none"}. ` +
+  `At the examples 2:30, 4:5 and 4:22 the supplied text writes the second hamzah position as a bare alif after the preceding hamzah; ` +
+  `al-Wāfī c129 on Shāṭibiyyah 206–207 states six counts on the ibdāl wajh before original sukūn. ` +
+  `Three contexts with a temporary following vowel also permit qaṣr; their alternatives are explicit. ` +
+  `These mark differences do not themselves establish every lexical analysis, which remains subject to review.\n\n`;
 const unmarkedInclinationSection = `## Selected inclinations without U+06EA\n\n` +
   `${unmarkedInclination.length} selected inclinations lack the mark in or immediately before their annotation: ${unmarkedInclination.join(", ") || "none"}. ` +
   `The listed yāʾ-derived alifs and verse-ending forms followed by the feminine pronoun have fatḥ/taqlīl alternatives in al-Wāfī on 291–297, 314–315 and 361–362; ` +
@@ -138,6 +148,19 @@ const comparisonSection = `## Independent-comparison adjudication\n\n` +
   `The independently indexed fatḥah-plus-sākin-hamzah forms implement the rule of 214–215, but individual matches other than the three regression examples remain flagged pending lexical review. ` +
   `Naql after tanwīn and sākin consonants is derived from independent qaṭʿ and predecessor word-form lists (226); the written initial vowel can also represent the fresh start. ` +
   `The tests for *yatāmā* and the divine name check the consonant categories separately from the recitation marks.\n\n`;
+const runFourDecisions = `## Decisions on the eleven later comparison groups\n\n` +
+  `These decisions use the Madani references of the supplied Warsh text. The reference comparison is not treated as an authority. The source citations refer to the numbered poem and al-Wāfī's local section identifiers.\n\n` +
+  `1. **Rāʾ after a preposition:** retain heavy rāʾ in 2:104, 2:130, 2:86 and 2:226. The attached *bi-* or *li-* is separate in meaning; its kasrah is excluded from al-Azraq's same-word lightening. Shāṭibiyyah 343–344; al-Wāfī c189.\n` +
+  `2. **Other rāʾ:** correct the article-start classification at 1:2 and 2:186 because the alif's waṣl vowel is not an original same-word kasrah. Retain light rāʾ in connected *fanẓuri ilā* at 2:258, since a rāʾ actually bearing kasrah is light even when the kasrah is temporary; stopping restores its stop rule. Retain heavy second rāʾ in *aqrartum* at 2:83. Shāṭibiyyah 343–344, 355–357; al-Wāfī c189, c199.\n` +
+  `3. **Article after li- and lookalikes:** add the article lām in 2:1, 2:23 and 2:29; exclude the qat-hamzah verbs at 4:93, 20:64 and 7:116 and *alwān* at 16:13 and 16:69. The basic article distinction is in Tuḥfah 24–28; Shāṭibiyyah 226 and al-Wāfī c142 govern the naql context.\n` +
+  `4. **Article before lām:** classify 2:158 and 2:223 as sun-lām rather than a duplicate general mithlayn; classify *allāhumma* at 3:26 under the divine-name lām. Shāṭibiyyah 276, 363–364; al-Wāfī c168, c203. The article/divine-name ownership is the library's annotation convention.\n` +
+  `5. **Additional yāʾ at a stop:** remove the yāʾ in 14:17, 14:42, 22:42 and 28:34; where the preceding stem has its own madd, annotate its stop cause. The supplied 22:44 ends in *al-ṣudūr*; *nakīrī* is at 22:42 in this corpus. Retain connected madd on the hamzah in 14:42: deleting the later yāʾ does not delete that cause. Shāṭibiyyah 421–422, 425, 438; al-Wāfī c232, c233, c237.\n` +
+  `6. **Stop madd:** add ʿāriḍ after inclined alif at 2:166 and 2:269. Retain six-count connected madd, rather than an additional weaker ʿāriḍ label, at 3:5. Shāṭibiyyah 168–170, 176, 321–324; al-Wāfī c113, c115, c183.\n` +
+  `7. **Two hamzahs before original sukūn:** add six-count madd on the ibdāl reading at 2:30, 4:5, 4:22, 4:24 and 7:46. The *hāʾulāʾi in* case additionally has a moving-yāʾ reading; *al-bighāʾi in aradna* has that reading and two lengths for ibdāl after temporary movement. Shāṭibiyyah 176, 206–208; al-Wāfī c115, c129.\n` +
+  `8. **Naql:** add the cited *qul*, *law*, jussive *taʿlam* and tanwīn-plus-badal contexts, including 2:79, 2:102, 2:105–106 and 2:125. Shāṭibiyyah 226; al-Wāfī c142.\n` +
+  `9. **Single and double hamzah:** add independently sourced wāw and final-vowel-insensitive alif forms such as 2:47 and 2:66; emit the selected treatment for the identified same-word open pair. At 54:25 classify *a-ulqiya* as two hamzahs in one word, not as an article or waṣl. Shāṭibiyyah 183–184, 200–201, 214–215; al-Wāfī c119, c127, c133. Individual unverified lexical matches remain flagged.\n` +
+  `10. **Different-vowel hamzahs:** retain tashīl at 2:132, 5:15 and 5:103; their second hamzah is softened towards yāʾ. The cited *aʾinnakum* at 6:20 is a pair inside one word and is now separately recognized. Shāṭibiyyah 183–184, 209–212; al-Wāfī c119, c131.\n` +
+  `11. **Consonant mergers:** recognize the written silent-alif form of *ʿaṣaw wa-kānū* and describe sourced particle and feminine-tāʾ mergers by articulatory family; retain separation of a long wāw from a following wāw. Shāṭibiyyah 274–276; al-Wāfī c168.\n\n`;
 const alternativeSection = `## Marks explained by a different boundary wajh\n\n` +
   `${joinedBoundary.length} default-sakt maddah sites are covered when the reader selects joining between sūrahs: ${joinedBoundary.join(", ") || "none"}. ` +
   `The corpus's next sūrah begins with qaṭʿ hamzah at these sites; the mark is consistent with joining, while the default is the breathless pause preferred by al-Wāfī on verse 103. ` +
@@ -165,7 +188,7 @@ const flaggedStopSection = `\n## Flagged stop-dependent annotations at verse end
     for (let i = 0; i < refs.length; i += 25) lines.push(refs.slice(i, i + 25).join(", "));
     return `### ${rule} (${refs.length})\n\n${lines.join("\n\n")}\n`;
   }).join("\n");
-  return intro + body + "\n" + alternativeSection + joinedIqlabSection + unmarkedNaqlSection + unmarkedSection + unmarkedInclinationSection + haSaktSection + comparisonSection + flaggedSection + flaggedStopSection;
+  return intro + body + "\n" + alternativeSection + joinedIqlabSection + unmarkedNaqlSection + unmarkedSection + crossLazimSection + unmarkedInclinationSection + haSaktSection + comparisonSection + runFourDecisions + flaggedSection + flaggedStopSection;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -72,6 +72,9 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       const kasra = prev.vowel === "kasra";
       const through = !!before && before.vowel === "kasra" && isSakin(prev) && ![ALEF, YEH, WAW, DAGGER_ALIF].includes(prev.base);
       if (!ya && !kasra && !through) continue;
+      // The initial article alif's printed vowel is a connecting vowel, not
+      // a lexical kasrah governing the open or ḍamm rāʾ of al-raḥīm etc.
+      if (through && i === 2 && before?.base === ALEF && prev.base === LAM) continue;
       // A single attached preposition is a different word in pronunciation.
       if (kasra && [BEH, LAM].includes(prev.base) && !ra.shadda &&
           letters.slice(0, i - 1).every((l) => [WAW, FEH].includes(l.base))) continue;

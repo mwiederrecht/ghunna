@@ -119,6 +119,8 @@ export interface Annotation {
   wajh?: { selected: string; options: string[] };
   /** Source for any cross-rule restrictions applied to the listed options. */
   tahrirat?: string;
+  /** Articulatory family of a riwāyah-specific consonant merger. */
+  idghamFamily?: "mithlayn" | "mutajanisayn" | "mutaqaribayn";
   /** In 'both' mode: which recitation mode this annotation belongs to.
    *  Absent = applies in both waṣl and waqf. */
   appliesIn?: "wasl" | "waqf";

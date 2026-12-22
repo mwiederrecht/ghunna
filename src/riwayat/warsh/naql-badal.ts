@@ -25,16 +25,17 @@ export function naqlBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices:
     const end = before.letters.at(-1), first = after.letters[0], alif = after.letters[1], next = after.letters[2];
     if (!end || !first || first.base !== ALEF || first.vowel || !alif || !next) continue;
     const preceding = tanwinSkeleton(before), target = tanwinSkeleton(after);
-    const longAlif = alif.base === DAGGER_ALIF && end.vowel === "fatha";
+    const finalTanwin = !!end.tanwin || (end.base === ALEF && !!before.letters.at(-2)?.tanwin);
+    const longAlif = alif.base === DAGGER_ALIF && (end.vowel === "fatha" || finalTanwin);
     const longWaw = alif.base === WAW && !alif.vowel && end.vowel === "damma" && /^(?:اوت|اوحي|اول)/u.test(target);
     if (!longAlif && !longWaw) continue;
     const particle = /^(?:(?:و|ف)?ل?|ا?ف)?(?:من|عن|بل|قل|قد|هل|اذ|ان|او|ام|لم)$/u.test(preceding);
     const feminine = /^(?:و|ف)?(?:قالت|كانت)$/u.test(preceding);
-    const permitted = particle || feminine || NAQL_PREDECESSOR_FORMS.has(waslFormKey(before, true)) || ["ابني", "لو", "ولو"].includes(preceding);
+    const permitted = finalTanwin || particle || feminine || NAQL_PREDECESSOR_FORMS.has(waslFormKey(before, true)) || ["ابني", "لو", "ولو"].includes(preceding);
     if (!permitted) continue;
     const certain = (preceding === "من" && target === "امن") || (preceding === "ابني" && target === "ادم") ||
       (preceding === "ولقد" && target === "اتينا") || (preceding === "من" && /^اوت/u.test(target)) ||
-      (preceding === "قد" && /^اوتيت/u.test(target));
+      (preceding === "قد" && /^اوتيت/u.test(target)) || (finalTanwin && preceding === "بلدا" && target === "امنا");
     const confidence = certain ? "certain" : "flagged";
     if (!stoppedBefore && !existing.some((a) => a.rule === "naql" && a.range[0] <= first.start && first.start < a.range[1])) {
       const start = external ? first.start : end.start;

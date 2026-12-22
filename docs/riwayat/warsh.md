@@ -41,6 +41,9 @@ Construct a parameter set with `{ ...WARSH_AZRAQ, option: value }`. Defaults bel
 | `fawatihAyn` | 4, **6** | Letter-name ʿayn (177–178). |
 | `doubleHamzaFath` | **`ibdal`**, `tashil` | Second open hamzah in one word (183–184). |
 | `doubleHamzaWords` | `ibdal`, `tashil`; omitted follows the written vowel form | Same-vowel hamzahs across words (206–208, 212). |
+| `haulaiIn` | `ibdal`, `tashil`, `ibdal-ya`; omitted follows `doubleHamzaWords` or the written form | Three readings of *hāʾulāʾi in* (207–208). |
+| `bighaiIn` | `tashil`, `ibdal-ya`, `ibdal-2`, `ibdal-6`; omitted follows the general choice | Four readings of *al-bighāʾi in aradna* (207–208, 226). |
+| `sameHamzaMovingSakin` | 2, **6** | Replacement length where the following original sākin acquires a temporary vowel (207–208, 226). |
 | `differentHamzaDammKasr` | **`tashil`**, `ibdal` | Ḍammah followed by kasrah (209–212). |
 | `jaaAlHamza` | `tashil`, **`ibdal-2`**, `ibdal-6` | *jāʾa āli*, with badal interaction (171–172, 206–208). |
 | `allaiWasl` | 2, **6** | *al-lāʾī* continuation (965–966). |
