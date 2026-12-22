@@ -38,7 +38,9 @@ export function raaa(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choi
     if (suffixStops && stopped) continue; // the later ʿāriḍ pass takes precedence
     let badalContext: "wasl" | "waqf" | undefined = context;
     if (suffixStops && both) badalContext = "wasl";
-    const competing = existing.filter((a) => a.rule.startsWith("madd-") && a.range[0] <= alif.start && alif.start < a.range[1]);
+    // KFGQPC may split the one vowel between a yāʾ seat and a dagger
+    // alif. A ruling beginning on either part governs the same vowel.
+    const competing = existing.filter((a) => a.rule.startsWith("madd-") && a.range[0] < alifEnd && alif.start < a.range[1]);
     if (both && !badalContext && competing.some((a) => a.appliesIn === "wasl")) badalContext = "waqf";
     if (!competing.some((a) => !a.appliesIn || !badalContext || a.appliesIn === badalContext)) {
       const name = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };

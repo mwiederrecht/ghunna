@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HEH, WAW } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { RHYME_SURAHS } from "./dhawat.js";
@@ -19,8 +19,13 @@ export function headAyahTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): An
   if (last.tanwin || prev.tanwin || (last.base === ALEF && last.sukun)) return [];
   if (last.base === ALEF && prev.base === WAW && prev.vowel === null) return [];
   const seat = last.base === DAGGER_ALIF && prev.base === ALEF_MAKSURA;
-  if (!(seat || last.base === ALEF)) return [];
-  const context = inclinationContext(verse, word, opts);
+  // Before a following sākin the muṣḥaf can omit the alif; the bare final
+  // seat returns as an inclined alif only at a stop.
+  const restored = [ALEF_MAKSURA, YEH].includes(last.base) && !last.vowel && !last.shadda && !last.sukun && prev.vowel === "fatha";
+  const stopped = opts.stopAt === word.index || opts.mode === "stop";
+  const both = opts.mode === "both" && opts.stopAt !== word.index;
+  if (!(seat || last.base === ALEF || restored) || (restored && !stopped && !both)) return [];
+  const context = restored ? both ? "waqf" : "all" : inclinationContext(verse, word, opts);
   if (context === "none") return [];
   const start = seat ? before?.start ?? prev.start : prev.start;
   const chars = [...verse.text];

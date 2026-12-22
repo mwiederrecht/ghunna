@@ -41,7 +41,7 @@ describe("Warsh separated madd across verse boundaries", () => {
     for (const [s, a] of [[2, 174], [3, 22], [4, 51]] as const) {
       const linked = annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus });
       const start = [...linked.text].findIndex((c) => !/\s/u.test(c));
-      expect(linked.annotations.some((x) => x.rule === "naql" && x.range[0] === start && x.confidence === "flagged")).toBe(true);
+      expect(linked.annotations.some((x) => x.rule === "naql" && x.range[0] === start && x.confidence === "certain")).toBe(true);
       expect(annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus, startFresh: true }).annotations.some((x) => x.rule === "naql" && x.range[0] === start)).toBe(false);
     }
     expect(annotate("ا۟وْلَٰٓئِكَ", { riwayah: WARSH_AZRAQ, precedingText: "قَالَ" }).some((x) => x.rule === "naql")).toBe(false); // The preceding sound is moving, not sākin or tanwīn.

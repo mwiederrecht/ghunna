@@ -13,6 +13,22 @@ describe("special hamzah and nūn forms", () => {
     }
     expect(annotate("لِسَانٖ", opts).some((a) => a.citation.lines.includes(224))).toBe(false);
   });
+  it("uses the individual li-ahaba reading without requiring a corpus",()=>{
+    for(const text of ["لِاَهَبَ","لِأَهَبَ"]){
+      const a=annotate(text,opts).find(x=>x.rule==="ibdal-hamzah"&&x.citation.lines.includes(862));
+      expect(a?.derivation).toContain("moving yāʾ");
+    }
+    expect(annotate("لِهَبَةٖ",opts).some(x=>x.rule==="ibdal-hamzah"&&x.citation.lines.includes(862))).toBe(false);
+  });
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("substitutes and merges the hamzah of al-nasīʾ",()=>{
+    const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
+    // This lexical farsh occurs once; al-Wāfī c140 identifies it explicitly.
+    for(const mode of ["continue","stop","both"] as const){
+      const a=annotateVerse(9,37,{...opts,corpus,mode}).annotations.find(x=>x.rule==="ibdal-hamzah"&&x.citation.lines.includes(224));
+      expect(a?.derivation).toContain("merges the preceding yāʾ");
+    }
+    expect(annotate("اَ۬لنَّبِيُّ",opts).some(x=>x.rule==="ibdal-hamzah"&&x.citation.lines.includes(224))).toBe(false);
+  });
   it("exposes both ways of taʾmannā", () => {
     const text = "تَامَ۬نَّا";
     expect(annotate(text, opts).find((a) => a.rule === "taamanna")?.wajh).toEqual({ selected: "ishmam", options: ["ishmam", "ikhtilas"] });

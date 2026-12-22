@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { HEH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA } from "../../chars.js";
+import { HEH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, type TokenizedVerse } from "../../tokenizer.js";
@@ -21,7 +21,10 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
     const last = word.letters[lastIndex], madd = word.letters[lastIndex - 1];
     const index = lastIndex - 1;
     const inclinedAlif = madd && existing.some((a) => (a.rule === "taqlil" || a.rule === "fath-ra") && a.range[0] <= madd.start && a.range[1] >= last!.end);
-    if (!last || !madd || [SMALL_WAW, SMALL_YEH].includes(madd.base) || (!isMaddLetter(word.letters, index) && !inclinedAlif) ||
+    const beforeMadd = word.letters[index - 1];
+    const lexicalSmall = madd && (madd.base === SMALL_WAW && beforeMadd?.base === WAW && beforeMadd.vowel === "damma" ||
+      madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra");
+    if (!last || !madd || ([SMALL_WAW, SMALL_YEH].includes(madd.base) && !lexicalSmall) || (!isMaddLetter(word.letters, index) && !inclinedAlif) ||
         (!last.vowel && !last.tanwin) || (last.tanwin === "fath" && last.base !== TEH_MARBUTA) ||
         existing.some((a) => (a.rule === "madd-arid-lissukun" || a.rule === "madd-muttasil" ||
           a.rule.startsWith("madd-lazim-") || a.rule === "hamzatayn-kalima") && a.range[0] <= madd.start && madd.start < a.range[1])) continue;

@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { TEH, TEH_MARBUTA } from "../../chars.js";
+import { DAGGER_ALIF, TEH, TEH_MARBUTA } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
@@ -16,9 +16,16 @@ export function stopFeminineTa(verse: TokenizedVerse, opts: AnnotateOptions): An
     const stopped = opts.stopAt === word.index || (final && opts.mode === "stop");
     const both = final && opts.mode === "both" && opts.stopAt !== word.index;
     if (!last || (!stopped && !both)) continue;
-    const open = last.base === TEH && OPEN_FORMS.some((name) => {
+    // The listed singular forms do not include a plural -āt alif. Without
+    // this distinction baqarāt was mistaken for prefixed qurrat.
+    const open = last.base === TEH && !word.letters.some(l=>l.base===DAGGER_ALIF) && OPEN_FORMS.some((name) => {
       const skeleton = tanwinSkeleton(word);
-      return skeleton === name || (skeleton.length === name.length + 1 && skeleton.endsWith(name));
+      const spelling=skeleton === name || (skeleton.length === name.length + 1 && skeleton.endsWith(name) && /^[وفبلك]/u.test(skeleton));
+      if (!spelling) return false;
+      // These nouns have a sākin middle consonant. A moving middle
+      // consonant can instead be a past-tense verb, e.g. laʿanat.
+      if (["رحمت","نعمت","لعنت"].includes(name) && word.letters.at(-3)?.vowel) return false;
+      return true;
     });
     if (last.base !== TEH_MARBUTA && !open) continue;
     const name = open ? RULE_META["waqf-ta-maftuha"].name :

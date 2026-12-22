@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, BEH, TEH_MARBUTA } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, BEH, HAMZA_FAMILY, TEH_MARBUTA } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -14,6 +14,15 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     if (!stopped && !both) continue;
     const seat = word.letters.at(-1), prev = word.letters.at(-2);
+    if (seat && HAMZA_FAMILY.has(seat.base) && seat.tanwin === "fath") {
+      const meta = RULE_META["madd-iwad"];
+      out.push({ rule: "madd-iwad", name: meta.name, range: [seat.start, seat.end],
+        trigger: { letters: chars.slice(seat.start, seat.end).join(""), description: meta.name.english },
+        derivation: "at a stop the final hamzah's fatḥ-tanwīn is replaced by a two-count alif",
+        citation: { text: "jazariyyah", lines: [103] }, otherCitations: [{ text: "shatibiyyah", lines: [385] }],
+        waqfDependent: true, confidence: "certain", counts: 2, ...(both ? { appliesIn: "waqf" as const } : {}) });
+      continue;
+    }
     if (!seat || !prev || ![ALEF, ALEF_MAKSURA].includes(seat.base) || prev.base === TEH_MARBUTA) continue;
     const next = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     const inferred = seat.vowel === "fatha" && next?.letters[0]?.base === BEH && !hasExplicitArticle(word) &&

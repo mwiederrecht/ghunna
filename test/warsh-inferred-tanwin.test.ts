@@ -32,11 +32,11 @@ describe("lexically inferred tanwīn before bāʾ", () => {
     }
     expect(annotate("نُشُراَ قَالَ", opts).some((a) => a.rule === "iqlab")).toBe(false); // qāf is not bāʾ.
   });
-  it.skipIf(!existsSync(path))("finds candidates in three corpus verses", () => {
+  it.skipIf(!existsSync(path))("confirms three candidates against the aligned source", () => {
     const rows = JSON.parse(readFileSync(path, "utf8"));
     const corpus = loadRiwayahCorpus(rows);
     for (const ayah of [9, 17, 18]) {
-      expect(annotateVerse(2, ayah, { ...opts, corpus }).annotations.some((a) => a.rule === "iqlab" && a.confidence === "flagged")).toBe(true);
+      expect(annotateVerse(2, ayah, { ...opts, corpus }).annotations.some((a) => a.rule === "iqlab" && a.confidence === "certain")).toBe(true);
     }
   });
 });

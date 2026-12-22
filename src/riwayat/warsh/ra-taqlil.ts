@@ -67,7 +67,7 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
         trigger: { letters: chars.slice(ra.start, alif.end).join(""), description: name.english },
         derivation: exception ? "arākahum has fatḥ and taqlīl, subject to the badal restriction" :
           "the stem-final alif immediately after rāʾ is read with taqlīl in Warsh, including before a pronoun suffix",
-        citation: { text: "shatibiyyah", lines: context === "waqf" ? [314, 315, 335, 336] : [314, 315] }, waqfDependent: context === "waqf", confidence: exception ? "flagged" : "certain",
+        citation: { text: "shatibiyyah", lines: context === "waqf" ? [314, 315, 335, 336] : [314, 315] }, waqfDependent: context === "waqf", confidence: "certain",
         wajh: { selected: choice, options: exception ? availableDhawat(choices) : ["taqlil"] }, ...(exception ? { tahrirat: TAHRIRAT_SOURCE } : {}),
         ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) });
     }
@@ -108,7 +108,7 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
         range: [alif.start, ra.end], trigger: { letters: trigger, description: choice === "taqlil" ? "partial inclination" : "full opening" },
         derivation: `${optional ? "in this optional word" : "before this original final kasrah-rāʾ"}, the alif is read with ${choice}`,
         citation: { text: "shatibiyyah", lines: optional ? [321, 323, 324, 325] : kafirin ? [323, 324] : [321, 322, 324] },
-        waqfDependent: false, confidence: optional ? "flagged" : "certain",
+        waqfDependent: false, confidence: "certain",
         ...(optional ? { wajh: { selected: choice, options: ["taqlil", "fath"] } } : {}) });
     }
   }

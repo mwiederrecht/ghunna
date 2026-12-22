@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, DAGGER_ALIF, WAW } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, WAW } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -9,6 +9,7 @@ import { NAQL_PREDECESSOR_FORMS } from "./naql-predecessor-lexicon.js";
 import { NAQL_META } from "./naql.js";
 import { originalStopVowel } from "./stop-vowel.js";
 import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
+import { originallySakin } from "./aligned-naql.js";
 
 /** Naql followed by an original alif of badal: min āmana, ibnayy Ādam,
  * laqad ātaynā, etc. The initial written alif and small alif are letters,
@@ -37,17 +38,24 @@ export function naqlBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices:
       (preceding === "ولقد" && target === "اتينا") || (preceding === "من" && /^اوت/u.test(target)) ||
       (preceding === "قد" && /^اوتيت/u.test(target)) || (finalTanwin && preceding === "بلدا" && target === "امنا");
     const confidence = certain ? "certain" : "flagged";
+    const sourceBefore=external?opts.alignedPreviousWord:opts.alignedSourceWords?.[before.index];
+    const sourceAfter=opts.alignedSourceWords?.[after.index],sourceHamza=sourceAfter?.letters[0];
+    const sourceTransfer=!!sourceBefore&&originallySakin(sourceBefore)&&!!sourceHamza&&
+      HAMZA_FAMILY.has(sourceHamza.base)&&sourceHamza.vowel===(longAlif?"fatha":"damma");
+    // The transferred hamzah can be established even where the following
+    // letter's badal or two-hamzah treatment still needs its own proof.
+    const naqlConfidence=certain||sourceTransfer?"certain":"flagged";
     if (!stoppedBefore && !existing.some((a) => a.rule === "naql" && a.range[0] <= first.start && first.start < a.range[1])) {
       const start = external ? first.start : end.start;
       out.push({ rule: "naql", name: NAQL_META.name, range: [start, first.end],
         trigger: { letters: chars.slice(start, first.end).join(""), description: NAQL_META.name.english },
-        derivation: `the initial hamzah's ${longAlif ? "fatḥah" : "ḍammah"} transfers to the preceding sākin, while its original following madd letter remains`,
-        citation: { text: "shatibiyyah", lines: [171, 172, 226] }, waqfDependent: true, confidence });
+        derivation: `the initial hamzah's ${longAlif ? "fatḥah" : "ḍammah"} transfers to the preceding sākin or tanwīn`,
+        citation: { text: "shatibiyyah", lines: [171, 172, 226] }, waqfDependent: true, confidence: naqlConfidence });
       const silent = RULE_META.silent;
       out.push({ rule: "silent", name: silent.name, range: [first.start, first.end],
         trigger: { letters: chars.slice(first.start, first.end).join(""), description: silent.name.english },
-        derivation: "the original initial hamzah is omitted after naql before this written badal letter",
-        citation: { text: "shatibiyyah", lines: [226] }, waqfDependent: true, confidence });
+        derivation: "the original initial hamzah is omitted after naql",
+        citation: { text: "shatibiyyah", lines: [226] }, waqfDependent: true, confidence: naqlConfidence });
     }
     // The interrogative-alif and other fixed-sukūn cases have their own
     // stronger rule; do not misclassify their alif as ordinary badal.

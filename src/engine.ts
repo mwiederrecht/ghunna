@@ -30,6 +30,10 @@ export interface AnnotateOptions {
   riwayah?: RiwayahParams;
   /** Verse context for rules that depend on the sūrah and verse ending. */
   verseRef?: { surah: number; ayah: number };
+  /** Independently aligned source words, when supplied by a verse corpus caller. */
+  alignedSourceWords?: readonly (Word | undefined)[];
+  /** Original form of the supplied previous verse's final word, if aligned. */
+  alignedPreviousWord?: Word;
   /** Following text, when known, for rules that cross the end of this text. */
   followingText?: string;
   /** Previous text, when known, for rules that cross the start of this text. */

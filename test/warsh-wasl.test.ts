@@ -50,7 +50,8 @@ describe("connecting alif of the definite article", () => {
     expect(annotate("أَكْرِمَ قَالَ", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl")).toBe(false); // This initial hamzah is qaṭʿ.
   });
   it("identifies Nāfiʿ's connecting hamzah in isri and related forms", () => {
-    for (const text of ["أَنِ اِ۪سْرِ بِعِبَادِي", "اُ۪يتِنَا قَالَ", "اَ۪تَّخَذتُّمُ قَالَ"]) {
+    expect(annotate("أَنِ اِ۪سْرِ بِعِبَادِي", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.confidence === "certain")).toBe(true);
+    for (const text of ["اُ۪يتِنَا قَالَ", "اَ۪تَّخَذتُّمُ قَالَ"]) {
       expect(annotate(text, { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.confidence === "flagged")).toBe(true);
     }
     expect(annotate("أَنِ اِ۪سْرِ بِعِبَادِي", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.citation.lines.includes(765))).toBe(true);
@@ -68,7 +69,7 @@ describe("connecting alif of the definite article", () => {
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("identifies independently sourced plural imperatives", () => {
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
     for (const [s, a] of [[2, 20], [2, 33], [2, 39]] as const) {
-      expect(annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus }).annotations.some((x) => x.rule === "hamzat-wasl" && x.confidence === "flagged")).toBe(true);
+      expect(annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus }).annotations.some((x) => x.rule === "hamzat-wasl" && x.confidence === "certain")).toBe(true);
     }
     expect(annotate("اَخْرَجَ", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl")).toBe(false); // finite qatʿ-hamzah verb, not the plural imperative
     for (const text of ["اَتْلُ", "اَجْعَلُ", "اَخْرِجْ"]) {

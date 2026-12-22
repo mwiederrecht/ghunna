@@ -10,9 +10,9 @@ export const RHYME_SURAHS: ReadonlySet<number> = new Set([20, 53, 70, 75, 79, 80
 // forms have their own mandatory-taqlīl pass and are intentionally absent.
 const WORDS = ["موسى", "عيسى", "الدنيا", "العليا", "الهدى", "السلوى", "التقوى", "النجوى", "الفتوى", "القربى", "القصوى", "الحسنى", "الموتى", "اليتامى", "اليتمى", "الانثى", "انثى", "الاعمى", "الاولى", "الاعلى", "الحوايا", "الايامى", "الايمى", "الهوى", "الماوى", "المولى", "الوثقى", "الوسطى", "السفلى", "السواى", "المرضى", "الادنى", "العمى", "شتى", "طوبى", "مرضى", "اسرى", "سكارى", "كسالى", "فرادى", "فردى", "قربى", "مثنى", "زلفى", "بلى", "متى", "انى", "عسى", "هدى", "سعى", "قضى", "رمى", "كفى", "تتلى", "يتلى", "تولى", "استوى", "نادى", "يوحى", "يسعى", "تعالى", "تعلى", "اعتدى", "اتقى", "اهتدى", "اصطفى", "ادنى", "اغنى", "ازكى", "اعمى", "اولى", "احيا", "ابى", "اتى", "سقى", "اهدى", "يخفى", "اوفى", "يرضى", "يجزى", "القى", "اوحى", "ارتضى", "يلقى", "تلقى", "ولى", "توفى", "يتوفى", "يتولى", "يوتى", "يغشى", "يحيى", "يهدى", "تسقى", "اعطى", "يقضى", "ابتغى", "ابقى", "ابتلى", "اوصى", "انتهى", "افتدى", "افضى", "تسوى", "نخشى", "نوى", "يبقى", "يزكى", "يتزكى", "تنهى", "تخفى", "تسمى", "تمنى", "تترا"];
 WORDS.push("تهوى", "استسقى", "ترضى", "النوى", "تصغى", "نوتى", "اسى", "ااسى", "ااوى", "تجلى", "تابى", "يحمى", "تكوى", "تقوى", "ادلى", "يسقى", "تغشى", "ينهى", "اربى", "الزنى", "الاذى", "ترقى", "احصى", "ساوى", "تجزى", "عصى", "تملى", "تجبى", "بغى", "تتجافى", "تزكى", "اخزى", "تدعى", "املى", "تعاطى", "ادهى", "يدعى", "صرعى", "مضى", "مولى", "نجوى", "نحيا", "وصى", "طغى", "ويلتى", "حسرتى", "اسفى", "رايا", "الرايا");
-const SUFFIX_STEMS = new Set(["هدي", "ااتي", "اتي", "مولي", "ماوي", "احيي", "تولي", "عصي", "اوصي", "وصي", "ولي", "اولي", "احدي", "هوي", "دعوي", "نجوي", "تقوي", "فتي", "مثوي", "رضي", "ترضي", "اصطفي", "اصفي", "اذي", "اني", "القي", "يلقي", "تلقي", "توفي", "يتوفي", "تتوفي", "نجي", "انجي", "ينهي", "تنهي", "نهي", "اتنهي", "انهي", "ابتلي", "سوي", "قضي", "وقي", "نسي", "ننسي", "انسي", "اغني", "اجتبي", "خشي", "تخشي", "غشي", "تغشي", "يغشي", "لقي", "جزي", "يجزي", "سقي", "استسقي", "نادي", "مرسي", "اوي", "ااوي", "سيما", "سيمي", "خطي", "تتلقي", "ادلي", "دلي", "احصي", "سمي", "وفي", "اردي", "اتقي", "الهي", "راي"]);
+const SUFFIX_STEMS = new Set(["هدي", "ااتي", "اتي", "مولي", "ماوي", "احيي", "تولي", "عصي", "اوصي", "وصي", "ولي", "اولي", "احدي", "هوي", "دعوي", "نجوي", "تقوي", "فتي", "مثوي", "رضي", "ترضي", "اصطفي", "اصفي", "اذي", "اني", "القي", "يلقي", "تلقي", "توفي", "يتوفي", "تتوفي", "نجي", "انجي", "ينهي", "تنهي", "نهي", "اتنهي", "انهي", "ابتلي", "سوي", "قضي", "وقي", "نسي", "ننسي", "انسي", "اغني", "اجتبي", "خشي", "تخشي", "غشي", "تغشي", "يغشي", "لقي", "جزي", "يجزي", "سقي", "استسقي", "نادي", "مرسي", "اوي", "ااوي", "سيما", "سيمي", "ضحي", "بني", "دحي", "مرعي", "ارسي", "منتهي", "يخشي", "تلي", "جلي", "طحي", "زكي", "دسي", "طغوي", "اشقي", "خطي", "تتلقي", "ادلي", "دلي", "احصي", "سمي", "وفي", "اردي", "اتقي", "الهي", "راي"]);
 const ALIF_SUFFIX_STEMS = new Set(["هدا", "مثوا", "محيا", "احيا", "رايا", "سيما", "تولا", "عصا", "اوصا"]);
-const DAGGER_SUFFIX_STEMS = new Set(["اجتب", "اوص", "سيم"]);
+const DAGGER_SUFFIX_STEMS = new Set(["اجتب", "اوص", "سيم", "عقب"]);
 const normalize = (base: number) => HAMZA_FAMILY.has(base) ? ALEF : base;
 
 /** Selected unambiguous word forms; other dhawāt al-yāʾ remain separate. */
@@ -56,7 +56,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const before = letters[i - 1]!;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [before.start, alif.end], trigger: { letters: chars.slice(before.start, alif.end).join(""), description: "stem-final alif before a suffix" },
-        derivation: "the sourced stem-final alif retains its fatḥ/taqlīl alternatives before this pronoun",
+        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
         citation: { text: "shatibiyyah", lines: [291, 292, 300, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }
@@ -70,7 +70,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const before = letters[i - 1]!;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [before.start, alif.end], trigger: { letters: chars.slice(before.start, alif.end).join(""), description: "fatḥ or taqlīl of a stem-final alif before a suffix" },
-        derivation: "the sourced stem-final alif retains its fatḥ/taqlīl alternatives before this pronoun",
+        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
         citation: { text: "shatibiyyah", lines: [291, 292, 298, 299, 300, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }
@@ -87,7 +87,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const start = letters[i - 1]!.start;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [start, alif.end], trigger: { letters: chars.slice(start, alif.end).join(""), description: "fatḥ or taqlīl of an alif of yāʾ origin" },
-        derivation: "the listed yāʾ-derived stem retains its fatḥ/taqlīl alternatives before this suffix",
+        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
         citation: { text: "shatibiyyah", lines: [291, 292, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }

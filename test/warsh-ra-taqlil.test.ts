@@ -32,6 +32,7 @@ describe("Warsh alif before kasrah-rāʾ", () => {
     const text = "اَر۪يٰكَهُمْ";
     const riwayah = { ...WARSH_AZRAQ, maddBadal: 6 as const, arakahum: "fath" as const };
     expect(annotate(text, { riwayah }).find((x) => x.rule === "fath-ra")?.wajh).toEqual({ selected: "fath", options: ["fath", "taqlil"] });
+    expect(annotate(text, { riwayah }).find((x) => x.rule === "fath-ra")?.confidence).toBe("certain");
     expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, arakahum: "fath" } })).toThrow(/taḥrīrāt/);
   });
   it("derives taqlīl in final, suffixed, and kāfirīn forms", () => {
@@ -53,6 +54,7 @@ describe("Warsh alif before kasrah-rāʾ", () => {
       expect(base.wajh).toEqual({ selected: "taqlil", options: ["taqlil", "fath"] });
       const open = annotate(text, { riwayah: { ...WARSH_AZRAQ, jarJabbar: "fath" } }).find((x) => x.rule === "fath-ra")!;
       expect(open.wajh!.selected).toBe("fath");
+      expect(open.confidence).toBe("certain");
       expect(open.citation.lines).toContain(325);
     }
   });

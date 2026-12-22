@@ -39,6 +39,8 @@ export interface RiwayahParams {
   dhawatAlYa?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
+  /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
+  nakhluqkum?: "complete" | "partial";
   /** Treatment of the second open hamzah in one word. */
   doubleHamzaFath?: "ibdal" | "tashil";
   /** Matching vowels in two words: omit to follow the written form. */
@@ -80,6 +82,8 @@ export interface RiwayahParams {
   maddArid?: 2 | 4 | 6;
   /** Length of ʿayn in the opening letters of Maryam and al-Shūrā. */
   fawatihAyn?: 4 | 6;
+  /** Length of opening mīm when its final consonant receives naql before aḥasiba. */
+  openingMimNaql?: 2 | 6;
   /** Optional fatḥ/taqlīl at al-jār and jabbārīn. */
   jarJabbar?: "fath" | "taqlil";
   /** The transmitted exception arākahum in al-Anfāl. */

@@ -78,7 +78,11 @@ export function yaZaidah(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
     // pronounced non-hamzah. Before qaṭʿ, the general munfaṣil pass takes
     // precedence; ātnī's open yāʾ is a consonant, not a madd letter.
     const first = after?.letters[0];
-    if (!stopped && !ya.vowel && first && first.base !== ALEF && !HAMZA_FAMILY.has(first.base)) {
+    const prior = word.letters.at(-2);
+    // An additional yāʾ immediately after a sounded hamzah has the badal
+    // cause; the later badal pass supplies its ruling and allowed lengths.
+    if (!stopped && !ya.vowel && first && first.base !== ALEF && !HAMZA_FAMILY.has(first.base) &&
+        !(prior && HAMZA_FAMILY.has(prior.base) && prior.vowel === "kasra")) {
       const meta = RULE_META["madd-tabii"];
       out.push({ rule: "madd-tabii", name: meta.name, range: [ya.start, ya.end],
         trigger: { letters: chars.slice(ya.start, ya.end).join(""), description: meta.name.english },

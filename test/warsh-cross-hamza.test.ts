@@ -40,7 +40,7 @@ describe("Warsh two hamzahs across words", () => {
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
     for (const [s, a] of [[5, 103], [9, 28], [12, 24]] as const) {
       const result = annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus });
-      expect(result.annotations.some((x) => x.rule === "hamzatayn-kalimatayn" && x.confidence === (s === 5 ? "certain" : "flagged") && x.wajh?.selected === "tashil")).toBe(true);
+      expect(result.annotations.some((x) => x.rule === "hamzatayn-kalimatayn" && x.confidence === "certain" && x.wajh?.selected === "tashil")).toBe(true);
     }
   });
 });

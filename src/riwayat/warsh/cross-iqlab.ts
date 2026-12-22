@@ -21,7 +21,10 @@ export function crossVerseIqlab(verse: TokenizedVerse, opts: AnnotateOptions): A
     if (!last.vowel || hasExplicitArticle(word)) return [];
     const vowel = last.vowel === "fatha" ? "fath" : last.vowel === "damma" ? "damm" : "kasr";
     if (!TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:${vowel}`)) return [];
-    confidence = "flagged";
+    // A caller-provided aligned source can independently confirm the
+    // original tanwīn even when the following bāʾ begins the next verse.
+    const aligned=opts.alignedSourceWords?.[word.index];
+    confidence=aligned?.letters.slice(-2).some(l=>l.tanwin===vowel)?"certain":"flagged";
   }
   const meta = RULE_META.iqlab, chars = [...verse.text];
   return [{ rule: "iqlab", name: meta.name, range: [source.start, source.end],

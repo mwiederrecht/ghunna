@@ -76,7 +76,12 @@ describe.skipIf(!corpus)("run 5 letter-level regressions", () => {
     expect(has(word(1,1,"اِ۬لْعَٰلَمِينَ").annotations,"lam-jalalah-tarqiq")).toBe(false);
     expect(has(word(9,65,"اَبِاللَّهِ").annotations,"lam-jalalah-tarqiq")).toBe(true);
     expect(has(word(82,19,"لِّلهِ", "stop").annotations,"madd-arid-lissukun")).toBe(true);
-    expect(has(word(82,19,"لِّلهِ").annotations,"madd-tabii")).toBe(true);
+    // The default sakt at the sūrah boundary gives the preceding word its
+    // stop form; choosing waṣl instead retains its natural vowel.
+    expect(has(word(82,19,"لِّلهِ").annotations,"madd-arid-lissukun")).toBe(true);
+    const joined=annotateVerse(82,19,{riwayah:{...WARSH_AZRAQ,surahBoundary:"wasl"},corpus:corpus!});
+    const last=tokenize(joined.text,{profile:"kfgqpc"}).words.at(-1)!;
+    expect(joined.annotations.some(a=>a.rule==="madd-tabii"&&a.range[0]>=last.start&&a.range[0]<last.end)).toBe(true);
   });
   it("restores the suppressed inclined alif at a stop", () => {
     for (const [s,a,part] of [[87,1,"اَ۬لَاعْلَي"],[87,11,"اَ۬لَاشْقَي"]] as const) {

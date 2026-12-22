@@ -20,5 +20,10 @@ describe("Warsh stops on feminine endings", () => {
       expect(annotate(text, { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false);
     }
     expect(annotate("قَالَتْ", { riwayah: WARSH_AZRAQ, mode: "stop" }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false); // Verb ending, not a listed feminine noun.
+    expect(annotate("أَنْعَمْتَ", { riwayah: WARSH_AZRAQ, mode: "stop" }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false); // Verb anʿamta is not the noun niʿmat.
+    expect(annotate("لَّعَنَتُ", { riwayah: WARSH_AZRAQ, mode: "stop" }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false); // Verb laʿanat is not the noun laʿnat.
+    for (const text of ["بَقَرَٰتٖ", "جَنَّٰتٖ"]) {
+      expect(annotate(text, { riwayah: WARSH_AZRAQ, mode: "stop" }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false); // Regular plural -āt is not one of the listed singular spellings.
+    }
   });
 });

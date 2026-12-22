@@ -326,7 +326,7 @@ describe("experimental Warsh nūn pass", () => {
     expect(mismatches).toEqual([]);
   }, 180_000);
 
-  it.skipIf(!existsSync(path))("records every uncovered mark in the reproducible corpus audit", () => {
-    expect(readFileSync("RESIDUE-WARSH.md", "utf8")).toBe(renderWarshMarkAudit());
+  it.skipIf(!existsSync(path))("records every uncovered mark in the reproducible corpus audit", async () => {
+    expect(readFileSync("RESIDUE-WARSH.md", "utf8")).toBe(await renderWarshMarkAudit());
   }, 180_000);
 });

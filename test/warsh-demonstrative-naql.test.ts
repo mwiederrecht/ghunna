@@ -27,7 +27,7 @@ describe("naql before the ulāʾika demonstrative", () => {
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
     for (const [s, a] of [[2, 183], [3, 110], [5, 5]] as const) {
       const result = annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus });
-      expect(result.annotations.some((x) => x.rule === "silent" && x.confidence === "flagged" && x.citation.lines.includes(226))).toBe(true);
+      expect(result.annotations.some((x) => x.rule === "silent" && x.confidence === "certain" && x.citation.lines.includes(226))).toBe(true);
       expect(annotate(result.text.replace(/۟/gu, ""), { riwayah: WARSH_AZRAQ }).some((x) => x.rule === "silent" && x.confidence === "flagged")).toBe(true);
     }
   });

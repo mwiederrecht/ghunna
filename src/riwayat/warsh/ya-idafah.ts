@@ -28,7 +28,7 @@ const QAT_FORMS = new Set([
   "مني|انك", "بعدي|اعجلتم", "عني|انه", "نصحي|ان", "شقاقي|ان", "مثواي|انه",
   "اريني|اعصر", "اريني|احمل", "رايي|ان", "بي|اذ", "عبادي|اني", "عصاي|اتوكاا",
   "براسي|اني", "لابي|انه", "بعدي|انك", "بيدي|استكبرت", "امري|الي",
-  "وايي|اتهلكنا", "وبني|ان", "انني|انا", "بمصرخي|اني",
+  "وايي|اتهلكنا", "وبني|ان", "انني|انا", "بمصرخي|اني", "عيني|اذ", "لذكري|ان",
 ]);
 const WASL_FORMS = new Set(["لنفسي|اذهب", "ذكري|اذهبا", "قومي|اتخذوا", "بعدي|اسمه"]);
 const OTHER_FORMS: Readonly<Record<string, number>> = {
@@ -52,7 +52,7 @@ export function yaIdafahArticle(verse: TokenizedVerse, opts: AnnotateOptions): A
     const listed = QAT_FORMS.has(`${skeleton}|${tanwinSkeleton(next)}`);
     const qat = firstNext && HAMZA_FAMILY.has(firstNext.base) && !!firstNext.vowel && (innī || listed || (laallī && firstNext.vowel === "fatha"));
     if (!article && !wasl && !qat && !other) continue;
-    const lines = article ? [407, 408, 409, 410] : wasl ? [411, 412] : other ? [other] : skeleton === "بمصرخي" ? [798, 799] : firstNext?.vowel === "fatha" ? (listed ? [390, 391, 392, 393, 394, 395, 396, 397, 398, 399] : laallī ? [390, 391, 398] : [390, 391]) :
+    const lines = article ? [407, 408, 409, 410] : wasl ? [411, 412] : other ? [other] : skeleton === "بمصرخي" ? [798, 799] : (skeleton === "عيني" && tanwinSkeleton(next) === "اذ" || skeleton === "لذكري" && tanwinSkeleton(next) === "ان") ? [400, 401, 402, 403, 404, 405, 886] : firstNext?.vowel === "fatha" ? (listed ? [390, 391, 392, 393, 394, 395, 396, 397, 398, 399] : laallī ? [390, 391, 398] : [390, 391]) :
       firstNext?.vowel === "kasra" ? [400, 401, 402, 403, 404, 405] : [405, 406];
     const final = word.index === verse.words.length - 1;
     const stopped = opts.stopAt === word.index || (final && opts.mode === "stop");

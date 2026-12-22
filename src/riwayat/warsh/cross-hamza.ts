@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, HAMZA_FAMILY, WAW, YEH } from "../../chars.js";
+import { ALEF, HAMZA_FAMILY, LAM, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import { RULE_META } from "../../rules/meta.js";
@@ -39,7 +39,10 @@ export function crossHamza(verse: TokenizedVerse, opts: AnnotateOptions): Annota
     if (!first || !second || !after || !HAMZA_FAMILY.has(first.base) || !first.vowel || second.base !== ALEF) continue;
     const sourceContext = `${tanwinSkeleton(word)}|${tanwinSkeleton(next)}|${afterNext ? tanwinSkeleton(afterNext) : ""}`;
     const namedKasra = ["البغاا|ان|اردن", "النساا|ان|اتقيتن", "للنبيا|ان|اراد"].includes(sourceContext);
-    const vowel = (namedKasra ? "kasra" : undefined) ?? CROSS_HAMZA_FORMS.get(waslFormKey(next)) ?? (second.vowel && CROSS_HAMZA_SKELETONS.has(tanwinSkeleton(next)) ? second.vowel : undefined) ??
+    // The exception particle illā has qaṭʿ with kasrah; its initial vowel
+    // may be omitted in the connected Warsh spelling after another hamzah.
+    const illa=tanwinSkeleton(next)==="الا"&&after.base===LAM&&after.shadda&&after.vowel==="fatha"&&next.letters[2]?.base===ALEF;
+    const vowel = (namedKasra || illa ? "kasra" : undefined) ?? CROSS_HAMZA_FORMS.get(waslFormKey(next)) ?? (second.vowel && CROSS_HAMZA_SKELETONS.has(tanwinSkeleton(next)) ? second.vowel : undefined) ??
       (afterNext ? CROSS_HAMZA_CONTEXTS.get(`${tanwinSkeleton(next)}|${tanwinSkeleton(afterNext)}`) ??
         CROSS_HAMZA_TRIGRAMS.get(`${tanwinSkeleton(word)}|${tanwinSkeleton(next)}|${tanwinSkeleton(afterNext)}`) : undefined);
     if (!vowel || (second.vowel && second.vowel !== vowel)) continue;
@@ -75,15 +78,29 @@ export function crossHamza(verse: TokenizedVerse, opts: AnnotateOptions): Annota
     } else continue;
     const name = { arabic: "الهمزتان من كلمتين", transliteration: "hamzatān min kalimatayn", english: "two hamzahs across words" };
     const start = external ? second.start : first.start;
-    const sourceChecked = haulaiIn || movingSakin || (first.vowel === "fatha" && vowel === "kasra" &&
+    // The aligned source supplies the second qaṭʿ hamzah's original vowel.
+    // A separate KFGQPC Ḥafṣ audit checks that evidence across the corpus;
+    // source outcome-sign fields have already been removed by the caller.
+    const sourceInitial=opts.alignedSourceWords?.[next.index]?.letters[0];
+    const alignedVowel=!!sourceInitial&&HAMZA_FAMILY.has(sourceInitial.base)&&sourceInitial.vowel===vowel;
+    const sourceChecked = alignedVowel || illa || haulaiIn || movingSakin || (first.vowel === "fatha" && vowel === "kasra" &&
       ((tanwinSkeleton(word) === "شهداا" && tanwinSkeleton(next) === "اذ") ||
        (/^(?:و|ف)?البغضاا$/u.test(tanwinSkeleton(word)) && tanwinSkeleton(next) === "الي") ||
        (tanwinSkeleton(word) === "اشياا" && tanwinSkeleton(next) === "ان")));
     out.push({ rule: "hamzatayn-kalimatayn", name, range: [start, second.end],
       trigger: { letters: chars.slice(start, second.end).join(""), description: name.english },
       derivation: `the independently identified second qaṭʿ hamzah has ${vowel} after ${first.vowel}${external ? " in the supplied preceding verse" : ""}; the selected connected reading is ${selected}${(haulaiIn || bighaiIn) && selected === "ibdal-ya" ? ", a moving yāʾ with kasrah" : ""}${movingSakin ? "; the following consonant's vowel is temporary" : ""}`,
-      citation: { text: "shatibiyyah", lines: same ? [206, 207, 212] : [209, 210, 211, 212] },
+      citation: { text: "shatibiyyah", lines: illa&&tanwinSkeleton(word)==="النبيا"?[206,207,212,458,459]:same ? [206, 207, 212] : [209, 210, 211, 212] },
       waqfDependent: true, confidence: sourceChecked ? "certain" : "flagged", ...(counts ? { counts } : {}), wajh: { selected, options } });
+    if (same && (selected === "ibdal" || selected === "ibdal-2") && counts === 2) {
+      const meta = RULE_META["madd-tabii"];
+      out.push({ rule: "madd-tabii", name: meta.name, range: [second.start, second.end],
+        trigger: { letters: chars.slice(second.start, second.end).join(""), description: meta.name.english },
+        derivation: movingSakin ? "the replacement is two counts when the following consonant's temporary vowel is considered" :
+          "the second hamzah is replaced by a two-count madd letter before a moving sound",
+        citation: { text: "shatibiyyah", lines: [168, 206, 207] }, waqfDependent: true,
+        confidence: sourceChecked ? "certain" : "flagged", counts: 2, wajh: { selected, options } });
+    }
     if (same && (selected === "ibdal" || selected === "ibdal-6") && counts === 6) {
       const rule = after.shadda ? "madd-lazim-kalimi-muthaqqal" : "madd-lazim-kalimi-mukhaffaf";
       const meta = RULE_META[rule];

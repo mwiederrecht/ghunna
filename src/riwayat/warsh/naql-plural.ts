@@ -1,8 +1,8 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, WAW } from "../../chars.js";
+import { ALEF, HAMZA_FAMILY, WAW } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
-import { isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
+import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 import { waslFormKey } from "../common/wasl-key.js";
 import { NAQL_META } from "./naql.js";
@@ -27,7 +27,13 @@ export function pluralWawNaql(verse: TokenizedVerse, opts: AnnotateOptions): Ann
     const nextKey = tanwinSkeleton(after), previousKey = tanwinSkeleton(before);
     const firstPersonAtlu = previousKey === "تعالوا" && nextKey === "اتل";
     if (!firstPersonAtlu && !QAT_NAQL_FORMS.has(waslFormKey(after)) && !QAT_NAQL_FINAL_FORMS.has(waslFormKey(after, true))) continue;
-    const certain = nextKey === "الي" && ["خلوا", "تعالوا", "يروا"].includes(previousKey);
+    const originalBefore=!external?opts.alignedSourceWords?.[before.index]:undefined;
+    const originalAfter=!external?opts.alignedSourceWords?.[after.index]:undefined;
+    const originalSeat=originalBefore?.letters.at(-1),originalWaw=originalBefore?.letters.at(-2),originalHamza=originalAfter?.letters[0];
+    const sourceConfirmed=!!originalBefore&&originalSeat?.base===ALEF&&originalWaw?.base===WAW&&isSakin(originalWaw)&&
+      !isMaddLetter(originalBefore.letters,originalBefore.letters.length-2)&&!!originalHamza&&
+      HAMZA_FAMILY.has(originalHamza.base)&&originalHamza.vowel===waw.vowel;
+    const certain = sourceConfirmed || nextKey === "الي" && ["خلوا", "تعالوا", "يروا"].includes(previousKey);
     const start = external ? alif.start : waw.start;
     const trigger = chars.slice(start, alif.end).join("");
     const confidence = certain ? "certain" : "flagged";

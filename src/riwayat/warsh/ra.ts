@@ -23,6 +23,18 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
   const chars = [...verse.text];
   const result: Annotation[] = [];
   const openingIndexes = new Set(openingWords(verse, opts).map((word) => word.index));
+  // In the six openings containing the name rāʾ, Warsh inclines that
+  // letter-name's vowel; the accompanying rāʾ is therefore light.
+  for (const word of verse.words.filter(w => openingIndexes.has(w.index))) {
+    for (const ra of word.letters.filter(l => l.base === REH)) {
+      if (!priorAnnotations.some(a => a.rule === "taqlil" && a.range[0] === ra.start && a.range[1] === ra.end)) continue;
+      const meta = RULE_META["ra-tarqiq"];
+      result.push({ rule: "ra-tarqiq", name: meta.name, range: [ra.start, ra.end],
+        trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
+        derivation: "the rāʾ of this opening letter-name is light with its inclined vowel",
+        citation: { text: "shatibiyyah", lines: [741] }, waqfDependent: false, confidence: "certain" });
+    }
+  }
   const inferredFathSeats = new Set<number>();
   for (const word of verse.words) {
     const seat = word.letters.at(-1);

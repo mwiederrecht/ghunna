@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { BEH, DAD, DAL, FEH, JEEM, LAM, NOON, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, ZAH, ZAIN } from "../../chars.js";
+import { BEH, DAD, DAL, FEH, JEEM, KAF, LAM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, ZAH, ZAIN } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
@@ -10,11 +10,21 @@ const JUSSIVE_BA_FA = new Set(["يغلب|فسوف", "تعجب|فعجب", "اذه
 /** Selected particle and feminine-tāʾ rules from Shāṭibiyyah 259–276. */
 export function riwayahConsonants(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
   const chars = [...verse.text], out: Annotation[] = [];
+  const nakhluqkum = opts.riwayah?.nakhluqkum ?? "complete";
+  if (nakhluqkum !== "complete" && nakhluqkum !== "partial") throw new RangeError("nakhluqkum must be complete or partial");
   const after = opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }) : undefined;
   for (const word of verse.words) {
     const skeleton = tanwinSkeleton(word);
     for (let i = 0; i + 1 < word.letters.length; i++) {
       const source = word.letters[i]!, ta = word.letters[i + 1]!;
+      if (skeleton === "نخلقكم" && source.base === QAF && isSakin(source) && ta.base === KAF) {
+        const name = { arabic: "إدغام القاف في الكاف", transliteration: "idghām al-qāf fī al-kāf", english: "merging qāf into kāf" };
+        out.push({ rule: "idgham-riwayah", idghamFamily: "mutaqaribayn", name, range: [source.start, ta.end],
+          trigger: { letters: chars.slice(source.start, ta.end).join(""), description: name.english },
+          derivation: nakhluqkum === "complete" ? "qāf merges completely into kāf; this is the prevalent reading" : "qāf merges into kāf while its istiʿlāʾ quality remains",
+          citation: { text: "shatibiyyah", lines: [139, 140] }, waqfDependent: false, confidence: "certain",
+          wajh: { selected: nakhluqkum, options: ["complete", "partial"] } });
+      }
       if (!isSakin(source) || ta.base !== TEH) continue;
       if (source.base === TAH) {
         const name = { arabic: "إدغام الطاء في التاء", transliteration: "idghām al-ṭāʾ fī al-tāʾ", english: "partial merging of ṭāʾ into tāʾ" };

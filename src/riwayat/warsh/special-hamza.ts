@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, HAMZA, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, HAMZA, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
@@ -13,6 +13,22 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const l = word.letters;
     const skeleton = l.filter((x) => ![SMALL_WAW, SMALL_YEH].includes(x.base)).map((x) => String.fromCodePoint(x.base)).join("");
     const initial = l[0], secondLetter = l[1], thirdLetter = l[2];
+    if (skeleton === "ليسءوا" && thirdLetter?.base === SEEN && thirdLetter.vowel === "damma" &&
+        l[3]?.base === HAMZA && l[3].vowel === "damma" && l[4]?.base === WAW && l[5]?.base === ALEF) {
+      const meta = { arabic: "المد المتصل", transliteration: "madd muttaṣil", english: "connected lengthening" };
+      out.push({rule:"madd-muttasil",name:meta,range:[thirdLetter.start,thirdLetter.end],
+        trigger:{letters:chars.slice(thirdLetter.start,thirdLetter.end).join(""),description:meta.english},
+        derivation:"the long wāw of li-yasūʾū is not separately written in this spelling; it precedes hamzah and takes six counts",
+        citation:{text:"shatibiyyah",lines:[168,169,816,817]},waqfDependent:false,confidence:"certain",counts:6});
+    }
+    if (["لاهب", "لأهب"].includes(skeleton) && initial?.base === LAM && initial.vowel === "kasra" &&
+        secondLetter && [ALEF,ALEF_HAMZA_ABOVE].includes(secondLetter.base) && secondLetter.vowel === "fatha" && thirdLetter?.base === HEH && l[3]?.base === BEH) {
+      const name = { arabic: "إبدال همز لأهب", transliteration: "ibdāl hamz li-ahaba", english: "substitution in li-ahaba" };
+      out.push({ rule: "ibdal-hamzah", name, range: [secondLetter.start,secondLetter.end],
+        trigger: { letters: chars.slice(secondLetter.start,secondLetter.end).join(""), description: name.english },
+        derivation: "Warsh reads the moving hamzah of li-ahaba as a moving yāʾ in this transmitted word",
+        citation: { text: "shatibiyyah", lines: [862] }, waqfDependent: false, confidence: "certain" });
+    }
     if (/^ء(?:الد|امنتم)$/u.test(skeleton) && initial?.base === HAMZA && initial.vowel === "fatha" &&
         secondLetter?.base === ALEF && thirdLetter?.vowel === "kasra") {
       const selected = opts.riwayah?.doubleHamzaFath ?? "ibdal";
@@ -30,6 +46,16 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const ilah = initial && [ALEF, ALEF_HAMZA_ABOVE].includes(initial.base) && initial.vowel === "fatha" &&
       secondLetter?.base === LAM && secondLetter.vowel === "fatha" && thirdLetter?.base === DAGGER_ALIF &&
       l[3]?.base === HEH && l[3].tanwin === "damm" && l.length === 4 && ma;
+    const ushHidu = initial?.base === ALEF && initial.vowel === "fatha" && tanwinSkeleton(word) === "اشهدوا" &&
+      next && tanwinSkeleton(next) === "خلقهم";
+    if (ushHidu) {
+      const name = { arabic: "تسهيل همز أأشهدوا", transliteration: "tashīl hamz a-ushhidū", english: "softening the second hamzah of a-ushhidū" };
+      out.push({ rule: "hamzatayn-kalima", name, range: [initial.start, initial.end],
+        trigger: { letters: chars.slice(initial.start, initial.end).join(""), description: name.english },
+        derivation: "Nāfiʿ reads an added ḍamm hamzah after the interrogative hamzah; Warsh softens it towards wāw without idkhāl",
+        citation: { text: "shatibiyyah", lines: [183, 184, 195, 1022] }, waqfDependent: false, confidence: "certain",
+        wajh: { selected: "tashil", options: ["tashil"] } });
+    }
     const previous = verse.words[word.index - 1];
     const context = previous && next ? `${tanwinSkeleton(previous)}|${tanwinSkeleton(word)}|${tanwinSkeleton(next)}` : "";
     const inna = initial?.base === ALEF_HAMZA_ABOVE && initial.vowel === "fatha" && secondLetter?.base === NOON && secondLetter.shadda &&
@@ -40,7 +66,9 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const ulqiya = initial?.base === ALEF && initial.vowel === "fatha" && secondLetter?.base === LAM &&
       thirdLetter?.base === QAF && thirdLetter.vowel === "kasra" && l[3]?.base === YEH && l[3].vowel === "fatha" &&
       l.length === 4 && next && tanwinSkeleton(next) === "الذكر";
-    if (initial?.base === ALEF_HAMZA_ABOVE && initial.vowel === "fatha" && secondLetter &&
+    const firstQat = initial?.base === ALEF_HAMZA_ABOVE || initial?.base === ALEF &&
+      opts.alignedSourceWords?.[word.index]?.letters[0]?.base === ALEF_HAMZA_ABOVE;
+    if (firstQat && initial?.vowel === "fatha" && secondLetter &&
         HAMZA_FAMILY.has(secondLetter.base) && (secondLetter.vowel === "kasra" || secondLetter.vowel === "damma") &&
         !(thirdLetter?.base === MEEM && thirdLetter.shadda && l[3]?.base === TEH_MARBUTA)) {
       const name = { arabic: "تسهيل الهمزة الثانية", transliteration: "tashīl al-hamzah al-thāniyah", english: "softening the second hamzah" };
@@ -91,6 +119,15 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
         trigger: { letters: chars.slice(ya.start, ya.end).join(""), description: name.english },
         derivation: "Warsh replaces the open hamzah in liʾallā with open yāʾ",
         citation: { text: "shatibiyyah", lines: [224] }, waqfDependent: false, confidence: "certain" });
+    }
+    const nasiYa=l.at(-1), nasiSin=l.at(-2);
+    if (/^(?:و|ف)?النسي$/u.test(skeleton) && nasiYa?.base===YEH && nasiYa.shadda &&
+        nasiSin?.base===SEEN && nasiSin.vowel==="kasra") {
+      const name={arabic:"إبدال همز النسيء",transliteration:"ibdāl hamz al-nasīʾ",english:"hamzah substitution in al-nasīʾ"};
+      out.push({rule:"ibdal-hamzah",name,range:[nasiYa.start,nasiYa.end],
+        trigger:{letters:chars.slice(nasiYa.start,nasiYa.end).join(""),description:name.english},
+        derivation:"Warsh replaces the final hamzah of al-nasīʾ with yāʾ and merges the preceding yāʾ into it",
+        citation:{text:"shatibiyyah",lines:[224]},waqfDependent:false,confidence:"certain"});
     }
     if (skeleton === "تامنا" && l[0]?.base === TEH && l[2]?.base === MEEM && l[3]?.base === NOON && l[3].shadda) {
       const name = { arabic: "تأمنا", transliteration: "taʾmannā", english: "the nūns in taʾmannā" };

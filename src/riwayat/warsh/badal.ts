@@ -1,6 +1,6 @@
 import type { Annotation } from "../../annotation.js";
 import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA_FAMILY, KAF, KHAH, LAM, MEEM, NOON, SMALL_WAW, SMALL_YEH, TEH, THAL, WAW, YEH } from "../../chars.js";
-import { isLinLetter, isMaddLetter, isSakin, type TokenizedVerse } from "../../tokenizer.js";
+import { isLinLetter, isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 import { ARTICLE_NAQL_EXCEPTIONS } from "./naql.js";
@@ -13,7 +13,7 @@ const NAQL_LONG_ALIF = new Set(["الاخرة", "الاخر", "الاخرين", 
 
 /** Fixed written hamzah followed by an internal madd letter, excluding
  * stronger causes. Changed hamzahs and stopping interactions are separate. */
-export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices): Annotation[] {
+export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices, existing: readonly Annotation[] = []): Annotation[] {
   const out: Annotation[] = [];
   const chars = [...verse.text];
   const ulaPolicy = opts.riwayah?.ulaBadal ?? "qasr-only";
@@ -72,7 +72,7 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
     }
     // Two interrogative hamzahs followed by a moving letter: the substituted
     // alif has natural length, not the optional lengths of badal (c119).
-    if (/^ء(?:الد|امنتم)$/u.test(skeleton)) continue;
+    if (/^ءالد$/u.test(skeleton) || /^ءامنتم$/u.test(skeleton) && letters[2]?.vowel === "kasra") continue;
     if (/سوءت/u.test(skeleton)) continue; // its own restricted combined rule
     // In these lexical forms the long ā is written on the hamzah carrier
     // itself, rather than as a separately tokenized alif. Identify the forms
@@ -141,6 +141,34 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
         counts: count, wajh: { selected: `${count} ḥarakāt`, options: lamStart ? ["2 ḥarakāt"] : availableBadal(choices).map((v) => `${v} ḥarakāt`) },
         ...(!lamStart ? { tahrirat: TAHRIRAT_SOURCE } : {}), ...(waslOnly ? { appliesIn: "wasl" as const } : {}) });
     }
+    // Word-final badal (e.g. bāʾū), including an orthographic alif after
+    // plural wāw. A following hamzah or waṣl junction can supersede/drop it.
+    for (let i = 0; i + 1 < letters.length; i++) {
+      const hamza = letters[i]!, madd = letters[i + 1]!, tail = letters[i + 2];
+      const separator = tail?.base === ALEF && i + 2 === letters.length - 1 && madd.base === WAW && isSakin(tail);
+      if (i + 1 !== letters.length - 1 && !separator || !HAMZA_FAMILY.has(hamza.base) || !hamza.vowel || !isMaddLetter(letters, i + 1)) continue;
+      const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
+      const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
+      const following = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
+      const first = following?.letters[0];
+      const blocked = !first || first.base === ALEF || HAMZA_FAMILY.has(first.base) ||
+        existing.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start);
+      const deletedZaidah = existing.some(a => a.rule === "ya-zaidah" && a.range[0] === madd.start && a.wajh?.selected === "hadhf");
+      if (deletedZaidah && (stopped || both && blocked)) continue;
+      if (!stopped && blocked && !both) continue;
+      const prior = letters[i - 1];
+      const sahihSakin = !!prior && isSakin(prior) && !isMaddLetter(letters, i - 1) && !isLinLetter(letters, i - 1) &&
+        ![ALEF, ALEF_MAKSURA, WAW, YEH, DAGGER_ALIF].includes(prior.base);
+      const count = sahihSakin ? 2 : choices.badal;
+      const name = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
+      out.push({ rule: "madd-badal", name, range: [hamza.start, madd.end],
+        trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: name.english },
+        derivation: sahihSakin ? "this badal after a ṣaḥīḥ sākin in the same word is restricted to qaṣr" :
+          "the word-final madd letter follows its original hamzah and has the transmitted badal lengths",
+        citation: { text: "shatibiyyah", lines: sahihSakin ? [173] : [171, 172] }, waqfDependent: true, confidence: "certain", counts: count,
+        ...(!sahihSakin ? { wajh: { selected: `${count} ḥarakāt`, options: availableBadal(choices).map(n => `${n} ḥarakāt`) }, tahrirat: TAHRIRAT_SOURCE } : {}),
+        ...(both && deletedZaidah ? { appliesIn: "wasl" as const } : both && blocked ? { appliesIn: "waqf" as const } : {}) });
+    }
     for (let i = 0; i + 2 < letters.length; i++) {
       const hamza = letters[i]!;
       const madd = letters[i + 1]!;
@@ -148,13 +176,17 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
       const tail = letters[i + 3];
       const tanwinSeat = !!tail && (tail.base === ALEF || tail.base === ALEF_MAKSURA) && tail.tanwin === "fath";
       if (!HAMZA_FAMILY.has(hamza.base) || !hamza.vowel || !isMaddLetter(letters, i + 1)) continue;
-      if (after.shadda || (isSakin(after) && !tanwinSeat) || HAMZA_FAMILY.has(after.base)) continue;
+      if ([YEH,WAW].includes(madd.base) && after.base===ALEF && after.tanwin==="fath") continue;
+      const inclinedAfter = existing.some(a => ["taqlil", "fath-ra", "dhawat-al-ya"].includes(a.rule) &&
+        (a.range[0] === after.start && a.range[1] > after.end ||
+         !!tail && [ALEF, DAGGER_ALIF].includes(tail.base) && a.range[0] === tail.start));
+      if (after.shadda || (isSakin(after) && !tanwinSeat && !inclinedAfter) || HAMZA_FAMILY.has(after.base)) continue;
       // At a word-final stop, āriḍ or ʿiwaḍ can supersede badal.
       const finalFollower = i + 2 === letters.length - 1 || (tanwinSeat && i + 3 === letters.length - 1);
       const explicitStop = opts.stopAt === word.index;
       const endStop = word.index === verse.words.length - 1 && opts.mode === "stop";
-      if (finalFollower && (explicitStop || endStop) && !rawm) continue;
-      const waslOnly = finalFollower && !rawm && word.index === verse.words.length - 1 && opts.mode === "both";
+      if (finalFollower && !tanwinSeat && (explicitStop || endStop) && !rawm) continue;
+      const waslOnly = finalFollower && !tanwinSeat && !rawm && word.index === verse.words.length - 1 && opts.mode === "both";
       const before = letters[i - 1];
       const sahihSakin = !!before && isSakin(before) &&
         !isMaddLetter(letters, i - 1) && !isLinLetter(letters, i - 1) &&

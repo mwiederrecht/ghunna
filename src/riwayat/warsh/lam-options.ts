@@ -15,14 +15,14 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
   const out: Annotation[] = [];
   const choices = warshChoices(opts.riwayah);
   const emit = (lam: Letter, selected: "taghliz" | "tarqiq", derivation: string, waqfDependent: boolean,
-    options: string[], appliesIn?: "wasl" | "waqf") => {
+    options: string[], appliesIn?: "wasl" | "waqf", lines: number[] = [361, 362]) => {
     const name = selected === "taghliz"
       ? { arabic: "تغليظ اللام", transliteration: "taghlīẓ al-lām", english: "heavy lām" }
       : { arabic: "ترقيق اللام", transliteration: "tarqīq al-lām", english: "light lām" };
     out.push({ rule: selected === "taghliz" ? "lam-taghliz" : "lam-tarqiq", name,
       range: [lam.start, lam.end], trigger: { letters: chars.slice(lam.start, lam.end).join(""), description: name.english },
-      derivation, citation: { text: "shatibiyyah", lines: [361, 362] }, waqfDependent,
-      confidence: options.length > 1 ? "flagged" : "certain", wajh: { selected, options },
+      derivation, citation: { text: "shatibiyyah", lines }, waqfDependent,
+      confidence: "certain", wajh: { selected, options },
       ...(appliesIn ? { appliesIn } : {}) });
   };
   for (const word of verse.words) {
@@ -41,6 +41,7 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
         const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
         const lastWord = word.index === verse.words.length - 1;
         const head = lastWord && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah) && !seat.tanwin;
+        if (stopOnly && !stopped) emit(lam, "taghliz", "in connection the alif is omitted before tanwīn or the next sākin; the open lām after ṣād is heavy", true, ["taghliz"], both ? "wasl" : undefined, [359, 360]);
         if ((!stopOnly || stopped || both) && (!lastWord || !!opts.verseRef || seat.tanwin)) {
           const selected = head || choices.dhawat === "taqlil" ? "tarqiq" : "taghliz";
           const options = head ? ["tarqiq"] : availableDhawat(choices).map((x) => x === "fath" ? "taghliz" : "tarqiq");
@@ -52,7 +53,7 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
             out.push({ rule: "dhawat-al-ya", name, range: [lam.start, (dagger?.base === DAGGER_ALIF ? dagger : seat).end],
               trigger: { letters: chars.slice(lam.start, (dagger?.base === DAGGER_ALIF ? dagger : seat).end).join(""), description: name.english },
               derivation: "the yāʾ-derived alif takes fatḥ with heavy lām or taqlīl with light lām, subject to the badal restrictions",
-              citation: { text: "shatibiyyah", lines: [361, 362] }, waqfDependent: stopOnly, confidence: "flagged",
+              citation: { text: "shatibiyyah", lines: [361, 362] }, waqfDependent: stopOnly, confidence: "certain",
               wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE,
               ...(context ? { appliesIn: context } : {}) });
           }
