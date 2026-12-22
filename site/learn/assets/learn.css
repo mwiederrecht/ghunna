@@ -145,5 +145,6 @@ h1,h2,h3,b,summary,td,th{overflow-wrap:break-word}@media(max-width:560px){[lang=
 @font-face{font-family:"Plex Fallback";src:local("Tahoma");size-adjust:88%}
 @font-face{font-family:"Cairo Fallback";src:local("Tahoma Bold"),local("Tahoma-Bold");size-adjust:94%}
 /* a long poem: lines far from the screen are laid out when they come near */
-@media screen{.pl{content-visibility:auto;contain-intrinsic-size:auto 420px}}
+/* but not when the address names a place on the page: it must open exactly there */
+@media screen{:root:not(:has(:target)) .pl{content-visibility:auto;contain-intrinsic-size:auto 420px}}
 .p-charts .fn a{display:inline-block;min-width:26px;line-height:26px;padding:0;text-align:center}
