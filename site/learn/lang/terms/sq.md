@@ -1,6 +1,6 @@
 # Albanian terms (sq)
 
-Written by AI, 22 Dec 2026, from teaching material in Albanian. No Albanian reader has checked it yet.
+Written by AI, 22 Dec 2026, from teaching material in Albanian. Checked by a second AI on the same day against the sources below.
 
 ## Sources
 
@@ -12,17 +12,25 @@ Written by AI, 22 Dec 2026, from teaching material in Albanian. No Albanian read
 - [T] The channel "Rregullat e Texhuidit". https://t.me/s/rregullatetexhuidit
 - [S] "Kiraetet e Kur'anit Fisnik". http://sinqeriteti.ucoz.com/publ/kiraetet_e_kuranit_fisnik/6-1-0-862
 
-No tajweed textbook of the madrasas in Albania itself was found online.
+- [M] also compares the letters with Albanian: ra "e ngjashme me rr shqipe ne fjalen rrush"; waw "buzet rrumbullakohen pa u prekur. Ky tingull nuk ekziston si bashketingellore ne shqip".
+- [G] *Rregullat e Texhwidit*, a guide in Albanian, no author or publisher seen. https://archive.org/details/RregullatTexhvidit
+- [V] Musli Vërbani, *Shkenca e texhvidit*, Kaçanik 2008 (Kosovo). https://slideshare.net/shkumbimjakupi/shkenca-e-texhvidit
+- [P] Coretta, Riverin-Coutlée, Kapia, Nichols, "Northern Tosk Albanian", Journal of the International Phonetic Association 53/3, 2023: rr is always a trill, r a flap or an approximant, ll velarised, v labiodental, th and dh dental.
+- [D] Wikipedia, "Albanian dialects": dh and ll interchange, "especially in the dialects of Kavajë, Tirana, and Durrës where ll completely replaces dh".
+
+No tajweed textbook published by the Islamic communities of Albania or North Macedonia was found online.
 
 ## How length is counted
 
-Three units are in use.
+Four units are in use.
 
 - **Elif**, in the Turkish line: [Ç] p. 24, "sa një elif mikdari... aq sa të lexosh dy zanore", also "sa të ngrihet e lëshohet gishti i dorës".
 - **Tone**: [K] pp. 22-28, "katër deri në pesë tone", "gjashtë tone"; [T] "dy tone".
 - **Kohë**: [N] "zgjatet per 2 kohe", "4-5 kohe"; [T] "Lexohet gjithnje dy kohe (sa shqiptimi i dy zanoreve)".
 
-One elif is two short vowels, so 2 counts are 1 elif, 4 to 5 are 2 to 2.5, and 6 are 3. These pages count in **kohë** and explain elif and tone where the count is introduced.
+- **Takte**: [G] pp. 2, 9-12, "gunneh me 2 takte".
+
+One elif is two short vowels, so 2 counts are 1 elif, 4 to 5 are 2 to 2.5, and 6 are 3. These pages count in **kohë** and explain elif, tone and takte where the count is introduced.
 
 ## Terms
 
@@ -68,29 +76,30 @@ One elif is two short vowels, so 2 counts are 1 elif, 4 to 5 are 2 to 2.5, and 6
 
 ## Choices
 
-- **idhhar**, not izhar: the three teaching sources write the ظ with dh. The first line of the page about it gives "izhar" too, for people who search for that.
-- **kohë** is ordinary Albanian and does not change in the plural, so "dy kohë" reads naturally beside the bars.
+- **idhhar**, not izhar: the three teaching sources write the ظ with dh. The description of the page about it gives "izhar" too, for people who search for that.
+- **kohë** is ordinary Albanian and does not change in the plural, so "dy kohë" reads naturally beside the bars. It also means time, so it always stands with a number or as "një kohë"; for length without a number the pages say "gjatësi" or "zgjatje".
 - **zanore** is the school word for a vowel. Both words are in the sources.
-- **trashë, hollë** in the text; tefhim and terkik are named once.
+- **trashë, hollë** in the text; tefhim and terkik are named once. Neither word is used for anything else: "finer rules" is "rregulla më të imta", not "më të holla".
+- **fet'ha**, not "a", wherever the vowel before a letter decides: the reading shows it as a or e.
 - **kaf i trashë** and **kaf i hollë** for ق and ك, because both names are written kaf in Albanian.
 - **lexoj, lexues** for reciting and reciter.
 - "Ju" throughout.
 
 ## Romanised reading
 
-Long vowels are doubled, as in [Ç] p. 22 ("tuubuu", "kaale", "kiile"). A light letter takes e, a heavy one a. th, dh, sh and xh are used where Albanian has the sound. A hyphen keeps two letters apart when Albanian would read them as one: l-l, r-r, n-j, s-h, t-h, d-h.
+Long vowels are doubled, as in [Ç] p. 22 ("tuubuu", "kaale", "kiile"). A light letter takes e, a heavy one a. th, dh, sh and xh are used where Albanian has the sound. A hyphen keeps two letters apart when Albanian would read them as one: l-l, r-r, n-j, s-h, t-h, d-h. ʿayn is always shown as '.
 
 Where Albanian letters mislead:
 
-- **rr** is rolled and the ra of the Quran is not, so a doubled ra is written r-r and the page on ra warns about it.
+- **rr** is rolled and the ra of the Quran is not, so a doubled ra is written r-r and the page on ra warns about it. [M] compares ra with rr; [G] p. 33 says to hold back from the trill.
 - **ll** resembles the heavy lam of Allah's name only ([Ç] p. 43 "sikur ll e gjuhës shqipe"). Other lams are light.
-- **v** stands for و, which is made with both lips. The page on idgam says so.
+- **v** stands for و, which is made with both lips. The page on idgam says so, with [M] and [P].
 - **h** stands for ه, ح and خ, **k** for ق and ك, **s, d, t, dh** also for the heavy letters. The Arabic text beside each reading shows which is meant.
 
 ## Where Albanian teaching says something else
 
 - **Joined and separated madd.** [Ç] pp. 25-26 gives both four elif, which is eight counts. [K] p. 23 gives four to five and also allows two for the separated one. These pages follow al-Shatibiyyah: four or five for both.
 - **Necessary madd.** [Ç] pp. 27-29 gives four elif; [K] pp. 24-26 and [T] give six counts, as these pages do.
-- **Ghunna.** [Ç] pp. 10-14 gives one and a half elif for idgham and iqlab, one elif for ikhfa, and one and a half vowels for the rules of meem. These pages give about two counts for all.
+- **Ghunna.** [G] gives two for all of them, as these pages do. [Ç] pp. 10-14 gives one and a half elif for idgham and iqlab, one elif for ikhfa, and one and a half vowels for the rules of meem. These pages give about two counts for all.
 - **Finger.** In [Ç] raising and lowering a finger once is one elif, two counts. Elsewhere on this site closing or opening it is one count.
 - **Stop signs.** [Ç] pp. 51-53 explains the signs of al-Sajawandi. These pages explain those of the Madinah mushaf and point to the others.

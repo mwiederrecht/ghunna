@@ -2,7 +2,7 @@
  "name": "Shqip",
  "dir": "ltr",
  "locale": "sq_AL",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Katalogu i rregullave",
   "Every rule, with its line.": "Çdo rregull, me vargun e vet.",
