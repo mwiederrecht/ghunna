@@ -1,0 +1,335 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {},
+ "mushaf": "zh/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "《图哈法图·艾特法勒》",
+  "jazariyyah": "《杰兹里导论》"
+ },
+ "groups": {
+  "ghunnah": "鼻音",
+  "rules": "规则",
+  "recitations": "各种读法",
+  "practice": "练习",
+  "about": "关于本站"
+ },
+ "pages": {
+  "404": "找不到页面",
+  "home": "什么是鼻音",
+  "how-long": "鼻音要多长",
+  "heavy-light-ghunnah": "厚鼻音和薄鼻音",
+  "rules": "全部规则",
+  "noon-sakinah": "静符奴尼和鼻音符",
+  "izhar": "显读（Izhar）",
+  "idgham": "叠读（Idgham）",
+  "iqlab": "换读（Iqlab）",
+  "ikhfa": "藏读（Ikhfa）",
+  "meem-sakinah": "静符米姆",
+  "qalqalah": "回响音（Qalqalah）",
+  "madd": "长音（Madd）",
+  "madd-hamzah": "遇到海姆宰的长音",
+  "madd-sukoon": "遇到静符的长音",
+  "heavy-light": "厚读和薄读字母",
+  "ra": "拉吾的规则",
+  "lam": "俩目的规则",
+  "makharij": "字母的发音部位",
+  "sifat": "字母的特性",
+  "idgham-kinds": "其他叠读",
+  "waqf": "停读和停顿符号",
+  "stop-shaddah": "停在叠音符上",
+  "hamzat-wasl": "连接海姆宰",
+  "special-words": "特殊词和短停",
+  "basmalah": "两章之间的太斯米",
+  "qiraat": "十种读法",
+  "prophet": "先知 ﷺ 怎样诵读？",
+  "ahruf": "七种字法（Ahruf）",
+  "hafs-warsh": "哈夫斯和瓦尔什",
+  "qiraat-tajweed": "泰吉威德有哪些不同",
+  "scripts": "为什么有些经本看起来不一样",
+  "tool": "这是哪条规则？",
+  "practice": "听一听，选一选",
+  "charts": "可以打印的图表",
+  "teachers": "给老师",
+  "start": "怎样开始学",
+  "obligatory": "泰吉威德是必须的吗？",
+  "about": "关于本站",
+  "privacy": "隐私"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "biyin-jipai",
+  "heavy-light-ghunnah": "hou-biyin-bo-biyin",
+  "rules": "taijiweide-guize",
+  "noon-sakinah": "jingfu-nuni-biyinfu",
+  "izhar": "xiandu",
+  "idgham": "diedu",
+  "iqlab": "huandu",
+  "ikhfa": "cangdu",
+  "meem-sakinah": "jingfu-mimu",
+  "qalqalah": "huixiangyin",
+  "madd": "changyin",
+  "madd-hamzah": "changyin-haimuzai",
+  "madd-sukoon": "changyin-jingfu",
+  "heavy-light": "houdu-bodu",
+  "ra": "lawu-guize",
+  "lam": "liamu-guize",
+  "makharij": "fayin-buwei",
+  "sifat": "zimu-texing",
+  "idgham-kinds": "qita-diedu",
+  "waqf": "tingdu-qidu",
+  "stop-shaddah": "ting-dieyinfu",
+  "hamzat-wasl": "lianjie-haimuzai",
+  "special-words": "teshu-ci",
+  "basmalah": "taisimi",
+  "qiraat": "shizhong-dufa",
+  "prophet": "xianzhi-songdu",
+  "ahruf": "qizhong-ahruf",
+  "hafs-warsh": "hafusi-waershi",
+  "qiraat-tajweed": "dufa-butong",
+  "scripts": "jingben-yangshi",
+  "tool": "zhaochu-guize",
+  "practice": "lianxi",
+  "charts": "dayin-tubiao",
+  "teachers": "laoshi",
+  "start": "zenyang-xuexi",
+  "obligatory": "taijiweide-bixu-ma",
+  "about": "guanyu",
+  "privacy": "yinsi"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "鼻音（Ghunna）",
+   "奴尼或米姆带叠音符：从鼻子里哼出来，保持大约两拍。"
+  ],
+  "izhar-halqi": [
+   "显读（Izhar）",
+   "静符奴尼（或鼻音符）在喉音字母 {n} 前：把奴尼读清楚，不保持鼻音。"
+  ],
+  "izhar-mutlaq": [
+   "同一个词里的显读",
+   "奴尼和 {n} 在同一个词里相遇，所以不叠读：把奴尼读清楚。"
+  ],
+  "idgham-bighunnah": [
+   "带鼻音的叠读（Idgham）",
+   "奴尼并入下一个词开头的 {n}，鼻音保持大约两拍。"
+  ],
+  "idgham-bila-ghunnah": [
+   "不带鼻音的叠读（Idgham）",
+   "奴尼完全并入 {n}，不留鼻音。"
+  ],
+  "iqlab": [
+   "换读（Iqlab）",
+   "在 ب 前，奴尼换成轻轻的米姆，鼻音保持大约两拍。"
+  ],
+  "ikhfa-haqiqi": [
+   "藏读（Ikhfa）",
+   "在 {n} 前，奴尼藏起来：舌头不压到奴尼的位置，鼻音保持大约两拍。"
+  ],
+  "ikhfa-shafawi": [
+   "米姆的藏读",
+   "静符米姆在 ب 前：轻轻的米姆，鼻音保持大约两拍。"
+  ],
+  "idgham-shafawi": [
+   "米姆的叠读",
+   "静符米姆遇到另一个米姆：两个合成一个，保持鼻音。"
+  ],
+  "izhar-shafawi": [
+   "米姆的显读",
+   "静符米姆在 {n} 前：合上双唇读清楚，不保持鼻音。"
+  ],
+  "lam-qamariyyah": [
+   "月亮字母",
+   "冠词“al-”里的俩目在 {n} 前要读清楚。"
+  ],
+  "lam-shamsiyyah": [
+   "太阳字母",
+   "冠词“al-”里的俩目写了但不读，把 {n} 读成叠音。"
+  ],
+  "lam-jalalah-tafkhim": [
+   "安拉尊名里的俩目，厚读",
+   "前面的元音是 a 或 u，所以尊名里的俩目厚读。"
+  ],
+  "lam-jalalah-tarqiq": [
+   "安拉尊名里的俩目，薄读",
+   "前面的元音是 i，所以尊名里的俩目薄读。"
+  ],
+  "tafkhim-istila": [
+   "厚读字母",
+   "七个永远厚读的字母之一：舌根抬起来。"
+  ],
+  "ra-tafkhim": [
+   "厚读的拉吾",
+   "这个拉吾厚读，是因为它自己或前面的元音，或者因为同一个词里后面有厚读字母。"
+  ],
+  "ra-tarqiq": [
+   "薄读的拉吾",
+   "这个拉吾薄读，是因为有 i 元音，或者停读时前面有雅吾。"
+  ],
+  "ra-takrir": [
+   "叠音的拉吾",
+   "不要打颤：舌头稳稳地碰一下。"
+  ],
+  "bayan-dad-zha": [
+   "达德挨着扎",
+   "两个相近的字母相遇：每一个都读清楚。"
+  ],
+  "rawm": [
+   "饶目（Rawm，停读时可选）",
+   "停下来时，可以让最后的元音留下一点痕迹。"
+  ],
+  "ishmam": [
+   "伊什玛目（Ishmam，停读时可选）",
+   "停在带 u 的字母上时，可以不出声地把嘴唇拢圆。"
+  ],
+  "waqf-ta-maftuha": [
+   "停读时保留 t",
+   "这个词尾写的是张开的 ta，所以停在这里仍然读 t。"
+  ],
+  "idgham-mithlayn": [
+   "两个相同的字母",
+   "前一个带静符，所以两个合成一个叠音。"
+  ],
+  "idgham-mutajanisayn": [
+   "同一部位的两个字母",
+   "前一个并入 {n}，它们的发音部位相同。"
+  ],
+  "idgham-mutaqaribayn": [
+   "两个相近的字母",
+   "前一个并入 {n}，它们的发音部位相近。"
+  ],
+  "qalqalah-sughra": [
+   "回响音（Qalqalah）",
+   "قطب جد 中的一个字母带静符：让它轻轻弹一下。"
+  ],
+  "qalqalah-kubra": [
+   "强的回响音（Qalqalah）",
+   "停在 قطب جد 中的一个字母上：弹得更强。"
+  ],
+  "madd-tabii": [
+   "自然长音",
+   "长元音，后面没有让它拉长的原因：两拍。"
+  ],
+  "madd-badal": [
+   "更换长音（Badal）",
+   "海姆宰在长元音前面：哈夫斯读法是两拍。"
+  ],
+  "madd-muttasil": [
+   "连接长音（Muttasil）",
+   "长元音后面有海姆宰，在同一个词里：四拍或五拍。"
+  ],
+  "madd-munfasil": [
+   "分隔长音（Munfasil）",
+   "长元音在词尾，海姆宰在下一个词的开头：四拍或五拍。"
+  ],
+  "madd-arid-lissukun": [
+   "后生长音（Arid）",
+   "停下来，长元音后面的字母就带了静符：两拍、四拍或六拍。"
+  ],
+  "madd-lin": [
+   "软长音（Leen）",
+   "停在软音的瓦吾或雅吾后面：两拍、四拍或六拍。"
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "必定长音（Lazim）",
+   "同一个词里，长元音后面是叠音字母：六拍。"
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "必定长音（Lazim）",
+   "长元音后面的字母永远带静符：六拍。"
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "章首字母里的必定长音",
+   "这个字母的名称拉长六拍，并且并入后面的字母。"
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "章首字母里的必定长音",
+   "这个字母的名称拉长六拍。"
+  ],
+  "madd-iwad": [
+   "停在 -an 上",
+   "停读时，词尾的 -an 变成两拍的长音 a（圆形的 ta 除外）。"
+  ],
+  "hamzat-wasl": [
+   "连接的艾利夫",
+   "写出来，但和前一个词连读时不发音。"
+  ],
+  "silent": [
+   "不发音的字母",
+   "写出来，但不读。"
+  ],
+  "sakt": [
+   "短停（Sakt）",
+   "停一小会儿，不换气，然后接着读。"
+  ]
+ },
+ "reciters": {
+  "6": "胡萨里（平稳诵读）",
+  "13": "萨阿德·加米迪",
+  "7": "米沙里·拉希德·阿法西",
+  "9008": "马希尔·穆艾格利",
+  "1": "阿卜杜·巴西特（抑扬吟诵）",
+  "9002": "穆罕默德·卢海丹",
+  "warsh": "胡萨里（瓦尔什传述）",
+  "qalun": "胡萨里（卡伦传述）",
+  "duri": "胡萨里（杜里传述）"
+ },
+ "name": "简体中文",
+ "checked": false,
+ "count": {
+  "other": "{n}拍"
+ },
+ "ui": {
+  "play": "播放",
+  "slow": "放慢",
+  "loop": "重复",
+  "soon": "正在编写",
+  "share": "把这一页发给班级",
+  "copied": "链接已复制。粘贴给你的班级吧。",
+  "print": "打印这一页",
+  "sheet": "打印这张图表",
+  "ayah": "整节经文",
+  "change": "（按这里换一位诵读者）",
+  "line": "诗句",
+  "fullPoem": "诗歌全文",
+  "read": "去看原文",
+  "source": "来源",
+  "onPage": "本页内容",
+  "home": "鼻音",
+  "next": "接着学",
+  "sources": "这些内容的出处",
+  "skip": "跳到正文",
+  "menu": "主菜单",
+  "dev": "开发者",
+  "devLong": "给开发者：ghunna 程序库",
+  "crumb": "你在这里",
+  "footer": "网站",
+  "teacher": "泰吉威德要靠耳朵，跟着老师学。用这些页面来理解和练习，再请老师听你诵读。",
+  "credit": "古兰经文字：Tanzil。诵读声音来自 quranicaudio.com 和 mp3quran.net。除非页面另有说明，规则都按经由沙提比耶传承路线、哈夫斯传自阿绥姆的读法。",
+  "dg": {
+   "nose": "鼻腔",
+   "mouth": "口腔",
+   "tongue": "舌头",
+   "palate": "软腭",
+   "lips": "嘴唇"
+  },
+  "player": {
+   "play": "播放",
+   "stop": "停止",
+   "fail": "这段录音没有加载出来。请换一位诵读者试试。",
+   "from": "诵读来自",
+   "now": "诵读者："
+  }
+ },
+ "sources": {
+  "ZHDUFA": "<a href=\"https://islam-centers.net/ch/islamic-definition/articale/463-2013-01-26-22-17-39.html\" rel=\"noopener\">《〈古兰经〉的读法规则》，islam-centers.net</a>",
+  "ZHSHANDONG": "<a href=\"https://www.a-site.cn/article/396484.html\" rel=\"noopener\">山洞章讲义及诵读规则讲解，部分内容依据马占明《〈古兰经〉诵读学讲义》</a>",
+  "ZHOQGH": "<a href=\"https://onlinequran.me/zh/tajweed-rules/ghunnah\" rel=\"noopener\">Online Quran Me 中文版，泰吉威德规则，Ghunnah 的等级</a>",
+  "ZHTAFKHIM": "<a href=\"https://onlinequran.me/zh/tajweed-rules/tafkhim-tarqiq\" rel=\"noopener\">Online Quran Me 中文版，厚音字母和薄音字母</a>",
+  "ZHNABIWAY": "<a href=\"http://nabiway.com/forum.php?mod=viewthread&amp;tid=430\" rel=\"noopener\">《古兰经读法规则》，nabiway.com</a>",
+  "ZHYINXI": "<a href=\"https://en.wikipedia.org/wiki/Standard_Chinese_phonology\" rel=\"noopener\">维基百科（英文），普通话音系</a>"
+ }
+}

@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>章 <select name="surah"></select></label><label>节 <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> 我在这一节末尾停</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">播放这一节</span></button><button type="button" data-prev>上一节</button><button type="button" data-next>下一节</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>这一节里的全部规则</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"没有加载出来。请检查网络，再试一次。","word":"这个词里的规则：","all":"这一节里的全部规则。按一个词，只看这个词的规则。","none":"这里没有特别的规则：照写的读每个字母就行。","learn":"学这条规则","src":"来源：","tuhfah":"《图哈法图·艾特法勒》，诗句","jazariyyah":"《杰兹里导论》，诗句","next":"后面的字母"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
