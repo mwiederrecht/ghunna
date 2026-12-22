@@ -20,6 +20,9 @@
   "about": "Tentang"
  },
  "pages": {
+  "poems": "Matan tajwid",
+  "tuhfah": "Tuhfatul Atfal, bait demi bait",
+  "jazariyyah": "Matan al-Jazariyyah, bait demi bait",
   "404": "Halaman tidak dijumpai",
   "home": "Apa itu ghunnah",
   "how-long": "Berapa lama dengungnya",
@@ -62,6 +65,9 @@
   "privacy": "Privasi"
  },
  "slugs": {
+  "poems": "matan-tajwid",
+  "tuhfah": "terjemahan-tuhfatul-atfal",
+  "jazariyyah": "terjemahan-matan-al-jazariyyah",
   "404": "404",
   "home": "",
   "how-long": "berapa-harakat-ghunnah",
@@ -153,10 +159,17 @@
  },
  "name": "Bahasa Melayu",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "other": "{n} harakat"
  },
  "ui": {
+  "poemFrom": "Hukum ini dalam matan",
+  "poemLesson": "Pelajaran:",
+  "poemSep": ", ",
+  "poemAlso": "Sesetengah edisi menulis",
+  "poemFor": "bagi menggantikan",
+  "poemSend": "Hantar bait ini",
   "play": "Main",
   "slow": "Lebih perlahan",
   "loop": "Ulang",

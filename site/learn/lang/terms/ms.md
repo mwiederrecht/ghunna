@@ -51,6 +51,8 @@ The Home Ministry (KDN) guides to rasm and coloured tajwid, and the JAKIM and sc
 | waqaf, wasal, ibtida | waqf, wasl | [IJQR] "Waqaf bermaksud memutuskan suara pada akhir kalimah"; [JUD] "menyambung (wasl)" |
 | waqaf lazim, waqaf jaiz, waqaf aula, wasal aula | | [JUD] pp. 137-138, with the meaning of each sign |
 | waqaf hasan, waqaf qabih | | [IJQR] "Waqaf Hasan yang bermaksud baik"; "Waqaf Qabih iaitu waqaf yang buruk" |
+| waqaf tam, waqaf kafi | tamm | [IJQR] p. 125: the figure lists "Tam (Sempurna)", "Kafi (Memadai)", "Hasan (Baik)", "Qabih (Buruk)" |
+| mad far’i | | [JIMK] in its title and throughout; [UM2] "Mad Asli dan Mad Far'i" |
 | ذ : zal (the letter), dh in romanised readings and names | dzal, dhal | [UKM] "dh"; [UA] "ذ (dhal)". Not dz |
 | waqaf mamnu’ (the sign لا) | | [JUD] p. 138: "larangan berhenti bacaan (waqf) pada tempat ini" |
 | saktah | sakt | [UM2] "menahan suara seketika tanpa mengambil nafas yang baru" |
@@ -59,6 +61,9 @@ The Home Ministry (KDN) guides to rasm and coloured tajwid, and the JAKIM and sc
 | riwayat Hafs, qiraat, tariq | | [JIMK] "qira'at, riwayat dan turuq" |
 | kesalahan jelas (lahn jali), tersembunyi (lahn khafi) | | [UM1] "al-Lahn al-Jaliy", "al-Lahn al-Khafiy" |
 | talaqqi | musyafahah | [OJIE] "perlu diambil secara talaqqi dan musyafahah" |
+
+The two poems also use words that were not found in a Malaysian source on 23 Dec 2026, so they are our own choice:
+idgham saghir and kabir (the poem's own Arabic words, each explained as kecil and besar), mushaf al-Imam, huruf za (ظ), ta terbuka, and ditulis berpisah / bersambung for maqtu’ and mausul.
 
 ## Counting
 
