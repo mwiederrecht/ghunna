@@ -89,6 +89,7 @@ function render(lang: Lang, doc: Doc): string {
   };
   // a source for a whole table or list belongs at its end, not at the start of the next paragraph
   let b = doc.body.replace(/(<\/(?:td|li)>(?:<\/tr><\/tbody><\/table><\/div>|\s*<\/tr>\s*<\/tbody><\/table><\/div>|\s*<\/ul>)\s*(?:<div class="dgs">.*?<\/div>\s*)?)<p>(<x-s id="[^"]+"\/>) /g, (_, end: string, src: string) => end.replace(/(<\/(?:td|li)>)/, src + "$1") + "<p>");
+  const dev = existsSync(`site/pages/${lang}`) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
   const reciter = (r: { id: string; en: string; ar: string }) => P.reciters[r.id] ?? r[P.names];
   const roman = (t: string) => { const m = P.translit ?? {}, k = Object.keys(m).sort((a, b) => b.length - a.length); return k.length ? t.replace(new RegExp(k.join("|"), "g"), (x) => m[x]!) : t; };
   const err = (e: unknown) => { throw new Error(`${where}: ${(e as Error).message}`); };
@@ -138,6 +139,7 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/<x-a>([\s\S]*?)<\/x-a>/g, (_, t: string) => (P.names === "ar" && lang === "ar" ? t : `<span class="ar${t.length < 14 ? " nb" : ""}" lang="ar" dir="rtl">${t}</span>`));
   b = b.replace(/<x-l p="([\w-]+)(?:#([\w-]+))?">([\s\S]*?)<\/x-l>/g, (_, p: string, h: string, t: string) => { const u = link(p, h); return docs[lang]!.has(p) ? `<a href="${u}">${t}</a>` : t; });
   b = b.replace(/\s*<x-s id="([^"]+)"\s*\/>/g, (_, s: string) => s.split(/\s*;\s*/).map(note).join(""));
+  b = b.replaceAll("{{dev}}", dev).replace(/\{\{href:([\w-]+)\}\}/g, (_, x: string) => link(x));
   const left = b.match(/<x-[a-z]+[^>]*>/); if (left) throw new Error(`${where}: unhandled ${left[0]}`);
 
   // headings get ids; the list of them is the page's own contents
@@ -156,7 +158,6 @@ function render(lang: Lang, doc: Doc): string {
   if (trail.length) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
   else ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: "ghunna", alternateName: lang === "ar" ? "غنة" : lang === "en" ? "ghunna: learn tajweed" : T.home, url: SITE + "/" });
   const nav = (Object.entries(GROUPS)).filter(([k]) => k !== "about").map(([k, x]) => !docs[lang]!.has(PAGES.find((p) => p.slug === x.hub)!.id) ? `<span class="soon">${P.groups[k]}</span>` : `<a href="${href(lang, PAGES.find((p) => p.slug === x.hub)!.id)}"${doc.page.group === k ? ' aria-current="true"' : ""}>${P.groups[k]}</a>`).join("");
-  const dev = existsSync(`site/pages/${lang}`) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
   // for the sharing picture (tools/learn/og.mjs): title, the rule's letters, the first example
   const q1 = b.match(/<p class="q" lang="ar" dir="rtl">([\s\S]*?)<\/p>/)?.[1] ?? "";
   cards.push({ f: `${lang}-${id}`, lang, dir: P.dir, title: b.match(/<h1>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "") ?? P.pages[id]!, blurb: doc.meta.blurb!, letters: OG[id]?.split(" ") ?? [], q: ["rules", "practice", "about"].includes(id) ? "" : q1, n: q1.replace(/<[^>]+>/g, "").length });

@@ -1,0 +1,318 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {},
+ "mushaf": "",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfat al-Atfal",
+  "jazariyyah": "al-Muqaddimah al-Jazariyyah"
+ },
+ "groups": {
+  "ghunnah": "Ghunna",
+  "rules": "The rules",
+  "recitations": "Recitations",
+  "practice": "Practice",
+  "about": "About"
+ },
+ "pages": {
+  "404": "Page not found",
+  "home": "What ghunna is",
+  "how-long": "How long to hold it",
+  "heavy-light-ghunnah": "Heavy and light ghunna",
+  "rules": "All the rules",
+  "noon-sakinah": "Noon sakinah and tanween",
+  "izhar": "Izhar",
+  "idgham": "Idgham",
+  "iqlab": "Iqlab",
+  "ikhfa": "Ikhfa",
+  "meem-sakinah": "Meem sakinah",
+  "qalqalah": "Qalqalah",
+  "madd": "Madd (long vowels)",
+  "madd-hamzah": "Madd with hamzah",
+  "madd-sukoon": "Madd with sukoon",
+  "heavy-light": "Heavy and light letters",
+  "ra": "Rules of ra",
+  "lam": "Rules of lam",
+  "makharij": "Where letters come from",
+  "sifat": "Qualities of letters",
+  "idgham-kinds": "Other kinds of idgham",
+  "waqf": "Stopping and stop signs",
+  "stop-shaddah": "Stopping on a shaddah",
+  "hamzat-wasl": "Hamzat al-wasl",
+  "special-words": "Special words and sakt",
+  "basmalah": "Basmalah between surahs",
+  "qiraat": "The ten recitations",
+  "prophet": "What did the Prophet ﷺ recite?",
+  "ahruf": "The seven ahruf",
+  "hafs-warsh": "Hafs and Warsh",
+  "qiraat-tajweed": "How the tajweed differs",
+  "scripts": "Why some mushafs look different",
+  "tool": "What rule is this?",
+  "practice": "Listen and choose",
+  "charts": "Charts to print",
+  "teachers": "For teachers",
+  "start": "How to start learning",
+  "obligatory": "Is tajweed obligatory?",
+  "about": "About this site",
+  "privacy": "Privacy"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "how-long-is-ghunna",
+  "heavy-light-ghunnah": "heavy-and-light-ghunna",
+  "rules": "tajweed-rules",
+  "noon-sakinah": "noon-sakinah-and-tanween",
+  "izhar": "izhar",
+  "idgham": "idgham",
+  "iqlab": "iqlab",
+  "ikhfa": "ikhfa",
+  "meem-sakinah": "meem-sakinah",
+  "qalqalah": "qalqalah",
+  "madd": "madd",
+  "madd-hamzah": "madd-before-hamzah",
+  "madd-sukoon": "madd-before-sukoon",
+  "heavy-light": "heavy-and-light-letters",
+  "ra": "rules-of-ra",
+  "lam": "lam-rules",
+  "makharij": "makharij",
+  "sifat": "sifat",
+  "idgham-kinds": "kinds-of-idgham",
+  "waqf": "stopping-and-starting",
+  "stop-shaddah": "stopping-on-shaddah",
+  "hamzat-wasl": "hamzat-al-wasl",
+  "special-words": "special-words-in-hafs",
+  "basmalah": "basmalah-between-surahs",
+  "qiraat": "qiraat",
+  "prophet": "what-did-the-prophet-recite",
+  "ahruf": "seven-ahruf",
+  "hafs-warsh": "hafs-and-warsh",
+  "qiraat-tajweed": "tajweed-in-other-recitations",
+  "scripts": "why-some-mushafs-look-different",
+  "tool": "what-tajweed-rule-is-this",
+  "practice": "practice",
+  "charts": "tajweed-charts",
+  "teachers": "for-teachers",
+  "start": "how-to-learn-tajweed",
+  "obligatory": "is-tajweed-obligatory",
+  "about": "about",
+  "privacy": "privacy"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Ghunna",
+   "Noon or meem with a shaddah: hum through the nose and hold it, about two counts."
+  ],
+  "izhar-halqi": [
+   "Izhar",
+   "A silent-vowel noon (or tanween) before the throat letter {n}: say the noon clearly, with no held hum."
+  ],
+  "izhar-mutlaq": [
+   "Izhar inside one word",
+   "Noon and {n} meet inside one word, so they do not merge: say the noon clearly."
+  ],
+  "idgham-bighunnah": [
+   "Idgham with ghunna",
+   "The noon sound merges into {n} at the start of the next word, and the hum is held about two counts."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idgham without ghunna",
+   "The noon sound merges completely into {n}. No hum is left."
+  ],
+  "iqlab": [
+   "Iqlab",
+   "Before ب the noon sound turns into a soft meem, with a hum held about two counts."
+  ],
+  "ikhfa-haqiqi": [
+   "Ikhfa",
+   "Before {n} the noon is hidden: the tongue does not press for noon, and the hum is held about two counts."
+  ],
+  "ikhfa-shafawi": [
+   "Ikhfa of meem",
+   "Meem with sukoon before ب: a soft meem with a hum held about two counts."
+  ],
+  "idgham-shafawi": [
+   "Idgham of meem",
+   "Meem with sukoon meets another meem: they become one meem with a held hum."
+  ],
+  "izhar-shafawi": [
+   "Clear meem",
+   "Meem with sukoon before {n}: close the lips and say it clearly, with no held hum."
+  ],
+  "lam-qamariyyah": [
+   "Moon letter",
+   "The lam of “al-” is said clearly before {n}."
+  ],
+  "lam-shamsiyyah": [
+   "Sun letter",
+   "The lam of “al-” is written but not said; {n} is doubled instead."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Heavy lam in Allah’s name",
+   "The vowel before it is a or u, so the lam of the Name is heavy."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Light lam in Allah’s name",
+   "The vowel before it is i, so the lam of the Name is light."
+  ],
+  "tafkhim-istila": [
+   "Heavy letter",
+   "One of the seven letters that are always heavy: the back of the tongue rises."
+  ],
+  "ra-tafkhim": [
+   "Heavy ra",
+   "This ra is heavy because of the vowel on it or before it."
+  ],
+  "ra-tarqiq": [
+   "Light ra",
+   "This ra is light because of an i-vowel."
+  ],
+  "ra-takrir": [
+   "Doubled ra",
+   "Do not roll it: one firm touch of the tongue."
+  ],
+  "bayan-dad-zha": [
+   "Dad next to zha",
+   "Two close letters meet: say each one clearly."
+  ],
+  "rawm": [
+   "Rawm (optional at a stop)",
+   "When stopping you may let a faint part of the last vowel be heard."
+  ],
+  "ishmam": [
+   "Ishmam (optional at a stop)",
+   "When stopping on a u-vowel you may round the lips without a sound."
+  ],
+  "waqf-ta-maftuha": [
+   "Stop with t",
+   "This ending is written with an open ta, so a stop here keeps the t sound."
+  ],
+  "idgham-mithlayn": [
+   "Two of the same letter",
+   "The first has sukoon, so the two become one doubled letter."
+  ],
+  "idgham-mutajanisayn": [
+   "Two letters from one place",
+   "The first merges into {n}, which is made in the same place."
+  ],
+  "idgham-mutaqaribayn": [
+   "Two close letters",
+   "The first merges into {n}, which is made close by."
+  ],
+  "qalqalah-sughra": [
+   "Qalqalah",
+   "A letter of قطب جد with sukoon: let it bounce lightly."
+  ],
+  "qalqalah-kubra": [
+   "Strong qalqalah",
+   "You stop on a letter of قطب جد: the bounce is stronger."
+  ],
+  "madd-tabii": [
+   "Natural madd",
+   "A long vowel with nothing after it to stretch it: two counts."
+  ],
+  "madd-badal": [
+   "Madd badal",
+   "The hamzah comes before the long vowel: two counts in Hafs."
+  ],
+  "madd-muttasil": [
+   "Joined madd",
+   "A hamzah follows the long vowel in the same word: four or five counts."
+  ],
+  "madd-munfasil": [
+   "Separated madd",
+   "The long vowel ends one word and a hamzah begins the next: four or five counts."
+  ],
+  "madd-arid-lissukun": [
+   "Madd because you stopped",
+   "Stopping puts a sukoon after the long vowel: two, four or six counts."
+  ],
+  "madd-lin": [
+   "Soft madd (leen)",
+   "You stop after a soft waw or ya: two, four or six counts."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Necessary madd",
+   "A doubled letter follows the long vowel in the same word: six counts."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Necessary madd",
+   "A letter with a permanent sukoon follows the long vowel: six counts."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Necessary madd in an opening letter",
+   "The letter’s name is stretched six counts and merges into the next."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Necessary madd in an opening letter",
+   "The letter’s name is stretched six counts."
+  ],
+  "madd-iwad": [
+   "Stopping on -an",
+   "At a stop the ending -an becomes a long a of two counts."
+  ],
+  "hamzat-wasl": [
+   "Joining alif",
+   "Written, but silent when you join from the word before."
+  ],
+  "silent": [
+   "Silent letter",
+   "Written, but not said."
+  ],
+  "sakt": [
+   "Sakt",
+   "Pause for a moment without taking a breath, then go on."
+  ]
+ },
+ "reciters": {},
+ "name": "the language's own name for itself",
+ "checked": false,
+ "count": {
+  "one": "{n} count",
+  "other": "{n} counts"
+ },
+ "ui": {
+  "play": "Play",
+  "slow": "Slower",
+  "loop": "Repeat",
+  "soon": "Being written",
+  "share": "Send this page to a class",
+  "copied": "Link copied. Paste it to your class.",
+  "print": "Print this page",
+  "sheet": "Print this chart",
+  "ayah": "Whole ayah",
+  "change": "(press to change reciter)",
+  "line": "line",
+  "fullPoem": "the poem in full",
+  "read": "read it",
+  "source": "Source",
+  "onPage": "On this page",
+  "home": "Ghunna",
+  "next": "Learn next",
+  "sources": "Where this comes from",
+  "skip": "Skip to the page",
+  "menu": "Main",
+  "dev": "For developers",
+  "devLong": "For developers: the ghunna library",
+  "crumb": "You are here",
+  "footer": "Site",
+  "teacher": "Tajweed is learned by ear from a teacher. Use these pages to understand and practise, and let a teacher listen to you.",
+  "credit": "Quran text: Tanzil. Recitations stream from quranicaudio.com and mp3quran.net. Rules are for Hafs from Asim, by way of al-Shatibiyyah, unless a page says otherwise.",
+  "dg": {
+   "nose": "nose",
+   "mouth": "mouth",
+   "tongue": "tongue",
+   "palate": "soft palate",
+   "lips": "lips"
+  },
+  "player": {
+   "play": "Play",
+   "stop": "Stop",
+   "fail": "This recording did not load. Try another reciter.",
+   "from": "Recitation from",
+   "now": "Reciter:"
+  }
+ }
+}
