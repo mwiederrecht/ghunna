@@ -28,7 +28,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 type Lang = string;
 type Two = { en: string; ar: string };
 const DEV: Record<string, { name: string; dir: "ltr" | "rtl"; locale: string; checked: boolean; text: Record<string, string> }> = {};
-if (existsSync("site/pages/lang")) for (const f of readdirSync("site/pages/lang").filter((f) => /^[a-z]{2}\.json$/.test(f))) DEV[f.slice(0, 2)] = JSON.parse(readFileSync(`site/pages/lang/${f}`, "utf8"));
+if (existsSync("site/pages/lang")) for (const f of readdirSync("site/pages/lang").filter((f) => /^[a-z]{2}\.json$/.test(f))) { const l = f.slice(0, 2), s = readFileSync(`site/pages/lang/${f}`, "utf8"); if (process.argv.includes("--all") || process.argv.includes(`--lang=${l}`) || /"checked": *true/.test(s)) DEV[l] = JSON.parse(s); }
 /** every English sentence this file prints, for the translators' template */
 export const USED = new Set<string>();
 const T = (lang: Lang, en: string, ar: string): string => {
@@ -39,7 +39,7 @@ const T = (lang: Lang, en: string, ar: string): string => {
   return t;
 };
 const R = (lang: Lang, x: Two) => T(lang, x.en, x.ar);
-export const devLangs = (all = false) => ["en", "ar", ...Object.keys(DEV).filter((l) => all || DEV[l]!.checked)];
+export const devLangs = () => ["en", "ar", ...Object.keys(DEV)];
 let SHOWN: Lang[] = ["en", "ar"];
 
 // ---- language framing ----
@@ -359,9 +359,9 @@ ${body}
 // ============ build ============
 const WRITTEN = ["index", "start", "architecture", "waqf", "verification", "residue", "assumptions"];
 const OLD_LINK = /href="(\/[a-z]{2})?\/(start|api|architecture|rules|waqf|sources|verification|residue|assumptions)(#[\w-]*)?"/g;
-export function buildDevelopers(OUT: string, preview: boolean, all = false): string[] {
+export function buildDevelopers(OUT: string, preview: boolean): string[] {
   const routes: string[] = [];
-  SHOWN = devLangs(all);
+  SHOWN = devLangs();
   for (const lang of SHOWN) {
     const dir = join(PAGES, lang);
     const made: Record<string, string> = { rules: rulesBody(lang), sources: sourcesBody(lang), api: apiBody(lang).replace("{start}", relHref(lang, "start")).replace("{rules}", relHref(lang, "rules")) };

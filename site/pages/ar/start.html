@@ -97,6 +97,17 @@ annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start:
   <a href="/ar/waqf">نموذج الوقف</a>.</p>
 </section>
 
+<section id="core">
+  <h2>المدخل بلا مصحف</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p>يقبل <code>annotate(text, options)</code> خيارات السياق نفسها، ومعها
+  <code>saktAfterWord</code>، أي مواضع السكت المنقولة التي يطبّقها
+  <code>annotateVerse</code> من تلقاء نفسه من معطيات الرواية.</p>
+</section>
+
 <section id="contract">
   <h2>عقد الإدخال</h2>
   <ul>

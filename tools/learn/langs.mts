@@ -29,7 +29,10 @@ export const PACKS: Record<Lang, Pack> = {
 };
 const DIR = "site/learn/lang";
 if (existsSync(DIR)) for (const f of readdirSync(DIR).filter((f) => /^[a-z]{2}\.json$/.test(f)).sort()) {
-  const code = f.slice(0, 2), j = JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")), en = PACKS.en!;
+  const code = f.slice(0, 2), one = process.argv.find((a) => a.startsWith("--lang="))?.slice(7);
+  // a language that is still being written must not stop the build: look at one with --lang=xx, at every one with --all
+  if (!process.argv.includes("--all") && one !== code && !/"checked": *true/.test(readFileSync(`${DIR}/${f}`, "utf8"))) continue;
+  const j = JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")), en = PACKS.en!;
   const same = (what: string, a: object, b: object) => { const x = Object.keys(a).filter((k) => !(k in b)), y = Object.keys(b).filter((k) => !(k in a)); if (x.length || y.length) throw new Error(`${f}: ${what}: missing ${x.join(", ") || "nothing"}; unknown ${y.join(", ") || "nothing"}`); };
   const { counts: _c, ...enUi } = en.ui; same("ui", enUi, j.ui); same("ui.dg", enUi.dg, j.ui.dg); same("ui.player", enUi.player, j.ui.player);
   for (const k of ["groups", "pages", "slugs", "rules"] as const) same(k, en[k], j[k]);
