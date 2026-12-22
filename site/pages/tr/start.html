@@ -1,0 +1,139 @@
+<!-- title: Başlarken | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Başlarken</p>
+  <h1>Kurun, çağırın, sonucu okuyun.</h1>
+  <p class="lede">İki giriş noktası vardır: Kur’an metnini içinde taşıyan tam paket ve
+  metni kendisi sağlayanlar için metinsiz çekirdek.</p>
+</section>
+
+<section id="install">
+  <h2>Kurulum ve içe aktarma</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Her iki derleme de ESM ve CJS olarak, eksiksiz tip bildirimleriyle dağıtılır. Çalışma
+  zamanı bağımlılığı yoktur.</p>
+</section>
+
+<section id="verse">
+  <h2>Bir ayeti işaretlemek</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Her işaret (annotation) şu yapıdadır:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Aralıklar UTF-16 birimleri değil, kod noktası (codepoint) indeksleridir. Dilimlemeden
+  önce metni <code>[...text]</code> veya kod noktalarını dikkate alan eşdeğer bir yöntemle
+  gezin.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Bütün bir ayetin çıktısı nasıl görünür?</h2>
+  <p>Sonuç harf harf bir döküm değildir; bir metin ve düz bir aralık listesidir. 36. surenin
+  (Yâsîn) 52. ayeti için:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Ayet 108 kod noktasıdır; çağrı 26 işaret döndürür. Bunlardan bir seçki, her aralığın
+  metinden kestiği parçayla birlikte:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>kural</th><th>aralık</th><th>aralığın metni</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Üç gözlem. Bir aralık harfi harekeleriyle birlikte kapsar;
+  kural sonraki harfi de ilgilendiriyorsa (iklab, idgam) her ikisini kapsar. Aralıklar
+  serbestçe üst üste binebilir: ٱلرَّحْمَٰنُ kelimesindeki şeddeli ra aynı anda üç işaretin
+  içindedir; belirlilik takısının idgamı, kalın ra ve gizlenen titreme (tekrir). İşareti
+  olmayan harfler ise düz okunur; motor yalnızca bir kuralın geçerli olduğu yerde aralık
+  üretir.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Harf bazında görünüm</h2>
+  <p>Tek bir harfe hangi kuralların uygulandığını öğrenmek için aralıkları konuma göre
+  süzün. <code>annotationsAt</code> tam olarak bunu yapar:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Aralıkları <code>[...text].slice(start, end)</code> ile dilimleyin,
+  <code>text.slice()</code> ile asla: aralıklar kod noktası indeksleridir ve UTF-16
+  dilimleme, temel düzlem dışında karakter içeren her metni bozar.</p>
+</section>
+
+<section id="modes">
+  <h2>Okuma bağlamı</h2>
+  <p>Bazı kurallar yalnızca durunca ortaya çıkar, bazıları da durunca ortadan kalkar. Bu
+  yüzden motor okuma bağlamını varsaymaz, seçenek olarak alır:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Varsayılan mod, sonraki metne geçerek okumaktır. Her modun anlamı
+  <a href="/tr/waqf">vakıf modelinde</a> belirlenmiştir.</p>
+</section>
+
+<section id="core">
+  <h2>Metinsiz çekirdek</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> aynı mod seçeneklerini, ayrıca
+  <code>saktAfterWord</code> seçeneğini kabul eder. Bu seçenek, <code>annotateVerse</code>
+  fonksiyonunun rivayet verisinden kendiliğinden uyguladığı, nakledilmiş sekte
+  yerleridir.</p>
+</section>
+
+<section id="contract">
+  <h2>Girdi sözleşmesi</h2>
+  <ul>
+    <li>Girdi, Tanzil Uthmani kodlamasında harekeli Osmânî Arapça metindir. Pakete gömülü
+      metin tam olarak budur ve değiştirilmeden taşınır.</li>
+    <li>Birleşen işaretlerin sırası korunur. Girdiye NFC normalizasyonu uygulamayın;
+      normalizasyon işaretlerin sırasını değiştirir ve tokenizer’ın dayandığı ayrımları yok
+      eder.</li>
+    <li>Bilinmeyen kod noktaları, taban harfi olmayan işaretler ve boş girdi
+      <code>TokenizeError</code> fırlatır. Hatanın gürültülü olması bilinçli bir tercihtir:
+      bu metin Kur’an’dır ve motor sessizce tahminde bulunmaz.</li>
+    <li>Kaynakların bir yer için iki geçerli okuyuş naklettiği durumlarda motor sessizce
+      birini seçmez, işareti <code>confidence: "flagged"</code> ile üretir.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>İşaretlemenin ötesi</h2>
+  <p>Paket yapı taşlarını da dışa aktarır: <code>tokenize</code> (harf modeli: harfler,
+  kelimeler, hemze kürsüleri, harekeler), <code>RULE_META</code> (adları, atıfları ve iki
+  dildeki gerekçe şablonlarıyla tam kural tablosu), <code>describeLetter</code> ve
+  <code>LETTER_PROFILES</code> (her harfin mahreci ve sıfatları, Cezeriyye’nin beyitlerine
+  atıfla), <code>getWaqfMarks</code> (Hafs mushafının basılı durak işaretleri, veri olarak)
+  ve <code>HAFS_SHATIBIYYAH</code> (nakledilmiş dört sekte yerini de içeren rivayet parametre
+  kümesi). Arayüzün tamamı <a href="/tr/api">API başvurusundadır</a>.</p>
+</section>

@@ -1,0 +1,45 @@
+<!-- title: Varsayımlar | nav: assumptions -->
+<section style="padding-bottom: 8px">
+  <p class="label">Varsayımlar</p>
+  <h1>Benimsenen tutumlar, kayıt altında.</h1>
+  <p class="lede">Kütüphanenin bir tutum benimseyerek cevapladığı her açık soru, tutum
+  yanlışsa bunu ele verecek karşılaştırma belirtisiyle birlikte kaydedilir.</p>
+  <p>İlke şudur: bir varsayım ancak kanıtla çözüldüğünde kaldırılır. Gerçekten ilmî bir
+  belirsizlik ise sessizce karara bağlanmaz, <a href="/tr/residue">ayrışmalar</a> sayfasına
+  taşınır. Asıl ve güncel kayıt, depodaki
+  <a href="https://github.com/mwiederrecht/ghunna/blob/main/ASSUMPTIONS.md">ASSUMPTIONS.md</a>
+  dosyasıdır. Yük taşıyan maddeler:</p>
+</section>
+
+<section id="entries">
+  <h2>Yürürlükteki varsayımlar</h2>
+  <h3>A-001: tarik Şâtıbiyye’dir</h3>
+  <p>Medd-i muttasıl ve munfasıl dört hareke, Şâtıbiyye parametre kümesinin kalanı da buna
+  göre. Referans mushaf başka bir tarikin usulüne uysaydı bu, med uzunluklarında sistemli
+  farklar olarak ortaya çıkardı; böyle bir fark gözlenmedi.</p>
+  <h3>A-002: esas metin Tanzil Uthmani’nin güncel anlık görüntüsüdür</h3>
+  <p>Referans veri kümesinin indeksleri, bugünkünden biraz farklı olan 2017 tarihli bir
+  Tanzil anlık görüntüsüne sabitlenmiştir; ayet bazında açık bir indeks eşleme katmanı
+  ikisini birbirine bağlar. Bir eşleme hatası, indeksi kaymış sahte farklar olarak görünür;
+  bu da onu kural hatasından ayırır.</p>
+  <h3>A-004: paketin yayımlanması kullanıcı onayına bağlıdır</h3>
+  <p>npm’de yayımlamak için yazarın kimlik bilgileri ve incelemesi gerekir; kütüphane kendi
+  kendini yayımlamaz.</p>
+  <h3>A-006: sekte rivayet verisidir</h3>
+  <p>Hafs’ın dört sekte yeri nakledilmiş veri olarak taşınır ve <code>annotateVerse</code>
+  tarafından uygulanır; imladan türetilemezler ve türetiliyormuş gibi yapılmaz.</p>
+  <h3>Sessiz seçim yerine işaretlenen yerler</h3>
+  <p>Naklin iki geçerli yol kaydettiği yerlerde (hurûf-ı mukattaadaki aynın dört veya altı
+  hareke olması; فِرْقٍ kelimesinin rası, مِصْرَ üzerinde duruş ve benzeri ihtilaflı yerler)
+  işaret <code>confidence: "flagged"</code> ile üretilir ve iki yol da üst veride
+  belirtilir.</p>
+</section>
+
+<section id="resolved">
+  <h2>Çözülen maddeler</h2>
+  <p>Maddeler yalnızca kanıtla kapatılır ve kapanış kaydedilir. İki örnek: eski A-008
+  (sakin hemzeden önceki med için bir tutum), 2:72 ayetindeki harf modeli kusuru bulunup
+  düzeltilince gereksiz kaldı (<a href="/tr/residue#r-006">R-006</a>); besmele önekiyle
+  ilgili kapsam sorusu da, <a href="/tr/verification">yöntemde</a> anlatıldığı gibi, bir
+  kural farkı değil, karşılaştırma aracının bir sınıflandırması olarak kapatıldı.</p>
+</section>

@@ -1,0 +1,91 @@
+<!-- title: Mimari | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Mimari</p>
+  <h1>Motor nasıl kuruldu?</h1>
+  <p class="lede">Üç katmanda yaklaşık 2.100 satır TypeScript: bir harf modeli, bir kural
+  yorumlayıcısı ve atıflı, bildirimsel kural verisi. Çalışma zamanı bağımlılığı
+  yoktur.</p>
+</section>
+
+<section id="principles">
+  <h2>Tasarım ilkeleri</h2>
+  <ul>
+    <li><b>Yalnızca harflerden ve harekelerden türet.</b> Osmânî kodlamadaki basılı okunuş
+      ipuçlarını (küçük mim, med işareti, sonucu bildiren küçük harekesiz harfler) motor
+      hiç okumaz. Bunlar doğrulama için ayrılmıştır.</li>
+    <li><b>Kurallar veri, motor yorumlayıcı.</b> Her kuralın adları, atfı ve gerekçe
+      şablonları bildirimsel bir tabloda (<code>RULE_META</code>) durur; koşulları motor
+      uygular. Âlimlere yönelik belirtim (<code>docs/SPEC.md</code>) testlerle motorla
+      uyumlu tutulur.</li>
+    <li><b>Türetilemeyen şey veridir ve öyle etiketlenir.</b> Hafs’ın nakledilmiş dört
+      sekte yeri rivayet verisidir; basılı durak işaretleri mushaf verisidir; anlama dayalı
+      duruş tercihleri nakledilmiş görüştür. Hiçbiri imladan türetilemez, bu yüzden
+      kütüphane onları türetiyormuş gibi yapmaz, açıkça veri olarak taşır.</li>
+    <li><b>Hatayı gürültülü ver.</b> Bilinmeyen kod noktaları, sahipsiz işaretler ve boş
+      girdi hata fırlatır. Kaynakların iki geçerli okuyuş naklettiği yerde sessizce biri
+      seçilmez, işaret <code>confidence: "flagged"</code> ile üretilir.</li>
+    <li><b>Rivayet bir parametredir.</b> Şâtıbiyye tarikiyle Hafs, koda gömülü bir varsayım
+      değil, varsayılan parametre kümesidir. Mimari, usul (kural parametreleri) ile ferşi
+      (kelimeye özgü okuyuşlar) ayırır; böylece başka rivayetler parametre kümesi olarak
+      eklenebilir.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>1. katman: harf modeli</h2>
+  <p>Tokenizer bir ayetin metnini kelimelere ve harflere çevirir ve sonraki kuralların doğru
+  olup olamayacağını belirleyen kodlama sorularını çözer:</p>
+  <ul>
+    <li>hemze kürsüleri: elif, vav, ye, uzatma çizgisi veya küçük üst elif üzerine yazılan
+      hemze tek bir harftir, o da hemzedir; kürsü ayrı bir harf değildir;</li>
+    <li>küçük üst elif ve küçük sıla harfleri, önceki harfin med sesi olarak;</li>
+    <li>şedde, harfin ikizlenmesi olarak; kelime ve ayet sınırlarında idgamla oluşan
+      ikizlenme de dahil;</li>
+    <li>tenvin, kurallar bakımından sakin nun olarak, son harekenin üzerinde taşınır;</li>
+    <li>birleşen işaretlerin sırası tam Tanzil’in yazdığı gibi korunur; girdiye NFC
+      normalizasyonu uygulanmamasının sebebi budur.</li>
+  </ul>
+  <p>Doğrulama sırasında bulunan bir kusur bu katmandaydı (küçük üst elif üzerindeki hemze
+  med harfi olarak okunmuştu, <a href="/tr/residue#r-006">R-006</a>). Bu tür hatalar
+  kurallarda değil harf modelinde saklanır; bu yüzden harf modeli kendi testleri olan ayrı
+  bir katmandır.</p>
+</section>
+
+<section id="engine">
+  <h2>2. katman: yorumlayıcı</h2>
+  <p>Motor, tokenlara ayrılmış metni baştan sona gezer ve her kural ailesinin koşullarını
+  değerlendirir: kelime sınırlarını da aşan sakin nun ve sakin mim aileleri, belirlilik
+  takısının bitişme biçimleriyle lam kuralları, ranın bağlama göre değişen koşullarıyla
+  tefhim kuralları, bir med harfi için iki sebep yarıştığında “iki meddin kuvvetlisi” (akva’l-meddeyn)
+  önceliğiyle bütün med ailesi ve hurûf-ı mukattaa modeli. Bu modelde surelerin başındaki
+  harfler okundukları adlara açılır ve kurallar bu adlar arasında işler. Okuma bağlamı
+  (geçiş, duruş, belli bir kelimede duruş, yeniden başlama)
+  <a href="/tr/waqf">açık parametreler</a> olarak girer; iki mod birden istendiğinde moda
+  bağlı işaretler <code>appliesIn</code> etiketi taşır.</p>
+</section>
+
+<section id="data">
+  <h2>3. katman: kural verisi</h2>
+  <p><code>RULE_META</code> 41 kuralın her biri için şunları taşır: yerleşik Arapça ad,
+  Latin harfli yazılışı, İngilizce karşılığı, İngilizce ve Arapça gerekçe şablonları, beyit
+  numaralarıyla kaynak atfı ve vakfa bağlılık bayrağı. Atıfların hedefi
+  <code>docs/sources/</code> içindeki manzume metinleridir. Bu sitedeki
+  <a href="/tr/rules">kural kataloğu</a> bu tablodan üretilir ve bir test takımı belirtimin,
+  tablonun ve motorun birbirine uymasını zorunlu kılar.</p>
+</section>
+
+<section id="numbers">
+  <h2>Oranlar</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>bileşen</th><th>satır</th><th>görev</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>yorumlayıcı: bütün kural koşulları</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>kural tablosu: adlar, atıflar, gerekçeler</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>harf modeli</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>kod noktası tabloları; mahreç ve sıfatlarıyla harf profilleri</td></tr>
+    <tr><td>kalanı</td><td class="mono">~300</td><td>genel API, ayet arama, durak işaretleri, rivayet verisi</td></tr>
+    <tr><td>testler</td><td class="mono">692</td><td>117 test, belirtim ile motorun uyumu dahil</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Doğrulama düzeneği (karşılaştırma aracı, referans eşlemesi,
+  sapma raporları) kütüphanenin kendisinden büyüktür ve özel doğrulama çalışma alanında
+  durur; kütüphane yalnızca kullananın çalıştırdığını dağıtır.</p>
+</section>

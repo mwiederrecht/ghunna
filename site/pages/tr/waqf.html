@@ -1,0 +1,74 @@
+<!-- title: Vakıf modeli | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Vakıf modeli</p>
+  <h1>Durmak bir parametredir.</h1>
+  <p class="lede">Bazı kurallar yalnızca durunca (vakıfta) ortaya çıkar, bazıları da durunca
+  ortadan kalkar. Sabit bir işaret tablosu bu yüzden tek bir duruş davranışını varsayıp
+  içine gömmek zorundadır. Bu motor ise okuma bağlamını girdi olarak alır.</p>
+</section>
+
+<section id="why">
+  <h2>Neden önemli?</h2>
+  <p>Bir ayet sonunu düşünün. Okuyan geçerse son kelimenin son harekesi okunur ve metin
+  sonraki ayete akar: sınırda idgam oluşabilir, sonraki ayetin başındaki hemzeden önce
+  kelime sonunda duran med harfi munfasıl olur. Okuyan durursa son harf harekesini kaybeder
+  ve tam o konumda başka kurallar belirir: önceki med harfinde medd-i ârız, önceki lîn
+  harfinde medd-i lîn, sondaki kalkale harfinde büyük kalkale (kalkale-i kübrâ), iki üstünlü
+  tenvinin yerine geçen med (ivaz) ve düşen harekede nakledilmiş duruş seçenekleri olan
+  revm ile işmam. Tek metin, ikisi de doğru iki farklı işaretleme. Size sormadan tek cevap
+  döndüren her araç, sizin yerinize sessizce seçim yapmıştır.</p>
+</section>
+
+<section id="modes">
+  <h2>Modlar</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>seçenek</th><th>anlamı</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>varsayılan; metin arkasından gelene akar, sonunda durulmaz</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>metnin sonunda vakıf: duruş kuralları son kelimede devreye girer</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>iki çalıştırmanın birleşimi; yalnız bir moda ait işaretler <code>appliesIn: "wasl" | "waqf"</code> taşır</td></tr>
+    <tr><td class="mono">stopAt: n</td><td>n. kelimeden sonra dur, n+1. kelimeden devam et: n. kelimede duruş kuralları, sonraki kelimede yeniden başlama kuralları</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>metnin başını okumanın başı say: vasıl hemzesi türetilen başlangıç harekesiyle okunur, önceki ayetten idgamla taşınan ikizlenme düşer</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Durunca ne değişir?</h2>
+  <ul>
+    <li><b>Medd-i ârız</b>: üzerinde durulan kelimenin son harfinden önceki med harfi;
+      duruşta iki, dört veya altı hareke (bir, iki veya üç elif).</li>
+    <li><b>Medd-i lîn</b>: üstünden sonra gelen, duruş sükûnundan önceki sakin vav veya ye;
+      aynı üç uzunluk.</li>
+    <li><b>Büyük kalkale</b>: okunan bölümün sonundaki kalkale harfi.</li>
+    <li><b>Medd-i ivaz</b>: iki üstünlü tenvinin yerine iki harekelik elif.</li>
+    <li><b>Revm ve işmam</b>: düşen ötre veya esre için nakledilmiş icra seçenekleri;
+      zorunluluk olarak değil, seçenek olarak üretilir.</li>
+    <li><b>Açık te</b>: dişil tenin resimde açık yazıldığı yerde, durunca te sesi korunur;
+      motor bunu duruşta bildirir.</li>
+    <li>Ters yönde ise ayet sınırındaki idgam, sonraki ayete uzanan munfasıl ve benzeri
+      sınır aşan kurallar yalnızca geçerken vardır.</li>
+  </ul>
+  <p>Duruşta iki med sebebi yarışırsa (mesela ârız ile hâlihazırdaki muttasıl), iki meddin
+  kuvvetlisi önceliği uygulanır: güçlü olan sebep belirler.</p>
+</section>
+
+<section id="marks">
+  <h2>Basılı durak işaretleri</h2>
+  <p>Mushafın durak işaretleri okuyan için basılmış yol göstericilerdir: nerede durmak
+  gerekir, nerede tercih edilir, nerede serbesttir, nerede istenmez ve nerede nefes almadan
+  duraklama nakledilmiştir. İmladan türetilemezler ve kural sayılmazlar; kütüphane onları
+  ayet bazında, <code>getWaqfMarks</code> aracılığıyla veri olarak taşır:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>işaret</th><th>tür</th><th>anlamı</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>durmak gerekir</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>durmak tercih edilir (kılâ)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>durmak serbesttir (cim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>geçmek tercih edilir (sılâ)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>durmayın (lâ)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>ikisinden birinde durun, ikisinde birden değil</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>nefes almadan duraklama, nakledilmiş yerler</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>secde işareti</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Şâtıbiyye tarikiyle Hafs’ın nakledilmiş dört sekte yeri rivayet
+  verisidir (<code>HAFS_SAKT_SITES</code>); sekte, üzerinden geçecek bir idgamı engeller ve
+  <code>annotateVerse</code> bu yerleri kendiliğinden uygular.</p>
+</section>

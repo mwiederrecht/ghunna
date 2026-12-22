@@ -1,0 +1,81 @@
+<!-- title: ghunna, tecvid kütüphanesi | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Tecvid kuralları: tablodan değil, metinden türetilir.</h1>
+  <p class="lede">Klasik tecvid için bir türetme motoru. Harekeli Osmânî metin girer,
+  kural işaretleri çıkar: her aralık, kuralı doğuran harfleri, İngilizce ve Arapça bir
+  gerekçeyi ve kuralın alındığı manzum eserin ilgili beytine atfı taşır.</p>
+  <div class="facts">
+    <span><b>41</b> kural</span>
+    <span><b>2</b> klasik kaynak, beyit numarasıyla</span>
+    <span><b>%99,80</b> bağımsız veri kümeleriyle bütün metinde uyuşma</span>
+    <span><b>108</b> ayrışma noktası, her biri incelenmiş ve belgelenmiş</span>
+    <span><b>117</b> test</span>
+    <span><b>0</b> çalışma zamanı bağımlılığı</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Bir çağrı ne döndürür?</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Kapsam, Şâtıbiyye tarikiyle Âsım’ın Hafs rivayetidir. Kütüphane saf TypeScript ile
+  yazılmıştır, tarayıcıda ve Node’da aynı şekilde çalışır, ESM ve CJS olarak dağıtılır.</p>
+</section>
+
+<section id="derived">
+  <h2>Hazır tablodan okunmaz, türetilir</h2>
+  <p>Mevcut dijital tecvid kaynakları, bildiğimiz kadarıyla istisnasız, önceden
+  işaretlenmiş bir mushafın kodlanmış hâlidir: basılı sayfadan aktarılan, sabit bir renkli
+  aralık tablosu. Bu kütüphane tersini yapar. Kuralları, öğretimde kullanılan iki temel
+  manzum eserde, <a href="/tr/sources">Tuhfetü’l-Etfâl ve el-Mukaddimetü’l-Cezeriyye’de</a>
+  belirtildiği gibi uygular ve her işareti yalnızca metnin harflerinden ve harekelerinden
+  türetir.</p>
+  <p>Bu farkın kesin bir teknik karşılığı vardır. Osmânî kodlama, mushafta basılı okunuş
+  ipuçlarını da taşır: iklab yerlerindeki küçük mim, uzun medlerin üzerindeki med işareti.
+  Motor bunları hiç okumaz. Bunlar <a href="/tr/verification">doğrulama</a> için ayrılmıştır;
+  orada türetilen çıktı, mushaf geleneğinin bastığıyla karşılaştırılır. Bir türetme motoru
+  basılı gelenekle karşılaştırılarak sınanabilir; basılı geleneğin kopyası ise hiçbir şeyle
+  sınanamaz.</p>
+  <p>Bunun üç sonucu vardır. Birincisi, her işaret kendini açıklayabilir: çıktı yalnızca bir
+  renk sınıfı değil, gerekçeyi ve atfı da taşır. İkincisi, okuma bağlamı koda gömülü bir
+  varsayım olmaktan çıkar, parametre olur; bkz. <a href="/tr/waqf">vakıf modeli</a>.
+  Üçüncüsü, tefhim ve terkik ailesi gibi dijital veri kümelerinin hiç içermediği kural
+  aileleri de diğerleri gibi türetilebilir; bkz. <a href="/tr/rules">kural kataloğu</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>Basılı geleneğe göre doğrulandı</h2>
+  <p>Motorun 6.236 ayetin tamamı için ürettiği çıktı iki bağımsız veri kümesiyle,
+  tartışmalı her noktada da basılı Dârü’l-Ma‘rife tecvidli mushafının sayfa fotoğraflarıyla
+  karşılaştırılır. Eşleştirilen kategorilerde uyuşma, geçiş modunda %99,80, duruş modunda
+  %99,82’dir. Ayrışan 108 nokta ortalamanın içinde eritilmez: her biri sınıflandırılmış,
+  yayımlanmış tecvid literatüründe araştırılmış ve <a href="/tr/residue">ayrışmalar</a>
+  sayfasında belgelenmiştir. Kanıtlar her grupta veri kümelerini değil, yazılı kuralları
+  destekler; 108 noktanın 90’ı, referans veri kümesinin med sınıflandırıcısındaki tek ve
+  belirlenebilir bir kusura indirgenir.</p>
+  <p><a href="/tr/verification">Yöntem ve sonuçların tamamı.</a></p>
+</section>
+
+<section id="install">
+  <h2>Kurulum</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/tr/start">Başlarken →</a></p>
+</section>

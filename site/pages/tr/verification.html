@@ -1,0 +1,147 @@
+<!-- title: Doğrulama: yöntem ve sonuçlar | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Doğrulama</p>
+  <h1>Yöntem ve sonuçlar.</h1>
+  <p class="lede">Bir türetme motoru, hazır bir tablonun yanılamayacağı biçimlerde
+  yanılabilir. Bu sayfa motorun çıktısının tam olarak nasıl, neye göre ve hangi sonuçla
+  denetlendiğini anlatır.</p>
+</section>
+
+<section id="problem">
+  <h2>Doğrulama sorunu</h2>
+  <p>Kütüphane işaretlerini metnin harflerinden ve harekelerinden türetir. Her kullanıcının
+  sorması gereken soru, bu türetmelerin yerleşik tecvid işaretleme geleneğiyle, yani ilmî
+  denetim altında incelenip basılan renkli mushaflarla uyuşup uyuşmadığıdır. Bunu
+  cevaplamak için geleneğin neyi işaretlediğini gösteren bağımsız bir kayıt, iki kaydı
+  aralık aralık hizalamanın bir yolu ve ayrıştıkları yerler için disiplinli bir usul
+  gerekir.</p>
+  <p>Bütün çalışmayı tek bir ilke yönetir. Osmânî metin kodlaması basılı okunuş ipuçları
+  taşır: iklab yerlerine konan küçük mim, uzatılacak medlerin üzerine yazılan med işareti,
+  küçük harekesiz harfler. Motorun bunları okuması yasaktır. Bunlar sonucu bildiren
+  işaretlerdir; sonuç işaretlerini okuyan bir motor hiçbir şey türetmez, kopyalar. İpuçları
+  karşılaştırmanın test tarafına ayrılmıştır; orada, geleneğin sonucun ne olması
+  gerektiğine dair söylediğinin bir parçasıdırlar. Karşılaştırmayı iki yönde de anlamlı
+  kılan bu ayrımdır.</p>
+</section>
+
+<section id="materials">
+  <h2>Karşılaştırma malzemesi</h2>
+  <h3>1. veri kümesi: cpfair/quran-tajweed</h3>
+  <p>Makinece okunabilir birincil referans
+  <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0)
+  veri kümesidir: bütün Kur’an için tecvid aralıkları tablosu. Dârü’l-Ma‘rife renkli
+  tecvidli mushafından geldiğini belirtir. Sakin nun ve sakin mim ailelerini, gunneyi,
+  kalkaleyi, lam kurallarını, vasıl hemzesini, okunmayan harfleri ve bir med
+  sınıflandırmasını kapsar. Aralık indeksleri Tanzil metninin 2017 tarihli bir anlık
+  görüntüsüne sabitlenmiştir; kütüphanenin içinde taşıdığı güncel Tanzil metni biraz
+  farklıdır, bu yüzden ayet bazında açık bir indeks eşleme katmanı ikisini birbirine
+  bağlar. Kalan bir hizalama hatası sahte farklar olarak ortaya çıkardı; hiç
+  çıkmamaktadır.</p>
+  <h3>2. veri kümesi: Quran.com tecvidli metni</h3>
+  <p>İkinci veri kümesi Quran.com v4 tecvidli metnidir (satır içi işaretleme olarak KFGQPC
+  işaretleme usulü). Bazı yerlerde daha kabadır: muttasıl ve munfasıl med sınıflarını tek
+  bir zorunlu uzunluk sınıfında birleştirir, bu yüzden bazı tartışmalarda tarafsızdır;
+  bir şey söylediği yerde tanıklığı nokta nokta kaydedilir. Her ayrışma noktasında ona
+  başvurulmuştur ve tartışmalı ayetler özel doğrulama çalışma alanında saklanır.</p>
+  <h3>Son başvuru kaynağı: basılı sayfa</h3>
+  <p>Her iki veri kümesi de basılı mushaf usullerinden geldiğini söyler. Motorla veya
+  birbirleriyle ayrıştıkları yerde basılı Dârü’l-Ma‘rife tecvidli mushafının kendisine
+  bakılmıştır: mushafın taraması archive.org’dadır, tartışmalı yerler doğrudan sayfa
+  görüntülerinde incelenmiş ve kesitler doğrulama çalışma alanında arşivlenmiştir. Bu
+  önemlidir, çünkü bir veri kümesi de bir sayısallaştırmadır ve sayısallaştırma hataları
+  taşır; iki veri kümesinin de kodladığını söylediği şey basılı sayfadır.</p>
+  <h3>Literatür</h3>
+  <p>Bu üçünün üstünde yayımlanmış tecvid literatürü durur: iki kaynak manzume, şerhleri ve
+  yaygın modern başvuru eserleri (el-Mîzân fî Ahkâmi Tecvîdi’l-Kur’ân, Hidâyetü’l-Kârî,
+  Gâyetü’l-Mürîd, Şerhu Tayyibeti’n-Neşr ile fetva ve öğretim literatürü). Her ayrışma grubu
+  bu literatürde iki kez araştırılmıştır: 2026-07-11’de ve ondan bağımsız olarak yeniden
+  2026-07-12’de. Motor kitaplara uyar; bir veri kümesi ile kitaplar ayrışırsa kitaplar
+  esas alınır.</p>
+</section>
+
+<section id="procedure">
+  <h2>Usul</h2>
+  <p>Bir karşılaştırma aracı motoru 6.236 ayetin tamamında çalıştırır ve çıktısını referans
+  veri kümesiyle aralık aralık hizalar. Bunu iki okuma çerçevesinde yapar: geçiş modu ve
+  referansın kendi duruş varsayımları altında duruş modu. Araç herhangi bir şeyi ayrışma
+  saymadan önce, kurallarla ilgili bir tartışma olmayan sistemli kapsam farklarını
+  sınıflandırıp ayırır:</p>
+  <ul>
+    <li><b>Besmele öneki.</b> Referans veri kümesi sure başlarındaki besmele satırını
+      işaretlemez, motor işaretler. Bu aralıklar motorun lehine sayılmaz, karşılaştırmanın
+      dışında tutulur.</li>
+    <li><b>Ayet sınırında duruş varsayımları.</b> Yalnızca iki taraf ayet sınırında farklı
+      davranış varsaydığı için var olan aralıklar sınır etkisi olarak sınıflandırılır ve her
+      çerçeve içinde ayrı karşılaştırılır.</li>
+    <li><b>Yalın tabiî med kapsamı.</b> Referans, iki harekelik sıradan meddi yalnızca
+      sınırlı durumlarda işaretler (küçük üst elif, sıla); motor her tabiî meddi işaretler.
+      Bu türden kapsam farkları kural ayrışması değildir.</li>
+    <li><b>Hurûf-ı mukattaa kapsamı.</b> Sure başı harflerinin bulunduğu ayetlerde kurallar
+      yazılı harflere değil harf adlarına uygulanır; işaretleme usulleri orada yapısal
+      olarak ayrılır (bkz. <a href="/tr/residue">ayrışmalar</a> sayfasında R-007 grubu).</li>
+  </ul>
+  <p>Bu sınıflandırmadan sonra geriye gerçek ayrışma kalır: aynı varsayımlar altında, aynı
+  harfler üzerinde motorun ve referansın farklı kurallar öne sürdüğü yerler. Bunların her
+  biri sonra tek tek araştırılır.</p>
+</section>
+
+<section id="results">
+  <h2>Sonuçlar</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>geçiş modu</th><th>duruş modu</th></tr>
+    <tr><td>eşleştirilen kategorilerde uyuşma</td><td class="mono">%99,80</td><td class="mono">%99,82</td></tr>
+    <tr><td>ayrışma noktaları, bütün Kur’an</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>açıklanan ve belgelenen noktalar</td><td class="mono">108 / 108</td><td class="mono">108 / 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">108 nokta altı gruba ayrılır; tamamı
+  <a href="/tr/residue">ayrışmalar</a> sayfasında listelenmiştir. Bulgu açıkça şudur: altı
+  grubun hepsinde yayımlanmış literatür ve, bir şey söylediği yerde, basılı sayfa, veri
+  kümelerinin işaretini değil motorun türetmesini destekler. Hiçbir grup motorun veriye
+  uydurulmasını gerektirmedi. Erken görülen bir ayrışma (2:72) ise motorun kendi harf
+  modelindeki bir kusur çıktı ve böyle belgelendi.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Çoğunun kök nedeni</h2>
+  <p>108 noktanın doksanı referans veri kümesindeki tek bir kusura indirgenir. Bu kusur
+  tahmin değildir, veri kümesinin yayımlanmış kendi kaynağında görülür. cpfair,
+  sınıflandırıcısının öğrendiği karar ağaçlarını da dağıtır. Med ağaçları önce
+  <code>0_has_maddah</code>, yani basılı med işareti üzerinden dallanır, sonra muttasılı
+  munfasıldan hemzenin yazılış biçimiyle ayırır: elif kürsüsündeki hemze munfasıla, tek
+  başına yazılan veya vav, ye ya da çizgi üzerindeki hemze muttasıla gider.</p>
+  <p>Buradan iki sonuç çıkar. Birincisi, veri kümesi kuralları türetmez, basılı işaret
+  ipuçlarını çözer; kök dallanması kelimenin tam anlamıyla basılı sonuç işaretidir.
+  İkincisi, hemzenin kürsüsü ölçütü kuralın kendisi değildir. Kural, med harfi ile hemzenin
+  tek kelimeye mi iki kelimeye mi ait olduğuna bakar. هَٰٓؤُلَآءِ ve يَٰٓـَٔادَمُ yazılışlarında (bitişik
+  yazılan işaret ve nida edatları) kelime sınırı bir yönü, hemze kürsüsü öteki yönü
+  gösterir. Veri kümesi tam bu yerlerde bir yönde yanlış sınıflandırır; hemzesi elif
+  üzerinde olan تَبُوٓأَ, تَنُوٓأُ ve ٱلسُّوٓأَىٰ gibi tek kelimelerde ise ters yönde yanlış sınıflandırır.
+  Doğru çıktılarını üreten ölçüt, doksan hatanın hepsini de üretir. Hükmî munfasıl
+  kategorisiyle ilgili literatürle birlikte tam gerekçe
+  <a href="/tr/residue#r-003">R-003 ayrışma grubundadır</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Veri kümelerinin hiç taşımadığı mavi sınıf</h2>
+  <p>Basılı sayfaların incelenmesi, birkaç gruba birden yeni bir gözle baktıran bir bulgu
+  verdi. Dârü’l-Ma‘rife baskısı tefhim için bir renk sınıfı kullanır, mavi: tefhim
+  yerlerinde Allah lafzının lamı, istila harfleri ve بَسَطتَ kelimesi ile benzerlerinde kısmen
+  idgam edilen tının korunan ıtbakı. İki veri kümesi de bu sınıfı hiç taşımaz. Bu tek
+  eksiklik, veri kümelerindeki eksik lafzatullah işaretlerini, eksik nâkıs idgam yerlerini
+  ve ٱللَّهُمَّ kelimesine yapılan tutarsız muameleyi bir çırpıda açıklar. Motor ailenin tamamını
+  türetir; bildiğimiz kadarıyla bu kütüphane tefhim ve terkik kurallarının ilk dijital
+  uygulamasıdır ve baskının mavi sınıfıyla doğrudan, örnekleme yoluyla doğrulanmıştır.</p>
+</section>
+
+<section id="limits">
+  <h2>Bu doğrulama neyi gösterir, neyi göstermez?</h2>
+  <p>Şunu gösterir: bütün Kur’an boyunca, iki okuma çerçevesinde de, motorun türetmeleri ile
+  yerleşik işaretleme geleneği, ikisinin aynı soruya cevap verdiği her yerde örtüşür; 108
+  nokta bunun dışındadır ve o noktalarda motorun tutumu, yayımlanmış literatürün ve basılı
+  sayfanın desteklediği tutumdur. Karşılaştırma malzemesinin hiçbirinin değinmediği
+  sorularda doğruluğu göstermez ve telakkinin yerini tutmaz: okuyuşun ehil bir hocadan
+  ağızdan alınması, icra konusunda tek yetkili yol olmayı sürdürür. Kütüphane kuralları
+  belgeler; kimsenin okuyuşunu onaylamaz.</p>
+  <p>Açık kalan mühendislik ve ilim soruları, beklenen karşılaştırma belirtileriyle birlikte
+  <a href="/tr/assumptions">varsayımlar</a> sayfasında kayıtlıdır.</p>
+</section>
