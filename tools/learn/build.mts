@@ -128,14 +128,18 @@ function render(lang: Lang, doc: Doc): string {
       examples++;
       const k = `e${Object.keys(clips).length + 1}`, cl: Record<string, number[]> = {};
       for (const rec of RECITERS) { const c = clip(rec.id, r); if (c) { cl[rec.id] = c; publish(rec.id, r); } }
-      const mute = !Object.keys(cl).length; // no reciter's clip passed the listening check: the words stay, without a button
+      // no reciter's clip of these words passed the listening check: offer the whole ayah, heard the same way, and say so
+      const whole = !Object.keys(cl).length;
+      if (whole) { const v = parseRef(o.v!); for (const rec of RECITERS) { const c = clip(rec.id, v); if (c) { cl[rec.id] = c; publish(rec.id, v); } } }
+      const mute = !Object.keys(cl).length; // nor the ayah: the words stay, without a button
+      if (whole && !mute) wholes.add(`${o.v} ${o.w ?? ""}`.trim());
       if (mute) silent.add(`${o.v} ${o.w ?? ""}`.trim()); else { clips[k] = [r.s, cl]; scripts.add("player"); }
       const full = r.w1 === 1 && r.w2 === parseRef(o.v!).w2;
       if (mute) return "mini" in o ? `<figure class="ex mini"><span></span><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} <a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption></figure>`
         : `<figure class="ex"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${P.translit ? `<p class="tr" lang="${SCR}">${roman(translit(r, stop))}</p>` : ""}<figcaption>${inner.trim()}</figcaption><div class="ctl"><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div></figure>`;
-      if ("mini" in o) return `<figure class="ex mini" data-ex="${k}"><button class="play" type="button" data-act="play" aria-label="${T.play}"><span class="ic" aria-hidden="true"></span></button><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} <a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption><p class="msg" role="status"></p></figure>`;
+      if ("mini" in o) return `<figure class="ex mini" data-ex="${k}"><button class="play" type="button" data-act="play" aria-label="${whole ? T.ayah : T.play}"><span class="ic" aria-hidden="true"></span></button><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} ${whole ? `<small>(${T.ayah})</small> ` : ""}<a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption><p class="msg" role="status"></p></figure>`;
       return `<figure class="ex" data-ex="${k}"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${P.translit ? `<p class="tr" lang="${SCR}">${roman(translit(r, stop))}</p>` : ""}<figcaption>${inner.trim()}</figcaption>
-<div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button><button type="button" data-act="loop" aria-pressed="false">${T.loop}</button>${full ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${reciter(RECITERS[0]!)}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
+<div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${whole ? T.ayah : T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button><button type="button" data-act="loop" aria-pressed="false">${T.loop}</button>${full || whole ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${reciter(RECITERS[0]!)}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
     } catch (e) { return err(e) as never; }
   });
   // another recitation: its own printed text (drawn from the King Fahd Complex file and font) and its own recording
@@ -241,7 +245,7 @@ ${data}${[...scripts].map((s) => { if (!js[s]) throw new Error(`${where}: no scr
 }
 const cards: any[] = [];
 const OG: Record<string, string> = { home: "نّ مّ", izhar: "ء ه ع ح غ خ", idgham: "ي ن م و ل ر", iqlab: "ب", ikhfa: "ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ", qalqalah: "ق ط ب ج د", "heavy-light": "خ ص ض غ ط ق ظ", madd: "ا و ي" };
-const silent = new Set<string>();
+const silent = new Set<string>(), wholes = new Set<string>();
 const missing = new Set<string>(), todo = new Set<string>();
 const urls: Array<{ u: string; alt?: Array<[string, string]> }> = [];
 let n = 0;
@@ -267,6 +271,7 @@ writeFileSync(join(OUT, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  R
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(({ u, alt }) => `<url><loc>${u}</loc>${(alt ?? []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${n} learning pages, ${examples} checked examples, ${saveClips()} clips${PREVIEW ? ", preview (noindex)" : ""}`);
+if (wholes.size) console.log(`examples that play the whole ayah (${wholes.size}): ${[...wholes].join(", ")}`);
 if (silent.size) console.log(`examples shown without a recording (${silent.size}): ${[...silent].join(", ")}`);
 const open = unchecked();
 if (open) { console.log(`clips not yet checked by listening: ${open} (run tools/learn/check-clips.py)`); if (process.argv.includes("--strict") || process.argv.includes("--deploy")) process.exit(1); }
