@@ -7,6 +7,9 @@ Sources, all in Russian and written for learners:
 - **U**: umma.ru, tajweed lessons 4 to 18 (Moscow). https://umma.ru/tadzhvid
 - **A**: azan.kz, course of 23 tajweed lessons by Azamat Abu Bayazid (Almaty, Kazakhstan). https://azan.kz/durus/view/urok-1-vvedenie-3096
 - **G**: islam.global, "Основные правила таджвида". https://islam.global/obshchestvo/obrazovanie/osnovnye-pravila-tadzhvida/
+- **UA**: umma.ru, lessons on the alphabet (each letter compared with Russian sounds), 2017. https://umma.ru/tadzhvid/fonetika
+- **W**: Russian Wikipedia, «Таджвид». https://ru.wikipedia.org/wiki/Таджвид
+- **L**: M. Азар, Arabic self-teacher (АСТ), opening pages, table of the alphabet. https://litres.ru/get_pdf_trial/67742234.pdf
 - **M**: im-galiya.ru, teaching programme of the subject "Правила чтения Корана (Таджвид)". https://im-galiya.ru/ (file ОПД.02.01)
 
 | Here | People also type | Source and quotation |
@@ -35,6 +38,22 @@ Sources, all in Russian and written for learners:
 | шадда | ташдид | A lesson 7: ««мим» и «нун» с шаддой, то есть удвоенные» |
 | һ in the reading line for ه | х, h | M writes «Правило буквы «һа»» |
 
+## Hard and soft
+
+Lessons in Russian call the two groups «твёрдые» and «мягкие» буквы: A lesson 17, U «Твердые и мягкие буквы»
+(https://umma.ru/urok-1-tverdye-i-myagkie-bukvy), G («твёрдый "каф"», «мягкий "кяф"») and W («Твёрдые буквы», «Мягкие буквы»).
+The pages keep that pair, because it is what people learn and search for. But in Russian grammar «мягкий согласный» means a
+palatalised one (ть, нь, рь), and the light letters are not that. UA compares ت with Russian [т], د with [д], and says ر is
+«схожий с твердым русским согласным [р]». So each page that teaches the pair says that «мягкая» here means «тонкая», which is also
+what the Arabic word tarqiq means, and that т does not turn into «ть», н into «нь» or р into «рь». Where a page tells the reader
+how to say one light letter, it says «тонко».
+
+- Light lam is the exception. UA: «Арабский [л] ближе всего стоит к русскому мягкому [ль]», with the tip of the tongue nearer the
+  teeth (https://umma.ru/lyam-mim-nun). The reading line writes ля, ли, лю, ль, as UA does, and the heavy lam of Allah's name is лаа.
+- Madd lin: W calls it «мягкий». The pages say «мадд лин» and «буква лин», so that nobody mixes it with the light letters.
+- Madd wajib is «необходимый» and madd lazim is «обязательный», so that the two do not share one word.
+- Silah is «мадд сыля», never «сила», which is the Russian word for strength.
+
 ## Counting length
 
 Lessons in Russian use three words for one thing: «харакат» (A), «счёт» (U) and «разряд» (G). All give a natural madd and a
@@ -51,5 +70,16 @@ held ghunna the value two. The pages say «харакат» and explain it once 
 
 ## Reading line
 
-The romanised line is shown in Cyrillic. Long vowels are doubled (G writes «бимаа»). ق is «къ» and غ is «гъ», as in the
-alphabets of the North Caucasus; ه is «һ», as in Tatar, Bashkir and Kazakh. ‘ is ع and ’ is ء.
+The romanised line is shown in Cyrillic, and no two Arabic consonants share a sign, because the lessons compare them. Long vowels are
+doubled (G writes «бимаа»).
+
+| Arabic | Sign | Why |
+|---|---|---|
+| ص ض ط ظ | съ дъ тъ зъ | «ъ» marks a heavy letter, like «къ» and «гъ». UA puts a dot under the letter; the site's font has no such dot |
+| ق غ | къ гъ | as in alphabets of the North Caucasus |
+| ث ذ | ҫ ҙ | the Bashkir letters for the same two sounds. UA underlines с and з |
+| ح خ ه | ҳ х һ | ҳ is a letter of the Tajik and Uzbek Cyrillic alphabets; һ is used in Tatar, Bashkir and Kazakh |
+| ع ء | ‘ ’ | |
+
+After the seven heavy letters «и» is written «ы». U says that next to them [и] comes near the Russian [ы], and UA writes the
+syllables of ص ط ظ ق that way. The signs are explained on the pages about heavy letters and makharij.

@@ -2,7 +2,7 @@
  "name": "Русский",
  "dir": "ltr",
  "locale": "ru_RU",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "Каталог правил",
   "Every rule, with its line.": "Каждое правило со своей строкой.",
