@@ -17,6 +17,11 @@ Every source below was opened and read on 22 December 2026 unless a line says ot
 - **T3** tafsiralquran.id, shifatul huruf: https://tafsiralquran.id/pengertian-dan-macam-macam-shifatul-huruf-dalam-ilmu-tajwid/
 - **T4** tafsiralquran.id, tafkhim and tarqiq: https://tafsiralquran.id/hukum-bacaan-tarqiq-dan-tafkhim-dalam-ilmu-tajwid/
 
+Opened for the second check (22 December 2026), beside K1, K2, K3, U, R1, R2, T1 and D:
+
+- **T5** tafsiralquran.id, seven gharib readings in Hafs: https://tafsiralquran.id/bacaan-gharib-dalam-al-quran-menurut-riwayat-imam-hafs/
+- **KP** kumparan, sifat of the letters: https://kumparan.com/berita-hari-ini/ragam-sifat-huruf-hijaiyah-dalam-ilmu-tajwid-dan-cara-pengucapannya-1znp3rColsy
+
 ## Terms
 
 | Term used here | Other spellings and names | Source and short quotation |
@@ -49,7 +54,8 @@ Every source below was opened and read on 22 December 2026 unless a line says ot
 | waqaf, washal, tanda waqaf | wakaf, waqof, wasal | K2 "tanda waqaf"; K1 |
 | waqaf lazim, jaiz, mu'anaqah | | K1 p. 9; K2 pp. 21-23 |
 | saktah | sakt | K2 p. 26 "berhenti membaca selama 2 (dua) harakat tanpa bernafas" |
-| imalah, isymam, tashil | | K2 pp. 25-27 |
+| imalah, isymam, tashil | | K2 pp. 25-27; T5 "sedikit membunyikan fathah ke arah kasrah ... Sehingga bunyinya menjadi e" (only Hud 41 in Hafs) |
+| bacaan gharib | garib | T5; K2 |
 | hamzah washal, hamzah qatha' | hamzah wasal | K2 pp. 32-35 |
 | riwayat Hafs dari 'Ashim, jalur Asy-Syathibiyyah | Hafs 'an 'Ashim | K1 p. 2 "riwayat Hafs dari 'Asim melalui jalur (tariq) Syatibiyyah" |
 | Mushaf Standar Indonesia | MSI, mushaf Kemenag | K2 |
@@ -60,12 +66,17 @@ Every source below was opened and read on 22 December 2026 unless a line says ot
 Indonesian teaching counts in *harakat*, as the English pages count in counts, so numbers carry over unchanged.
 Some teachers and books also count in *alif*: one alif is two harakat (K1 p. 8 "6 harakat/3 Alif"; U; R1 "2 harakat atau 1 alif").
 
+*Harakat* has two meanings: a vowel sign, and a count. Both are normal Indonesian. The how-long page says so, and
+where a sentence could be read either way it says *hitungan* (count) or names the signs (fathah, kasrah, dhammah).
+
 ## Where local books and signs differ from these pages
 
 - Lengths before a hamzah: K1 p. 8 gives five harakat for mad wajib muttasil and two or five for mad jaiz munfasil.
   The pages follow four or five for both, by way of al-Shatibiyyah. R2 also gives four or five.
+  K2 p. 33 explains the two: al-Shatibiyyah reads mad jaiz with four harakat, Tayyibat al-Nashr with two.
 - Signs: in the Mushaf Standar Indonesia the sukun is written on every silent noon, also where it is hidden or merged, and tanwin
   has one shape for every rule (K2 p. 33). The Madinah mushaf shows the rule in the sign. The pages say which mushaf they mean.
+  The Bahriah ("pojok") edition also leaves out the tasydid of idgham (K2 p. 11).
 - Stop signs: K2 pp. 21-23 lists the six signs of the Mushaf Standar Indonesia, among them a "do not stop" sign.
 
 ## Romanised line

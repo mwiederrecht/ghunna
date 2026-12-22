@@ -120,7 +120,7 @@
   "ra-tarqiq": ["Ra tipis (tarqiq)", "Ra ini tipis karena ada kasrah, atau karena ada ya sebelumnya ketika Anda berhenti."],
   "ra-takrir": ["Ra bertasydid", "Jangan digetarkan berkali-kali: cukup satu sentuhan lidah yang mantap."],
   "bayan-dad-zha": ["Dhad bertemu zha", "Dua huruf yang berdekatan bertemu: baca masing-masing dengan jelas."],
-  "rawm": ["Raum (pilihan saat berhenti)", "Ketika berhenti, Anda boleh memperdengarkan sedikit saja dari harakat terakhir."],
+  "rawm": ["Raum (pilihan saat berhenti)", "Ketika berhenti, Anda boleh membunyikan harakat terakhir dengan sangat lirih."],
   "ishmam": ["Isymam (pilihan saat berhenti)", "Ketika berhenti pada dhammah, Anda boleh memoncongkan bibir tanpa suara."],
   "waqf-ta-maftuha": ["Berhenti dengan bunyi t", "Akhir kata ini ditulis dengan ta terbuka, jadi ketika berhenti bunyi t tetap dibaca."],
   "idgham-mithlayn": ["Idgham mutamatsilain", "Dua huruf yang sama, yang pertama mati, jadi keduanya menjadi satu huruf bertasydid."],
@@ -145,7 +145,7 @@
  },
  "reciters": {},
  "name": "Bahasa Indonesia",
- "checked": false,
+ "checked": true,
  "count": { "other": "{n} harakat" },
  "ui": {
   "play": "Putar",
