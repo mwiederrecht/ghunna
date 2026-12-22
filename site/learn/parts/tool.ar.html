@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>السورة <select name="surah"></select></label><label>الآية <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> أقف على آخر الآية</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">استمع إلى الآية</span></button><button type="button" data-prev>الآية السابقة</button><button type="button" data-next>الآية التالية</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>أحكام هذه الآية</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"تعذر التحميل. تحقق من الاتصال وأعد المحاولة.","word":"أحكام كلمة","all":"أحكام هذه الآية كلها. اضغط كلمة لترى أحكامها وحدها.","none":"لا حكم خاص هنا، فانطق الحروف كما كُتبت.","learn":"تعلّم هذا الحكم","src":"المصدر:","tuhfah":"تحفة الأطفال، البيت","jazariyyah":"المقدمة الجزرية، البيت","next":"الحرف التالي"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script>
+</section>

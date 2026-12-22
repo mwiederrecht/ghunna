@@ -1,0 +1,60 @@
+/** The site map: order, addresses and short names. One page per real question. */
+export type Lang = "en" | "ar";
+export interface Page { id: string; slug: string; group: string; en: string; ar: string; next?: string[] }
+export const GROUPS: Record<string, { en: string; ar: string; hub: string }> = {
+  ghunnah: { en: "Ghunnah", ar: "الغنة", hub: "" },
+  rules: { en: "The rules", ar: "الأحكام", hub: "tajweed-rules" },
+  recitations: { en: "Recitations", ar: "القراءات", hub: "qiraat" },
+  practice: { en: "Practice", ar: "التدريب", hub: "practice" },
+  about: { en: "About", ar: "عن الموقع", hub: "about" },
+};
+export const PAGES: Page[] = [
+  { id: "home", slug: "", group: "ghunnah", en: "What ghunnah is", ar: "ما الغنة" },
+  { id: "how-long", slug: "how-long-is-ghunnah", group: "ghunnah", en: "How long to hold it", ar: "مقدار الغنة" },
+  { id: "heavy-light-ghunnah", slug: "heavy-and-light-ghunnah", group: "ghunnah", en: "Heavy and light ghunnah", ar: "تفخيم الغنة وترقيقها" },
+  { id: "rules", slug: "tajweed-rules", group: "rules", en: "All the rules", ar: "أحكام التجويد" },
+  { id: "noon-sakinah", slug: "noon-sakinah-and-tanween", group: "rules", en: "Noon sakinah and tanween", ar: "النون الساكنة والتنوين" },
+  { id: "izhar", slug: "izhar", group: "rules", en: "Izhar", ar: "الإظهار" },
+  { id: "idgham", slug: "idgham", group: "rules", en: "Idgham", ar: "الإدغام" },
+  { id: "iqlab", slug: "iqlab", group: "rules", en: "Iqlab", ar: "الإقلاب" },
+  { id: "ikhfa", slug: "ikhfa", group: "rules", en: "Ikhfa", ar: "الإخفاء" },
+  { id: "meem-sakinah", slug: "meem-sakinah", group: "rules", en: "Meem sakinah", ar: "الميم الساكنة" },
+  { id: "qalqalah", slug: "qalqalah", group: "rules", en: "Qalqalah", ar: "القلقلة" },
+  { id: "madd", slug: "madd", group: "rules", en: "Madd (long vowels)", ar: "المدود" },
+  { id: "madd-hamzah", slug: "madd-before-hamzah", group: "rules", en: "Madd with hamzah", ar: "المد بسبب الهمز" },
+  { id: "madd-sukoon", slug: "madd-before-sukoon", group: "rules", en: "Madd with sukoon", ar: "المد بسبب السكون" },
+  { id: "heavy-light", slug: "heavy-and-light-letters", group: "rules", en: "Heavy and light letters", ar: "التفخيم والترقيق" },
+  { id: "ra", slug: "rules-of-ra", group: "rules", en: "Rules of ra", ar: "أحكام الراء" },
+  { id: "lam", slug: "lam-rules", group: "rules", en: "Rules of lam", ar: "أحكام اللام" },
+  { id: "makharij", slug: "makharij", group: "rules", en: "Where letters come from", ar: "مخارج الحروف" },
+  { id: "sifat", slug: "sifat", group: "rules", en: "Qualities of letters", ar: "صفات الحروف" },
+  { id: "idgham-kinds", slug: "kinds-of-idgham", group: "rules", en: "Other kinds of idgham", ar: "أنواع الإدغام" },
+  { id: "waqf", slug: "stopping-and-starting", group: "rules", en: "Stopping and stop signs", ar: "الوقف والابتداء" },
+  { id: "hamzat-wasl", slug: "hamzat-al-wasl", group: "rules", en: "Hamzat al-wasl", ar: "همزة الوصل" },
+  { id: "special-words", slug: "special-words-in-hafs", group: "rules", en: "Special words and sakt", ar: "كلمات خاصة عند حفص" },
+  { id: "basmalah", slug: "basmalah-between-surahs", group: "rules", en: "Basmalah between surahs", ar: "البسملة بين السورتين" },
+  { id: "qiraat", slug: "qiraat", group: "recitations", en: "The ten recitations", ar: "القراءات العشر" },
+  { id: "prophet", slug: "what-did-the-prophet-recite", group: "recitations", en: "What did the Prophet ﷺ recite?", ar: "كيف قرأ النبي ﷺ" },
+  { id: "ahruf", slug: "seven-ahruf", group: "recitations", en: "The seven ahruf", ar: "الأحرف السبعة" },
+  { id: "hafs-warsh", slug: "hafs-and-warsh", group: "recitations", en: "Hafs and Warsh", ar: "حفص وورش" },
+  { id: "qiraat-tajweed", slug: "tajweed-in-other-recitations", group: "recitations", en: "How the tajweed differs", ar: "اختلاف التجويد بين القراءات" },
+  { id: "scripts", slug: "why-some-mushafs-look-different", group: "recitations", en: "Why some mushafs look different", ar: "لماذا تختلف المصاحف" },
+  { id: "tool", slug: "what-tajweed-rule-is-this", group: "practice", en: "What rule is this?", ar: "ما هذا الحكم؟" },
+  { id: "practice", slug: "practice", group: "practice", en: "Listen and choose", ar: "استمع واختر" },
+  { id: "charts", slug: "tajweed-charts", group: "practice", en: "Charts to print", ar: "لوحات للطباعة" },
+  { id: "teachers", slug: "for-teachers", group: "practice", en: "For teachers", ar: "للمعلمين" },
+  { id: "about", slug: "about", group: "about", en: "About this site", ar: "عن الموقع" },
+  { id: "privacy", slug: "privacy", group: "about", en: "Privacy", ar: "الخصوصية" },
+];
+export const href = (lang: Lang, slug: string) => (lang === "en" ? "/" + slug : slug ? "/ar/" + slug : "/ar/");
+/** Which page teaches each engine rule. */
+export const RULE_PAGE: Record<string, string> = {
+  "izhar-halqi": "izhar", "izhar-mutlaq": "izhar", "idgham-bighunnah": "idgham", "idgham-bila-ghunnah": "idgham", iqlab: "iqlab",
+  "ikhfa-haqiqi": "ikhfa", "ghunnah-mushaddadah": "home", "ikhfa-shafawi": "meem-sakinah", "idgham-shafawi": "meem-sakinah", "izhar-shafawi": "meem-sakinah",
+  "lam-qamariyyah": "lam", "lam-shamsiyyah": "lam", "lam-jalalah-tafkhim": "lam", "lam-jalalah-tarqiq": "lam",
+  "tafkhim-istila": "heavy-light", "ra-tafkhim": "ra", "ra-tarqiq": "ra", "ra-takrir": "ra", "bayan-dad-zha": "makharij",
+  rawm: "waqf", ishmam: "waqf", "waqf-ta-maftuha": "waqf", "idgham-mithlayn": "idgham-kinds", "idgham-mutajanisayn": "idgham-kinds", "idgham-mutaqaribayn": "idgham-kinds",
+  "qalqalah-sughra": "qalqalah", "qalqalah-kubra": "qalqalah", "madd-tabii": "madd", "madd-badal": "madd-hamzah", "madd-muttasil": "madd-hamzah", "madd-munfasil": "madd-hamzah",
+  "madd-arid-lissukun": "madd-sukoon", "madd-lin": "madd-sukoon", "madd-lazim-kalimi-muthaqqal": "madd-sukoon", "madd-lazim-kalimi-mukhaffaf": "madd-sukoon",
+  "madd-lazim-harfi-muthaqqal": "madd-sukoon", "madd-lazim-harfi-mukhaffaf": "madd-sukoon", "madd-iwad": "madd", "hamzat-wasl": "hamzat-wasl", silent: "special-words", sakt: "special-words",
+};

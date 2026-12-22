@@ -2,7 +2,9 @@
  * Assemble the documentation site: bilingual (English at /, Arabic at /ar/),
  * fully static and crawlable, one shared shell.
  *
- *   npx tsx tools/build-site.mts     -> site/public/**.html + sitemap + robots
+ * Since the learning site took the home page, these pages live under
+ * /developers/ and /ar/developers/. tools/learn/build.mts calls buildDevelopers();
+ * the old addresses redirect there.
  *
  * Hand-written bodies live in site/pages/<lang>/<id>.html and begin with:
  *   <!-- title: Getting started -->
@@ -18,9 +20,7 @@ import { RULE_META } from "../src/rules/meta.js";
 import type { RuleId } from "../src/annotation.js";
 
 const SITE = "https://ghunna.com";
-const OUT = "site/public";
 const PAGES = "site/pages";
-mkdirSync(OUT, { recursive: true });
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 type Lang = "en" | "ar";
@@ -267,7 +267,7 @@ function apiBody(lang: Lang): string {
 // href helper: English routes at /, Arabic at /ar
 function relHref(lang: Lang, id: string): string {
   const r = ROUTE[id];
-  return lang === "en" ? r : (r === "/" ? "/ar/" : "/ar" + r);
+  return (lang === "en" ? "" : "/ar") + "/developers" + r;
 }
 
 // ---- the shell ----
@@ -275,14 +275,13 @@ const css = readFileSync("site/assets/site.css", "utf8");
 
 function rail(lang: Lang, current: string): string {
   const L = LANG[lang];
-  const otherHref = current === "index"
-    ? (lang === "en" ? "/ar/" : "/")
-    : relHref(lang === "en" ? "ar" : "en", current);
+  const otherHref = relHref(lang === "en" ? "ar" : "en", current);
   return `
 <aside class="rail">
-  <a class="wordmark" href="${lang === "en" ? "/" : "/ar/"}">ghunna<span class="dot" aria-hidden="true"></span></a>
+  <a class="wordmark" href="${relHref(lang, "index")}">ghunna<span class="dot" aria-hidden="true"></span></a>
   <div class="tag">${L.tag}</div>
   <a class="langswitch" href="${otherHref}" hreflang="${lang === "en" ? "ar" : "en"}">${L.switchLabel}</a>
+  <a class="nav" href="${lang === "en" ? "/" : "/ar/"}">${T(lang, "Learn tajweed", "تعلّم التجويد")}</a>
   <nav>
   ${NAV.map((g) => `<h5>${g.group[lang]}</h5>
   ${g.items.map((it) =>
@@ -297,11 +296,11 @@ function rail(lang: Lang, current: string): string {
 </aside>`;
 }
 
-function shell(lang: Lang, id: string, titleText: string, body: string): string {
+// No analytics snippet: Cloudflare adds its own cookieless Web Analytics to ghunna.com at the edge.
+function shell(lang: Lang, id: string, titleText: string, body: string, preview: boolean): string {
   const L = LANG[lang];
-  const route = ROUTE[id] ?? "/";
-  const canonEn = SITE + route;
-  const canonAr = SITE + (route === "/" ? "/ar/" : "/ar" + route);
+  const canonEn = SITE + relHref("en", id);
+  const canonAr = SITE + relHref("ar", id);
   const canonical = lang === "en" ? canonEn : canonAr;
   const desc = DESC[lang][id] ?? DESC[lang].index;
   const title = `${titleText} · ${L.nameFoot}`;
@@ -312,7 +311,7 @@ function shell(lang: Lang, id: string, titleText: string, body: string): string 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}">
+${preview ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${canonEn}">
 <link rel="alternate" hreflang="ar" href="${canonAr}">
 <link rel="alternate" hreflang="x-default" href="${canonEn}">
@@ -325,7 +324,6 @@ function shell(lang: Lang, id: string, titleText: string, body: string): string 
 <meta property="og:locale:alternate" content="${lang === "en" ? "ar_AR" : "en_US"}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%2314684f'/></svg>">
-<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a2215009a934488a8ab4777be9c67ca5"}'></script>
 <style>${css}</style>
 </head>
 <body>
@@ -342,38 +340,27 @@ ${body}
 }
 
 // ============ build ============
-let n = 0;
-const routesBuilt: Array<{ route: string; lang: Lang }> = [];
-for (const lang of ["en", "ar"] as Lang[]) {
-  const dir = join(PAGES, lang);
-  // write the generated pages into the language dir
-  writeFileSync(join(dir, "rules.html"), `<!-- title: ${TITLE[lang].rules} -->\n` + rulesBody(lang));
-  writeFileSync(join(dir, "sources.html"), `<!-- title: ${TITLE[lang].sources} -->\n` + sourcesBody(lang));
-  writeFileSync(join(dir, "api.html"), `<!-- title: ${TITLE[lang].api} -->\n` + apiBody(lang));
-
-  for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) {
-    const id = basename(f, ".html");
-    const src = readFileSync(join(dir, f), "utf8");
-    const head = src.match(/<!--\s*title:\s*([^|]+?)\s*(?:\|.*?)?-->/);
-    const titleText = head ? head[1] : (TITLE[lang][id] ?? id);
-    const body = head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim();
-    const outPath = lang === "en"
-      ? join(OUT, id + ".html")
-      : join(OUT, "ar", id === "index" ? "index.html" : id + ".html");
-    mkdirSync(dirname(outPath), { recursive: true });
-    writeFileSync(outPath, shell(lang, id, titleText, body));
-    routesBuilt.push({ route: relHref(lang, id), lang });
-    n++;
+const OLD_LINK = /href="(\/ar)?\/(start|api|architecture|rules|waqf|sources|verification|residue|assumptions)(#[\w-]*)?"/g;
+export function buildDevelopers(OUT: string, preview: boolean): string[] {
+  const routes: string[] = [];
+  for (const lang of ["en", "ar"] as Lang[]) {
+    const dir = join(PAGES, lang);
+    // write the generated pages into the language dir
+    writeFileSync(join(dir, "rules.html"), `<!-- title: ${TITLE[lang].rules} -->\n` + rulesBody(lang));
+    writeFileSync(join(dir, "sources.html"), `<!-- title: ${TITLE[lang].sources} -->\n` + sourcesBody(lang));
+    writeFileSync(join(dir, "api.html"), `<!-- title: ${TITLE[lang].api} -->\n` + apiBody(lang));
+    for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) {
+      const id = basename(f, ".html");
+      const src = readFileSync(join(dir, f), "utf8");
+      const head = src.match(/<!--\s*title:\s*([^|]+?)\s*(?:\|.*?)?-->/);
+      const titleText = head ? head[1]! : (TITLE[lang][id] ?? id);
+      const body = (head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim())
+        .replace(OLD_LINK, (_, ar, p, h) => `href="${ar ?? ""}/developers/${p}${h ?? ""}"`);
+      const outPath = join(OUT, lang === "ar" ? "ar" : "", "developers", id + ".html");
+      mkdirSync(dirname(outPath), { recursive: true });
+      writeFileSync(outPath, shell(lang, id, titleText, body, preview));
+      routes.push(relHref(lang, id));
+    }
   }
+  return routes;
 }
-
-// ---- sitemap.xml + robots.txt ----
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routesBuilt.map(({ route }) => `  <url><loc>${SITE}${route}</loc></url>`).join("\n")}
-</urlset>
-`;
-writeFileSync(join(OUT, "sitemap.xml"), sitemap);
-writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-
-console.log(`${n} pages built into ${OUT} (en + ar); sitemap.xml + robots.txt written`);
