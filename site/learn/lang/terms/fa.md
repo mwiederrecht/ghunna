@@ -1,0 +1,33 @@
+# Persian (fa): the words these pages use
+
+Each row gives the word the pages use and a Persian page, opened on 22 December 2026, where that word is used.
+
+| Meaning | Word on the site | Source |
+|---|---|---|
+| ghunna | غنه | [fa.wikifeqh.ir, حروف غنه](https://fa.wikifeqh.ir/حروف_غنه) |
+| rules of noon sakinah and tanween | احکام نون ساکن و تنوین | [course topic list on Cafe Bazaar](https://cafebazaar.ir/app/com.amozeshravankhoniqquranna2) |
+| rules of meem sakinah | احکام میم ساکن | the same list |
+| ikhfa | اخفاء | [ensani.ir, a manual of recitation and tajweed](https://www.ensani.ir/fa/article/76570) |
+| izhar, idgham, iqlab | اظهار، ادغام، اقلاب | [fa.wikifeqh.ir, احکام حروف](https://fa.wikifeqh.ir/احکام_حروف) |
+| a count | حرکت | [fa.wikifeqh.ir, مقادیر مد](https://fa.wikifeqh.ir/مقادیر_مد) |
+| joined madd | مد متصل (also مد واجب) | [fa.wikifeqh.ir, مد متصل](https://fa.wikifeqh.ir/مد_متصل) |
+| separated madd | مد منفصل | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید) |
+| madd at a stop | مد عارض (that page has مد عارضی) | the same page |
+| necessary madd | مد لازم | [fa.wikifeqh.ir, مد لازم](https://fa.wikifeqh.ir/مد_لازم) |
+| soft madd | مد لین | the course topic list above |
+| heavy, light | تفخیم (درشت)، ترقیق (نازک) | [fa.wikifeqh.ir, تجوید قرآنی](https://fa.wikifeqh.ir/تجوید_قرآنی) |
+| qalqalah, lighter and stronger | قلقلهٔ صغری، قلقلهٔ کبری | [fa.wikishia.net, قلقله](https://fa.wikishia.net/view/قلقله) |
+| the five letters of qalqalah | قطب جد | the same page |
+| place of a letter | مخرج، مخارج حروف | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید) |
+| qualities of letters | صفات حروف | [fa.wikifeqh.ir, صفات حروف](https://fa.wikifeqh.ir/صفات_حروف) |
+| imalah, rawm, ishmam | اماله، روم، اشمام | [fa.wikifeqh.ir, اصطلاحات تجوید](https://fa.wikifeqh.ir/اصطلاحات_تجوید) |
+| stop signs | علامت‌های وقف | [fa.wikifeqh.ir, رموز متاخرین](https://fa.wikifeqh.ir/رموز_متاخرین), [رموز سجاوندی](https://fa.wikifeqh.ir/رموز_سجاوندی) |
+| the ten readers | قاریان ده‌گانه | [fa.wikishia.net, قاریان دهگانه](https://fa.wikishia.net/view/قاریان_دهگانه) |
+
+## Choices
+
+- The vowels are فتحه، کسره، ضمه. The start page also gives زبر، زیر، پیش once.
+- A count is حرکت. Some teachers count in الف, and books do not all give an alif the same length. The page on how long to hold the ghunna says so.
+- درشت and نازک are the everyday words. تفخیم and ترقیق are given beside them.
+- The spelling is اخفاء on its own and اخفای before another word (اخفای شفوی).
+- The stop signs are those of the Madinah mushaf, as on the English page. Many older prints use the signs of al-Sajawandi.
