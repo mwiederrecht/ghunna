@@ -2,7 +2,7 @@
 """Check site/learn/data/poems/*.json.
 
   python tools/learn/check-poems.py
-      structure, characters, vowels, metre, the repo's own copy (docs/sources) as it is now,
+      structure, characters, vowels, metre (rajaz, or tawil for the Shatibiyyah), the repo's own copy (docs/sources) as it is now,
       and what it was before it was corrected (read from git history)
   python tools/learn/check-poems.py --witness jazariyyah:A=FILE ...
       the same, and one edition's plain text ("number TAB half TAB half" on each line)
@@ -12,7 +12,7 @@ The JSON holds the sha256 of each one. What the JSON says an edition reads is re
 here and must have that hash; a file given with --witness is also compared word by word.
 Exit code 1 if anything is wrong.
 """
-import argparse, difflib, hashlib, json, pathlib, re, subprocess, sys, unicodedata
+import argparse, difflib, hashlib, itertools, json, pathlib, re, subprocess, sys, unicodedata
 
 sys.stdout.reconfigure(encoding="utf8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -23,7 +23,10 @@ LETTERS = "\u0621-\u063a\u0641-\u064a"
 # letters, vowel marks, small waw and small ya (a long vowel after a pronoun), one space
 TEXT = re.compile(f"[{LETTERS}][{LETTERS}{VOWELS}\u06e5\u06e6 ]*")
 ON_LETTER = re.compile(f"[{LETTERS}][{VOWELS}]{{0,3}}[\u06e5\u06e6]?")
-COUNT = {"jazariyyah": 109, "tuhfah": 61, "durar": 273}
+COUNT = {"jazariyyah": 109, "tuhfah": 61, "durar": 273, "shatibiyyah-warsh": 255}
+SELECTED = {"shatibiyyah-warsh": 444}  # not the whole poem: chosen lines, none after this number
+HOW = {"key", "named", "code", "silent"}  # how a chosen line concerns Warsh
+METRE = {"shatibiyyah-warsh": "tawil"}  # the others are rajaz
 IN_DOCS = {"jazariyyah", "tuhfah"}  # these also have a plain copy in docs/sources
 OLD_COPY = "9c4feaab33b8d65c5092568831c4dc738abf582f"  # last commit before docs/sources was corrected: edition R
 # Lines whose main text does not fit the metre, on purpose. See NOTES.md.
@@ -35,8 +38,13 @@ SHORT, TANWEEN, SUKUN, SHADDAH = "\u064e\u064f\u0650", "\u064b\u064c\u064d", "\u
 
 def sounds(half, long_hu):
     """C = consonant, v = short vowel, L = that vowel is long, c = consonant without a vowel"""
-    h = re.sub(r"ال([َُِ])ا(?=[ء-ي][ًٌٍَُِّْ])(?!و)", r"ل\1", half)  # hamzah dropped after "al"
-    h = re.sub(r"(ّ?[ًٌٍ])[اى]", r"\1", h)
+    h = re.sub(r"[ًٌٍ]ا? الُاو", "َنِلُو", half)  # hamzah dropped after "al", and a tanween before it
+    h = re.sub(r"(?:(?<=\S)[اىي])?( |^)ال([َُِ])ا(?=[ء-ي][ًٌٍَُِّْ])(?!و)", r"\1ل\2", h)
+    h = re.sub(r"((?:^| )[وفبكل][َُِ])ال([َُِ])ا(?=[ء-ي][ًٌٍَُِّْ])(?!و)", r"\1ل\2", h)
+    h = re.sub(r"([ًٌٍ]ّ?|ّ[ًٌٍ])[اى]", r"\1", h)
+    h = h.replace("أُولَٰئِ", "أُلَٰئِ")
+    for a, b in (("نٍ اخِرٍ", "نِنَاخِرٍ"), ("يَ ايَات", "يَايَات")):  # a long alif joined to the word before
+        h = h.replace(a, b)
     h = re.sub(r"أُولِ?ي(?= )|أُول[ُِ]و?ا?(?= ا)|أُولُوا(?= )", lambda m: m[0].replace("أُو", "أُ", 1), h)  # written with waw, said short
     h = re.sub(r"أَنَا(?= إِ)", "أَنَ", h)
     if long_hu:  # hu and hi after a short vowel may be read long
@@ -80,6 +88,22 @@ def weights(half, long_hu=False):
 
 FEET = {"--u-", "u-u-", "-uu-", "uuu-"}
 LAST = FEET | {"---", "u--", "--u--", "u-u--", "-uu--"}
+
+TAWIL = ({"u--", "u-u"}, {"u---", "u-u-"}, {"u--", "u-u"}, {"u-u-", "u---"})
+LETTER_NAMES = {"وَيس": "وَيَاسِينَ", "وَن": "وَنُونَ", "ص": "صَادَ", "وَطس": "وَطَاسِينَ"}  # said as names
+
+def tawil(half):
+    half = " ".join(LETTER_NAMES.get(w, w) for w in half.split())
+    parts = re.split(r"(?<=[َُِّ]ه[ُِ])(?= |$)", half)  # after each hu and hi, which may be read long
+    for longs in itertools.product((False, True), repeat=len(parts) - 1):
+        said = parts[0]
+        for part, is_long in zip(parts[1:], longs):
+            said += ("ۥ" if said[-1] == "ُ" else "ۦ") * is_long + part
+        w = weights(said)
+        feet = w[:3], w[3:7], w[7:10], w[10:-1] + "-"
+        if len(w) == 14 and all(f in allowed for f, allowed in zip(feet, TAWIL)):
+            return True
+    return False
 
 def rajaz(w):
     return w[:4] in FEET and w[4:8] in FEET and w[8:-1] + "-" in LAST
@@ -167,7 +191,14 @@ def check(poem, witnesses):
     ids = set(re.findall(r'\{ id: "([^"]+)"', (ROOT / "tools/learn/pages.mts").read_text("utf8")))
     lines = d["lines"]
     num = lambda l: l.get("ed_n", l["n"])
-    if [num(l) for l in lines] != list(range(1, COUNT[poem] + 1)):
+    if poem in SELECTED:
+        got = [l["n"] for l in lines]
+        if len(got) != COUNT[poem] or got != sorted(set(got)) or got[0] < 1 or got[-1] > SELECTED[poem]:
+            bad.append("the chosen lines are not %d different numbers in order, up to %d" % (COUNT[poem], SELECTED[poem]))
+        for l in lines:
+            if l.get("how") not in HOW or not l.get("why") or l["lessons"]:
+                bad.append(f"line {l['n']}: 'how' or 'why' is missing, or 'lessons' is not empty")
+    elif [num(l) for l in lines] != list(range(1, COUNT[poem] + 1)):
         bad.append("edition numbers do not run 1 to %d" % COUNT[poem])
     for e in d["editions"]:
         if not (e["what"] and e["url"] and e["terms"]):
@@ -203,9 +234,9 @@ def check(poem, witnesses):
                     if len(marks) != len(set(marks)) or len(set(marks) - {"\u0651", "\u0670"}) > 1:
                         bad.append(f"{at}: two vowels on one letter in {w}")
                 if not re.search(f"[{VOWELS}]", w):
-                    if w not in ("\u0645\u0627", "\u0644\u0627"):
+                    if w not in ("\u0645\u0627", "\u0644\u0627", "\u0635"):  # ma, la, and the letter sad
                         bad.append(f"{at}: no vowels on {w}")
-            if fits(t) == ((poem, num(l), h) in OFF_METRE):
+            if (tawil(t) if METRE.get(poem) == "tawil" else fits(t)) == ((poem, num(l), h) in OFF_METRE):
                 bad.append(f"{at}: metre is not as expected: {t}")
         if not set(l["in"]) <= set(eds) or not l["in"]:
             bad.append(f"line {num(l)}: unknown edition in 'in'")

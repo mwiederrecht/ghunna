@@ -2,8 +2,9 @@
 
 `tuhfah.json` is Tuhfat al-Atfal by al-Jamzuri, 61 lines. `jazariyyah.json` is
 al-Muqaddimah al-Jazariyyah by Ibn al-Jazari, 109 lines: 107 of the poem and 2 added later.
-`durar.json` is al-Durar al-Lawami by Ibn Barri, 273 lines. It has its own part below; the
-site does not show it yet.
+`durar.json` is al-Durar al-Lawami by Ibn Barri, 273 lines. `shatibiyyah-warsh.json` holds 255 of
+the 1,173 lines of al-Shatibi's Hirz al-Amani, the ones that concern Warsh. These two have their own
+parts below; the site does not show them yet.
 
 No line was written from memory. A plain digital typing was changed by script, word by word,
 until it read as the main edition prints it. Then every line was read against the printed pages.
@@ -146,6 +147,72 @@ Changed without a note on each line: Quran words are in ordinary spelling with v
 in a mushaf script); a doubling that only shows merging across words, madd signs, colours, brackets
 and colons are gone. The small waw and ya after a pronoun and the small ya in 213 to 226 are kept.
 In 37, 127, 210 and 219 A prints a small noon to show the joining after `وَوَرْشٌ`.
+
+## Al-Shatibiyyah: the lines that concern Warsh
+
+Only lines 1 to 444 were searched: the introduction and the general chapters (usul). The chapters on
+single words (farsh, 445 to 1120) are not collected.
+
+Editions (links and the words about copying are in the file):
+
+- A, al-Ghamidi (Beirut, 2016). The main text. From six old manuscripts, the first of them read to
+  the poet's student al-Sakhawi, and five early commentaries.
+- B, Suwayd, in someone else's digital transcription. The printed book was not seen, so a difference
+  in B may be the typist's.
+- C, al-Zu'bi (Damascus and Madinah, 2010).
+
+The editors are different and the readings differ. C agrees with B against A in most places, so a
+reading in both B and C is not two separate proofs.
+
+How they were compared:
+
+- A was read by eye, every chosen line. Its text was made by script from B's letters plus a list of
+  word changes, then read again against A's pages, the second halves a third time enlarged.
+- B was compared by script.
+- C was read by eye, every chosen line, once, with doubtful places enlarged. Only other letters and
+  other vowels are listed, not spelling, so it has no hash.
+
+Every half-line fits the metre (tawil). In 392, 399, 402, 409, 412 and 418 B leaves out a vowel or
+adds a long one and falls off the metre. C does not follow it there.
+
+### `how` and `why`
+
+- `key`: needed to read the codes, or to read a chosen line.
+- `named`: names Warsh, or Nafi, or goes on from a line that does.
+- `code`: his letter (ج), the letter of Nafi (ا), or a group with Nafi in it (عم, سما, حرمي, حصن), or
+  goes on from such a line.
+- `silent`: he is not named or coded. Either the line is for every reader, or it gives others and
+  leaves him with the rest.
+
+`why` says only how he comes into the line. It does not explain the rule. The choice of silent lines
+was made from the poem's own method. It was not checked against a commentary.
+
+Left out on purpose:
+
+- 49 to 52: codes that do not include him.
+- 117 to 157, 197, 198, 201, 205, 217 to 221, 236 to 254, 269, 333, 340 to 342: details of another
+  reader's rule.
+- 100, 202, 204, 261, 264, 265, 268, 273, 366, 421: the line beside it already places him.
+- 109, 110, 227, 228, 293 to 305, 309 to 313, 316, 317, 332: the method alone does not make it certain.
+- 97, 98, 354, 377, 389, 442 to 444: no rule for him.
+
+### Undecided
+
+A stands alone against B and C, and the metre allows both: 65, 165, 169, 207, 222, 224, 262, 263, 270,
+278, 282, 314, 329, 331, 336, 359, 378, 379, 383, 419, 435. In 161 B stands alone, in 375 C. The main text keeps A.
+In 113 and 169 A prints two vowellings; the one in B and C is used. In 108 A and B print a sad with a
+small sin above it; the main text has sin, as in C.
+
+### Numbers and spelling
+
+`n` is the number in the whole poem. A, B and C all run from 1 to 1173 with the same numbers.
+Section headings are A's.
+
+Changed without a note on each line: Quran words are in ordinary spelling with vowels; madd signs,
+merging marks, the small noon of joining, colours and brackets are gone. The small waw and ya after a
+pronoun are kept where B prints them; A prints more of them. Some words run over from the first half
+of a line into the second (for example 115, 185, 325). In 281 to 283 the letters that open a surah are
+said by their names.
 
 ## Checking
 
