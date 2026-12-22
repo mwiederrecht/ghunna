@@ -7,7 +7,7 @@
   "24": "Das Lam von „al-“ und das Lam des Verbs",
   "30": "Gleiche Buchstaben, nahe Buchstaben und Buchstaben vom selben Ort",
   "35": "Die Arten des Madd",
-  "42": "Die Urteile über den Madd",
+  "42": "Wie der Madd eingestuft wird",
   "48": "Die Arten des notwendigen Madd",
   "58": "Schlussworte"
  },
@@ -25,7 +25,7 @@
    "ex": "Tanwin ist der zusätzliche n-Laut am Ende eines Wortes, geschrieben mit zwei kleinen Vokalzeichen. Ein Madd ist ein langer Vokal, den du hältst. Nebenbei lehrt das Gedicht auch das Mim und das Lam."
   },
   "4": {
-   "tr": "Ich nannte es Tuhfat al-Atfal, „Geschenk für die Kinder“. Es kommt von unserem Lehrer al-Mihi, einem Mann von hohen Eigenschaften.",
+   "tr": "Ich nannte es Tuhfat al-Atfal, „Geschenk für die Kinder“. Es kommt von unserem Lehrer al-Mihi, einem Mann von edlen Eigenschaften.",
    "ex": "In seiner eigenen Erklärung sagt der Dichter, dass er mit „Kindern“ alle meint, die in diesem Fach noch am Anfang stehen. Das Geschenk ist also auch für Erwachsene. Sein Lehrer war Nur al-Din Ali al-Mihi."
   },
   "5": {
@@ -90,7 +90,7 @@
   },
   "20": {
    "tr": "Die erste ist der Ikhfa vor dem Ba. Nenn ihn schafawi, wie es die Rezitatoren tun.",
-   "ex": "Schafawi heißt „von den Lippen“, denn <x-a>ب</x-a> und <x-a>م</x-a> entstehen beide mit den Lippen. Leg sie leicht aufeinander und summ etwa zwei Zählzeiten, wie in <x-q v=\"105:4\" w=\"1-2\"/>. Der Dichter sagt, dass man das Verbergen gewählt hat. Er erwähnt auch ein klares und ein verschmolzenes Mim und nennt diese beiden Ansichten fremd."
+   "ex": "Schafawi heißt „von den Lippen“, denn <x-a>ب</x-a> und <x-a>م</x-a> entstehen beide mit den Lippen. Leg sie leicht aufeinander und summ etwa zwei Zählzeiten, wie in <x-q v=\"105:4\" w=\"1-2\"/>. Der Dichter sagt, dass man das Verbergen gewählt hat. Er erwähnt auch ein klares und ein verschmolzenes Mim und nennt diese beiden Ansichten ungewöhnlich."
   },
   "21": {
    "tr": "Die zweite ist der Idgham in ein weiteres Mim. Nenn ihn den kleinen Idgham, junger Freund.",
@@ -146,7 +146,7 @@
   },
   "34": {
    "tr": "Oder haben, in welcher Gruppe auch immer, beide Buchstaben einen Vokal, dann nenn jedes davon groß. Versteh es an Beispielen.",
-   "ex": "Es heißt groß, weil es mehr Arbeit macht. Der erste Buchstabe muss seinen Vokal verlieren, bevor er verschmelzen kann. In unseren Lektionen zu Hafs ist es der kleine Idgham."
+   "ex": "Es heißt groß, weil es mehr Arbeit macht. Der erste Buchstabe muss seinen Vokal verlieren, bevor er verschmelzen kann. Was in unseren Lektionen zu Hafs verschmilzt, gehört zum kleinen Idgham."
   },
   "35": {
    "tr": "Der Madd ist ursprünglich oder abgeleitet. Nenn den ersten natürlich. Er ist",
@@ -177,7 +177,7 @@
    "ex": "Lin heißt weich, wie in <x-q v=\"2:38\" w=\"13\"/> und <x-q v=\"3:96\" w=\"3\"/>. Liest du weiter, dehnst du sie nicht. Hältst du auf so einem Wort an, darfst du den weichen Buchstaben zwei, vier oder sechs Zählzeiten halten."
   },
   "42": {
-   "tr": "Für den Madd gibt es drei bleibende Urteile: verpflichtend, zulässig und notwendig.",
+   "tr": "Für den Madd gibt es drei feste Einstufungen: verpflichtend, zulässig und notwendig.",
    "ex": "Auf Arabisch heißen sie wadschib, dscha’iz und lazim. Sie sagen dir, wie weit sich die Leser einig sind, diesen Madd länger zu halten. Die nächsten Zeilen nehmen sie einzeln durch."
   },
   "43": {
@@ -185,7 +185,7 @@
    "ex": "Ein Beispiel ist <x-q v=\"2:19\" w=\"4\"/>. Alle Leser halten ihn länger als einen natürlichen Madd. Unsere Lektion zu Hafs lehrt vier oder fünf Zählzeiten. In seiner eigenen Erklärung nennt der Dichter fünf für Asim, den Lehrer von Hafs."
   },
   "44": {
-   "tr": "Dehnen und kurz lassen sind beide zulässig, wenn jedes in seinem eigenen Wort steht. Das ist der munfasil, der getrennte.",
+   "tr": "Dehnen und Kurzlassen sind beide zulässig, wenn jedes in seinem eigenen Wort steht. Das ist der munfasil, der getrennte.",
    "ex": "Der lange Vokal beendet ein Wort, und die Hamza beginnt das nächste, wie in <x-q v=\"108:1\" w=\"1-2\"/>. Die Leser unterscheiden sich, darum heißt er dscha’iz, zulässig. Unsere Lektion zu Hafs lehrt vier oder fünf Zählzeiten."
   },
   "45": {

@@ -51,31 +51,31 @@
    "ex": "Manche kleinen Wörter schreibt man an einer Stelle als zwei und an einer anderen als eines. Manche Wörter enden mit einem offenen <x-a>ت</x-a>, wo du ein <x-a>ة</x-a> erwartest. Das ist wichtig, wenn dir die Luft ausgeht und du dort anhalten musst."
   },
   "9": {
-   "tr": "Die Orte der Buchstaben sind siebzehn, nach der Ansicht, die wählt, wer sie geprüft hat.",
+   "tr": "Die Orte der Buchstaben sind siebzehn, nach der Ansicht, die jene wählen, die sie geprüft haben.",
    "ex": "So ein Ort heißt Makhradsch. Um einen zu finden, sprich einen Buchstaben ohne Vokal und fühl, wo der Ton stehen bleibt. Andere Gelehrte zählen sechzehn oder vierzehn, aber die Buchstaben werden gleich gesprochen."
   },
   "10": {
-   "tr": "Der freie Raum hat das Alif und seine zwei Schwestern. Das sind die Buchstaben des Madd, und sie enden in der Luft.",
+   "tr": "Zum freien Raum gehören das Alif und seine zwei Schwestern. Das sind die Buchstaben des Madd, und sie enden in der Luft.",
    "ex": "Madd heißt langer Vokal. Die drei langen Vokale <x-a>ا و ي</x-a> berühren keine Stelle in deinem Mund. Der Ton strömt, bis der Atem zu Ende ist."
   },
   "11": {
-   "tr": "Dann hat der tiefste Teil der Kehle Hamza und <x-a>هـ</x-a>. Dann hat ihre Mitte <x-a>ع</x-a> und <x-a>ح</x-a>.",
+   "tr": "Dann kommen aus dem tiefsten Teil der Kehle Hamza und <x-a>هـ</x-a>. Dann kommen aus ihrer Mitte <x-a>ع</x-a> und <x-a>ح</x-a>.",
    "ex": "Die Hamza ist der kleine Knacklaut in der Stimme, <x-a>ء</x-a>. Der tiefste Teil ist der, der deiner Brust am nächsten ist."
   },
   "12": {
-   "tr": "Ihr nächster Teil hat <x-a>غ</x-a> und seinen Nachbarn <x-a>خ</x-a>. Und das Qaf kommt ganz hinten von der Zunge, oben. Dann ist das Kaf",
-   "ex": "Der nächste Teil der Kehle ist der direkt am Mund. Bei <x-a>ق</x-a> trifft der hintere Teil der Zunge den weichen Gaumen darüber. Der Ort des <x-a>ك</x-a> kommt in der nächsten Zeile."
+   "tr": "Aus dem Teil, der dem Mund am nächsten ist, kommen <x-a>غ</x-a> und sein Nachbar <x-a>خ</x-a>. Und das Qaf kommt vom hintersten Teil der Zunge, oben. Dann ist das Kaf",
+   "ex": "Gemeint ist der oberste Teil der Kehle, direkt am Mund. Bei <x-a>ق</x-a> trifft der hintere Teil der Zunge den weichen Gaumen darüber. Der Ort des <x-a>ك</x-a> kommt in der nächsten Zeile."
   },
   "13": {
-   "tr": "weiter unten. Die Mitte ist für <x-a>ج</x-a>, <x-a>ش</x-a> und <x-a>ي</x-a>. Und das Dad kommt von der Seite der Zunge, wenn sie nahe kommt",
+   "tr": "weiter unten. Die Mitte ist für <x-a>ج</x-a>, <x-a>ش</x-a> und <x-a>ي</x-a>. Und das Dad kommt von der Seite der Zunge, wenn sie nah herankommt",
    "ex": "„Weiter unten“ heißt ein wenig weiter vorn im Mund. Bei <x-a>ج ش ي</x-a> hebt sich die Mitte der Zunge zum Gaumen. <x-a>ي</x-a> ist hier der Konsonant, nicht der lange Vokal."
   },
   "14": {
-   "tr": "an die Backenzähne, links oder rechts. Und das Lam kommt vom nächsten Teil der Seite bis zu ihrem Ende.",
+   "tr": "an die Backenzähne, links oder rechts. Und das Lam kommt vom Rand der Zunge, von seinem vorderen Teil bis zu seinem Ende.",
    "ex": "Für <x-a>ض</x-a> drückst du die Seite der Zunge an den oberen Backenzähnen entlang. Ali al-Qari sagt, dass die linke Seite leichter und üblicher ist. Für <x-a>ل</x-a> nimmst du den vorderen Rand der Zunge, am Zahnfleisch über den Zähnen."
   },
   "15": {
-   "tr": "Und das Nun bildet mit der Zungenspitze, darunter. Das Ra ist ihm nah, etwas weiter innen, zum Zungenrücken hin.",
+   "tr": "Und bilde das Nun mit der Zungenspitze, darunter. Das Ra ist ihm nah, etwas weiter innen, zum Zungenrücken hin.",
    "ex": "„Darunter“ heißt knapp unter der Stelle des Lam. Bei <x-a>ر</x-a> geht die Zungenspitze in die Nähe der Stelle von <x-a>ن</x-a>, und ein wenig vom Zungenrücken hilft mit."
   },
   "16": {
@@ -91,7 +91,7 @@
    "ex": "„Beide“ sind die Zunge und die oberen Zähne. Bei <x-a>ظ ذ ث</x-a> berührt also deine Zungenspitze die Zahnkanten. Bei <x-a>ف</x-a> berühren die oberen Zähne die Innenseite der Unterlippe."
   },
   "19": {
-   "tr": "Die zwei Lippen haben <x-a>و</x-a>, <x-a>ب</x-a> und <x-a>م</x-a>. Und die Ghunna hat ihren Ort im Khaischum, hinten in der Nase.",
+   "tr": "Von den zwei Lippen kommen <x-a>و</x-a>, <x-a>ب</x-a> und <x-a>م</x-a>. Und die Ghunna hat ihren Ort im Khaischum, hinten in der Nase.",
    "ex": "Ghunna ist das Summen in Nun und Mim. Halt dir beim Summen die Nase zu, und es hört auf. So weißt du, woher es kommt."
   },
   "20": {
@@ -135,7 +135,7 @@
    "ex": "Guter Tajweed macht dein Lesen schön, wie ein Schmuckstück an etwas, das schon kostbar ist."
   },
   "30": {
-   "tr": "Er heißt, den Buchstaben ihr Recht zu geben, jede Eigenschaft, die ihnen gehört, und was ihnen daraus zusteht.",
+   "tr": "Tajweed heißt, den Buchstaben ihr Recht zu geben, jede Eigenschaft, die ihnen gehört, und was ihnen daraus zusteht.",
    "ex": "Das „Recht“ eines Buchstabens ist, was er immer hat, etwa die gehobene Zunge bei <x-a>ص</x-a>. Was ihm „zusteht“, ist, was daraus folgt, etwa der schwere Klang."
   },
   "31": {
@@ -247,12 +247,12 @@
    "ex": "Die Stellen sind asch-Schura <x-q v=\"42:33\" w=\"5\"/>, al-Isra <x-q v=\"17:20\" w=\"12\"/>, al-Qamar <x-q v=\"54:31\" w=\"8\"/> und Al Imran <x-q v=\"3:159\" w=\"8-9\"/>. In asch-Schura steht die neunte und letzte Stelle des Verbs, das in Zeile 55 begann. Ein Beispiel für das Schauen ist <x-q v=\"75:23\" w=\"3\"/>."
   },
   "58": {
-   "tr": "außer in „Wehe“, in „Gab es nicht“ und beim ersten <x-a>نَاضِرَة</x-a>. Und die Wut, aber nicht die Wörter in ar-Ra‘d und Hud, das sind andere Wörter.",
+   "tr": "außer in „Wehe“, in „Gab es nicht“ und beim ersten <x-a>نَاضِرَة</x-a>. Und die Wut, aber nicht die Wörter in ar-Ra‘d und Hud, denn das sind andere Wörter.",
    "ex": "Drei Wörter über ein strahlendes, glückliches Gesicht haben ein <x-a>ض</x-a>: in al-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, al-Insan <x-q v=\"76:11\" w=\"7\"/> und al-Qiyama <x-q v=\"75:22\" w=\"3\"/>. Die Wut hat ein <x-a>ظ</x-a>, wie in <x-q v=\"3:119\" w=\"19\"/>. Die Wörter in ar-Ra‘d <x-q v=\"13:8\" w=\"8\"/> und Hud <x-q v=\"11:44\" w=\"7\"/> haben ein <x-a>ض</x-a>, denn sie sprechen davon, dass Wasser oder der Inhalt des Mutterleibs weniger wird."
   },
   "59": {
-   "tr": "Und der Anteil, aber nicht das Auffordern zum Speisen. Und bei <x-a>ظَنِين</x-a> ist der Unterschied bekannt.",
-   "ex": "„Anteil“ hat ein <x-a>ظ</x-a>, wie in <x-q v=\"3:176\" w=\"17\"/>. „Auffordern“ hat ein <x-a>ض</x-a>, in al-Haqqa <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> und al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. In at-Takwir sprechen Hafs und die meisten Leser <x-q v=\"81:24\" w=\"5\"/> mit <x-a>ض</x-a>: Der Prophet ﷺ hält nicht zurück, was ihm offenbart wird. Von den sieben bekanntesten Lesern lesen Ibn Kathir, Abu Amr und al-Kisai es mit <x-a>ظ</x-a>: Er steht darin nicht unter Verdacht."
+   "tr": "Und der Anteil, aber nicht das Auffordern, anderen zu essen zu geben. Und bei <x-a>ظَنِين</x-a> ist der Unterschied bekannt.",
+   "ex": "„Anteil“ hat ein <x-a>ظ</x-a>, wie in <x-q v=\"3:176\" w=\"17\"/>. „Auffordern“ hat ein <x-a>ض</x-a>, in al-Haqqa <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> und al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. In at-Takwir sprechen Hafs und die meisten Leser <x-q v=\"81:24\" w=\"5\"/> mit <x-a>ض</x-a>: Der Prophet ﷺ hält nicht zurück, was ihm offenbart wird. Von den sieben bekanntesten Lesern lesen Ibn Kathir, Abu Amr und al-Kisai es mit <x-a>ظ</x-a>: Der Prophet steht darin nicht unter Verdacht."
   },
   "60": {
    "tr": "Und treffen sich die beiden, muss jeder deutlich sein: <x-a>أَنقَضَ ظَهْرَكَ</x-a> und <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
@@ -291,7 +291,7 @@
    "ex": "Vor <x-a>ب</x-a> wird das Nun zu einem weichen Mim mit Summen. Das ist Iqlab, wie in <x-q v=\"2:27\" w=\"5-6\"/>. Vor den anderen fünfzehn Buchstaben verbirgst du es: Nimm die Zunge weg und behalte das Summen, wie in <x-q v=\"2:9\" w=\"8\"/>."
   },
   "69": {
-   "tr": "Der Madd kommt als notwendig, als verpflichtend und als zulässig. Beim letzten stehen Dehnen und Kurzlassen beide fest.",
+   "tr": "Der Madd kommt als notwendig, als verpflichtend und als zulässig. Beim letzten sind Dehnen und Kurzlassen beide überliefert.",
    "ex": "Auf Arabisch heißen sie lazim, wadschib und dscha’iz. Ein natürlicher langer Vokal hat zwei Zählzeiten. Diese drei können länger sein, aus einem Grund, den die nächsten Zeilen nennen."
   },
   "70": {
@@ -307,7 +307,7 @@
    "ex": "Beginnt die Hamza das nächste Wort, ist es der Madd munfasil, wie in <x-q v=\"108:1\" w=\"1-2\"/>. Für Hafs lehrt unsere Lektion vier oder fünf Zählzeiten. Hältst du an, wie in <x-q v=\"1:5\" w=\"4\" stop/>, darfst du den langen Vokal zwei, vier oder sechs halten."
   },
   "73": {
-   "tr": "Und nachdem du die Buchstaben schön gemacht hast, musst du die Stellen zum Anhalten kennen",
+   "tr": "Und nachdem du gelernt hast, die Buchstaben gut zu sprechen, musst du die Stellen zum Anhalten kennen",
    "ex": "Gut lesen ist mehr als Buchstaben. Hältst du an der falschen Stelle an, versteht der Zuhörer vielleicht etwas anderes."
   },
   "74": {
@@ -316,15 +316,15 @@
   },
   "75": {
    "tr": "Sie gelten dort, wo der Sinn vollständig ist. Gibt es keine Verbindung zum Folgenden, oder nur eine im Sinn, dann beginn mit dem Folgenden.",
-   "ex": "Diese Zeile gibt dir zwei Arten. Gibt es gar keine Verbindung, ist das Anhalten vollständig. Geht nur das Thema weiter, ist es ausreichend. Nach beiden hältst du an, atmest und liest beim nächsten Wort weiter."
+   "ex": "Diese Zeile gibt dir zwei Arten. Gibt es gar keine Verbindung, ist das Anhalten vollständig. Geht nur das Thema weiter, ist es ausreichend. In beiden Fällen halte an, atme und lies beim nächsten Wort weiter."
   },
   "76": {
-   "tr": "Das sind tamm und dann kafi. Liegt die Verbindung aber im Wortlaut, dann beginn dort nicht, außer an den Versenden, dort ist es erlaubt. Das ist hasan.",
+   "tr": "Das sind tamm und dann kafi. Liegt die Verbindung aber im Wortlaut, dann beginn dort nicht, außer am Ende eines Verses, dort ist es erlaubt. Das ist hasan.",
    "ex": "Nach <x-q v=\"1:2\" w=\"1-2\"/> darfst du anhalten, denn es ergibt einen Sinn. Aber die nächsten Wörter gehören grammatisch dazu, also geh ein Stück zurück und verbinde. Am Ende eines Verses darfst du einfach mit dem nächsten Vers weiterlesen."
   },
   "77": {
    "tr": "Anhalten, wo der Sinn nicht vollständig ist, ist hässlich. Wer gezwungen ist, darf dort anhalten und beginnt dann wieder von weiter vorn.",
-   "ex": "Ein Beispiel ist, nur auf <x-q v=\"1:2\" w=\"1\"/> anzuhalten: „Das Lob“ sagt uns noch nichts. Geht dir die Luft aus, halte an, geh dann zurück und verbinde die Wörter."
+   "ex": "Ein Beispiel ist, schon nach <x-q v=\"1:2\" w=\"1\"/> anzuhalten: „Das Lob“ sagt uns noch nichts. Geht dir die Luft aus, halte an, geh dann zurück und verbinde die Wörter."
   },
   "78": {
    "tr": "Im Koran gibt es kein Anhalten, das Pflicht ist, und auch keines, das verboten ist, außer es hat einen Grund.",
@@ -368,7 +368,7 @@
   },
   "88": {
    "tr": "beim zweiten mit <x-a>فَعَلْنَ</x-a>, in al-Waqia, ar-Rum, beiden in az-Zumar und asch-Schu‘ara. Und die anderen verbinde.",
-   "ex": "Diese sechs sind al-Baqara <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqia <x-q v=\"56:61\" w=\"6-7\"/>, ar-Rum <x-q v=\"30:28\" w=\"14-15\"/>, az-Zumar <x-q v=\"39:3\" w=\"21-22\"/> und <x-q v=\"39:46\" w=\"13-14\"/>, und asch-Schu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. Der Sohn des Dichters versteht die letzten Worte als „verbinde überall außer an diesen elf Stellen“. Al-Qari sagt, dass man sich nur bei asch-Schu‘ara einig ist. Bei den anderen zehn sind die Abschriften verschieden, und getrennt wird bevorzugt."
+   "ex": "Diese sechs sind al-Baqara <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqia <x-q v=\"56:61\" w=\"6-7\"/>, ar-Rum <x-q v=\"30:28\" w=\"14-15\"/>, az-Zumar <x-q v=\"39:3\" w=\"21-22\"/> und <x-q v=\"39:46\" w=\"13-14\"/>, und asch-Schu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. Der Sohn des Dichters versteht die letzten Worte als „verbinde überall außer an diesen elf Stellen“. Al-Qari sagt, dass man sich nur bei asch-Schu‘ara einig ist. Bei den anderen zehn sind die Abschriften verschieden, und die getrennte Schreibung wird bevorzugt."
   },
   "89": {
    "tr": "Verbinde <x-a>فَأَيْنَمَا</x-a>, wie das in an-Nahl. Ein Unterschied wird berichtet in asch-Schu‘ara, al-Ahzab und an-Nisa.",
@@ -431,7 +431,7 @@
    "ex": "Diese sieben Nomen beginnen ebenfalls mit <i>i</i>. Im Koran sehen sie so aus: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> und <x-q v=\"4:11\" w=\"13\"/>."
   },
   "104": {
-   "tr": "Hüte dich davor, mit dem vollen Vokal anzuhalten. Machst du aber Rawm, dann ein Teil des Vokals,",
+   "tr": "Hüte dich davor, mit dem vollen Vokal anzuhalten. Machst du aber Rawm, dann nur mit einem Teil des Vokals,",
    "ex": "Man hält auf einem Buchstaben ohne Vokal an. Rawm ist eine weitere Art: Du sprichst einen kleinen Teil des Vokals, so leise, dass nur jemand in deiner Nähe es hört."
   },
   "105": {
@@ -440,10 +440,10 @@
   },
   "106": {
    "tr": "Nun ist mein Gedicht, die Muqaddima, zu Ende. Es ist ein Geschenk von mir an alle, die den Koran lesen.",
-   "ex": "Der Dichter nennt das ganze Gedicht ein Geschenk an dich, der oder die du rezitierst."
+   "ex": "Der Dichter nennt das ganze Gedicht ein Geschenk an dich und an alle, die rezitieren."
   },
   "107": {
-   "tr": "Seine Zeilen sind Qaf und Zay an der Zahl. Wer den Tajweed gut beherrscht, gewinnt die rechte Leitung.",
+   "tr": "Seine Zeilen sind Qaf und Zay an der Zahl. Wer den Tajweed gut beherrscht, findet die rechte Leitung.",
    "ex": "Diese Zeile ist nicht von Ibn al-Jazari. Spätere Gelehrte fügten sie hinzu, um die Zeilen zu zählen. Im alten System stehen Buchstaben für Zahlen: <x-a>ق</x-a> ist 100 und <x-a>ز</x-a> ist 7, also hat das Gedicht 107 Zeilen. Die zwei hinzugefügten Zeilen sind in dieser Zahl nicht enthalten."
   },
   "108": {

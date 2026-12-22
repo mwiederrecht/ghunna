@@ -289,7 +289,7 @@
   "DEHELL": "<a href=\"https://d1.islamhouse.com/data/de/ih_books/single/de-das-quranische-alphabet-pp.pdf\" rel=\"noopener\">Kastrati und Abazi, Das quranische Alphabet, IslamHouse, S. 66 der PDF-Datei</a>"
  },
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} Zählzeit",
   "other": "{n} Zählzeiten"
