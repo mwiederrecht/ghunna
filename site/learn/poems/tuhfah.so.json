@@ -17,7 +17,7 @@
    "ex": "Gabyaagu magaciisa ayuu kuu sheegayaa. Qoyskiisu wuxuu ka soo jeeday Jamzuur oo Masar ku taal. Gabaygan wuxuu dhammeeyay sannadkii 1198 Hijri, qiyaastii 1784 Miilaadi."
   },
   "2": {
-   "tr": "Ammaan oo dhan Allaah ayay u sugnaatay. Waxaan ka baryayaa inuu ku salliyo Muxammad, qoyskiisa iyo qof kasta oo raaca.",
+   "tr": "Ammaan oo dhan Allaah ayay u sugnaatay. Waxaan ka baryayaa inuu ku salliyo Muxammad, qoyskiisa iyo qof kasta oo iyaga raaca.",
    "ex": "Gabaygu wuxuu u bilaabmaa sida kutub badan oo Islaami ah: ammaanta Allaah iyo duco loogu duceeyo Nabiga ﷺ."
   },
   "3": {
@@ -25,7 +25,7 @@
    "ex": "Tanwiintu waa codka <i>n</i> ee dheeraadka ah ee erayga dhammaadkiisa, waxaana lagu qoraa laba calaamadood oo shaqal oo yaryar. Madku waa shaqal dheer oo aad hayso. Gabaygu wuxuu sidoo kale ku barayaa miimka iyo laamka."
   },
   "4": {
-   "tr": "Waxaan u bixiyay Tuxfatul Atfaal, hadiyad carruurta. Wuxuu ka yimid macallinkeenna al-Miihi, oo lahaa sifooyin dhammaystiran.",
+   "tr": "Waxaan u bixiyay Tuxfatul Atfaal, hadiyadda carruurta. Wuxuu ka yimid macallinkeenna al-Miihi, oo lahaa sifooyin dhammaystiran.",
    "ex": "Sharraxiisa gabyaagu wuxuu ku yiri “carruurta” halkan waa dadka weli ku cusub cilmigan. Markaa hadiyaddu dadka waaweynna way u tahay. Macallinkiisu wuxuu ahaa Nuur ad-Diin Cali al-Miihi."
   },
   "5": {
@@ -157,8 +157,8 @@
    "ex": "Haddii aad shaqal dheer gaabiso, mar dambe shaqal dheer ma aha, eraygana wuu isbeddeli karaa. Markaa madka dabiiciga ahi mar walba labadiisa xarako ayuu helaa."
   },
   "37": {
-   "tr": "Xaraf kasta oo mad ka dambeeya, haddii uusan hamso ahayn oo uusan reeb ahayn, madku waa dabiici.",
-   "ex": "Eeg waxa shaqalka dheer ka dambeeya. Haddii uusan ahayn hamso (<x-a>ء</x-a>), oo uusan ahayn xaraf sukuun leh (aan shaqal lahayn), hay laba xarako oo sii soco."
+   "tr": "Xaraf kasta oo ku xiga mad, haddii uusan hamso ahayn oo uusan reeb ahayn, madku waa dabiici.",
+   "ex": "Eeg waxa ku xiga shaqalka dheer. Haddii uusan ahayn hamso (<x-a>ء</x-a>), oo uusan ahayn xaraf sukuun leh (aan shaqal lahayn), hay laba xarako oo sii soco."
   },
   "38": {
    "tr": "Kan kale waa madka laanta ah. Mar walba wuxuu ku xiran yahay sabab, sida hamso ama reeb.",
@@ -181,7 +181,7 @@
    "ex": "Af Carabiga waa waajib, jaa’iz iyo laasim. Waxay kuu sheegayaan ilaa intee qaariyiintu isku raacsan yihiin in madkaas la sii dheereeyo. Baydadka xiga mid mid ayay u sharxayaan."
   },
   "43": {
-   "tr": "Waa waajib marka hamso ay madka kaga dambayso isla erayga. Kan waxaa lagu tiriyaa mutasil, ku xiran.",
+   "tr": "Waa waajib marka hamso ay madka ku xigto isla erayga gudihiisa. Kan waxaa lagu tiriyaa mutasil, ku xiran.",
    "ex": "Tusaale waa <x-q v=\"2:19\" w=\"4\"/>. Qaariyiinta oo dhan way ka dheereeyaan madka dabiiciga ah. Casharkeenna Xafs wuxuu dhigayaa afar ama shan xarako. Sharraxiisa gabyaagu shan ayuu u siiyay Caasim, macallinkii Xafs."
   },
   "44": {
@@ -198,7 +198,7 @@
   },
   "47": {
    "tr": "Waa laasim marka reebku joogto yahay, shaqal dheer oo la jiiday ka dib, haddii la sii socdo iyo haddii la istaagoba.",
-   "ex": "Halkan xarafka shaqalka dheer ka dambeeya marnaba shaqal ma helo, markaa madka dheer kama baxsan kartid. Qaariyiinta oo dhan waxay hayaan lix xarako."
+   "ex": "Halkan xarafka ku xiga shaqalka dheer marnaba shaqal ma helo, markaa madka dheer kama baxsan kartid. Qaariyiinta oo dhan waxay hayaan lix xarako."
   },
   "48": {
    "tr": "Noocyada laasimku waa afar, sida macallimiintu yiraahdaan. Qaar eray ayay ku jiraan, waxaana la yiraahdaa kalimi, qaarna xaraf, waxaana la yiraahdaa xarfi.",
@@ -206,11 +206,11 @@
   },
   "49": {
    "tr": "Labada mid kasta wuxuu noqon karaa la khafiifiyay ama la culeeyay. Sidaas waa afar, waana la sharxi doonaa.",
-   "ex": "La culeeyay (muthaqqal) macnihiisu waa in xarafka shaqalka dheer ka dambeeya la milay oo uu shadda leeyahay. La khafiifiyay (mukhaffaf) macnihiisu waa inaan la milin. Tani waxba kuma laha xarfaha culus iyo kuwa fudud, sida <x-a>ص</x-a> iyo <x-a>س</x-a>."
+   "ex": "La culeeyay (muthaqqal) macnihiisu waa in xarafka ku xiga shaqalka dheer la milay oo uu shadda leeyahay. La khafiifiyay (mukhaffaf) macnihiisu waa inaan la milin. Tani waxba kuma laha xarfaha culus iyo kuwa fudud, sida <x-a>ص</x-a> iyo <x-a>س</x-a>."
   },
   "50": {
    "tr": "Haddii reeb iyo xaraf mad ah hal eray ku kulmaan, waa nooca kalimi.",
-   "ex": "Tusaalooyinku waa <x-q v=\"80:33\" w=\"3\"/>, halkaas oo xarafka shaqalka dheer ka dambeeya shadda leeyahay, iyo <x-q v=\"10:51\" w=\"7\"/>, halkaas oo uu sukuun oo keliya leeyahay."
+   "ex": "Tusaalooyinku waa <x-q v=\"80:33\" w=\"3\"/>, halkaas oo xarafka ku xiga shaqalka dheer shadda leeyahay, iyo <x-q v=\"10:51\" w=\"7\"/>, halkaas oo uu sukuun oo keliya leeyahay."
   },
   "51": {
    "tr": "Ama haddii laga helo xaraf magaciisu saddex xaraf yahay, madkuna dhexda kaga jiro, waa nooca xarfi.",
@@ -241,7 +241,7 @@
    "ex": "Summaddu waa <x-a>صله سحيرا من قطعك</x-a>. Waxay haysaa xaraf kasta oo suurad ku furanto, mid walba hal mar: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Waana talo wanaagsan: noqo kan ugu horreeya ee heshiis doona."
   },
   "58": {
-   "tr": "Gabaygani wuu dhammaaday, ammaanta Allaah ee dhammaystirkiisa, ammaan aan dhammaad lahayn.",
+   "tr": "Gabaygani wuu dhammaaday, iyadoo Allaah lagu ammaanayo dhammaystirkiisa, ammaan aan dhammaad lahayn.",
    "ex": "Gabyaagu wuxuu ku dhammeeyay siduu ku bilaabay, ammaanta Allaah."
   },
   "59": {
@@ -249,7 +249,7 @@
    "ex": "Hab hore, xaraf kasta oo Carabi ah wuxuu sidoo kale u taagan yahay tiro. Isku dar xarfaha <x-a>نَدٌّ بَدَا</x-a>, waxaad helaysaa 61, tirada baydadka. Isku dar <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a>, waxaad helaysaa 1198, sannadkii Hijriga ee uu dhammeeyay."
   },
   "60": {
-   "tr": "Ka dibna salaad iyo salaan weligood ha ahaadaan korka khaatumihii nabiyada, Axmed.",
+   "tr": "Ka dibna naxariis iyo nabadgelyo weligood ha ahaadeen korka khaatumihii nabiyada, Axmed.",
    "ex": "Axmed waa magac Nabi Muxammad ﷺ leeyahay. Waxaad ka helaysaa suuradda as-Saff, <x-q v=\"61:6\" w=\"23-24\"/>. “Khaatumihii” macnihiisu waa inuu yahay nabigii ugu dambeeyay."
   },
   "61": {

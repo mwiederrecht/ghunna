@@ -82,4 +82,7 @@ None of these was found in, or looked up again in, the sources above. They are p
 - **kala qoran, isku qoran** (maqtu', mawsul), because "ka go'an" and "ku xiran" already name the two madds.
 - **musxafka hormuudka ah** (al-mushaf al-imam).
 - **ḍaad, ẓa', ṭa', ṣaad** with a dot for the four closed letters, as in the romanised line.
-- Order of letters is said with **ka horreeya** (before) and **ku xiga** or **ka dib** (after). "Marka uu ka dambeeyo" can be read both ways, so it is not used.
+- Order of letters is said with **ka horreeya** (before) and **ku xiga** or **ka dib** (after). "Ka dambeeya" is not used for a letter, because "marka uu ka dambeeyo" can be read both ways. "Reeb" can mean leave behind or leave out, so to keep a trace is **sii hay**.
+- **naxariis iyo nabadgelyo** for blessings and peace on the Prophet ﷺ, because "salaad" alone is the ritual prayer.
+
+The poems were checked by a second AI on 23 Dec 2026, line by line beside the Arabic.

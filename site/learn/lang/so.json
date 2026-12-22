@@ -294,7 +294,7 @@
  },
  "name": "Soomaali",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} xarako",
   "other": "{n} xarako"
