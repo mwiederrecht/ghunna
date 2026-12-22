@@ -92,7 +92,7 @@ export function translit(r: Ref, stop = false): string {
   const anns = v.anns.filter((x) => (stop ? x.appliesIn !== "wasl" : x.appliesIn !== "waqf"));
   const at = (l: Letter, re: RegExp) => anns.some((x) => re.test(x.rule) && x.range[0] === l.start);
   const parts: string[] = [];
-  let merged = false; // the last word ended by merging into this one: say its first letter once here
+  let merged = r.w1 > 1; // the last word (shown or not) ended by merging into this one: say its first letter once here
   words.forEach((w, wi) => {
     const L = w.letters;
     const single = merged; merged = false; let first = true;
@@ -105,6 +105,7 @@ export function translit(r: Ref, stop = false): string {
     for (let i = 0; i < L.length; i++) {
       const l = L[i]!;
       if (l.silent) continue;
+      if (l.ortho.includes(0x6ec) && l.vowel === null) { o += "ʾa"; first = false; continue; } // softened hamzah (41:44)
       if (l.base === 0x671) { // connective alif: heard only when the phrase starts here
         if (wi === 0 && i === 0) o += L[1]?.base === 0x644 ? "a" : startVowel(L);
         continue;
