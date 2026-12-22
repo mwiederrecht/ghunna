@@ -1,0 +1,438 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "j": "dž",
+  "sh": "š",
+  "th": "s",
+  "dh": "z",
+  "kh": "h",
+  "gh": "g",
+  "ḥ": "h",
+  "ṣ": "s",
+  "ḍ": "d",
+  "ṭ": "t",
+  "ẓ": "z",
+  "q": "k",
+  "w": "v",
+  "ʿ": "'",
+  "ʾ": "'",
+  "ā": "ā",
+  "ī": "ī",
+  "ū": "ū",
+  "ē": "ē",
+  " ʿ": " ",
+  "-ʿ": "-",
+  "a": "e",
+  "u": "u",
+  "aʿ": "a'",
+  "aṭʿ": "at'",
+  "ʿayn": "ajn",
+  "wa l-l": "va l-l",
+  "naṣr": "nasr",
+  "ba": "be",
+  "bu": "bu",
+  "ta": "te",
+  "tu": "tu",
+  "tha": "se",
+  "thu": "su",
+  "ja": "dže",
+  "ju": "džu",
+  "da": "de",
+  "du": "du",
+  "dha": "ze",
+  "dhu": "zu",
+  "za": "ze",
+  "zu": "zu",
+  "sa": "se",
+  "su": "su",
+  "sha": "še",
+  "shu": "šu",
+  "fa": "fe",
+  "fu": "fu",
+  "ka": "ke",
+  "ku": "ku",
+  "la": "le",
+  "lu": "lu",
+  "ma": "me",
+  "mu": "mu",
+  "na": "ne",
+  "nu": "nu",
+  "ha": "he",
+  "hu": "hu",
+  "wa": "ve",
+  "wu": "vu",
+  "ya": "je",
+  "yu": "ju",
+  "ʾa": "'e",
+  "ʾu": "'u",
+  "ṣa": "sa",
+  "ṣu": "su",
+  "ṣi": "si",
+  "ḍa": "da",
+  "ḍu": "du",
+  "ḍi": "di",
+  "ṭa": "ta",
+  "ṭu": "tu",
+  "ṭi": "ti",
+  "ẓa": "za",
+  "ẓu": "zu",
+  "ẓi": "zi",
+  "qa": "ka",
+  "qu": "ku",
+  "qi": "ki",
+  "gha": "ga",
+  "ghu": "gu",
+  "ghi": "gi",
+  "kha": "ha",
+  "khu": "hu",
+  "khi": "hi",
+  "ḥa": "ha",
+  "ḥu": "hu",
+  "ʿa": "'a",
+  "ʿu": "'u",
+  "ra": "ra",
+  "ru": "ru",
+  "yaʿ": "ja'",
+  "naʿ": "na'",
+  "taʿ": "ta'",
+  "baʿ": "ba'",
+  "maʿ": "ma'",
+  "ʾaʿ": "'a'",
+  "-ʾa": "-e",
+  "aʿū": "e'ū",
+  "aṭʿa": "at'a",
+  "laq": "lak",
+  "laqa": "leka",
+  "y": "j"
+ },
+ "mushaf": "bs/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfetul-etfal",
+  "jazariyyah": "El-Mukaddima el-Džezerijja"
+ },
+ "groups": {
+  "ghunnah": "Gunna",
+  "rules": "Pravila",
+  "recitations": "Kiraeti",
+  "practice": "Vježba",
+  "about": "O stranici"
+ },
+ "pages": {
+  "404": "Stranica nije pronađena",
+  "home": "Šta je gunna",
+  "how-long": "Koliko se gunna drži",
+  "heavy-light-ghunnah": "Krupna i tanka gunna",
+  "rules": "Sva pravila",
+  "noon-sakinah": "Nun sakin i tenvin",
+  "izhar": "Izhar",
+  "idgham": "Idgam",
+  "iqlab": "Iklab",
+  "ikhfa": "Ihfa",
+  "meem-sakinah": "Mim sakin",
+  "qalqalah": "Kalkala",
+  "madd": "Medd (dužine)",
+  "madd-hamzah": "Medd uz hemze",
+  "madd-sukoon": "Medd uz sukun",
+  "heavy-light": "Krupni i tanki harfovi",
+  "ra": "Pravila harfa ra",
+  "lam": "Pravila harfa lam",
+  "makharij": "Mahredži: odakle harfovi izlaze",
+  "sifat": "Sifati: osobine harfova",
+  "idgham-kinds": "Druge vrste idgama",
+  "waqf": "Vakf i znakovi za stajanje",
+  "stop-shaddah": "Stajanje na tešdidu",
+  "hamzat-wasl": "Hemzetul-vasl",
+  "special-words": "Posebne riječi i sekta",
+  "basmalah": "Besmela između dvije sure",
+  "qiraat": "Deset kiraeta",
+  "prophet": "Kako je učio Poslanik ﷺ?",
+  "ahruf": "Sedam harfova",
+  "hafs-warsh": "Hafs i Verš",
+  "qiraat-tajweed": "Razlike u tedžvidu",
+  "scripts": "Zašto mushafi izgledaju različito",
+  "tool": "Koje je ovo pravilo?",
+  "practice": "Slušajte i izaberite",
+  "charts": "Tabele za štampanje",
+  "teachers": "Za nastavnike",
+  "start": "Kako početi učiti",
+  "obligatory": "Je li tedžvid obavezan?",
+  "about": "O ovoj stranici",
+  "privacy": "Privatnost"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "koliko-traje-gunna",
+  "heavy-light-ghunnah": "krupna-i-tanka-gunna",
+  "rules": "tedzvidska-pravila",
+  "noon-sakinah": "nun-sakin-i-tenvin",
+  "izhar": "izhar",
+  "idgham": "idgam",
+  "iqlab": "iklab",
+  "ikhfa": "ihfa",
+  "meem-sakinah": "mim-sakin",
+  "qalqalah": "kalkala",
+  "madd": "medd",
+  "madd-hamzah": "medd-muttesil-i-munfesil",
+  "madd-sukoon": "medd-arid-lin-i-lazim",
+  "heavy-light": "krupni-i-tanki-harfovi",
+  "ra": "pravila-harfa-ra",
+  "lam": "pravila-harfa-lam",
+  "makharij": "mahredzi-harfova",
+  "sifat": "sifati-harfova",
+  "idgham-kinds": "vrste-idgama",
+  "waqf": "vakf-i-znakovi-za-stajanje",
+  "stop-shaddah": "stajanje-na-tesdidu",
+  "hamzat-wasl": "hemzetul-vasl",
+  "special-words": "posebne-rijeci-i-sekta",
+  "basmalah": "besmela-izmedju-sura",
+  "qiraat": "deset-kiraeta",
+  "prophet": "kako-je-ucio-poslanik",
+  "ahruf": "sedam-harfova",
+  "hafs-warsh": "hafs-i-vers",
+  "qiraat-tajweed": "tedzvid-u-drugim-kiraetima",
+  "scripts": "zasto-mushafi-izgledaju-razlicito",
+  "tool": "koje-je-ovo-pravilo",
+  "practice": "vjezba",
+  "charts": "tedzvidske-tabele",
+  "teachers": "za-nastavnike",
+  "start": "kako-nauciti-tedzvid",
+  "obligatory": "je-li-tedzvid-obavezan",
+  "about": "o-nama",
+  "privacy": "privatnost"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Gunna",
+   "Nun ili mim s tešdidom: pustite glas kroz nos i držite ga oko dva hareketa."
+  ],
+  "izhar-halqi": [
+   "Izhar",
+   "Nun sakin (ili tenvin) ispred grlenog harfa {n}: izgovorite nun jasno, bez držanja gunne."
+  ],
+  "izhar-mutlaq": [
+   "Izhar u jednoj riječi",
+   "Nun i {n} sastaju se u istoj riječi, pa se ne uklapaju: izgovorite nun jasno."
+  ],
+  "idgham-bighunnah": [
+   "Idgam s gunnom",
+   "Glas nuna uklapa se u {n} na početku sljedeće riječi, a gunna se drži oko dva hareketa."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idgam bez gunne",
+   "Glas nuna potpuno se uklapa u {n}. Gunna ne ostaje."
+  ],
+  "iqlab": [
+   "Iklab",
+   "Ispred ب glas nuna pretvara se u meki mim, uz gunnu koja se drži oko dva hareketa."
+  ],
+  "ikhfa-haqiqi": [
+   "Ihfa",
+   "Ispred harfa {n} nun se skriva: jezik se ne naslanja za nun, a gunna se drži oko dva hareketa."
+  ],
+  "ikhfa-shafawi": [
+   "Ihfa mima",
+   "Mim sa sukunom ispred ب: meki mim uz gunnu koja se drži oko dva hareketa."
+  ],
+  "idgham-shafawi": [
+   "Idgam mima",
+   "Mim sa sukunom susreće drugi mim: postaju jedan mim s gunnom koja se drži."
+  ],
+  "izhar-shafawi": [
+   "Izhar mima",
+   "Mim sa sukunom ispred harfa {n}: sastavite usne i izgovorite ga jasno, bez držanja gunne."
+  ],
+  "lam-qamariyyah": [
+   "Mjesečev harf",
+   "Lam određenog člana „el-“ jasno se izgovara ispred harfa {n}."
+  ],
+  "lam-shamsiyyah": [
+   "Sunčev harf",
+   "Lam određenog člana „el-“ piše se, ali se ne izgovara; umjesto njega udvaja se {n}."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Krupno lam u Allahovom imenu",
+   "Vokal prije njega je fetha ili damma, pa je lam u Imenu krupno."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Tanko lam u Allahovom imenu",
+   "Vokal prije njega je kesra, pa je lam u Imenu tanko."
+  ],
+  "tafkhim-istila": [
+   "Krupan harf",
+   "Jedan od sedam harfova koji su uvijek krupni: zadnji dio jezika se podiže."
+  ],
+  "ra-tafkhim": [
+   "Krupno ra",
+   "Ovo ra je krupno zbog vokala na njemu ili prije njega, ili zato što poslije njega u riječi dolazi krupan harf."
+  ],
+  "ra-tarqiq": [
+   "Tanko ra",
+   "Ovo ra je tanko zbog kesre, ili zbog harfa ja prije njega kada stanete."
+  ],
+  "ra-takrir": [
+   "Ra s tešdidom",
+   "Nemojte ga kotrljati: jedan čvrst dodir jezika."
+  ],
+  "bayan-dad-zha": [
+   "Dad uz za",
+   "Sastaju se dva bliska harfa: svaki izgovorite jasno."
+  ],
+  "rawm": [
+   "Revm (po izboru, pri stajanju)",
+   "Kada stajete, možete pustiti da se čuje slab dio posljednjeg vokala."
+  ],
+  "ishmam": [
+   "Išmam (po izboru, pri stajanju)",
+   "Kada stajete na dammi, možete zaobliti usne bez glasa."
+  ],
+  "waqf-ta-maftuha": [
+   "Stajanje na t",
+   "Ovaj završetak napisan je otvorenim ta, pa pri stajanju ostaje glas t."
+  ],
+  "idgham-mithlayn": [
+   "Dva ista harfa",
+   "Prvi ima sukun, pa njih dva postaju jedan udvojen harf."
+  ],
+  "idgham-mutajanisayn": [
+   "Dva harfa s istog mjesta",
+   "Prvi se uklapa u {n}, koji izlazi s istog mjesta."
+  ],
+  "idgham-mutaqaribayn": [
+   "Dva bliska harfa",
+   "Prvi se uklapa u {n}, koji izlazi s bliskog mjesta."
+  ],
+  "qalqalah-sughra": [
+   "Kalkala",
+   "Jedan od harfova قطب جد sa sukunom: neka lahko odskoči."
+  ],
+  "qalqalah-kubra": [
+   "Jača kalkala",
+   "Stajete na jednom od harfova قطب جد: odskok je jači."
+  ],
+  "madd-tabii": [
+   "Prirodni medd",
+   "Dugi vokal iza kojeg nema ničega što bi ga produžilo: dva hareketa."
+  ],
+  "madd-badal": [
+   "Medd bedel",
+   "Hemze dolazi prije dugog vokala: dva hareketa kod Hafsa."
+  ],
+  "madd-muttasil": [
+   "Medd muttesil",
+   "Poslije dugog vokala dolazi hemze u istoj riječi: četiri ili pet hareketa."
+  ],
+  "madd-munfasil": [
+   "Medd munfesil",
+   "Dugi vokal je na kraju jedne riječi, a hemze na početku sljedeće: četiri ili pet hareketa."
+  ],
+  "madd-arid-lissukun": [
+   "Medd zbog stajanja",
+   "Stajanjem poslije dugog vokala nastaje sukun: dva, četiri ili šest hareketa."
+  ],
+  "madd-lin": [
+   "Medd lin",
+   "Stajete poslije mekog vav ili ja: dva, četiri ili šest hareketa."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Medd lazim",
+   "Poslije dugog vokala u istoj riječi dolazi udvojen harf: šest hareketa."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Medd lazim",
+   "Poslije dugog vokala dolazi harf sa stalnim sukunom: šest hareketa."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Medd lazim u početnom harfu",
+   "Ime harfa duži se šest hareketa i uklapa u sljedeći."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Medd lazim u početnom harfu",
+   "Ime harfa duži se šest hareketa."
+  ],
+  "madd-iwad": [
+   "Stajanje na -en (-an)",
+   "Pri stajanju završetak -en (-an) postaje dugo a od dva hareketa (ne na okruglom ta)."
+  ],
+  "hamzat-wasl": [
+   "Hemzetul-vasl",
+   "Piše se, ali se ne izgovara kada spajate s prethodnom riječi."
+  ],
+  "silent": [
+   "Nijemi harf",
+   "Piše se, ali se ne izgovara."
+  ],
+  "sakt": [
+   "Sekta",
+   "Nakratko zastanite bez uzimanja daha, pa nastavite."
+  ]
+ },
+ "reciters": {
+  "6": "Mahmud Halil el-Husari",
+  "13": "Sa’d el-Gamidi",
+  "7": "Mišari Rašid el-Afasi",
+  "9008": "Mahir el-Muajkili",
+  "1": "Abdul-Basit (mudževved, sporo)",
+  "9002": "Muhammed el-Luhajdan",
+  "warsh": "el-Husari (Verš)",
+  "qalun": "el-Husari (Kalun)",
+  "duri": "el-Husari (Duri)"
+ },
+ "name": "Bosanski",
+ "checked": false,
+ "count": {
+  "one": "{n} hareket",
+  "few": "{n} hareketa",
+  "other": "{n} hareketa"
+ },
+ "ui": {
+  "play": "Pusti",
+  "slow": "Sporije",
+  "loop": "Ponavljaj",
+  "soon": "Piše se",
+  "share": "Pošaljite ovu stranicu razredu",
+  "copied": "Link je kopiran. Zalijepite ga u poruku razredu.",
+  "print": "Odštampajte ovu stranicu",
+  "sheet": "Odštampajte ovu tabelu",
+  "ayah": "Cijeli ajet",
+  "change": "(pritisnite da promijenite učača)",
+  "line": "stih",
+  "fullPoem": "cijela pjesma",
+  "read": "pročitajte",
+  "source": "Izvor",
+  "onPage": "Na ovoj stranici",
+  "home": "Gunna",
+  "next": "Učite dalje",
+  "sources": "Odakle ovo dolazi",
+  "skip": "Preskočite na sadržaj",
+  "menu": "Glavni meni",
+  "dev": "Za programere",
+  "devLong": "Za programere: biblioteka ghunna",
+  "crumb": "Ovdje ste",
+  "footer": "Stranica",
+  "teacher": "Tedžvid se uči slušanjem, od učitelja. Ove stranice koristite da pravilo razumijete i vježbate, a učitelj neka sluša vaše učenje.",
+  "credit": "Tekst Kur’ana: Tanzil. Snimci dolaze sa stranica quranicaudio.com i mp3quran.net. Ako na stranici ne piše drugačije, pravila su po Hafsu od Asima, putem Šatibijje.",
+  "dg": {
+   "nose": "nos",
+   "mouth": "usta",
+   "tongue": "jezik",
+   "palate": "meko nepce",
+   "lips": "usne"
+  },
+  "player": {
+   "play": "Pusti",
+   "stop": "Zaustavi",
+   "fail": "Ovaj snimak se nije učitao. Pokušajte s drugim učačem.",
+   "from": "Učenje sa stranice",
+   "now": "Uči:"
+  }
+ },
+ "sources": {
+  "BSST": "<a href=\"https://islamhouse.com/48219\" rel=\"noopener\">Muharem Štulanović, „Podsjetnik iz tedžvida“, IslamHouse</a>",
+  "BSSI": "<a href=\"http://cukmostar.org/Home/Text/1082\" rel=\"noopener\">„Tedžvid h. hafiza Asima-ef. Sirće“, komentar Fadil Fazlić, Centar za učenje Kur’ana Mostar</a>",
+  "BSSO": "<a href=\"https://fin.unsa.ba/wp-content/uploads/2021/06/024_Zbornik-24-2020.pdf\" rel=\"noopener\">Dževad Šošić, „Sedam kira’eta u suri Jasin“, Zbornik radova Fakulteta islamskih nauka u Sarajevu 24 (2020), str. 54</a>"
+ }
+}

@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Sura <select name="surah"></select></label><label>Ajet <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Stajem na kraju ajeta</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Pusti ajet</span></button><button type="button" data-prev>Prethodni ajet</button><button type="button" data-next>Sljedeći ajet</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Svako pravilo u ovom ajetu</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"Ovo se nije učitalo. Provjerite vezu i pokušajte ponovo.","word":"Pravila u riječi","all":"Svako pravilo u ovom ajetu. Pritisnite riječ da vidite samo njena pravila.","none":"Ovdje nema posebnog pravila: izgovorite svaki harf kako je napisan.","learn":"Naučite ovo pravilo","src":"Izvor:","tuhfah":"Tuhfetul-etfal, stih","jazariyyah":"Džezerijja, stih","next":"sljedeći harf"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
