@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Giriş",
+  "9": "Harflerin mahreçleri",
+  "20": "Harflerin sıfatları",
+  "27": "Tecvidin kendisi",
+  "34": "Dikkat edilecek bazı şeyler",
+  "41": "Ra harfi",
+  "44": "Lam harfi ve başka hükümler",
+  "52": "Dad ve zı",
+  "62": "Şeddeli nun ve mim, sakin mim",
+  "65": "Sakin nun ve tenvin",
+  "69": "Med",
+  "73": "Nerede durulur, nereden başlanır",
+  "79": "Ayrı ve bitişik yazılan kelimeler",
+  "94": "Açık te",
+  "101": "Vasıl hemzesi",
+  "104": "Kelimenin sonunda nasıl durulur"
+ },
+ "lines": {
+  "1": {
+   "tr": "İşiten Rabbin affını uman kişi, Şâfiî Muhammed ibnü’l-Cezerî der ki:",
+   "ex": "Şair size adını söylüyor. Hicrî 751’de doğmuş, 833’te, yani miladî 1429’da vefat etmiştir. Şâfiî, İmam Şâfiî’nin mezhebinden olduğunu gösterir."
+  },
+  "2": {
+   "tr": "Hamd Allah’a aittir. Allah, peygamberine ve seçtiği kuluna salât eylesin:",
+   "ex": "Cümle sonraki beyitte sürer, Peygamberimizin ﷺ adı orada geçer."
+  },
+  "3": {
+   "tr": "Muhammed’e, ailesine, ashabına, Kur’an okutana ve onu sevene.",
+   "ex": "Bu duada kimler var, bakın: Kur’an okutanlar ve onu seven herkes."
+  },
+  "4": {
+   "tr": "Bundan sonra: bu bir mukaddimedir, Kur’an okuyanın bilmesi gerekenlere bir giriştir.",
+   "ex": "Şiir adını buradan alır: el-Mukaddime. Şairi İbnü’l-Cezerî olduğu için “el-Cezeriyye” de eklenir."
+  },
+  "5": {
+   "tr": "Çünkü okumaya başlamadan önce ilk olarak şunları bilmeleri onlara kesin bir görevdir:",
+   "ex": "Cümle üç beyit daha sürer. Şârihler bu “görev” sözünü açıklar. Ali el-Kârî’ye göre bu çoğunlukla bir sanatın gerektirdiği türden, onsuz olunamayan bir görevdir. Zekeriyyâ el-Ensârî, hatanın anlamı veya dil bilgisini bozacağı yerde bunun dinî bir görev de olduğunu ekler."
+  },
+  "6": {
+   "tr": "harflerin mahreçleri ve sıfatları, en açık dille okuyabilsinler diye.",
+   "ex": "Bir harfin mahreci, ağzınızda veya boğazınızda çıktığı yerdir. Sıfatları, nasıl duyulduğudur. İkisini de öğrenin; harfleriniz Kur’an’ın indiği o açık Arapça gibi duyulur."
+  },
+  "7": {
+   "tr": "Tecvidi, durulacak yerleri ve mushaflarda yazılanı özenle öğrensinler:",
+   "ex": "Tecvid, her harfe hakkını vermektir. Mushaf, Kur’an’ın yazılı nüshasıdır. Bu beyit ve sonraki, şiirin öğreteceklerini sıralar."
+  },
+  "8": {
+   "tr": "orada ayrı veya bitişik yazılan her kelimeyi ve <x-a>ة</x-a> ile yazılmayan her dişilik tesini.",
+   "ex": "Bazı küçük kelimeler bir yerde iki kelime, başka yerde tek kelime yazılır. Bazı kelimeler açık <x-a>ت</x-a> ile biter, oysa siz orada <x-a>ة</x-a> beklersiniz. Nefesiniz yetmeyip orada durmak zorunda kalınca bu önemlidir."
+  },
+  "9": {
+   "tr": "Harflerin mahreçleri, bunları deneyip sınayanın seçtiği görüşe göre on yedidir.",
+   "ex": "Bir harfin çıktığı bu yere mahreç denir. Onu bulmak için harfi harekesiz okuyun ve sesin nerede kesildiğini hissedin. Başka âlimler on altı veya on dört sayar, ama harfler aynı şekilde okunur."
+  },
+  "10": {
+   "tr": "Ağız ve boğazdaki boşluk, elifle iki kardeşinindir. Bunlar med harfleridir ve havada son bulur.",
+   "ex": "Med uzun ses demektir. Üç uzun ses, yani <x-a>ا و ي</x-a>, ağzınızın hiçbir yerine değmez. Ses, nefes bitene kadar akar."
+  },
+  "11": {
+   "tr": "Sonra boğazın en derin yeri hemze ve <x-a>هـ</x-a> içindir. Sonra ortası <x-a>ع</x-a> ve <x-a>ح</x-a> içindir.",
+   "ex": "Hemze, sesinizin bir an kesilmesidir: <x-a>ء</x-a>. En derin yer, göğsünüze en yakın olan yerdir."
+  },
+  "12": {
+   "tr": "En yakın yerinde <x-a>غ</x-a> ve komşusu <x-a>خ</x-a> vardır. Kaf ise dilin en arkasından, yukarıdan çıkar. Sonra kef",
+   "ex": "Boğazın en yakın yeri, ağzınızın hemen yanındaki kısımdır. <x-a>ق</x-a> için dilinizin arkası, üstündeki yumuşak damağa değer. <x-a>ك</x-a> harfinin yeri sonraki beyittedir."
+  },
+  "13": {
+   "tr": "daha aşağıdadır. Dilin ortası <x-a>ج</x-a>, <x-a>ش</x-a> ve <x-a>ي</x-a> içindir. Dad ise dilin yan kenarından çıkar, yaklaştığında",
+   "ex": "“Daha aşağı” sözü, ağzınızda biraz daha önde demektir. <x-a>ج ش ي</x-a> için dilin ortası damağa yükselir. Buradaki <x-a>ي</x-a> uzun ses değil, ünsüz olan yedir."
+  },
+  "14": {
+   "tr": "soldan veya sağdan azı dişlerine. Lam da kenarın en yakın yerinden ucuna kadar olan kısımdan çıkar.",
+   "ex": "<x-a>ض</x-a> için dilin yan kenarını üst azı dişleri boyunca bastırın. Ali el-Kârî, sol tarafın daha kolay ve daha yaygın olduğunu söyler. <x-a>ل</x-a> için dilin ön kenarını, dişlerin üstündeki diş etine değdirin."
+  },
+  "15": {
+   "tr": "Nunu dilin ucundan, onun altından çıkarın. Ra ona yakındır, dilin üstüne doğru biraz daha içeridedir.",
+   "ex": "“Altından” sözü, lamın yerinin hemen altı demektir. <x-a>ر</x-a> için dilin ucu, <x-a>ن</x-a> harfinin yerine yaklaşır ve dilin üstünden küçük bir kısım da buna katılır."
+  },
+  "16": {
+   "tr": "Tı, dal ve te dilin ucundan ve üst ön dişlerden çıkar. Islıklı harflerin yeri de",
+   "ex": "<x-a>ط د ت</x-a> aynı yerden çıkar: dilin ucu, üst ön dişlerin dibinde. Islıklı harfler <x-a>ص ز س</x-a> harfleridir."
+  },
+  "17": {
+   "tr": "yine dilin ucu ve alt ön dişlerin üstüdür. <x-a>ظ</x-a>, <x-a>ذ</x-a> ve <x-a>ث</x-a> ise üst dişlerindir,",
+   "ex": "<x-a>ص ز س</x-a> için dilin ucu alt ön dişlere yaklaşır ve hava için dar bir aralık bırakır. <x-a>ظ ذ ث</x-a> harflerinin yerini sonraki beyit tamamlar."
+  },
+  "18": {
+   "tr": "ikisinin de uçlarından. Dudağın içinden de, üst ön dişlerin uçlarıyla birlikte fe çıkar.",
+   "ex": "“İkisi” sözü dil ile üst dişlerdir, yani <x-a>ظ ذ ث</x-a> için dilinizin ucu üst dişlerin kenarına değer. <x-a>ف</x-a> için üst dişler alt dudağın içine değer."
+  },
+  "19": {
+   "tr": "İki dudak <x-a>و</x-a>, <x-a>ب</x-a> ve <x-a>م</x-a> içindir. Gunnenin mahreci de genizdir (hayşûm).",
+   "ex": "Gunne, nun ve mimdeki geniz sesidir. Onu tutarken burnunuzu kapatın, ses kesilir. Nereden geldiğini böyle anlarsınız."
+  },
+  "20": {
+   "tr": "Sıfatları nefessiz, akan, alçakta, açık ve ağır söylenen diye sayılır. Şimdi karşıtlarını söyleyin.",
+   "ex": "Bunlar, çiftler hâlinde gelen on sıfatın beşidir. Adları cehr, rihvet, istifâl, infitâh ve ısmâttır. Sonraki beyitler, karşıt sıfatı taşıyan harfleri sıralar."
+  },
+  "21": {
+   "tr": "Nefesli harfler <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a> sözündedir. Kapanan harfler <x-a>أَجِدْ قَطٍ بَكَتْ</x-a> sözündedir.",
+   "ex": "On harf nefesi akıtır: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Bu, cehrin karşıtı olan hemstir. Sekiz harfte ses kapanır: <x-a>أ ج د ق ط ب ك ت</x-a>. Bu, rihvetin karşıtı olan şiddettir."
+  },
+  "22": {
+   "tr": "Akan ile kapanan arasında <x-a>لِنْ عُمَرْ</x-a> harfleri vardır. Yükselen yedi harfin hepsi <x-a>خُصَّ ضَغْطٍ قِظْ</x-a> sözünde toplanmıştır.",
+   "ex": "<x-a>ل ن ع م ر</x-a> harflerinde ses yarı tutulur, yarı akar. <x-a>خ ص ض غ ط ق ظ</x-a> için dilinizin arkası yükselir ve bu onları kalın yapar. Bu, istifâlin karşıtı olan isti‘lâdır."
+  },
+  "23": {
+   "tr": "Sad, dad, tı ve zı örtülü harflerdir. <x-a>فَرَّ مِنْ لُبِّ</x-a> sözü de kolay söylenen harfleri toplar.",
+   "ex": "<x-a>ص ض ط ظ</x-a> harflerinde dil, damağı bir kapak gibi örter. Bu, açık olmanın karşıtı olan ıtbâktır. <x-a>ف ر م ن ل ب</x-a> harfleri dilin ucundan veya dudaklardan kolayca kayıp çıkar. Bu, ağır söylenmenin karşıtı olan izlâktır."
+  },
+  "24": {
+   "tr": "Islıklı harfler <x-a>ص</x-a>, <x-a>ز</x-a> ve <x-a>س</x-a> harfleridir. Kalkale <x-a>قُطْبُ جَدٍ</x-a> sözündedir. Lîn harfleri de",
+   "ex": "Şimdi karşıtı olmayan yedi sıfat geliyor. <x-a>ص ز س</x-a> harflerine ince bir ıslık eşlik eder. Kalkale, <x-a>ق ط ب ج د</x-a> harekesizken duyulan hafif bir sekmedir. Lîn harfleri sonraki beyittedir."
+  },
+  "25": {
+   "tr": "öncesinde üstün bulunan sakin <x-a>و</x-a> ve <x-a>ي</x-a> harfleridir. İnhirâf, yani sapma da doğru görüşe göre",
+   "ex": "Üstün, kısa “e” veya “a” sesidir. Yani lîn, şu kelimelerdeki yumuşak sestir: <x-q v=\"2:38\" w=\"13\"/> ve <x-q v=\"3:96\" w=\"3\"/>. Sapma (inhirâf), sonraki beyitteki iki harfindir."
+  },
+  "26": {
+   "tr": "lam ve radadır. Raya bir de tekrîr verilmiştir. Yayılma şın içindir. Dadı ise uzatarak okuyun.",
+   "ex": "<x-a>ل</x-a> ve <x-a>ر</x-a> harflerinin sesi dilin çevresinden dolanır. Tekrîr, <x-a>ر</x-a> harfinin titreyebilmesidir. <x-a>ش</x-a> harfinin havası ağzın içinde yayılır. <x-a>ض</x-a> harfinin sesi dilin yan kenarı boyunca ilerler."
+  },
+  "27": {
+   "tr": "Tecvidi uygulamak kesin bir görevdir. Kur’an’ı doğru okumayan günahkârdır.",
+   "ex": "Bu sözler bize iki şekilde ulaşmıştır ve ikisi de şaire dayandırılır: burada basıldığı gibi “<b>doğru</b> okumayan” ve “<b>tecvidle</b> okumayan”. İlki yanlış okumayı kınar. İkincisi, sözün görünen anlamıyla, tecvidi bırakmayı kınar. Zekeriyyâ el-Ensârî ve Ali el-Kârî bu günahı, anlamı veya dil bilgisini bozan okuyuş diye açıklar; Kârî ince noktaları ise müstehap sayar. Kârî, şairin oğlunun gizli hataları da buna kattığını aktarır. Âlimlerin bu görev hakkında söylediklerini ders anlatır."
+  },
+  "28": {
+   "tr": "Çünkü Allah onu tecvidle indirdi ve O’ndan bize böyle ulaştı.",
+   "ex": "Kur’an yalnız yazılmadı. Baştan beri özenle okundu ve her hoca bu okuyuşu bir sonrakine aktardı."
+  },
+  "29": {
+   "tr": "Tecvid ayrıca tilavetin süsü, edanın ve kıraatin güzelliğidir.",
+   "ex": "İyi bir tecvid, zaten değerli olan bir şeyin üzerindeki mücevher gibi okuyuşunuzu güzelleştirir."
+  },
+  "30": {
+   "tr": "Tecvid, harflere haklarını, yani kendilerine ait her sıfatı ve bundan doğanı vermektir.",
+   "ex": "Harfin “hakkı”, onda hep bulunan şeydir, mesela <x-a>ص</x-a> harfinde dilin yükselmesi. “Bundan doğan” ise onun sonucudur, mesela kalın ses."
+  },
+  "31": {
+   "tr": "Her harfi aslına döndürmek ve benzerini de aynı şekilde okumaktır.",
+   "ex": "Aslı, harfin çıktığı yerdir. Tutarlı olun: bir kelimede <x-a>ق</x-a> harfini güzel okuduysanız sonrakinde de öyle okuyun."
+  },
+  "32": {
+   "tr": "Eksiksiz olsun, zorlanmadan, okuyuşta incelikle ve aşırıya kaçmadan.",
+   "ex": "Her kuralı tam uygulayın, ama abartmayın. İyi tecvid kasılmış değil, rahat duyulur."
+  },
+  "33": {
+   "tr": "Tecvidi elde etmek ile onu bırakmak arasında, kişinin ağzıyla alıştırma yapmasından başka bir şey yoktur.",
+   "ex": "Zor geldiğinde bu beyti hatırlayın. Tecvid, iyi bir hocanın ardından tekrar tekrar okuyarak kazanılır."
+  },
+  "34": {
+   "tr": "Öyleyse alçakta kalan harfleri ince okuyun ve elifi kalın okumaktan sakının.",
+   "ex": "Alçakta kalan harfler, <x-a>خ ص ض غ ط ق ظ</x-a> dışındaki bütün harflerdir. Beyit her eliften söz eder, ama şairin kendi kitabı en-Neşr, elifin önceki harfe uyduğunu söyler. Dersimiz de bunu öğretir: kalın harften sonra kalın, ince harften sonra ince."
+  },
+  "35": {
+   "tr": "Şu kelimelerin hemzesini ince okuyun: <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> ve <x-a>اللَّه</x-a>. Sonra <x-a>لِلَّهِ</x-a> ile <x-a>لَنَا</x-a> kelimelerinin lamını,",
+   "ex": "Bunları şuralarda görürsünüz: <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> ve <x-q v=\"2:7\" w=\"2\"/>, sonra <x-q v=\"1:2\" w=\"2\"/> ve <x-q v=\"2:32\" w=\"5\"/>. Ardından gelen harf kalın olsa bile hemzenin kalınlaşmasına izin vermeyin."
+  },
+  "36": {
+   "tr": "ve şunların lamını: <x-a>وَلْيَتَلَطَّفْ</x-a>, <x-a>عَلَى اللَّه</x-a> ve <x-a>وَلَا الض</x-a>. Bir de <x-a>مَخْمَصَة</x-a> ile <x-a>مَرَض</x-a> kelimelerinin mimini,",
+   "ex": "Buradaki her ince harf, kalın bir harfin yakınındadır. Bu yüzden onu yanlışlıkla kalın okumak kolaydır. Geçtikleri yerler: <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> ve <x-q v=\"2:10\" w=\"3\"/>. Şair <x-a>ولا الضالين</x-a> sözünü yalnız beyte sığsın diye keser."
+  },
+  "37": {
+   "tr": "ve <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> ve <x-a>بِذِي</x-a> kelimelerinin besini. Ses kapanmasına ve nefessizliğe de özen gösterin,",
+   "ex": "Kelimelerin yerleri: <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> ve <x-q v=\"4:36\" w=\"9\"/>. Beyi ince tutun, ama güçlü de tutun. Örnekler sonraki beyittedir."
+  },
+  "38": {
+   "tr": "bede ve cimde olan bu sıfatlara, şunlarda olduğu gibi: <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> ve <x-a>الْفَجْر</x-a>.",
+   "ex": "Geçtikleri yerler: <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> ve <x-q v=\"2:187\" w=\"42\"/>. Sesi tam kapatın, nefes kaçırmayın. Yoksa <x-a>ب</x-a> harfi <x-a>ف</x-a> gibi, <x-a>ج</x-a> harfi de <x-a>ش</x-a> gibi duyulmaya başlar."
+  },
+  "39": {
+   "tr": "Kalkale harfi sakinse onu açıkça belli edin. Üzerinde durursanız daha da belirgin olur.",
+   "ex": "Kalkale, <x-a>ق ط ب ج د</x-a> harflerindeki hafif sekmedir. Okuyuşun ortasında hafiftir, durduğunuzda daha güçlüdür."
+  },
+  "40": {
+   "tr": "<x-a>ح</x-a> harfini <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> ve <x-a>الْحَقّ</x-a> kelimelerinde, <x-a>س</x-a> harfini de <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> ve <x-a>يَسْقُو</x-a> kelimelerinde açıkça belli edin.",
+   "ex": "Yakınlarında kalın bir harf olsa da <x-a>ح</x-a> ve <x-a>س</x-a> ince kalsın. <x-a>س</x-a> kalınlaşırsa <x-a>ص</x-a> olur. Geçtikleri yerler: <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> ve <x-q v=\"28:23\" w=\"10\"/>. Şair son iki kelimeyi beyte sığsın diye kısaltır."
+  },
+  "41": {
+   "tr": "Ra esreliyse onu ince okuyun. Esreden sonra gelip sakin olunca da böyledir,",
+   "ex": "Esre, kısa “i” sesidir. Örnekler: <x-q v=\"2:22\" w=\"16\"/> kelimesinde ra esrelidir, <x-q v=\"2:49\" w=\"5\"/> kelimesinde ise esreden sonra gelir. Sınırları sonraki beyit verir."
+  },
+  "42": {
+   "tr": "yeter ki ardından yükselen bir harf gelmesin ve esre asıl olsun.",
+   "ex": "Aynı kelimede ardından yükselen bir harf gelirse ra kalın kalır: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> ve <x-q v=\"89:14\" w=\"3\"/>. Esre yalnız başlamanıza veya bağlamanıza yardım ediyorsa asıl değildir, mesela: <x-q v=\"89:28\" w=\"1\"/>. O zaman da ra kalındır."
+  },
+  "43": {
+   "tr": "<x-a>فِرْق</x-a> kelimesinde, bulunan esreden dolayı görüş ayrılığı vardır. Ra şeddeliyse tekrîrini gizleyin.",
+   "ex": "Kelime Şuarâ suresindedir: <x-q v=\"26:63\" w=\"11\"/>. Radan sonra yükselen bir harf gelir, ama o harf esrelidir ve bu onu zayıflatır. Bu yüzden ra kalın da ince de okunabilir. Dersimiz, ince okuyuşun daha yaygın olduğunu söyler. Şeddeli rada diliniz yalnız bir kez değsin."
+  },
+  "44": {
+   "tr": "Allah isminin lamını üstünden veya ötreden sonra kalın okuyun. <x-a>عَبْدُ اللَّه</x-a> böyledir.",
+   "ex": "Ötre, kısa “u” sesidir. Şu örnekte ilk kelimenin sonunda vardır: <x-q v=\"19:30\" w=\"3-4\"/>. Esreden sonra ise bu ismin lamı incedir."
+  },
+  "45": {
+   "tr": "Yükselen harfleri kalın okuyun, örtülü olanlara daha çok güç verin. <x-a>قَالَ</x-a> ve <x-a>الْعَصَا</x-a> böyledir.",
+   "ex": "<x-a>ق</x-a> harfi, <x-a>قال</x-a> kelimesinde yükselir, bu yüzden kalındır. <x-a>ص</x-a> harfi ise <x-a>العصا</x-a> kelimesinde hem yükselir hem örtülüdür, bu yüzden daha kalındır. Örtülü harfler şunlardır: <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "<x-a>أَحَطتُ</x-a> ve <x-a>بَسَطتَ</x-a> kelimelerinde ıtbâkı açıkça belli edin. <x-a>نَخْلُقكُّم</x-a> kelimesinde ise görüş ayrılığı vardır.",
+   "ex": "<x-q v=\"27:22\" w=\"5\"/> ve <x-q v=\"5:28\" w=\"2\"/> kelimelerinde <x-a>ط</x-a> harfi <x-a>ت</x-a> harfine katılır, ama kalınlığını korur. <x-q v=\"77:20\" w=\"2\"/> kelimesinde <x-a>ق</x-a> harfi <x-a>ك</x-a> harfine girer. Bazı okuyucular kalınlığından bir iz bırakır. Şairin tercih ettiği ve çoğunluğun yaptığı, tamamen katmaktır."
+  },
+  "47": {
+   "tr": "Şu kelimelerin sükûnuna özen gösterin: <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> ve <x-a>الْمَغْضُوب</x-a>, bir de <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Sükûn, harfin harekesiz olmasıdır. Şu harflerden sonra küçük bir hareke kaçırmayın: <x-a>ل</x-a>, <x-a>ن</x-a>, <x-a>غ</x-a> ve ikinci <x-a>ل</x-a>. Geçtikleri yerler: <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> ve <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "<x-a>مَحْذُورًا</x-a> ve <x-a>عَسَى</x-a> kelimelerinde açık sesi saf tutun, yoksa <x-a>مَحْظُورًا</x-a> ve <x-a>عَصَى</x-a> ile karışabilir.",
+   "ex": "Tek bir kalın harf kelimeyi değiştirir. <x-q v=\"17:57\" w=\"18\"/> korkulan bir şeydir, <x-q v=\"17:20\" w=\"12\"/> ise kısıtlanmış bir şeydir. <x-q v=\"17:79\" w=\"7\"/> “umulur ki” demektir, <x-q v=\"20:121\" w=\"12\"/> ise “ve karşı geldi” demektir."
+  },
+  "49": {
+   "tr": "Kef ve tenin ses kapanmasını gözetin. <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> ve <x-a>فِتْنَة</x-a> böyledir.",
+   "ex": "Her <x-a>ك</x-a> ve her <x-a>ت</x-a> için sesi kapatın. Aynı harf iki kez gelirse ikisini de açıkça okuyun, mesela: <x-q v=\"35:14\" w=\"14\"/> ve <x-q v=\"16:28\" w=\"2\"/>. Üçüncü kelime şuradadır: <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Aynı veya aynı cinsten iki harfin ilki sakinse onu katın. <x-a>قُل رَّبِّ</x-a> ve <x-a>بَل لَّا</x-a> böyledir. Ama şunları ayrı okuyun:",
+   "ex": "Şuralarda tek bir şeddeli harf okuyun: <x-q v=\"20:114\" w=\"14-15\"/> ve <x-q v=\"23:56\" w=\"5-6\"/>. Beyit, <x-a>ل</x-a> ile <x-a>ر</x-a> harflerini bir cinsten sayar. Birçok âlim ve bizim dersimiz onlara mahreci yakın harfler der. Katma işi aynıdır."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, ayrıca <x-a>قَالُوا وَهُمْ</x-a> ve <x-a>قُلْ نَعَمْ</x-a>, bir de <x-a>سَبِّحْهُ</x-a>, bir de <x-a>لَا تُزِغْ قُلُوبَ</x-a>, bir de <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Burada katmayın. <x-q v=\"32:5\" w=\"10-11\"/> ve <x-q v=\"26:96\" w=\"1-2\"/> örneklerinde ilk harf uzun sestir. <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> ve <x-q v=\"37:142\" w=\"1\"/> örneklerinde ise iki harf birbirine yakındır, ama her biri açıkça okunur."
+  },
+  "52": {
+   "tr": "Dadı, uzanması ve mahreciyle zıdan ayırın. Zı ile yazılan kelimelerin hepsi şimdi geliyor:",
+   "ex": "<x-a>ض</x-a> dilin yan kenarından, <x-a>ظ</x-a> dilin ucundan çıkar. İkisi de kalındır, bu yüzden karıştırılır. Zı bulunan kelimeler daha azdır, bu yüzden şair onların kelime ailelerini sonraki beyitlerde sıralar. Bir kelime bu listeden değilse harfi <x-a>ض</x-a> olur."
+  },
+  "53": {
+   "tr": "göç, gölge, öğle vakti, büyüklük ve koruma; uyandırma, mühlet verme, kemik, sırt ve söz söyleme;",
+   "ex": "Bu ailelerden Kur’an kelimeleri: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> ve <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "açık olan, alevli ateş, yalın alev, öfkeyi yutma ve zulüm; sert ol, karanlık, tırnak, bekle ve susuzluk;",
+   "ex": "Bu ailelerden: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> ve <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "zafer verdi, bütün biçimleriyle zan ve öğüt verme, ama <x-a>عِضِينَ</x-a> değil. <x-a>ظَلَّ</x-a> Nahl ve Zuhruf surelerinde aynıdır;",
+   "ex": "Bu ailelerden: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> ve <x-q v=\"4:63\" w=\"10\"/>. Hicr suresindeki <x-q v=\"15:91\" w=\"4\"/> kelimesi “öğüt” kelimesine benzer, ama harfi <x-a>ض</x-a> olur ve “parça parça” demektir. Buradaki <x-a>ظل</x-a> “oldu” anlamındadır: Nahl <x-q v=\"16:58\" w=\"5\"/> ve Zuhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "ve <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, Rûm suresinde de <x-a>ظَلُّوا</x-a>, Hicr suresindeki gibi; Şuarâ suresinde <x-a>ظَلَّتْ</x-a>, bir de <x-a>نَظَلُّ</x-a>;",
+   "ex": "Bunlar aynı fiilin, yani “olmak” veya “sürdürmek” fiilinin başka biçimleridir. Yerleri Tâhâ <x-q v=\"20:97\" w=\"20\"/>, Vâkıa <x-q v=\"56:65\" w=\"5\"/>, Rûm <x-q v=\"30:51\" w=\"6\"/>, Hicr <x-q v=\"15:14\" w=\"7\"/> ve iki kez Şuarâ: <x-q v=\"26:4\" w=\"8\"/> ve <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, bir de <x-a>مَحْظُورًا</x-a> ile birlikte <x-a>الْمُحْتَظِر</x-a>, bir de <x-a>كُنتَ فَظًّا</x-a> ve bakmakla ilgili bütün kelimeler;",
+   "ex": "Yerleri Şûrâ <x-q v=\"42:33\" w=\"5\"/>, İsrâ <x-q v=\"17:20\" w=\"12\"/>, Kamer <x-q v=\"54:31\" w=\"8\"/> ve Âl-i İmrân <x-q v=\"3:159\" w=\"8-9\"/> sureleridir. Şûrâ suresindeki, 55. beyitte başlayan fiilin dokuzuncu ve son yeridir. Bakmaya bir örnek: <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "ama “veyl” suresi, “hel” suresi ve ilk <x-a>نَاضِرَة</x-a> bunun dışındadır. Öfke de böyledir, ama Ra’d ve Hûd surelerindekiler değil, onlar başka kelimelerdir.",
+   "ex": "Parlak, mutlu bir yüzü anlatan üç kelimenin harfi <x-a>ض</x-a> olur: Mutaffifîn <x-q v=\"83:24\" w=\"4\"/>, İnsan <x-q v=\"76:11\" w=\"7\"/> ve Kıyâme <x-q v=\"75:22\" w=\"3\"/>. Öfke kelimesinde <x-a>ظ</x-a> vardır, mesela: <x-q v=\"3:119\" w=\"19\"/>. Ra’d <x-q v=\"13:8\" w=\"8\"/> ve Hûd <x-q v=\"11:44\" w=\"7\"/> surelerindeki kelimelerin harfi ise <x-a>ض</x-a> olur, çünkü rahimlerdekinin veya suyun azalmasıyla ilgilidirler."
+  },
+  "59": {
+   "tr": "Pay da böyledir, ama yedirmeye teşvik etmek değil. <x-a>ظَنِين</x-a> kelimesindeki görüş ayrılığı ise meşhurdur.",
+   "ex": "“Pay” kelimesinde <x-a>ظ</x-a> vardır, mesela: <x-q v=\"3:176\" w=\"17\"/>. “Teşvik etmek” kelimesinde <x-a>ض</x-a> vardır: Hâkka <x-q v=\"69:34\" w=\"2\"/>, Fecr <x-q v=\"89:18\" w=\"2\"/> ve Mâûn <x-q v=\"107:3\" w=\"2\"/>. Tekvîr suresinde Hafs ve imamların çoğu <x-q v=\"81:24\" w=\"5\"/> kelimesini <x-a>ض</x-a> ile okur: Peygamberimiz ﷺ kendisine vahyedileni saklamaz. En tanınmış yedi imamdan İbn Kesîr, Ebû Amr ve Kisâî ise <x-a>ظ</x-a> ile okur: o, bu konuda zan altında değildir."
+  },
+  "60": {
+   "tr": "İkisi yan yana gelirse her birini açıkça belli etmek gerekir: <x-a>أَنقَضَ ظَهْرَكَ</x-a> ve <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "“İkisi” <x-a>ض</x-a> ve <x-a>ظ</x-a> harfleridir. <x-q v=\"94:3\" w=\"2-3\"/> ve <x-q v=\"25:27\" w=\"2-3\"/> örneklerinde <x-a>ض</x-a> harfini dilinizin yan kenarından, sonra <x-a>ظ</x-a> harfini ucundan okuyun. Birbirine katmayın."
+  },
+  "61": {
+   "tr": "<x-a>اضْطُرَّ</x-a> kelimesinde de böyledir, <x-a>وَعَظْتَ</x-a> ve <x-a>أَفَضْتُمْ</x-a> kelimelerinde de. <x-a>هـ</x-a> harfini de <x-a>جِبَاهُهُمْ</x-a> ve <x-a>عَلَيْهِمْ</x-a> kelimelerinde saf tutun.",
+   "ex": "<x-a>ض</x-a> ve <x-a>ظ</x-a> harflerini <x-a>ط</x-a> ve <x-a>ت</x-a> harflerinden önce açık okuyun ve katmayın: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> ve <x-q v=\"2:198\" w=\"10\"/>. <x-a>هـ</x-a> zayıf bir sestir, kolayca kaybolur. Bu yüzden şuralarda açıkça okuyun: <x-q v=\"9:35\" w=\"9\"/> ve <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Şeddeli nun ve mimin gunnesini açıkça duyurun. Gizleyin",
+   "ex": "Şedde, harfin iki kez okunması demektir. Gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"103:2\" w=\"1\"/> ve <x-q v=\"78:1\" w=\"1\"/>. İkinci kural sonraki beyitte tamamlanır."
+  },
+  "63": {
+   "tr": "sakin mimi de gunneyle, be harfinden önce. Okuyuş ehlinin tercih ettiği görüş budur.",
+   "ex": "Bu, dudak ihfasıdır (ihfa-i şefevi). Dudaklarınızı hafifçe birbirine değdirin ve gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"105:4\" w=\"1-2\"/>. Bazı hocalar buradaki mimi açık okurdu. Şair gizlemeyi tercih etmiştir."
+  },
+  "64": {
+   "tr": "Diğer harflerden önce onu açıkça okuyun. <x-a>و</x-a> ve <x-a>ف</x-a> harflerinden önce gizlenmemesine dikkat edin.",
+   "ex": "Mim <x-a>و</x-a> gibi dudaklardan çıkar ve <x-a>ف</x-a> harfine yakındır, bu yüzden onu yutmak kolaydır. Şuralarda açıkça okuyun: <x-q v=\"1:7\" w=\"7-8\"/> ve <x-q v=\"2:39\" w=\"8-9\"/>. Başka bir mimden önce ise 50. beytin öğrettiği gibi katılır."
+  },
+  "65": {
+   "tr": "Tenvinin ve nunun hükmü şöyle bulunur: izhar, idgam, çevirme ve ihfa.",
+   "ex": "Tenvin, kelimenin sonuna eklenen “n” sesidir ve iki küçük hareke işaretiyle yazılır. Sakin nunla aynı dört kuralı vardır: açıkça okumak, katmak, başka bir harfe çevirmek veya gizlemek."
+  },
+  "66": {
+   "tr": "Boğaz harflerinden önce açıkça okuyun. Lam ve raya ise katın, her zaman gunnesiz.",
+   "ex": "Boğaz harfleri şunlardır: <x-a>ء هـ ع ح غ خ</x-a>. Bir örnek: <x-q v=\"2:62\" w=\"8-9\"/>. <x-a>ل</x-a> veya <x-a>ر</x-a> harfinden önce nun kaybolur ve gunne bırakmaz, mesela: <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "<x-a>يُومِنُ</x-a> kelimesinin harflerinde ise gunneyle katın, ama tek kelimedeyse değil. <x-a>دُنْيَا</x-a> ve <x-a>عَنْوَنُوا</x-a> böyledir.",
+   "ex": "<x-a>ي و م ن</x-a> harflerinden önce katın ve gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"2:8\" w=\"3-4\"/>. Tek kelimenin içinde nunu açıkça okuyun, mesela: <x-q v=\"79:38\" w=\"3\"/>. <x-a>عنونوا</x-a> kelimesi Kur’an’da yoktur. Yalnız nundan sonra <x-a>و</x-a> gelmesine bir örnektir. Kur’an’daki örnek şudur: <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Beden önce gunneyle çevrilir. Kalan harflerden önce de aynı şekilde ihfa yapılır.",
+   "ex": "<x-a>ب</x-a> harfinden önce nun, gunneli ve yumuşak bir mim olur. Bu iklabdır, mesela: <x-q v=\"2:27\" w=\"5-6\"/>. Diğer on beş harften önce onu gizleyin: dilinizi yerine basmayın ve gunneyi sürdürün, mesela: <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Med lâzım, vacip ve caiz olarak gelir. Sonuncusunda uzatmak da kısa tutmak da sabittir.",
+   "ex": "Lâzım kaçınılmaz, vacip gerekli, caiz serbest demektir. Tabiî bir uzun ses iki harekedir. Bu üçü, sonraki beyitlerin söylediği bir sebeple daha uzun olabilir."
+  },
+  "70": {
+   "tr": "Med harfinden sonra iki hâlde de sakin olan bir harf gelirse lâzımdır. Tam uzunlukta uzatılır.",
+   "ex": "“İki hâl” geçerken ve dururken demektir. Uzun sesten sonraki harfin kendi harekesi hiçbir zaman yoktur, mesela: <x-q v=\"80:33\" w=\"3\"/>. Altı hareke uzatın."
+  },
+  "71": {
+   "tr": "Hemzeden önce, ona bitişik olarak gelir ve ikisi bir kelimede toplanırsa vaciptir.",
+   "ex": "Bu, medd-i muttasıldır, mesela: <x-q v=\"2:19\" w=\"4\"/>. Beyit bir sayı vermez. Hafs dersimiz dört veya beş hareke öğretir."
+  },
+  "72": {
+   "tr": "Ayrı gelirse veya sükûn yalnız durduğunuz için ortaya çıkarsa her durumda caizdir.",
+   "ex": "Hemze sonraki kelimenin başındaysa medd-i munfasıldır, mesela: <x-q v=\"108:1\" w=\"1-2\"/>. Dersimiz Hafs için dört veya beş hareke öğretir. Durduğunuzda ise uzun sesi iki, dört veya altı hareke uzatabilirsiniz, mesela: <x-q v=\"1:5\" w=\"4\" stop/>."
+  },
+  "73": {
+   "tr": "Harfleri güzelce okuduktan sonra vakıfları, yani durulacak yerleri de bilmeniz gerekir",
+   "ex": "Güzel okumak yalnız harflerden ibaret değildir. Yanlış yerde durursanız dinleyen başka bir şey anlayabilir."
+  },
+  "74": {
+   "tr": "ve nereden başlanacağını. Bunlar üçe ayrılır: tâm, kâfî ve hasen.",
+   "ex": "Tâm tam, kâfî yeterli, hasen güzel demektir. Bunlar üç iyi duruştur. 77. beyit dördüncüsünü, çirkin olanı ekler."
+  },
+  "75": {
+   "tr": "Bunlar anlamı tamamlanan yerlerdedir. Sonrasıyla bir bağ yoksa veya bağ yalnız anlamdaysa sonrasından başlayın.",
+   "ex": "Bu beyit size iki duruş verir. Hiç bağ yoksa duruş tamdır. Yalnız konu sürüyorsa yeterlidir. İkisinden sonra da durun, nefes alın ve sonraki kelimeden devam edin."
+  },
+  "76": {
+   "tr": "Bunlar tâm ve sonra kâfîdir. Bağ sözün yapısındaysa oradan başlamayın, yalnız ayet sonlarında buna izin vardır. Bu da hasendir.",
+   "ex": "<x-q v=\"1:2\" w=\"1-2\"/> sözünden sonra durabilirsiniz, çünkü bir anlamı vardır. Ama sonraki kelimeler dil bilgisi bakımından ona bağlıdır, bu yüzden biraz geri dönüp bağlayın. Ayet sonunda ise doğrudan sonraki ayetle devam edebilirsiniz."
+  },
+  "77": {
+   "tr": "Anlamı tamamlanmayan yerde durmak çirkindir. Orada ancak mecbur kalan durur, sonra daha öncesinden başlar.",
+   "ex": "Mesela yalnız <x-q v=\"1:2\" w=\"1\"/> kelimesinde durmak: “hamd” tek başına henüz bir şey anlatmaz. Nefesiniz biterse durun, sonra geri dönüp kelimeleri bağlayın."
+  },
+  "78": {
+   "tr": "Kur’an’da vacip olan bir vakıf yoktur, bir sebebi olan dışında haram olan da yoktur.",
+   "ex": "Zekeriyyâ el-Ensârî ve Ali el-Kârî bunu şöyle açıklar. Bir yerde durmamak kendi başına günah değildir. Kişi yanlış bir anlam vermek için bilerek seçerse o duruş yasaktır, mesela “ilah yoktur” sözünden sonra durmak."
+  },
+  "79": {
+   "tr": "Ayrı ve bitişik yazılanı ve teyi, imam mushafta geldiği gibi bilin.",
+   "ex": "Bu, nefesiniz bittiğinde işe yarar. İki küçük kelime ayrı yazılmışsa ilkinde durabilirsiniz. Tek kelime gibi yazılmışsa yalnız sonunda durun. Zekeriyyâ el-Ensârî, imam mushafın Osman’ın kendi nüshası olduğunu söyler. Ali el-Kârî ise onun gönderdiği bütün nüshalar olduğunu söyler."
+  },
+  "80": {
+   "tr": "Öyleyse on yerde <x-a>أَن لَّا</x-a> sözünü ayırın: <x-a>مَلْجَأ</x-a> ile ve <x-a>لَا إِلَٰهَ إِلَّا</x-a> ile,",
+   "ex": "“-memek” anlamını veren bu söz on yerde iki kelime yazılır. Başka yerlerde çoğunlukla tek kelimedir: <x-a>ألا</x-a>. İlk iki yer Tevbe <x-q v=\"9:118\" w=\"16-18\"/> ve Hûd <x-q v=\"11:14\" w=\"9-13\"/> sureleridir. Enbiyâ suresindeki bir yer <x-q v=\"21:87\" w=\"14-16\"/> tartışmalıdır. Bizim mushafımız onu ayrı yazar."
+  },
+  "81": {
+   "tr": "Yâsîn suresinde ve Hûd suresinin ikincisinde <x-a>تَعْبُدُوا</x-a> ile; <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> ve <x-a>تَعْلُوا عَلَى</x-a> ile,",
+   "ex": "Bunlar altı yer daha eder: Yâsîn <x-q v=\"36:60\" w=\"6-8\"/>, Hûd <x-q v=\"11:26\" w=\"1-3\"/>, Mümtehine <x-q v=\"60:12\" w=\"8-10\"/>, Hac <x-q v=\"22:26\" w=\"6-8\"/>, Kalem <x-q v=\"68:24\" w=\"1-3\"/> ve Duhân <x-q v=\"44:19\" w=\"1-4\"/>. Hûd suresindeki ilki bitişiktir: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "<x-a>أَن لَّا يَقُولُوا</x-a> ve <x-a>لَا أَقُولَ</x-a> ile. Ra’d suresinde <x-a>إِن مَّا</x-a> sözünü de ayırın. Üstünlü olanı bitişik yazın. <x-a>عَن مَّا</x-a> sözünü de",
+   "ex": "On yerin son ikisi A’râf suresindedir: <x-q v=\"7:169\" w=\"24-26\"/> ve <x-q v=\"7:105\" w=\"3-5\"/>. “Eğer” anlamındaki söz Ra’d suresinde ayrı yazılır: <x-q v=\"13:40\" w=\"1-2\"/>. Üstünlü olan <x-a>أما</x-a> ise her zaman tek kelimedir, mesela: <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "<x-a>نُهُوا</x-a> ile ayırın. Rûm ve Nisâ surelerinde <x-a>مِن مَّا</x-a> sözünü ayırın. Münâfikûn suresindeki tartışmalıdır. <x-a>أَم مَّنْ</x-a> sözünü <x-a>أَسَّسَ</x-a> ile ayırın,",
+   "ex": "Yerleri A’râf <x-q v=\"7:166\" w=\"3-5\"/>, Rûm <x-q v=\"30:28\" w=\"8-10\"/>, Nisâ <x-q v=\"4:25\" w=\"10-12\"/> ve Tevbe <x-q v=\"9:109\" w=\"10-12\"/> sureleridir. Münâfikûn suresinde eski nüshalar farklıydı. Bizim mushafımız ayrı yazar: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "Fussılet’te, Nisâ’da ve kurban kıssasının suresinde de. <x-a>حَيْثُ مَا</x-a> sözünü ve üstünlü <x-a>أَن لَّمْ</x-a> sözünü ayırın. Esreli <x-a>إِنَّ مَا</x-a> sözünü de",
+   "ex": "<x-a>أم من</x-a> sözünün üç yeri Fussılet <x-q v=\"41:40\" w=\"14-15\"/>, Nisâ <x-q v=\"4:109\" w=\"14-15\"/> ve Sâffât <x-q v=\"37:11\" w=\"5-6\"/> sureleridir. <x-a>حيث ما</x-a> iki kez Bakara suresindedir: <x-q v=\"2:144\" w=\"15-16\"/> ve <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> ise En’âm <x-q v=\"6:131\" w=\"2-3\"/> ve Beled <x-q v=\"90:7\" w=\"2-3\"/> surelerindedir."
+  },
+  "85": {
+   "tr": "En’âm suresinde ayırın. Üstünlü olanı, iki yerde de <x-a>يَدْعُونَ</x-a> sözünden önce ayırın. Enfâl ve Nahl surelerindekiler tartışmalıdır.",
+   "ex": "Esreli olan En’âm suresindedir: <x-q v=\"6:134\" w=\"1-2\"/>. Üstünlü iki yer Hac <x-q v=\"22:62\" w=\"6-8\"/> ve Lokmân <x-q v=\"31:30\" w=\"6-8\"/> sureleridir. Tartışmalı olanlar Enfâl <x-q v=\"8:41\" w=\"2\"/> ve Nahl <x-q v=\"16:95\" w=\"7\"/> sureleridir. Bizim mushafımız ikisini de bitişik yazar."
+  },
+  "86": {
+   "tr": "<x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a> sözünü ayırın. <x-a>رُدُّوا</x-a> ile gelende görüş ayrılığı vardır, <x-a>قُلْ بِئْسَمَا</x-a> sözünde de. Bitişik yazmak ise şunlarda geçerlidir:",
+   "ex": "İlki İbrâhîm suresindedir: <x-q v=\"14:34\" w=\"3-5\"/>. İkincisi Nisâ suresindedir: <x-q v=\"4:91\" w=\"8-10\"/>, bizim mushafımızda ayrıdır. Üçüncüsü Bakara suresindedir: <x-q v=\"2:93\" w=\"20-22\"/>, bizim mushafımızda bitişiktir. Cümle sonraki beyitte tamamlanır."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> ve <x-a>اشْتَرَوْا</x-a>. <x-a>فِي مَا</x-a> sözünü <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a> ile ve iki yerde de <x-a>يَبْلُوَ</x-a> ile ayırın,",
+   "ex": "<x-a>بئسما</x-a> sözü A’râf <x-q v=\"7:150\" w=\"9-10\"/> ve Bakara <x-q v=\"2:90\" w=\"1-2\"/> surelerinde tek kelimedir. Sonra <x-a>في ما</x-a> sözünün on bir yeri gelir. İlk beşi En’âm <x-q v=\"6:145\" w=\"4-6\"/>, Nûr <x-q v=\"24:14\" w=\"10-12\"/>, Enbiyâ <x-q v=\"21:102\" w=\"5-7\"/>, Mâide <x-q v=\"5:48\" w=\"37-39\"/> ve En’âm suresinin sonudur <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "<x-a>فَعَلْنَ</x-a> ile gelen ikincide, Vâkıa’da, Rûm’da, Zümer’in ikisinde ve Şuarâ’da da. Kalanları bitişik yazın.",
+   "ex": "Bu altısı Bakara <x-q v=\"2:240\" w=\"18-20\"/>, Vâkıa <x-q v=\"56:61\" w=\"6-7\"/>, Rûm <x-q v=\"30:28\" w=\"14-15\"/>, Zümer <x-q v=\"39:3\" w=\"21-22\"/> ve <x-q v=\"39:46\" w=\"13-14\"/>, bir de Şuarâ <x-q v=\"26:146\" w=\"2-3\"/> sureleridir. Şairin oğlu son sözleri “bu on bir yer dışında her yerde bitişik yazın” diye anlar. Kârî ise yalnız Şuarâ suresindekinde birleşildiğini söyler. Öteki on yerde nüshalar farklıdır ve ayrı yazmak tercih edilir."
+  },
+  "89": {
+   "tr": "<x-a>فَأَيْنَمَا</x-a> sözünü Nahl suresindeki gibi bitişik yazın. Şuarâ, Ahzâb ve Nisâ surelerinde görüş ayrılığı aktarılır.",
+   "ex": "“Nerede olursa” anlamındaki söz Bakara <x-q v=\"2:115\" w=\"4\"/> ve Nahl <x-q v=\"16:76\" w=\"15\"/> surelerinde tek kelimedir. Tartışmalı üç yerden Şuarâ suresindekini bizim mushafımız ayrı yazar: <x-q v=\"26:92\" w=\"3-4\"/>. Ahzâb <x-q v=\"33:61\" w=\"2\"/> ve Nisâ <x-q v=\"4:78\" w=\"1\"/> surelerindekini ise bitişik yazar. Kalan her yerde ayrıdır."
+  },
+  "90": {
+   "tr": "Hûd suresinde <x-a>فَإِلَّمْ</x-a> sözünü, <x-a>أَلَّن نَّجْعَلَ</x-a> ve <x-a>نَجْمَعَ</x-a> sözlerini, bir de <x-a>كَيْلَا</x-a> sözünü <x-a>تَحْزَنُوا</x-a> ile ve <x-a>تَأْسَوْا عَلَى</x-a> ile bitişik yazın,",
+   "ex": "Yerleri Hûd <x-q v=\"11:14\" w=\"1\"/>, Kehf <x-q v=\"18:48\" w=\"13-14\"/>, Kıyâme <x-q v=\"75:3\" w=\"3-4\"/>, Âl-i İmrân <x-q v=\"3:153\" w=\"14-15\"/> ve Hadîd <x-q v=\"57:23\" w=\"1-3\"/> sureleridir. Her biri tek kelime gibi yazılır, bu yüzden ortasında durmayın."
+  },
+  "91": {
+   "tr": "Hac suresinde ve <x-a>عَلَيْكَ حَرَج</x-a> ile de. Şunları ise ayırırlar: <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> ve <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Bitişik yazılanların son ikisi Hac <x-q v=\"22:5\" w=\"50\"/> ve Ahzâb <x-q v=\"33:50\" w=\"54-57\"/> surelerindedir. Ayrı yazılanlar Nûr <x-q v=\"24:43\" w=\"31-33\"/>, Necm <x-q v=\"53:29\" w=\"2-4\"/>, Mü’min <x-q v=\"40:16\" w=\"1-2\"/> ve Zâriyât <x-q v=\"51:13\" w=\"1-2\"/> surelerindedir."
+  },
+  "92": {
+   "tr": "<x-a>مَالِ</x-a> sözünü <x-a>هَٰذَا</x-a>, <x-a>الَّذِينَ</x-a> ve <x-a>هَٰؤُلَاءِ</x-a> ile ayırın. İmam mushafta <x-a>تَحِينَ</x-a> sözünü bitişik yazın, ama buna yanılgı denmiştir.",
+   "ex": "İlki Kehf <x-q v=\"18:49\" w=\"10-11\"/>, Furkân <x-q v=\"25:7\" w=\"2-3\"/>, Meâric <x-q v=\"70:36\" w=\"1-2\"/> ve Nisâ <x-q v=\"4:78\" w=\"30-31\"/> surelerinde ayrı yazılır. İkincisi Sâd suresindedir. Ebû Ubeyd, o mushafta <x-a>ت</x-a> harfini <x-a>حين</x-a> kelimesine bitişik gördüğünü söylemiştir. Şair de en-Neşr adlı kitabında onu böyle gördüğünü söyler. Âlimlerin çoğu bu bitişikliği kabul etmemiştir, bizim mushafımızda da <x-q v=\"38:3\" w=\"8-9\"/> yazar. Şiirin bazı nüshalarında burada “hayır, dendi” sözü vardır."
+  },
+  "93": {
+   "tr": "<x-a>وَزَنُوهُمْ</x-a> ve <x-a>كَالُوهُمْ</x-a> sözlerini bitişik yazın. Aynı şekilde <x-a>ال</x-a>, <x-a>يَا</x-a> ve <x-a>هَا</x-a> takılarını kelimesinden ayırmayın.",
+   "ex": "Mutaffifîn suresinde <x-q v=\"83:3\" w=\"2-4\"/> geçer ve <x-a>و</x-a> harfinden sonra elif yoktur. Yani “onlara” anlamı kelimenin parçasıdır ve ondan önce duramazsınız. “El-” takısı, “ey” demek olan <i>yâ</i> ve dikkat çeken <i>hâ</i> da sonraki kelimeye aittir, mesela: <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> ve <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "Zuhruf suresinde <x-a>رَحْمَت</x-a> sözünü açık teyle yazdı; A’râf, Rûm, Hûd, Meryem ve Bakara surelerinde de.",
+   "ex": "“Rahmet” çoğunlukla <x-a>ة</x-a> ile yazılır ve üzerinde <i>h</i> sesiyle durulur. Yedi yerde açık <x-a>ت</x-a> ile yazılır ve Hafs <i>t</i> sesiyle durur: Zuhruf <x-q v=\"43:32\" w=\"3\"/> ve <x-q v=\"43:32\" w=\"21\"/>, A’râf <x-q v=\"7:56\" w=\"11\"/>, Rûm <x-q v=\"30:50\" w=\"4\"/>, Hûd <x-q v=\"11:73\" w=\"6\"/>, Meryem <x-q v=\"19:2\" w=\"2\"/> ve Bakara <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> de oradadır, Nahl suresinde üç, İbrâhîm suresinde iki kez, hepsi sonuncular; Mâide’nin ikincisi de, <x-a>هَمَّ</x-a> ile olan;",
+   "ex": "“Nimet” on bir yerde açık <x-a>ت</x-a> ile yazılır. “Orada” sözü Bakara suresidir: <x-q v=\"2:231\" w=\"27\"/>. Nahl suresindekiler <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> ve <x-q v=\"16:114\" w=\"8\"/>. İbrâhîm suresindekiler <x-q v=\"14:28\" w=\"6\"/> ve <x-q v=\"14:34\" w=\"8\"/>. Mâide suresindeki <x-q v=\"5:11\" w=\"5\"/>, saldırmayı “kuran” bir topluluğu anlatan ayettedir."
+  },
+  "96": {
+   "tr": "sonra Lokmân ve Fâtır, Tûr gibi, bir de Âl-i İmrân. <x-a>لَعْنَت</x-a> de oradadır, Nûr suresinde de.",
+   "ex": "On bir yerin son dördü Lokmân <x-q v=\"31:31\" w=\"8\"/>, Fâtır <x-q v=\"35:3\" w=\"4\"/>, Tûr <x-q v=\"52:29\" w=\"4\"/> ve Âl-i İmrân <x-q v=\"3:103\" w=\"8\"/> sureleridir. “Lanet” kelimesi açık <x-a>ت</x-a> ile Âl-i İmrân <x-q v=\"3:61\" w=\"22\"/> ve Nûr <x-q v=\"24:7\" w=\"3\"/> surelerindedir."
+  },
+  "97": {
+   "tr": "<x-a>امْرَأَت</x-a> de Yûsuf, Âl-i İmrân, Kasas ve Tahrîm surelerindedir. <x-a>مَعْصِيَت</x-a> yalnız “Kad semi‘a” diye başlayan surededir.",
+   "ex": "“Karısı” anlamındaki kelime, kocasının adıyla birlikte anılınca açık <x-a>ت</x-a> ile yazılır: Yûsuf <x-q v=\"12:30\" w=\"5\"/> ve <x-q v=\"12:51\" w=\"18\"/>, Âl-i İmrân <x-q v=\"3:35\" w=\"3\"/>, Kasas <x-q v=\"28:9\" w=\"2\"/>, Tahrîm <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> ve <x-q v=\"66:11\" w=\"6\"/>. “Karşı gelme” Mücâdele suresinde iki kez geçer: <x-q v=\"58:8\" w=\"16\"/> ve <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> Duhân suresindedir. <x-a>سُنَّت</x-a> ise Fâtır suresinde, hepsi, Enfâl suresinde ve bir de Mü’min suresindedir.",
+   "ex": "“Ağaç” Duhân suresindedir: <x-q v=\"44:43\" w=\"2\"/>. “Sünnet”, yani yol, beş yerde açık <x-a>ت</x-a> ile yazılır: üçü Fâtır suresinin tek bir ayetinde <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> ve <x-q v=\"35:43\" w=\"24\"/>, sonra Enfâl <x-q v=\"8:38\" w=\"15\"/> ve Mü’min <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, Vâkıa suresinde <x-a>جَنَّت</x-a>, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a> ve <x-a>كَلِمَت</x-a>",
+   "ex": "Her biri bir yerde açık <x-a>ت</x-a> ile yazılır: Kasas <x-q v=\"28:9\" w=\"4\"/>, Vâkıa <x-q v=\"56:89\" w=\"3\"/>, Rûm <x-q v=\"30:30\" w=\"5\"/>, Hûd <x-q v=\"11:86\" w=\"1\"/> ve Tahrîm <x-q v=\"66:12\" w=\"2\"/>. Son kelimenin yeri sonraki beyittedir."
+  },
+  "100": {
+   "tr": "A’râf suresinin ortasında. Çoğul mu tekil mi olduğunda farklı okunan her kelime de açık teyle bilinir.",
+   "ex": "A’râf suresindeki yer: <x-q v=\"7:137\" w=\"13\"/>. İkinci kısım genel bir kural verir. Bir kelimeyi imamların bir kısmı tekil, bir kısmı çoğul okuyorsa o kelime açık <x-a>ت</x-a> ile yazılır, mesela: <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> ve <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Vasıl hemzesi olan bir fiile, fiilin üçüncü harfi ötreliyse ötreyle başlayın.",
+   "ex": "Vasıl hemzesi (hemze-i vasl, <x-a>ٱ</x-a>) yalnız o kelimeyle başladığınızda okunur. Ötre, kısa “u” sesidir. <x-q v=\"2:58\" w=\"3\"/> kelimesinde üçüncü harf ötrelidir, bu yüzden <i>u</i> sesiyle başlayın. Ders, buna rağmen <i>i</i> sesiyle başlanan beş fiili sıralar."
+  },
+  "102": {
+   "tr": "O harf esreli veya üstünlüyse hemzeyi esreli okuyun. “El-” takısının lamı dışındaki isimlerde de esrelidir, bir de",
+   "ex": "Üçüncü harfin harekesi <i>i</i>, <i>e</i> veya <i>a</i> ise <i>i</i> sesiyle başlayın, mesela: <x-q v=\"2:60\" w=\"6\"/> ve <x-q v=\"20:24\" w=\"1\"/>. “El-” takısı <i>e</i> sesiyle başlar, mesela: <x-q v=\"1:2\" w=\"1\"/>. Kârî, bu beytin son kelimesini “bir de” anlamında değil, “tam” anlamında okur."
+  },
+  "103": {
+   "tr": "oğul, kız, erkek, iki (eril), kadın, ad ve iki (dişil) kelimelerinde.",
+   "ex": "Bu yedi isim de <i>i</i> sesiyle başlar. Kur’an’da şöyle geçerler: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> ve <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Harekenin tamamıyla durmaktan sakının. Ama revm yaparsanız harekenin bir kısmını okursunuz,",
+   "ex": "Harfin üzerinde harekesiz durulur. Revm ek bir yoldur: harekenin küçük bir kısmını, ancak yakınınızdaki birinin duyacağı kadar hafif okursunuz."
+  },
+  "105": {
+   "tr": "üstünde ve nasbda ise bu olmaz. Ref ve ötrede de ötreyi göstererek işmam yapın.",
+   "ex": "Revm <i>u</i> ve <i>i</i> sesleri içindir, <i>a</i> ve <i>e</i> için değildir. İşmam yalnız <i>u</i> içindir: harekesiz durun, sonra ses çıkarmadan dudaklarınızı yuvarlayın. Görülür, duyulmaz. Nasb ve ref, dil bilgisinden gelen üstün ve ötrenin adlarıdır."
+  },
+  "106": {
+   "tr": "Mukaddime adlı şiirim sona erdi. Kur’an okuyana benden bir armağandır.",
+   "ex": "Şair bütün şiire, okuyan sizlere bir armağan der."
+  },
+  "107": {
+   "tr": "Beyitleri sayıca kaf ve zedir. Tecvidi güzel yapan doğru yolu kazanır.",
+   "ex": "Bu beyit İbnü’l-Cezerî’nin değildir. Sonraki âlimler beyitleri saymak için eklemiştir. Eski usulde (ebced) harfler sayı yerine geçer: <x-a>ق</x-a> 100, <x-a>ز</x-a> ise 7 eder, yani şiir 107 beyittir. Eklenen iki beyit bu sayının içinde değildir."
+  },
+  "108": {
+   "tr": "Sonu Allah’a hamddir, ardından da salât ve selâm.",
+   "ex": "Arapçadaki “hitâm”, mektubu kapatan mühür anlamına da gelir. Şair şiiri, başladığı gibi hamd ve dua ile kapatır."
+  },
+  "109": {
+   "tr": "Seçilmiş Peygamber’e, ailesine, ashabına ve onun yolundan gidenlere.",
+   "ex": "Bu beyti de sonraki âlimler, önceki beyitteki duayı tamamlamak için eklemiştir. Basılı nüshaların onun kelimelerinde birleşmemesi ve bazılarının onu hiç yazmaması bu yüzdendir."
+  }
+ }
+}

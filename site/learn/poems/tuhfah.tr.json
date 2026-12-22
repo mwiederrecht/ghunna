@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Giriş",
+  "6": "Sakin nun ve tenvin",
+  "17": "Şeddeli nun ve mim",
+  "18": "Sakin mim",
+  "24": "“El-” takısının lamı ve fiilin lamı",
+  "30": "Aynı, yakın veya aynı yerden çıkan harfler",
+  "35": "Meddin çeşitleri",
+  "42": "Meddin hükümleri",
+  "48": "Medd-i lâzımın çeşitleri",
+  "58": "Son söz"
+ },
+ "lines": {
+  "1": {
+   "tr": "Çok bağışlayan Rabbinin rahmetini her zaman uman kişi der ki, o Süleyman el-Cemzûrî’dir:",
+   "ex": "Şair size adını söylüyor. Ailesi Mısır’daki Cemzûr’dandır. Bu şiiri hicrî 1198’de, yani miladî 1784 dolaylarında tamamlamıştır."
+  },
+  "2": {
+   "tr": "Hamd Allah’a aittir. Muhammed’e, ailesine ve ona uyan herkese salât ederim.",
+   "ex": "Şiir birçok İslam kitabı gibi başlar: Allah’a hamd ve Peygamberimiz ﷺ için dua ile."
+  },
+  "3": {
+   "tr": "Bundan sonra: bu şiir, öğrenmek isteyen içindir. Konusu nun, tenvin ve medlerdir.",
+   "ex": "Tenvin, kelimenin sonuna eklenen “n” sesidir ve iki küçük hareke işaretiyle yazılır. Med, uzattığınız uzun sestir. Şiir yol üstünde mim ve lamı da öğretir."
+  },
+  "4": {
+   "tr": "Ona Tuhfetü’l-Etfâl, yani “Çocuklara Armağan” adını verdim. Bunları olgunluk sahibi hocamız Mîhî’den aldım.",
+   "ex": "Şair kendi şerhinde “çocuklar” sözüyle bu ilme yeni başlayanları kastettiğini söyler. Yani armağan büyükler için de geçerlidir. Hocası Nûreddin Ali el-Mîhî’dir."
+  },
+  "5": {
+   "tr": "Bununla öğrencilere faydalı olmayı umarım. Ecir, kabul ve sevap da umarım.",
+   "ex": "İki şey umuyor: sizin bu şiirden öğrenmenizi ve Allah’ın onu kendisinden kabul etmesini."
+  },
+  "6": {
+   "tr": "Sakin nunun ve tenvinin dört hükmü vardır. Öyleyse açıklamamı alın.",
+   "ex": "İkisinin sesi aynıdır, bu yüzden kuralları da aynıdır. Sonraki harfe bakın. Dört kuraldan hangisini uygulayacağınızı o söyler."
+  },
+  "7": {
+   "tr": "Birincisi izhardır, boğazın altı harfinden önce. Bunlar sıraya konmuştur, öğrenin.",
+   "ex": "İzhar, nunu açıkça okumanız ve gunneyi tutmamanızdır. Altı harfin adı sonraki beyitte geçer."
+  },
+  "8": {
+   "tr": "Hemze ve <x-a>هـ</x-a>, sonra noktasız olan <x-a>ع</x-a> ve <x-a>ح</x-a>, sonra <x-a>غ</x-a> ve <x-a>خ</x-a>.",
+   "ex": "Sıra boğazdan yukarı doğru gider. <x-a>ء هـ</x-a> en derinden, <x-a>ع ح</x-a> ortadan, <x-a>غ خ</x-a> en üstten çıkar. Bir örnek: <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "İkincisi idgamdır, altı harfte olur. Okuyuş hocaları bunları şu kelimede toplamıştır: <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "İdgam, nunun sonraki harfe girmesi ve o harfin şeddeli okunmasıdır. Altı harf şunlardır: <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Ama bunlar iki kısımdır. Bir kısmında gunneyle katılır, harfleri şu kelimeyle bilinir: <x-a>يَنْمُو</x-a>.",
+   "ex": "Gunne, burnunuzdan gelen sestir. <x-a>ي ن م و</x-a> harflerinden önce nunu katın ve gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Ancak ikisi bir kelimedeyse katmayın. <x-a>دُنْيَا</x-a> böyledir, ardından gelen <x-a>صِنْوَان</x-a> de.",
+   "ex": "Nunun idgamı yalnız iki kelime arasında olur. Nun ile <x-a>و</x-a> veya <x-a>ي</x-a> aynı kelimenin içindeyse nunu açıkça okuyun. Kur’an’da böyle dört kelime vardır: <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/> ve <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "İkinci kısım gunnesiz idgamdır, lam ve ra harflerinde. Raya tekrîr sıfatını da verin.",
+   "ex": "<x-a>ل</x-a> veya <x-a>ر</x-a> harfinden önce nun kaybolur, gunne kalmaz, mesela: <x-q v=\"2:5\" w=\"4-5\"/>. Ra titreyebilen bir harftir. Şair, ra şeddeliyken bu titremeyi gizlemek gerektiğini açıklar. Yani diliniz yalnız bir kez değsin."
+  },
+  "13": {
+   "tr": "Üçüncüsü be harfinden önceki iklabdır: nun mime döner, gunneyle ve gizleyerek.",
+   "ex": "İklab çevirmek demektir. Nun görürsünüz ama yumuşak bir mim okur, gunneyi yaklaşık iki hareke tutarsınız, mesela: <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "Dördüncüsü geriye kalan harflerden önceki ihfadır. Faziletli okuyucunun bunu yapması gerekir.",
+   "ex": "İhfa gizlemek demektir. Diliniz nunun yerine değmez, geriye yalnız gunne kalır. Arapça beyitte bir kelime oyunu vardır: <x-a>الفاضل</x-a> önce “geriye kalan”, sonra “faziletli kişi” anlamına gelir."
+  },
+  "15": {
+   "tr": "Bunlar on beş harftir. Şifresini sonraki beytin kelimelerine yerleştirdim.",
+   "ex": "Sonraki beyitte her kelimenin ilk harfini alın. İhfanın on beş harfi bunlardır."
+  },
+  "16": {
+   "tr": "Övgüye layık olanı anlat. Yücelen kişi ne cömerttir! Hep iyi kal, takvanı artır ve zalime yüksek bir yer verme.",
+   "ex": "İlk harfler şunlardır: <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Her birinden önce nunu gizleyin ve gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Şeddeli mim ve nunu gunneyle okuyun. Her birine açıkça duyulan “gunne harfi” deyin.",
+   "ex": "Şedde, <x-a>ـّ</x-a> işaretidir ve harfin iki kez okunduğunu gösterir. Gunneyi her seferinde yaklaşık iki hareke tutun, mesela: <x-q v=\"103:2\" w=\"1\"/> ve <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Sakin mim alfabenin harflerinden önce gelebilir, ama yumuşak eliften önce gelmez. Aklı olan bunu bilir.",
+   "ex": "Yumuşak elif uzun “â” sesidir. Ondan önceki harf hep üstünlüdür, bu yüzden orada sakin bir mim bulunamaz."
+  },
+  "19": {
+   "tr": "İyice öğrenen için hükümleri üçtür: ihfa, idgam ve izhar, o kadar.",
+   "ex": "Bunlar nunda gördüğünüz adlardır: gizlemek, katmak veya açıkça okumak. Yine sonraki harf belirler."
+  },
+  "20": {
+   "tr": "Birincisi be harfinden önceki ihfadır. Okuyucuların dediği gibi ona şefevi deyin.",
+   "ex": "Şefevi “dudakla ilgili” demektir, çünkü <x-a>ب</x-a> da <x-a>م</x-a> da dudaklardan çıkar. Dudaklarınızı hafifçe birbirine değdirin ve gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"105:4\" w=\"1-2\"/>. Şair, tercih edilen yolun gizlemek olduğunu söyler. Mimi açık okuma ve katma görüşlerini de anar, ikisini de garip bulur."
+  },
+  "21": {
+   "tr": "İkincisi kendi benzerine, yani başka bir mime idgamdır. Ona küçük idgam de, ey genç.",
+   "ex": "Sakin mimden sonra ikinci bir mim gelirse gunneyle tek bir şeddeli mim okuyun, mesela: <x-q v=\"2:10\" w=\"2-3\"/>. “Küçük” sözü 33. beyitte açıklanır."
+  },
+  "22": {
+   "tr": "Üçüncüsü geri kalan harflerden önceki izhardır. Ona da şefevi deyin.",
+   "ex": "Diğer 26 harften önce dudaklarınızı kapatın ve mimi açıkça okuyun. Gunneyi tutmayın."
+  },
+  "23": {
+   "tr": "<x-a>و</x-a> ve <x-a>ف</x-a> harflerinden önce mimin gizlenmemesine dikkat edin. Biriyle aynı yerden çıkar, ötekine yakındır, bunu bilin.",
+   "ex": "Mim de <x-a>و</x-a> da dudaklardan çıkar, <x-a>ف</x-a> ise hemen yakınından. Bu yüzden mimi yutmak kolaydır. Şuralarda açıkça okuyun: <x-q v=\"1:7\" w=\"7-8\"/> ve <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "“El-” takısındaki lamın harflerden önce iki hâli vardır. Birincisi izhardır, bunu bilin.",
+   "ex": "“El-”, Arapçada bir ismi belirli yapan takıdır. Onun <x-a>ل</x-a> harfini bazen duyarsınız, bazen duymazsınız. Burada izhar, duyulması demektir."
+  },
+  "25": {
+   "tr": "Bu, on dört harften önce olur. Onları şu sözden öğrenin: “Haccını iste ve kısır olmasından kork.”",
+   "ex": "<x-a>إبغ حجك وخف عقيمه</x-a> şifresindeki harfler şunlardır: <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Bunlardan önce lamı açıkça okuyun, mesela: <x-q v=\"1:2\" w=\"1\"/>. Şaire göre “kısır” hac, kötü sözün, günahın ve kavganın bozduğu hacdır."
+  },
+  "26": {
+   "tr": "İkinci hâli idgamdır, bu da on dört harfte olur. Bunların şifresini de ezberleyin.",
+   "ex": "Bu kez lam sonraki harfe katılır. Lamı duymazsınız, sonraki harfi şeddeli duyarsınız. Şifre sonraki beyittedir."
+  },
+  "27": {
+   "tr": "İyi ol, sonra akrabanı gözet, kazanırsın. Cömert birine misafir ol. Kötü zannı bırak, ikramı için soylu bir kişiyi ziyaret et.",
+   "ex": "Her kelimenin ilk harfini alın: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Bunlardan önce lam okunmaz, mesela: <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "İlk lama kamerî, yani “aya ait” deyin. Öteki lama şemsî, yani “güneşe ait” deyin.",
+   "ex": "Adlar iki kelimeden gelir. Ay demek olan <x-a>الْقَمَر</x-a> kelimesinde lamı duyarsınız. Güneş demek olan <x-a>الشَّمْس</x-a> kelimesinde duymazsınız."
+  },
+  "29": {
+   "tr": "Fiilin lamını nerede olursa olsun açıkça okuyun. <x-a>قُلْ نَعَمْ</x-a>, <x-a>قُلْنَا</x-a> ve <x-a>الْتَقَى</x-a> böyledir.",
+   "ex": "Fiil, iş bildiren kelimedir. Onun lamı açık kalır, mesela: <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> ve <x-q v=\"3:155\" w=\"6\"/>. Şair şerhinde şunu ekler: başka bir <x-a>ل</x-a> veya <x-a>ر</x-a> harfinden önce katılır, mesela: <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "İki harf hem sıfatlarında hem mahreçlerinde birleşirse onlara en uygun ad misleyndir.",
+   "ex": "Mahreç, harfin çıktığı yerdir. Sıfatlar, harfin nasıl duyulduğudur, mesela kalın veya ince. Misleyn “iki benzer” demektir, mesela <x-a>ب</x-a> ve ardından yine <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Mahreçleri birbirine yakın, sıfatları farklı olursa onlara verilen ad",
+   "ex": "Cümle sonraki beyitte tamamlanır. Yakın iki harfe bir örnek: <x-a>ق</x-a> ve <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mütekaribeyndir. Mahreçleri aynı olup sıfatları aynı değilse onlar da",
+   "ex": "Mütekaribeyn “birbirine yakın iki şey” demektir. Beytin ikinci yarısı başka bir gruba geçer: aynı yerden çıkıp farklı duyulan harfler, mesela <x-a>ت</x-a> ve <x-a>ط</x-a>. Adları sonraki beyittedir."
+  },
+  "33": {
+   "tr": "mütecaniseyn diye bilinir. Sonra, her grupta ilk harf sakinse ona küçük deyin.",
+   "ex": "Mütecaniseyn “aynı cinsten iki şey” demektir. Yalnız ikinci harf harekeliyse katmak az iş ister, bu yüzden adı küçük idgamdır. Hafs’ta bu çiftlerden hangilerinin katıldığını ders gösterir."
+  },
+  "34": {
+   "tr": "Her grupta iki harf de harekeliyse her birine büyük deyin. Bunu örneklerle anlayın.",
+   "ex": "Daha çok iş istediği için büyük denir. İlk harf katılmadan önce harekesini bırakmalıdır. Hafs üzerine olan derslerimizde katılan harfler küçük idgamdır."
+  },
+  "35": {
+   "tr": "Med iki türlüdür: aslî ve fer’î. Birincisine tabiî deyin. O,",
+   "ex": "Med, uzun bir sesi uzatmaktır. Medd-i tabiî, iki harekelik olağan uzun sestir. Onu tabiî yapan şeyi sonraki beyit söyler."
+  },
+  "36": {
+   "tr": "hiçbir sebebe bağlı olmayan ve onsuz bu harflerin var olamadığı meddir.",
+   "ex": "Uzun sesi kısa keserseniz artık uzun ses olmaz ve kelime değişebilir. Bu yüzden medd-i tabiî iki harekesini her zaman alır."
+  },
+  "37": {
+   "tr": "Medden sonra hemze ve sükûn dışında hangi harf gelirse gelsin, o med tabiîdir.",
+   "ex": "Uzun sesten sonra ne geldiğine bakın. Hemze (<x-a>ء</x-a>) değilse, sükûnlu yani harekesiz bir harf de değilse iki hareke uzatın ve geçin."
+  },
+  "38": {
+   "tr": "Öteki, yani fer’î med her zaman bir sebebe bağlıdır: hemze veya sükûn gibi.",
+   "ex": "Bu iki sebep uzun sesi iki harekeden fazla uzatır. Ne zaman ve nasıl olduğunu sonraki beyitler söyler."
+  },
+  "39": {
+   "tr": "Med harfleri üçtür, onları <x-a>وَاي</x-a> sözünden ezberleyin. Hepsi <x-a>نُوحِيهَا</x-a> kelimesinde vardır.",
+   "ex": "Uzun sesler û, â ve î sesleridir: <x-a>و ا ي</x-a>. Üçünü birden Kur’an’ın tek bir kelimesinde duyabilirsiniz: <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Yeden önce esre, vavdan önce ötre bulunması şarttır. Eliften önce ise hep üstün bulunur.",
+   "ex": "Bunlar üç kısa sestir: esre <i>i</i>, ötre <i>u</i>, üstün <i>e</i> veya <i>a</i>. Ye veya vav, ancak kendisi harekesizse ve öncesinde kendine uyan kısa ses varsa uzun ses olur."
+  },
+  "41": {
+   "tr": "Bunlardan ikisi lîn harfi de olur: önünde açıkça üstün bulunan sakin ye ve vav.",
+   "ex": "Lîn yumuşaklık demektir, mesela: <x-q v=\"2:38\" w=\"13\"/> ve <x-q v=\"3:96\" w=\"3\"/>. Okumaya devam ederken onları uzatmazsınız. Böyle bir kelimede durunca yumuşak harfi iki, dört veya altı hareke uzatabilirsiniz."
+  },
+  "42": {
+   "tr": "Meddin değişmeyen üç hükmü vardır: vacip, caiz ve lâzım.",
+   "ex": "Vacip gerekli, caiz serbest, lâzım kaçınılmaz demektir. Bunlar, imamların o meddi uzatmakta ne kadar birleştiğini gösterir. Sonraki beyitler bunları tek tek ele alır."
+  },
+  "43": {
+   "tr": "Hemze aynı kelimede medden sonra gelirse vaciptir. Bu, muttasıl yani bitişik sayılır.",
+   "ex": "Bir örnek: <x-q v=\"2:19\" w=\"4\"/>. Bütün imamlar onu medd-i tabiîden uzun okur. Hafs dersimiz dört veya beş hareke öğretir. Şair kendi şerhinde, Hafs’ın hocası Âsım için beş hareke verir."
+  },
+  "44": {
+   "tr": "Her biri ayrı bir kelimede olursa uzatmak da kısa tutmak da caizdir. Bu, munfasıldır yani ayrıdır.",
+   "ex": "Uzun ses bir kelimenin sonunda, hemze sonraki kelimenin başındadır, mesela: <x-q v=\"108:1\" w=\"1-2\"/>. İmamlar farklı okuduğu için ona caiz denir. Hafs dersimiz dört veya beş hareke öğretir."
+  },
+  "45": {
+   "tr": "Sükûn yalnız durduğunuz için ortaya çıkarsa hüküm yine böyledir. <x-a>تَعْلَمُونَ</x-a> ve <x-a>نَسْتَعِينُ</x-a> gibi.",
+   "ex": "Bu, medd-i ârızdır. Neredeyse her ayetin sonunda karşınıza çıkar, mesela: <x-q v=\"1:5\" w=\"4\" stop/>. İki, dört veya altı hareke uzatın."
+  },
+  "46": {
+   "tr": "Hemze medden önce gelirse de böyledir. Bu bedeldir. <x-a>آمَنُوا</x-a> ve <x-a>إِيمَانًا</x-a> gibi.",
+   "ex": "Kur’an’dan örnekler: <x-q v=\"2:9\" w=\"4\"/> ve <x-q v=\"8:2\" w=\"14\"/>. Şair bunu “caiz” sayar, çünkü Verş rivayetinde bazıları onu daha uzun okur. Hafs’ta yalnız iki hareke uzatırsınız."
+  },
+  "47": {
+   "tr": "Uzatılan bir medden sonra, geçerken de dururken de değişmeyen aslî bir sükûn varsa o lâzımdır.",
+   "ex": "Burada uzun sesten sonraki harf hiçbir zaman hareke almaz, bu yüzden uzun med kaçınılmazdır. Bütün imamlar onu altı hareke uzatır."
+  },
+  "48": {
+   "tr": "Okuyucularda medd-i lâzımın dört çeşidi vardır. Bir kısmı kelimede olur, adı kelimîdir. Bir kısmı harfte olur, adı harfîdir.",
+   "ex": "Kelimî, sıradan bir kelimenin içindedir. Harfî, bazı surelerin başında bulunan ve adlarıyla okunan harflerdedir."
+  },
+  "49": {
+   "tr": "İkisi de ya hafif ya ağır olur. Böylece dört eder, bunlar açıklanacak.",
+   "ex": "Ağır (müsakkal), uzun sesten sonraki harfin idgamlı ve şeddeli olmasıdır. Hafif (muhaffef), öyle olmamasıdır. Bunun <x-a>ص</x-a> ve <x-a>س</x-a> gibi kalın ve ince harflerle ilgisi yoktur."
+  },
+  "50": {
+   "tr": "Sükûn bir kelimede med harfiyle bir araya gelirse o kelimîdir.",
+   "ex": "Örnekler: <x-q v=\"80:33\" w=\"3\"/> kelimesinde uzun sesten sonraki harf şeddelidir, <x-q v=\"10:51\" w=\"7\"/> kelimesinde ise yalnız sükûnludur."
+  },
+  "51": {
+   "tr": "Adı üç harfli bir harfte bulunur ve med ortada olursa o harfîdir.",
+   "ex": "<x-q v=\"50:1\" w=\"1\"/> başında harfin adını okursunuz: <x-a>قَافْ</x-a>. Bu ad üç harflidir. Uzun “â” ortadadır, son harf sükûnludur."
+  },
+  "52": {
+   "tr": "İdgam varsa ikisi de ağırdır. İdgam yoksa her biri hafiftir.",
+   "ex": "Böylece dört çeşit çıkar. Kelimede: <x-q v=\"80:33\" w=\"3\"/> ağır, <x-q v=\"10:51\" w=\"7\"/> hafiftir. Harfte: <x-q v=\"2:1\" w=\"1\"/> içindeki lam ağırdır, çünkü adının sonundaki mim sonraki mime katılır, <x-q v=\"38:1\" w=\"1\"/> ise hafiftir."
+  },
+  "53": {
+   "tr": "Harfî lâzım surelerin başında bulunur ve yalnız sekiz harftedir.",
+   "ex": "Ona surenin ortasında hiç rastlamazsınız. Sekiz harf sonraki beyittedir."
+  },
+  "54": {
+   "tr": "Onları <x-a>كَمْ عَسَلْ نَقَصْ</x-a> sözünün harfleri toplar. Ayn harfinin iki okunuşu vardır, uzun olanı önde gelir.",
+   "ex": "Şifre “ne kadar bal eksildi!” demektir. Harfler şunlardır: <x-a>ك م ع س ل ن ق ص</x-a>. Altı hareke uzarlar. Ayn, Meryem <x-q v=\"19:1\" w=\"1\"/> ve Şûrâ <x-q v=\"42:2\" w=\"1\"/> surelerini açan harflerden biridir. Orada onu altı veya dört hareke uzatabilirsiniz, altı tercih edilir."
+  },
+  "55": {
+   "tr": "Adı üç harfli olmayan diğer harflerde med tabiîdir. Elif bunun dışındadır.",
+   "ex": "Bazı harflerin adı kısadır ve sonunda yalnız uzun ses vardır, mesela <x-a>طا</x-a> ve <x-a>ها</x-a>. Bunları iki hareke uzatın. Elifin adında uzun ses yoktur, bu yüzden uzatılacak bir şey de yoktur."
+  },
+  "56": {
+   "tr": "Bunlar da surelerin başında, yalnız <x-a>حَيٍّ طَاهِرٍ</x-a> sözünün harflerinde bulunur.",
+   "ex": "Şifre “diri, tertemiz” demektir. Harfler şunlardır: <x-a>ح ي ط هـ ر</x-a>. Her biri iki hareke uzar. Önceki beyitte söylendiği gibi, şifredeki elif burada sayılmaz. Bir örnek: <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Sureleri açan on dört harfi şu meşhur söz toplar: “Seninle bağını kesene, seher vaktinde sen bağlan.”",
+   "ex": "Şifre şudur: <x-a>صله سحيرا من قطعك</x-a>. Sure açan her harf içinde bir kez geçer: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Aynı zamanda güzel bir öğüttür: barışmak için ilk adımı siz atın."
+  },
+  "58": {
+   "tr": "Bu şiir tamamlandı, bittiği için Allah’a sonsuz hamd ile.",
+   "ex": "Şair başladığı gibi bitirir: Allah’a hamd ederek."
+  },
+  "59": {
+   "tr": "Beyitleri akıl sahiplerine “görünen bir güzel koku”dur. Tarihi “onu iyi öğrenene müjde”dir.",
+   "ex": "Eski bir usulde (ebced) her Arap harfinin bir sayı değeri vardır. <x-a>نَدٌّ بَدَا</x-a> harflerini toplayın, 61 eder; bu, beyit sayısıdır. <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a> harflerini toplayın, 1198 eder; bu da şiiri bitirdiği hicrî yıldır."
+  },
+  "60": {
+   "tr": "Sonra salât ve selâm, sonsuza dek, peygamberlerin sonuncusu Ahmed’e olsun.",
+   "ex": "Ahmed, Peygamberimiz Muhammed’in ﷺ bir adıdır. Saf suresinde geçer: <x-q v=\"61:6\" w=\"23-24\"/>. Arapça beyitteki “hitâm” sözü, ondan sonra peygamber gelmeyeceğini anlatır."
+  },
+  "61": {
+   "tr": "Ailesine, ashabına, onlara uyan herkese, her okuyana ve her dinleyene de.",
+   "ex": "Son dua herkesi kucaklar. İster okuyun ister dinleyin, bu duanın içinde olmayı umabilirsiniz."
+  }
+ }
+}
