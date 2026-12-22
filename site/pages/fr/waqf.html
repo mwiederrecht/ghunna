@@ -1,0 +1,54 @@
+<!-- title: Le modèle du waqf | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Le modèle du waqf</p>
+  <h1>L’arrêt est un paramètre.</h1>
+  <p class="lede">Plusieurs règles n’existent qu’à l’arrêt ; plusieurs disparaissent quand on s’arrête. Une table fixe d’annotations doit donc supposer un seul comportement d’arrêt et le figer. Ce moteur prend plutôt le contexte de récitation en entrée.</p>
+</section>
+
+<section id="why">
+  <h2>Pourquoi c’est important</h2>
+  <p>Prenons la fin d’un verset. Si le récitateur continue, la dernière voyelle du dernier mot se prononce et le texte coule dans le verset suivant : un idgham peut se former à la jonction, et une lettre de madd en fin de mot devant une hamza au verset suivant devient munfasil. Si le récitateur s’arrête, la dernière lettre perd sa voyelle, et un autre ensemble de règles apparaît exactement à cet endroit : le madd ’arid lis-soukoun sur une lettre de madd précédente, le madd lin sur une lettre de lin précédente, la qalqala koubra sur une lettre de qalqala finale, le madd de substitution (’iwad) pour le tanwin fath, et les options d’arrêt transmises, rawm et ichmam, sur la voyelle perdue. Un seul texte, deux annotations correctes et différentes. Un outil qui renvoie une seule réponse sans rien demander a choisi pour vous, en silence.</p>
+</section>
+
+<section id="modes">
+  <h2>Les modes</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>option</th><th>sens</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>par défaut ; le texte coule dans ce qui suit, sans arrêt à la fin</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>waqf à la fin du texte : les règles d’arrêt se déclenchent sur le dernier mot</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>l’union des deux exécutions ; les annotations propres à un mode portent <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>s’arrêter après le mot n et reprendre au mot n+1 : règles d’arrêt au mot n, règles de reprise au mot suivant</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>traiter le début du texte comme un début d’énoncé : hamzat al-wasl se prononce avec sa voyelle initiale dérivée, et une gémination venue d’un idgham entre deux versets est supprimée</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Ce qui change à l’arrêt</h2>
+  <ul>
+    <li><b>madd ’arid lis-soukoun</b> : une lettre de madd avant la dernière lettre du mot sur lequel on s’arrête ; deux, quatre ou six temps à l’arrêt.</li>
+    <li><b>madd lin</b> : un waw ou un ya sakina après une fatha, avant le soukoun de l’arrêt ; les trois mêmes durées.</li>
+    <li><b>qalqala koubra</b> : une lettre de qalqala qui termine l’énoncé.</li>
+    <li><b>madd ’iwad</b> : le tanwin fath remplacé par un alif de deux temps.</li>
+    <li><b>rawm et ichmam</b> : les options d’exécution transmises pour une damma ou une kasra perdue, émises comme des options et non comme des obligations.</li>
+    <li><b>le ta ouvert</b> : là où le ta du féminin est écrit ouvert dans le rasm, l’arrêt garde le son du ta ; le moteur le signale à l’arrêt.</li>
+    <li>et dans l’autre sens, l’idgham à la jonction, le munfasil vers le verset suivant et les autres règles qui franchissent une limite n’existent qu’en continuant.</li>
+  </ul>
+  <p>Quand deux causes de madd se disputent un arrêt (par exemple ’arid contre un muttasil déjà présent), la priorité d’aqwa al-maddayn s’applique : la cause la plus forte l’emporte.</p>
+</section>
+
+<section id="marks">
+  <h2>Les signes d’arrêt imprimés</h2>
+  <p>Les signes d’arrêt du mushaf sont des indications imprimées pour le lecteur : où l’arrêt est exigé, préféré, permis ou déconseillé, et où une pause sans respiration est transmise. Ils ne se dérivent pas de l’orthographe et ne sont pas traités comme des règles ; la bibliothèque les porte comme des données, verset par verset, par <code>getWaqfMarks</code> :</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>signe</th><th>type</th><th>sens</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>arrêt exigé</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>arrêt préféré (qila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>arrêt permis (jim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>continuation préférée (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>ne vous arrêtez pas (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>arrêt à l’un des deux, pas aux deux</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>pause sans respiration, endroits transmis</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>signe de prosternation</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Les quatre endroits de sakt transmis de Hafs par al-Chatibiyya sont des données de la riwaya (<code>HAFS_SAKT_SITES</code>) ; un sakt bloque l’assimilation à cet endroit, et <code>annotateVerse</code> applique ces endroits automatiquement.</p>
+</section>

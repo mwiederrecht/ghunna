@@ -1,0 +1,54 @@
+<!-- title: Architecture | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Architecture</p>
+  <h1>Comment le moteur est construit.</h1>
+  <p class="lede">Environ 2100 lignes de TypeScript en trois couches : un modèle des lettres, un interpréteur de règles, et des données de règles déclaratives avec leurs citations. Aucune dépendance à l’exécution.</p>
+</section>
+
+<section id="principles">
+  <h2>Principes de conception</h2>
+  <ul>
+    <li><b>Dériver des seules lettres et des seuls diacritiques.</b> Les indices de prononciation imprimés dans l’encodage othmanien (petit mim, madda, petites lettres sans voyelle servant de marqueurs de résultat) ne sont jamais lus par le moteur. Ils sont réservés à la vérification.</li>
+    <li><b>Les règles sont des données, le moteur est un interpréteur.</b> Les noms, la citation et les gabarits de dérivation de chaque règle vivent dans une table déclarative (<code>RULE_META</code>) ; le moteur implémente les conditions. La spécification destinée aux spécialistes (<code>docs/SPEC.md</code>) est maintenue synchronisée avec le moteur par des tests.</li>
+    <li><b>Ce qui ne peut pas être dérivé est une donnée, et est étiqueté comme tel.</b> Les quatre endroits de sakt transmis de Hafs sont des données de la riwaya ; les signes de waqf imprimés sont des données du mushaf ; les préférences d’arrêt fondées sur le sens sont des avis transmis. Rien de cela ne se dérive de l’orthographe. La bibliothèque les porte donc comme des données explicites, sans prétendre les dériver.</li>
+    <li><b>Échouer bruyamment.</b> Les points de code inconnus, les marques orphelines et une entrée vide lèvent une erreur. Là où les sources transmettent deux lectures admises, l’annotation est émise avec <code>confidence: "flagged"</code> au lieu d’en choisir une en silence.</li>
+    <li><b>La riwaya est un paramètre.</b> Hafs par al-Chatibiyya est le jeu de paramètres par défaut, pas une hypothèse codée en dur. L’architecture sépare les ousoul (paramètres des règles) du farch (lectures propres à certains mots), afin que d’autres transmissions puissent être ajoutées comme jeux de paramètres.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Couche 1 : le modèle des lettres</h2>
+  <p>Le tokenizer transforme la chaîne d’un verset en mots et en lettres, et résout les questions d’encodage qui décident si une règle ultérieure peut être juste :</p>
+  <ul>
+    <li>les supports de la hamza : une hamza écrite sur un alif, un waw, un ya, une tige ou un alif suscrit est une seule lettre, la hamza, et le support n’est pas une lettre à part ;</li>
+    <li>l’alif suscrit et les petites lettres de sila, comme voyelles de madd de la lettre précédente ;</li>
+    <li>la chadda comme gémination, y compris la gémination créée par l’idgham à la jonction de deux mots ou de deux versets ;</li>
+    <li>le tanwin comme un noun sakina pour les besoins des règles, porté par la voyelle finale ;</li>
+    <li>l’ordre des marques combinantes, conservé exactement comme Tanzil l’écrit ; c’est pourquoi l’entrée ne doit pas être normalisée en NFC.</li>
+  </ul>
+  <p>Un défaut trouvé pendant la vérification se situait dans cette couche (une hamza sur alif suscrit lue comme une lettre de madd, <a href="/fr/residue#r-006">R-006</a>) ; c’est dans le modèle des lettres, et non dans les règles, que se cachent de telles erreurs. C’est pourquoi il forme une couche séparée, avec ses propres tests.</p>
+</section>
+
+<section id="engine">
+  <h2>Couche 2 : l’interpréteur</h2>
+  <p>Le moteur parcourt le texte tokenisé et évalue les conditions de chaque famille de règles : les familles du noun sakina et du mim sakina par-delà les limites de mots, les règles du lam avec les formes d’attache de l’article, les règles de tafkhim avec leurs conditions contextuelles sur le ra, la famille complète du madd avec la priorité d’aqwa al-maddayn quand deux causes se disputent une même lettre de madd, et le modèle des fawatih, où les lettres d’ouverture sont développées en leurs noms récités et où les règles s’appliquent d’un nom à l’autre. Le contexte de récitation (continuer, s’arrêter, s’arrêter à un mot, commencer à neuf) entre sous forme de <a href="/fr/waqf">paramètres explicites</a>, et les annotations qui dépendent du mode portent une étiquette <code>appliesIn</code> quand les deux modes sont demandés.</p>
+</section>
+
+<section id="data">
+  <h2>Couche 3 : les données des règles</h2>
+  <p><code>RULE_META</code> porte, pour chacune des 41 règles : le nom arabe de référence, la translittération, la glose anglaise, les gabarits de dérivation en anglais et en arabe, la citation de la source avec les numéros de vers, et l’indicateur de dépendance au waqf. Les transcriptions des poèmes dans <code>docs/sources/</code> sont les cibles des citations ; le <a href="/fr/rules">catalogue des règles</a> de ce site est généré à partir de cette table, et une suite de tests impose que la spécification, la table et le moteur concordent.</p>
+</section>
+
+<section id="numbers">
+  <h2>Proportions</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>composant</th><th>lignes</th><th>rôle</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>l’interpréteur : toutes les conditions des règles</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>table des règles : noms, citations, dérivations</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>le modèle des lettres</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>tables de points de code ; profils des lettres avec makhraj et sifat</td></tr>
+    <tr><td>reste</td><td class="mono">~300</td><td>API publique, recherche de versets, signes de waqf, données de la riwaya</td></tr>
+    <tr><td>tests</td><td class="mono">692</td><td>110 tests, dont la synchronisation entre la spécification et le moteur</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">L’appareil de vérification (outil de diff, mise en correspondance avec l’oracle, rapports de dérive) est plus gros que la bibliothèque elle-même et vit dans l’espace de vérification privé ; la bibliothèque ne livre que ce qu’exécute celui qui l’utilise.</p>
+</section>

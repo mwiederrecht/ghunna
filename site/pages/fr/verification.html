@@ -1,0 +1,64 @@
+<!-- title: Vérification : méthode et résultats | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Vérification</p>
+  <h1>Méthode et résultats.</h1>
+  <p class="lede">Un moteur de dérivation peut se tromper d’une façon impossible pour une table de correspondance. Cette page décrit exactement comment la sortie du moteur a été contrôlée, face à quoi, et avec quel résultat.</p>
+</section>
+
+<section id="problem">
+  <h2>Le problème de la vérification</h2>
+  <p>La bibliothèque dérive ses annotations des lettres et des diacritiques du texte. La question que tout utilisateur devrait poser est de savoir si ces dérivations concordent avec la tradition reçue de l’annotation du tajwid : les mushafs colorés, révisés et imprimés sous supervision savante. Pour y répondre, il faut un relevé indépendant de ce qu’annote la tradition, un moyen d’aligner les deux relevés segment par segment, et une procédure rigoureuse pour les endroits où ils divergent.</p>
+  <p>Un principe gouverne tout l’exercice. L’encodage du texte othmanien porte des indices de prononciation imprimés : le petit mim placé aux endroits d’iqlab, le signe de madda écrit au-dessus des madd à allonger, les petites lettres sans voyelle. Le moteur a l’interdiction de les lire. Ce sont des marqueurs de résultat, et un moteur qui lit des marqueurs de résultat ne dérive rien ; il transcrit. Ces indices sont réservés au côté test de la comparaison, où ils font partie de ce que la tradition donne comme résultat attendu. C’est cette séparation qui donne un sens à la comparaison dans les deux directions.</p>
+</section>
+
+<section id="materials">
+  <h2>Les matériaux de comparaison</h2>
+  <h3>Jeu de données 1 : cpfair/quran-tajweed</h3>
+  <p>La référence principale lisible par machine est <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), une table de segments de tajwid sur tout le Coran qui déclare descendre du mushaf de tajwid coloré de Dar al-Maarifah. Elle couvre les familles du noun sakina et du mim sakina, la ghunna, la qalqala, les règles du lam, hamzat al-wasl, les lettres muettes et une classification des madd. Ses indices de segments sont attachés à un instantané du texte Tanzil de 2017 ; l’instantané Tanzil actuel que la bibliothèque embarque en diffère légèrement, et une couche explicite de correspondance des indices, verset par verset, relie donc les deux. Tout décalage résiduel apparaîtrait sous forme de faux écarts, et il n’y en a aucun.</p>
+  <h3>Jeu de données 2 : l’édition tajwid de Quran.com</h3>
+  <p>Le second jeu de données est le texte tajwid v4 de Quran.com (la convention d’annotation du KFGQPC, en balisage intégré). Il est plus grossier par endroits : il fusionne les classes de madd muttasil et munfasil en une seule classe de longueur obligatoire, et reste donc neutre sur certains désaccords ; là où il s’exprime, son témoignage est relevé endroit par endroit. Il a été consulté à chaque point de désaccord, et les versets contestés sont embarqués dans l’espace de vérification privé.</p>
+  <h3>Source de dernier recours : la page imprimée</h3>
+  <p>Les deux jeux de données se réclament des conventions du mushaf imprimé. Là où ils divergent du moteur, ou l’un de l’autre, c’est le mushaf de tajwid imprimé par Dar al-Maarifah lui-même qui a été consulté : il est numérisé sur archive.org, et les endroits contestés ont été examinés directement sur les images des pages, dont des extraits sont archivés dans l’espace de vérification. C’est important, car un jeu de données est lui-même une numérisation, avec des erreurs de numérisation ; la page imprimée est ce que les deux jeux de données prétendent encoder.</p>
+  <h3>La littérature</h3>
+  <p>Au-dessus des trois se trouve la littérature publiée sur le tajwid : les deux poèmes sources, leurs commentaires, et les références modernes courantes (al-Mizan fi Ahkam Tajwid al-Qur’an, Hidayat al-Qari, Ghayat al-Murid, Charh Tayyibat al-Nachr, ainsi que les fatwas et les ouvrages d’enseignement). Chaque groupe de désaccords a été étudié deux fois à sa lumière, le 2026-07-11 puis de nouveau, indépendamment, le 2026-07-12. Le moteur suit les livres ; quand un jeu de données et les livres divergent, les livres l’emportent.</p>
+</section>
+
+<section id="procedure">
+  <h2>La procédure</h2>
+  <p>Un outil de diff exécute le moteur sur l’ensemble des 6236 versets et aligne sa sortie sur le jeu de données de référence, segment par segment, dans les deux cadres de récitation : le mode continu, et le mode arrêt selon les hypothèses de pause propres à l’oracle. Avant de compter quoi que ce soit comme un désaccord, l’outil classe et met de côté les différences systématiques de périmètre, qui ne sont pas du tout des désaccords sur les règles :</p>
+  <ul>
+    <li><b>Le préfixe de la basmala.</b> Le jeu de données de référence n’annote pas la ligne de basmala à l’ouverture des sourates ; le moteur l’annote. Ces segments sont exclus de la comparaison au lieu d’être comptés comme des succès.</li>
+    <li><b>Les hypothèses de pause en limite de verset.</b> Les segments qui n’existent que parce que les deux côtés supposent un comportement différent à la jonction des versets sont classés comme artefacts de limite et comparés séparément dans chaque cadre.</li>
+    <li><b>Le périmètre du madd tabi’i simple.</b> La référence n’annote le madd ordinaire de deux temps que dans des cas restreints (alif suscrit, sila) ; le moteur annote tous les madd naturels. Des différences de périmètre de ce genre ne sont pas des désaccords sur les règles.</li>
+    <li><b>Le périmètre des fawatih.</b> Les versets de lettres d’ouverture font jouer des règles qui s’appliquent aux noms des lettres et non aux lettres écrites ; les conventions d’annotation y diffèrent par leur structure (voir le groupe R-007 dans <a href="/fr/residue">le résidu</a>).</li>
+  </ul>
+  <p>Ce qui reste après ce classement est le désaccord réel : les endroits où le moteur et la référence affirment des règles différentes sur les mêmes lettres, sous les mêmes hypothèses. Chacun de ces endroits est ensuite étudié un par un.</p>
+</section>
+
+<section id="results">
+  <h2>Résultats</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>mode continu</th><th>mode arrêt</th></tr>
+    <tr><td>accord sur les catégories mises en correspondance</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>points de désaccord, tout le Coran</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>points expliqués et documentés</td><td class="mono">108 of 108</td><td class="mono">108 of 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Les 108 points se répartissent en six groupes, catalogués en entier dans <a href="/fr/residue">le résidu</a>. Le constat, dit simplement : dans les six groupes, la littérature publiée et, là où elle s’exprime, la page imprimée soutiennent la dérivation du moteur contre l’annotation des jeux de données. Aucun groupe n’a exigé que le moteur change pour s’aligner sur les données ; une divergence du début (2:72) s’est révélée être un défaut du modèle des lettres du moteur lui-même, et est documentée comme telle.</p>
+</section>
+
+<section id="root-cause">
+  <h2>La cause première de la plupart des écarts</h2>
+  <p>Quatre-vingt-dix des 108 points se ramènent à un seul défaut du jeu de données de référence, et ce défaut n’est pas déduit ; il est visible dans la source publiée du jeu de données lui-même. cpfair livre les arbres de décision que son classifieur a appris. Les arbres du madd se ramifient d’abord sur <code>0_has_maddah</code>, le signe de madda imprimé, puis distinguent muttasil et munfasil par la forme écrite de la hamza : une hamza portée par un alif mène à munfasil, tandis qu’une hamza isolée ou portée par un waw, un ya ou une tige mène à muttasil.</p>
+  <p>Deux conclusions en découlent. D’abord, le jeu de données décode des indices d’annotation imprimés, il ne dérive pas des règles ; sa première division est littéralement le marqueur de résultat imprimé. Ensuite, le critère du support de la hamza n’est pas la règle. La règle dépend de ceci : la lettre de madd et la hamza appartiennent-elles à un mot ou à deux ? Or la limite de mot dans هَٰٓؤُلَآءِ et يَٰٓـَٔادَمُ (les particules de l’appel et du démonstratif, écrites attachées) indique un sens, tandis que le support de la hamza indique l’autre. À ces endroits précis, le jeu de données se trompe dans une direction, et à تَبُوٓأَ, تَنُوٓأُ et ٱلسُّوٓأَىٰ, des mots uniques dont la hamza est portée par un alif, il se trompe dans la direction opposée. Le même critère qui reproduit ses sorties correctes reproduit les quatre-vingt-dix erreurs. L’argument complet, avec la littérature sur la catégorie du munfasil houkmi, se trouve dans <a href="/fr/residue#r-003">le groupe R-003 du résidu</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>La classe bleue que les jeux de données n’ont jamais portée</h2>
+  <p>L’examen des pages imprimées a donné un résultat qui éclaire plusieurs groupes à la fois. L’impression de Dar al-Maarifah utilise une classe de couleur, le bleu, pour le tafkhim : le lam du nom divin là où il est emphatique, les lettres d’isti’la, et l’itbaq conservé du ta emphatique partiellement assimilé dans بَسَطتَ et les mots de sa famille. Aucun des deux jeux de données ne porte cette classe. Cette seule omission explique d’un coup leurs annotations manquantes sur le Nom, leurs endroits d’idgham naqis manquants, et leur traitement asymétrique de ٱللَّهُمَّ. Le moteur dérive toute la famille ; à notre connaissance, cette bibliothèque est la première implémentation numérique des règles de tafkhim et de tarqiq, et elle a été contrôlée par sondage directement face à la classe bleue de l’imprimé.</p>
+</section>
+
+<section id="limits">
+  <h2>Ce que cette vérification établit, et ce qu’elle n’établit pas</h2>
+  <p>Elle établit que, sur tout le Coran et dans les deux cadres de récitation, les dérivations du moteur coïncident avec la tradition d’annotation reçue partout où les deux répondent à la même question, sauf en 108 points ; et qu’en ces points, la position du moteur est celle que soutiennent la littérature publiée et la page imprimée. Elle n’établit pas l’exactitude sur des questions qu’aucun des matériaux de comparaison n’aborde, et elle ne remplace pas le talaqqi : la transmission orale de la récitation, reçue d’un enseignant qualifié, reste la seule autorité sur l’exécution. La bibliothèque documente des règles ; elle ne certifie pas une récitation.</p>
+  <p>Les questions d’ingénierie et de science qui restent ouvertes sont consignées, avec la signature de diff attendue, dans <a href="/fr/assumptions">les hypothèses</a>.</p>
+</section>

@@ -1,0 +1,26 @@
+<!-- title: Hypothèses | nav: assumptions -->
+<section style="padding-bottom: 8px">
+  <p class="label">Hypothèses</p>
+  <h1>Les choix adoptés, noir sur blanc.</h1>
+  <p class="lede">Chaque question ouverte à laquelle la bibliothèque a répondu en adoptant un choix est consignée, avec la signature de diff qui révélerait ce choix s’il était faux.</p>
+  <p>La discipline : une hypothèse n’est retirée que lorsqu’elle est résolue avec des preuves, et une véritable ambiguïté savante passe dans <a href="/fr/residue">le résidu</a> au lieu d’être tranchée en silence. Le registre de référence, à jour, est <a href="https://github.com/mwiederrecht/ghunna/blob/main/ASSUMPTIONS.md">ASSUMPTIONS.md</a> dans le dépôt. Voici les entrées qui comptent le plus :</p>
+</section>
+
+<section id="entries">
+  <h2>Les hypothèses en vigueur</h2>
+  <h3>A-001 : le tariq est al-Chatibiyya</h3>
+  <p>Madd muttasil et munfasil à quatre temps, et le reste du jeu de paramètres d’al-Chatibiyya. Si le mushaf de référence suivait la convention d’un autre tariq, cela apparaîtrait sous forme de différences systématiques de durée des madd ; aucune n’a été observée.</p>
+  <h3>A-002 : le texte de référence est Tanzil Uthmani, instantané actuel</h3>
+  <p>Les indices du jeu de données de référence sont attachés à un instantané Tanzil de 2017, légèrement différent de l’actuel ; une couche explicite de correspondance des indices, verset par verset, relie les deux. Toute erreur de correspondance apparaîtrait sous forme de faux écarts aux indices décalés, ce qui la distingue d’une erreur de règle.</p>
+  <h3>A-004 : la publication du paquet dépend de l’autrice</h3>
+  <p>La publication sur npm exige les identifiants et la relecture de l’autrice ; la bibliothèque ne se publie pas elle-même.</p>
+  <h3>A-006 : le sakt est une donnée de la riwaya</h3>
+  <p>Les quatre endroits de sakt de Hafs sont portés comme des données transmises et appliqués par <code>annotateVerse</code> ; ils ne se dérivent pas de l’orthographe, et nous ne prétendons pas les dériver.</p>
+  <h3>Des endroits signalés plutôt que des choix silencieux</h3>
+  <p>Là où la transmission rapporte deux façons admises (le ayn des fawatih à quatre ou six temps ; le ra de فِرْقٍ, l’arrêt sur مِصْرَ et les endroits de khilaf semblables), l’annotation est émise avec <code>confidence: "flagged"</code> et les deux façons sont notées dans les métadonnées.</p>
+</section>
+
+<section id="resolved">
+  <h2>Entrées résolues</h2>
+  <p>Les entrées ne sont closes qu’avec des preuves, et la clôture est consignée. Deux exemples : l’ancienne A-008 (un choix pour un madd devant une hamza sakina) est devenue inutile quand le défaut du modèle des lettres en 2:72 a été trouvé et corrigé (<a href="/fr/residue#r-006">R-006</a>) ; et la question du périmètre du préfixe de la basmala a été close comme un classement de l’outil de diff et non comme une différence de règle, comme le décrit <a href="/fr/verification">la méthode</a>.</p>
+</section>

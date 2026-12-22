@@ -1,0 +1,108 @@
+<!-- title: Premiers pas | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Premiers pas</p>
+  <h1>Installer, appeler, lire le résultat.</h1>
+  <p class="lede">Deux points d’entrée : le paquet complet, avec le texte du Coran intégré, et un cœur sans corpus pour les appelants qui fournissent leur propre texte.</p>
+</section>
+
+<section id="install">
+  <h2>Installer et importer</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Les deux builds sont livrés en ESM et en CJS, avec des déclarations de types complètes. Il n’y a aucune dépendance à l’exécution.</p>
+</section>
+
+<section id="verse">
+  <h2>Annoter un verset</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Chaque annotation a la forme suivante :</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Les plages sont des indices de points de code, pas des unités UTF-16. Parcourez le texte avec <code>[...text]</code> ou une méthode équivalente qui respecte les points de code avant de découper.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>À quoi ressemble un verset entier</h2>
+  <p>Le résultat est une chaîne et une liste plate de segments, pas une sortie lettre par lettre. Pour la sourate 36 (Ya-Sin), verset 52 :</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Le verset compte 108 points de code ; l’appel renvoie 26 annotations. En voici une sélection, avec le texte que chaque plage découpe :</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>règle</th><th>plage</th><th>texte du segment</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Trois remarques. Un segment couvre la lettre avec ses diacritiques, et quand une règle fait intervenir la lettre suivante (iqlab, idgham), le segment couvre les deux. Les segments se chevauchent librement : le ra doublé de ٱلرَّحْمَٰنُ se trouve dans trois annotations à la fois, l’assimilation de l’article, le ra emphatique et la vibration retenue. Et les lettres sans annotation sont simplement claires ; le moteur n’émet de segments que là où une règle s’applique.</p>
+</section>
+
+<section id="per-letter">
+  <h2>La vue par lettre</h2>
+  <p>Pour savoir ce qui s’applique à une lettre, filtrez les segments par position. C’est exactement ce que fait <code>annotationsAt</code> :</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Découpez les plages avec <code>[...text].slice(start, end)</code>, jamais avec <code>text.slice()</code> : les plages sont des indices de points de code, et un découpage UTF-16 corrompt tout texte contenant des caractères hors du plan de base.</p>
+</section>
+
+<section id="modes">
+  <h2>Le contexte de récitation</h2>
+  <p>Plusieurs règles n’existent qu’à l’arrêt, et plusieurs disparaissent quand on s’arrête. Le moteur prend donc le contexte de récitation en option au lieu de le supposer :</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Le mode par défaut est la continuation dans le texte qui suit. La sémantique de chaque mode est spécifiée dans <a href="/fr/waqf">le modèle du waqf</a>.</p>
+</section>
+
+<section id="core">
+  <h2>Le cœur sans corpus</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> accepte les mêmes options de mode, plus <code>saktAfterWord</code>, les positions de sakt transmises que <code>annotateVerse</code> applique automatiquement à partir des données de la riwaya.</p>
+</section>
+
+<section id="contract">
+  <h2>Le contrat d’entrée</h2>
+  <ul>
+    <li>L’entrée est de l’arabe othmanien vocalisé, dans l’encodage Tanzil Uthmani. Le corpus intégré est exactement ce texte, repris intact.</li>
+    <li>L’ordre des marques combinantes est préservé. Ne normalisez pas l’entrée en NFC ; la normalisation réordonne les marques et détruit des distinctions dont dépend le tokenizer.</li>
+    <li>Les points de code inconnus, les marques sans lettre de base et une entrée vide lèvent <code>TokenizeError</code>. L’échec est bruyant par conception : il s’agit du Coran, et le moteur ne devine pas en silence.</li>
+    <li>Là où les sources transmettent deux lectures admises d’un même endroit, l’annotation est émise avec <code>confidence: "flagged"</code> au lieu d’un choix silencieux.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Au-delà de l’annotation</h2>
+  <p>Le paquet exporte aussi les briques de base : <code>tokenize</code> (le modèle des lettres : lettres, mots, supports, voyelles), <code>RULE_META</code> (la table complète des règles, avec les noms, les citations et les deux gabarits de dérivation), <code>describeLetter</code> et <code>LETTER_PROFILES</code> (point d’articulation et caractéristiques de chaque lettre, avec citation des vers d’al-Jazariyya), <code>getWaqfMarks</code> (les signes d’arrêt imprimés du mushaf de Hafs, sous forme de données), et <code>HAFS_SHATIBIYYAH</code> (le jeu de paramètres de la riwaya, dont les quatre endroits de sakt transmis). La surface complète est dans <a href="/fr/api">la référence de l’API</a>.</p>
+</section>
