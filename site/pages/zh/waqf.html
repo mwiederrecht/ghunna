@@ -1,0 +1,54 @@
+<!-- title: 停读模型 | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">停读模型</p>
+  <h1>停读是一个参数。</h1>
+  <p class="lede">有些规则只在停顿处存在，有些规则一停就消失。因此，固定的标注表必须假定一种停顿方式，并把它写死。这个引擎则把诵读情境作为输入。</p>
+</section>
+
+<section id="why">
+  <h2>为什么重要</h2>
+  <p>想一想一节经文的末尾。如果诵读者继续往下读，最后一个词的末尾元音要读出来，文本流入下一节：接缝处可能形成叠读；词尾的长音字母遇到下一节开头的海姆宰，就成为分隔长音（munfaṣil）。如果诵读者停下来，最后的字母失去元音，同一个位置就出现另一组规则：前面是长音字母时的后生长音（madd ʿāriḍ lil-sukūn），前面是软音字母时的软长音（madd līn），末尾是回响音字母时的强回响音（qalqalah kubrā），开口鼻音符的代替长音（ʿiwaḍ），以及作用在失去的元音上、传承下来的停读选项饶目（rawm）和伊什玛目（ishmām）。同一段文本，两种正确而不同的标注。任何不问就给出单一答案的工具，都已经默默替你作了选择。</p>
+</section>
+
+<section id="modes">
+  <h2>各种模式</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>选项</th><th>含义</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>默认；文本与后面的内容连读，末尾不停</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>在文本末尾停读：停读规则在最后一个词生效</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>两次运行的并集；只属于一种模式的标注带有 <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>在第 n 个词后停，从第 n+1 个词继续：第 n 个词用停读规则，下一个词用重新起读的规则</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>把文本开头当作话语开头：连接海姆宰（hamzat al-waṣl）带着推导出的起始元音读出，由上一节叠读带来的叠音则去掉</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>停读时有什么变化</h2>
+  <ul>
+    <li><b>后生长音（madd ʿāriḍ lil-sukūn）</b>：所停的词里，最后一个字母前面是长音字母；停顿时读两拍、四拍或六拍。</li>
+    <li><b>软长音（madd līn）</b>：开口符后面、停读静符前面的静符瓦吾或雅吾；同样三种长度。</li>
+    <li><b>强回响音（qalqalah kubrā）</b>：话语以回响音字母结尾。</li>
+    <li><b>代替长音（madd ʿiwaḍ）</b>：开口鼻音符换成两拍的艾利夫。</li>
+    <li><b>饶目和伊什玛目（rawm、ishmām）</b>：失去合口符或齐齿符时，传承下来的读法选项；作为选项输出，不是必须。</li>
+    <li><b>张开的 tāʾ</b>：表示阴性的 tāʾ 在经本字形（rasm）中写成张开的形式时，停读保留 t 音；引擎在停读处注明这一点。</li>
+    <li>反过来，跨接缝的叠读、遇到下一节的分隔长音，以及类似的跨边界规则，只在连读时存在。</li>
+  </ul>
+  <p>停读时如果有两个长音原因相争（例如后生长音与本来就有的连接长音），按“两个长音中较强者”的优先次序处理：由较强的原因决定。</p>
+</section>
+
+<section id="marks">
+  <h2>印出的停顿符号</h2>
+  <p>经本的停顿符号是印给读者的指引：哪里必须停，哪里停更好，哪里可以停，哪里不宜停，哪里有传承下来的不换气短停。它们无法从文字写法推导出来，也不当作规则处理；程序库把它们作为每节的数据携带，通过 <code>getWaqfMarks</code> 取得：</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>符号</th><th>种类</th><th>含义</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>必须停</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>停更好（qilā）</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>可以停（jīm）</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>继续读更好（ṣilā）</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>不要停（lā）</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>两处选一处停，不要两处都停</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>不换气的短停，传承下来的位置</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>叩头符号</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">哈夫斯经由沙提比耶传下来的四处短停是传述数据（<code>HAFS_SAKT_SITES</code>）；短停会阻断跨越它的叠读，<code>annotateVerse</code> 会自动应用这些位置。</p>
+</section>

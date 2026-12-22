@@ -1,0 +1,108 @@
+<!-- title: 快速上手 | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">快速上手</p>
+  <h1>安装、调用、读懂结果。</h1>
+  <p class="lede">两个入口：自带古兰经文本的完整包，以及供自备文本的调用方使用、不含文本的核心包。</p>
+</section>
+
+<section id="install">
+  <h2>安装和导入</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>两种构建都以 ESM 和 CJS 提供，附带完整的类型声明。没有运行时依赖。</p>
+</section>
+
+<section id="verse">
+  <h2>标注一节经文</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>每条标注的结构如下：</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>区间是码点（codepoint）索引，不是 UTF-16 单元。切分之前，请先用 <code>[...text]</code> 或其他能识别码点的方法遍历文本。</p>
+</section>
+
+<section id="whole-verse">
+  <h2>整节经文的结果是什么样的</h2>
+  <p>结果是一个字符串加一个扁平的区间列表，不是逐字母的输出。以第 36 章（雅辛章）第 52 节为例：</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>这一节有 108 个码点，调用返回 26 条标注。下面选出一部分，并列出每个区间切出的文本：</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>规则</th><th>区间</th><th>区间文本</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">有三点值得注意。区间包含字母和它的符号；如果规则涉及后面的字母（换读、叠读），区间会把两者都包括进去。区间可以自由重叠：ٱلرَّحْمَٰنُ里的叠音拉吾同时位于三条标注之内，分别是冠词的叠读、厚读的拉吾，以及要避免的颤音。没有标注的字母就是普通读法；引擎只在有规则适用的地方输出区间。</p>
+</section>
+
+<section id="per-letter">
+  <h2>逐字母视图</h2>
+  <p>想知道某一个字母适用哪些规则，就按位置筛选区间。<code>annotationsAt</code> 做的正是这件事：</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>请用 <code>[...text].slice(start, end)</code> 来切分，绝不要用 <code>text.slice()</code>：区间是码点索引，只要文本含有基本平面以外的字符，按 UTF-16 切分就会出错。</p>
+</section>
+
+<section id="modes">
+  <h2>诵读情境</h2>
+  <p>有些规则只在停顿处存在，有些规则一停就消失。因此引擎把诵读情境作为选项传入，而不是自行假设：</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>默认模式是与后面的文本连读。每种模式的语义见<a href="/zh/waqf">停读模型</a>。</p>
+</section>
+
+<section id="core">
+  <h2>不含文本的核心包</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> 接受同样的模式选项，另外还有 <code>saktAfterWord</code>，即传承下来的短停（sakt）位置；<code>annotateVerse</code> 会根据传述数据自动应用这些位置。</p>
+</section>
+
+<section id="contract">
+  <h2>输入约定</h2>
+  <ul>
+    <li>输入是带元音符号、采用 Tanzil Uthmani 编码的阿拉伯文。内置语料就是这份文本，原样收录。</li>
+    <li>组合符号的顺序会原样保留。不要对输入做 NFC 规范化；规范化会重排符号，破坏分词器所依赖的区别。</li>
+    <li>遇到未知码点、没有基字的符号或空输入，会抛出 <code>TokenizeError</code>。明确报错是有意的设计：这是古兰经，引擎不会默默猜测。</li>
+    <li>如果原著对某处传下两种都可以的读法，标注会带上 <code>confidence: "flagged"</code>，而不是默默替你选一种。</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>标注以外</h2>
+  <p>这个包还导出各个基础构件：<code>tokenize</code>（字母模型：字母、词、载体、元音），<code>RULE_META</code>（完整规则表，含名称、出处和两种推导模板），<code>describeLetter</code> 和 <code>LETTER_PROFILES</code>（每个字母的发音部位和特性，引用精确到《杰兹里导论》的行），<code>getWaqfMarks</code>（哈夫斯经本上印出的停顿符号，以数据形式提供），以及 <code>HAFS_SHATIBIYYAH</code>（传述参数集，包括传承下来的四处短停）。完整接口见<a href="/zh/api">API 参考</a>。</p>
+</section>

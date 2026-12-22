@@ -1,0 +1,57 @@
+<!-- title: ghunna，泰吉威德程序库 | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>泰吉威德规则，由推导得来。</h1>
+  <p class="lede">一个古典泰吉威德规则的推导引擎。输入带元音符号的 Uthmani 文本，输出规则标注：每个区间都带有触发字母、英文和阿拉伯文的推导说明，以及它在原诗中的出处，精确到行。</p>
+  <div class="facts">
+    <span><b>41</b> 条规则</span>
+    <span><b>2</b> 部古典原著，引用精确到行</span>
+    <span><b>99.80%</b> 与独立数据集在全部经文上的一致率</span>
+    <span><b>108</b> 处分歧，每一处都查证并记录</span>
+    <span><b>117</b> 个测试</span>
+    <span><b>0</b> 个运行时依赖</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>一次调用返回什么</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>适用范围是经由沙提比耶传承路线（ṭarīq al-Shāṭibiyyah）、哈夫斯传自阿绥姆的传述（riwāyat Ḥafṣ ʿan ʿĀṣim）。程序库是纯 TypeScript，在浏览器和 Node 中运行结果相同，同时提供 ESM 和 CJS。</p>
+</section>
+
+<section id="derived">
+  <h2>是推导，不是查表</h2>
+  <p>据我们所知，现有的数字泰吉威德资源无一例外，都是对一本已经标注好的经本的编码：从印刷页面转录下来的一张固定的彩色区间表。这个程序库走的是相反的路。它按照两部经典教学诗<a href="/zh/sources">《图哈法图·艾特法勒》（Tuḥfat al-Aṭfāl）和《杰兹里导论》（al-Muqaddimah al-Jazariyyah）</a>所述来实现规则，只从文本的字母和符号推导出每一条标注。</p>
+  <p>这个区别有精确的技术含义。Uthmani 编码带有经本上印出的读音提示：换读（iqlāb）处的小米姆，较长的长音上方的 maddah 符号。引擎从不读取它们。它们留给<a href="/zh/verification">验证</a>使用，在那里把推导结果与经本传统所印的内容作比较。推导引擎可以用印刷传统来检验；而对印刷传统的转录，却没有东西可以用来检验它。</p>
+  <p>由此带来三个结果。第一，每条标注都能解释自己：输出带有推导过程和出处，而不只是一个颜色类别。第二，诵读情境成为参数，而不是写死的假设，见<a href="/zh/waqf">停读模型</a>。第三，数字数据集从未收录的整个规则族，例如厚读与薄读（tafkhīm、tarqīq），也能像其他规则一样推导出来，见<a href="/zh/rules">规则目录</a>。</p>
+</section>
+
+<section id="verified">
+  <h2>对照印刷传统的验证</h2>
+  <p>引擎对全部 6,236 节的输出，与两个独立数据集作了比较；每一处有争议的地方，还对照了印刷版 Dar al-Maarifah 泰吉威德经本的页面照片。在可对应的类别上，连读模式的一致率是 99.80%，停读模式是 99.82%。108 处分歧没有被平均数掩盖：每一处都经过分类，查证已出版的泰吉威德文献，并记录在<a href="/zh/residue">遗留分歧</a>中。在每一组里，证据都支持书中所写的规则，而不是数据集；108 处中有 90 处可以归结为参照数据集长音分类器里同一个可以指明的缺陷。</p>
+  <p><a href="/zh/verification">方法和结果全文。</a></p>
+</section>
+
+<section id="install">
+  <h2>安装</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/zh/start">快速上手 →</a></p>
+</section>
