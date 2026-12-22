@@ -285,7 +285,7 @@
  },
  "name": "বাংলা",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} হরকত",
   "other": "{n} হরকত"
