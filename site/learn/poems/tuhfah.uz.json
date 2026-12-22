@@ -13,11 +13,11 @@
  },
  "lines": {
   "1": {
-   "tr": "Hamisha Kechirimli Zotning rahmatidan umidvor boʻlgan Sulaymon Jamzuriy shunday deydi:",
+   "tr": "Kechirimli Zotning rahmatidan hamisha umidvor boʻlgan Sulaymon Jamzuriy shunday deydi:",
    "ex": "Shoir oʻzini tanishtiradi. Uning oilasi Misrdagi Jamzur shahridan. U bu nazmni hijriy 1198-yilda, milodiy 1784-yil atrofida tugatgan."
   },
   "2": {
-   "tr": "Allohga hamd boʻlsin. Undan Muhammadga, u zotning oilasiga va ergashganlarning hammasiga salavot yoʻllashini soʻrayman.",
+   "tr": "Allohga hamd boʻlsin. Undan Muhammadga, u zotning oilasiga va ergashadiganlarning hammasiga salavot yoʻllashini soʻrayman.",
    "ex": "Koʻp islomiy kitoblar kabi bu nazm ham Allohga hamd va Paygʻambar ﷺ ga salavot bilan boshlanadi."
   },
   "3": {
@@ -69,7 +69,7 @@
    "ex": "Ixfo yashirish degani. Til nunning joyiga tegmaydi, faqat gʻunna qoladi. Arabchada bayt bitta soʻz bilan oʻynaydi, <x-a>الفاضل</x-a>: avval u “qolgani”, keyin “fazilatli kishi” maʼnosida keladi."
   },
   "15": {
-   "tr": "Ular oʻn beshta. Ularning ramzini mana bu bayt soʻzlariga joyladim:",
+   "tr": "Ular oʻn beshta. Ularning ramzini keyingi bayt soʻzlariga joyladim:",
    "ex": "Keyingi baytdagi har bir soʻzning birinchi harfini oling. Ixfoning oʻn besh harfi shular."
   },
   "16": {
@@ -90,7 +90,7 @@
   },
   "20": {
    "tr": "Birinchisi ixfo, u bodan oldin boʻladi. Qorilar kabi uni shafaviy deb atang.",
-   "ex": "Shafaviy “labga oid” degani, chunki <x-a>ب</x-a> ham, <x-a>م</x-a> ham lablardan chiqadi. Lablarni yengil yoping va gʻunnani taxminan ikki harakat ushlab turing, <x-q v=\"105:4\" w=\"1-2\"/> dagi kabi. Shoir tanlangan yoʻl ixfo ekanini aytadi. U mimni aniq aytish va qoʻshib yuborish haqidagi fikrlarni ham tilga oladi va ikkalasini gʻarib deb hisoblaydi."
+   "ex": "Shafaviy “labga oid” degani, chunki <x-a>ب</x-a> ham, <x-a>م</x-a> ham lablardan chiqadi. Lablarni yengil yoping va gʻunnani taxminan ikki harakat ushlab turing, <x-q v=\"105:4\" w=\"1-2\"/> dagi kabi. Shoir tanlangan yoʻl ixfo ekanini aytadi. U mimni aniq aytish va qoʻshib yuborish haqidagi fikrlarni ham tilga oladi va ikkalasini ham gʻalati deb hisoblaydi."
   },
   "21": {
    "tr": "Ikkinchisi idgʻom, u oʻziga oʻxshash mim bilan boʻladi. Uni kichik (sogʻir) idgʻom deb atang, ey yigit.",
@@ -117,7 +117,7 @@
    "ex": "Endi lom keyingi harfga qoʻshiladi. Siz lomni eshitmaysiz, keyingi harfni ikkilangan holda eshitasiz. Ramz keyingi baytda."
   },
   "27": {
-   "tr": "Yaxshi boʻling, keyin qarindoshlik rishtalarini bogʻlang, shunda yutasiz. Saxiy kishiga mehmon boʻling. Yomon gumonni tashlang, olijanob odamni saxovati uchun ziyorat qiling.",
+   "tr": "Yaxshi boʻling, keyin qarindoshlik rishtalarini bogʻlang, shunda muvaffaqiyat topasiz. Saxiy kishiga mehmon boʻling. Yomon gumonni tashlang, olijanob odamni saxovati uchun ziyorat qiling.",
    "ex": "Har bir soʻzning birinchi harfini oling: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Ulardan oldin lom aytilmaydi, <x-q v=\"1:3\" w=\"1\"/> dagi kabi."
   },
   "28": {

@@ -64,7 +64,7 @@ So the counts on the pages are the same as in Uzbek lessons, and one alif is two
 
 UNVERIFIED in an Uzbek source opened here, taken from the Uzbek locale of mushaftajweed: ravm, ishmom, imola, tashil, naql, taqlil, ivaz mad, lafzi jalola. Also ours: the names of the stop kinds (tom, kofiy, hasan, qabih). The checking pass searched old.quran.uz, old.islom.uz and Guliston Academy for all of these again and did not find them. Each one is explained in plain words on the page that teaches it.
 
-For the poems, not found in an Uzbek source on 23 Dec 2026 and so our own choice: kabir (katta) idgʻom, bosh mushaf for al-mushaf al-imam, and ajratib / qoʻshib yozilgan for maqtuʼ and mavsul.
+For the poems, not found in an Uzbek source on 23 Dec 2026 and so our own choice: kabir (katta) idgʻom, bosh mushaf for al-mushaf al-imam, and ajratib / qoʻshib yozilgan for maqtuʼ and mavsul. The checking pass searched once more that day for these, and for ravm, ishmom and the names of the stops, and could open no Uzbek page that uses them, so the plain wording stays.
 
 ## Choices
 
