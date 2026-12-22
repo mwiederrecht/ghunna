@@ -1,0 +1,321 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "j": "ŷ"
+ },
+ "mushaf": "es/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfat al-Atfal",
+  "jazariyyah": "al-Muqaddima al-Jazariyya"
+ },
+ "groups": {
+  "ghunnah": "Ghunna",
+  "rules": "Las reglas",
+  "recitations": "Las lecturas",
+  "practice": "Practicar",
+  "about": "Acerca de"
+ },
+ "pages": {
+  "404": "Página no encontrada",
+  "home": "Qué es la ghunna",
+  "how-long": "Cuánto dura la ghunna",
+  "heavy-light-ghunnah": "Ghunna gruesa y fina",
+  "rules": "Todas las reglas",
+  "noon-sakinah": "Nun sakina y tanwin",
+  "izhar": "Izhar",
+  "idgham": "Idgham",
+  "iqlab": "Iqlab",
+  "ikhfa": "Ikhfa",
+  "meem-sakinah": "Mim sakina",
+  "qalqalah": "Qalqala",
+  "madd": "Madd (vocales largas)",
+  "madd-hamzah": "Madd con hamza",
+  "madd-sukoon": "Madd con sukún",
+  "heavy-light": "Letras gruesas y finas",
+  "ra": "Reglas de la ra",
+  "lam": "Reglas de la lam",
+  "makharij": "De dónde salen las letras",
+  "sifat": "Cualidades de las letras",
+  "idgham-kinds": "Otros tipos de idgham",
+  "waqf": "Las pausas y sus signos",
+  "stop-shaddah": "Parar en una shadda",
+  "hamzat-wasl": "Hamzat al-wasl",
+  "special-words": "Palabras especiales y sakt",
+  "basmalah": "La basmala entre dos suras",
+  "qiraat": "Las diez lecturas",
+  "prophet": "¿Cómo recitaba el Profeta ﷺ?",
+  "ahruf": "Los siete ahruf",
+  "hafs-warsh": "Hafs y Warsh",
+  "qiraat-tajweed": "El tajwid en otras lecturas",
+  "scripts": "Por qué hay mushafs distintos",
+  "tool": "¿Qué regla es esta?",
+  "practice": "Escucha y elige",
+  "charts": "Láminas para imprimir",
+  "teachers": "Para profesores",
+  "start": "Cómo empezar",
+  "obligatory": "¿Es obligatorio el tajwid?",
+  "about": "Sobre este sitio",
+  "privacy": "Privacidad"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "cuanto-dura-la-ghunna",
+  "heavy-light-ghunnah": "ghunna-gruesa-y-fina",
+  "rules": "reglas-de-tajwid",
+  "noon-sakinah": "nun-sakina-y-tanwin",
+  "izhar": "izhar",
+  "idgham": "idgham",
+  "iqlab": "iqlab",
+  "ikhfa": "ikhfa",
+  "meem-sakinah": "mim-sakina",
+  "qalqalah": "qalqala",
+  "madd": "madd",
+  "madd-hamzah": "madd-muttasil-y-munfasil",
+  "madd-sukoon": "madd-con-sukun",
+  "heavy-light": "letras-gruesas-y-finas",
+  "ra": "reglas-de-la-ra",
+  "lam": "letras-solares-y-lunares",
+  "makharij": "makharij",
+  "sifat": "sifat",
+  "idgham-kinds": "tipos-de-idgham",
+  "waqf": "signos-de-pausa",
+  "stop-shaddah": "parar-en-una-shadda",
+  "hamzat-wasl": "hamzat-al-wasl",
+  "special-words": "palabras-especiales-en-hafs",
+  "basmalah": "basmala-entre-dos-suras",
+  "qiraat": "qiraat",
+  "prophet": "como-recitaba-el-profeta",
+  "ahruf": "siete-ahruf",
+  "hafs-warsh": "hafs-y-warsh",
+  "qiraat-tajweed": "tajwid-en-otras-lecturas",
+  "scripts": "por-que-hay-mushafs-distintos",
+  "tool": "que-regla-de-tajwid-es",
+  "practice": "practicar",
+  "charts": "laminas-de-tajwid",
+  "teachers": "para-profesores",
+  "start": "como-aprender-tajwid",
+  "obligatory": "es-obligatorio-el-tajwid",
+  "about": "acerca-de",
+  "privacy": "privacidad"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Ghunna",
+   "Nun o mim con shadda: deja salir el sonido por la nariz y mantenlo unos dos tiempos."
+  ],
+  "izhar-halqi": [
+   "Izhar",
+   "Nun sin vocal (o tanwin) ante la letra de garganta {n}: di la nun con claridad, sin alargar el sonido nasal."
+  ],
+  "izhar-mutlaq": [
+   "Izhar dentro de una palabra",
+   "La nun y {n} se encuentran dentro de la misma palabra, así que no se unen: di la nun con claridad."
+  ],
+  "idgham-bighunnah": [
+   "Idgham con ghunna",
+   "La nun se funde con {n}, que empieza la palabra siguiente, y el sonido nasal dura unos dos tiempos."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idgham sin ghunna",
+   "La nun se funde por completo con {n}. No queda ningún sonido nasal."
+  ],
+  "iqlab": [
+   "Iqlab",
+   "Ante ب la nun se convierte en una mim suave, con un sonido nasal de unos dos tiempos."
+  ],
+  "ikhfa-haqiqi": [
+   "Ikhfa",
+   "Ante {n} la nun se oculta: la lengua no se apoya y el sonido nasal dura unos dos tiempos."
+  ],
+  "ikhfa-shafawi": [
+   "Ikhfa de la mim",
+   "Mim con sukún ante ب: una mim suave, con un sonido nasal de unos dos tiempos."
+  ],
+  "idgham-shafawi": [
+   "Idgham de la mim",
+   "Mim con sukún ante otra mim: las dos se vuelven una sola, con el sonido nasal mantenido."
+  ],
+  "izhar-shafawi": [
+   "Mim clara",
+   "Mim con sukún ante {n}: cierra los labios y dila con claridad, sin alargar el sonido nasal."
+  ],
+  "lam-qamariyyah": [
+   "Letra lunar",
+   "La lam de «al-» se pronuncia con claridad ante {n}."
+  ],
+  "lam-shamsiyyah": [
+   "Letra solar",
+   "La lam de «al-» se escribe pero no se pronuncia; en su lugar se dobla {n}."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Lam gruesa en el nombre de Allah",
+   "La vocal anterior es a o u, así que la lam del Nombre es gruesa."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Lam fina en el nombre de Allah",
+   "La vocal anterior es i, así que la lam del Nombre es fina."
+  ],
+  "tafkhim-istila": [
+   "Letra gruesa",
+   "Es una de las siete letras que siempre son gruesas: la parte de atrás de la lengua sube."
+  ],
+  "ra-tafkhim": [
+   "Ra gruesa",
+   "Esta ra es gruesa por su vocal o por la vocal anterior, o porque la sigue una letra gruesa en la palabra."
+  ],
+  "ra-tarqiq": [
+   "Ra fina",
+   "Esta ra es fina por una vocal i, o por una ya que va delante cuando paras."
+  ],
+  "ra-takrir": [
+   "Ra doble",
+   "No la hagas vibrar como la «rr»: un solo toque firme de la lengua."
+  ],
+  "bayan-dad-zha": [
+   "Dad junto a zha",
+   "Se encuentran dos letras cercanas: di cada una con claridad."
+  ],
+  "rawm": [
+   "Rawm (opcional al parar)",
+   "Al parar, puedes dejar que se oiga una parte débil de la última vocal."
+  ],
+  "ishmam": [
+   "Ishmam (opcional al parar)",
+   "Al parar en una vocal u, puedes redondear los labios sin emitir sonido."
+  ],
+  "waqf-ta-maftuha": [
+   "Parar con t",
+   "Este final se escribe con ta abierta, así que al parar aquí se mantiene el sonido t."
+  ],
+  "idgham-mithlayn": [
+   "Dos letras iguales",
+   "La primera tiene sukún, así que las dos se vuelven una sola letra doble."
+  ],
+  "idgham-mutajanisayn": [
+   "Dos letras del mismo lugar",
+   "La primera se funde con {n}, que se forma en el mismo lugar."
+  ],
+  "idgham-mutaqaribayn": [
+   "Dos letras cercanas",
+   "La primera se funde con {n}, que se forma cerca."
+  ],
+  "qalqalah-sughra": [
+   "Qalqala",
+   "Una letra de قطب جد con sukún: dale un rebote ligero."
+  ],
+  "qalqalah-kubra": [
+   "Qalqala fuerte",
+   "Paras en una letra de قطب جد: el rebote es más fuerte."
+  ],
+  "madd-tabii": [
+   "Madd natural",
+   "Una vocal larga sin nada detrás que la alargue más: dos tiempos."
+  ],
+  "madd-badal": [
+   "Madd badal",
+   "La hamza va antes de la vocal larga: dos tiempos en Hafs."
+  ],
+  "madd-muttasil": [
+   "Madd muttasil",
+   "Una hamza sigue a la vocal larga en la misma palabra: cuatro o cinco tiempos."
+  ],
+  "madd-munfasil": [
+   "Madd munfasil",
+   "La vocal larga termina una palabra y una hamza empieza la siguiente: cuatro o cinco tiempos."
+  ],
+  "madd-arid-lissukun": [
+   "Madd por la pausa",
+   "Al parar queda un sukún después de la vocal larga: dos, cuatro o seis tiempos."
+  ],
+  "madd-lin": [
+   "Madd lin",
+   "Paras después de una waw o una ya suaves: dos, cuatro o seis tiempos."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Madd lazim",
+   "Una letra doble sigue a la vocal larga en la misma palabra: seis tiempos."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Madd lazim",
+   "Una letra con sukún permanente sigue a la vocal larga: seis tiempos."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Madd lazim en una letra de apertura",
+   "El nombre de la letra se alarga seis tiempos y se funde con la siguiente."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Madd lazim en una letra de apertura",
+   "El nombre de la letra se alarga seis tiempos."
+  ],
+  "madd-iwad": [
+   "Parar en -an",
+   "Al parar, el final -an se convierte en una a larga de dos tiempos (no en una ta redonda)."
+  ],
+  "hamzat-wasl": [
+   "Alif de unión",
+   "Se escribe, pero no suena cuando vienes de la palabra anterior."
+  ],
+  "silent": [
+   "Letra muda",
+   "Se escribe, pero no se pronuncia."
+  ],
+  "sakt": [
+   "Sakt",
+   "Haz una pausa muy breve sin tomar aire y sigue."
+  ]
+ },
+ "reciters": {},
+ "name": "Español",
+ "checked": false,
+ "count": {
+  "one": "{n} tiempo",
+  "many": "{n} tiempos",
+  "other": "{n} tiempos"
+ },
+ "ui": {
+  "play": "Escuchar",
+  "slow": "Más lento",
+  "loop": "Repetir",
+  "soon": "En preparación",
+  "share": "Enviar esta página a una clase",
+  "copied": "Enlace copiado. Pégalo en el grupo de tu clase.",
+  "print": "Imprimir esta página",
+  "sheet": "Imprimir esta lámina",
+  "ayah": "Aleya completa",
+  "change": "(pulsa para cambiar de recitador)",
+  "line": "verso",
+  "fullPoem": "el poema completo",
+  "read": "leer la fuente",
+  "source": "Fuente",
+  "onPage": "En esta página",
+  "home": "Ghunna",
+  "next": "Sigue aprendiendo",
+  "sources": "De dónde sale lo que has leído",
+  "skip": "Ir al contenido",
+  "menu": "Menú principal",
+  "dev": "Desarrolladores",
+  "devLong": "Para desarrolladores: la biblioteca ghunna",
+  "crumb": "Estás aquí",
+  "footer": "El sitio",
+  "teacher": "El tajwid se aprende de oído, con un profesor. Usa estas páginas para entender y practicar, y deja que un profesor te escuche.",
+  "credit": "Texto del Corán: Tanzil. Las recitaciones se reproducen desde quranicaudio.com y mp3quran.net. Las reglas son las de Hafs de Asim, por la vía de al-Shatibiyya, salvo que la página diga otra cosa.",
+  "dg": {
+   "nose": "nariz",
+   "mouth": "boca",
+   "tongue": "lengua",
+   "palate": "paladar blando",
+   "lips": "labios"
+  },
+  "player": {
+   "play": "Escuchar",
+   "stop": "Parar",
+   "fail": "Esta grabación no se ha cargado. Prueba con otro recitador.",
+   "from": "Recitación desde",
+   "now": "Recitador:"
+  }
+ }
+}

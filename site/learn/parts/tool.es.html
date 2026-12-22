@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Sura <select name="surah"></select></label><label>Aleya <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Paro al final de la aleya</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Escuchar la aleya</span></button><button type="button" data-prev>Aleya anterior</button><button type="button" data-next>Aleya siguiente</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Todas las reglas de esta aleya</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"No se ha podido cargar. Revisa tu conexión e inténtalo de nuevo.","word":"Reglas de","all":"Todas las reglas de esta aleya. Pulsa una palabra para ver solo las suyas.","none":"Aquí no hay ninguna regla especial: di cada letra tal como está escrita.","learn":"Aprender esta regla","src":"Fuente:","tuhfah":"Tuhfat al-Atfal, verso","jazariyyah":"al-Jazariyya, verso","next":"la letra siguiente"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
