@@ -77,3 +77,6 @@ Not found in the sources above, so plain Swahili or the Arabic name:
 - **kalimi, harfi, muthaqqal (nzito), mukhaffaf (nyepesi)**: Arabic names, each explained in the line where it appears.
 - **kutenganisha, kuunganisha** for words written apart or together, and **msahafu mkuu** for al-mushaf al-imam.
 - **fat-ha, kasra, dhamma**: always given with the sound *a*, *i* or *u* where they matter.
+- "Isipokuwa na" can mean "except with" or "when it does not have", so the lines say **ikiwa haina**. "Haiachi" can mean "does not leave" or "does not give up", so what is left is **unaobaki**.
+
+The poems were checked by a second AI on 23 Dec 2026, line by line beside the Arabic.
