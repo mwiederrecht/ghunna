@@ -157,6 +157,9 @@ function render(lang: Lang, doc: Doc): string {
   else ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: "ghunna", alternateName: lang === "ar" ? "غنة" : lang === "en" ? "ghunna: learn tajweed" : T.home, url: SITE + "/" });
   const nav = (Object.entries(GROUPS)).filter(([k]) => k !== "about").map(([k, x]) => !docs[lang]!.has(PAGES.find((p) => p.slug === x.hub)!.id) ? `<span class="soon">${P.groups[k]}</span>` : `<a href="${href(lang, PAGES.find((p) => p.slug === x.hub)!.id)}"${doc.page.group === k ? ' aria-current="true"' : ""}>${P.groups[k]}</a>`).join("");
   const dev = existsSync(`site/pages/${lang}`) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
+  // for the sharing picture (tools/learn/og.mjs): title, the rule's letters, the first example
+  const q1 = b.match(/<p class="q" lang="ar" dir="rtl">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  cards.push({ f: `${lang}-${id}`, lang, dir: P.dir, title: b.match(/<h1>([\s\S]*?)<\/h1>/)?.[1]?.replace(/<[^>]+>/g, "") ?? P.pages[id]!, blurb: doc.meta.blurb!, letters: OG[id]?.split(" ") ?? [], q: ["rules", "practice", "about"].includes(id) ? "" : q1, n: q1.replace(/<[^>]+>/g, "").length });
   const og = `${SITE}/og/${lang}-${id}.jpg`;
   const next = (doc.meta.next ?? "").split(",").map((x) => x.trim()).filter(Boolean);
   const nextHtml = next.length ? `<nav class="next" aria-label="${T.next}"><h2>${T.next}</h2><ul class="cards">${next.filter((n) => link(n) && docs[lang]!.has(n)).map((n) => `<li><a href="${link(n)}"><b>${P.pages[n]}</b><span>${docs[lang]!.get(n)?.meta.blurb ?? ""}</span></a></li>`).join("")}</ul></nav>` : "";
@@ -194,6 +197,8 @@ ${data}${[...scripts].map((s) => { if (!js[s]) throw new Error(`${where}: no scr
 </body>
 </html>`;
 }
+const cards: any[] = [];
+const OG: Record<string, string> = { home: "نّ مّ", izhar: "ء ه ع ح غ خ", idgham: "ي ن م و ل ر", iqlab: "ب", ikhfa: "ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ", qalqalah: "ق ط ب ج د", "heavy-light": "خ ص ض غ ط ق ظ", madd: "ا و ي" };
 const missing = new Set<string>(), todo = new Set<string>();
 const urls: Array<{ u: string; alt?: Array<[string, string]> }> = [];
 let n = 0;
@@ -205,6 +210,8 @@ for (const lang of LANGS) for (const doc of docs[lang]!.values()) {
   const here = LANGS.filter((l) => docs[l]!.has(doc.page.id));
   urls.push({ u: SITE + href(lang, doc.page.id), alt: here.length > 1 ? here.map((l) => [l, SITE + href(l, doc.page.id)]) : undefined });
 }
+
+writeFileSync("site/og-cards.json", JSON.stringify({ css, cards: cards.filter((c) => !c.f.endsWith("-404")) }));
 
 // ---------- data for the rule finder and the exercises ----------
 buildData(OUT, surahs);

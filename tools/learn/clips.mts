@@ -45,14 +45,16 @@ export function clip(rec: string, r: Ref): number[] | null {
       cache[k] = [segs[0][1], segs.at(-1)[2], v[1], v[2]];
   }
   const c = cache[k] ?? null;
-  return c && CHECKS[k]?.ok === false && CHECKS[k].at === c[0] + "-" + c[1] ? null : c; // heard and found wrong: never offered
+  const seen = c && CHECKS[k]?.at === c[0] + "-" + c[1] ? CHECKS[k] : null;
+  if (seen && !seen.ok) return null; // heard and found wrong: never offered
+  return c && seen?.use ? [...seen.use, c[2]!, c[3]!] : c; // or a cut moved a little, and heard to be right
 }
 /**
  * Every clip we publish is listened to by speech recognition (tools/learn/check-clips.py),
  * and the verdict is kept here. A failed clip is not offered; an unchecked one stops a deploy.
  */
 const CHECKFILE = "site/learn/data/clip-checks.json";
-const CHECKS: Record<string, { ok: boolean; at: string }> = existsSync(CHECKFILE) ? JSON.parse(readFileSync(CHECKFILE, "utf8")) : {};
+const CHECKS: Record<string, { ok: boolean; at: string; use?: [number, number] }> = existsSync(CHECKFILE) ? JSON.parse(readFileSync(CHECKFILE, "utf8")) : {};
 const listed = new Map<string, any>();
 /** the clip is really on a page: keep it, and list it for checking */
 export function publish(rec: string, r: Ref): void {

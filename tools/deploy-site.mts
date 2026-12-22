@@ -25,6 +25,8 @@ const run = (cmd: string, args: string[]) => execFileSync(cmd, args, { stdio: "i
 
 run("npx", ["tsx", "tools/learn/build.mts", "--deploy", ...(LIVE ? ["--strict"] : ["--preview"])]);
 
+run("node", ["tools/learn/og.mjs"]); // the sharing pictures; needs a browser
+
 // house rule: no em dashes anywhere a visitor can read
 const bad: string[] = [];
 const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(html|js|svg|json)$/.test(f) && readFileSync(p, "utf8").includes("\u2014")) bad.push(p); } };

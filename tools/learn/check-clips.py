@@ -6,10 +6,12 @@ sees our timings then weighs, for that sound, how likely the words on the page a
 a cut can be wrong: the first or last word or letters missing, or the word before or after coming
 in. The clip passes only if the words on the page win. (Asking the recogniser to write freely what
 it hears does not work here: on half a second of sound it adds words of its own.)
-A clip that does not pass is not offered on the site. --control also moves every clip by 0.4 s
+A clip that does not pass is not offered on the site. --fix goes back to those: it moves the start
+and end by up to 0.16 s, nearest first, and keeps the first cut that passes clearly (by 1 or more,
+in both a short and a full hearing); the site then plays that cut. --control also moves every clip by 0.4 s
 both ways, to show how many wrong cuts the check notices.
 
-  whisper-venv/bin/python tools/learn/check-clips.py <clips-to-check.json> <clip-checks.json> [--control]
+  whisper-venv/bin/python tools/learn/check-clips.py <clips-to-check.json> <clip-checks.json> [--fix | --control]
 Audio is fetched one surah at a time into a temporary file and deleted.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.request, collections
@@ -19,7 +21,7 @@ from mlx_whisper.audio import log_mel_spectrogram, pad_or_trim
 from mlx_whisper.tokenizer import get_tokenizer
 # the 4-bit copy of the model: the Mac is short of memory
 MODEL = "mlx-community/whisper-large-v3-turbo-q4"; SR = 16000
-CONTROL = "--control" in sys.argv; OUT = sys.argv[2]
+CONTROL = "--control" in sys.argv; FIX = "--fix" in sys.argv; OUT = sys.argv[2]
 items = json.load(open(sys.argv[1], encoding="utf8"))
 done = json.load(open(OUT, encoding="utf8")) if os.path.exists(OUT) else {}
 model = load_model(MODEL, dtype=mx.float16)
@@ -51,7 +53,8 @@ def listen(A, s, e, x, full=False):
     r = readings(x); v = weigh(A[int(max(0, s - .04) * SR):int((e + .06) * SR)], [t for _, t in r], full); k = int(np.argmax(v[1:])) + 1 if len(v) > 1 else 0
     return (v[0] - v[k] if k else 9.), r[k][0]
 
-items = [x for x in items if CONTROL or (d := done.get(x["k"], {})).get("at") != f'{x["t"][0]}-{x["t"][1]}' or not d["ok"] and d.get("v") != 2]
+if FIX: items = [x for x in items if (d := done.get(x["k"])) and not d["ok"] and d["at"] == f'{x["t"][0]}-{x["t"][1]}' and "tried" not in d]
+else: items = [x for x in items if CONTROL or (d := done.get(x["k"], {})).get("at") != f'{x["t"][0]}-{x["t"][1]}' or not d["ok"] and d.get("v") != 2]
 by = collections.defaultdict(list)
 for x in items: by[x["url"]].append(x)
 t0 = time.time(); seen = bad = 0; caught = [0, 0]
@@ -66,7 +69,15 @@ for url, xs in by.items():
         end = max(x["t"][3] for x in xs) / 1000 + 3
         raw = subprocess.run(["/opt/homebrew/bin/ffmpeg", "-v", "error", "-i", f, "-t", str(end), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     A = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
-    for x in xs:
+    for x in xs if FIX else []:
+        s, e = x["t"][0] / 1000, x["t"][1] / 1000; d = done[x["k"]]; d["tried"] = True; seen += 1; bad += 1
+        for a, b in sorted(((a, b) for a in (0, .08, .16, -.08) for b in (0, -.08, -.16, .08, .16)), key=lambda m: abs(m[0]) + abs(m[1]))[1:]:
+            if e + b - s - a < .25 or listen(A, s + a, e + b, x)[0] < 1: continue
+            m, other = listen(A, s + a, e + b, x, True)
+            if m < 1: continue
+            d.update(ok=True, use=[round((s + a) * 1000), round((e + b) * 1000)], margin=round(m, 1), other=other); bad -= 1; break
+        print("fixed" if d["ok"] else "left out", x["k"], d.get("use", ""), d["margin"], flush=True)
+    for x in xs if not FIX else []:
         s, e = x["t"][0] / 1000, x["t"][1] / 1000; margin, other = listen(A, s, e, x)
         if margin <= 0: margin, other = listen(A, s, e, x, True)  # a second hearing with the full window
         ok = margin > 0; seen += 1; bad += not ok
