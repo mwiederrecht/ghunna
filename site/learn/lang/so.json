@@ -26,6 +26,9 @@
   "about": "Ku saabsan"
  },
  "pages": {
+  "poems": "Gabayada tajwiidka",
+  "tuhfah": "Tuxfatul Atfaal, bayd bayd",
+  "jazariyyah": "Al-Jazariyyah, bayd bayd",
   "404": "Bogga lama helin",
   "home": "Waa maxay ghunno?",
   "how-long": "Intee baa la hayaa?",
@@ -68,6 +71,9 @@
   "privacy": "Asturnaanta"
  },
  "slugs": {
+  "poems": "gabayada-tajwiidka",
+  "tuhfah": "tuxfatul-atfaal-af-soomaali",
+  "jazariyyah": "al-jazariyyah-af-soomaali",
   "404": "404",
   "home": "",
   "how-long": "intee-le-eg-tahay-ghunnadu",
@@ -288,11 +294,18 @@
  },
  "name": "Soomaali",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} xarako",
   "other": "{n} xarako"
  },
  "ui": {
+  "poemFrom": "Baydka xeerkan",
+  "poemLesson": "Casharka:",
+  "poemSep": ", ",
+  "poemAlso": "Daabacaadyada qaar waxaa ku qoran",
+  "poemFor": "halkii ay ka ahaan lahayd",
+  "poemSend": "Baydkan dir",
   "play": "Daar",
   "slow": "Ka gaabi",
   "loop": "Ku celi",

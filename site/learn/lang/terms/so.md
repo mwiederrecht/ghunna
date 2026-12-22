@@ -69,3 +69,17 @@ Written by AI, 22 Dec 2026, and checked the same day by a second AI pass that co
 - [W] p. 38 ranks qalqalah by letter, with ط highest and ج in the middle. The pages rank it by position, and say that lists differ.
 - [W] p. 5 calls reciting with tajweed a duty on whoever knows it. The page on that question gives several scholars' views.
 - Al-Duri from Abu Amr is named for Somalia in Muhammad Sunni, https://iqraonline.net/how-the-quranic-recital-of-hafs-from-asim-became-mainstream/. The page on the ten recitations says so with a footnote.
+
+## Words added for the two poems (23 Dec 2026)
+
+None of these was found in, or looked up again in, the sources above. They are plain Somali words or the Arabic name in Somali spelling.
+
+- **bayd, baydka** for a line and **gabay** for the poem (as on the pages already), **gabyaa** the poet, **sharrax** a commentary.
+- **madka laanta ah** (far'i); the natural madd stays **mad dabiici**.
+- **idqaam yar, idqaam weyn** (saghir, kabir).
+- **kalimi, xarfi**; **la culeeyay** (muthaqqal), **la khafiifiyay** (mukhaffaf). **Culus, fudud** stay for letters.
+- **qaybaha madka** for the three categories, so that they do not read as judgements.
+- **kala qoran, isku qoran** (maqtu', mawsul), because "ka go'an" and "ku xiran" already name the two madds.
+- **musxafka hormuudka ah** (al-mushaf al-imam).
+- **ḍaad, ẓa', ṭa', ṣaad** with a dot for the four closed letters, as in the romanised line.
+- Order of letters is said with **ka horreeya** (before) and **ku xiga** or **ka dib** (after). "Marka uu ka dambeeyo" can be read both ways, so it is not used.

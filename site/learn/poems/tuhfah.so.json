@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Hordhac",
+  "6": "Nuunka reeban iyo tanwiinta",
+  "17": "Nuunka iyo miimka shadda leh",
+  "18": "Miimka reeban",
+  "24": "Laamka “al-” iyo laamka falka",
+  "30": "Xarfo isku mid ah, kuwo isku dhow, iyo kuwo hal meel ka soo baxa",
+  "35": "Noocyada madka",
+  "42": "Qaybaha madka",
+  "48": "Noocyada mad laasim",
+  "58": "Gunaanad"
+ },
+ "lines": {
+  "1": {
+   "tr": "Waxaa sidan yiri qof had iyo jeer rajeeya naxariista Kan dembi dhaafka badan: Sulaymaan, oo ah al-Jamzuuri.",
+   "ex": "Gabyaagu magaciisa ayuu kuu sheegayaa. Qoyskiisu wuxuu ka soo jeeday Jamzuur oo Masar ku taal. Gabaygan wuxuu dhammeeyay sannadkii 1198 Hijri, qiyaastii 1784 Miilaadi."
+  },
+  "2": {
+   "tr": "Ammaan oo dhan Allaah ayay u sugnaatay. Waxaan ka baryayaa inuu ku salliyo Muxammad, qoyskiisa iyo qof kasta oo raaca.",
+   "ex": "Gabaygu wuxuu u bilaabmaa sida kutub badan oo Islaami ah: ammaanta Allaah iyo duco loogu duceeyo Nabiga ﷺ."
+  },
+  "3": {
+   "tr": "Intaas ka dib: gabaygan waxaa loogu talagalay ardayga doonaya inuu wax barto. Wuxuu ku saabsan yahay nuunka, tanwiinta iyo madadka.",
+   "ex": "Tanwiintu waa codka <i>n</i> ee dheeraadka ah ee erayga dhammaadkiisa, waxaana lagu qoraa laba calaamadood oo shaqal oo yaryar. Madku waa shaqal dheer oo aad hayso. Gabaygu wuxuu sidoo kale ku barayaa miimka iyo laamka."
+  },
+  "4": {
+   "tr": "Waxaan u bixiyay Tuxfatul Atfaal, hadiyad carruurta. Wuxuu ka yimid macallinkeenna al-Miihi, oo lahaa sifooyin dhammaystiran.",
+   "ex": "Sharraxiisa gabyaagu wuxuu ku yiri “carruurta” halkan waa dadka weli ku cusub cilmigan. Markaa hadiyaddu dadka waaweynna way u tahay. Macallinkiisu wuxuu ahaa Nuur ad-Diin Cali al-Miihi."
+  },
+  "5": {
+   "tr": "Waxaan rajaynayaa inuu ardayda anfaco. Waxaan kaloo rajaynayaa ajar, aqbalid iyo abaalmarin wanaagsan.",
+   "ex": "Laba wax ayuu rajaynayaa: inaad gabayga wax ka barato, iyo in Allaah ka aqbalo."
+  },
+  "6": {
+   "tr": "Nuunka aan shaqal lahayn iyo tanwiintu waxay leeyihiin afar xeer. Markaa sharraxaaddayda qaado.",
+   "ex": "Labadan isku si ayay u dhawaaqaan, markaa xeerar isku mid ah ayay wadaagaan. Eeg xarafka xiga. Isaga ayaa kuu sheegaya kan aad afarta ka isticmaalayso."
+  },
+  "7": {
+   "tr": "Kan koowaad waa idhaar, marka ay xigaan lixda xaraf ee dhuunta. Si isku xigta ayaa loo dhigay, markaa baro.",
+   "ex": "Idhaar macnihiisu waa inaad nuunka si cad u tiraahdo, oo aadan codka sanka hayn. Lixda xaraf waxaa lagu magacaabay baydka xiga."
+  },
+  "8": {
+   "tr": "Hamsada iyo <x-a>هـ</x-a>, dabadeed <x-a>ع</x-a> iyo <x-a>ح</x-a>, oo aan dhibco lahayn, dabadeed <x-a>غ</x-a> iyo <x-a>خ</x-a>.",
+   "ex": "Taxanuhu wuxuu kor u raacaa dhuuntaada. <x-a>ء هـ</x-a> waxay ka soo baxaan hoosta, <x-a>ع ح</x-a> dhexda, <x-a>غ خ</x-a>-na kor. Tusaale waa <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "Kan labaad waa idqaam, wuxuuna ku jiraa lix xaraf. Macallimiinta akhrisku waxay ku soo ururiyeen erayga <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "Idqaam macnihiisu waa in nuunku ku milmo xarafka xiga, adiguna xarafkaas waxaad u dhahdaa isagoo shadda leh. Lixda xaraf waa <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Laakiin waa laba nooc. Nooc waxaa lagu milaa ghunno, xarfihiisana waxaa laga garanayaa erayga <x-a>يَنْمُو</x-a>.",
+   "ex": "Ghunnadu waa codka sankaaga ka soo baxa. Marka ay xigaan <x-a>ي ن م و</x-a>, nuunka ku mil oo codka sanka hay qiyaastii laba xarako, sida <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Laakiin ma aha marka labaduba hal eray ku jiraan. Markaas ha milin, sida <x-a>دُنْيَا</x-a>, iyo ka dibna <x-a>صِنْوَان</x-a>.",
+   "ex": "Idqaamka nuunku wuxuu ka dhacaa oo keliya laba eray dhexdooda. Marka nuunka iyo <x-a>و</x-a> ama <x-a>ي</x-a> ay hal eray gudihiis ku jiraan, nuunka si cad u dheh. Quraanka waxaa ku jira afar eray oo caynkaas ah: <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/> iyo <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "Nooca labaad waa idqaam aan ghunno lahayn, laamka iyo ra’da. Ra’dana sii sifadeeda gariirka.",
+   "ex": "Marka <x-a>ل</x-a> ama <x-a>ر</x-a> xigto, nuunku wuu baxaa, cod san ahina ma haro, sida <x-q v=\"2:5\" w=\"4-5\"/>. Ra’du waa xaraf gariiri kara. Gabyaagu wuxuu sharxay in gariirkan ay tahay inaad qariso marka ra’du shadda leedahay, markaa carrabkaagu hal mar oo keliya ha taabto."
+  },
+  "13": {
+   "tr": "Kan saddexaad waa iqlaab marka ba’du xigto: nuunku wuxuu isu beddelaa miim, ghunno iyo qarin la socdaan.",
+   "ex": "Iqlaab macnihiisu waa rogid. Nuun ayaad akhrinaysaa laakiin waxaad dhahaysaa miim jilicsan, codka sankana waxaad haysaa qiyaastii laba xarako, sida <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "Kan afraad waa ikhfaa, marka xarfaha haray xigaan. Akhristaha wanaagsan waa ku waajib.",
+   "ex": "Ikhfaa macnihiisu waa qarin. Carrabkaagu meesha nuunka ma taabto, codka sanka oo keliya ayaana haraya. Af Carabiga baydku wuxuu ku ciyaarayaa hal eray, <x-a>الفاضل</x-a>: marka hore macnihiisu waa “waxa haray”, ka dibna “qof wanaagsan oo sarreeya”."
+  },
+  "15": {
+   "tr": "Waa shan iyo toban xaraf. Summaddooda waxaan geliyay erayada baydka xiga.",
+   "ex": "Qaado xarafka ugu horreeya ee eray kasta oo baydka xiga ku jira. Kuwaasi waa shan iyo tobanka xaraf ee ikhfaaga."
+  },
+  "16": {
+   "tr": "Sifee qof ammaan mudan. Deeqsinimo badanaa qof sare u kacay! Wanaag ku sii jir, Allaah ka cabsigiisa kordhi, qofka daalimka ahna meel sare ha siin.",
+   "ex": "Xarfaha ugu horreeya waa <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Marka mid ka mid ahi xigto, nuunka qari oo codka sanka hay qiyaastii laba xarako, sida <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Ghunno ku samee miimka iyo nuunka marka ay shadda leeyihiin. Mid kasta ugu yeer xaraf ghunno oo muuqda.",
+   "ex": "Shaddadu waa calaamadda <x-a>ـّ</x-a>, macnaheeduna waa in xarafku laba-laaban yahay. Codka sanka mar walba hay qiyaastii laba xarako, sida <x-q v=\"103:2\" w=\"1\"/> iyo <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Miimka aan shaqal lahayn wuxuu ka hor iman karaa xarfaha alifbeetada, laakiin ma aha alifka jilicsan. Qofka caqliga lihi taas waa garanayaa.",
+   "ex": "Alifka jilicsan waa <i>aa</i>-da dheer. Xarafka ka horreeya mar walba fatxa ayuu leeyahay, markaa miim aan shaqal lahayn weligiis halkaas ma iman karo."
+  },
+  "19": {
+   "tr": "Xeerarkiisu waa saddex, qofka si fiican u barta: ikhfaa, idqaam iyo idhaar, intaas oo keliya.",
+   "ex": "Waa isla magacyadii aad nuunka kula kulantay: qari, ku mil, ama si cad u dheh. Halkanna xarafka xiga ayaa go’aaminaya."
+  },
+  "20": {
+   "tr": "Kan koowaad waa ikhfaa marka ba’du xigto. Ugu yeer shafawi, sida akhristayaashu yiraahdaan.",
+   "ex": "Shafawi macnihiisu waa “kan bushimaha”, waayo <x-a>ب</x-a> iyo <x-a>م</x-a> labadaba bushimaha ayaa lagu sameeyaa. Si fudud isugu qabo, oo codka sanka hay qiyaastii laba xarako, sida <x-q v=\"105:4\" w=\"1-2\"/>. Gabyaagu wuxuu yiri qarintu waa habka la doortay. Wuxuu kaloo xusay in miimka si cad loo dhaho iyo in la milo, labadan ra’yina wuxuu ku tilmaamay kuwo aan caadi ahayn."
+  },
+  "21": {
+   "tr": "Kan labaad waa idqaam, miim kale lagu milo. Ugu yeer idqaam yar, dhallinyarow.",
+   "ex": "Marka miim aan shaqal lahayn la kulmo miim labaad, dheh hal miim oo shadda leh oo ghunno wata, sida <x-q v=\"2:10\" w=\"2-3\"/>. “Yar” waxaa lagu sharxay baydka 33."
+  },
+  "22": {
+   "tr": "Kan saddexaad waa idhaar marka xarfaha kale xigaan. Isagana ugu yeer shafawi.",
+   "ex": "Marka 26-ka xaraf ee kale xigaan, bushimaha isku qabo oo miimka si cad u dheh. Codka sanka ha dheerayn."
+  },
+  "23": {
+   "tr": "Marka <x-a>و</x-a> iyo <x-a>ف</x-a> xigaan, ka digtoonow in miimku qarsoomo. Kan hore meel ayuu la wadaagaa, kan kalena wuu u dhow yahay, markaa taas ogow.",
+   "ex": "Miimka iyo <x-a>و</x-a> labadaba bushimaha ayaa lagu sameeyaa, <x-a>ف</x-a>-na meel u dhow ayaa laga sameeyaa. Taasi waxay fududaynaysaa in miimka la liqo. Si cad ugu dheh <x-q v=\"1:7\" w=\"7-8\"/> iyo <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "Laamka “al-” laba xaaladood ayuu leeyahay marka xarfuhu xigaan. Tan koowaad waa idhaar, markaa taas ogow.",
+   "ex": "“Al-” waa qodobka Carabiga ee magaca ka dhiga mid la yaqaan. Mararka qaar <x-a>ل</x-a>-diisa waad maqlaysaa, mararka qaarna ma maqlaysid. Halkan idhaar macnihiisu waa inaad maqasho."
+  },
+  "25": {
+   "tr": "Taasi waa marka ay xigaan afar iyo toban xaraf. Ka baro weedhan: “Xajkaaga doono, oo ka cabso mid aan waxtar lahayn.”",
+   "ex": "Xarfaha ku jira summadda <x-a>إبغ حجك وخف عقيمه</x-a> waa <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Laamka si cad u dheh marka ay xigaan, sida <x-q v=\"1:2\" w=\"1\"/>. Gabyaagu wuxuu yiri xajka “aan waxtar lahayn” waa midka ay kharribeen hadal xun, dembi iyo muran."
+  },
+  "26": {
+   "tr": "Xaaladda labaad waa idqaam, iyaduna waa afar iyo toban xaraf. Markaa summaddooda xafid.",
+   "ex": "Hadda laamku wuxuu ku milmaa xarafka xiga. Laam ma maqlaysid. Waxaad maqlaysaa xarafka xiga oo shadda leh. Summaddu waxay ku jirtaa baydka xiga."
+  },
+  "27": {
+   "tr": "Wanaagsanow, ka dibna qaraabada xiriiri, waad liibaanaysaa. Marti u noqo qof deeqsi ah. Male xun iska daa, oo qof sharaf leh u booqo wanaaggiisa dartiis.",
+   "ex": "Qaado xarafka ugu horreeya ee eray kasta: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Marka ay xigaan laamka lama dhaho, sida <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "Laamka koowaad ugu yeer qamariyah, kan dayaxa. Laamka kale ugu yeer shamsiyah, kan qorraxda.",
+   "ex": "Magacyadu waxay ka yimaadeen laba eray. <x-a>الْقَمَر</x-a>, oo ah dayaxa, laamka waad ka maqlaysaa. <x-a>الشَّمْس</x-a>, oo ah qorraxda, kama maqlaysid."
+  },
+  "29": {
+   "tr": "Laamka falka si cad u dheh meel kasta oo uu ku jiro, sida <x-a>قُلْ نَعَمْ</x-a> iyo <x-a>قُلْنَا</x-a> iyo <x-a>الْتَقَى</x-a>.",
+   "ex": "Falku waa eray sheegaya wax la sameeyo. Laamkiisu wuu cad yahay, sida <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> iyo <x-q v=\"3:155\" w=\"6\"/>. Gabyaagu wuxuu sharraxiisa ku daray in uu milmo marka <x-a>ل</x-a> kale ama <x-a>ر</x-a> xigto, sida <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "Haddii laba xaraf ku heshiiyaan sifooyinka iyo meelaha ay ka soo baxaan, magaca ugu habboon waa mithlayn.",
+   "ex": "Meeshu waa halka afkaagu xarafka ka sameeyo. Sifooyinku waa sida uu u dhawaaqo, sida culays ama fudayd. Mithlayn macnihiisu waa laba isku mid ah, sida <x-a>ب</x-a> iyo ka dibna <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Haddii meelahoodu isku dhow yihiin, sifooyinkooduna kala duwan yihiin, waxaa la yiraahdaa",
+   "ex": "Weedhu waxay ku dhammaanaysaa baydka xiga. Tusaale laba xaraf oo isku dhow waa <x-a>ق</x-a> iyo <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mutaqaaribayn. Ama haddii ay meesha ku heshiiyaan laakiin aysan sifooyinka ku heshiin, waxaa lagu yaqaan",
+   "ex": "Mutaqaaribayn macnihiisu waa laba isku dhow. Qaybta labaad waxay bilaabaysaa koox kale: xarfo hal meel ka soo baxa oo si kala duwan u dhawaaqa, sida <x-a>ت</x-a> iyo <x-a>ط</x-a>. Magacoodu wuxuu ku jiraa baydka xiga."
+  },
+  "33": {
+   "tr": "mutajaanisayn. Ka dibna, koox kasta, haddii xarafka hore uusan shaqal lahayn, ugu yeer yar.",
+   "ex": "Mutajaanisayn macnihiisu waa laba isku jinsi ah. Marka xarafka labaad oo keliya shaqal leeyahay, milistu shaqo yar ayay u baahan tahay, markaa waxaa la yiraahdaa idqaam yar. Casharku wuxuu tusayaa kuwa lammaanayaashan ka mid ah ee ku milma akhriska Xafs."
+  },
+  "34": {
+   "tr": "Ama haddii labada xaraf labaduba shaqal leeyihiin, koox kasta, dheh mid kasta waa weyn yahay. Tusaalooyinka ku faham.",
+   "ex": "Waxaa la yiraahdaa weyn waayo shaqo ka badan ayuu u baahan yahay. Xarafka hore waa inuu shaqalkiisa lumiyo ka hor intuusan milmin. Casharradeenna Xafs, xarfaha milma waa idqaam yar."
+  },
+  "35": {
+   "tr": "Madku waa asal ama waa laan. Kan hore ugu yeer dabiici. Waa",
+   "ex": "Mad macnihiisu waa in shaqal dheer la hayo. Madka dabiiciga ah waa shaqalka dheer ee caadiga ah, laba xarako. Baydka xiga wuxuu sheegayaa waxa ka dhigaya dabiici."
+  },
+  "36": {
+   "tr": "midka aan sabab ku xirnayn, oo la’aantiis xarfaha laftoodu aysan jirin.",
+   "ex": "Haddii aad shaqal dheer gaabiso, mar dambe shaqal dheer ma aha, eraygana wuu isbeddeli karaa. Markaa madka dabiiciga ahi mar walba labadiisa xarako ayuu helaa."
+  },
+  "37": {
+   "tr": "Xaraf kasta oo mad ka dambeeya, haddii uusan hamso ahayn oo uusan reeb ahayn, madku waa dabiici.",
+   "ex": "Eeg waxa shaqalka dheer ka dambeeya. Haddii uusan ahayn hamso (<x-a>ء</x-a>), oo uusan ahayn xaraf sukuun leh (aan shaqal lahayn), hay laba xarako oo sii soco."
+  },
+  "38": {
+   "tr": "Kan kale waa madka laanta ah. Mar walba wuxuu ku xiran yahay sabab, sida hamso ama reeb.",
+   "ex": "Labadan sababood ayaa shaqalka dheer ka dhiga mid ka dheer laba xarako. Baydadka xiga ayaa kuu sheegaya goorta iyo sida."
+  },
+  "39": {
+   "tr": "Xarfihiisu waa saddex, markaa ka xafid erayga <x-a>وَاي</x-a>. Dhammaantood waxay ku jiraan <x-a>نُوحِيهَا</x-a>.",
+   "ex": "Shaqallada dhaadheer waa <i>uu</i>, <i>aa</i> iyo <i>ii</i>: <x-a>و ا ي</x-a>. Saddexdaba waxaad ka maqli kartaa hal eray oo Quraanka ah, <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Kasrada ya’da ka horraysa iyo dummada woowga ka horraysa waa shardi. Alifkana mar walba waxaa ka horreeya fatxa.",
+   "ex": "Kuwani waa saddexda shaqal ee gaagaaban: kasradu waa <i>i</i>, dummadu waa <i>u</i>, fatxaduna waa <i>a</i>. Ya’da ama woowgu waa shaqal dheer oo keliya marka uusan lahayn calaamad shaqal oo isaga u gaar ah, oo shaqalka gaaban ee la jaanqaadaya uu ka horreeyo."
+  },
+  "41": {
+   "tr": "Laba ka mid ah waa liin sidoo kale: ya’da iyo woowga aan shaqal lahayn, marka fatxa cad ay mid kasta ka horrayso.",
+   "ex": "Liin macnihiisu waa jilicsanaan, sida <x-q v=\"2:38\" w=\"13\"/> iyo <x-q v=\"3:96\" w=\"3\"/>. Inta aad sii akhrinayso, lama jiido. Marka aad ku istaagto eray caynkaas ah, xarafka jilicsan waxaad hayn kartaa laba, afar ama lix xarako."
+  },
+  "42": {
+   "tr": "Madku wuxuu leeyahay saddex qaybood oo joogto ah: waajib, bannaan iyo laasim.",
+   "ex": "Af Carabiga waa waajib, jaa’iz iyo laasim. Waxay kuu sheegayaan ilaa intee qaariyiintu isku raacsan yihiin in madkaas la sii dheereeyo. Baydadka xiga mid mid ayay u sharxayaan."
+  },
+  "43": {
+   "tr": "Waa waajib marka hamso ay madka kaga dambayso isla erayga. Kan waxaa lagu tiriyaa mutasil, ku xiran.",
+   "ex": "Tusaale waa <x-q v=\"2:19\" w=\"4\"/>. Qaariyiinta oo dhan way ka dheereeyaan madka dabiiciga ah. Casharkeenna Xafs wuxuu dhigayaa afar ama shan xarako. Sharraxiisa gabyaagu shan ayuu u siiyay Caasim, macallinkii Xafs."
+  },
+  "44": {
+   "tr": "Dheerayn iyo gaabinba waa bannaan yihiin marka mid kasta eray u gaar ah ku jiro. Kani waa munfasil, ka go’an.",
+   "ex": "Shaqalka dheer eray ayuu dhammeeyaa, hamsaduna kan xiga ayay bilowdaa, sida <x-q v=\"108:1\" w=\"1-2\"/>. Qaariyiintu way ku kala duwan yihiin, markaa waxaa la yiraahdaa jaa’iz, bannaan. Casharkeenna Xafs wuxuu dhigayaa afar ama shan xarako."
+  },
+  "45": {
+   "tr": "Sidoo kale waa marka reebku ku yimaado istaaggaaga oo keliya, sida <x-a>تَعْلَمُونَ</x-a> iyo <x-a>نَسْتَعِينُ</x-a>.",
+   "ex": "Kani waa mad caarid lis-sukuun. Waxaad kula kulantaa ku dhowaad dhammaadka aayad kasta, sida <x-q v=\"1:5\" w=\"4\" stop/>. Hay laba, afar ama lix xarako."
+  },
+  "46": {
+   "tr": "Ama marka hamsadu madka ka hor timaaddo. Taasi waa badal, sida <x-a>آمَنُوا</x-a> iyo <x-a>إِيمَانًا</x-a>.",
+   "ex": "Tusaalooyin Quraanka ku jira waa <x-q v=\"2:9\" w=\"4\"/> iyo <x-q v=\"8:2\" w=\"14\"/>. Gabyaagu wuxuu ku daray “bannaan” waayo qaar baa akhriska Warsh ku dheereeya. Akhriska Xafs laba xarako oo keliya ayaad haysaa."
+  },
+  "47": {
+   "tr": "Waa laasim marka reebku joogto yahay, shaqal dheer oo la jiiday ka dib, haddii la sii socdo iyo haddii la istaagoba.",
+   "ex": "Halkan xarafka shaqalka dheer ka dambeeya marnaba shaqal ma helo, markaa madka dheer kama baxsan kartid. Qaariyiinta oo dhan waxay hayaan lix xarako."
+  },
+  "48": {
+   "tr": "Noocyada laasimku waa afar, sida macallimiintu yiraahdaan. Qaar eray ayay ku jiraan, waxaana la yiraahdaa kalimi, qaarna xaraf, waxaana la yiraahdaa xarfi.",
+   "ex": "Kalimi wuxuu ka dhacaa eray caadi ah gudihiis. Xarfi wuxuu ka dhacaa xarfaha suuradaha qaar furmaan, oo magacyadooda lagu akhriyo."
+  },
+  "49": {
+   "tr": "Labada mid kasta wuxuu noqon karaa la khafiifiyay ama la culeeyay. Sidaas waa afar, waana la sharxi doonaa.",
+   "ex": "La culeeyay (muthaqqal) macnihiisu waa in xarafka shaqalka dheer ka dambeeya la milay oo uu shadda leeyahay. La khafiifiyay (mukhaffaf) macnihiisu waa inaan la milin. Tani waxba kuma laha xarfaha culus iyo kuwa fudud, sida <x-a>ص</x-a> iyo <x-a>س</x-a>."
+  },
+  "50": {
+   "tr": "Haddii reeb iyo xaraf mad ah hal eray ku kulmaan, waa nooca kalimi.",
+   "ex": "Tusaalooyinku waa <x-q v=\"80:33\" w=\"3\"/>, halkaas oo xarafka shaqalka dheer ka dambeeya shadda leeyahay, iyo <x-q v=\"10:51\" w=\"7\"/>, halkaas oo uu sukuun oo keliya leeyahay."
+  },
+  "51": {
+   "tr": "Ama haddii laga helo xaraf magaciisu saddex xaraf yahay, madkuna dhexda kaga jiro, waa nooca xarfi.",
+   "ex": "Bilowga <x-q v=\"50:1\" w=\"1\"/> waxaad dhahaysaa magaca xarafka, <x-a>قَافْ</x-a>. Magacaasi waa saddex xaraf. <i>Aa</i>-da dheer dhexda ayay kaga jirtaa, xarafka ugu dambeeyana sukuun ayuu leeyahay."
+  },
+  "52": {
+   "tr": "Labaduba waa la culeeyay haddii idqaam jiro. Mid kasta waa la khafiifiyay haddii uusan idqaam jirin.",
+   "ex": "Tani waxay ku siinaysaa afarta nooc. Erayga: <x-q v=\"80:33\" w=\"3\"/> waa la culeeyay, <x-q v=\"10:51\" w=\"7\"/>-na waa la khafiifiyay. Xarafka: laamka <x-q v=\"2:1\" w=\"1\"/> waa la culeeyay, waayo miimkiisa ugu dambeeya wuxuu ku milmaa miimka xiga, <x-q v=\"38:1\" w=\"1\"/>-na waa la khafiifiyay."
+  },
+  "53": {
+   "tr": "Laasimka xarfiga ah waxaa laga helaa bilowga suuradaha, siddeed xaraf oo keliyana wuu ku kooban yahay.",
+   "ex": "Weligaa kula kulmi maysid suurad dhexdeed. Siddeedda xaraf waxay ku jiraan baydka xiga."
+  },
+  "54": {
+   "tr": "Waxaa isu keenay erayada <x-a>كَمْ عَسَلْ نَقَصْ</x-a>. Xarafka cayn laba hab ayuu leeyahay, kan dheer ayaana ka caansan.",
+   "ex": "Summaddu macnaheedu waa “intee malab ah ayaa yaraatay!” Xarfuhu waa <x-a>ك م ع س ل ن ق ص</x-a>, waxaana la hayaa lix xarako. Caynku wuxuu ka mid yahay xarfaha ay ku furmaan suuradda Maryam <x-q v=\"19:1\" w=\"1\"/> iyo ash-Shuuraa <x-q v=\"42:2\" w=\"1\"/>. Halkaas waxaad hayn kartaa lix ama afar, lixda ayaana la door bidaa."
+  },
+  "55": {
+   "tr": "Xaraf kasta oo kale, oo magaciisu uusan saddex xaraf ahayn, madkiisu waa dabiici. Alifku kuma jiro.",
+   "ex": "Xarfaha qaar waxay leeyihiin magac gaaban oo dhammaadka oo keliya shaqal dheer ku leh, sida <x-a>طا</x-a> iyo <x-a>ها</x-a>. Hay laba xarako. Magaca alifku shaqal dheer kuma jiro, markaa wax la jiido ma jiraan."
+  },
+  "56": {
+   "tr": "Kanna wuxuu ku jiraa furitaannada suuradaha, xarfaha erayada <x-a>حَيٍّ طَاهِرٍ</x-a> oo keliya.",
+   "ex": "Summaddu macnaheedu waa “nool, daahir ah”. Xarfuhu waa <x-a>ح ي ط هـ ر</x-a>, mid kastana waa laba xarako. Alifka summadda ku jira halkan laguma tiriyo, sidii baydkii ka horreeyay kuu sheegay. Tusaale waa <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Afar iyo tobanka xaraf ee furitaanka waxaa isu keenaysa weedh caan ah: “La xiriir, waaberiga ka hor, qofka xiriirka kaa gooyay.”",
+   "ex": "Summaddu waa <x-a>صله سحيرا من قطعك</x-a>. Waxay haysaa xaraf kasta oo suurad ku furanto, mid walba hal mar: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Waana talo wanaagsan: noqo kan ugu horreeya ee heshiis doona."
+  },
+  "58": {
+   "tr": "Gabaygani wuu dhammaaday, ammaanta Allaah ee dhammaystirkiisa, ammaan aan dhammaad lahayn.",
+   "ex": "Gabyaagu wuxuu ku dhammeeyay siduu ku bilaabay, ammaanta Allaah."
+  },
+  "59": {
+   "tr": "Baydadkiisu waa “caraf soo muuqatay” oo ay helaan dadka caqliga leh. Taariikhdiisuna waa “bishaaro u ah qofkii si fiican u barta”.",
+   "ex": "Hab hore, xaraf kasta oo Carabi ah wuxuu sidoo kale u taagan yahay tiro. Isku dar xarfaha <x-a>نَدٌّ بَدَا</x-a>, waxaad helaysaa 61, tirada baydadka. Isku dar <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a>, waxaad helaysaa 1198, sannadkii Hijriga ee uu dhammeeyay."
+  },
+  "60": {
+   "tr": "Ka dibna salaad iyo salaan weligood ha ahaadaan korka khaatumihii nabiyada, Axmed.",
+   "ex": "Axmed waa magac Nabi Muxammad ﷺ leeyahay. Waxaad ka helaysaa suuradda as-Saff, <x-q v=\"61:6\" w=\"23-24\"/>. “Khaatumihii” macnihiisu waa inuu yahay nabigii ugu dambeeyay."
+  },
+  "61": {
+   "tr": "Iyo korka qoyskiisa, asxaabtiisa, qof kasta oo raaca, qof kasta oo akhriya iyo qof kasta oo dhegaysta.",
+   "ex": "Ducada ugu dambaysa meel fog ayay gaartaa. Haddii aad akhrido iyo haddii aad dhegaysatoba, waad rajayn kartaa inaad ku jirto."
+  }
+ }
+}
