@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { buildSync } from "esbuild";
 import { esc, parseRef, phrase, plain, translit, annsIn } from "./quran.mts";
-import { clip, RECITERS, saveClips, publish, unchecked } from "./clips.mts";
+import { clip, RECITERS, OTHER, otherClip, readings, saveClips, publish, unchecked } from "./clips.mts";
 import { diagram, lengths } from "./diagrams.mts";
 import { GROUPS, PAGES, RULE_PAGE, href, type Lang, type Page } from "./pages.mts";
 import { TEXT } from "./text.mts";
@@ -68,7 +68,7 @@ let examples = 0;
 
 function render(lang: Lang, doc: Doc): string {
   const T = TEXT[lang], id = doc.page.id, where = `${lang}/${id}`;
-  const clips: Record<string, any> = {}, notes: string[] = [], noteIx = new Map<string, number>(), scripts = new Set<string>();
+  const clips: Record<string, any> = {}, notes: string[] = [], noteIx = new Map<string, number>(), scripts = new Set<string>(), others = new Set<string>();
   const num = (n: number | string) => (lang === "ar" ? arNum(n) : String(n));
   const link = (p: string, hash = "") => {
     const pg = PAGES.find((x) => x.id === p);
@@ -87,7 +87,8 @@ function render(lang: Lang, doc: Doc): string {
     const n = noteIx.get(html)!;
     return `<sup class="fn"><a href="#s${n}" aria-label="${T.source} ${num(n)}">${num(n)}</a></sup>`;
   };
-  let b = doc.body;
+  // a source for a whole table or list belongs at its end, not at the start of the next paragraph
+  let b = doc.body.replace(/(<\/(?:td|li)>(?:<\/tr><\/tbody><\/table><\/div>|\s*<\/tr>\s*<\/tbody><\/table><\/div>|\s*<\/ul>)\s*(?:<div class="dgs">.*?<\/div>\s*)?)<p>(<x-s id="[^"]+"\/>) /g, (_, end: string, src: string) => end.replace(/(<\/(?:td|li)>)/, src + "$1") + "<p>");
   const err = (e: unknown) => { throw new Error(`${where}: ${(e as Error).message}`); };
 
   b = b.replace(/<x-ex ([^>]*?)>([\s\S]*?)<\/x-ex>/g, (_, a: string, inner: string) => {
@@ -105,6 +106,16 @@ function render(lang: Lang, doc: Doc): string {
 <div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button><button type="button" data-act="loop" aria-pressed="false">${T.loop}</button>${full ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${lang === "ar" ? RECITERS[0]!.ar : RECITERS[0]!.en}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
     } catch (e) { return err(e) as never; }
   });
+  // another recitation: its own printed text (drawn from the King Fahd Complex file and font) and its own recording
+  const picture = (k: string, big = false) => { const p = readings.phrases[k]; if (!p) throw new Error(`no text ${k}`); const f = hashed(`r-${k.replace(/[^a-z0-9]+/g, "-")}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.b.join(" ")}"><path d="${p.d}"/></svg>`); return `<span class="rd${big ? " big" : ""}" role="img" lang="ar" dir="rtl" aria-label="${p.t}" style="--m:url(${f});width:${(p.b[2]! / p.u).toFixed(2)}em;height:${(p.b[3]! / p.u).toFixed(2)}em"></span>`; };
+  b = b.replace(/<x-au ([^>]*?)>([\s\S]*?)<\/x-au>/g, (_, a: string, inner: string) => {
+    try {
+      const o = attrs(a), c = otherClip(o.r!, o.v!), k = `e${Object.keys(clips).length + 1}`; if (!c) return `<figure class="ex mini"><span></span><p class="q">${picture(`${o.r}/${o.v}/${o.w}`)}</p><figcaption>${inner.trim()}</figcaption></figure>`;
+      clips[k] = [Number(o.v!.split(":")[0]), { [o.r!]: c }]; scripts.add("player"); others.add(o.r!);
+      return `<figure class="ex mini" data-ex="${k}"><button class="play" type="button" data-act="play" aria-label="${T.play}"><span class="ic" aria-hidden="true"></span></button><p class="q">${picture(`${o.r}/${o.v}/${o.w}`)}</p><figcaption>${inner.trim()}</figcaption><p class="msg" role="status"></p></figure>`;
+    } catch (e) { return err(e) as never; }
+  });
+  b = b.replace(/<x-rd k="([^"]+)"\s*\/>/g, (_, k: string) => { try { return picture(k); } catch (e) { return err(e) as never; } });
   b = b.replace(/<x-q ([^>]*?)\/>/g, (_, a: string) => {
     try { const o = attrs(a), r = parseRef(o.v!, o.w); return `<span class="qi" lang="ar" dir="rtl">${phrase(r, (o.rule ?? "").split(",").filter(Boolean), "stop" in o, "all" in o)}</span>${"noref" in o ? "" : ` <a class="qr" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a>`}`; } catch (e) { return err(e) as never; }
   });
@@ -122,7 +133,7 @@ function render(lang: Lang, doc: Doc): string {
     for (const m of part.matchAll(/data-script="([\w-]+)"/g)) scripts.add(m[1]!);
     return part;
   });
-  b = b.replace(/<x-a>([\s\S]*?)<\/x-a>/g, (_, t: string) => (lang === "ar" ? t : `<span class="ar" lang="ar" dir="rtl">${t}</span>`));
+  b = b.replace(/<x-a>([\s\S]*?)<\/x-a>/g, (_, t: string) => (lang === "ar" ? t : `<span class="ar${t.length < 14 ? " nb" : ""}" lang="ar" dir="rtl">${t}</span>`));
   b = b.replace(/<x-l p="([\w-]+)(?:#([\w-]+))?">([\s\S]*?)<\/x-l>/g, (_, p: string, h: string, t: string) => { const u = link(p, h); return docs[lang].has(p) ? `<a href="${u}">${t}</a>` : t; });
   b = b.replace(/\s*<x-s id="([^"]+)"\s*\/>/g, (_, s: string) => s.split(/\s*;\s*/).map(note).join(""));
   const left = b.match(/<x-[a-z]+[^>]*>/); if (left) throw new Error(`${where}: unhandled ${left[0]}`);
@@ -149,7 +160,7 @@ function render(lang: Lang, doc: Doc): string {
   const pass = ["ghunnah", "rules"].includes(doc.page.group) || id === "charts" ? `<p class="pass noprint"><button type="button" class="btn" data-send="${T.copied}">${T.share}</button> <button type="button" class="btn" data-print>${T.print}</button> <span role="status"></span></p>` : "";
   if (pass) scripts.add("share");
   const srcHtml = notes.length ? `<section class="src"><h2 id="sources">${T.sources}</h2><ol>${notes.map((n, i) => `<li id="s${i + 1}">${n}</li>`).join("")}</ol></section>` : "";
-  const data = Object.keys(clips).length || scripts.has("whatrule") || scripts.has("practice") ? `<script type="application/json" id="clips">${JSON.stringify({ r: RECITERS.map((r) => [r.id, r[lang], r.host, r.url]), c: clips, t: T.player })}</script>` : "";
+  const data = Object.keys(clips).length || scripts.has("whatrule") || scripts.has("practice") ? `<script type="application/json" id="clips">${JSON.stringify({ r: [...RECITERS, ...OTHER.filter((x) => others.has(x.id))].map((r) => [r.id, r[lang], r.host, r.url]), c: clips, t: T.player })}</script>` : "";
   return `<!doctype html>
 <html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">
 <head>

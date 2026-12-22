@@ -710,5 +710,521 @@
  "TWOREWARDS": {
   "en": "<a href=\"https://sunnah.com/bukhari:4937\" rel=\"noopener\">Sahih al-Bukhari 4937</a>, from Aishah",
   "ar": "<a href=\"https://sunnah.com/bukhari:4937\" rel=\"noopener\">صحيح البخاري ٤٩٣٧</a>، عن عائشة رضي الله عنها"
+ },
+ "Q1": {
+  "en": "<a href=\"https://shamela.ws/book/22642/62\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/54</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/62\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٥٤</a>"
+ },
+ "Q2": {
+  "en": "<a href=\"https://shamela.ws/book/7754/8\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 2, line 21</a>; <a href=\"https://shamela.ws/book/7754/8\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 2, line 23</a>; <a href=\"https://shamela.ws/book/7749/2\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 13, line 5-6</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/8\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢، البيت ٢١</a>؛ <a href=\"https://shamela.ws/book/7754/8\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢، البيت ٢٣</a>؛ <a href=\"https://shamela.ws/book/7749/2\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٣، البيت ٥-٦</a>"
+ },
+ "Q3": {
+  "en": "<a href=\"https://shamela.ws/book/5527/3\" rel=\"noopener\">al-Dani, al-Taysir, p. 4</a>; <a href=\"https://shamela.ws/book/22642/120\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/112</a>; <a href=\"https://shamela.ws/book/22642/121\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/113</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/3\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٤</a>؛ <a href=\"https://shamela.ws/book/22642/120\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١١٢</a>؛ <a href=\"https://shamela.ws/book/22642/121\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١١٣</a>"
+ },
+ "Q4": {
+  "en": "<a href=\"https://shamela.ws/book/5527/3\" rel=\"noopener\">al-Dani, al-Taysir, p. 4</a>; <a href=\"https://shamela.ws/book/22642/128\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/120</a>; <a href=\"https://shamela.ws/book/22642/129\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/121</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/3\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٤</a>؛ <a href=\"https://shamela.ws/book/22642/128\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٢٠</a>؛ <a href=\"https://shamela.ws/book/22642/129\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٢١</a>"
+ },
+ "Q5": {
+  "en": "<a href=\"https://shamela.ws/book/5527/4\" rel=\"noopener\">al-Dani, al-Taysir, p. 5</a>; <a href=\"https://shamela.ws/book/22642/142\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/134</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/4\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٥</a>؛ <a href=\"https://shamela.ws/book/22642/142\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٣٤</a>"
+ },
+ "Q6": {
+  "en": "<a href=\"https://shamela.ws/book/22642/152\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/144</a>; <a href=\"https://shamela.ws/book/5527/5\" rel=\"noopener\">al-Dani, al-Taysir, p. 6</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/152\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٤٤</a>؛ <a href=\"https://shamela.ws/book/5527/5\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٦</a>"
+ },
+ "Q7": {
+  "en": "<a href=\"https://shamela.ws/book/5527/5\" rel=\"noopener\">al-Dani, al-Taysir, p. 6</a>; <a href=\"https://shamela.ws/book/22642/163\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/155</a>; <a href=\"https://shamela.ws/book/22642/164\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/156</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/5\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٦</a>؛ <a href=\"https://shamela.ws/book/22642/163\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٥٥</a>؛ <a href=\"https://shamela.ws/book/22642/164\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٥٦</a>"
+ },
+ "Q8": {
+  "en": "<a href=\"https://shamela.ws/book/5527/5\" rel=\"noopener\">al-Dani, al-Taysir, p. 6</a>; <a href=\"https://shamela.ws/book/22642/174\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/166</a>; <a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">al-Dani, al-Taysir, p. 7</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/5\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٦</a>؛ <a href=\"https://shamela.ws/book/22642/174\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٦٦</a>؛ <a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٧</a>"
+ },
+ "Q9": {
+  "en": "<a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">al-Dani, al-Taysir, p. 7</a>; <a href=\"https://shamela.ws/book/22642/180\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/172</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٧</a>؛ <a href=\"https://shamela.ws/book/22642/180\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٧٢</a>"
+ },
+ "Q10": {
+  "en": "<a href=\"https://shamela.ws/book/22642/186\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/178</a>; <a href=\"https://shamela.ws/book/12040/626\" rel=\"noopener\">Ibn al-Jazari, Ghayat al-Nihayah, 1/616</a>; <a href=\"https://shamela.ws/book/22642/187\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/179</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/186\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٧٨</a>؛ <a href=\"https://shamela.ws/book/12040/626\" rel=\"noopener\">ابن الجزري، غاية النهاية ١/٦١٦</a>؛ <a href=\"https://shamela.ws/book/22642/187\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٧٩</a>"
+ },
+ "Q11": {
+  "en": "<a href=\"https://shamela.ws/book/22642/194\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/186</a>; <a href=\"https://shamela.ws/book/22642/195\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/187</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/194\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٨٦</a>؛ <a href=\"https://shamela.ws/book/22642/195\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٨٧</a>"
+ },
+ "Q12": {
+  "en": "<a href=\"https://shamela.ws/book/22642/199\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/191</a>; <a href=\"https://shamela.ws/book/12040/153\" rel=\"noopener\">Ibn al-Jazari, Ghayat al-Nihayah, 1/155</a>; <a href=\"https://shamela.ws/book/12040/152\" rel=\"noopener\">Ibn al-Jazari, Ghayat al-Nihayah, 1/154</a>; <a href=\"https://shamela.ws/book/22642/174\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/166</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/199\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٩١</a>؛ <a href=\"https://shamela.ws/book/12040/153\" rel=\"noopener\">ابن الجزري، غاية النهاية ١/١٥٥</a>؛ <a href=\"https://shamela.ws/book/12040/152\" rel=\"noopener\">ابن الجزري، غاية النهاية ١/١٥٤</a>؛ <a href=\"https://shamela.ws/book/22642/174\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٦٦</a>"
+ },
+ "Q13": {
+  "en": "<a href=\"https://shamela.ws/book/5527/9\" rel=\"noopener\">al-Dani, al-Taysir, p. 10</a>; <a href=\"https://shamela.ws/book/5527/10\" rel=\"noopener\">al-Dani, al-Taysir, p. 11</a>; <a href=\"https://shamela.ws/book/5527/11\" rel=\"noopener\">al-Dani, al-Taysir, p. 12</a>; <a href=\"https://shamela.ws/book/5527/12\" rel=\"noopener\">al-Dani, al-Taysir, p. 13</a>; <a href=\"https://shamela.ws/book/5527/13\" rel=\"noopener\">al-Dani, al-Taysir, p. 14</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/9\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٠</a>؛ <a href=\"https://shamela.ws/book/5527/10\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١١</a>؛ <a href=\"https://shamela.ws/book/5527/11\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٢</a>؛ <a href=\"https://shamela.ws/book/5527/12\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٣</a>؛ <a href=\"https://shamela.ws/book/5527/13\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٤</a>"
+ },
+ "Q14": {
+  "en": "<a href=\"https://shamela.ws/book/5527/13\" rel=\"noopener\">al-Dani, al-Taysir, p. 14</a>; <a href=\"https://shamela.ws/book/5527/14\" rel=\"noopener\">al-Dani, al-Taysir, p. 15</a>; <a href=\"https://shamela.ws/book/5527/15\" rel=\"noopener\">al-Dani, al-Taysir, p. 16</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/13\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٤</a>؛ <a href=\"https://shamela.ws/book/5527/14\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٥</a>؛ <a href=\"https://shamela.ws/book/5527/15\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٦</a>"
+ },
+ "Q15": {
+  "en": "<a href=\"https://shamela.ws/book/5556/84\" rel=\"noopener\">al-Dani, al-Taysir, p. 172</a>; <a href=\"https://shamela.ws/book/5556/87\" rel=\"noopener\">al-Dani, al-Taysir, p. 175</a>; <a href=\"https://shamela.ws/book/5556/89\" rel=\"noopener\">al-Dani, al-Taysir, p. 177</a>; <a href=\"https://shamela.ws/book/5556/91\" rel=\"noopener\">al-Dani, al-Taysir, p. 179</a>; <a href=\"https://shamela.ws/book/5556/92\" rel=\"noopener\">al-Dani, al-Taysir, p. 180</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5556/84\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٧٢</a>؛ <a href=\"https://shamela.ws/book/5556/87\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٧٥</a>؛ <a href=\"https://shamela.ws/book/5556/89\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٧٧</a>؛ <a href=\"https://shamela.ws/book/5556/91\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٧٩</a>؛ <a href=\"https://shamela.ws/book/5556/92\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ١٨٠</a>"
+ },
+ "Q16": {
+  "en": "<a href=\"https://shamela.ws/book/22642/63\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/55</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/63\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٥٥</a>"
+ },
+ "Q17": {
+  "en": "<a href=\"https://shamela.ws/book/22642/17\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/9</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/17\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٩</a>"
+ },
+ "Q18": {
+  "en": "<a href=\"https://shamela.ws/book/8677/16\" rel=\"noopener\">Ibn al-Jazari, Munjid al-Muqriin, p. 18</a>",
+  "ar": "<a href=\"https://shamela.ws/book/8677/16\" rel=\"noopener\">ابن الجزري، منجد المقرئين، ص ١٨</a>"
+ },
+ "Q19": {
+  "en": "<a href=\"https://shamela.ws/book/22642/54\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/46</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/54\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٤٦</a>"
+ },
+ "Q20": {
+  "en": "<a href=\"https://shamela.ws/book/22642/21\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/13</a>; <a href=\"https://shamela.ws/book/8677/19\" rel=\"noopener\">Ibn al-Jazari, Munjid al-Muqriin, p. 21</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/21\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١٣</a>؛ <a href=\"https://shamela.ws/book/8677/19\" rel=\"noopener\">ابن الجزري، منجد المقرئين، ص ٢١</a>"
+ },
+ "Q21": {
+  "en": "<a href=\"https://shamela.ws/book/22642/42\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/34</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/42\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٤</a>"
+ },
+ "Q22": {
+  "en": "<a href=\"https://shamela.ws/book/22642/44\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/36</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/44\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٦</a>"
+ },
+ "Q23": {
+  "en": "<a href=\"https://shamela.ws/book/22642/45\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/37</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/45\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٧</a>"
+ },
+ "Q24": {
+  "en": "<a href=\"https://shamela.ws/book/22642/46\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/38</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/46\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٨</a>"
+ },
+ "Q25": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7440\" rel=\"noopener\">Sahih al-Bukhari, 6/184</a>; <a href=\"https://shamela.ws/book/1727/1832\" rel=\"noopener\">Sahih Muslim, 1/561</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7440\" rel=\"noopener\">صحيح البخاري ٦/١٨٤</a>؛ <a href=\"https://shamela.ws/book/1727/1832\" rel=\"noopener\">صحيح مسلم ١/٥٦١</a>"
+ },
+ "Q26": {
+  "en": "<a href=\"https://shamela.ws/book/1727/1832\" rel=\"noopener\">Sahih Muslim, 1/561</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1727/1832\" rel=\"noopener\">صحيح مسلم ١/٥٦١</a>"
+ },
+ "Q27": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7441\" rel=\"noopener\">Sahih al-Bukhari, 6/184</a>; <a href=\"https://shamela.ws/book/1727/1829\" rel=\"noopener\">Sahih Muslim, 1/560</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7441\" rel=\"noopener\">صحيح البخاري ٦/١٨٤</a>؛ <a href=\"https://shamela.ws/book/1727/1829\" rel=\"noopener\">صحيح مسلم ١/٥٦٠</a>"
+ },
+ "Q28": {
+  "en": "<a href=\"https://shamela.ws/book/1727/1834\" rel=\"noopener\">Sahih Muslim, 1/561</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1727/1834\" rel=\"noopener\">صحيح مسلم ١/٥٦١</a>"
+ },
+ "Q29": {
+  "en": "<a href=\"https://shamela.ws/book/1727/1836\" rel=\"noopener\">Sahih Muslim, 1/562</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1727/1836\" rel=\"noopener\">صحيح مسلم ١/٥٦٢</a>"
+ },
+ "Q30": {
+  "en": "<a href=\"https://shamela.ws/book/1435/5021\" rel=\"noopener\">Jami al-Tirmidhi, 5/194</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1435/5021\" rel=\"noopener\">جامع الترمذي ٥/١٩٤</a>"
+ },
+ "Q31": {
+  "en": "<a href=\"https://shamela.ws/book/22642/29\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/21</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/29\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢١</a>"
+ },
+ "Q32": {
+  "en": "<a href=\"https://shamela.ws/book/11728/157\" rel=\"noopener\">al-Suyuti, al-Itqan, 1/164</a>",
+  "ar": "<a href=\"https://shamela.ws/book/11728/157\" rel=\"noopener\">السيوطي، الإتقان في علوم القرآن ١/١٦٤</a>"
+ },
+ "Q33": {
+  "en": "<a href=\"https://shamela.ws/book/11728/157\" rel=\"noopener\">al-Suyuti, al-Itqan, 1/164</a>",
+  "ar": "<a href=\"https://shamela.ws/book/11728/157\" rel=\"noopener\">السيوطي، الإتقان في علوم القرآن ١/١٦٤</a>"
+ },
+ "Q34": {
+  "en": "<a href=\"https://shamela.ws/book/22642/32\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/24</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/32\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٤</a>"
+ },
+ "Q35": {
+  "en": "<a href=\"https://shamela.ws/book/22642/32\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/24</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/32\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٤</a>"
+ },
+ "Q36": {
+  "en": "<a href=\"https://shamela.ws/book/22642/33\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/25</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/33\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٥</a>"
+ },
+ "Q37": {
+  "en": "<a href=\"https://shamela.ws/book/11728/157\" rel=\"noopener\">al-Suyuti, al-Itqan, 1/164</a>; <a href=\"https://shamela.ws/book/22642/34\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/26</a>",
+  "ar": "<a href=\"https://shamela.ws/book/11728/157\" rel=\"noopener\">السيوطي، الإتقان في علوم القرآن ١/١٦٤</a>؛ <a href=\"https://shamela.ws/book/22642/34\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٦</a>"
+ },
+ "Q38": {
+  "en": "<a href=\"https://shamela.ws/book/22642/34\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/26</a>; <a href=\"https://shamela.ws/book/22642/35\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/27</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/34\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٦</a>؛ <a href=\"https://shamela.ws/book/22642/35\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٧</a>"
+ },
+ "Q39": {
+  "en": "<a href=\"https://shamela.ws/book/22642/39\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/31</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/39\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣١</a>"
+ },
+ "Q40": {
+  "en": "<a href=\"https://shamela.ws/book/22642/32\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/24</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/32\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٤</a>"
+ },
+ "Q41": {
+  "en": "<a href=\"https://shamela.ws/book/22642/47\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/39</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/47\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٩</a>"
+ },
+ "Q42": {
+  "en": "<a href=\"https://shamela.ws/book/22642/41\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/33</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/41\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٣</a>"
+ },
+ "Q43": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7441\" rel=\"noopener\">Sahih al-Bukhari, 6/184</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7441\" rel=\"noopener\">صحيح البخاري ٦/١٨٤</a>"
+ },
+ "Q44": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7457\" rel=\"noopener\">Sahih al-Bukhari, 6/187</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7457\" rel=\"noopener\">صحيح البخاري ٦/١٨٧</a>"
+ },
+ "Q45": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7449\" rel=\"noopener\">Sahih al-Bukhari, 6/186</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7449\" rel=\"noopener\">صحيح البخاري ٦/١٨٦</a>"
+ },
+ "Q46": {
+  "en": "<a href=\"https://shamela.ws/book/25794/2403\" rel=\"noopener\">Musnad Ahmad, 5/395</a>",
+  "ar": "<a href=\"https://shamela.ws/book/25794/2403\" rel=\"noopener\">مسند أحمد ٥/٣٩٥</a>"
+ },
+ "Q47": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7434\" rel=\"noopener\">Sahih al-Bukhari, 6/183</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7434\" rel=\"noopener\">صحيح البخاري ٦/١٨٣</a>"
+ },
+ "Q48": {
+  "en": "<a href=\"https://shamela.ws/book/22642/15\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/7</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/15\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٧</a>"
+ },
+ "Q49": {
+  "en": "<a href=\"https://shamela.ws/book/10918/95\" rel=\"noopener\">al-Dani, al-Muqni, p. 106</a>; <a href=\"https://shamela.ws/book/10918/102\" rel=\"noopener\">al-Dani, al-Muqni, p. 113</a>",
+  "ar": "<a href=\"https://shamela.ws/book/10918/95\" rel=\"noopener\">الداني، المقنع في رسم مصاحف الأمصار، ص ١٠٦</a>؛ <a href=\"https://shamela.ws/book/10918/102\" rel=\"noopener\">الداني، المقنع في رسم مصاحف الأمصار، ص ١١٣</a>"
+ },
+ "Q50": {
+  "en": "<a href=\"https://shamela.ws/book/22642/39\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/31</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/39\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣١</a>"
+ },
+ "Q51": {
+  "en": "<a href=\"https://shamela.ws/book/1681/7441\" rel=\"noopener\">Sahih al-Bukhari, 6/184</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1681/7441\" rel=\"noopener\">صحيح البخاري ٦/١٨٤</a>"
+ },
+ "Q52": {
+  "en": "<a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">al-Dani, al-Taysir, p. 7</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">الداني، التيسير في القراءات السبع، ص ٧</a>"
+ },
+ "Q53": {
+  "en": "<a href=\"https://shamela.ws/book/22642/40\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/32</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/40\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٣٢</a>"
+ },
+ "Q54": {
+  "en": "<a href=\"https://shamela.ws/book/9776/94\" rel=\"noopener\">Ibn Ashur, al-Tahrir wa al-Tanwir, 1/63</a>",
+  "ar": "<a href=\"https://shamela.ws/book/9776/94\" rel=\"noopener\">ابن عاشور، التحرير والتنوير ١/٦٣</a>"
+ },
+ "Q55": {
+  "en": "<a href=\"https://shamela.ws/book/5465/13\" rel=\"noopener\">King Fahd Complex, study on the writing and printing of the mushaf, p. 13</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5465/13\" rel=\"noopener\">مجمع الملك فهد، تطور كتابة المصحف الشريف وطباعته، ص ١٣</a>"
+ },
+ "Q56": {
+  "en": "<a href=\"https://shamela.ws/book/9776/94\" rel=\"noopener\">Ibn Ashur, al-Tahrir wa al-Tanwir, 1/63</a>; <a href=\"https://web.archive.org/web/20240224030459/https://qurancomplex.gov.sa/en/techquran/dev/\" rel=\"noopener\">King Fahd Complex, page for developers (archived 2024)</a>",
+  "ar": "<a href=\"https://shamela.ws/book/9776/94\" rel=\"noopener\">ابن عاشور، التحرير والتنوير ١/٦٣</a>؛ <a href=\"https://web.archive.org/web/20240224030459/https://qurancomplex.gov.sa/en/techquran/dev/\" rel=\"noopener\">مجمع الملك فهد، صفحة المطورين (نسخة محفوظة ٢٠٢٤)</a>"
+ },
+ "Q57": {
+  "en": "<a href=\"https://web.archive.org/web/20240224030459/https://qurancomplex.gov.sa/en/techquran/dev/\" rel=\"noopener\">King Fahd Complex, page for developers (archived 2024)</a>",
+  "ar": "<a href=\"https://web.archive.org/web/20240224030459/https://qurancomplex.gov.sa/en/techquran/dev/\" rel=\"noopener\">مجمع الملك فهد، صفحة المطورين (نسخة محفوظة ٢٠٢٤)</a>"
+ },
+ "Q58": {
+  "en": "<a href=\"https://web.archive.org/web/20240224030459/https://qurancomplex.gov.sa/en/techquran/dev/\" rel=\"noopener\">King Fahd Complex, page for developers (archived 2024)</a>",
+  "ar": "<a href=\"https://web.archive.org/web/20240224030459/https://qurancomplex.gov.sa/en/techquran/dev/\" rel=\"noopener\">مجمع الملك فهد، صفحة المطورين (نسخة محفوظة ٢٠٢٤)</a>"
+ },
+ "Q60": {
+  "en": "<a href=\"https://shamela.ws/book/12040/298\" rel=\"noopener\">Ibn al-Jazari, Ghayat al-Nihayah, 1/292</a>",
+  "ar": "<a href=\"https://shamela.ws/book/12040/298\" rel=\"noopener\">ابن الجزري، غاية النهاية ١/٢٩٢</a>"
+ },
+ "Q61": {
+  "en": "<a href=\"https://shamela.ws/book/12040/434\" rel=\"noopener\">Ibn al-Jazari, Ghayat al-Nihayah, 1/424</a>",
+  "ar": "<a href=\"https://shamela.ws/book/12040/434\" rel=\"noopener\">ابن الجزري، غاية النهاية ١/٤٢٤</a>"
+ },
+ "Q62": {
+  "en": "<a href=\"https://shamela.ws/book/5465/10\" rel=\"noopener\">King Fahd Complex, study on the writing and printing of the mushaf, p. 10</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5465/10\" rel=\"noopener\">مجمع الملك فهد، تطور كتابة المصحف الشريف وطباعته، ص ١٠</a>"
+ },
+ "Q64": {
+  "en": "<a href=\"https://shamela.ws/book/7754/20\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 14, line 169</a>; <a href=\"https://shamela.ws/book/38075/72\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 74</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/20\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٤، البيت ١٦٩</a>؛ <a href=\"https://shamela.ws/book/38075/72\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٧٤</a>"
+ },
+ "Q65": {
+  "en": "<a href=\"https://shamela.ws/book/7749/4\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 15, line 22</a>; <a href=\"https://shamela.ws/book/57/14\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/18</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7749/4\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٥، البيت ٢٢</a>؛ <a href=\"https://shamela.ws/book/57/14\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٨</a>"
+ },
+ "Q66": {
+  "en": "<a href=\"https://shamela.ws/book/38075/72\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 74</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38075/72\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٧٤</a>"
+ },
+ "Q67": {
+  "en": "<a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/17</a>; <a href=\"https://shamela.ws/book/57/14\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/18</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٧</a>؛ <a href=\"https://shamela.ws/book/57/14\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٨</a>"
+ },
+ "Q68": {
+  "en": "<a href=\"https://shamela.ws/book/7754/21\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 15, line 176</a>; <a href=\"https://shamela.ws/book/38075/77\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 79</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/21\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٥، البيت ١٧٦</a>؛ <a href=\"https://shamela.ws/book/38075/77\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٧٩</a>"
+ },
+ "Q69": {
+  "en": "<a href=\"https://shamela.ws/book/7754/20\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 14, line 171-172</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/20\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٤، البيت ١٧١-١٧٢</a>"
+ },
+ "Q70": {
+  "en": "<a href=\"https://shamela.ws/book/7754/21\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 15, line 179-180</a>; <a href=\"https://shamela.ws/book/38075/80\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 82</a>; <a href=\"https://shamela.ws/book/38075/81\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 83</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/21\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٥، البيت ١٧٩-١٨٠</a>؛ <a href=\"https://shamela.ws/book/38075/80\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٨٢</a>؛ <a href=\"https://shamela.ws/book/38075/81\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٨٣</a>"
+ },
+ "Q71": {
+  "en": "<a href=\"https://shamela.ws/book/7754/15\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 9, line 111</a>; <a href=\"https://shamela.ws/book/7754/16\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 10, line 112</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/15\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٩، البيت ١١١</a>؛ <a href=\"https://shamela.ws/book/7754/16\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٠، البيت ١١٢</a>"
+ },
+ "Q72": {
+  "en": "<a href=\"https://shamela.ws/book/7749/3\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 14, line 13</a>; <a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/17</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7749/3\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٤، البيت ١٣</a>؛ <a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٧</a>"
+ },
+ "Q73": {
+  "en": "<a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 24, line 291</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٤، البيت ٢٩١</a>"
+ },
+ "Q74": {
+  "en": "<a href=\"https://shamela.ws/book/7754/32\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 26, line 314</a>; <a href=\"https://shamela.ws/book/7754/32\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 26, line 316</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/32\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٦، البيت ٣١٤</a>؛ <a href=\"https://shamela.ws/book/7754/32\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٦، البيت ٣١٦</a>"
+ },
+ "Q75": {
+  "en": "<a href=\"https://shamela.ws/book/38075/145\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 147</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38075/145\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ١٤٧</a>"
+ },
+ "Q76": {
+  "en": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 28, line 339</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٨، البيت ٣٣٩</a>"
+ },
+ "Q77": {
+  "en": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 19, line 226</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٩، البيت ٢٢٦</a>"
+ },
+ "Q78": {
+  "en": "<a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 18, line 214</a>; <a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 18, line 216</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٨، البيت ٢١٤</a>؛ <a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٨، البيت ٢١٦</a>"
+ },
+ "Q79": {
+  "en": "<a href=\"https://shamela.ws/book/7749/5\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 16, line 28</a>; <a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/17</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7749/5\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٦، البيت ٢٨</a>؛ <a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٧</a>"
+ },
+ "Q80": {
+  "en": "<a href=\"https://shamela.ws/book/7754/21\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 15, line 183-184</a>; <a href=\"https://shamela.ws/book/38075/82\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 84</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/21\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٥، البيت ١٨٣-١٨٤</a>؛ <a href=\"https://shamela.ws/book/38075/82\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٨٤</a>"
+ },
+ "Q81": {
+  "en": "<a href=\"https://shamela.ws/book/7754/35\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 29, line 359-360</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/35\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٩، البيت ٣٥٩-٣٦٠</a>"
+ },
+ "Q82": {
+  "en": "<a href=\"https://shamela.ws/book/7754/36\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 30, line 363-364</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/36\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٣٠، البيت ٣٦٣-٣٦٤</a>"
+ },
+ "Q83": {
+  "en": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 28, line 343-344</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٨، البيت ٣٤٣-٣٤٤</a>"
+ },
+ "Q84": {
+  "en": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 28, line 349</a>; <a href=\"https://shamela.ws/book/7754/35\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 29, line 350</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٨، البيت ٣٤٩</a>؛ <a href=\"https://shamela.ws/book/7754/35\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٩، البيت ٣٥٠</a>"
+ },
+ "Q85": {
+  "en": "<a href=\"https://shamela.ws/book/7749/7\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 18, line 46</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7749/7\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٨، البيت ٤٦</a>"
+ },
+ "Q86": {
+  "en": "<a href=\"https://shamela.ws/book/7754/16\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 10, line 116</a>; <a href=\"https://shamela.ws/book/22642/284\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/276</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/16\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٠، البيت ١١٦</a>؛ <a href=\"https://shamela.ws/book/22642/284\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٧٦</a>"
+ },
+ "Q87": {
+  "en": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 19, line 227-228</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٩، البيت ٢٢٧-٢٢٨</a>"
+ },
+ "Q88": {
+  "en": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 19, line 235</a>; <a href=\"https://shamela.ws/book/7754/26\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 20, line 242</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٩، البيت ٢٣٥</a>؛ <a href=\"https://shamela.ws/book/7754/26\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٠، البيت ٢٤٢</a>"
+ },
+ "Q89": {
+  "en": "<a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 24, line 287</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٤، البيت ٢٨٧</a>"
+ },
+ "Q90": {
+  "en": "<a href=\"https://shamela.ws/book/7749/7\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 18, line 42</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7749/7\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٨، البيت ٤٢</a>"
+ },
+ "Q91": {
+  "en": "<a href=\"https://shamela.ws/book/22642/522\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/24</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/522\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٤</a>"
+ },
+ "Q92": {
+  "en": "<a href=\"https://shamela.ws/book/22642/520\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/22</a>; <a href=\"https://shamela.ws/book/7749/7\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 18, line 42</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/520\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٢</a>؛ <a href=\"https://shamela.ws/book/7749/7\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ١٨، البيت ٤٢</a>"
+ },
+ "Q93": {
+  "en": "<a href=\"https://shamela.ws/book/22642/520\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/22</a>; <a href=\"https://shamela.ws/book/22642/524\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/26</a>; <a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 24, line 287</a>; <a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 24, line 290</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/520\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٢</a>؛ <a href=\"https://shamela.ws/book/22642/524\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٦</a>؛ <a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٤، البيت ٢٨٧</a>؛ <a href=\"https://shamela.ws/book/7754/30\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٤، البيت ٢٩٠</a>"
+ },
+ "Q94": {
+  "en": "<a href=\"https://shamela.ws/book/22642/522\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/24</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/522\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٤</a>"
+ },
+ "Q95": {
+  "en": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/222</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٢</a>"
+ },
+ "Q96": {
+  "en": "<a href=\"https://shamela.ws/book/22642/525\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/27</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/525\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٧</a>"
+ },
+ "Q97": {
+  "en": "<a href=\"https://shamela.ws/book/7754/15\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 9, line 100-101</a>; <a href=\"https://shamela.ws/book/57/9\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/13</a>; <a href=\"https://shamela.ws/book/57/10\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/14</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/15\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٩، البيت ١٠٠-١٠١</a>؛ <a href=\"https://shamela.ws/book/57/9\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٣</a>؛ <a href=\"https://shamela.ws/book/57/10\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٤</a>"
+ },
+ "Q98": {
+  "en": "<a href=\"https://shamela.ws/book/57/9\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/13</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/9\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٣</a>"
+ },
+ "Q99": {
+  "en": "<a href=\"https://shamela.ws/book/7754/15\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 9, line 108-109</a>; <a href=\"https://shamela.ws/book/57/11\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/15</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/15\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٩، البيت ١٠٨-١٠٩</a>؛ <a href=\"https://shamela.ws/book/57/11\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٥</a>"
+ },
+ "Q100": {
+  "en": "<a href=\"https://shamela.ws/book/5542/61\" rel=\"noopener\">al-Dani, al-Bayan fi Add Ay al-Quran, p. 79</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5542/61\" rel=\"noopener\">الداني، البيان في عد آي القرآن، ص ٧٩</a>"
+ },
+ "Q101": {
+  "en": "<a href=\"https://shamela.ws/book/8649/1\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Faraid al-Hisan, p. 5</a>; <a href=\"https://shamela.ws/book/5542/39\" rel=\"noopener\">al-Dani, al-Bayan fi Add Ay al-Quran, p. 57</a>",
+  "ar": "<a href=\"https://shamela.ws/book/8649/1\" rel=\"noopener\">عبد الفتاح القاضي، الفرائد الحسان، ص ٥</a>؛ <a href=\"https://shamela.ws/book/5542/39\" rel=\"noopener\">الداني، البيان في عد آي القرآن، ص ٥٧</a>"
+ },
+ "Q102": {
+  "en": "<a href=\"https://shamela.ws/book/57/11\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/15</a>; <a href=\"https://shamela.ws/book/5531/2\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 78</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/11\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٥</a>؛ <a href=\"https://shamela.ws/book/5531/2\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ٧٨</a>"
+ },
+ "Q103": {
+  "en": "<a href=\"https://shamela.ws/book/57/11\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/15</a>; <a href=\"https://shamela.ws/book/5531/4\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 80</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/11\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/١٥</a>؛ <a href=\"https://shamela.ws/book/5531/4\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ٨٠</a>"
+ },
+ "Q104": {
+  "en": "<a href=\"https://shamela.ws/book/57/17\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/21</a>; <a href=\"https://shamela.ws/book/5531/11\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 87</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/17\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٢١</a>؛ <a href=\"https://shamela.ws/book/5531/11\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ٨٧</a>"
+ },
+ "Q105": {
+  "en": "<a href=\"https://shamela.ws/book/57/17\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/21</a>; <a href=\"https://shamela.ws/book/7754/42\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 36, line 446</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/17\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٢١</a>؛ <a href=\"https://shamela.ws/book/7754/42\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٣٦، البيت ٤٤٦</a>"
+ },
+ "Q106": {
+  "en": "<a href=\"https://shamela.ws/book/57/36\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/40</a>; <a href=\"https://shamela.ws/book/7749/10\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 21, line 69</a>; <a href=\"https://shamela.ws/book/5531/37\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 113</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/36\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٤٠</a>؛ <a href=\"https://shamela.ws/book/7749/10\" rel=\"noopener\">ابن الجزري، الدرة المضية، ص ٢١، البيت ٦٩</a>؛ <a href=\"https://shamela.ws/book/5531/37\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ١١٣</a>"
+ },
+ "Q107": {
+  "en": "<a href=\"https://shamela.ws/book/57/36\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/40</a>; <a href=\"https://shamela.ws/book/5531/39\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 115</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/36\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٤٠</a>؛ <a href=\"https://shamela.ws/book/5531/39\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ١١٥</a>"
+ },
+ "Q108": {
+  "en": "<a href=\"https://shamela.ws/book/57/45\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/49</a>; <a href=\"https://shamela.ws/book/5531/59\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 135</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/45\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٤٩</a>؛ <a href=\"https://shamela.ws/book/5531/59\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ١٣٥</a>"
+ },
+ "Q109": {
+  "en": "<a href=\"https://shamela.ws/book/57/50\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/54</a>; <a href=\"https://shamela.ws/book/22642/35\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/27</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/50\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٥٤</a>؛ <a href=\"https://shamela.ws/book/22642/35\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٧</a>"
+ },
+ "Q110": {
+  "en": "<a href=\"https://shamela.ws/book/57/66\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/70</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/66\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٧٠</a>"
+ },
+ "Q111": {
+  "en": "<a href=\"https://shamela.ws/book/22642/740\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/242</a>; <a href=\"https://shamela.ws/book/5531/99\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 175</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/740\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٤٢</a>؛ <a href=\"https://shamela.ws/book/5531/99\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ١٧٥</a>"
+ },
+ "Q112": {
+  "en": "<a href=\"https://shamela.ws/book/57/85\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/89</a>; <a href=\"https://shamela.ws/book/5531/144\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 221</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/85\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٨٩</a>؛ <a href=\"https://shamela.ws/book/5531/144\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ٢٢١</a>"
+ },
+ "Q113": {
+  "en": "<a href=\"https://shamela.ws/book/57/334\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/338</a>; <a href=\"https://shamela.ws/book/7754/94\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 88, line 1104</a>; <a href=\"https://shamela.ws/book/5531/675\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 752</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/334\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٣٣٨</a>؛ <a href=\"https://shamela.ws/book/7754/94\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٨٨، البيت ١١٠٤</a>؛ <a href=\"https://shamela.ws/book/5531/675\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ٧٥٢</a>"
+ },
+ "Q114": {
+  "en": "<a href=\"https://shamela.ws/book/57/340\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/344</a>; <a href=\"https://shamela.ws/book/5531/689\" rel=\"noopener\">Ibn Zanjalah, Hujjat al-Qiraat, p. 766</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/340\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٣٤٤</a>؛ <a href=\"https://shamela.ws/book/5531/689\" rel=\"noopener\">ابن زنجلة، حجة القراءات، ص ٧٦٦</a>"
+ },
+ "Q115": {
+  "en": "<a href=\"https://shamela.ws/book/22642/35\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/27</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/35\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٧</a>"
+ },
+ "Q116": {
+  "en": "<a href=\"https://shamela.ws/book/57/297\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/301</a>",
+  "ar": "<a href=\"https://shamela.ws/book/57/297\" rel=\"noopener\">عبد الفتاح القاضي، البدور الزاهرة ١/٣٠١</a>"
+ },
+ "Q117": {
+  "en": "<a href=\"https://shamela.ws/book/5465/13\" rel=\"noopener\">King Fahd Complex, study on the writing and printing of the mushaf, p. 13</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5465/13\" rel=\"noopener\">مجمع الملك فهد، تطور كتابة المصحف الشريف وطباعته، ص ١٣</a>"
+ },
+ "Q118": {
+  "en": "<a href=\"https://shamela.ws/book/5552/37\" rel=\"noopener\">al-Dani, al-Muhkam, p. 37</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5552/37\" rel=\"noopener\">الداني، المحكم في نقط المصاحف، ص ٣٧</a>"
+ },
+ "Q119": {
+  "en": "<a href=\"https://shamela.ws/book/5552/84\" rel=\"noopener\">al-Dani, al-Muhkam, p. 84</a>; <a href=\"https://shamela.ws/book/1484/413\" rel=\"noopener\">al-Marighni, Dalil al-Hayran, p. 398</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5552/84\" rel=\"noopener\">الداني، المحكم في نقط المصاحف، ص ٨٤</a>؛ <a href=\"https://shamela.ws/book/1484/413\" rel=\"noopener\">المارغني، دليل الحيران على مورد الظمآن، ص ٣٩٨</a>"
+ },
+ "Q120": {
+  "en": "<a href=\"https://shamela.ws/book/1484/412\" rel=\"noopener\">al-Marighni, Dalil al-Hayran, p. 397</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1484/412\" rel=\"noopener\">المارغني، دليل الحيران على مورد الظمآن، ص ٣٩٧</a>"
+ },
+ "Q121": {
+  "en": "<a href=\"https://shamela.ws/book/1484/376\" rel=\"noopener\">al-Marighni, Dalil al-Hayran, p. 361</a>; <a href=\"https://shamela.ws/book/1484/377\" rel=\"noopener\">al-Marighni, Dalil al-Hayran, p. 362</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1484/376\" rel=\"noopener\">المارغني، دليل الحيران على مورد الظمآن، ص ٣٦١</a>؛ <a href=\"https://shamela.ws/book/1484/377\" rel=\"noopener\">المارغني، دليل الحيران على مورد الظمآن، ص ٣٦٢</a>"
+ },
+ "Q122": {
+  "en": "<a href=\"https://shamela.ws/book/1484/417\" rel=\"noopener\">al-Marighni, Dalil al-Hayran, p. 402</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1484/417\" rel=\"noopener\">المارغني، دليل الحيران على مورد الظمآن، ص ٤٠٢</a>"
+ },
+ "Q123": {
+  "en": "<a href=\"https://shamela.ws/book/22642/19\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/11</a>; <a href=\"https://shamela.ws/book/10918/76\" rel=\"noopener\">al-Dani, al-Muqni, p. 87</a>; <a href=\"https://shamela.ws/book/11728/1342\" rel=\"noopener\">al-Suyuti, al-Itqan, 4/184</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/19\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/١١</a>؛ <a href=\"https://shamela.ws/book/10918/76\" rel=\"noopener\">الداني، المقنع في رسم مصاحف الأمصار، ص ٨٧</a>؛ <a href=\"https://shamela.ws/book/11728/1342\" rel=\"noopener\">السيوطي، الإتقان في علوم القرآن ٤/١٨٤</a>"
+ },
+ "Q124": {
+  "en": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters, Behind the Differences in Contemporary Masahif (2024)</a>",
+  "ar": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters، مقال عن اختلاف المصاحف المعاصرة (٢٠٢٤)</a>"
+ },
+ "Q125": {
+  "en": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters, Behind the Differences in Contemporary Masahif (2024)</a>",
+  "ar": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters، مقال عن اختلاف المصاحف المعاصرة (٢٠٢٤)</a>"
+ },
+ "Q126": {
+  "en": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters, Behind the Differences in Contemporary Masahif (2024)</a>",
+  "ar": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters، مقال عن اختلاف المصاحف المعاصرة (٢٠٢٤)</a>"
+ },
+ "Q127": {
+  "en": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters, Behind the Differences in Contemporary Masahif (2024)</a>",
+  "ar": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters، مقال عن اختلاف المصاحف المعاصرة (٢٠٢٤)</a>"
+ },
+ "Q128": {
+  "en": "<a href=\"https://shamela.ws/book/5465/10\" rel=\"noopener\">King Fahd Complex, study on the writing and printing of the mushaf, p. 10</a>",
+  "ar": "<a href=\"https://shamela.ws/book/5465/10\" rel=\"noopener\">مجمع الملك فهد، تطور كتابة المصحف الشريف وطباعته، ص ١٠</a>"
+ },
+ "PRMADD": {
+  "en": "<a href=\"https://sunnah.com/bukhari:5045\" rel=\"noopener\">Sahih al-Bukhari 5045</a> and <a href=\"https://sunnah.com/bukhari:5046\" rel=\"noopener\">5046</a>",
+  "ar": "<a href=\"https://sunnah.com/bukhari:5045\" rel=\"noopener\">صحيح البخاري ٥٠٤٥</a> و<a href=\"https://sunnah.com/bukhari:5046\" rel=\"noopener\">٥٠٤٦</a>"
+ },
+ "PRSOFT": {
+  "en": "<a href=\"https://sunnah.com/bukhari:5047\" rel=\"noopener\">Sahih al-Bukhari 5047</a>",
+  "ar": "<a href=\"https://sunnah.com/bukhari:5047\" rel=\"noopener\">صحيح البخاري ٥٠٤٧</a>"
+ },
+ "PRLETTER": {
+  "en": "<a href=\"https://sunnah.com/tirmidhi:2923\" rel=\"noopener\">Jami al-Tirmidhi 2923</a>",
+  "ar": "<a href=\"https://sunnah.com/tirmidhi:2923\" rel=\"noopener\">جامع الترمذي ٢٩٢٣</a>"
  }
 }

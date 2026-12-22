@@ -17,17 +17,19 @@ import numpy as np, mlx.core as mx
 from mlx_whisper.load_models import load_model
 from mlx_whisper.audio import log_mel_spectrogram, pad_or_trim
 from mlx_whisper.tokenizer import get_tokenizer
-MODEL = "mlx-community/whisper-large-v3-turbo"; SR = 16000
+# the 4-bit copy of the model: the Mac is short of memory
+MODEL = "mlx-community/whisper-large-v3-turbo-q4"; SR = 16000
 CONTROL = "--control" in sys.argv; OUT = sys.argv[2]
 items = json.load(open(sys.argv[1], encoding="utf8"))
 done = json.load(open(OUT, encoding="utf8")) if os.path.exists(OUT) else {}
 model = load_model(MODEL, dtype=mx.float16)
 tok = get_tokenizer(model.is_multilingual, num_languages=model.num_languages, language="ar", task="transcribe")
+POS = model.encoder._positional_embedding
 SOT = list(tok.sot_sequence_including_notimestamps)
 
 def plain(w):
     """everyday spelling, which is what the recogniser writes"""
-    w = w.replace("\u0671", "\u0627").replace("\u0670", "\u0627").replace("\u0649\u0627", "\u0649").replace("\u0648\u0627\u0629", "\u0627\u0629")
+    w = w.replace("\u06d2", "\u064a").replace("\u0671", "\u0627").replace("\u0670", "\u0627").replace("\u0649\u0627", "\u0649").replace("\u0648\u0627\u0629", "\u0627\u0629")
     return re.sub("[^\u0621-\u063a\u0641-\u064a]", "", w.replace("\u0640", ""))
 def readings(x):
     """the words on the page, and the wrong cuts to weigh them against"""
@@ -37,18 +39,19 @@ def readings(x):
     if a: out += [("word before", W[a - 1] + " " + e), ("word before", W[a - 1][-2:] + " " + e), ("word before", W[a - 1])]
     if b < len(W): out += [("word after", e + " " + W[b]), ("word after", e + " " + W[b][:2]), ("word after", W[b])]
     return out
-def weigh(c, texts):
+def weigh(c, texts, full=False):
     c = c / max(.05, float(np.abs(c).max())) * .7; z = np.zeros(int(.4 * SR), np.float32)
-    mel = pad_or_trim(log_mel_spectrogram(np.concatenate([z, c.astype(np.float32), z]), n_mels=model.dims.n_mels, padding=480000), 3000, axis=-2).astype(mx.float16)
-    xa = model.encoder(mel[None]); T = [SOT + tok.encode(" " + t) + [tok.eot] for t in texts]; n = max(map(len, T))
+    x = np.concatenate([z, c.astype(np.float32), z]); n = 3000 if full else min(3000, max(800, (int(len(x) / SR + 3) // 2 + 1) * 200))  # a short window is enough for a short sound
+    mel = pad_or_trim(log_mel_spectrogram(x, n_mels=model.dims.n_mels, padding=480000), n, axis=-2).astype(mx.float16)
+    model.encoder._positional_embedding = POS[:n // 2]; xa = model.encoder(mel[None]); T = [SOT + tok.encode(" " + t) + [tok.eot] for t in texts]; n = max(map(len, T))
     ids = mx.array([t + [tok.eot] * (n - len(t)) for t in T]); lg = model.decoder(ids[:, :-1], mx.repeat(xa, len(T), axis=0))[0]
     lp = np.array((lg.astype(mx.float32) - mx.logsumexp(lg.astype(mx.float32), axis=-1, keepdims=True)))
     return [float(sum(lp[i, j - 1, t[j]] for j in range(len(SOT), len(t)))) for i, t in enumerate(T)]
-def listen(A, s, e, x):
-    r = readings(x); v = weigh(A[int(max(0, s - .04) * SR):int((e + .06) * SR)], [t for _, t in r]); k = int(np.argmax(v[1:])) + 1 if len(v) > 1 else 0
+def listen(A, s, e, x, full=False):
+    r = readings(x); v = weigh(A[int(max(0, s - .04) * SR):int((e + .06) * SR)], [t for _, t in r], full); k = int(np.argmax(v[1:])) + 1 if len(v) > 1 else 0
     return (v[0] - v[k] if k else 9.), r[k][0]
 
-items = [x for x in items if done.get(x["k"], {}).get("at") != f'{x["t"][0]}-{x["t"][1]}' or CONTROL]
+items = [x for x in items if CONTROL or (d := done.get(x["k"], {})).get("at") != f'{x["t"][0]}-{x["t"][1]}' or not d["ok"] and d.get("v") != 2]
 by = collections.defaultdict(list)
 for x in items: by[x["url"]].append(x)
 t0 = time.time(); seen = bad = 0; caught = [0, 0]
@@ -64,10 +67,12 @@ for url, xs in by.items():
         raw = subprocess.run(["/opt/homebrew/bin/ffmpeg", "-v", "error", "-i", f, "-t", str(end), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     A = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     for x in xs:
-        s, e = x["t"][0] / 1000, x["t"][1] / 1000; margin, other = listen(A, s, e, x); ok = margin > 0; seen += 1; bad += not ok
+        s, e = x["t"][0] / 1000, x["t"][1] / 1000; margin, other = listen(A, s, e, x)
+        if margin <= 0: margin, other = listen(A, s, e, x, True)  # a second hearing with the full window
+        ok = margin > 0; seen += 1; bad += not ok
         if CONTROL:
             for sh in (-.4, .4): m = listen(A, s + sh, e + sh, x); caught[0] += m[0] <= 0; caught[1] += 1; print("  moved", sh, x["k"], round(margin, 1), "->", round(m[0], 1), m[1])
-        done[x["k"]] = dict(ok=ok, at=f'{x["t"][0]}-{x["t"][1]}', margin=round(margin, 1), other=other)
+        done[x["k"]] = dict(ok=ok, at=f'{x["t"][0]}-{x["t"][1]}', margin=round(margin, 1), other=other, v=2)
         if not ok: print("not matched", x["k"], " ".join(x["text"][x["w"][0] - 1:x["w"][1]]), round(margin, 1), other, flush=True)
     json.dump(dict(sorted(done.items())), open(OUT, "w", encoding="utf8"), ensure_ascii=False, indent=0)
     print(seen, "/", len(items), "not matched", bad, f"moved clips noticed {caught[0]}/{caught[1]}" if CONTROL else "", round(time.time() - t0), "s", flush=True)

@@ -16,6 +16,17 @@ export const RECITERS: Array<{ id: string; en: string; ar: string; host: string;
   { id: "1", en: "Abdul Basit Abdus Samad (slow, mujawwad)", ar: "عبد الباسط عبد الصمد (مجوّد)", host: "quranicaudio.com", url: "https://download.quranicaudio.com/qdc/abdul_baset/mujawwad/{n}.mp3" },
   { id: "9002", en: "Muhammad al-Luhaidan", ar: "محمد اللحيدان", host: "mp3quran.net", url: "https://cdn.mp3quran.net/audio/muhammad-luhaidan/r1/{nnn}.mp3" },
 ];
+/** Other recitations: whole ayahs by one reciter, with the host's own ayah times. */
+const husary = (id: string, dir: string, en: string, ar: string) => ({ id, en: `Mahmoud Khalil al-Husary (${en})`, ar: `محمود خليل الحصري (${ar})`, host: "mp3quran.net", url: `https://cdn.mp3quran.net/audio/mahmoud-husary/${dir}/{nnn}.mp3` });
+export const OTHER = [husary("warsh", "r3", "Warsh", "ورش"), husary("qalun", "r5", "Qalun", "قالون"), husary("duri", "r4", "al-Duri", "الدوري")];
+export const readings: { phrases: Record<string, { t: string; b: number[]; u: number; d: string }>; audio: Record<string, { at: [number, number]; words: string[] }> } = JSON.parse(readFileSync("site/learn/data/readings.json", "utf8"));
+export function otherClip(r: string, v: string): number[] | null {
+  const k = `${r}/${v}`, a = readings.audio[k]; if (!a) throw new Error(`no recording ${k}`);
+  const [f, t] = a.at, at = `${f}-${t}`, seen = CHECKS[k];
+  if (seen?.at === at) return seen.ok ? [f, t, f, t] : null;
+  listed.set(k, { k, url: OTHER.find((x) => x.id === r)!.url.replace("{nnn}", v.split(":")[0]!.padStart(3, "0")), t: [f, t, f, t], w: [1, a.words.length], text: a.words });
+  return [f, t, f, t];
+}
 const CACHE = "site/learn/data/clips.json";
 const cache: Record<string, number[]> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 const used = new Set<string>();
