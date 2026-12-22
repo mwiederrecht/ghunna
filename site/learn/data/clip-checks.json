@@ -1098,6 +1098,13 @@
 "other": "word before",
 "v": 2
 },
+"13/102:2:2-2": {
+"ok": false,
+"at": "8506-9226",
+"margin": -3.8,
+"other": "start cut",
+"v": 2
+},
 "13/102:4:1-1": {
 "ok": true,
 "at": "13466-14626",
@@ -1179,6 +1186,13 @@
 "at": "26366-27326",
 "margin": 3.4,
 "other": "word before",
+"v": 2
+},
+"13/104:6:1-1": {
+"ok": true,
+"at": "28526-29066",
+"margin": 7.1,
+"other": "word after",
 "v": 2
 },
 "13/104:8:1-1": {
@@ -1787,6 +1801,13 @@
 "other": "first word missing",
 "v": 2
 },
+"13/113:1:3-3": {
+"ok": true,
+"at": "6486-7206",
+"margin": 10.2,
+"other": "word after",
+"v": 2
+},
 "13/113:1:4-4": {
 "ok": true,
 "at": "7206-8560",
@@ -2162,6 +2183,13 @@
 "other": "word after",
 "v": 2
 },
+"13/78:36:2-3": {
+"ok": true,
+"at": "176006-177206",
+"margin": 1.2,
+"other": "first word missing",
+"v": 3
+},
 "13/78:40:6-6": {
 "ok": true,
 "at": "227986-230186",
@@ -2298,10 +2326,38 @@
 "other": "start cut",
 "v": 2
 },
+"13/84:10:2-3": {
+"ok": true,
+"at": "51886-53006",
+"margin": 1.8,
+"other": "end cut",
+"v": 2
+},
+"13/84:10:5-5": {
+"ok": true,
+"at": "54166-56166",
+"margin": 3.2,
+"other": "end cut",
+"v": 2
+},
+"13/84:14:3-4": {
+"ok": false,
+"at": "71666-72806",
+"margin": -2.3,
+"other": "last word missing",
+"v": 3
+},
 "13/84:15:3-4": {
 "ok": true,
 "at": "77826-79346",
 "margin": 4.0,
+"other": "last word missing",
+"v": 2
+},
+"13/84:19:2-3": {
+"ok": true,
+"at": "91366-93026",
+"margin": 0.7,
 "other": "last word missing",
 "v": 2
 },
@@ -2376,6 +2432,13 @@
 "other": "start cut",
 "v": 2
 },
+"13/86:6:2-3": {
+"ok": true,
+"at": "26626-29766",
+"margin": 0.4,
+"other": "first word missing",
+"v": 3
+},
 "13/86:6:3-3": {
 "ok": true,
 "at": "27806-29766",
@@ -2395,6 +2458,13 @@
 "at": "17186-19386",
 "margin": 7.2,
 "other": "start cut",
+"v": 2
+},
+"13/87:6:1-1": {
+"ok": true,
+"at": "21415-22626",
+"margin": 2.5,
+"other": "end cut",
 "v": 2
 },
 "13/87:7:3-3": {
@@ -3142,6 +3212,13 @@
 "other": "word before",
 "v": 2
 },
+"6/102:2:2-2": {
+"ok": false,
+"at": "7086-8466",
+"margin": -4.4,
+"other": "start cut",
+"v": 2
+},
 "6/102:4:1-1": {
 "ok": true,
 "at": "18246-19746",
@@ -3219,6 +3296,13 @@
 "at": "34706-36586",
 "margin": 0.2,
 "other": "word before",
+"v": 2
+},
+"6/104:6:1-1": {
+"ok": true,
+"at": "40825-42026",
+"margin": 1.3,
+"other": "word after",
 "v": 2
 },
 "6/104:8:1-1": {
@@ -3831,6 +3915,13 @@
 "other": "first word missing",
 "v": 2
 },
+"6/113:1:3-3": {
+"ok": true,
+"at": "2466-4046",
+"margin": 4.1,
+"other": "word before",
+"v": 2
+},
 "6/113:1:4-4": {
 "ok": true,
 "at": "4046-6384",
@@ -4215,6 +4306,13 @@
 "other": "word after",
 "v": 2
 },
+"6/78:36:2-3": {
+"ok": true,
+"at": "292086-294266",
+"margin": 4.6,
+"other": "first word missing",
+"v": 3
+},
 "6/78:40:6-6": {
 "ok": true,
 "at": "376226-377846",
@@ -4469,6 +4567,13 @@
 "other": "start cut",
 "v": 2
 },
+"6/86:6:2-3": {
+"ok": true,
+"at": "38686-43006",
+"margin": 0.6,
+"other": "last word missing",
+"v": 3
+},
 "6/86:6:3-3": {
 "ok": true,
 "at": "39846-43006",
@@ -4488,6 +4593,13 @@
 "at": "29446-32246",
 "margin": 9.3,
 "other": "start cut",
+"v": 2
+},
+"6/87:6:1-1": {
+"ok": true,
+"at": "35546-37546",
+"margin": 2.7,
+"other": "end cut",
 "v": 2
 },
 "6/87:7:3-3": {
@@ -5245,6 +5357,13 @@
 "other": "first word missing",
 "v": 2
 },
+"7/102:2:2-2": {
+"ok": false,
+"at": "4286-5166",
+"margin": -4.6,
+"other": "word before",
+"v": 2
+},
 "7/102:4:1-1": {
 "ok": true,
 "at": "12800-14486",
@@ -5320,6 +5439,13 @@
 "at": "25286-26406",
 "margin": 0.0,
 "other": "word before",
+"v": 2
+},
+"7/104:6:1-1": {
+"ok": true,
+"at": "28380-29046",
+"margin": 8.6,
+"other": "word after",
 "v": 2
 },
 "7/104:8:1-1": {
@@ -5933,6 +6059,13 @@
 "other": "first word missing",
 "v": 2
 },
+"7/113:1:3-3": {
+"ok": true,
+"at": "1186-2026",
+"margin": 4.9,
+"other": "word before",
+"v": 2
+},
 "7/113:1:4-4": {
 "ok": true,
 "at": "2026-3425",
@@ -6309,6 +6442,13 @@
 "other": "word after",
 "v": 2
 },
+"7/78:36:2-3": {
+"ok": true,
+"at": "195946-197326",
+"margin": 5.7,
+"other": "first word missing",
+"v": 3
+},
 "7/78:6:2-2": {
 "ok": true,
 "at": "31666-32426",
@@ -6544,6 +6684,13 @@
 "other": "end cut",
 "v": 2
 },
+"7/86:6:2-3": {
+"ok": true,
+"at": "28626-32786",
+"margin": 1.0,
+"other": "first word missing",
+"v": 3
+},
 "7/86:6:3-3": {
 "ok": true,
 "at": "29566-32786",
@@ -6563,6 +6710,13 @@
 "at": "17346-19866",
 "margin": 6.6,
 "other": "start cut",
+"v": 2
+},
+"7/87:6:1-1": {
+"ok": true,
+"at": "21464-22766",
+"margin": 3.4,
+"other": "end cut",
 "v": 2
 },
 "7/87:7:3-3": {
