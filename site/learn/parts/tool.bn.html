@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>সূরা <select name="surah"></select></label><label>আয়াত <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> আয়াতের শেষে থামব</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">আয়াতটি শুনুন</span></button><button type="button" data-prev>আগের আয়াত</button><button type="button" data-next>পরের আয়াত</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>এই আয়াতের সব নিয়ম</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"এটি আসেনি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।","word":"এই শব্দের নিয়ম:","all":"এই আয়াতের সব নিয়ম। কোনো শব্দ চাপলে শুধু তার নিয়ম দেখবেন।","none":"এখানে বিশেষ কোনো নিয়ম নেই: প্রতিটি হরফ যেমন লেখা আছে তেমন পড়ুন।","learn":"এই নিয়মটি শিখুন","src":"সূত্র:","tuhfah":"তুহফাতুল আতফাল, পঙ্‌ক্তি","jazariyyah":"আল-জাযারিয়্যাহ, পঙ্‌ক্তি","next":"পরের হরফ"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
