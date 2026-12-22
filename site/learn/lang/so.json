@@ -120,7 +120,7 @@
   ],
   "izhar-mutlaq": [
    "Idhaar hal eray gudihiis",
-   "Nuunka iyo {n} waxay ku kulmeen hal eray gudihiis, markaa isma milmaan: nuunka si cad u dheh."
+   "Nuunka iyo {n} waxay ku kulmeen hal eray gudihiis, markaa iskuma milmaan: nuunka si cad u dheh."
   ],
   "idgham-bighunnah": [
    "Idqaam ghunno leh",
@@ -156,7 +156,7 @@
   ],
   "lam-shamsiyyah": [
    "Xaraf qorraxeed",
-   "Laamka “al-” waa la qoraa laakiin lama dhaho; beddelkeeda {n} ayaa shadda qaadata."
+   "Laamka “al-” waa la qoraa laakiin lama dhaho; beddelkiisa {n} ayaa shadda qaadata."
   ],
   "lam-jalalah-tafkhim": [
    "Laamka culus ee magaca Allaah",
@@ -196,14 +196,14 @@
   ],
   "waqf-ta-maftuha": [
    "Ku istaag t",
-   "Dhammaadkan waxaa lagu qoray ta’ furan, markaa haddii halkan la istaago codka t waa haraa."
+   "Dhammaadkan waxaa lagu qoray ta’ furan, markaa haddii halkan la istaago codka t wuu haraa."
   ],
   "idgham-mithlayn": [
    "Laba xaraf oo isku mid ah",
    "Kan hore waa reeban yahay, markaa labadu waxay noqdaan hal xaraf oo shadda leh."
   ],
   "idgham-mutajanisayn": [
-   "Laba xaraf oo meel qura ka soo baxa",
+   "Laba xaraf oo isla meel ka soo baxa",
    "Kan hore wuxuu ku milmaa {n}, oo isla meesha ka soo baxda."
   ],
   "idgham-mutaqaribayn": [
@@ -287,7 +287,7 @@
   "duri": "al-Xusari (ad-Duuri)"
  },
  "name": "Soomaali",
- "checked": false,
+ "checked": true,
  "count": {
   "one": "{n} xarako",
   "other": "{n} xarako"
@@ -339,6 +339,8 @@
   "SOREEB": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 7-8</a>",
   "SOWEYN": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 34-35</a>",
   "SOKORDHAB": "<a href=\"https://files.eric.ed.gov/fulltext/EJ1412614.pdf\" rel=\"noopener\">Abdinur Sheikh Mohamed Mohamud, Contested education: A case study of Somalia</a>",
-  "SODUURI": "<a href=\"https://iqraonline.net/how-the-quranic-recital-of-hafs-from-asim-became-mainstream/\" rel=\"noopener\">Muhammad Sunni, How the Quranic Recital of Hafs from Asim Became Mainstream (iqraonline.net, 2023)</a>"
+  "SODUURI": "<a href=\"https://iqraonline.net/how-the-quranic-recital-of-hafs-from-asim-became-mainstream/\" rel=\"noopener\">Muhammad Sunni, How the Quranic Recital of Hafs from Asim Became Mainstream (iqraonline.net, 2023)</a>",
+  "SOCODAD": "<a href=\"https://hdl.handle.net/1811/46639\" rel=\"noopener\">Kevin M. Gabbard, A Phonological Analysis of Somali and the Guttural Consonants (2010), b. 5</a>",
+  "SOKH": "<a href=\"https://en.wikipedia.org/wiki/Somali_phonology\" rel=\"noopener\">Wikipedia, Somali phonology</a>"
  }
 }
