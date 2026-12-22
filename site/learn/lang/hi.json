@@ -285,7 +285,7 @@
  },
  "name": "हिंदी",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "sources": {
   "HIMAKH": "<a href=\"https://data2.dawateislami.net/Data/Books/Download/hi/pdf/2012/526-1.pdf?fn=madani-qaida\" rel=\"noopener\">मदनी क़ाइदा (हिंदी), मजलिसे मद्रसतुल मदीना, अहमदाबाद, हुरूफ़ के मख़ारिज</a>",
   "HIHURUF": "<a href=\"https://data2.dawateislami.net/Data/Books/Download/hi/pdf/2012/526-1.pdf?fn=madani-qaida\" rel=\"noopener\">मदनी क़ाइदा (हिंदी), मजलिसे मद्रसतुल मदीना, अहमदाबाद, सबक़ 1, पेज 1</a>",
