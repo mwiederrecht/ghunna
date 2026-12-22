@@ -95,6 +95,16 @@ according to A, except the first, which was added.
 - Tuhfah 7, 11, 15, 27, 37, 41 and 51: editors allow more than one vowel.
 - The year al-Jamzuri died. D gives 1227 AH; A only says alive in that year.
 
+## The second reading
+
+A second reader, who had not made these files, compared every line of the first two poems with the page
+images again (23 December 2026): the Tuhfah with A, B, C and D, al-Jazariyyah with A, B, C, D and E.
+
+- Al-Jazariyyah 74 and 76 were changed to `تَامٌ` and `فَالتَّامُ`, with no shaddah on the meem, as A, B, C
+  and D print them for the metre. E alone has the shaddah and is recorded as a variant.
+- Readings were added at al-Jazariyyah 40 and at Tuhfah 7, 27, 37, 41, 46, 48, 50 and 51.
+- The hashes of al-Jazariyyah A to D and of Tuhfah D changed with these corrections.
+
 ## Limits
 
 - Editions A to E of al-Jazariyyah and A to D of the Tuhfah are page images. They were read by eye.
