@@ -390,7 +390,7 @@
  },
  "name": "Bosanski",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} hareket",
   "few": "{n} hareketa",

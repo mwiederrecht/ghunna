@@ -89,3 +89,5 @@ One **elif** is two **hareketa** (the "counts" of this site).
 - **osnovni i izvedeni medd** (asli, fer'i): [S], commentary, "osnovna dužina" and "izvedene dužine". **Vadžib**: [S] "to je reći vadžib ga je tegliti". **Stalan sukun**: [S] "Stalan sukun iza harfi medda kad dođe".
 - **mali idgam** (sagir): [S] "idgam mislejn sagir". **Veliki idgam** (kebir): not found in a Bosnian source here; the plain opposite.
 - **kelimi, harfi, musekkal (teški), muhaffef (laki)**, **odvojeno i spojeno** (maktu', mevsul), **glavni mushaf** (al-mushaf al-imam): not found in the sources above. The first four are the Arabic names in Bosnian spelling, the others plain Bosnian words.
+
+One more search for the terms not found, on 23 Dec 2026, found no Bosnian source. The poems were checked by a second AI on the same day, line by line beside the Arabic.
