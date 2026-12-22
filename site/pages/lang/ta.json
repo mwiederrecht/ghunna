@@ -2,7 +2,7 @@
  "name": "தமிழ்",
  "dir": "ltr",
  "locale": "ta_IN",
- "checked": false,
+ "checked": true,
  "text": {
   "Rule catalog": "விதிப் பட்டியல்",
   "Every rule, with its line.": "ஒவ்வொரு விதியும், அதன் பாடல் வரியுடன்.",
@@ -15,7 +15,7 @@
   "The lām rules": "லாம் விதிகள்",
   "The definite article before moon and sun letters, and the lām of lafẓ al-jalālah.": "சந்திர, சூரிய எழுத்துகளுக்கு முன் ‘அல்’, மேலும் அல்லாஹ்வின் பெயரில் உள்ள லாம்.",
   "Tafkhīm and tarqīq": "தஃப்கீமும் தர்கீக்கும்",
-  "The heaviness rules: the seven istiʿlāʾ letters, and the contextual rules of the rāʾ. These are printed in the Dar al-Maarifah tajweed muṣḥaf as a separate (blue) color class that the digital datasets never carried; this library is, to our knowledge, their first digital derivation.": "கன விதிகள்: ஏழு இஸ்திஃலா எழுத்துகளும், சூழலைப் பொறுத்த ராவின் விதிகளும். Dar al-Maarifah தஜ்வீத் முஸ்ஹஃபில் இவை தனி (நீல) வண்ண வகையாக அச்சிடப்பட்டுள்ளன; டிஜிட்டல் தரவுத்தொகுப்புகளில் அந்த வகை ஒருபோதும் இடம்பெறவில்லை; எங்களுக்குத் தெரிந்தவரை, அவற்றை முதன்முதலில் டிஜிட்டலாக வருவிப்பது இந்த நிரலகமே.",
+  "The heaviness rules: the seven istiʿlāʾ letters, and the contextual rules of the rāʾ. These are printed in the Dar al-Maarifah tajweed muṣḥaf as a separate (blue) color class that the digital datasets never carried; this library is, to our knowledge, their first digital derivation.": "கன விதிகள்: ஏழு இஸ்திஅலா எழுத்துகளும், சூழலைப் பொறுத்த ராவின் விதிகளும். Dar al-Maarifah தஜ்வீத் முஸ்ஹஃபில் இவை தனி (நீல) வண்ண வகையாக அச்சிடப்பட்டுள்ளன; டிஜிட்டல் தரவுத்தொகுப்புகளில் அந்த வகை ஒருபோதும் இடம்பெறவில்லை; எங்களுக்குத் தெரிந்தவரை, அவற்றை முதன்முதலில் டிஜிட்டலாக வருவிப்பது இந்த நிரலகமே.",
   "Articulation care": "உச்சரிப்பில் கவனம்",
   "Adjacent-consonant idghām": "அடுத்தடுத்த மெய்யெழுத்துகளின் இத்காம்",
   "Assimilation between neighboring consonants outside the nūn and mīm families.": "நூன், மீம் குடும்பங்களுக்கு வெளியே, அருகருகே உள்ள மெய்யெழுத்துகள் இணைவது.",

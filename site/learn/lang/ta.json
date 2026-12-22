@@ -34,7 +34,7 @@
   "hamzat-wasl": "ஹம்ஸதுல் வஸ்ல்",
   "special-words": "சிறப்புச் சொற்களும் ஸக்த்தும்",
   "basmalah": "இரு சூராக்களுக்கு இடையே பிஸ்மி",
-  "qiraat": "பத்து கிராஅத்துகள்",
+  "qiraat": "பத்துக் கிராஅத்துகள்",
   "prophet": "நபி ﷺ அவர்கள் எப்படி ஓதினார்கள்?",
   "ahruf": "ஏழு அஹ்ருஃப்",
   "hafs-warsh": "ஹஃப்ஸும் வர்ஷும்",
@@ -99,18 +99,19 @@
   "madd-iwad": ["‘அன்’ ஒலியில் நிறுத்துதல்", "நிறுத்தும்போது ‘அன்’ என்ற முடிவு இரண்டு ஹரகத் நீளும் ‘ஆ’ ஆகிறது (வட்ட தாவில் அல்ல)."],
   "hamzat-wasl": ["ஹம்ஸதுல் வஸ்ல்", "எழுதப்படும்; முந்தைய சொல்லோடு சேர்த்து ஓதும்போது ஒலிக்காது."],
   "silent": ["ஒலிக்காத எழுத்து", "எழுதப்படும், ஆனால் சொல்லப்படாது."],
-  "sakt": ["ஸக்த்", "மூச்சு எடுக்காமல் ஒரு கணம் நின்று, பிறகு தொடருங்கள்."]
+  "sakt": ["ஸக்த்", "மூச்சு விடாமல் ஒரு கணம் நின்று, பிறகு தொடருங்கள்."]
  },
  "reciters": {"6": "அல்-ஹுஸரீ", "13": "ஸஅத் அல்-காமிதீ", "7": "மிஷாரி அல்-அஃபாஸீ", "9008": "மாஹிர் அல்-முஐக்லீ", "1": "அப்துல் பாஸித் (முஜவ்வத்)", "9002": "முஹம்மது அல்-லுஹைதான்"},
  "name": "தமிழ்",
- "checked": false,
+ "checked": true,
  "count": {"one": "{n} ஹரகத்", "other": "{n} ஹரகத்"},
  "sources": {
   "TAMATRAI": "<a href=\"https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%88_(%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D_%E0%AE%87%E0%AE%B2%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%A3%E0%AE%AE%E0%AF%8D)\" rel=\"noopener\">தமிழ் விக்கிப்பீடியா, மாத்திரை (தமிழ் இலக்கணம்)</a>",
   "TAMELLINAM": "<a href=\"https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AF%86%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AE%BF%E0%AE%A9%E0%AE%AE%E0%AF%8D\" rel=\"noopener\">தமிழ் விக்கிப்பீடியா, மெல்லினம்</a>",
-  "TAVIRAL": "<a href=\"http://files.qurankalvi.com/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D%20PDF/Tajweed_Book.pdf\" rel=\"noopener\">அழைப்பு மற்றும் வழிகாட்டல் மையம் (ஸனாயிய்யா, ஜித்தா), குர்ஆன் ஓதுவதற்கான சட்டங்கள், பக்கம் 12, 16</a>",
+  "TAVIRAL": "<a href=\"http://files.qurankalvi.com/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D%20PDF/Tajweed_Book.pdf\" rel=\"noopener\">அழைப்பு மற்றும் வழிகாட்டல் மையம் (ஸனாயிய்யா, ஜித்தா), குர்ஆன் ஓதுவதற்கான சட்டங்கள், பக்கம் 13, 17</a>",
   "TAHARAKAT": "<a href=\"https://islamhouse.com/read/ta/%E0%AE%A4%E0%AE%9C%E0%AF%8D%E0%AE%B5%E0%AF%80%E0%AE%A4%E0%AF%8D-%E0%AE%9A%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-2775238\" rel=\"noopener\">முஹம்மத் உஸாமா, தஜ்வீத் சட்டங்கள், IslamHouse</a>",
-  "TANG": "<a href=\"https://learnfromhome05.blogspot.com/2022/02/blog-post_3.html\" rel=\"noopener\">Learn from home, குன்னா</a>"
+  "TANG": "<a href=\"https://learnfromhome05.blogspot.com/2022/02/blog-post_3.html\" rel=\"noopener\">Learn from home, குன்னா</a>",
+  "TALIF": "<a href=\"https://learnfromhome05.blogspot.com/2022/01/blog-post_26.html\" rel=\"noopener\">Learn from home, மத்து எழுத்துக்களும் சுகூன் பெற்ற ஹம்ஜாவும்</a>"
  },
  "ui": {
   "play": "கேளுங்கள்", "slow": "மெதுவாக", "loop": "மீண்டும்", "soon": "எழுதப்படுகிறது", "share": "இந்தப் பக்கத்தை வகுப்புக்கு அனுப்புங்கள்",

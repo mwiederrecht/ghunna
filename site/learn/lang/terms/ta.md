@@ -10,6 +10,9 @@ Rules come from the site's own Arabic sources, never from this list.
 - **[J]** Da'wah and Guidance Centre (Sanaiyya, Jeddah), "குர்ஆன் ஓதுவதற்கான சட்டங்கள்" (2010), PDF. http://files.qurankalvi.com/நூல்கள்%20PDF/Tajweed_Book.pdf (the PDF's text layer is damaged in places, so only passages that could be read are quoted)
 - **[W]** Tamil Wikipedia, for school grammar words: மாத்திரை (தமிழ் இலக்கணம்), மெல்லினம். https://ta.wikipedia.org/wiki/மெல்லினம்
 
+- **[E]** eagathuvam.com, "ஏழு கிராஅத்கள்". https://eagathuvam.com/%E0%AE%8F%E0%AE%B4%E0%AF%81-%E0%AE%95%E0%AE%BF%E0%AE%B0%E0%AE%BE%E0%AE%85%E0%AE%A4%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D/
+- **[T]** theervaithedi.com. https://www.theervaithedi.com/2020/12/blog-post_14.html and https://www.theervaithedi.com/2021/01/blog-post.html
+
 ## Terms
 
 "Not found" means that none of the sources above was seen to use the word, so its spelling here is a plain transliteration. UNVERIFIED as local usage.
@@ -36,7 +39,7 @@ Rules come from the site's own Arabic sources, never from this list.
 | மத்து முத்தஸில், மத்து முன்ஃபஸில் | | [L] "மத்து முத்தஸில்", "மத்து முன்ஃபஸில்" |
 | மத்து லாஸிம் | மத்து லாஜிம் | [L] "மத்து லாஜிம்" |
 | மத்து ஆரிள் லிஸ்ஸுகூன் | ஆரிழு லிஸ்சுகூன் | [I] "ஆரிழு லிஸ்சுகூன்" |
-| மத்து லீன், மத்து பதல், மத்து இவள் | மத்துல் லீன், மத்துல் பதல், மத்துல் இவழ் | [I] "மத்துல் லீன்", "மத்துல் இவழ்"; [J] "மத்துல் பதல்" |
+| மத்து லீன், மத்து பதல், மத்துல் இவழ் | மத்துல் லீன், மத்துல் பதல் | [I] "மத்துல் லீன்", "மத்துல் இவழ்"; [J] "மத்துல் பதல்" |
 | கனமான (வல்லினம்), மெல்லிய (மெல்லினம்) | தஃப்கீம், தர்கீக் | [I] sets "வல்லினம்" beside tafkhim and "மெல்லினம்" beside tarqiq in Arabic; [L] "வல்லின மெல்லின எழுத்துக்கள்" |
 | மக்ரஜ், பிறப்பிடம் | மஹ்ரஜ் | [L] "எழுத்துக்களின் பிறப்பிடங்கள்", "மஹ்ரஜ்" |
 | அடித்தொண்டை, நடுத்தொண்டை | | [L] and [J] "அடித்தொண்டை", "நடுத்தொண்டை" |
@@ -47,14 +50,17 @@ Rules come from the site's own Arabic sources, never from this list.
 | முதமாஸிலைன் (the three kinds of idgham) | | [I] "முதமாஸிலைன்" |
 | லஹ்ன் (ஜலீ, ஃகஃபீ) | லிஹன், லிஹனே ஜலி | [L] "லிஹன் - பிழை", "லிஹனே ஜலி" |
 | கிராஅத் | | [J] "கிராஅத்" |
-| காரீ, முஸ்ஹஃப், ரிவாயத், ஸக்த், இமாலா, தஸ்ஹீல், ரவ்ம், இஷ்மாம் | | Not found |
+| காரீ | காரி, காரிகள் | [E] "ஏழு காரிகள் எனப்படும் இவர்கள்"; [T] "காரிகளையும் அனுப்பிவைத்தார்கள்". The long vowel is this site's choice; explained on the home and qiraat pages |
+| முஸ்ஹஃப் | குர்ஆன் பிரதி | [T] "உஸ்மான்(ரலி) அவர்களின் முஸ்ஹஃப்". The All Ceylon Jamiyyathul Ulama (acju.lk/ta) writes "அல்-குர்ஆன் பிரதி", so pages gloss it that way |
+| இமாலா | | [T] "மேற்குறிபிட்ட மாறுபாட்டை இமாலா என்ற பதத்தால்" |
+| ரிவாயத், ஸக்த், தஸ்ஹீல், ரவ்ம், இஷ்மாம் | | Not found. Each is explained in plain Tamil where it is taught |
 
 ## Counting
 
 - These pages count in harakat (ஹரகத்), as [I] does: "2 ஹரகத் அளவு" for the ghunna and "இரண்டு ஹரகத் அளவு" for the natural madd. Those numbers carry over unchanged.
 - [L] mixes two units. The natural madd is "இரண்டு அலிஃப் அளவிற்கு", madd lazim "ஐந்து அலிஃப் அளவிற்கு", while madd muttasil is "நான்கு ஹரகத் அளவு". It does not say how long an alif is, so its alif figures were not converted.
-- [L] gives the ghunna on a doubled noon "ஒரு ஹரகத் அளவு". These pages say two.
-- [J] counts with the finger: "இரண்டு விரல் அளவு" for the ghunna. The pages mention this once, with its source.
+- [L] gives the ghunna on a doubled noon "ஒரு ஹரகத் அளவு". These pages say two, and the page on length tells the reader about both local measures.
+- [J] counts with the finger: "இரண்டு விரல் அளவு" for the ghunna (printed page 13) and the same for the madd (page 17). The pages mention this once, with its source.
 - மாத்திரை is the Tamil grammar unit: 1 for a short vowel, 2 for a long one. It is used once, to introduce the idea, and never as the unit.
 
 ## Words to watch
