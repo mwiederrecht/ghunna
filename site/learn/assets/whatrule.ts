@@ -3,24 +3,24 @@ import { annotate } from "../../../src/engine.js";
 import { tokenize } from "../../../src/tokenizer.js";
 import { RULE_META } from "../../../src/rules/meta.js";
 import type { Annotation } from "../../../src/annotation.js";
-import { RULE_TEXT } from "../../../tools/learn/rule-text.mts";
 import { familyOf } from "../../../tools/learn/family.mts";
 import { play, stop } from "./player.ts";
 
 const root = document.querySelector<HTMLElement>("[data-tool]")!;
-const lang = document.documentElement.lang as "en" | "ar", T = JSON.parse(root.querySelector("[data-t]")!.textContent!);
+const nu = document.documentElement.dataset.nu!, T = JSON.parse(root.querySelector("[data-t]")!.textContent!);
 const $ = <E extends HTMLElement>(s: string) => root.querySelector<E>(s)!;
 const sel = $<HTMLSelectElement>("[name=surah]"), ay = $<HTMLSelectElement>("[name=ayah]"), pause = $<HTMLInputElement>("[name=stop]"), box = $("[data-verse]"), list = $("[data-list]"), info = $("[data-info]"), msg = $("[role=status]"), listen = $<HTMLButtonElement>("[data-listen]");
-const digits = (n: number) => (lang === "ar" ? String(n).replace(/\d/g, (d) => String.fromCharCode(0x660 + +d)) : String(n));
-const names: Array<[string, string, number]> = JSON.parse($("[data-surahs]").textContent!);
+const digits = (n: number) => new Intl.NumberFormat(`en-u-nu-${nu}`, { useGrouping: false }).format(n);
+const names: Array<[string, number]> = JSON.parse($("[data-surahs]").textContent!);
 const pages: Record<string, string> = JSON.parse($("[data-pages]").textContent!);
-names.forEach((n, i) => sel.add(new Option(`${digits(i + 1)}. ${lang === "ar" ? n[1] : n[0]}`, String(i + 1))));
+names.forEach((n, i) => sel.add(new Option(`${digits(i + 1)}. ${n[0]}`, String(i + 1))));
+const ruleText: Record<string, [string, string]> = JSON.parse($("[data-rules]").textContent!);
 const mem = new Map<number, Promise<any>>();
 const load = (s: number) => { if (!mem.has(s)) mem.set(s, fetch(`/data/q/${s}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); })); return mem.get(s)!; };
 let picked = -1;
 const PRI = ["madd6", "madd45", "madd2", "ghunnah", "qalq", "tafkhim", "gray", "perf", "izhar"];
 
-function ayat(s: number, a = 1) { ay.length = 0; for (let i = 1; i <= names[s - 1]![2]; i++) ay.add(new Option(digits(i), String(i))); ay.value = String(a); }
+function ayat(s: number, a = 1) { ay.length = 0; for (let i = 1; i <= names[s - 1]![1]; i++) ay.add(new Option(digits(i), String(i))); ay.value = String(a); }
 async function show(push = true) {
   stop(); picked = -1; const s = +sel.value, a = +ay.value; msg.textContent = "";
   let d; try { d = await load(s); } catch { mem.delete(s); msg.textContent = T.fail; return; }
@@ -49,9 +49,9 @@ function rules(a: Annotation[], cps: string[], word: string) {
   const order = [...by].sort((x, y) => PRI.indexOf(familyOf(x[0])) - PRI.indexOf(familyOf(y[0])));
   if (!order.length) { list.innerHTML = `<li>${T.none}</li>`; return; }
   list.replaceChildren(...order.map(([r, xs]) => {
-    const li = document.createElement("li"), [name, why] = RULE_TEXT[r]![lang], f = familyOf(r), first = xs[0]!, nm = first.derivation.match(/[\u0621-\u064a]/g);
+    const li = document.createElement("li"), [name, why] = ruleText[r]!, f = familyOf(r), first = xs[0]!, nm = first.derivation.match(/[\u0621-\u064a]/g);
     const n = nm && /\{n\}/.test(why) ? followed(first) : "";
-    li.innerHTML = `<h3><i class="dot b-${f}"></i>${name}</h3><p class="qi" lang="ar" dir="rtl"></p><p></p><p class="more"><a href="${pages[r]}">${T.learn}</a> <span>${T.src} ${T[first.citation.text]} ${first.citation.lines.map(digits).join(lang === "ar" ? "، " : ", ")}</span></p>`;
+    li.innerHTML = `<h3><i class="dot b-${f}"></i>${name}</h3><p class="qi" lang="ar" dir="rtl"></p><p></p><p class="more"><a href="${pages[r]}">${T.learn}</a> <span>${T.src} ${T[first.citation.text]} ${first.citation.lines.map(digits).join(document.documentElement.dir === "rtl" ? "، " : ", ")}</span></p>`;
     li.children[1]!.textContent = [...new Set(xs.map((x) => cps.slice(x.range[0], x.range[1]).join("")))].slice(0, 6).join(" ، ");
     li.children[2]!.textContent = why.replace("{n}", xs.length === 1 && n ? n : T.next);
     return li;
@@ -60,10 +60,10 @@ function rules(a: Annotation[], cps: string[], word: string) {
 /** the causing letter, read from the engine's own derivation sentence */
 function followed(x: Annotation): string { const m = x.derivation.match(/(?:letter|by|before|boundary by) ([\u0621-\u064a\u0671])/); return m ? m[1]!.replace("\u0671", "ا") : ""; }
 const q = new URLSearchParams(location.search).get("v")?.match(/^(\d{1,3}):(\d{1,3})$/);
-const s0 = q && +q[1]! >= 1 && +q[1]! <= 114 ? +q[1]! : 112, a0 = q && +q[2]! >= 1 && +q[2]! <= names[s0 - 1]![2] ? +q[2]! : 1;
+const s0 = q && +q[1]! >= 1 && +q[1]! <= 114 ? +q[1]! : 112, a0 = q && +q[2]! >= 1 && +q[2]! <= names[s0 - 1]![1] ? +q[2]! : 1;
 pause.checked = new URLSearchParams(location.search).get("stop") === "1";
 sel.value = String(s0); ayat(s0, a0);
 sel.addEventListener("change", () => { ayat(+sel.value); show(); }); ay.addEventListener("change", () => show()); pause.addEventListener("change", () => show());
 $("[data-prev]").addEventListener("click", () => step(-1)); $("[data-next]").addEventListener("click", () => step(1));
-function step(d: number) { let s = +sel.value, a = +ay.value + d; if (a < 1) { s = s > 1 ? s - 1 : 114; a = names[s - 1]![2]; } else if (a > names[s - 1]![2]) { s = s < 114 ? s + 1 : 1; a = 1; } sel.value = String(s); ayat(s, a); show(); }
+function step(d: number) { let s = +sel.value, a = +ay.value + d; if (a < 1) { s = s > 1 ? s - 1 : 114; a = names[s - 1]![1]; } else if (a > names[s - 1]![1]) { s = s < 114 ? s + 1 : 1; a = 1; } sel.value = String(s); ayat(s, a); show(); }
 show(false);

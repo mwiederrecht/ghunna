@@ -1,12 +1,12 @@
 /** Listen and choose; find it in the ayah. Eight questions per set, scored on this device only. */
 import { play, stop, urlFor } from "./player.ts";
-const root = document.querySelector<HTMLElement>("[data-practice]")!, lang = document.documentElement.lang as "en" | "ar";
+const root = document.querySelector<HTMLElement>("[data-practice]")!;
 const T = JSON.parse(root.querySelector("[data-t]")!.textContent!);
 type Item = [number, number, string, Record<string, [number, number]>, string];
 type Find = [number, number, string[], [number, number][], string];
 const $ = <E extends HTMLElement>(s: string) => root.querySelector<E>(s)!;
 const stage = $("[data-stage]"), tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-set]")], share = $<HTMLButtonElement>("[data-share]"), said = $("[data-said]");
-const num = (n: number) => (lang === "ar" ? String(n).replace(/\d/g, (d) => String.fromCharCode(0x660 + +d)) : String(n));
+const num = (n: number) => new Intl.NumberFormat(`en-u-nu-${document.documentElement.dataset.nu}`).format(n);
 const mix = <X,>(a: X[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; };
 const h = (html: string) => { const d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild as HTMLElement; };
 let data: any = null, set = "ghunnah", turn = 0;

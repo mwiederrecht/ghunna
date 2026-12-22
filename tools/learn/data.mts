@@ -4,8 +4,8 @@ import { getVerseText } from "../../src/index.js";
 import { HAFS_SAKT_SITES } from "../../src/riwayah.js";
 import { RECITERS, clip, publish } from "./clips.mts";
 import { annsIn, parseRef, phrase, verse, wordCount, esc } from "./quran.mts";
-import { PAGES, RULE_PAGE, href, type Lang } from "./pages.mts";
-import { RULE_TEXT } from "./rule-text.mts";
+import { RULE_PAGE, type Lang } from "./pages.mts";
+import { PACKS, href } from "./langs.mts";
 
 type Surahs = Array<[string, string, number[]]>;
 /** [set, wanted rules, "not this" rules]: an exercise plays one of each */
@@ -70,8 +70,9 @@ export function buildData(OUT: string, surahs: Surahs) {
   writeFileSync(`${OUT}/data/practice.json`, JSON.stringify(sets));
 }
 export function partVars(k: string, lang: Lang, surahs: Surahs): string {
-  if (k === "surahs") return JSON.stringify(surahs.map((x) => [x[0], x[1], x[2].length]));
-  if (k === "pages") return JSON.stringify(Object.fromEntries(Object.entries(RULE_PAGE).map(([r, p]) => [r, href(lang, PAGES.find((x) => x.id === p)!.slug)])));
-  if (k === "rules") return JSON.stringify(RULE_TEXT);
+  if (k === "surahs") return JSON.stringify(surahs.map((x) => [x[PACKS[lang]!.names === "ar" ? 1 : 0], x[2].length]));
+  if (k === "pages") return JSON.stringify(Object.fromEntries(Object.entries(RULE_PAGE).map(([r, p]) => [r, href(lang, p)])));
+  if (k === "rules") return JSON.stringify(PACKS[lang]!.rules);
+  if (k.startsWith("href:")) return href(lang, k.slice(5));
   throw new Error(`unknown part variable ${k}`);
 }

@@ -8,10 +8,10 @@ if (root) {
     const t = performance.now();
     if (taps.length && t - taps[taps.length - 1]! > 2500) taps = [];
     taps.push(t); if (taps.length > 9) taps.shift();
-    if (taps.length < 5) { out.textContent = T.more!.replace("{n}", new Intl.NumberFormat(document.documentElement.lang === "ar" ? "ar-SA" : "en").format(5 - taps.length)); return; }
+    if (taps.length < 5) { out.textContent = T.more!.replace("{n}", new Intl.NumberFormat(`${document.documentElement.lang}-u-nu-${document.documentElement.dataset.nu}`).format(5 - taps.length)); return; }
     const d = taps.slice(1).map((x, i) => x - taps[i]!).sort((a, b) => a - b);
     one = d[Math.floor(d.length / 2)]!;
-    const f = new Intl.NumberFormat(document.documentElement.lang === "ar" ? "ar-SA" : "en", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const f = new Intl.NumberFormat(`${document.documentElement.lang}-u-nu-${document.documentElement.dataset.nu}`, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     out.textContent = T.done!.replace("{s}", f.format((2 * one) / 1000));
     bars.forEach((b) => (b.disabled = false));
   });

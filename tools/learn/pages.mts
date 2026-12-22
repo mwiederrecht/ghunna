@@ -1,5 +1,5 @@
 /** The site map: order, addresses and short names. One page per real question. */
-export type Lang = "en" | "ar";
+export type Lang = string;
 export interface Page { id: string; slug: string; group: string; en: string; ar: string; next?: string[] }
 export const GROUPS: Record<string, { en: string; ar: string; hub: string }> = {
   ghunnah: { en: "Ghunna", ar: "الغنة", hub: "" },
@@ -50,7 +50,6 @@ export const PAGES: Page[] = [
   { id: "404", slug: "404", group: "about", en: "Page not found", ar: "الصفحة غير موجودة" },
   { id: "privacy", slug: "privacy", group: "about", en: "Privacy", ar: "الخصوصية" },
 ];
-export const href = (lang: Lang, slug: string) => (lang === "en" ? "/" + slug : slug ? "/ar/" + slug : "/ar/");
 /** Which page teaches each engine rule. */
 export const RULE_PAGE: Record<string, string> = {
   "izhar-halqi": "izhar", "izhar-mutlaq": "izhar", "idgham-bighunnah": "idgham", "idgham-bila-ghunnah": "idgham", iqlab: "iqlab",
