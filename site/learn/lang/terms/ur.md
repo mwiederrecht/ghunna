@@ -70,6 +70,7 @@ So 2 counts are 1 alif, 4 to 5 are 2 to 2.5 alif, 6 are 3 alif.
 - **مدِ اصلی** for the natural madd, with مد طبعی given beside it.
 - The stop signs in the table are those of the Madinah mushaf, as on the English page. The text says that South Asian prints have more signs.
 - آپ throughout.
+- Developer pages: قاعدہ (rule), اینوٹیشن (annotation), اخذ کرنا (derive), ڈیٹا سیٹ (dataset), انجن (engine), اختلافی مقامات (the residue), مفروضے (assumptions). Words that Urdu programmers write in English stay in English: codepoint, tokenizer, interpreter, core, mode, runtime dependency. These are our own choices, not taken from a source.
 
 ## Where Urdu teaching says something else
 
