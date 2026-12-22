@@ -110,7 +110,7 @@
  "reciters": {"6": "அல்-ஹுஸரீ", "13": "ஸஅத் அல்-காமிதீ", "7": "மிஷாரி அல்-அஃபாஸீ", "9008": "மாஹிர் அல்-முஐக்லீ", "1": "அப்துல் பாஸித் (முஜவ்வத்)", "9002": "முஹம்மது அல்-லுஹைதான்"},
  "name": "தமிழ்",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {"one": "{n} ஹரகத்", "other": "{n} ஹரகத்"},
  "sources": {
   "TAMATRAI": "<a href=\"https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%88_(%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D_%E0%AE%87%E0%AE%B2%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%A3%E0%AE%AE%E0%AF%8D)\" rel=\"noopener\">தமிழ் விக்கிப்பீடியா, மாத்திரை (தமிழ் இலக்கணம்)</a>",
