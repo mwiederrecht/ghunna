@@ -1,0 +1,78 @@
+<!-- title: ghunna, तजवीद की लाइब्रेरी | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>तजवीद के क़ायदे, टेक्स्ट से निकाले हुए।</h1>
+  <p class="lede">क्लासिकल तजवीद का एक derivation इंजन। इसे उस्मानी रस्म का टेक्स्ट दें जिसमें
+  ज़बर, ज़ेर, पेश लगे हों, और यह क़ायदों के annotation लौटाता है: हर span के साथ वे हर्फ़ आते हैं
+  जिनसे क़ायदा लगा, अंग्रेज़ी और अरबी में उसकी वजह, और उस नज़्म के शेर का हवाला जहाँ से वह क़ायदा आया।</p>
+  <div class="facts">
+    <span><b>41</b> क़ायदे</span>
+    <span><b>2</b> क्लासिकल स्रोत, शेर के नंबर तक हवाला</span>
+    <span><b>99.80%</b> मेल, पूरे क़ुरआन पर, स्वतंत्र डेटासेट के साथ</span>
+    <span><b>108</b> जगहें जहाँ फ़र्क़ है, हर एक जाँची और दर्ज की हुई</span>
+    <span><b>117</b> टेस्ट</span>
+    <span><b>0</b> runtime dependency</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>एक call क्या लौटाता है</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>दायरा आसिम से हफ़्स की रिवायत है, शातिबिय्या के तरीक़ से। लाइब्रेरी शुद्ध
+  TypeScript में है, ब्राउज़र और Node दोनों में एक जैसी चलती है, और ESM और CJS दोनों रूपों में आती है।</p>
+</section>
+
+<section id="derived">
+  <h2>निकाला हुआ, टेबल से देखा हुआ नहीं</h2>
+  <p>तजवीद के जो डिजिटल संसाधन पहले से मौजूद हैं, वे, जहाँ तक हमें मालूम है, सब के सब
+  पहले से रंगे हुए किसी मुसहफ़ की नक़ल हैं: छपे हुए पन्ने से उतारे गए रंगीन span का एक तय टेबल।
+  यह लाइब्रेरी उल्टे रास्ते से चलती है। यह क़ायदों को वैसे ही लागू करती है जैसे वे पढ़ाई जाने वाली दो
+  मशहूर नज़्मों, <a href="/hi/sources">तोहफ़तुल अतफ़ाल और मुक़द्दमा जज़रिय्या</a>, में बताए गए हैं,
+  और हर annotation सिर्फ़ टेक्स्ट के हर्फ़ों और हरकतों से निकालती है।</p>
+  <p>तकनीकी तौर पर यह फ़र्क़ बिल्कुल साफ़ है। उस्मानी encoding में वे इशारे भी होते हैं जो पढ़ने में
+  मदद के लिए मुसहफ़ में छपे होते हैं: इक़लाब की जगह छोटा मीम, लंबे मद के ऊपर मद का निशान।
+  इंजन इन्हें कभी नहीं पढ़ता। ये <a href="/hi/verification">जाँच</a> के लिए अलग रखे गए हैं, जहाँ निकाले हुए
+  output का मुक़ाबला उससे किया जाता है जो मुसहफ़ों में छपता आया है। क़ायदे निकालने वाले इंजन को
+  छपी हुई परंपरा से जाँचा जा सकता है; छपी हुई परंपरा की नक़ल को किसी चीज़ से नहीं जाँचा जा सकता।</p>
+  <p>इससे तीन बातें निकलती हैं। पहली, हर annotation अपनी वजह ख़ुद बता सकता है: output में सिर्फ़
+  रंग की class नहीं, बल्कि क़ायदे तक पहुँचने का रास्ता और हवाला भी होता है। दूसरी, तिलावत का context
+  एक पैरामीटर बन जाता है, पहले से तय मान ली गई बात नहीं; देखें <a href="/hi/waqf">वक़्फ़ का मॉडल</a>।
+  तीसरी, क़ायदों के वे समूह भी बाक़ी की तरह निकाले जा सकते हैं जो डिजिटल डेटासेट में कभी थे ही नहीं,
+  जैसे तफ़ख़ीम और तरक़ीक़ (पुर और बारीक); देखें <a href="/hi/rules">क़ायदों की सूची</a>।</p>
+</section>
+
+<section id="verified">
+  <h2>छपी हुई परंपरा से जाँचा हुआ</h2>
+  <p>सभी 6,236 आयतों पर इंजन के output का मुक़ाबला दो स्वतंत्र डेटासेट से किया गया है, और जहाँ-जहाँ
+  फ़र्क़ है वहाँ ख़ुद दार अल-मारिफ़ा के छपे हुए तजवीद मुसहफ़ के पन्नों की तस्वीरों से। जिन श्रेणियों का
+  मिलान किया गया, उनमें मेल continuation मोड में 99.80% है और stop मोड में 99.82%। जिन 108 जगहों पर
+  फ़र्क़ है, उन्हें औसत में छुपाया नहीं गया: हर एक की क़िस्म तय की गई, तजवीद की छपी किताबों में उस पर
+  खोज की गई, और उसे <a href="/hi/residue">बाक़ी रहे फ़र्क़</a> वाले पेज पर दर्ज किया गया। हर समूह में सबूत
+  डेटासेट के बजाय किताबों में लिखे क़ायदों के हक़ में हैं, और 108 में से 90 की जड़ एक ही पहचानी हुई ख़राबी
+  है, जो reference डेटासेट के मद वाले classifier में है।</p>
+  <p><a href="/hi/verification">तरीक़ा और नतीजे, पूरी तफ़सील के साथ।</a></p>
+</section>
+
+<section id="install">
+  <h2>इंस्टॉल करें</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/hi/start">शुरू करें →</a></p>
+</section>

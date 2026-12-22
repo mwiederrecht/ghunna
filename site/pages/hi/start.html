@@ -1,0 +1,135 @@
+<!-- title: शुरू करें | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">शुरू करें</p>
+  <h1>इंस्टॉल करें, call करें, नतीजा पढ़ें।</h1>
+  <p class="lede">दो entry point हैं: पूरा package जिसमें क़ुरआन का टेक्स्ट साथ आता है, और बिना टेक्स्ट
+  वाला core, उनके लिए जो अपना टेक्स्ट ख़ुद देते हैं।</p>
+</section>
+
+<section id="install">
+  <h2>इंस्टॉल और import</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>दोनों build ESM और CJS में आते हैं, पूरे type declaration के साथ। कोई runtime
+  dependency नहीं है।</p>
+</section>
+
+<section id="verse">
+  <h2>एक आयत को annotate करना</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>हर annotation की शक्ल यह होती है:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Range codepoint के index हैं, UTF-16 unit के नहीं। काटने से पहले टेक्स्ट पर
+  <code>[...text]</code> से या किसी ऐसे ही codepoint वाले तरीक़े से चलें।</p>
+</section>
+
+<section id="whole-verse">
+  <h2>पूरी आयत का नतीजा कैसा दिखता है</h2>
+  <p>नतीजा एक string और span की एक सीधी सूची है, हर हर्फ़ का अलग-अलग output नहीं।
+  सूरह 36 (यासीन), आयत 52 के लिए:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>इस आयत में 108 codepoint हैं; call 26 annotation लौटाता है। उनमें से कुछ, उस टेक्स्ट के साथ जो
+  हर range काटकर देती है:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>क़ायदा</th><th>range</th><th>span का टेक्स्ट</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">तीन बातें देखें। Span में हर्फ़ और उसकी हरकतें साथ आती हैं, और जहाँ क़ायदे में
+  अगला हर्फ़ भी शामिल हो (इक़लाब, इदग़ाम), वहाँ span दोनों को घेरता है। Span एक-दूसरे पर चढ़ सकते हैं:
+  ٱلرَّحْمَٰنُ की तशदीद वाली रा एक साथ तीन annotation के अंदर है, “अल” के लाम का इदग़ाम, पुर रा, और
+  वह तकरार जिसे छुपाना है। और जिन हर्फ़ों पर कोई annotation नहीं, वे बस साफ़ पढ़े जाते हैं; इंजन span
+  वहीं देता है जहाँ कोई क़ायदा लगता है।</p>
+</section>
+
+<section id="per-letter">
+  <h2>एक-एक हर्फ़ देखना</h2>
+  <p>किसी एक हर्फ़ पर क्या-क्या लगता है, यह जानने के लिए span को जगह के हिसाब से filter करें।
+  <code>annotationsAt</code> ठीक यही करता है:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Range को <code>[...text].slice(start, end)</code> से काटें, कभी
+  <code>text.slice()</code> से नहीं: range codepoint के index हैं, और UTF-16 से काटने पर हर वह टेक्स्ट
+  ख़राब हो जाता है जिसमें basic plane से बाहर के character हों।</p>
+</section>
+
+<section id="modes">
+  <h2>तिलावत का context</h2>
+  <p>कई क़ायदे सिर्फ़ रुकने पर लगते हैं, और कई रुकने से ख़त्म हो जाते हैं। इसलिए इंजन तिलावत का context
+  ख़ुद मान लेने के बजाय उसे option के तौर पर लेता है:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Default मोड यह है कि पढ़ना आगे के टेक्स्ट में जारी रहता है। हर मोड का ठीक-ठीक मतलब
+  <a href="/hi/waqf">वक़्फ़ के मॉडल</a> में लिखा है।</p>
+</section>
+
+<section id="core">
+  <h2>बिना टेक्स्ट वाला core</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> मोड के वही option लेता है, और साथ में
+  <code>saktAfterWord</code>, यानी रिवायत से आई हुई सक्ता की वे जगहें जिन्हें
+  <code>annotateVerse</code> रिवायत के डेटा से अपने आप लगा देता है।</p>
+</section>
+
+<section id="contract">
+  <h2>Input की शर्तें</h2>
+  <ul>
+    <li>Input हरकतों वाली उस्मानी अरबी है, Tanzil Uthmani encoding में। साथ आने वाला टेक्स्ट ठीक
+      वही है, बिना किसी बदलाव के।</li>
+    <li>Combining mark की तरतीब जैसी है वैसी ही रखी जाती है। Input को NFC-normalize न करें;
+      normalization निशानों की तरतीब बदल देता है और वे फ़र्क़ मिटा देता है जिन पर tokenizer टिका है।</li>
+    <li>अनजान codepoint, बिना हर्फ़ के निशान, और ख़ाली input पर
+      <code>TokenizeError</code> throw होता है। ग़लती पर शोर मचाना जान-बूझकर रखा गया है: यह क़ुरआन है,
+      और इंजन चुपचाप अंदाज़ा नहीं लगाता।</li>
+    <li>जहाँ स्रोत किसी जगह को पढ़ने के दो माने हुए तरीक़े बताते हैं, वहाँ चुपचाप एक चुन लेने के बजाय
+      annotation <code>confidence: "flagged"</code> के साथ आता है।</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>annotation के अलावा</h2>
+  <p>Package वे टुकड़े भी export करता है जिनसे यह बना है: <code>tokenize</code> (हर्फ़ का मॉडल: हर्फ़,
+  लफ़्ज़, हमज़ा की कुर्सी, हरकतें), <code>RULE_META</code> (क़ायदों का पूरा टेबल, नाम, हवाले और दोनों
+  ज़बानों के derivation template के साथ), <code>describeLetter</code> और
+  <code>LETTER_PROFILES</code> (हर हर्फ़ का मख़रज और सिफ़ात, जज़रिय्या के शेरों के हवाले के साथ),
+  <code>getWaqfMarks</code> (हफ़्स के मुसहफ़ में छपी वक़्फ़ की निशानियाँ, डेटा के रूप में), और
+  <code>HAFS_SHATIBIYYAH</code> (रिवायत के पैरामीटर, जिनमें सक्ता की चारों जगहें शामिल हैं)। पूरा interface
+  <a href="/hi/api">API reference</a> में है।</p>
+</section>
