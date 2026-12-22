@@ -357,7 +357,7 @@
  },
  "name": "Русский",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} харакат",
   "few": "{n} хараката",
