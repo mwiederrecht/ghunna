@@ -15,7 +15,7 @@ both ways, to show how many wrong cuts the check notices.
   whisper-venv/bin/python tools/learn/check-clips.py <clips-to-check.json> <clip-checks.json> [--fix | --control]
 Audio is fetched one surah at a time into a temporary file and deleted.
 """
-import json, os, re, subprocess, sys, tempfile, time, urllib.request, collections
+import shutil, json, os, re, subprocess, sys, tempfile, time, urllib.request, collections
 import numpy as np, mlx.core as mx
 from mlx_whisper.load_models import load_model
 from mlx_whisper.audio import log_mel_spectrogram, pad_or_trim
@@ -73,6 +73,7 @@ by = collections.defaultdict(list)
 for x in items: by[x["url"]].append(x)
 t0 = time.time(); seen = bad = 0; caught = [0, 0]
 for url, xs in by.items():
+    if shutil.disk_usage(os.path.expanduser("~")).free < 5e9: print("stopped: less than 5 GB free on this disk", flush=True); sys.exit(3)
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "a.mp3")
         for tr in range(4):
