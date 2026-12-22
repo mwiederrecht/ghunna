@@ -163,7 +163,7 @@
   ],
   "ra-tafkhim": [
    "পোর রা",
-   "এর উপরের বা আগের হরকতের কারণে, কিংবা শব্দে এর পরে পোর হরফ থাকার কারণে এই রা পোর।"
+   "এর নিজের বা আগের হরফের যবর, যের বা পেশ অনুযায়ী, কিংবা শব্দে এর পরে পোর হরফ থাকার কারণে এই রা পোর।"
   ],
   "ra-tarqiq": [
    "বারিক রা",
@@ -179,7 +179,7 @@
   ],
   "rawm": [
    "রওম (থামার সময় ইচ্ছাধীন)",
-   "থামার সময় শেষ হরকতের সামান্য অংশ হালকা করে শোনাতে পারেন।"
+   "থামার সময় শেষ পেশ বা যেরের সামান্য অংশ হালকা করে শোনাতে পারেন।"
   ],
   "ishmam": [
    "ইশমাম (থামার সময় ইচ্ছাধীন)",
@@ -278,7 +278,7 @@
   "duri": "আল-হুসারী (দুরী)"
  },
  "name": "বাংলা",
- "checked": false,
+ "checked": true,
  "count": {
   "one": "{n} হরকত",
   "other": "{n} হরকত"
@@ -327,14 +327,16 @@
  },
  "sources": {
   "BNALIF": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ (আল মদীনাতুল ইলমিয়্যা, ২০২৪), পৃ. ১০৫</a>: মাদ্দে আসলী এক আলিফ, অর্থাৎ দুই হরকত",
-  "BNGUN": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ, পৃ. ৯৫-৯৬</a>: গুন্নাহ এক আলিফের সমান",
-  "BNFINGER": "<a href=\"https://sattacademy.com/guide/তাজবিদ\" rel=\"noopener\">স্যাট একাডেমি, তাজবিদ (ইসলাম শিক্ষা)</a>: এক আলিফ ও আঙুলের হিসাব",
-  "BNQAL": "<a href=\"https://sattacademy.com/guide/তাজবিদ\" rel=\"noopener\">স্যাট একাডেমি, তাজবিদ (ইসলাম শিক্ষা)</a>: কলকলা কিছুটা যবরের মতো",
+  "BNGUN": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ, পৃ. ৯৫</a>: গুন্নাহ আসে নাকের বাঁশি থেকে, আর তা এক আলিফের সমান",
+  "BNNURANI": "নূরানী পদ্ধতিতে কুরআন শিক্ষা, ক্বারী বেলায়েত হুসাইন (নূরানী তা'লীমুল কুরআন বোর্ড বাংলাদেশ, ৩য় সংস্করণ ২০০৮), পৃ. ৩২-৩৫ ও ৪৩: এক, তিন ও চার আলিফ মাদ্দ, জযমওয়ালা নূন, গুন্নাহ এক আলিফ",
+  "BNPRINT": "<a href=\"https://www.prothomalo.com/religion/islam/ht3s75m1up\" rel=\"noopener\">প্রথম আলো, প্রচলিত কোরআনের অনুলিপিতে নানা রূপ কেন (২০২৬)</a>: বাংলাদেশ, ভারত ও পাকিস্তানের মুসহাফ; <a href=\"https://bn.mim19.com/2020/07/blog-post_69.html\" rel=\"noopener\">নূরানী টাইপ ও সৌদি আরব টাইপ কুরআনের বাহ্যিক পার্থক্যসমূহ (২০২০)</a>",
+  "BNFINGER": "<a href=\"https://sattacademy.com/guide/তাজবিদ\" rel=\"noopener\">স্যাট একাডেমি, তাজবিদ (ইসলাম শিক্ষা, নবম শ্রেণি)</a>: এক আলিফ ও আঙুলের হিসাব",
+  "BNQAL": "<a href=\"https://sattacademy.com/guide/তাজবিদ\" rel=\"noopener\">স্যাট একাডেমি, তাজবিদ (ইসলাম শিক্ষা, নবম শ্রেণি)</a>: কলকলা কিছুটা যবরের মতো",
   "BNSTYLE": "<a href=\"https://muslimmatters.org/2024/03/19/behind-the-differences-in-contemporary-masahif\" rel=\"noopener\">MuslimMatters, Behind the Differences in Contemporary Masahif (২০২৪)</a>",
   "BNFOUR": "<a href=\"https://islamidawahcenter.com/tajwid/\" rel=\"noopener\">ইসলামি দাওয়াহ সেন্টার, তাজওয়ীদ</a>: এক, তিন ও চার আলিফ মাদ্দ; <a href=\"https://www.maunfoundation.org/q-24-notes-21/\" rel=\"noopener\">মাঊন ফাউন্ডেশন, মাদ্দ এর পরিচয়</a>",
-  "BNHALF": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ, পৃ. ১০৬-১০৮</a>: মুত্তাসিল ও মুনফাসিল আড়াই আলিফ, লাযিম তিন আলিফ",
+  "BNHALF": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ, পৃ. ১০৬-১০৭</a>: মুত্তাসিল ও মুনফাসিল আড়াই আলিফ, লাযিম তিন আলিফ",
   "BNCHANDRA": "<a href=\"https://sattacademy.com/guide/নুন-সাকিন-ও-তানবিনের-বর্ণনা\" rel=\"noopener\">স্যাট একাডেমি, নুন সাকিন ও তানবিনের বর্ণনা (অষ্টম শ্রেণি)</a>: ইখফা ও চন্দ্রবিন্দু",
-  "BNSIGNS": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ, পৃ. ১৩১-১৩২</a>: আমাদের দেশের মুসহাফের থামার চিহ্ন",
+  "BNSIGNS": "<a href=\"https://www.dawateislami.net/bookslibrary/bn/faizan-e-tajveed\" rel=\"noopener\">ফয়যানে তাজভীদ, পৃ. ১৩১-১৩২</a>: মুসহাফের থামার চিহ্ন",
   "BNKHARA": "<a href=\"https://www.maunfoundation.org/q-24-notes-21/\" rel=\"noopener\">মাঊন ফাউন্ডেশন, মাদ্দ এর পরিচয়</a>: খাড়া যবর, খাড়া যের ও উল্টা পেশ",
   "BNSOUND": "<a href=\"https://bn.wikipedia.org/wiki/বাংলা_ধ্বনিতত্ত্ব\" rel=\"noopener\">বাংলা উইকিপিডিয়া, বাংলা ধ্বনিতত্ত্ব</a>; <a href=\"https://en.wikipedia.org/wiki/Bengali_phonology\" rel=\"noopener\">ইংরেজি উইকিপিডিয়া, Bengali phonology</a>"
  }

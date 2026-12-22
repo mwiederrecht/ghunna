@@ -15,7 +15,13 @@ Written by AI, 22 Dec 2026. The spelling, meaning and use of each term come from
 - **[W]** Bengali Wikipedia, তাজবিদ. https://bn.wikipedia.org/wiki/তাজবিদ
 - **[B]** Bengali Wikipedia, বাংলা ধ্বনিতত্ত্ব, and English Wikipedia, Bengali phonology (for the sounds of Bengali only)
 
-Not opened: a tajweed book of the Islamic Foundation Bangladesh, and a printed Nurani Qaida.
+- **[Q]** নূরানী পদ্ধতিতে কুরআন শিক্ষা, ক্বারী বেলায়েত হুসাইন (নূরানী তা'লীমুল কুরআন বোর্ড বাংলাদেশ, 3rd edition, 2008). Page images of the printed book. The number after Q is the printed page.
+- **[A]** প্রথম আলো, প্রচলিত কোরআনের অনুলিপিতে নানা রূপ কেন (12 Oct 2026), on the mushafs used in Bangladesh, India and Pakistan. https://www.prothomalo.com/religion/islam/ht3s75m1up
+- **[Y]** নূরানী টাইপ ও সৌদি আরব টাইপ কুরআনের বাহ্যিক পার্থক্যসমূহ (a blog, 2020). https://bn.mim19.com/2020/07/blog-post_69.html
+
+[Q], [A] and [Y] were added by the independent check on 22 Dec 2026. [S] and [N] are lessons that the site labels as NCTB book text for classes 9 and 8.
+
+Not found: a tajweed book of the Islamic Foundation Bangladesh, and the text of the Alia madrasa book কুরআন মাজিদ ও তাজভিদ.
 
 ## How length is counted
 
@@ -27,7 +33,7 @@ One **আলিফ** is two **হরকত** (the "counts" of this site).
 
 The longer madds are taught in two ways:
 
-| Madd | This site | [D], [M] | [F106-108] |
+| Madd | This site | [D], [M], [Q32-34] | [F106-108] |
 |---|---|---|---|
 | তবায়ী | 2 হরকত | 1 আলিফ | 1 আলিফ |
 | মুনফাসিল | 4 or 5 | 3 আলিফ | 2½ আলিফ |
@@ -43,7 +49,7 @@ The pages keep the counts of their Arabic sources and tell the reader about the 
 |---|---|---|
 | তাজবীদ | তাজবিদ, তাজভীদ | [F] তাজভীদ; [S] তাজবিদ |
 | গুন্নাহ | গুন্না | [S] "গুন্নাহ অর্থ নাকে বাজিয়ে উচ্চারণ করা"; [T] গুন্না |
-| হরকত (count) | হারাকাত, হারকাত | [D] হরকত; [W] "২ হারকাত বা ১ আলিফ" |
+| হরকত (count only; the signs are always named যবর, যের, পেশ) | হারাকাত, হারকাত | [D] হরকত; [W] "২ হারকাত বা ১ আলিফ" |
 | যবর, যের, পেশ | ফাতাহ, কাসরাহ, যম্মাহ | [F102] |
 | সাকিন, জযম | যযম, সুকুন | [N] "জযমযুক্ত নুনকে নুন সাকিন বলা হয়" |
 | তাশদীদ | শাদ্দাহ | [F96], [D] |
@@ -54,8 +60,8 @@ The pages keep the counts of their Arabic sources and tell the reader about the 
 | ইখফা | | [N] "নাসিকা সংযোগে গোপন করে" |
 | মীম সাকিন; শাফাবী | শাফাভী | [F81] |
 | কলকলা | ক্বলক্বলা | [S] "কলকলা অর্থ প্রতিধ্বনি"; [F75] |
-| পোর (মোটা), বারিক (চিকন) | পুর; পাতলা; তাফখীম, তারকীক | [S] "পোর বা মোটা", "বারিক বা পাতলা/চিকন"; [F97] |
-| মাদ্দ; তবায়ী, বদল, লীন, আরেজী, মুনফাসিল, মুত্তাসিল, লাযিম | মদ, মাদ; আসলী | [D] "মাদ্দ মোট ১০ প্রকার" |
+| পোর (মোটা), বারিক (চিকন) | পুর; পাতলা; তাফখীম, তারকীক | [S] "পোর বা মোটা", "বারিক বা পাতলা/চিকন"; [F97]; [Q] পুর, "বারিক (পাতলা)" |
+| মাদ্দ; তবায়ী, বদল, লীন, আরেজী, মুনফাসিল, মুত্তাসিল, লাযিম | মদ্দ [Q32], মদ [F], মাদ; আসলী | [D] "মাদ্দ মোট ১০ প্রকার" |
 | মাখরাজ | | [K] "১৭টি স্থান" |
 | সিফাত: হামস, জাহর, শিদ্দত, রুখাওয়াত, ইস্তি'লা, ইস্তিফাল, ইতবাক, ইনফিতাহ, সফীর, তাকরীর, তাফাশশী, ইস্তিতালাত | | [F68-82] |
 | নাকের বাঁশি | নাসিকামূল, খাইশূম | [D] "নাকের বাঁশী হইতে গুন্নাহ উচ্চারিত হয়"; [K] নাসিকামূল |
@@ -72,11 +78,14 @@ The pages keep the counts of their Arabic sources and tell the reader about the 
 
 ## Choices
 
-- **হরকত** is the count, because the bars show counts. **আলিফ** is given beside it where a length matters.
+- **হরকত** is the count, because the bars show counts, and nothing else. Primers also use the word for the vowel signs, so the pages name those signs instead: যবর, যের বা পেশ. **আলিফ** is given beside it where a length matters.
 - **যবর, যের, পেশ** throughout, as in the primers.
 - **পোর** and **বারিক** are the words used in class; মোটা and চিকন explain them. **তাফখীম** and **তারকীক** are named once.
 - **হরফ** for an Arabic letter, **বর্ণ** for a Bengali one.
 - No Latin reading line. Bengali readers read the Arabic with যবর, যের and পেশ.
 - আপনি throughout.
-- Stop signs in the table are those of the Madinah mushaf, as on the English page. The text adds the signs of the mushafs printed in Bangladesh and India.
+- Stop signs in the table are those of the Madinah mushaf, as on the English page. The text adds the signs of the South Asian mushafs ([F131-132], [A]).
+- The pages are read in two countries, so they never say আমাদের দেশ. A local habit is given with its book, class or country.
+- **কারী হামযা** for the reader, **হামযা** for the letter.
+- **সাকতা** is a pause without a breath, never plain থামা, which is waqf.
 - Developer pages: অ্যানোটেশন, স্প্যান, রেঞ্জ, কোডপয়েন্ট, টোকেনাইজার, ডেটাসেট, প্যারামিটার, ডিপেনডেন্সি, as Bengali programmers say them. **অমিলের তালিকা** is the residue, **ধরে নেওয়া বিষয়** the assumptions, **যাচাই** verification.
