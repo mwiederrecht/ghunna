@@ -27,7 +27,7 @@ export function naqlBadal(verse: TokenizedVerse, opts: AnnotateOptions, choices:
     const preceding = tanwinSkeleton(before), target = tanwinSkeleton(after);
     const finalTanwin = !!end.tanwin || (end.base === ALEF && !!before.letters.at(-2)?.tanwin);
     const longAlif = alif.base === DAGGER_ALIF && (end.vowel === "fatha" || finalTanwin);
-    const longWaw = alif.base === WAW && !alif.vowel && end.vowel === "damma" && /^(?:اوت|اوحي|اول)/u.test(target);
+    const longWaw = alif.base === WAW && !alif.vowel && end.vowel === "damma" && /^(?:اوت|اوحي)/u.test(target);
     if (!longAlif && !longWaw) continue;
     const particle = /^(?:(?:و|ف)?ل?|ا?ف)?(?:من|عن|بل|قل|قد|هل|اذ|ان|او|ام|لم)$/u.test(preceding);
     const feminine = /^(?:و|ف)?(?:قالت|كانت)$/u.test(preceding);

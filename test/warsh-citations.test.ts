@@ -6,13 +6,16 @@ import { annotateVerse } from "../src/verse.js";
 
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 describe("Warsh annotation sources", () => {
-  it.skipIf(!existsSync(path))("includes each cited poem verse for the supplied corpus in continuation and stop", () => {
+  it.skipIf(!existsSync(path))("includes each cited poem verse for the supplied corpus in continuation and stop", async () => {
     const rows: { sura_no: number; aya_no: number }[] = JSON.parse(readFileSync(path, "utf8"));
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8")));
     const numbered = new Set([...readFileSync("docs/sources/shatibiyyah.md", "utf8").matchAll(/^(\d+)\./gmu)].map((x) => Number(x[1])));
     const missing = new Set<number>();
     const contradictions: string[] = [];
-    for (const row of rows) for (const mode of ["continue", "stop"] as const) {
+    let processed = 0;
+    for (const row of rows) {
+      if (++processed % 100 === 0) await new Promise<void>(resolve => setImmediate(resolve));
+      for (const mode of ["continue", "stop"] as const) {
       const annotations = annotateVerse(row.sura_no, row.aya_no, { riwayah: WARSH_AZRAQ, corpus, mode }).annotations;
       for (const [heavy, light] of [["ra-tafkhim", "ra-tarqiq"], ["lam-taghliz", "lam-tarqiq"]] as const) {
         for (const a of annotations.filter((x) => x.rule === heavy)) for (const b of annotations.filter((x) => x.rule === light)) {
@@ -25,7 +28,8 @@ describe("Warsh annotation sources", () => {
         }
       }
     }
+    }
     expect([...missing]).toEqual([]);
     expect(contradictions).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 });

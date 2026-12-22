@@ -13,6 +13,16 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const l = word.letters;
     const skeleton = l.filter((x) => ![SMALL_WAW, SMALL_YEH].includes(x.base)).map((x) => String.fromCodePoint(x.base)).join("");
     const initial = l[0], secondLetter = l[1], thirdLetter = l[2];
+    if (/^ء(?:الد|امنتم)$/u.test(skeleton) && initial?.base === HAMZA && initial.vowel === "fatha" &&
+        secondLetter?.base === ALEF && thirdLetter?.vowel === "kasra") {
+      const selected = opts.riwayah?.doubleHamzaFath ?? "ibdal";
+      const name = { arabic: "الهمزتان في كلمة", transliteration: "hamzatān fī kalimah", english: "two hamzahs in one word" };
+      out.push({ rule: "hamzatayn-kalima", name, range: [secondLetter.start, secondLetter.end],
+        trigger: { letters: chars.slice(secondLetter.start, secondLetter.end).join(""), description: name.english },
+        derivation: "the second open hamzah before a moving consonant permits substitution with a two-count alif or tashīl",
+        citation: { text: "shatibiyyah", lines: [183, 184] }, waqfDependent: false, confidence: "certain",
+        ...(selected === "ibdal" ? { counts: 2 } : {}), wajh: { selected, options: ["ibdal", "tashil"] } });
+    }
     const next = verse.words[word.index + 1];
     const idha = initial && (initial.base === ALEF_HAMZA_ABOVE || (initial.base === ALEF && !!next && tanwinSkeleton(next) === "متنا")) && initial.vowel === "fatha" &&
       secondLetter?.base === THAL && secondLetter.vowel === "fatha" && thirdLetter?.base === ALEF && l.length === 3;

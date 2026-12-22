@@ -188,7 +188,8 @@ const flaggedStopSection = `\n## Flagged stop-dependent annotations at verse end
     for (let i = 0; i < refs.length; i += 25) lines.push(refs.slice(i, i + 25).join(", "));
     return `### ${rule} (${refs.length})\n\n${lines.join("\n\n")}\n`;
   }).join("\n");
-  return intro + body + "\n" + alternativeSection + joinedIqlabSection + unmarkedNaqlSection + unmarkedSection + crossLazimSection + unmarkedInclinationSection + haSaktSection + comparisonSection + runFourDecisions + flaggedSection + flaggedStopSection;
+  const ledgerSection = "\n## Letter-level diagnostic (run 5)\n\nThe provisional two-mode ledger and every candidate verse and offset are in [reports/warsh-letter-ledger.md](reports/warsh-letter-ledger.md). It uses the same tokenizer as the engine, over-approximates some categories, does not classify every letter phonologically, and is not an independent Ḥafṣ alignment. Its nonzero candidate lists are unresolved; they are not certified errors or evidence of correctness.\n";
+  return intro + ledgerSection + body + "\n" + alternativeSection + joinedIqlabSection + unmarkedNaqlSection + unmarkedSection + crossLazimSection + unmarkedInclinationSection + haSaktSection + comparisonSection + runFourDecisions + flaggedSection + flaggedStopSection;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

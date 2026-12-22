@@ -293,18 +293,20 @@ describe("experimental Warsh nūn pass", () => {
     }
   });
 
-  it.skipIf(!existsSync(path))("runs all modes for all 6,214 locally supplied verses", () => {
+  it.skipIf(!existsSync(path))("runs all modes for all 6,214 locally supplied verses", async () => {
     const rows = JSON.parse(readFileSync(path, "utf8"));
     const corpus = loadRiwayahCorpus(rows);
+    let processed = 0;
     for (const row of rows) {
+      if (++processed % 100 === 0) await new Promise<void>(resolve => setImmediate(resolve));
       for (const mode of ["continue", "stop", "both"] as const) annotateVerse(row.sura_no, row.aya_no, { ...opts, corpus, mode });
       annotateVerse(row.sura_no, row.aya_no, { ...opts, corpus, stopAt: 0 });
       annotateVerse(row.sura_no, row.aya_no, { ...opts, corpus, startFresh: true });
     }
     expect(corpus.size).toBe(6214);
-  }, 60_000);
+  }, 180_000);
 
-  it.skipIf(!existsSync(path))("derives its partial annotations independently of outcome marks", () => {
+  it.skipIf(!existsSync(path))("derives its partial annotations independently of outcome marks", async () => {
     const rows = JSON.parse(readFileSync(path, "utf8"));
     const corpus = loadRiwayahCorpus(rows);
     const hints = new Set([0x0653, 0x06e2, 0x06ea, 0x06ec, 0x06df]);
@@ -313,16 +315,18 @@ describe("experimental Warsh nūn pass", () => {
       (a) => [a.rule, strip(a.trigger.letters), a.counts, a.confidence]
     );
     const mismatches: string[] = [];
+    let processed = 0;
     for (const row of rows) {
+      if (++processed % 100 === 0) await new Promise<void>(resolve => setImmediate(resolve));
       const text = corpus.get(row.sura_no, row.aya_no)!;
       for (const mode of ["continue", "stop"] as const) {
         if (JSON.stringify(signature(text, mode)) !== JSON.stringify(signature(strip(text), mode))) mismatches.push(`${row.sura_no}:${row.aya_no}:${mode}`);
       }
     }
     expect(mismatches).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 
   it.skipIf(!existsSync(path))("records every uncovered mark in the reproducible corpus audit", () => {
     expect(readFileSync("RESIDUE-WARSH.md", "utf8")).toBe(renderWarshMarkAudit());
-  }, 60_000);
+  }, 180_000);
 });

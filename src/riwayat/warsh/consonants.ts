@@ -4,7 +4,7 @@ import type { AnnotateOptions } from "../../engine.js";
 import { isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
-const FEMININE_VERBS = new Set(["انبتت", "نضجت", "حصرت", "حرمت", "حملت", "اقلت", "مضت", "رحبت", "انزلت", "بعدت", "جاات", "خلت", "خبت", "كانت", "وجبت", "هدمت", "كذبت", "نزلت", "ودت", "قالت", "همت"]);
+const FEMININE_VERBS = new Set(["انبتت", "نضجت", "حصرت", "حرمت", "حملت", "اقلت", "مضت", "رحبت", "انزلت", "بعدت", "جاات", "خلت", "خبت", "كانت", "وجبت", "هدمت", "كذبت", "نزلت", "ودت", "قالت", "همت", "اثقلت", "اجيبت", "فامنت", "فاامنت", "وكفرت", "امنت", "كفرت"]);
 const JUSSIVE_BA_FA = new Set(["يغلب|فسوف", "تعجب|فعجب", "اذهب|فمن", "فاذهب|فان", "يتب|فاولاك"]);
 
 /** Selected particle and feminine-tāʾ rules from Shāṭibiyyah 259–276. */
@@ -16,13 +16,19 @@ export function riwayahConsonants(verse: TokenizedVerse, opts: AnnotateOptions):
     for (let i = 0; i + 1 < word.letters.length; i++) {
       const source = word.letters[i]!, ta = word.letters[i + 1]!;
       if (!isSakin(source) || ta.base !== TEH) continue;
-      if (source.base === DAL) {
+      if (source.base === TAH) {
+        const name = { arabic: "إدغام الطاء في التاء", transliteration: "idghām al-ṭāʾ fī al-tāʾ", english: "partial merging of ṭāʾ into tāʾ" };
+        out.push({ rule: "idgham-riwayah", idghamFamily: "mutajanisayn", name, range: [source.start, ta.end],
+          trigger: { letters: chars.slice(source.start, ta.end).join(""), description: name.english },
+          derivation: "sākin ṭāʾ merges into following tāʾ while its iṭbāq remains audible",
+          citation: { text: "shatibiyyah", lines: [274, 275] }, waqfDependent: false, confidence: "certain" });
+      } else if (source.base === DAL) {
         const name = { arabic: "إدغام المتجانسين", transliteration: "idghām mutajānisayn", english: "merging homorganic consonants" };
         out.push({ rule: "idgham-riwayah", idghamFamily: "mutajanisayn", name, range: [source.start, ta.end],
           trigger: { letters: chars.slice(source.start, ta.end).join(""), description: name.english },
           derivation: "a sākin dāl merges into a following tāʾ in the same word",
           citation: { text: "shatibiyyah", lines: [274, 275] }, waqfDependent: false, confidence: "certain" });
-      } else if (source.base === THAL && /(?:اتخذت|اخذت)/u.test(skeleton)) {
+      } else if (source.base === THAL && /(?:اتخذت|تخذت|اخذت)/u.test(skeleton)) {
         const name = { arabic: "إدغام الذال في التاء", transliteration: "idghām al-dhāl fī al-tāʾ", english: "merging dhāl into tāʾ" };
         out.push({ rule: "idgham-riwayah", name, range: [source.start, ta.end],
           trigger: { letters: chars.slice(source.start, ta.end).join(""), description: name.english },

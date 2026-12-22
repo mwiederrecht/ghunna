@@ -11,9 +11,11 @@ import { availableBadal, availableLin, TAHRIRAT_SOURCE, warshChoices } from "./t
 import { fixedHamzaBadal } from "./badal.js";
 import { dhawatAlYa } from "./dhawat.js";
 import { headAyahTaqlil } from "./head-ayah.js";
+import { restoredInclination } from "./stop-inclination.js";
 import { optionalLamRules } from "./lam-options.js";
 import { azraqRa } from "./ra.js";
 import { naturalMadd } from "./tabii.js";
+import { orthographicSilence } from "./orthographic-silence.js";
 import { aridMadd } from "./arid.js";
 import { mimRules } from "./mim.js";
 import { jalalahLam } from "./jalalah.js";
@@ -53,6 +55,7 @@ import { kitabiyahJunction } from "./ha-sakt.js";
 import { stopLinMadd } from "./stop-lin.js";
 import { ridaNaql } from "./rida.js";
 import { fathaIbdal } from "./fatha-ibdal.js";
+import { medialIbdal } from "./medial-ibdal.js";
 import { dammaIbdal } from "./damma-ibdal.js";
 import { TANWIN_IQLAB_FORMS } from "./tanwin-iqlab-lexicon.js";
 import { hasExplicitArticle, tanwinSkeleton } from "../common/tanwin-key.js";
@@ -109,14 +112,15 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...fawatihConsonants(verse, opts));
   out.push(...dhawatAlYa(verse, opts, choices));
   out.push(...headAyahTaqlil(verse, opts));
+  out.push(...restoredInclination(verse, opts, choices));
   out.push(...raAlifTaqlil(verse, opts));
-  out.push(...azraqRa(verse, opts, out));
   out.push(...optionalLamRules(verse, opts));
   out.push(...mimRules(verse, opts, out));
   out.push(...jalalahLam(verse, opts));
   out.push(...specialMadd(verse));
   out.push(...openHamzaIbdal(verse));
   out.push(...fathaIbdal(verse));
+  out.push(...medialIbdal(verse));
   out.push(...specialHamza(verse, opts, choices));
   out.push(...crossHamza(verse, opts));
   out.push(...crossVerseIqlab(verse, opts));
@@ -167,12 +171,12 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   for (const word of verse.words) for (let i = 0; i + 2 < word.letters.length; i++) {
     const alif = word.letters[i]!, lam = word.letters[i + 1]!, next = word.letters[i + 2]!;
     if (alif.base !== ALEF || lam.base !== LAM || lam.vowel || lam.shadda ||
-        !word.letters.slice(0, i).every((l) => [WAW, FEH, BEH, KAF, LAM].includes(l.base))) continue;
+        !word.letters.slice(0, i).every((l, j) => [WAW, FEH, BEH, KAF, LAM].includes(l.base) || (j === 0 && l.base === ALEF_HAMZA_ABOVE && l.vowel === "fatha"))) continue;
     const lexical = word.letters.slice(i).filter((l) => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)).map((l) => String.fromCodePoint(l.base)).join("");
     // These source-identified qaṭʿ-hamzah words are verbs or the plural
     // alwān, not the definite article, although their written alif-lām
     // resembles an article after naql.
-    const nonArticle = /^(?:الق|القى|القي|الوان|الون)(?:ه|هم|ها|هما|هن|كم|ك|نا)?$/u.test(lexical);
+    const nonArticle = /^(?:الق|القى|القي|القوا|الحقنا|الف|الفافا|الهىكم|الوان|الون)(?:ه|هم|ها|هما|هن|كم|ك|نا)?$/u.test(lexical);
     if (nonArticle) continue;
     const relative = ["الذي", "الذين", "التي", "الي"].includes(lexical);
     // The encoding writes the doubled article/root lām of al-layl once;
@@ -206,7 +210,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   // preposition li-, leaving two lām letters (li-l-...).
   for (const word of verse.words) for (let i = 0; i + 2 < word.letters.length; i++) {
     const prefix = word.letters[i]!, lam = word.letters[i + 1]!, next = word.letters[i + 2]!;
-    if (prefix.base !== LAM || prefix.vowel !== "kasra" || lam.base !== LAM || lam.vowel || lam.shadda ||
+    if (prefix.base !== LAM || !["kasra", "fatha"].includes(prefix.vowel ?? "") || lam.base !== LAM || lam.vowel || lam.shadda ||
         !word.letters.slice(0, i).every((l) => [WAW, FEH].includes(l.base))) continue;
     const jalalah = next.base === LAM && next.shadda && word.letters[i + 3]?.base === HEH;
     if (jalalah) continue;
@@ -215,7 +219,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const rule = sun ? "lam-shamsiyyah" : "lam-qamariyyah", meta = RULE_META[rule];
     out.push({ rule, name: meta.name, range: [lam.start, sun ? next.end : lam.end],
       trigger: { letters: sounding(lam.start, lam.end), description: meta.name.english },
-      derivation: sun ? "the article lām after li- merges into the following sun letter" : "the article lām after li- is clear before the following moon letter",
+      derivation: sun ? "the article lām after li- or la- merges into the following sun letter" : "the article lām after li- or la- is clear before the following moon letter",
       citation: { text: "shatibiyyah", lines: [226] }, otherCitations: [{ text: "tuhfah", lines: sun ? [24, 26, 27, 28] : [24, 25, 28] }],
       waqfDependent: false, confidence: "certain" });
   }
@@ -223,12 +227,16 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const first = word.letters[0], second = word.letters[1];
     if (tanwinSkeleton(word) === "اتخذتم" && word.index > 0 && tanwinSkeleton(verse.words[word.index - 1]!) === "قل") continue;
     const extraWasl = additionalWaslForm(word, verse.words[word.index - 1], verse.words[word.index + 1]);
+    const qatKey = tanwinSkeleton(word);
+    if (first?.vowel === "fatha" && /^(?:اجعل|اتل|القوا|الحقنا|الف|الفافا|الهىكم)$/u.test(qatKey) ||
+        first?.vowel === "damma" && /^اوتيت/u.test(qatKey)) continue;
     if (first?.base !== ALEF || !first.vowel || !second || !(isSakin(second) || second.shadda) ||
         !(WASL_PLURAL_FORMS.has(tanwinSkeleton(word)) || WASL_VOCALIZED_FORMS.has(waslFormKey(word)) || WASL_FINAL_VOWEL_FORMS.has(waslFormKey(word, true)) || WASL_SKELETON_FORMS.has(tanwinSkeleton(word)) || WASL_SHAPE_FORMS.has(waslShapeKey(word)) || extraWasl !== null)) continue;
     const fresh = (word.index === 0 && opts.startFresh) || opts.stopAt === word.index - 1;
     const bases = tanwinSkeleton(word);
     const nominal = /^(?:ابن|ابنه|امر|اثن|اسم)/u.test(bases);
     const vowel = !nominal && word.letters[2]?.vowel === "damma" ? "ḍammah" : "kasrah";
+    if (out.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) continue;
     const meta = RULE_META["hamzat-wasl"];
     out.push({ rule: "hamzat-wasl", name: meta.name, range: [first.start, first.end],
       trigger: { letters: sounding(first.start, first.end), description: meta.name.english },
@@ -884,8 +892,16 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const prev = word.letters[i - 1]!;
     const lin = word.letters[i]!;
     const hamza = word.letters[i + 1]!;
-    if (prev.vowel !== "fatha" || (lin.base !== YEH && lin.base !== WAW) || !lin.sukun ||
+    const seatBeforeLin = prev.base === ALEF && prev.sukun && word.letters[i - 2]?.vowel === "fatha";
+    if (!(prev.vowel === "fatha" || seatBeforeLin) || (lin.base !== YEH && lin.base !== WAW) || !lin.sukun ||
         !HAMZA_FAMILY.has(hamza.base)) continue;
+    if (seatBeforeLin) {
+      const silent = RULE_META.silent;
+      out.push({ rule: "silent", name: silent.name, range: [prev.start, prev.end],
+        trigger: { letters: chars.slice(prev.start, prev.end).join(""), description: silent.name.english },
+        derivation: "the written alif before this līn yāʾ is an orthographic seat, not a pronounced long vowel",
+        citation: { text: "shatibiyyah", lines: [179, 180] }, waqfDependent: false, confidence: "flagged" });
+    }
     const skeleton = word.letters.filter((l) => l.base !== DAGGER_ALIF && l.base !== SMALL_WAW && l.base !== SMALL_YEH)
       .map((l) => String.fromCodePoint(HAMZA_FAMILY.has(l.base) ? HAMZA : l.base)).join("");
     if (/موءل|الموءدة|سوءت/u.test(skeleton)) continue;
@@ -917,7 +933,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const bothFinal = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     const audibleRawm = stopVowel === "rawm" && originalStopVowel(word, haApproach) !== null;
-    if (!next && (stopped || bothFinal) && letter.tanwin !== "fath" && !audibleRawm) {
+    const deletedZaidah = next?.base === SMALL_YEH && i + 1 === word.letters.length - 1 &&
+      out.some(a => a.rule === "ya-zaidah" && a.range[0] === next.start && a.wajh?.selected === "hadhf");
+    if ((!next || deletedZaidah) && (stopped || bothFinal) && letter.tanwin !== "fath" && !audibleRawm) {
       const meta = RULE_META["qalqalah-kubra"];
       out.push({ rule: "qalqalah-kubra", name: meta.name, range: [letter.start, letter.end],
         trigger: { letters: trigger, description: meta.name.english },
@@ -960,10 +978,20 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     }
   }
   out.push(...raaa(verse, opts, choices, out));
+  out.push(...azraqRa(verse, opts, out));
   out.push(...aridMadd(verse, opts, out));
   out.push(...stopLinMadd(verse, opts));
   out.push(...iwadMadd(verse, opts));
+  out.push(...orthographicSilence(verse, opts));
   out.push(...naturalMadd(verse, opts, out));
+  // The sourced isri imperative has a connecting, not transferred, hamzah.
+  for (const word of verse.words) if (tanwinSkeleton(word) === "اسر" && word.letters[0]?.vowel === "kasra") {
+    const first = word.letters[0]!;
+    for (let i = out.length - 1; i >= 0; i--) {
+      const a = out[i]!;
+      if ((a.rule === "naql" || a.rule === "silent") && a.range[0] <= first.start && first.start < a.range[1]) out.splice(i, 1);
+    }
+  }
   out.sort((a, b) => a.range[0] - b.range[0]);
   return out;
 }

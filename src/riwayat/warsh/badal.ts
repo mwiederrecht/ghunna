@@ -70,6 +70,9 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
           ...(!restricted ? { tahrirat: TAHRIRAT_SOURCE } : {}) });
       }
     }
+    // Two interrogative hamzahs followed by a moving letter: the substituted
+    // alif has natural length, not the optional lengths of badal (c119).
+    if (/^ء(?:الد|امنتم)$/u.test(skeleton)) continue;
     if (/سوءت/u.test(skeleton)) continue; // its own restricted combined rule
     // In these lexical forms the long ā is written on the hamzah carrier
     // itself, rather than as a separately tokenized alif. Identify the forms

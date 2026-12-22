@@ -2,7 +2,9 @@ import type { Annotation } from "../../annotation.js";
 import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, ISTILA_LETTERS, KHAH, LAM, REH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
-import { isSakin, type Letter, type TokenizedVerse } from "../../tokenizer.js";
+import { isSakin, tokenize, type Letter, type TokenizedVerse } from "../../tokenizer.js";
+import { TANWIN_IQLAB_FORMS } from "./tanwin-iqlab-lexicon.js";
+import { hasExplicitArticle, tanwinSkeleton } from "../common/tanwin-key.js";
 import { originalStopVowel } from "./stop-vowel.js";
 import { openingWords } from "./fawatih.js";
 
@@ -21,15 +23,23 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
   const chars = [...verse.text];
   const result: Annotation[] = [];
   const openingIndexes = new Set(openingWords(verse, opts).map((word) => word.index));
+  const inferredFathSeats = new Set<number>();
+  for (const word of verse.words) {
+    const seat = word.letters.at(-1);
+    const next = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
+    if (seat?.base === ALEF && seat.vowel === "fatha" && next?.letters[0]?.base === BEH && !hasExplicitArticle(word) &&
+        TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`)) inferredFathSeats.add(seat.start);
+  }
   const fathOrDamm = (l: Letter, after: Letter | undefined) => l.vowel === "fatha" || l.vowel === "damma" ||
-    l.tanwin === "fath" || l.tanwin === "damm" || (after?.base === ALEF && after.tanwin === "fath");
+    l.tanwin === "fath" || l.tanwin === "damm" || (after && [ALEF, ALEF_MAKSURA].includes(after.base) && (after.tanwin === "fath" ||
+      after.vowel === "fatha" && (inferredFathSeats.has(after.start) || priorAnnotations.some(a => a.rule === "iqlab" && a.range[0] === after.start))));
   for (const word of verse.words) {
     if (openingIndexes.has(word.index)) continue;
     const letters = word.letters;
     const skeleton = letters.filter((l) => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)).map((l) => String.fromCodePoint(l.base)).join("");
     for (const ra of letters) {
       if (ra.base !== REH) continue;
-      const inclination = priorAnnotations.find((a) => a.range[0] === ra.start && a.range[1] > ra.end && (a.rule === "taqlil" || a.rule === "fath-ra"));
+      const inclination = priorAnnotations.find((a) => (a.range[0] === ra.start && a.range[1] >= ra.end || a.range[0] === ra.end && letters[letters.indexOf(ra) + 1]?.base === ALEF) && (a.rule === "taqlil" || a.rule === "fath-ra"));
       if (!inclination) continue;
       const light = inclination.rule === "taqlil", rule = light ? "ra-tarqiq" : "ra-tafkhim", meta = RULE_META[rule];
       result.push({ rule, name: meta.name, range: [ra.start, ra.end],
@@ -70,7 +80,9 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       if (ra.base !== REH || !fathOrDamm(ra, next)) continue;
       const ya = prev.base === YEH && isSakin(prev);
       const kasra = prev.vowel === "kasra";
-      const through = !!before && before.vowel === "kasra" && isSakin(prev) && ![ALEF, YEH, WAW, DAGGER_ALIF].includes(prev.base);
+      const transferredKasra = !!before && before.base === ALEF && !!letters[i - 3] && letters[i - 3]!.base === LAM && letters[i - 3]!.vowel === "kasra" &&
+        priorAnnotations.some(a => a.rule === "naql" && a.range[0] === letters[i - 3]!.start && a.range[1] >= before.end);
+      const through = !!before && (before.vowel === "kasra" || transferredKasra) && isSakin(prev) && ![ALEF, YEH, WAW, DAGGER_ALIF].includes(prev.base);
       if (!ya && !kasra && !through) continue;
       // The initial article alif's printed vowel is a connecting vowel, not
       // a lexical kasrah governing the open or ḍamm rāʾ of al-raḥīm etc.
@@ -79,8 +91,8 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       if (kasra && [BEH, LAM].includes(prev.base) && !ra.shadda &&
           letters.slice(0, i - 1).every((l) => [WAW, FEH].includes(l.base))) continue;
       // The initial connecting hamzah of imraʾ is not an original kasrah.
-      if (through && before && [ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW].includes(before.base) &&
-          /(?:^|[وف])ا(?:مرأ|مرأة|مرؤ)/u.test(skeleton)) continue;
+      if (through && before && i === 2 && before.base === ALEF &&
+          priorAnnotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === before.start)) continue;
       const emphaticAfter = !!next && (ISTILA_LETTERS.has(next.base) ||
         ([ALEF, DAGGER_ALIF].includes(next.base) && !!letters[i + 2] && ISTILA_LETTERS.has(letters[i + 2]!.base)));
       const emphaticBetween = through && ISTILA_LETTERS.has(prev.base) && prev.base !== KHAH;
@@ -107,7 +119,7 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
         trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
         derivation: reason, citation: { text: "shatibiyyah", lines: emphaticAfter ? [350, 351] :
           optional ? [hayran ? 347 : 346] : emphaticBetween ? [343, 344] : foreign || repeated ? [345] : [343] },
-        waqfDependent: misr, confidence: optional ? "flagged" : "certain",
+        waqfDependent: misr, confidence: optional || inferredFathSeats.has(next?.start ?? -1) ? "flagged" : "certain",
         ...(optional ? { wajh: { selected, options: ["tafkhim", "tarqiq"] } } : {}) };
       if (!stopped) result.push({ ...annotation, ...(both ? { appliesIn: "wasl" as const } : {}) });
       if (stopped || both) {
@@ -132,7 +144,9 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       const isSakinRa = !ra.vowel && !ra.tanwin && !ra.shadda && !!prev &&
         !(next?.base === ALEF_MAKSURA || next?.base === DAGGER_ALIF || (next?.base === YEH && letters[i + 2]?.base === DAGGER_ALIF));
       if (!voiced && !isSakinRa) continue;
-      const kasra = isSakinRa && prev?.vowel === "kasra" && !(i === 1 && prev.base === ALEF);
+      const movedKasra = isSakinRa && prev?.base === ALEF && letters[i - 2]?.base === LAM && letters[i - 2]?.vowel === "kasra" &&
+        priorAnnotations.some(a => a.rule === "naql" && a.range[0] === letters[i - 2]!.start && a.range[1] >= prev.end);
+      const kasra = isSakinRa && ((prev?.vowel === "kasra" && !(i === 1 && prev.base === ALEF)) || movedKasra);
       const blocker = kasra && !!next && ISTILA_LETTERS.has(next.base);
       const firq = blocker && next?.base === 0x0642 && (next.vowel === "kasra" || next.tanwin === "kasr");
       const selected = voiced ? "tafkhim" : firq ? firqChoice : kasra && !blocker ? "tarqiq" : "tafkhim";
@@ -142,7 +156,7 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
         derivation: firq ? "firq permits either rāʾ weight" : voiced ? "this open or ḍamm rāʾ has no applicable al-Azraq lightening cause" :
           kasra && !blocker ? "sākin rāʾ after an original kasrah is light" : "this sākin rāʾ is heavy under the shared rāʾ rules",
         citation: { text: "shatibiyyah", lines: firq ? [349, 350, 351] : kasra ? [349, 350] : [349, 352, 353] },
-        waqfDependent: false, confidence: firq ? "flagged" : "certain",
+        waqfDependent: false, confidence: firq || inferredFathSeats.has(next?.start ?? -1) ? "flagged" : "certain",
         ...(firq ? { wajh: { selected, options: ["tarqiq", "tafkhim"] } } : {}) });
     }
   }
