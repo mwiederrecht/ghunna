@@ -45,7 +45,7 @@
   "basmalah": "两章之间的太斯米",
   "qiraat": "十种读法",
   "prophet": "先知 ﷺ 怎样诵读？",
-  "ahruf": "七种字法（Ahruf）",
+  "ahruf": "七种 Ahruf",
   "hafs-warsh": "哈夫斯和瓦尔什",
   "qiraat-tajweed": "泰吉威德有哪些不同",
   "scripts": "为什么有些经本看起来不一样",
@@ -174,15 +174,15 @@
    "不要打颤：舌头稳稳地碰一下。"
   ],
   "bayan-dad-zha": [
-   "达德挨着扎",
+   "dad 挨着 zha",
    "两个相近的字母相遇：每一个都读清楚。"
   ],
   "rawm": [
-   "饶目（Rawm，停读时可选）",
+   "Rawm（停读时可选）",
    "停下来时，可以让最后的元音留下一点痕迹。"
   ],
   "ishmam": [
-   "伊什玛目（Ishmam，停读时可选）",
+   "Ishmam（停读时可选）",
    "停在带 u 的字母上时，可以不出声地把嘴唇拢圆。"
   ],
   "waqf-ta-maftuha": [
@@ -231,7 +231,7 @@
   ],
   "madd-lin": [
    "软长音（Leen）",
-   "停在软音的瓦吾或雅吾后面：两拍、四拍或六拍。"
+   "最后一个字母前面是软音的挖吾或雅吾，停在这里：两拍、四拍或六拍。"
   ],
   "madd-lazim-kalimi-muthaqqal": [
    "必定长音（Lazim）",
@@ -278,9 +278,9 @@
   "duri": "胡萨里（杜里传述）"
  },
  "name": "简体中文",
- "checked": false,
+ "checked": true,
  "count": {
-  "other": "{n}拍"
+  "other": "{n} 拍"
  },
  "ui": {
   "play": "播放",
@@ -330,6 +330,7 @@
   "ZHOQGH": "<a href=\"https://onlinequran.me/zh/tajweed-rules/ghunnah\" rel=\"noopener\">Online Quran Me 中文版，泰吉威德规则，Ghunnah 的等级</a>",
   "ZHTAFKHIM": "<a href=\"https://onlinequran.me/zh/tajweed-rules/tafkhim-tarqiq\" rel=\"noopener\">Online Quran Me 中文版，厚音字母和薄音字母</a>",
   "ZHNABIWAY": "<a href=\"http://nabiway.com/forum.php?mod=viewthread&amp;tid=430\" rel=\"noopener\">《古兰经读法规则》，nabiway.com</a>",
-  "ZHYINXI": "<a href=\"https://en.wikipedia.org/wiki/Standard_Chinese_phonology\" rel=\"noopener\">维基百科（英文），普通话音系</a>"
+  "ZHYINXI": "<a href=\"https://zh.wikipedia.org/zh-cn/%E6%99%AE%E9%80%9A%E8%AF%9D%E9%9F%B3%E7%B3%BB\" rel=\"noopener\">维基百科，普通话音系</a>",
+  "ZHHADITH": "<a href=\"https://hadeethenc.com/zh/browse/category/18\" rel=\"noopener\">圣训翻译百科全书，“七个字母”一类</a>"
  }
 }
