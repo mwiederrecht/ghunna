@@ -3,7 +3,7 @@
   "1": "Giriş",
   "9": "Harflerin mahreçleri",
   "20": "Harflerin sıfatları",
-  "27": "Tecvidin kendisi",
+  "27": "Tecvid",
   "34": "Dikkat edilecek bazı şeyler",
   "41": "Ra harfi",
   "44": "Lam harfi ve başka hükümler",
@@ -316,7 +316,7 @@
   },
   "75": {
    "tr": "Bunlar anlamı tamamlanan yerlerdedir. Sonrasıyla bir bağ yoksa veya bağ yalnız anlamdaysa sonrasından başlayın.",
-   "ex": "Bu beyit size iki duruş verir. Hiç bağ yoksa duruş tamdır. Yalnız konu sürüyorsa yeterlidir. İkisinden sonra da durun, nefes alın ve sonraki kelimeden devam edin."
+   "ex": "Bu beyit size iki duruş verir. Hiç bağ yoksa duruş tamdır. Yalnız konu sürüyorsa yeterlidir. İkisinde de durun, nefes alın ve sonraki kelimeden devam edin."
   },
   "76": {
    "tr": "Bunlar tâm ve sonra kâfîdir. Bağ sözün yapısındaysa oradan başlamayın, yalnız ayet sonlarında buna izin vardır. Bu da hasendir.",
@@ -443,7 +443,7 @@
    "ex": "Şair bütün şiire, okuyan sizlere bir armağan der."
   },
   "107": {
-   "tr": "Beyitleri sayıca kaf ve ze’dir. Tecvidi güzel yapan doğru yolu kazanır.",
+   "tr": "Beyitleri sayıca kaf ve ze’dir. Tecvidi iyi öğrenen doğru yolu bulur.",
    "ex": "Bu beyit İbnü’l-Cezerî’nin değildir. Sonraki âlimler beyitleri saymak için eklemiştir. Eski usulde (ebced) harfler sayı yerine geçer: <x-a>ق</x-a> 100, <x-a>ز</x-a> ise 7 eder, yani şiir 107 beyittir. Eklenen iki beyit bu sayının içinde değildir."
   },
   "108": {

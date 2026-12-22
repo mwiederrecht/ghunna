@@ -388,7 +388,7 @@
  },
  "name": "Türkçe",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "sources": {
   "TRELIF": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 9 ders kitabı, s. 58</a>",
   "TRHAREKE": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Millî Eğitim Bakanlığı, Kur’an-ı Kerim 9 ders kitabı, s. 50</a>",
