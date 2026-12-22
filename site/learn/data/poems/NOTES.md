@@ -1,7 +1,9 @@
-# The two tajweed poems: where the text comes from
+# The poems: where the text comes from
 
 `tuhfah.json` is Tuhfat al-Atfal by al-Jamzuri, 61 lines. `jazariyyah.json` is
 al-Muqaddimah al-Jazariyyah by Ibn al-Jazari, 109 lines: 107 of the poem and 2 added later.
+`durar.json` is al-Durar al-Lawami by Ibn Barri, 273 lines. It has its own part below; the
+site does not show it yet.
 
 No line was written from memory. A plain digital typing was changed by script, word by word,
 until it read as the main edition prints it. Then every line was read against the printed pages.
@@ -27,7 +29,8 @@ Tuhfat al-Atfal:
 - D, Ibn Hayman (2024). Uses A, B, C and others.
 - E, the text with al-Dabba's notes, Shamela 9632, digital.
 
-`R` in both files is the copy already in `docs/sources`, taken from Arabic Wikisource.
+`R` in both files is the copy that was in `docs/sources` until December 2026, taken from Arabic
+Wikisource. `docs/sources` has since been corrected and now holds the main text.
 
 ## How independence was judged
 
@@ -99,8 +102,54 @@ according to A, except the first, which was added.
   from the notes of A, B and D.
 - The manuscripts themselves were not read.
 
+## Al-Durar al-Lawami
+
+Lines 1 to 243 are the poem. Lines 244 to 273 are the poet's own appendix on the letters.
+
+Editions (links and the words about copying are in the file):
+
+- A, al-Abqari (Marrakesh, 2014). The main text. Built on al-Mintawri's commentary (d. 834 AH),
+  which compares three transmissions from the poet and a copy in the poet's hand.
+- B, Rabi (Algeria, 2022). As read aloud to a teacher whose chain goes back to the poet.
+- C, al-Marighni's commentary (Beirut, 1995), with the lines printed inside it.
+
+The three name different sources and differ in readings, so they count as independent. Left out:
+the Madrasat Ibn al-Qadi file has A's text and layout, and Rabi's older file has B's.
+
+How they were compared:
+
+- A and C are page images and were read by eye, every line. A's text was made by script from B's
+  letters plus a list of word changes, then read again in full against A's pages.
+- B was read by script from the letters in its PDF. Doubtful places were checked by eye.
+- C has many vowel marks missing or misplaced. Only its letters and its clear endings are recorded,
+  so it has no hash. A line with no C entry does not prove that C has the same vowels.
+
+The main text is A's everywhere. Entries marked `also` for A are the other transmissions its notes
+report, mostly without vowels. They are not what A prints in the poem.
+
+Where the editions differ in a word, and the metre allows both, nothing here decides:
+58, 65, 101, 223, 225, 231, 241, 250 (A against B), and 28, 79, 127, 128, 145, 252, 267 (A against C).
+In 58, 101, 145, 225, 241, 252 and 267 A's own notes report the other wording from the poet too.
+Endings that stay open: 3, 21, 41, 48, 52, 71, 113, 114, 125, 263, 264.
+
+Line 69 (second half): the poet lightened two doubled letters for the metre, according to A. B
+prints them doubled.
+
+Numbers: `n` is A's number. B has the same numbers to 273. C has none. `extra` holds lines that are
+not counted: a couplet after 243 (B), and three closing lines after 273 (B numbers them 274 to 276,
+and C prints them). A gives them only in its notes: the first is not the poet's, the three were
+added by a student.
+
+Section headings are A's editor's, not the poet's.
+
+Changed without a note on each line: Quran words are in ordinary spelling with vowels (A sets them
+in a mushaf script); a doubling that only shows merging across words, madd signs, colours, brackets
+and colons are gone. The small waw and ya after a pronoun and the small ya in 213 to 226 are kept.
+In 37, 127, 210 and 219 A prints a small noon to show the joining after `وَوَرْشٌ`.
+
 ## Checking
 
-`python tools/learn/check-poems.py` checks both files, and compares them with `docs/sources`.
+`python tools/learn/check-poems.py` checks every file, and compares the first two poems with
+`docs/sources`, as it is now and as it was before it was corrected.
 The editions' plain texts are not in the repo because their books reserve the rights; only their
 sha256 is. With a text on disk: `--witness jazariyyah:A=FILE`.

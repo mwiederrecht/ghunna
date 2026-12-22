@@ -2,7 +2,8 @@
 """Check site/learn/data/poems/*.json.
 
   python tools/learn/check-poems.py
-      structure, characters, vowels, metre, and the repo's own copy (docs/sources)
+      structure, characters, vowels, metre, the repo's own copy (docs/sources) as it is now,
+      and what it was before it was corrected (read from git history)
   python tools/learn/check-poems.py --witness jazariyyah:A=FILE ...
       the same, and one edition's plain text ("number TAB half TAB half" on each line)
 
@@ -11,7 +12,7 @@ The JSON holds the sha256 of each one. What the JSON says an edition reads is re
 here and must have that hash; a file given with --witness is also compared word by word.
 Exit code 1 if anything is wrong.
 """
-import argparse, difflib, hashlib, json, pathlib, re, sys, unicodedata
+import argparse, difflib, hashlib, json, pathlib, re, subprocess, sys, unicodedata
 
 sys.stdout.reconfigure(encoding="utf8")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -22,7 +23,9 @@ LETTERS = "\u0621-\u063a\u0641-\u064a"
 # letters, vowel marks, small waw and small ya (a long vowel after a pronoun), one space
 TEXT = re.compile(f"[{LETTERS}][{LETTERS}{VOWELS}\u06e5\u06e6 ]*")
 ON_LETTER = re.compile(f"[{LETTERS}][{VOWELS}]{{0,3}}[\u06e5\u06e6]?")
-COUNT = {"jazariyyah": 109, "tuhfah": 61}
+COUNT = {"jazariyyah": 109, "tuhfah": 61, "durar": 273}
+IN_DOCS = {"jazariyyah", "tuhfah"}  # these also have a plain copy in docs/sources
+OLD_COPY = "9c4feaab33b8d65c5092568831c4dc738abf582f"  # last commit before docs/sources was corrected: edition R
 # Lines whose main text does not fit the metre, on purpose. See NOTES.md.
 OFF_METRE = {("jazariyyah", 88, "b")}
 
@@ -34,9 +37,11 @@ def sounds(half, long_hu):
     """C = consonant, v = short vowel, L = that vowel is long, c = consonant without a vowel"""
     h = re.sub(r"ال([َُِ])ا(?=[ء-ي][ًٌٍَُِّْ])(?!و)", r"ل\1", half)  # hamzah dropped after "al"
     h = re.sub(r"(ّ?[ًٌٍ])[اى]", r"\1", h)
+    h = re.sub(r"أُولِ?ي(?= )|أُول[ُِ]و?ا?(?= ا)|أُولُوا(?= )", lambda m: m[0].replace("أُو", "أُ", 1), h)  # written with waw, said short
+    h = re.sub(r"أَنَا(?= إِ)", "أَنَ", h)
     if long_hu:  # hu and hi after a short vowel may be read long
         h = re.sub(r"(?<=[َُِّ])ه([ُِ])(?= |$)", lambda m: "ه" + m[1] + ("و" if m[1] == "ُ" else "ي"), h)
-    for a, b in (("الُاولَى", "لُولَى"), ("ىٰ", "ى"), ("ۥ", "و"), ("ۦ", "ي"), ("للَّهِ", "لْلَاهِ"), ("اللَّه", "الْلَاه"),
+    for a, b in (("الُاولَى", "لُولَى"), ("ىٰ", "ى"), ("ۥ", "و"), ("ۦ", "ي"), ("لِلَّهِ", "لِلْلَاهِ"), ("للَّهِ", "لْلَاهِ"), ("اللَّه", "الْلَاه"),
                  ("آ", "أَا"), ("هَذ", "هَاذ"), ("هَٰ", "هَا"), ("ٰ", "ا"), ("لَكِن", "لَاكِن"), ("إِلَه", "إِلَاه")):
         h = h.replace(a, b)
     out = []
@@ -63,7 +68,7 @@ def sounds(half, long_hu):
             elif c == "ل" and not marks and after and SHADDAH in after[1]:
                 continue
             else:
-                if SHADDAH in marks and out and out[-1] != "c":
+                if SHADDAH in marks and out and (out[-1] != "c" or (i and cl[i - 1] == ("ل", ""))):
                     out.append("c")
                 out += ["C", "v"] if vowelled else ["C", "v", "c"] if any(x in marks for x in TANWEEN) else ["c"]
     return "".join(out)
@@ -132,9 +137,17 @@ def plain(path):
         out[int(n)] = (a, b)
     return out
 
-def repo_copy(poem):
-    out = {}
-    for row in (ROOT / f"docs/sources/{poem}.md").read_text("utf8").splitlines():
+def repo_copy(poem, commit=None):
+    """docs/sources/<poem>.md as it is now, or as it was at a commit (None if git does not have it)"""
+    name, out = f"docs/sources/{poem}.md", {}
+    if commit:
+        got = subprocess.run(["git", "-C", str(ROOT), "show", f"{commit}:{name}"], capture_output=True)
+        if got.returncode:
+            return None
+        text = got.stdout.decode("utf8")
+    else:
+        text = (ROOT / name).read_text("utf8")
+    for row in text.splitlines():
         m = re.match(r"(\d+)\. (.*?)\s+\*\*\*\s+(.*?)\s*$", row)
         if m:
             out[int(m[1])] = tuple(NFC(x.replace("\u0640", "")).replace(" \u064b\u0627", "\u064b\u0627") for x in (m[2], m[3]))
@@ -160,15 +173,24 @@ def check(poem, witnesses):
         if not (e["what"] and e["url"] and e["terms"]):
             bad.append(f"edition {e['id']}: what, url or terms is empty")
     ns = [l["n"] for l in lines if l["n"] is not None]
-    if sorted(ns) != sorted(repo_copy(poem)):
-        bad.append("n does not match the numbering of docs/sources")
+    if poem in IN_DOCS:
+        now = repo_copy(poem)
+        if sorted(ns) != sorted(now):
+            bad.append("n does not match the numbering of docs/sources")
+        for l in lines:
+            if l["n"] in now and now[l["n"]] != (l["a"], l["b"]):
+                bad.append(f"line {num(l)}: docs/sources has another text: {now[l['n']]}")
     if bad:  # the rest cannot be read safely
         return [f"{poem}: {b}" for b in bad]
     for s in d["sections"]:
         if s["from"] not in ns:
             bad.append(f"section starts at {s['from']}, which is not a line")
     kinds = {}
-    for l in lines:
+    extra = d.get("extra", [])  # lines some editions add; not counted, and not in the main text
+    for x in extra:
+        if x["after"] not in ns or not x["note"] or not x["in"] or not set(x["in"]) <= set(eds):
+            bad.append(f"extra line after {x['after']}: faulty entry")
+    for l in lines + [{"n": f"extra after {x['after']}", "v": [], "lessons": [], **{k: x[k] for k in ("a", "b", "in")}} for x in extra]:
         for h in "ab":
             t, at = l[h], f"line {num(l)}{h}"
             if not t or "  " in t or t != t.strip() or not TEXT.fullmatch(t):
@@ -202,9 +224,13 @@ def check(poem, witnesses):
         if len(mine) != e["lines"]:
             bad.append(f"edition {i}: {len(mine)} lines, not {e['lines']}")
         path = witnesses.get(f"{poem}:{i}")
-        if i == "R":  # compared with docs/sources every time
+        if i == "R":  # docs/sources before it was corrected
             back = {l["n"]: num(l) for l in lines}
-            theirs = {back[n]: t for n, t in repo_copy(poem).items()}
+            old = repo_copy(poem, OLD_COPY)
+            if old is None:
+                print(f"{poem} R: skipped, commit {OLD_COPY[:7]} is not in this clone")
+                continue
+            theirs = {back[n]: t for n, t in old.items()}
             for l in lines:
                 if num(l) not in theirs:
                     continue
@@ -212,9 +238,9 @@ def check(poem, witnesses):
                     found = sorted((o, fix(w)) for k, o, w in rows(l[h], t) if k != "mark missing")
                     told = sorted((v["for"], v["reads"]) for v in l["v"] if v["ed"] == "R" and v["half"] == h)
                     if found != told:
-                        bad.append(f"line {num(l)}{h}: docs/sources differs in a way the JSON does not record: {found} / {told}")
+                        bad.append(f"line {num(l)}{h}: the old docs/sources differs in a way the JSON does not record: {found} / {told}")
             continue
-        if e["compared"].startswith("by eye"):
+        if e["collation_sha256"] and e["compared"] != "by script":  # there, missing marks are not listed
             text = "".join(f"{n}\t{a}\t{b}\n" for n, (a, b) in sorted(mine.items()))
             if hashlib.sha256(text.encode()).hexdigest() != e["collation_sha256"]:
                 bad.append(f"edition {i}: the readings in the JSON no longer give the recorded text")
