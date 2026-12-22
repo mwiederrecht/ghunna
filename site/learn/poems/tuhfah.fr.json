@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Ouverture",
+  "6": "Noun sakina et tanwin",
+  "17": "Noun et mim avec une chadda",
+  "18": "Mim sakina",
+  "24": "Le lam de « al- » et le lam du verbe",
+  "30": "Lettres identiques, proches ou du même endroit",
+  "35": "Les sortes de madd",
+  "42": "Les statuts du madd",
+  "48": "Les sortes de madd lazim",
+  "58": "Conclusion"
+ },
+ "lines": {
+  "1": {
+   "tr": "Ainsi parle celui qui espère toujours la miséricorde du Pardonneur : Soulayman, c’est-à-dire al-Jamzouri.",
+   "ex": "Le poète vous dit son nom. Sa famille venait de Jamzour, en Égypte. Il a terminé ce poème en 1198 de l’hégire, vers 1784."
+  },
+  "2": {
+   "tr": "Louange à Allah. Je Lui demande de bénir Muhammad, sa famille et tous ceux qui l’ont suivi.",
+   "ex": "Le poème s’ouvre comme beaucoup de livres musulmans : une louange à Allah et une prière pour le Prophète ﷺ."
+  },
+  "3": {
+   "tr": "Ensuite : ce poème est pour l’élève qui veut apprendre. Il parle du noun, du tanwin et des madd.",
+   "ex": "Le tanwin est le son « n » ajouté à la fin d’un mot. Il s’écrit avec deux petits signes de voyelle. Un madd est une voyelle longue que l’on tient. En chemin, le poème enseigne aussi le mim et le lam."
+  },
+  "4": {
+   "tr": "Je l’ai appelé Tuhfat al-Atfal, « le cadeau des enfants ». Il vient de notre maître al-Mihi, homme aux belles qualités.",
+   "ex": "Dans son propre commentaire, le poète dit que les « enfants » sont ceux qui débutent dans cette science. Le cadeau est donc aussi pour les adultes. Son maître était Nour al-Din Ali al-Mihi."
+  },
+  "5": {
+   "tr": "J’espère qu’il sera utile aux élèves. J’espère aussi la récompense, l’acceptation et un bon retour.",
+   "ex": "Il espère deux choses : que vous appreniez grâce au poème, et qu’Allah l’accepte de lui."
+  },
+  "6": {
+   "tr": "Le noun sans voyelle et le tanwin ont quatre règles. Prenez donc mon explication.",
+   "ex": "Les deux se prononcent de la même façon, ils ont donc les mêmes règles. Regardez la lettre qui suit. C’est elle qui vous dit laquelle des quatre appliquer."
+  },
+  "7": {
+   "tr": "La première est l’izhar, devant six lettres de la gorge. Elles sont rangées dans l’ordre, apprenez-les donc.",
+   "ex": "Izhar veut dire que vous prononcez le noun clairement, sans tenir le son nasal. Les six lettres sont nommées au vers suivant."
+  },
+  "8": {
+   "tr": "La hamza et <x-a>هـ</x-a>, puis <x-a>ع</x-a> et <x-a>ح</x-a>, qui n’ont pas de point, puis <x-a>غ</x-a> et <x-a>خ</x-a>.",
+   "ex": "L’ordre remonte la gorge. <x-a>ء هـ</x-a> se forment tout au fond, <x-a>ع ح</x-a> au milieu et <x-a>غ خ</x-a> en haut. Un exemple : <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "La deuxième est l’idgham, dans six lettres. Les maîtres de la lecture les réunissent dans le mot <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "Idgham veut dire que le noun entre dans la lettre suivante, et que vous prononcez cette lettre doublée. Les six lettres sont <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Mais elles sont de deux sortes. Dans la première, on fond le noun avec une ghunna. Ses lettres se reconnaissent au mot <x-a>يَنْمُو</x-a>.",
+   "ex": "La ghunna est le son qui passe par le nez. Avec <x-a>ي ن م و</x-a>, fondez le noun et tenez le son nasal environ deux temps, comme dans <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Sauf si les deux sont dans un seul mot. Alors ne fondez pas, comme dans <x-a>دُنْيَا</x-a>, puis <x-a>صِنْوَان</x-a>.",
+   "ex": "L’idgham du noun ne se fait qu’entre deux mots. Quand le noun et un <x-a>و</x-a> ou un <x-a>ي</x-a> sont à l’intérieur d’un même mot, dites le noun clairement. Le Coran a quatre mots de ce genre : <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/> et <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "La seconde sorte est l’idgham sans ghunna, dans le lam et le ra. Et donnez au ra son tremblement.",
+   "ex": "Devant <x-a>ل</x-a> ou <x-a>ر</x-a>, le noun disparaît et il ne reste aucun son nasal, comme dans <x-q v=\"2:5\" w=\"4-5\"/>. Le ra est une lettre qui peut trembler. Le poète explique qu’il faut cacher ce tremblement quand le ra porte une chadda. Votre langue ne touche donc qu’une seule fois."
+  },
+  "13": {
+   "tr": "La troisième est l’iqlab, devant le ba : le noun devient un mim, avec une ghunna, en le cachant.",
+   "ex": "Iqlab veut dire retourner, changer. Vous lisez un noun, mais vous dites un mim léger et tenez le son nasal environ deux temps, comme dans <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "La quatrième est l’ikhfa, devant les lettres qui restent. Le bon lecteur doit l’appliquer.",
+   "ex": "Ikhfa veut dire cacher. La langue ne se pose pas à la place du noun, et il ne reste que le son nasal. En arabe, le vers joue sur un seul mot, <x-a>الفاضل</x-a> : d’abord « ce qui reste », puis « une personne de mérite »."
+  },
+  "15": {
+   "tr": "Elles sont quinze. J’ai mis leur code dans les mots du vers suivant.",
+   "ex": "Prenez la première lettre de chaque mot du vers suivant. Ce sont les quinze lettres de l’ikhfa."
+  },
+  "16": {
+   "tr": "Décris celui qui mérite l’éloge. Qu’il est généreux, celui qui s’est élevé ! Reste bon, grandis dans la piété, et abaisse l’injuste.",
+   "ex": "Les premières lettres sont <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Devant chacune, cachez le noun et tenez le son nasal environ deux temps, comme dans <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Faites la ghunna sur le mim et le noun quand ils portent une chadda. Appelez chacun d’eux « lettre de ghunna », bien audible.",
+   "ex": "La chadda est le signe <x-a>ـّ</x-a>. Elle veut dire que la lettre est doublée. Tenez chaque fois le son nasal environ deux temps, comme dans <x-q v=\"103:2\" w=\"1\"/> et <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Le mim sans voyelle peut venir devant les lettres de l’alphabet, mais pas devant l’alif doux. Toute personne sensée le comprend.",
+   "ex": "L’alif doux est le a long. La lettre qui le précède porte toujours un a court. Un mim sans voyelle ne peut donc jamais se trouver là."
+  },
+  "19": {
+   "tr": "Ses règles sont trois, pour qui les retient bien : ikhfa, idgham et izhar, et c’est tout.",
+   "ex": "Ce sont les noms que vous avez vus avec le noun : cacher, fondre ou dire clairement. Là encore, c’est la lettre suivante qui décide."
+  },
+  "20": {
+   "tr": "La première est l’ikhfa devant le ba. Appelez-le chafawi, comme les récitateurs.",
+   "ex": "Chafawi veut dire « des lèvres », car <x-a>ب</x-a> et <x-a>م</x-a> se forment tous deux avec les lèvres. Fermez-les légèrement et tenez le son nasal environ deux temps, comme dans <x-q v=\"105:4\" w=\"1-2\"/>. Le poète dit que cacher le mim est la façon retenue. Il cite aussi un mim clair et un mim fondu, et juge ces deux avis étranges."
+  },
+  "21": {
+   "tr": "La deuxième est l’idgham dans un autre mim. Appelez-le petit idgham, jeune homme.",
+   "ex": "Quand un mim sans voyelle rencontre un second mim, dites un seul mim doublé avec le son nasal, comme dans <x-q v=\"2:10\" w=\"2-3\"/>. Le mot « petit » est expliqué au vers 33."
+  },
+  "22": {
+   "tr": "La troisième est l’izhar devant le reste des lettres. Appelez-le chafawi.",
+   "ex": "Devant les 26 autres lettres, fermez les lèvres et dites le mim clairement. Ne prolongez pas le son nasal."
+  },
+  "23": {
+   "tr": "Devant <x-a>و</x-a> et <x-a>ف</x-a>, prenez garde que le mim ne se cache. Il partage la place de l’un et il est proche de l’autre, sachez-le.",
+   "ex": "Le mim et le <x-a>و</x-a> se forment tous deux avec les lèvres, et le <x-a>ف</x-a> tout près. Il est donc facile d’avaler le mim. Dites-le clairement dans <x-q v=\"1:7\" w=\"7-8\"/> et <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "Le lam de « al- » a deux états devant les lettres. Le premier est l’izhar, sachez-le.",
+   "ex": "« Al- » est l’article arabe, comme « le » ou « la ». Parfois on entend son <x-a>ل</x-a>, parfois non. Ici, izhar veut dire qu’on l’entend."
+  },
+  "25": {
+   "tr": "C’est devant quatorze lettres. Retenez-les par cette phrase : « Recherche ton hajj, et crains qu’il soit stérile. »",
+   "ex": "Les lettres du code <x-a>إبغ حجك وخف عقيمه</x-a> sont <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Devant elles, dites le lam clairement, comme dans <x-q v=\"1:2\" w=\"1\"/>. Le poète explique que le hajj « stérile » est celui que gâtent les paroles grossières, les péchés et les disputes."
+  },
+  "26": {
+   "tr": "Le second état est l’idgham, dans quatorze lettres également. Retenez donc leur code.",
+   "ex": "Cette fois, le lam se fond dans la lettre suivante. On n’entend pas de lam. On entend la lettre suivante doublée. Le code est au vers suivant."
+  },
+  "27": {
+   "tr": "Sois bon, puis prends soin des liens de famille, et tu réussiras. Sois l’hôte d’un homme généreux. Laisse les mauvais soupçons, et rends visite à une personne noble pour sa bonté.",
+   "ex": "Prenez la première lettre de chaque mot : <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Devant elles, le lam est muet, comme dans <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "Appelez le premier lam qamariyya, « lunaire ». Appelez l’autre lam chamsiyya, « solaire ».",
+   "ex": "Les noms viennent de deux mots. Dans <x-a>الْقَمَر</x-a>, la lune, on entend le lam. Dans <x-a>الشَّمْس</x-a>, le soleil, on ne l’entend pas."
+  },
+  "29": {
+   "tr": "Dites clairement le lam du verbe, partout, comme dans <x-a>قُلْ نَعَمْ</x-a>, <x-a>قُلْنَا</x-a> et <x-a>الْتَقَى</x-a>.",
+   "ex": "Le lam qui fait partie d’un verbe reste clair, comme dans <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> et <x-q v=\"3:155\" w=\"6\"/>. Le poète ajoute dans son commentaire qu’il se fond devant un autre <x-a>ل</x-a> ou devant un <x-a>ر</x-a>, comme dans <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "Si deux lettres s’accordent dans leurs caractéristiques et dans leur point d’articulation, le nom qui leur convient est mithlayn.",
+   "ex": "Le point d’articulation est l’endroit où la lettre se forme. Les caractéristiques sont sa façon de sonner, par exemple emphatique ou fine. Mithlayn veut dire deux semblables, comme <x-a>ب</x-a> puis <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Et si leurs points d’articulation sont proches et leurs caractéristiques différentes, on les appelle",
+   "ex": "La phrase se termine au vers suivant. Un exemple de deux lettres proches : <x-a>ق</x-a> et <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mutaqaribayn. Ou bien, si elles ont le même point d’articulation mais pas les mêmes caractéristiques, elles sont connues",
+   "ex": "Mutaqaribayn veut dire deux lettres proches. La seconde moitié passe à un autre groupe : des lettres du même endroit qui sonnent différemment, comme <x-a>ت</x-a> et <x-a>ط</x-a>. Leur nom vient au vers suivant."
+  },
+  "33": {
+   "tr": "sous le nom de mutajanisayn. Puis, dans chaque groupe, si la première lettre n’a pas de voyelle, appelez-le petit.",
+   "ex": "Mutajanisayn veut dire deux lettres du même genre. Quand seule la seconde lettre a une voyelle, fondre demande peu de travail. On l’appelle donc petit idgham. La leçon montre lesquelles de ces paires se fondent chez Hafs."
+  },
+  "34": {
+   "tr": "Ou si les deux lettres ont une voyelle, dans n’importe quel groupe, dites que chacun est grand. Comprenez-le par des exemples.",
+   "ex": "On l’appelle grand parce qu’il demande plus de travail. La première lettre doit perdre sa voyelle avant de se fondre. Dans nos leçons sur Hafs, les idgham sont des petits."
+  },
+  "35": {
+   "tr": "Le madd est de deux sortes : d’origine et dérivé. Appelez le premier naturel. C’est",
+   "ex": "Madd veut dire tenir une voyelle longue. Le madd naturel est la voyelle longue ordinaire, de deux temps. Le vers suivant dit ce qui le rend naturel."
+  },
+  "36": {
+   "tr": "celui qui ne dépend d’aucune cause, et sans lequel les lettres elles-mêmes ne peuvent exister.",
+   "ex": "Si vous raccourcissez une voyelle longue, ce n’est plus une voyelle longue, et le mot peut changer. Le madd naturel reçoit donc toujours ses deux temps."
+  },
+  "37": {
+   "tr": "Quelle que soit la lettre qui vient après un madd, si ce n’est ni une hamza ni un soukoun, le madd est naturel.",
+   "ex": "Regardez ce qui suit la voyelle longue. Si ce n’est pas une hamza (<x-a>ء</x-a>), ni une lettre avec un soukoun (sans voyelle), tenez deux temps et continuez."
+  },
+  "38": {
+   "tr": "L’autre est le madd dérivé. Il dépend toujours d’une cause, comme une hamza ou un soukoun.",
+   "ex": "Ces deux causes font durer une voyelle longue plus de deux temps. Les vers suivants vous disent quand et comment."
+  },
+  "39": {
+   "tr": "Ses lettres sont trois, retenez-les donc, dans le mot <x-a>وَاي</x-a>. Elles sont toutes dans <x-a>نُوحِيهَا</x-a>.",
+   "ex": "Les voyelles longues sont ou, a et i : <x-a>و ا ي</x-a>. On les entend toutes les trois dans un seul mot du Coran, <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Une kasra avant le ya et une damma avant le waw, c’est la condition. Avant l’alif, il y a toujours une fatha.",
+   "ex": "Ce sont les trois voyelles courtes : la kasra est <i>i</i>, la damma est <i>ou</i>, la fatha est <i>a</i>. Un ya ou un waw n’est une voyelle longue que s’il ne porte pas lui-même de voyelle et si la voyelle courte qui lui correspond vient avant lui."
+  },
+  "41": {
+   "tr": "Deux d’entre elles sont aussi des lettres de lin : le ya et le waw sans voyelle, quand une fatha se fait entendre avant eux.",
+   "ex": "Lin veut dire doux, comme dans <x-q v=\"2:38\" w=\"13\"/> et <x-q v=\"3:96\" w=\"3\"/>. Tant que vous enchaînez, vous ne les allongez pas. Quand vous vous arrêtez sur un tel mot, vous pouvez tenir la lettre douce deux, quatre ou six temps."
+  },
+  "42": {
+   "tr": "Le madd a trois statuts constants : il est exigé, permis ou nécessaire.",
+   "ex": "En arabe, on dit wajib, ja’iz et lazim. Ces mots vous disent jusqu’où les lecteurs s’accordent pour allonger ce madd. Les vers suivants les prennent un par un."
+  },
+  "43": {
+   "tr": "Il est wajib quand une hamza vient après le madd dans le même mot. On le compte comme muttasil, attaché.",
+   "ex": "Un exemple : <x-q v=\"2:19\" w=\"4\"/>. Tous les lecteurs le font plus long qu’un madd naturel. Notre leçon sur Hafs enseigne quatre ou cinq temps. Dans son propre commentaire, le poète en donne cinq pour Asim, le maître de Hafs."
+  },
+  "44": {
+   "tr": "Il est permis de l’allonger ou de le garder court quand chacun est dans son propre mot. C’est le munfasil, séparé.",
+   "ex": "La voyelle longue termine un mot et la hamza commence le suivant, comme dans <x-q v=\"108:1\" w=\"1-2\"/>. Les lecteurs diffèrent, on l’appelle donc ja’iz, permis. Notre leçon sur Hafs enseigne quatre ou cinq temps."
+  },
+  "45": {
+   "tr": "Il en va de même si le soukoun n’apparaît que parce que vous vous arrêtez, comme dans <x-a>تَعْلَمُونَ</x-a> et <x-a>نَسْتَعِينُ</x-a>.",
+   "ex": "C’est le madd arid lissoukoun. Vous le rencontrez à la fin de presque chaque verset, comme dans <x-q v=\"1:5\" w=\"4\" stop/>. Tenez-le deux, quatre ou six temps."
+  },
+  "46": {
+   "tr": "Ou quand la hamza vient avant le madd. C’est le badal, comme dans <x-a>آمَنُوا</x-a> et <x-a>إِيمَانًا</x-a>.",
+   "ex": "Des exemples dans le Coran : <x-q v=\"2:9\" w=\"4\"/> et <x-q v=\"8:2\" w=\"14\"/>. Le poète le range parmi les « permis » parce que certains le lisent plus long dans la lecture de Warch. Chez Hafs, tenez-le deux temps seulement."
+  },
+  "47": {
+   "tr": "Il est lazim quand le soukoun est fixe, que vous enchaîniez ou que vous vous arrêtiez, après une voyelle longue que l’on étire.",
+   "ex": "Ici, la lettre qui suit la voyelle longue ne reçoit jamais de voyelle. Le long madd est donc inévitable. Tous les lecteurs le tiennent six temps."
+  },
+  "48": {
+   "tr": "Les sortes de madd lazim sont quatre, disent les maîtres. Il y a celui du mot, kalimi, et avec lui celui de la lettre, harfi.",
+   "ex": "Le kalimi se trouve à l’intérieur d’un mot ordinaire. Le harfi se trouve dans les lettres qui ouvrent certaines sourates et qui se lisent par leur nom."
+  },
+  "49": {
+   "tr": "Chacun des deux peut être léger ou lourd. Cela fait quatre, qui vont être expliqués.",
+   "ex": "Lourd (muthaqqal) veut dire que la lettre après la voyelle longue est fondue et porte une chadda. Léger (mukhaffaf) veut dire qu’elle ne l’est pas. Cela n’a rien à voir avec les lettres emphatiques et fines comme <x-a>ص</x-a> et <x-a>س</x-a>."
+  },
+  "50": {
+   "tr": "Si un soukoun rencontre une lettre de madd dans un seul mot, c’est le kalimi.",
+   "ex": "Des exemples : <x-q v=\"80:33\" w=\"3\"/>, où la lettre après la voyelle longue porte une chadda, et <x-q v=\"10:51\" w=\"7\"/>, où elle n’a qu’un soukoun."
+  },
+  "51": {
+   "tr": "Ou s’il se trouve dans une lettre dont le nom a trois lettres, avec le madd au milieu, c’est le harfi.",
+   "ex": "Au début de <x-q v=\"50:1\" w=\"1\"/>, vous dites le nom de la lettre, <x-a>قَافْ</x-a>. Ce nom a trois lettres. Le a long est au milieu et la dernière lettre porte un soukoun."
+  },
+  "52": {
+   "tr": "Les deux sont lourds s’il y a idgham. Chacun est léger s’il n’y a pas d’idgham.",
+   "ex": "Voilà les quatre sortes. Dans un mot : <x-q v=\"80:33\" w=\"3\"/> est lourd et <x-q v=\"10:51\" w=\"7\"/> est léger. Dans une lettre : le lam de <x-q v=\"2:1\" w=\"1\"/> est lourd, car le mim qui le termine se fond dans le mim suivant, et <x-q v=\"38:1\" w=\"1\"/> est léger."
+  },
+  "53": {
+   "tr": "Le lazim harfi se trouve au début des sourates, et seulement dans huit lettres.",
+   "ex": "Vous ne le rencontrerez jamais au milieu d’une sourate. Les huit lettres viennent au vers suivant."
+  },
+  "54": {
+   "tr": "Elles sont réunies dans les mots <x-a>كَمْ عَسَلْ نَقَصْ</x-a>. La lettre ayn a deux façons, et la longue est la plus retenue.",
+   "ex": "Le code veut dire « combien de miel a manqué ! » Les lettres sont <x-a>ك م ع س ل ن ق ص</x-a>, tenues six temps. Le ayn est l’une des lettres qui ouvrent Maryam <x-q v=\"19:1\" w=\"1\"/> et al-Choura <x-q v=\"42:2\" w=\"1\"/>. Là, vous pouvez le tenir six ou quatre temps, et six est préféré."
+  },
+  "55": {
+   "tr": "Pour toute autre lettre, dont le nom n’a pas trois lettres, le madd est naturel. L’alif est à part.",
+   "ex": "Certaines lettres ont un nom court qui se termine simplement par une voyelle longue, comme <x-a>طا</x-a> et <x-a>ها</x-a>. Tenez-les deux temps. Le nom de l’alif ne contient pas de voyelle longue, il n’y a donc rien à allonger."
+  },
+  "56": {
+   "tr": "Celles-là aussi sont aux ouvertures des sourates, et seulement dans les lettres des mots <x-a>حَيٍّ طَاهِرٍ</x-a>.",
+   "ex": "Le code veut dire « vivant, pur ». Les lettres sont <x-a>ح ي ط هـ ر</x-a>, de deux temps chacune. L’alif du code ne compte pas ici, comme le vers précédent vous l’a dit. Un exemple : <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Les quatorze lettres d’ouverture sont toutes réunies dans une phrase connue : « Renoue avec lui avant l’aube, avec celui qui a rompu avec toi. »",
+   "ex": "Le code est <x-a>صله سحيرا من قطعك</x-a>. Il contient une seule fois chaque lettre qui ouvre une sourate : <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. C’est aussi un bon conseil : soyez le premier à faire la paix."
+  },
+  "58": {
+   "tr": "Ce poème est terminé, avec la louange d’Allah pour son achèvement, une louange sans fin.",
+   "ex": "Le poète termine comme il a commencé : en louant Allah."
+  },
+  "59": {
+   "tr": "Ses vers sont « un parfum qui est apparu » aux gens d’intelligence. Sa date est « une bonne nouvelle pour qui le maîtrise ».",
+   "ex": "Dans un ancien système, chaque lettre arabe vaut aussi un nombre. Additionnez les lettres de <x-a>نَدٌّ بَدَا</x-a> et vous obtenez 61, le nombre de vers. Additionnez <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a> et vous obtenez 1198, l’année de l’hégire où il a terminé."
+  },
+  "60": {
+   "tr": "Puis que la bénédiction et la paix soient à jamais sur le sceau des prophètes, Ahmad.",
+   "ex": "Ahmad est un nom du Prophète Muhammad ﷺ. Vous le trouvez dans la sourate al-Saff, <x-q v=\"61:6\" w=\"23-24\"/>. « Sceau » veut dire qu’il est le dernier des prophètes."
+  },
+  "61": {
+   "tr": "Et sur sa famille, ses compagnons, tous ceux qui les suivent, tous ceux qui récitent et tous ceux qui écoutent.",
+   "ex": "La dernière prière est large. Que vous récitiez ou que vous écoutiez, vous pouvez espérer en faire partie."
+  }
+ }
+}
