@@ -293,7 +293,7 @@
  },
  "name": "پښتو",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": {
   "one": "{n} حرکت",
   "other": "{n} حرکته"
@@ -303,7 +303,7 @@
   "poemLesson": "درس:",
   "poemSep": "، ",
   "poemAlso": "په ځینو چاپونو کې",
-  "poemFor": "دی، د دې پر ځای:",
+  "poemFor": "دی، خو زموږ په متن کې:",
   "poemSend": "دا بیت ولېږئ",
   "play": "غږول",
   "slow": "ورو",
