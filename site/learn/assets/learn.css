@@ -134,3 +134,4 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 @font-face{font-family:"Literata G";src:url("/fonts/noto-serif-extra.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+181,U+18A,U+198,U+199,U+1B3,U+1B4,U+253,U+257}
 [lang=bn] body,[lang=hi] body,[lang=ta] body{line-height:1.75}
 :is(h1,h2,h3):lang(zh){word-break:keep-all;overflow-wrap:anywhere}
+[lang=hi] .tr,[lang=ar-Deva],:is([lang=bn],[lang=ta],[lang=zh],[lang=hi]) :is(i,em):not([lang=ar-Latn]){font-style:normal}

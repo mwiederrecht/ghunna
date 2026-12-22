@@ -90,7 +90,7 @@ function render(lang: Lang, doc: Doc): string {
   // a source for a whole table or list belongs at its end, not at the start of the next paragraph
   let b = doc.body.replace(/(<\/(?:td|li)>(?:<\/tr><\/tbody><\/table><\/div>|\s*<\/tr>\s*<\/tbody><\/table><\/div>|\s*<\/ul>)\s*(?:<div class="dgs">.*?<\/div>\s*)?)<p>(<x-s id="[^"]+"\/>) /g, (_, end: string, src: string) => end.replace(/(<\/(?:td|li)>)/, src + "$1") + "<p>");
   const dev = devLangs().includes(lang) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
-  const SCR = /[\u0400-\u04ff]/.test(Object.values(P.translit ?? {}).join("")) ? "ar-Cyrl" : "ar-Latn";
+  const SCR = ((t) => /[\u0400-\u04ff]/.test(t) ? "ar-Cyrl" : /[\u0900-\u097f]/.test(t) ? "ar-Deva" : "ar-Latn")(Object.values(P.translit ?? {}).join(""));
   const reciter = (r: { id: string; en: string; ar: string }) => P.reciters[r.id] ?? r[P.names];
   const roman = (t: string) => { const m = P.translit ?? {}, k = Object.keys(m).sort((a, b) => b.length - a.length); return k.length ? t.replace(new RegExp(k.join("|"), "g"), (x) => m[x]!) : t; };
   const err = (e: unknown) => { throw new Error(`${where}: ${(e as Error).message}`); };
