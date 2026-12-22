@@ -6,7 +6,8 @@ sees our timings then weighs, for that sound, how likely the words on the page a
 a cut can be wrong: the first or last word or letters missing, or the word before or after coming
 in. The clip passes only if the words on the page win. (Asking the recogniser to write freely what
 it hears does not work here: on half a second of sound it adds words of its own.)
-A clip that does not pass is not offered on the site. --fix goes back to those: it moves the start
+A clip that does not pass is not offered on the site. --fix goes back to those of the reciter heard first, and
+to examples with fewer than two reciters left: it moves the start
 and end by up to 0.16 s, nearest first, and keeps the first cut that passes clearly (by 1 or more,
 in both a short and a full hearing); the site then plays that cut. --control also moves every clip by 0.4 s
 both ways, to show how many wrong cuts the check notices.
@@ -54,7 +55,10 @@ def listen(A, s, e, x, full=False):
     return (v[0] - v[k] if k else 9.), r[k][0]
 
 if FIX: items = [x for x in items if (d := done.get(x["k"])) and not d["ok"] and d["at"] == f'{x["t"][0]}-{x["t"][1]}' and "tried" not in d]
-else: items = [x for x in items if CONTROL or (d := done.get(x["k"], {})).get("at") != f'{x["t"][0]}-{x["t"][1]}' or not d["ok"] and d.get("v") != 2]
+if FIX: # worth re-cutting: the reciter heard first, and examples left with fewer than two reciters; the rest are simply left out
+    left = collections.Counter(k.split("/", 1)[1] for k, d in done.items() if d["ok"])
+    items = [x for x in items if x["k"].startswith("6/") or left[x["k"].split("/", 1)[1]] < 2]
+if not FIX: items = [x for x in items if CONTROL or (d := done.get(x["k"], {})).get("at") != f'{x["t"][0]}-{x["t"][1]}' or not d["ok"] and d.get("v") != 2]
 by = collections.defaultdict(list)
 for x in items: by[x["url"]].append(x)
 t0 = time.time(); seen = bad = 0; caught = [0, 0]

@@ -90,6 +90,7 @@ function render(lang: Lang, doc: Doc): string {
   // a source for a whole table or list belongs at its end, not at the start of the next paragraph
   let b = doc.body.replace(/(<\/(?:td|li)>(?:<\/tr><\/tbody><\/table><\/div>|\s*<\/tr>\s*<\/tbody><\/table><\/div>|\s*<\/ul>)\s*(?:<div class="dgs">.*?<\/div>\s*)?)<p>(<x-s id="[^"]+"\/>) /g, (_, end: string, src: string) => end.replace(/(<\/(?:td|li)>)/, src + "$1") + "<p>");
   const dev = devLangs().includes(lang) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
+  const SCR = /[\u0400-\u04ff]/.test(Object.values(P.translit ?? {}).join("")) ? "ar-Cyrl" : "ar-Latn";
   const reciter = (r: { id: string; en: string; ar: string }) => P.reciters[r.id] ?? r[P.names];
   const roman = (t: string) => { const m = P.translit ?? {}, k = Object.keys(m).sort((a, b) => b.length - a.length); return k.length ? t.replace(new RegExp(k.join("|"), "g"), (x) => m[x]!) : t; };
   const err = (e: unknown) => { throw new Error(`${where}: ${(e as Error).message}`); };
@@ -105,7 +106,7 @@ function render(lang: Lang, doc: Doc): string {
       clips[k] = [r.s, cl]; scripts.add("player");
       const full = r.w1 === 1 && r.w2 === parseRef(o.v!).w2;
       if ("mini" in o) return `<figure class="ex mini" data-ex="${k}"><button class="play" type="button" data-act="play" aria-label="${T.play}"><span class="ic" aria-hidden="true"></span></button><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} <a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption><p class="msg" role="status"></p></figure>`;
-      return `<figure class="ex" data-ex="${k}"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${P.translit ? `<p class="tr" lang="ar-Latn">${roman(translit(r, stop))}</p>` : ""}<figcaption>${inner.trim()}</figcaption>
+      return `<figure class="ex" data-ex="${k}"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${P.translit ? `<p class="tr" lang="${SCR}">${roman(translit(r, stop))}</p>` : ""}<figcaption>${inner.trim()}</figcaption>
 <div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button><button type="button" data-act="loop" aria-pressed="false">${T.loop}</button>${full ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${reciter(RECITERS[0]!)}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
     } catch (e) { return err(e) as never; }
   });
@@ -122,7 +123,7 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/<x-q ([^>]*?)\/>/g, (_, a: string) => {
     try { const o = attrs(a), r = parseRef(o.v!, o.w); return `<span class="qi" lang="ar" dir="rtl">${phrase(r, (o.rule ?? "").split(",").filter(Boolean), "stop" in o, "all" in o)}</span>${"noref" in o ? "" : ` <a class="qr" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a>`}`; } catch (e) { return err(e) as never; }
   });
-  b = b.replace(/<x-tr ([^>]*?)\/>/g, (_, a: string) => { if (!P.translit) throw new Error(`${where}: this language shows no romanised reading: word it the way the Arabic page does`); const o = attrs(a); return `<i lang="ar-Latn">${roman(translit(parseRef(o.v!, o.w), "stop" in o))}</i>`; });
+  b = b.replace(/<x-tr ([^>]*?)\/>/g, (_, a: string) => { if (!P.translit) throw new Error(`${where}: this language shows no romanised reading: word it the way the Arabic page does`); const o = attrs(a); return `<i class="tr" lang="${SCR}">${roman(translit(parseRef(o.v!, o.w), "stop" in o))}</i>`; });
   b = b.replace(/<x-poem ([^>]*?)\/>/g, (_, a: string) => {
     const o = attrs(a), p = o.t as "tuhfah";
     return `<blockquote class="poem" lang="ar" dir="rtl">${o.n!.split(",").map((n) => { const l = poems[p]!.get(Number(n)); if (!l) throw new Error(`${where}: no line ${p}:${n}`); const [x, y] = l.split(/\s*\*\*\*\s*/); return `<p><span>${x}</span> <span>${y ?? ""}</span></p>`; }).join("")}<footer dir="${P.dir}" lang="${lang}">${P.poem[p]}, ${T.line} ${num(o.n!)}</footer></blockquote>`;

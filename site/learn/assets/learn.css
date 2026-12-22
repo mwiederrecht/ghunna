@@ -37,7 +37,7 @@ h2{font-size:clamp(1.4rem,1.2rem + .9vw,1.8rem);margin:2.1em 0 .5em}h3{font-size
 p{margin:0 0 1em}.lead{font-size:1.24rem;line-height:1.5}[dir=rtl] .lead{line-height:1.8}
 ul,ol{padding-inline-start:1.3em}li{margin:.3em 0}
 .ar{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:1.04em}
-i[lang=ar-Latn]{font-style:italic}
+i.tr{font-style:italic}
 .fn{font-size:.68em;line-height:0;margin-inline-start:.12em}.fn a{text-decoration:none;padding:.5em .25em}
 .f-ghunnah{color:var(--ghunnah)}.f-gray{color:var(--gray)}.f-tafkhim{color:var(--tafkhim)}.f-qalq{color:var(--qalq)}.f-madd2{color:var(--madd2)}.f-madd45{color:var(--madd45)}.f-madd6{color:var(--madd6)}.f-perf{color:var(--perf)}.f-izhar{background:color-mix(in srgb,var(--gold) 26%,transparent);border-radius:5px}
 .q,.qi{font-family:var(--quran)}.q b,.qi b{font-weight:400}
