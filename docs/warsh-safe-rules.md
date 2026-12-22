@@ -23,6 +23,10 @@ A label may be shown only when all of these hold:
 5. Where the annotation has `wajh`, or the table says "two readings", the text
    shown says that this is one of the allowed readings, not the only one.
 
+6. `wajh` does not always list every allowed reading. Where the poem names
+   another one that `wajh` leaves out, or that has no label, it is under
+   "Second readings the labels do not show" below and in `alsoAllowed`.
+
 No label does not mean no rule. For example, 2,281 heavy letters carrying
 sukūn have no `tafkhim-istila` label.
 
@@ -68,13 +72,13 @@ What was checked is the rule name, its place and its length. The English
 | `lam-taghliz` | Same comparison. Poem 359–362 | Two readings at 2:231, 4:127, 20:85, 21:44, 57:15 |
 | `tafkhim-istila` | Checked letter by letter: all 14,001 labels are on one of the seven letters | Letters with sukūn have no label |
 | `ra-tafkhim` | Judge 7646 / 146 / 9. Settled for the engine from poem 343–357 and Ibn Barrī 171, 176: heavy after attached *bi-* and *li-*, second rāʾ | 18 places have two readings (see `wajh`) |
-| `ra-tarqiq` | Judge 4569 / 33 / 97, same groups | Two readings at 26:63. Not 34:12, 54:16, 54:18, 54:21, 54:30, 54:37, 54:39, 89:4: scholars differ on the last rāʾ at a stop, and the engine gives only one reading |
+| `ra-tarqiq` | Judge 4569 / 33 / 97, same groups | Two readings at 26:63, and at 8:44 (heavy with the open vowel). Not 34:12, 54:16, 54:18, 54:21, 54:30, 54:37, 54:39, 89:4: scholars differ on the last rāʾ at a stop, and the engine gives only one reading |
 | `qalqalah-sughra` | Judge 3296 / 0 / 3; the three are opening letters | |
 | `qalqalah-kubra` | Judge 421 / 0 / 0 | Stops only |
 | `madd-tabii` | Judge, long vowels together: 53,166 / 91 / 2, all explained. The low score on the name alone is labelling (the judge also gives this name to inclined vowels) | Flagged at 4:15, 4:23, 4:34, 4:126, 12:50, 24:58, 33:50 |
 | `madd-muttasil` | Judge 2026 / 4 / 0; the four are words Nāfiʿ reads with hamzah, or whose vowel the judge missed (17:7, 26:82, 98:6, 98:7). Six counts | |
 | `madd-munfasil` | Judge 3963 / 0 / 0. Six counts | |
-| `madd-badal` | Judge 1828 / 32 / 66; differences are inclined vowels the judge shortens, and places where a stronger madd takes over. Poem 171–175 | Say: 2, 4 or 6 counts are allowed; 4 is shown. Not 10:51, 10:91 |
+| `madd-badal` | Judge 1828 / 32 / 66; differences are inclined vowels the judge shortens, and places where a stronger madd takes over. Poem 171–175 | Where there is a `wajh`, say: 2, 4 or 6 counts are allowed; the label shows one. Without a `wajh` it is 2 counts only (*isrāʾīl*, *al-qurʾān* and the like, poem 173). Not 10:51, 10:91. Not *yuʾākhidh* (2:223, 2:285, 5:91, 16:61, 18:57, 18:72, 35:46): the engine gives only 2, but line 174 names a second transmission |
 | `madd-lin-mahmuz` | Judge 302 / 0 / 0. Poem 179–182 | Say: 4 or 6 counts are allowed; 4 is shown. (`wajh` lists only 4 with the default options.) *Sawʾāt*, 7:19–25 and 20:118, has its own two readings |
 | `madd-arid-lissukun` | Judge 4534 / 0 / 11; at the 11 the engine keeps the stronger connected madd. Poem 176 | Stops only. Say: 2, 4 or 6 counts are allowed. Flagged at 55:43 |
 | `madd-lin` | Judge 8 / 0 / 0. Poem 179–180 | Stops only. Say: 2, 4 or 6 |
@@ -83,13 +87,13 @@ What was checked is the rule name, its place and its length. The English
 | `madd-lazim-kalimi-mukhaffaf` | As above. Poem 176, 183–184, 206–207 | Not 24:33, 33:32, 33:50, 41:43. At changed hamzahs two readings |
 | `madd-lazim-harfi-muthaqqal` | As above. Poem 176–177 | |
 | `madd-lazim-harfi-mukhaffaf` | As above. Poem 176–177 | Not 3:1, 29:1 (joined readings). The letter ʿayn at 19:1 and 42:1: 6 or 4 |
-| `naql` | Judge 3173 / 3 / 1, all four settled for the engine. Signs agree | |
+| `naql` | Judge 3173 / 3 / 1, all four settled for the engine. Signs agree | *Kitābiyah innī* (69:18 joined to 69:19): line 234 allows both keeping the hamzah, which it calls sounder, and naql. The engine keeps the hamzah, so there is no `naql` label there |
 | `ibdal-hamzah` | Judge, ibdāl together: 1118 / 13 / 23. The 23 are pairs where both changes are allowed. Poem 214–224 | Not 41:43, 70:1 |
 | `hamzatayn-kalima` | Part of the ibdāl and tashīl comparison. Poem 183–202 | Not 41:43. Not 10:51, 10:91. Two readings where `wajh` lists them |
 | `hamzatayn-kalimatayn` | As above; tashīl 55 / 36 / 3, mostly *yashāʾu ilā*, where both are allowed (209–212). Signs agree on the place | Always say which readings are allowed. Not 15:61, 24:33, 33:32, 33:50, 54:41 |
 | `tashil-hamzah` | *Allāʾī* only: 33:4, 58:2, 65:4. Poem 965–966 | Continue only. Six or two counts |
-| `taqlil` | Judge, inclination together: 1887 / 29 / 4. Signs: every label sits on a word with the inclination sign, and every such word has a label | |
-| `dhawat-al-ya` | Same comparison. Signs agree in 1,075 of 1,104 places. Poem 291–315 | Say: the open and the inclined reading are both allowed, except at verse ends without *-hā*. Not the 29 places below |
+| `taqlil` | Judge, inclination together: 1887 / 29 / 4. Signs: every label sits on a word with the inclination sign, and every such word has a label | *Arākahum* (8:44): both readings, line 314. Verse ends with tanwīn: see below |
+| `dhawat-al-ya` | Same comparison. Signs agree in 1,075 of 1,104 places. Poem 291–315 | Say: the open and the inclined reading are both allowed. Not the 29 places below |
 | `imala-kubra` | 20:1 only; judge and sign agree. Poem 739 | |
 | `sila-mim-jam` | Judge 877 / 0 / 0. Poem 112 | |
 | `sila-ha-kinayah` | Judge 2111 / 0 / 23; the 23 are *hādhihi*, which the engine gives as natural madd. Poem 158–167 | |
@@ -108,6 +112,25 @@ What was checked is the rule name, its place and its length. The English
 
 The muṣḥaf prints the open vowel in these places and the engine chooses the
 inclined one. Both are allowed, but the label would contradict the page.
+
+## Second readings the labels do not show
+
+Found by searching the poem excerpt in `docs/sources/shatibiyyah.md` for the
+words it uses to name a second reading. The excerpt holds only the lines the
+engine cites. The engine's default is allowed in each case and was not changed.
+
+| Rule id | Where | Poem | Also allowed |
+|---|---|---|---|
+| `naql` | 69:18 joined to 69:19 | 234 | Naql. The label there is `izhar-riwayah`, which keeps the hamzah |
+| `taqlil`, `ra-tarqiq` | 8:44 *arākahum* | 314 | The open vowel, with a heavy rāʾ |
+| `taqlil` | Stop at 20:9, 20:57, 20:58, 20:120, 20:127 | 337–338 | The open vowel, when stopping on a word with tanwīn |
+| `dhawat-al-ya` | Everywhere | 314 | The open vowel |
+| `madd-badal` | Every label with a `wajh` | 171–172 | 2 counts |
+| `madd-lin-mahmuz` | Every label that shows 4 counts | 179–180 | 6 counts |
+
+Line 199 also mentions that grammarians change the second hamzah of *aʾimmah*
+into yāʾ. The poem gives this as a view in grammar, so it is not listed as a
+second reading.
 
 ## Not safe
 
@@ -167,7 +190,7 @@ numbers in brackets.)
   "exceptVerses": {
     "idgham-bighunnah": ["68:1"],
     "izhar-riwayah": ["69:18"],
-    "madd-badal": ["10:51", "10:91"],
+    "madd-badal": ["2:223", "2:285", "5:91", "10:51", "10:91", "16:61", "18:57", "18:72", "35:46"],
     "madd-lazim-kalimi-mukhaffaf": ["24:33", "33:32", "33:50", "41:43"],
     "madd-lazim-harfi-mukhaffaf": ["3:1", "29:1"],
     "ra-tarqiq": ["34:12", "54:16", "54:18", "54:21", "54:30", "54:37", "54:39", "89:4"],
@@ -180,6 +203,15 @@ numbers in brackets.)
       "91:4", "91:5", "91:6", "91:7", "91:8", "91:9", "91:10", "91:11",
       "91:12", "91:14", "91:15", "92:15", "111:3"
     ]
-  }
+  },
+  "alsoAllowed": [
+    { "rule": "naql", "verses": ["69:18"], "modes": ["continue"], "labelledAs": "izhar-riwayah", "line": 234, "reading": "naql as well as keeping the hamzah, when joined to 69:19" },
+    { "rule": "taqlil", "verses": ["8:44"], "modes": ["continue", "stop"], "line": 314, "reading": "open vowel" },
+    { "rule": "ra-tarqiq", "verses": ["8:44"], "modes": ["continue", "stop"], "line": 314, "reading": "heavy ra, with the open vowel" },
+    { "rule": "taqlil", "verses": ["20:9", "20:57", "20:58", "20:120", "20:127"], "modes": ["stop"], "line": 337, "reading": "open vowel at a stop on tanwin" },
+    { "rule": "dhawat-al-ya", "verses": "all", "modes": ["continue", "stop"], "line": 314, "reading": "open vowel" },
+    { "rule": "madd-badal", "verses": "all", "onlyWithWajh": true, "modes": ["continue", "stop"], "line": 171, "reading": "2 counts" },
+    { "rule": "madd-lin-mahmuz", "verses": "all", "onlyWithCounts": 4, "modes": ["continue", "stop"], "line": 179, "reading": "6 counts" }
+  ]
 }
 ```
