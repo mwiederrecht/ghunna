@@ -23,7 +23,7 @@ const PROJECT = LIVE ? "ghunna" : "ghunna-preview";
 const BASE = LIVE ? "https://ghunna.com" : "https://ghunna-preview.pages.dev";
 const run = (cmd: string, args: string[]) => execFileSync(cmd, args, { stdio: "inherit", env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: ACCOUNT } });
 
-run("npx", ["tsx", "tools/learn/build.mts", "--deploy", ...(LIVE ? ["--strict"] : ["--preview"])]);
+run("npx", ["tsx", "tools/learn/build.mts", "--deploy", ...(LIVE ? ["--strict"] : ["--preview"]), ...(!LIVE && process.argv.includes("--heard") ? ["--heard"] : [])]);
 
 run("node", ["tools/learn/og.mjs"]); // the sharing pictures; needs a browser
 

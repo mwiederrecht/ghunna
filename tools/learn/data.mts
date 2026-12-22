@@ -62,7 +62,8 @@ export function buildData(OUT: string, surahs: Surahs) {
       const H = hit(set.yes, false).map(span); // word indexes that carry the rule
       if (H.length && n >= 3 && n <= 7) find.push([s, a, [...v.text].slice(v.words[v.off]!.start).join("").split(" "), H, phrase(parseRef(`${s}:${a}`), set.yes)]);
     }
-    if (yes.length < 8 || no.length < 8 || find.length < 5) throw new Error(`exercise ${set.id}: only ${yes.length}/${no.length}/${find.length}`);
+    const min = process.argv.includes("--heard") ? 6 : 8;
+    if (yes.length < min || no.length < min || find.length < 5) throw new Error(`exercise ${set.id}: only ${yes.length}/${no.length}/${find.length}`);
     const y = yes.slice(0, 16), z = no.slice(0, 16);
     for (const item of [...y, ...z]) for (const rc of Object.keys(item[3])) publish(rc, refs.get(item));
     sets[set.id] = { yes: y, no: z, find: find.slice(0, 16) };

@@ -24,9 +24,12 @@ export function otherClip(r: string, v: string): number[] | null {
   const k = `${r}/${v}`, a = readings.audio[k]; if (!a) throw new Error(`no recording ${k}`);
   const [f, t] = a.at, at = `${f}-${t}`, seen = CHECKS[k];
   if (seen?.at === at) return seen.ok ? [f, t, f, t] : null;
+  if (HEARD) return null;
   listed.set(k, { k, url: OTHER.find((x) => x.id === r)!.url.replace("{nnn}", v.split(":")[0]!.padStart(3, "0")), t: [f, t, f, t], w: [1, a.words.length], text: a.words });
   return [f, t, f, t];
 }
+/** --heard: offer only clips that have already been heard and found right; the rest wait, their words stay on the page */
+const HEARD = process.argv.includes("--heard");
 const CACHE = "site/learn/data/clips.json";
 const cache: Record<string, number[]> = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : {};
 const used = new Set<string>();
@@ -46,7 +49,7 @@ export function clip(rec: string, r: Ref): number[] | null {
   }
   const c = cache[k] ?? null;
   const seen = c && CHECKS[k]?.at === c[0] + "-" + c[1] ? CHECKS[k] : null;
-  if (seen && !seen.ok) return null; // heard and found wrong: never offered
+  if (seen ? !seen.ok : HEARD) return null; // heard and found wrong: never offered
   return c && seen?.use ? [...seen.use, c[2]!, c[3]!] : c; // or a cut moved a little, and heard to be right
 }
 /**

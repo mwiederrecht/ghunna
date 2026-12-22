@@ -6,7 +6,8 @@
  */
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 const puppeteer = createRequire((process.env.PUPPETEER_FROM ?? process.cwd()) + "/x.js")("puppeteer-core");
 const { css, cards } = JSON.parse(readFileSync("site/og-cards.json", "utf8")), P = "site/public";
 const html = (c) => `<!doctype html><html lang="${c.lang}" dir="${c.dir}"><meta charset="utf-8"><style>${css}
@@ -24,13 +25,16 @@ const srv = createServer((q, r) => {
 }).listen(0, "127.0.0.1", async () => {
   const b = await puppeteer.launch({ executablePath: process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new", args: ["--mute-audio"] });
   const g = await b.newPage(); await g.setViewport({ width: 1200, height: 630 }); await g.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
-  mkdirSync(`${P}/og`, { recursive: true }); let n = 0; const wide = [];
+  mkdirSync(`${P}/og`, { recursive: true }); if (process.env.OG_CACHE) mkdirSync(process.env.OG_CACHE, { recursive: true }); let n = 0; const wide = [];
   for (let i = 0; i < cards.length; i++) {
     if (process.argv[2] && cards[i].lang !== process.argv[2]) continue;
-    await g.goto(`http://127.0.0.1:${srv.address().port}/card/${i}`, { waitUntil: "networkidle0" }); await g.evaluate(() => document.fonts.ready);
+    // OG_CACHE=<folder>: a picture whose page has not changed is not drawn again
+    const out = `${P}/og/${cards[i].f}.jpg`, kept = process.env.OG_CACHE && `${process.env.OG_CACHE}/${createHash("sha256").update(html(cards[i])).digest("hex").slice(0, 24)}.jpg`;
+    if (kept && existsSync(kept)) { copyFileSync(kept, out); n++; continue; }
+    await g.goto(`http://127.0.0.1:${srv.address().port}/card/${i}`, { waitUntil: "load" }); await g.evaluate(() => document.fonts.ready);
     const over = await g.evaluate(() => { const x = document.querySelector(".x"); if (x) { let s = parseFloat(getComputedStyle(x).fontSize); while (x.scrollWidth > x.clientWidth && s > 30) x.style.fontSize = (s -= 3) + "px"; } return document.body.scrollHeight > 644 || (x && x.scrollWidth > x.clientWidth); });
     if (over) wide.push(cards[i].f);
-    await g.screenshot({ path: `${P}/og/${cards[i].f}.jpg`, type: "jpeg", quality: 82 }); n++;
+    await g.screenshot({ path: `${P}/og/${cards[i].f}.jpg`, type: "jpeg", quality: 82 }); n++; if (kept && !over) copyFileSync(out, kept);
   }
   await b.close(); srv.close(); console.log(`${n} sharing pictures${wide.length ? "; too full: " + wide.join(", ") : ""}`); if (wide.length) process.exitCode = 1;
 });

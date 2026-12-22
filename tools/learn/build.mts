@@ -111,9 +111,11 @@ function render(lang: Lang, doc: Doc): string {
       examples++;
       const k = `e${Object.keys(clips).length + 1}`, cl: Record<string, number[]> = {};
       for (const rec of RECITERS) { const c = clip(rec.id, r); if (c) { cl[rec.id] = c; publish(rec.id, r); } }
-      if (!Object.keys(cl).length) throw new Error(`no recording for ${o.v} ${o.w ?? ""}`);
-      clips[k] = [r.s, cl]; scripts.add("player");
+      const mute = !Object.keys(cl).length; // no reciter's clip passed the listening check: the words stay, without a button
+      if (mute) silent.add(`${o.v} ${o.w ?? ""}`.trim()); else { clips[k] = [r.s, cl]; scripts.add("player"); }
       const full = r.w1 === 1 && r.w2 === parseRef(o.v!).w2;
+      if (mute) return "mini" in o ? `<figure class="ex mini"><span></span><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} <a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption></figure>`
+        : `<figure class="ex"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${P.translit ? `<p class="tr" lang="${SCR}">${roman(translit(r, stop))}</p>` : ""}<figcaption>${inner.trim()}</figcaption><div class="ctl"><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div></figure>`;
       if ("mini" in o) return `<figure class="ex mini" data-ex="${k}"><button class="play" type="button" data-act="play" aria-label="${T.play}"><span class="ic" aria-hidden="true"></span></button><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} <a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption><p class="msg" role="status"></p></figure>`;
       return `<figure class="ex" data-ex="${k}"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${P.translit ? `<p class="tr" lang="${SCR}">${roman(translit(r, stop))}</p>` : ""}<figcaption>${inner.trim()}</figcaption>
 <div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button><button type="button" data-act="loop" aria-pressed="false">${T.loop}</button>${full ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${reciter(RECITERS[0]!)}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
@@ -230,6 +232,7 @@ ${data}${[...scripts].map((s) => { if (!js[s]) throw new Error(`${where}: no scr
 }
 const cards: any[] = [];
 const OG: Record<string, string> = { home: "نّ مّ", izhar: "ء ه ع ح غ خ", idgham: "ي ن م و ل ر", iqlab: "ب", ikhfa: "ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ", qalqalah: "ق ط ب ج د", "heavy-light": "خ ص ض غ ط ق ظ", madd: "ا و ي" };
+const silent = new Set<string>();
 const missing = new Set<string>(), todo = new Set<string>();
 const urls: Array<{ u: string; alt?: Array<[string, string]> }> = [];
 let n = 0;
@@ -255,6 +258,7 @@ writeFileSync(join(OUT, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  R
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.map(({ u, alt }) => `<url><loc>${u}</loc>${(alt ?? []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${n} learning pages, ${examples} checked examples, ${saveClips()} clips${PREVIEW ? ", preview (noindex)" : ""}`);
+if (silent.size) console.log(`examples shown without a recording (${silent.size}): ${[...silent].join(", ")}`);
 const open = unchecked();
 if (open) { console.log(`clips not yet checked by listening: ${open} (run tools/learn/check-clips.py)`); if (process.argv.includes("--strict") || process.argv.includes("--deploy")) process.exit(1); }
 if (missing.size) { console.log(`links to pages not written yet (${missing.size}):`, [...new Set([...missing].map((x) => x.split("-> ")[1]))].join(", ")); if (process.argv.includes("--strict")) process.exit(1); }
