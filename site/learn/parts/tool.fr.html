@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Sourate <select name="surah"></select></label><label>Verset <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Je m’arrête à la fin du verset</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Écouter le verset</span></button><button type="button" data-prev>Verset précédent</button><button type="button" data-next>Verset suivant</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Toutes les règles de ce verset</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail": "Le chargement a échoué. Vérifiez votre connexion et réessayez.", "word": "Règles dans", "all": "Toutes les règles de ce verset. Appuyez sur un mot pour ne voir que les siennes.", "none": "Pas de règle particulière ici : dites chaque lettre comme elle est écrite.", "learn": "Apprendre cette règle", "src": "Source :", "tuhfah": "Tuhfat al-Atfal, vers", "jazariyyah": "al-Jazariyya, vers", "next": "la lettre suivante"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
