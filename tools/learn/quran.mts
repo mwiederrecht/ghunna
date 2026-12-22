@@ -118,6 +118,7 @@ export function translit(r: Ref, stop = false): string {
       let c = CON[l.base] ?? "";
       const n = L[i + 1];
       if (l.base === 0x644 && at(l, /^lam-shamsiyyah/) ) c = ""; // written, not said: the next letter is doubled
+      else if (l.base === 0x644 && !o && wi > 0 && at(l, /^lam-qamariyyah/)) c = "l-";
       if (l.base === 0x644 && n?.base === 0x644 && n.shadda && l.vowel === null && !l.shadda) c = "";
       if (l.vowel === null && l.tanwin === null && !l.shadda) {
         const nn = n ?? next;

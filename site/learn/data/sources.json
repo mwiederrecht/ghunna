@@ -1,1 +1,686 @@
-{}
+{
+ "H1": {
+  "en": "<a href=\"https://shamela.ws/book/7311/89\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 71</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/89\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧١</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>"
+ },
+ "H2": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>; <a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 72</a>; <a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">Ibn al-Jazari, al-Tamhid, p. 159</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>؛ <a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٢</a>؛ <a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">ابن الجزري، التمهيد في علم التجويد، ص ١٥٩</a>"
+ },
+ "H3": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>; <a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 72</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>؛ <a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٢</a>"
+ },
+ "H4": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>"
+ },
+ "H5": {
+  "en": "<a href=\"https://shamela.ws/book/22869/159\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 187</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/159\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٧</a>"
+ },
+ "H6": {
+  "en": "<a href=\"https://shamela.ws/book/26458/44\" rel=\"noopener\">al-Dani, al-Tahdid, p. 111</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>; <a href=\"https://shamela.ws/book/7311/91\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 73</a>",
+  "ar": "<a href=\"https://shamela.ws/book/26458/44\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١١١</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>؛ <a href=\"https://shamela.ws/book/7311/91\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٣</a>"
+ },
+ "H7": {
+  "en": "<a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/223</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>; <a href=\"https://shamela.ws/book/26458/44\" rel=\"noopener\">al-Dani, al-Tahdid, p. 111</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٣</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>؛ <a href=\"https://shamela.ws/book/26458/44\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١١١</a>"
+ },
+ "H8": {
+  "en": "<a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 72</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٢</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>"
+ },
+ "H9": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 177</a>; <a href=\"https://shamela.ws/book/12754/32\" rel=\"noopener\">Mahmud Bassah, al-Amid fi Ilm al-Tajwid, p. 34</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٧</a>؛ <a href=\"https://shamela.ws/book/12754/32\" rel=\"noopener\">محمود بسة، العميد في علم التجويد، ص ٣٤</a>"
+ },
+ "H10": {
+  "en": "<a href=\"https://shamela.ws/book/12754/33\" rel=\"noopener\">Mahmud Bassah, al-Amid fi Ilm al-Tajwid, p. 35</a>",
+  "ar": "<a href=\"https://shamela.ws/book/12754/33\" rel=\"noopener\">محمود بسة، العميد في علم التجويد، ص ٣٥</a>"
+ },
+ "H11": {
+  "en": "<a href=\"https://shamela.ws/book/21580/41\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 69</a>",
+  "ar": "<a href=\"https://shamela.ws/book/21580/41\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٦٩</a>"
+ },
+ "H12": {
+  "en": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 59</a>",
+  "ar": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ٥٩</a>"
+ },
+ "H13": {
+  "en": "<a href=\"https://shamela.ws/book/22869/152\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 180</a>; <a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 72</a>; <a href=\"https://shamela.ws/book/12754/32\" rel=\"noopener\">Mahmud Bassah, al-Amid fi Ilm al-Tajwid, p. 34</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/152\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٠</a>؛ <a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٢</a>؛ <a href=\"https://shamela.ws/book/12754/32\" rel=\"noopener\">محمود بسة، العميد في علم التجويد، ص ٣٤</a>"
+ },
+ "H14": {
+  "en": "<a href=\"https://shamela.ws/book/7311/119\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 93</a>; <a href=\"https://shamela.ws/book/21580/47\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 75</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/119\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٣</a>؛ <a href=\"https://shamela.ws/book/21580/47\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٧٥</a>"
+ },
+ "H15": {
+  "en": "<a href=\"https://shamela.ws/book/21580/48\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 76</a>",
+  "ar": "<a href=\"https://shamela.ws/book/21580/48\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٧٦</a>"
+ },
+ "H16": {
+  "en": "<a href=\"https://shamela.ws/book/21580/42\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 70</a>",
+  "ar": "<a href=\"https://shamela.ws/book/21580/42\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٧٠</a>"
+ },
+ "H17": {
+  "en": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 125</a>",
+  "ar": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ١٢٥</a>"
+ },
+ "H18": {
+  "en": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 125</a>; <a href=\"https://shamela.ws/book/22869/147\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 173</a>",
+  "ar": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ١٢٥</a>؛ <a href=\"https://shamela.ws/book/22869/147\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٣</a>"
+ },
+ "H19": {
+  "en": "<a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">Ibn al-Jazari, al-Tamhid, p. 159</a>; <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 125</a>",
+  "ar": "<a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">ابن الجزري، التمهيد في علم التجويد، ص ١٥٩</a>؛ <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ١٢٥</a>"
+ },
+ "H20": {
+  "en": "Embong, Mohd Yasin and Azmi, Synesis 15(1), 2023",
+  "ar": "Embong وآخرون، مجلة Synesis، ٢٠٢٣"
+ },
+ "H21": {
+  "en": "<a href=\"https://so03.tci-thaijo.org/index.php/liberalarts/index\" rel=\"noopener\">Kraisame and Samoh, Journal of Liberal Arts (Thammasat) 22(2), 2022</a>",
+  "ar": "<a href=\"https://so03.tci-thaijo.org/index.php/liberalarts/index\" rel=\"noopener\">Kraisame وSamoh، مجلة Journal of Liberal Arts، ٢٠٢٢</a>"
+ },
+ "H22": {
+  "en": "<a href=\"https://shamela.ws/book/38104/121\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 129</a>; <a href=\"https://shamela.ws/book/7311/234\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 181</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/121\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ١٢٩</a>؛ <a href=\"https://shamela.ws/book/7311/234\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٨١</a>"
+ },
+ "H23": {
+  "en": "<a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/223</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٣</a>"
+ },
+ "H24": {
+  "en": "<a href=\"https://shamela.ws/book/22642/523\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/25</a>; <a href=\"https://shamela.ws/book/22642/524\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/26</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/523\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٥</a>؛ <a href=\"https://shamela.ws/book/22642/524\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٦</a>"
+ },
+ "H25": {
+  "en": "<a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 72</a>; <a href=\"https://shamela.ws/book/22869/153\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 181</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٢</a>؛ <a href=\"https://shamela.ws/book/22869/153\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨١</a>"
+ },
+ "H26": {
+  "en": "<a href=\"https://shamela.ws/book/22869/153\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 181</a>; <a href=\"https://shamela.ws/book/22869/154\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 182</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/153\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨١</a>؛ <a href=\"https://shamela.ws/book/22869/154\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٢</a>"
+ },
+ "H27": {
+  "en": "<a href=\"https://shamela.ws/book/22869/154\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 182</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/154\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٢</a>"
+ },
+ "H28": {
+  "en": "<a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 72</a>; <a href=\"https://shamela.ws/book/21580/46\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 74</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/90\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٧٢</a>؛ <a href=\"https://shamela.ws/book/21580/46\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٧٤</a>"
+ },
+ "H29": {
+  "en": "<a href=\"https://shamela.ws/book/26458/50\" rel=\"noopener\">al-Dani, al-Tahdid, p. 117</a>; <a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">Ibn al-Jazari, al-Tamhid, p. 159</a>",
+  "ar": "<a href=\"https://shamela.ws/book/26458/50\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١١٧</a>؛ <a href=\"https://shamela.ws/book/8194/112\" rel=\"noopener\">ابن الجزري، التمهيد في علم التجويد، ص ١٥٩</a>"
+ },
+ "H30": {
+  "en": "<a href=\"https://shamela.ws/book/22869/147\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 173</a>; <a href=\"https://shamela.ws/book/7311/84\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 68</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/147\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٣</a>؛ <a href=\"https://shamela.ws/book/7311/84\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٦٨</a>"
+ },
+ "H31": {
+  "en": "<a href=\"https://shamela.ws/book/26458/101\" rel=\"noopener\">al-Dani, al-Tahdid, p. 168</a>; <a href=\"https://shamela.ws/book/26458/102\" rel=\"noopener\">al-Dani, al-Tahdid, p. 169</a>",
+  "ar": "<a href=\"https://shamela.ws/book/26458/101\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١٦٨</a>؛ <a href=\"https://shamela.ws/book/26458/102\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١٦٩</a>"
+ },
+ "H32": {
+  "en": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 123</a>; <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 122</a>",
+  "ar": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ١٢٣</a>؛ <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ١٢٢</a>"
+ },
+ "H33": {
+  "en": "<a href=\"https://shamela.ws/book/38104/112\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 119</a>; <a href=\"https://doi.org/10.6007/IJARBSS/v14-i5/21525\" rel=\"noopener\">Rajeh and others, IJARBSS 14(5), 2024</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/112\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ١١٩</a>؛ <a href=\"https://doi.org/10.6007/IJARBSS/v14-i5/21525\" rel=\"noopener\">Rajeh وآخرون، مجلة IJARBSS، ٢٠٢٤</a>"
+ },
+ "H34": {
+  "en": "<a href=\"https://doi.org/10.6007/IJARBSS/v14-i5/21525\" rel=\"noopener\">Rajeh and others, IJARBSS 14(5), 2024</a>",
+  "ar": "<a href=\"https://doi.org/10.6007/IJARBSS/v14-i5/21525\" rel=\"noopener\">Rajeh وآخرون، مجلة IJARBSS، ٢٠٢٤</a>"
+ },
+ "H35": {
+  "en": "<a href=\"https://doi.org/10.6007/IJARBSS/v14-i5/21525\" rel=\"noopener\">Rajeh and others, IJARBSS 14(5), 2024</a>",
+  "ar": "<a href=\"https://doi.org/10.6007/IJARBSS/v14-i5/21525\" rel=\"noopener\">Rajeh وآخرون، مجلة IJARBSS، ٢٠٢٤</a>"
+ },
+ "H36": {
+  "en": "<a href=\"https://shamela.ws/book/22869/142\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 168</a>; <a href=\"https://shamela.ws/book/7311/79\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 63</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/142\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٦٨</a>؛ <a href=\"https://shamela.ws/book/7311/79\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٦٣</a>"
+ },
+ "H37": {
+  "en": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/222</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٢</a>"
+ },
+ "H38": {
+  "en": "<a href=\"https://shamela.ws/book/22642/524\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/26</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/524\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٦</a>"
+ },
+ "H39": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 83</a>; <a href=\"https://shamela.ws/book/26458/44\" rel=\"noopener\">al-Dani, al-Tahdid, p. 111</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٨٣</a>؛ <a href=\"https://shamela.ws/book/26458/44\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١١١</a>"
+ },
+ "H40": {
+  "en": "<a href=\"https://shamela.ws/book/21580/21\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 45</a>; <a href=\"https://shamela.ws/book/38104/75\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 80</a>",
+  "ar": "<a href=\"https://shamela.ws/book/21580/21\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٤٥</a>؛ <a href=\"https://shamela.ws/book/38104/75\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ٨٠</a>"
+ },
+ "H41": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 85</a>; <a href=\"https://shamela.ws/book/7311/190\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 146</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٨٥</a>؛ <a href=\"https://shamela.ws/book/7311/190\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٤٦</a>"
+ },
+ "H42": {
+  "en": "<a href=\"https://shamela.ws/book/12754/62\" rel=\"noopener\">Mahmud Bassah, al-Amid fi Ilm al-Tajwid, p. 65</a>",
+  "ar": "<a href=\"https://shamela.ws/book/12754/62\" rel=\"noopener\">محمود بسة، العميد في علم التجويد، ص ٦٥</a>"
+ },
+ "H43": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 85</a>; <a href=\"https://shamela.ws/book/7311/189\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 145</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٨٥</a>؛ <a href=\"https://shamela.ws/book/7311/189\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٤٥</a>"
+ },
+ "H44": {
+  "en": "<a href=\"https://shamela.ws/book/38104/75\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 80</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/75\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ٨٠</a>"
+ },
+ "H45": {
+  "en": "<a href=\"https://shamela.ws/book/38104/76\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 81</a>; <a href=\"https://shamela.ws/book/7311/189\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 145</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/76\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ٨١</a>؛ <a href=\"https://shamela.ws/book/7311/189\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٤٥</a>"
+ },
+ "H46": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 86</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٨٦</a>"
+ },
+ "H47": {
+  "en": "<a href=\"https://shamela.ws/book/7311/189\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 145</a>; <a href=\"https://shamela.ws/book/12754/63\" rel=\"noopener\">Mahmud Bassah, al-Amid fi Ilm al-Tajwid, p. 66</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/189\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٤٥</a>؛ <a href=\"https://shamela.ws/book/12754/63\" rel=\"noopener\">محمود بسة، العميد في علم التجويد، ص ٦٦</a>"
+ },
+ "H48": {
+  "en": "<a href=\"https://shamela.ws/book/12754/63\" rel=\"noopener\">Mahmud Bassah, al-Amid fi Ilm al-Tajwid, p. 66</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 87</a>",
+  "ar": "<a href=\"https://shamela.ws/book/12754/63\" rel=\"noopener\">محمود بسة، العميد في علم التجويد، ص ٦٦</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٨٧</a>"
+ },
+ "H49": {
+  "en": "<a href=\"https://shamela.ws/book/21580/21\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 45</a>; <a href=\"https://shamela.ws/book/38104/74\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 79</a>",
+  "ar": "<a href=\"https://shamela.ws/book/21580/21\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٤٥</a>؛ <a href=\"https://shamela.ws/book/38104/74\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ٧٩</a>"
+ },
+ "H50": {
+  "en": "<a href=\"https://shamela.ws/book/7311/119\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 93</a>; <a href=\"https://shamela.ws/book/22869/152\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 180</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/119\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٣</a>؛ <a href=\"https://shamela.ws/book/22869/152\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٠</a>"
+ },
+ "H51": {
+  "en": "<a href=\"https://shamela.ws/book/22869/241\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 281</a>; <a href=\"https://shamela.ws/book/7311/125\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 97</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/241\" rel=\"noopener\">المرصفي، هداية القاري، ص ٢٨١</a>؛ <a href=\"https://shamela.ws/book/7311/125\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٧</a>"
+ },
+ "H52": {
+  "en": "<a href=\"https://shamela.ws/book/7311/127\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 99</a>; <a href=\"https://shamela.ws/book/38075/71\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 73</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/127\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٩</a>؛ <a href=\"https://shamela.ws/book/38075/71\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٧٣</a>"
+ },
+ "H53": {
+  "en": "<a href=\"https://shamela.ws/book/7311/125\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 97</a>; <a href=\"https://shamela.ws/book/22869/241\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 281</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/125\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٧</a>؛ <a href=\"https://shamela.ws/book/22869/241\" rel=\"noopener\">المرصفي، هداية القاري، ص ٢٨١</a>"
+ },
+ "H54": {
+  "en": "<a href=\"https://shamela.ws/book/7311/126\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 98</a>; <a href=\"https://shamela.ws/book/7311/127\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 99</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/126\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٨</a>؛ <a href=\"https://shamela.ws/book/7311/127\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٩</a>"
+ },
+ "H55": {
+  "en": "<a href=\"https://shamela.ws/book/7311/126\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 98</a>; <a href=\"https://shamela.ws/book/22869/246\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 286</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/126\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٨</a>؛ <a href=\"https://shamela.ws/book/22869/246\" rel=\"noopener\">المرصفي، هداية القاري، ص ٢٨٦</a>"
+ },
+ "H56": {
+  "en": "<a href=\"https://shamela.ws/book/22869/246\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 286</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/246\" rel=\"noopener\">المرصفي، هداية القاري، ص ٢٨٦</a>"
+ },
+ "H57": {
+  "en": "<a href=\"https://shamela.ws/book/7311/146\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 113</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/146\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١١٣</a>"
+ },
+ "H58": {
+  "en": "<a href=\"https://shamela.ws/book/22869/265\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 305</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/265\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٠٥</a>"
+ },
+ "H59": {
+  "en": "<a href=\"https://shamela.ws/book/7311/134\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 105</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/134\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٠٥</a>"
+ },
+ "H60": {
+  "en": "<a href=\"https://shamela.ws/book/22869/279\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 319</a>; <a href=\"https://shamela.ws/book/22869/281\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 321</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/279\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣١٩</a>؛ <a href=\"https://shamela.ws/book/22869/281\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٢١</a>"
+ },
+ "H61": {
+  "en": "<a href=\"https://shamela.ws/book/22869/294\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 334</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/294\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٣٤</a>"
+ },
+ "H62": {
+  "en": "<a href=\"https://shamela.ws/book/7311/155\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 118</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/155\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١١٨</a>"
+ },
+ "H63": {
+  "en": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n623_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ف</a>; <a href=\"https://shamela.ws/book/7311/271\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 217</a>",
+  "ar": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n623_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ف</a>؛ <a href=\"https://shamela.ws/book/7311/271\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢١٧</a>"
+ },
+ "H64": {
+  "en": "<a href=\"https://shamela.ws/book/7311/363\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 293</a>; <a href=\"https://shamela.ws/book/7311/272\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 218</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/363\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٩٣</a>؛ <a href=\"https://shamela.ws/book/7311/272\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢١٨</a>"
+ },
+ "H65": {
+  "en": "<a href=\"https://shamela.ws/book/7311/136\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 106</a>; <a href=\"https://shamela.ws/book/22869/299\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 339</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/136\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٠٦</a>؛ <a href=\"https://shamela.ws/book/22869/299\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٣٩</a>"
+ },
+ "H66": {
+  "en": "<a href=\"https://shamela.ws/book/38075/78\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 80</a>; <a href=\"https://shamela.ws/book/7311/363\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 293</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38075/78\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٨٠</a>؛ <a href=\"https://shamela.ws/book/7311/363\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٩٣</a>"
+ },
+ "H67": {
+  "en": "<a href=\"https://shamela.ws/book/22869/516\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 570</a>; <a href=\"https://shamela.ws/book/7311/137\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 107</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/516\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٧٠</a>؛ <a href=\"https://shamela.ws/book/7311/137\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٠٧</a>"
+ },
+ "H68": {
+  "en": "<a href=\"https://shamela.ws/book/22869/454\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 502</a>; <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n625_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ق</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/454\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٠٢</a>؛ <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n625_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ق</a>"
+ },
+ "H69": {
+  "en": "<a href=\"https://shamela.ws/book/7311/144\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 112</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/144\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١١٢</a>"
+ },
+ "H71": {
+  "en": "<a href=\"https://shamela.ws/book/7311/205\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 158</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/205\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٥٨</a>"
+ },
+ "H72": {
+  "en": "<a href=\"https://shamela.ws/book/8194/73\" rel=\"noopener\">Ibn al-Jazari, al-Tamhid, p. 119</a>; <a href=\"https://shamela.ws/book/7311/205\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 158</a>",
+  "ar": "<a href=\"https://shamela.ws/book/8194/73\" rel=\"noopener\">ابن الجزري، التمهيد في علم التجويد، ص ١١٩</a>؛ <a href=\"https://shamela.ws/book/7311/205\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٥٨</a>"
+ },
+ "H73": {
+  "en": "<a href=\"https://shamela.ws/book/8194/73\" rel=\"noopener\">Ibn al-Jazari, al-Tamhid, p. 119</a>; <a href=\"https://shamela.ws/book/21580/17\" rel=\"noopener\">Safwat Mahmud Salim, Fath Rabb al-Bariyyah, p. 41</a>",
+  "ar": "<a href=\"https://shamela.ws/book/8194/73\" rel=\"noopener\">ابن الجزري، التمهيد في علم التجويد، ص ١١٩</a>؛ <a href=\"https://shamela.ws/book/21580/17\" rel=\"noopener\">صفوت محمود سالم، فتح رب البرية، ص ٤١</a>"
+ },
+ "H74": {
+  "en": "<a href=\"https://shamela.ws/book/7311/207\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 158</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/207\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٥٨</a>"
+ },
+ "H75": {
+  "en": "<a href=\"https://shamela.ws/book/7311/208\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 159</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 120</a>; <a href=\"https://shamela.ws/book/7311/209\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 160</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/208\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٥٩</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٢٠</a>؛ <a href=\"https://shamela.ws/book/7311/209\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٠</a>"
+ },
+ "H76": {
+  "en": "<a href=\"https://shamela.ws/book/7311/209\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 160</a>; <a href=\"https://shamela.ws/book/7311/210\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 161</a>; <a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 162</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/209\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٠</a>؛ <a href=\"https://shamela.ws/book/7311/210\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦١</a>؛ <a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٢</a>"
+ },
+ "H77": {
+  "en": "<a href=\"https://shamela.ws/book/7311/216\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 167</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/216\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٧</a>"
+ },
+ "H78": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 124</a>; <a href=\"https://shamela.ws/book/7311/213\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 164</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٢٤</a>؛ <a href=\"https://shamela.ws/book/7311/213\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٤</a>"
+ },
+ "H79": {
+  "en": "<a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 162</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 132</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٢</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٣٢</a>"
+ },
+ "H80": {
+  "en": "<a href=\"https://shamela.ws/book/7311/214\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 165</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 131</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/214\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٥</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٣١</a>"
+ },
+ "H81": {
+  "en": "<a href=\"https://shamela.ws/book/7311/215\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 166</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/215\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٦٦</a>"
+ },
+ "H82": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 63</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٦٣</a>"
+ },
+ "H83": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 64</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٦٤</a>"
+ },
+ "H84": {
+  "en": "<a href=\"https://doi.org/10.1371/journal.pone.0127040\" rel=\"noopener\">Freitas and others, PLoS One, 2015</a>",
+  "ar": "<a href=\"https://doi.org/10.1371/journal.pone.0127040\" rel=\"noopener\">Freitas وآخرون، مجلة PLoS One، ٢٠١٥</a>"
+ },
+ "H85": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 67</a>; <a href=\"https://shamela.ws/book/7311/170\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 129</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٦٧</a>؛ <a href=\"https://shamela.ws/book/7311/170\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٢٩</a>"
+ },
+ "H86": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 69</a>; <a href=\"https://shamela.ws/book/22642/209\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/201</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٦٩</a>؛ <a href=\"https://shamela.ws/book/22642/209\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٠١</a>"
+ },
+ "H87": {
+  "en": "<a href=\"https://shamela.ws/book/26458/50\" rel=\"noopener\">al-Dani, al-Tahdid, p. 117</a>; <a href=\"https://shamela.ws/book/7311/82\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 66</a>",
+  "ar": "<a href=\"https://shamela.ws/book/26458/50\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١١٧</a>؛ <a href=\"https://shamela.ws/book/7311/82\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٦٦</a>"
+ },
+ "H88": {
+  "en": "<a href=\"https://shamela.ws/book/22869/155\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 183</a>; <a href=\"https://shamela.ws/book/22869/156\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 184</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/155\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٣</a>؛ <a href=\"https://shamela.ws/book/22869/156\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٤</a>"
+ },
+ "H89": {
+  "en": "<a href=\"https://shamela.ws/book/22869/146\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 172</a>; <a href=\"https://shamela.ws/book/7311/83\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 67</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/146\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٢</a>؛ <a href=\"https://shamela.ws/book/7311/83\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٦٧</a>"
+ },
+ "H91": {
+  "en": "<a href=\"https://shamela.ws/book/22869/159\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 187</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/159\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٧</a>"
+ },
+ "H92": {
+  "en": "<a href=\"https://shamela.ws/book/22869/159\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 187</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/159\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٨٧</a>"
+ },
+ "H93": {
+  "en": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 46</a>",
+  "ar": "<a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ٤٦</a>"
+ },
+ "H94": {
+  "en": "<a href=\"https://shamela.ws/book/7311/80\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 64</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/80\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٦٤</a>"
+ },
+ "H95": {
+  "en": "<a href=\"https://shamela.ws/book/7311/223\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 171</a>; <a href=\"https://shamela.ws/book/7311/229\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 176</a>; <a href=\"https://shamela.ws/book/7311/226\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 174</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/223\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧١</a>؛ <a href=\"https://shamela.ws/book/7311/229\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٦</a>؛ <a href=\"https://shamela.ws/book/7311/226\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٤</a>"
+ },
+ "H96": {
+  "en": "<a href=\"https://shamela.ws/book/7311/224\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 172</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/224\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٢</a>"
+ },
+ "H97": {
+  "en": "<a href=\"https://shamela.ws/book/7311/224\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 172</a>; <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n622_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ع</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/224\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٢</a>؛ <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n622_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ع</a>"
+ },
+ "H98": {
+  "en": "<a href=\"https://shamela.ws/book/7311/230\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 177</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/230\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٧</a>"
+ },
+ "H99": {
+  "en": "<a href=\"https://shamela.ws/book/7311/230\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 177</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/230\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٧</a>"
+ },
+ "H100": {
+  "en": "<a href=\"https://shamela.ws/book/7311/227\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 175</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/227\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٥</a>"
+ },
+ "H101": {
+  "en": "<a href=\"https://shamela.ws/book/7311/228\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 176</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/228\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٦</a>"
+ },
+ "H102": {
+  "en": "<a href=\"https://shamela.ws/book/7311/225\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 173</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/225\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٣</a>"
+ },
+ "H103": {
+  "en": "<a href=\"https://shamela.ws/book/7311/76\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 60</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/76\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٦٠</a>"
+ },
+ "H104": {
+  "en": "<a href=\"https://shamela.ws/book/22642/523\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 2/25</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/523\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ٢/٢٥</a>"
+ },
+ "H105": {
+  "en": "<a href=\"https://shamela.ws/book/7311/227\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 175</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/227\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٥</a>"
+ },
+ "H106": {
+  "en": "<a href=\"https://shamela.ws/book/7311/277\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 222</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/277\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٢٢</a>"
+ },
+ "H107": {
+  "en": "<a href=\"https://shamela.ws/book/7311/277\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 222</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 387</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/277\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٢٢</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٨٧</a>"
+ },
+ "H108": {
+  "en": "<a href=\"https://shamela.ws/book/7311/278\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 223</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/278\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٢٣</a>"
+ },
+ "H109": {
+  "en": "<a href=\"https://shamela.ws/book/7311/280\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 225</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/280\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٢٥</a>"
+ },
+ "H110": {
+  "en": "<a href=\"https://shamela.ws/book/7311/280\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 225</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/280\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٢٥</a>"
+ },
+ "H111": {
+  "en": "<a href=\"https://shamela.ws/book/7311/283\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 228</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/283\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٢٨</a>"
+ },
+ "H112": {
+  "en": "<a href=\"https://shamela.ws/book/7311/285\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 230</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/285\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣٠</a>"
+ },
+ "H113": {
+  "en": "<a href=\"https://shamela.ws/book/7311/287\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 232</a>; <a href=\"https://shamela.ws/book/7311/288\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 233</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/287\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣٢</a>؛ <a href=\"https://shamela.ws/book/7311/288\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣٣</a>"
+ },
+ "H114": {
+  "en": "<a href=\"https://shamela.ws/book/7311/285\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 230</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 389</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/285\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣٠</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٨٩</a>"
+ },
+ "H115": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 389</a>; <a href=\"https://shamela.ws/book/7311/286\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 231</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٨٩</a>؛ <a href=\"https://shamela.ws/book/7311/286\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣١</a>"
+ },
+ "H116": {
+  "en": "<a href=\"https://sunnah.com/tirmidhi:2927\" rel=\"noopener\">al-Tirmidhi, hadith 2927</a>; <a href=\"https://sunnah.com/abudawud:4001\" rel=\"noopener\">Abu Dawud, hadith 4001</a>",
+  "ar": "<a href=\"https://sunnah.com/tirmidhi:2927\" rel=\"noopener\">سنن الترمذي، حديث ٢٩٢٧</a>؛ <a href=\"https://sunnah.com/abudawud:4001\" rel=\"noopener\">سنن أبي داود، حديث ٤٠٠١</a>"
+ },
+ "H117": {
+  "en": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n629_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ث</a>",
+  "ar": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n629_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ث</a>"
+ },
+ "H118": {
+  "en": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n621_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page س</a>",
+  "ar": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n621_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص س</a>"
+ },
+ "H119": {
+  "en": "<a href=\"https://shamela.ws/book/22869/458\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 509</a>; <a href=\"https://shamela.ws/book/7311/234\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 181</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/458\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٠٩</a>؛ <a href=\"https://shamela.ws/book/7311/234\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٨١</a>"
+ },
+ "H120": {
+  "en": "<a href=\"https://shamela.ws/book/7311/235\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 182</a>; <a href=\"https://shamela.ws/book/22869/459\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 510</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/235\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٨٢</a>؛ <a href=\"https://shamela.ws/book/22869/459\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥١٠</a>"
+ },
+ "H121": {
+  "en": "<a href=\"https://shamela.ws/book/22869/461\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 512</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/461\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥١٢</a>"
+ },
+ "H122": {
+  "en": "<a href=\"https://shamela.ws/book/22869/463\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 514</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/463\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥١٤</a>"
+ },
+ "H123": {
+  "en": "<a href=\"https://shamela.ws/book/22869/464\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 515</a>; <a href=\"https://shamela.ws/book/7311/239\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 186</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/464\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥١٥</a>؛ <a href=\"https://shamela.ws/book/7311/239\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٨٦</a>"
+ },
+ "H124": {
+  "en": "<a href=\"https://shamela.ws/book/22869/460\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 511</a>; <a href=\"https://shamela.ws/book/22869/290\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 330</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/460\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥١١</a>؛ <a href=\"https://shamela.ws/book/22869/290\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٣٠</a>"
+ },
+ "H125": {
+  "en": "<a href=\"https://shamela.ws/book/22869/289\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 329</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/289\" rel=\"noopener\">المرصفي، هداية القاري، ص ٣٢٩</a>"
+ },
+ "H126": {
+  "en": "<a href=\"https://shamela.ws/book/7311/290\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 234</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/290\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣٤</a>"
+ },
+ "H127": {
+  "en": "<a href=\"https://shamela.ws/book/7311/352\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 285</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/352\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨٥</a>"
+ },
+ "H128": {
+  "en": "<a href=\"https://shamela.ws/book/7311/349\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 283</a>; <a href=\"https://shamela.ws/book/7311/350\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 284</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/349\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨٣</a>؛ <a href=\"https://shamela.ws/book/7311/350\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨٤</a>"
+ },
+ "H129": {
+  "en": "<a href=\"https://shamela.ws/book/7311/345\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 280</a>; <a href=\"https://shamela.ws/book/7311/346\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 281</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/345\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨٠</a>؛ <a href=\"https://shamela.ws/book/7311/346\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨١</a>"
+ },
+ "H130": {
+  "en": "<a href=\"https://shamela.ws/book/7311/346\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 281</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/346\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨١</a>"
+ },
+ "H131": {
+  "en": "<a href=\"https://shamela.ws/book/22869/451\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 499</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/451\" rel=\"noopener\">المرصفي، هداية القاري، ص ٤٩٩</a>"
+ },
+ "H132": {
+  "en": "<a href=\"https://shamela.ws/book/7311/353\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 285</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/353\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٨٥</a>"
+ },
+ "H133": {
+  "en": "<a href=\"https://shamela.ws/book/22869/455\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 503</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/455\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٠٣</a>"
+ },
+ "H134": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 411</a>; <a href=\"https://shamela.ws/book/38075/308\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 310</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٤١١</a>؛ <a href=\"https://shamela.ws/book/38075/308\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٣١٠</a>"
+ },
+ "H135": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 408</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 409</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٤٠٨</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٤٠٩</a>"
+ },
+ "H136": {
+  "en": "<a href=\"https://shamela.ws/book/7311/292\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 235</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/292\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٣٥</a>"
+ },
+ "H137": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 579</a>; <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n618_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ل</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٧٩</a>؛ <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n618_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ل</a>"
+ },
+ "H138": {
+  "en": "<a href=\"https://shamela.ws/book/7311/225\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 173</a>; <a href=\"https://shamela.ws/book/38075/292\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 294</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/225\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٧٣</a>؛ <a href=\"https://shamela.ws/book/38075/292\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٢٩٤</a>"
+ },
+ "H139": {
+  "en": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n619_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page م</a>; <a href=\"https://shamela.ws/book/7311/236\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 183</a>",
+  "ar": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n619_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص م</a>؛ <a href=\"https://shamela.ws/book/7311/236\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٨٣</a>"
+ },
+ "H140": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 579</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٧٩</a>"
+ },
+ "H141": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 580</a>; <a href=\"https://shamela.ws/book/38075/218\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Wafi, p. 220</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٨٠</a>؛ <a href=\"https://shamela.ws/book/38075/218\" rel=\"noopener\">عبد الفتاح القاضي، الوافي في شرح الشاطبية، ص ٢٢٠</a>"
+ },
+ "H142": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 579</a>; <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 580</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٧٩</a>؛ <a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٨٠</a>"
+ },
+ "H143": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 578</a>; <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n627_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ش</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٧٨</a>؛ <a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n627_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ش</a>"
+ },
+ "H144": {
+  "en": "<a href=\"https://shamela.ws/book/7311/253\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 199</a>; <a href=\"https://shamela.ws/book/7311/361\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 291</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/253\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ١٩٩</a>؛ <a href=\"https://shamela.ws/book/7311/361\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٩١</a>"
+ },
+ "H145": {
+  "en": "<a href=\"https://shamela.ws/book/7311/254\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 200</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/254\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٠٠</a>"
+ },
+ "H146": {
+  "en": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n628_w900.jpg\" rel=\"noopener\">Madinah mushaf (1440 AH), notes at the back, page ت</a>; <a href=\"https://shamela.ws/book/7311/362\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 292</a>",
+  "ar": "<a href=\"https://archive.org/download/quran-pdf-mushaf-madinah-hafs-1440/page/n628_w900.jpg\" rel=\"noopener\">مصحف المدينة النبوية (١٤٤٠هـ)، التعريف بالمصحف، ص ت</a>؛ <a href=\"https://shamela.ws/book/7311/362\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٩٢</a>"
+ },
+ "H147": {
+  "en": "<a href=\"https://shamela.ws/book/7311/264\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 210</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/264\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢١٠</a>"
+ },
+ "H148": {
+  "en": "<a href=\"https://shamela.ws/book/7311/362\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 292</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/362\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٢٩٢</a>"
+ },
+ "H149": {
+  "en": "<a href=\"https://shamela.ws/book/7311/56\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 44</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/56\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٤٤</a>"
+ },
+ "H150": {
+  "en": "<a href=\"https://shamela.ws/book/7311/61\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 48</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/61\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٤٨</a>"
+ },
+ "H151": {
+  "en": "<a href=\"https://shamela.ws/book/22869/514\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 568</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/514\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٦٨</a>"
+ },
+ "H152": {
+  "en": "<a href=\"https://shamela.ws/book/22869/515\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 569</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/515\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٦٩</a>"
+ },
+ "H153": {
+  "en": "<a href=\"https://shamela.ws/book/22869/515\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 569</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/515\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٦٩</a>"
+ },
+ "H154": {
+  "en": "<a href=\"https://shamela.ws/book/22869/508\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 561</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/508\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٦١</a>"
+ },
+ "H155": {
+  "en": "<a href=\"https://shamela.ws/book/22869/513\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 567</a>; <a href=\"https://shamela.ws/book/22869/511\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 564</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/513\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٦٧</a>؛ <a href=\"https://shamela.ws/book/22869/511\" rel=\"noopener\">المرصفي، هداية القاري، ص ٥٦٤</a>"
+ },
+ "H156": {
+  "en": "<a href=\"https://shamela.ws/book/7311/53\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 42</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/53\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٤٢</a>"
+ },
+ "H157": {
+  "en": "<a href=\"https://shamela.ws/book/22869/151\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 179</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/151\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٩</a>"
+ },
+ "H158": {
+  "en": "<a href=\"https://shamela.ws/book/22869/146\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 172</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/146\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٢</a>"
+ },
+ "H159": {
+  "en": "<a href=\"https://shamela.ws/book/22869/146\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 172</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/146\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٧٢</a>"
+ },
+ "H160": {
+  "en": "<a href=\"https://shamela.ws/book/22869/142\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 168</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/142\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٦٨</a>"
+ },
+ "H161": {
+  "en": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/222</a>; <a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/223</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٢</a>؛ <a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٣</a>"
+ },
+ "H162": {
+  "en": "<a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/223</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/231\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٣</a>"
+ },
+ "H163": {
+  "en": "<a href=\"https://shamela.ws/book/26458/52\" rel=\"noopener\">al-Dani, al-Tahdid, p. 119</a>",
+  "ar": "<a href=\"https://shamela.ws/book/26458/52\" rel=\"noopener\">أبو عمرو الداني، التحديد في الإتقان والتجويد، ص ١١٩</a>"
+ },
+ "H164": {
+  "en": "<a href=\"https://shamela.ws/book/38104/76\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 81</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/76\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ٨١</a>"
+ },
+ "H165": {
+  "en": "<a href=\"https://shamela.ws/book/38104/75\" rel=\"noopener\">Feryal Zakariyya al-Abd, al-Mizan fi Ahkam Tajwid al-Quran, p. 80</a>; <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">Makki Nasr al-Juraysi, Nihayat al-Qawl al-Mufid, p. 56</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/75\" rel=\"noopener\">فريال زكريا العبد، الميزان في أحكام تجويد القرآن، ص ٨٠</a>؛ <a href=\"https://archive.org/details/0983Pdf\" rel=\"noopener\">محمد مكي نصر الجريسي، نهاية القول المفيد، ص ٥٦</a>"
+ },
+ "H166": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 120</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٢٠</a>"
+ },
+ "H167": {
+  "en": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/222</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22642/230\" rel=\"noopener\">ابن الجزري، النشر في القراءات العشر ١/٢٢٢</a>"
+ },
+ "H168": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 113</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١١٣</a>"
+ },
+ "H169": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 88</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ٨٨</a>"
+ },
+ "H170": {
+  "en": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 109</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869\" rel=\"noopener\">المرصفي، هداية القاري، ص ١٠٩</a>"
+ },
+ "H171": {
+  "en": "<a href=\"https://shamela.ws/book/22869/245\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 285</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/245\" rel=\"noopener\">المرصفي، هداية القاري، ص ٢٨٥</a>"
+ },
+ "H172": {
+  "en": "<a href=\"https://shamela.ws/book/7311/126\" rel=\"noopener\">Atiyyah Qabil Nasr, Ghayat al-Murid, p. 98</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7311/126\" rel=\"noopener\">عطية قابل نصر، غاية المريد، ص ٩٨</a>"
+ },
+ "H173": {
+  "en": "<a href=\"https://shamela.ws/book/22869/451\" rel=\"noopener\">al-Marsafi, Hidayat al-Qari, p. 499</a>",
+  "ar": "<a href=\"https://shamela.ws/book/22869/451\" rel=\"noopener\">المرصفي، هداية القاري، ص ٤٩٩</a>"
+ }
+}

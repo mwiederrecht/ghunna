@@ -34,19 +34,20 @@ export function diagram(name: string, label: string, t: { nose: string; mouth: s
   if (!s) throw new Error(`no diagram ${name}`);
   const velum = s.velum === "down"
     ? "M170 138 C188 138 200 146 206 160 C210 170 208 180 203 182 C197 182 197 172 192 164 C186 154 178 150 170 150 Z"
-    : "M170 138 C188 134 206 126 226 122 L229 134 C214 142 196 150 170 150 Z";
+    : "M170 138 C188 134 210 124 238 118 L238 136 C216 142 196 150 170 150 Z";
   const [up, low] = LIPS[s.lips];
   const font = rtl ? 14 : 12.5;
   return `<svg class="dg" viewBox="0 0 320 290" role="img" aria-label="${label}">
 <path class="dg-head" d="M96 18 C60 34 62 62 58 80 C54 96 36 108 32 120 C30 128 40 132 52 132 C56 138 56 144 60 150 L60 196 C62 204 60 212 66 222 C74 236 96 238 112 246 C126 254 130 270 132 290 L262 290 C260 250 286 214 290 160 C296 90 262 24 190 12 C152 6 118 8 96 18 Z"/>
 <path class="dg-air" d="M54 129 C64 108 78 92 104 86 C146 76 196 80 220 96 C236 110 236 140 236 170 L236 290 L156 290 C156 262 150 246 132 222 C116 206 98 202 84 194 L60 184 L60 164 C76 162 84 158 90 152 C104 140 132 136 170 138 L170 128 C132 124 96 126 76 131 C70 134 58 134 54 129 Z"/>
 <path class="dg-head" d="M76 131 C96 125 132 122 172 127 L172 150 C140 146 116 148 104 154 C98 158 92 160 84 162 L74 150 C70 144 70 136 76 131 Z"/>
-<path class="dg-tooth" d="M86 158 L95 156 L93 172 L88 172 Z M88 180 L94 180 L99 202 L88 200 Z"/>
+<path class="dg-tooth" d="M85 153 L97 149 L94 170 L88 170 Z M88 180 L94 180 L100 208 L87 204 Z"/>
 <path class="dg-head" d="${up}"/><path class="dg-head" d="${low}"/>
+<path class="dg-head" d="M120 208 L156 258 L213 258 C215 270 216 280 216 290 L140 290 Z"/>
 <path class="dg-tongue" d="${TONGUE[s.tongue]}"/>
 <path class="dg-velum" d="${velum}"/>
-${s.nose ? `<path class="dg-flow" d="M218 276 C222 220 224 150 206 118 C184 98 120 100 92 108 C74 114 60 122 44 146"/><path class="dg-arrow" d="M38 158 L39 142 L51 148 Z"/>` : ""}
-${s.mouth ? `<path class="dg-flow${s.nose ? " faint" : ""}" d="M212 276 C218 210 206 176 180 168 C150 160 118 172 ${s.lips === "open" ? "30 172" : "92 170"}"/>${s.lips === "open" ? `<path class="dg-arrow${s.nose ? " faint" : ""}" d="M20 172 L34 165 L34 179 Z"/>` : ""}` : ""}
+${s.nose ? `<path class="dg-flow" d="M226 282 C226 220 228 150 208 118 C184 98 120 100 92 108 C74 114 60 122 44 146"/><path class="dg-arrow" d="M38 158 L39 142 L51 148 Z"/>` : ""}
+${s.mouth ? `<path class="dg-flow${s.nose ? " faint" : ""}" d="M226 282 C228 210 212 176 182 168 C150 160 118 172 ${s.lips === "open" ? "30 172" : "92 170"}"/>${s.lips === "open" ? `<path class="dg-arrow${s.nose ? " faint" : ""}" d="M20 172 L34 165 L34 179 Z"/>` : ""}` : ""}
 <g class="dg-t" font-size="${font}"><text x="150" y="70" text-anchor="middle">${t.nose}</text><text x="172" y="232" text-anchor="middle">${t.tongue}</text>
 <path class="dg-lead" d="M206 152 L268 116"/><text x="272" y="108" text-anchor="middle">${t.palate}</text>
 <path class="dg-lead" d="M56 172 L30 214"/><text x="30" y="230" text-anchor="middle">${t.lips}</text></g>

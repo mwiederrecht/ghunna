@@ -3,11 +3,11 @@
  * {n} is the letter that causes the rule. English and Arabic are written separately.
  */
 export const RULE_TEXT: Record<string, { en: [string, string]; ar: [string, string] }> = {
-  "ghunnah-mushaddadah": { en: ["Ghunnah", "Noon or meem with a shaddah: hum through the nose and hold it, about two counts."], ar: ["غنة النون والميم المشددتين", "نون أو ميم مشددة: تُغن بمقدار حركتين."] },
+  "ghunnah-mushaddadah": { en: ["Ghunna", "Noon or meem with a shaddah: hum through the nose and hold it, about two counts."], ar: ["غنة النون والميم المشددتين", "نون أو ميم مشددة: تُغن بمقدار حركتين."] },
   "izhar-halqi": { en: ["Izhar", "A silent-vowel noon (or tanween) before the throat letter {n}: say the noon clearly, with no held hum."], ar: ["إظهار حلقي", "نون ساكنة أو تنوين قبل حرف الحلق {n}: تُنطق النون واضحة من غير غنة زائدة."] },
   "izhar-mutlaq": { en: ["Izhar inside one word", "Noon and {n} meet inside one word, so they do not merge: say the noon clearly."], ar: ["إظهار مطلق", "التقت النون و{n} في كلمة واحدة فلا إدغام: تُنطق النون واضحة."] },
-  "idgham-bighunnah": { en: ["Idgham with ghunnah", "The noon sound merges into {n} at the start of the next word, and the hum is held about two counts."], ar: ["إدغام بغنة", "تُدغم النون الساكنة أو التنوين في {n} أول الكلمة التالية مع غنة بمقدار حركتين."] },
-  "idgham-bila-ghunnah": { en: ["Idgham without ghunnah", "The noon sound merges completely into {n}. No hum is left."], ar: ["إدغام بغير غنة", "تُدغم النون الساكنة أو التنوين في {n} إدغامًا كاملًا بلا غنة."] },
+  "idgham-bighunnah": { en: ["Idgham with ghunna", "The noon sound merges into {n} at the start of the next word, and the hum is held about two counts."], ar: ["إدغام بغنة", "تُدغم النون الساكنة أو التنوين في {n} أول الكلمة التالية مع غنة بمقدار حركتين."] },
+  "idgham-bila-ghunnah": { en: ["Idgham without ghunna", "The noon sound merges completely into {n}. No hum is left."], ar: ["إدغام بغير غنة", "تُدغم النون الساكنة أو التنوين في {n} إدغامًا كاملًا بلا غنة."] },
   iqlab: { en: ["Iqlab", "Before ب the noon sound turns into a soft meem, with a hum held about two counts."], ar: ["إقلاب", "تُقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة مع الغنة بمقدار حركتين."] },
   "ikhfa-haqiqi": { en: ["Ikhfa", "Before {n} the noon is hidden: the tongue does not press for noon, and the hum is held about two counts."], ar: ["إخفاء حقيقي", "تُخفى النون الساكنة أو التنوين قبل {n} مع غنة بمقدار حركتين."] },
   "ikhfa-shafawi": { en: ["Ikhfa of meem", "Meem with sukoon before ب: a soft meem with a hum held about two counts."], ar: ["إخفاء شفوي", "ميم ساكنة قبل الباء: تُخفى مع غنة بمقدار حركتين."] },

@@ -79,6 +79,7 @@ function render(lang: Lang, doc: Doc): string {
   const refName = (s: number, a: number) => `${lang === "ar" ? surahs[s - 1]![1] : surahs[s - 1]![0]} ${num(s)}:${num(a)}`;
   const mushaf = (s: number, a: number) => `https://mushaftajweed.com/${lang === "ar" ? "ar/" : ""}#p${surahs[s - 1]![2][a - 1]}`;
   const note = (sid: string): string => {
+    if (sid.startsWith("?")) { todo.add(`${where} ${sid}`); return ""; } // a source still to be found: fails --strict
     let html: string, m = sid.match(/^(tuhfah|jazariyyah):([\d,-]+)$/);
     if (m) html = `${POEM[m[1] as "tuhfah"][lang]}, ${T.line} ${num(m[2]!)} (<a href="${lang === "en" ? "" : "/ar"}/developers/sources#${m[1]}">${T.fullPoem}</a>)`;
     else { const s = sources[sid]; if (!s) throw new Error(`${where}: unknown source ${sid}`); html = s.url ? `${s[lang]} <a href="${s.url}" rel="noopener">${T.read}</a>` : s[lang]; }
@@ -99,8 +100,9 @@ function render(lang: Lang, doc: Doc): string {
       if (!Object.keys(cl).length) throw new Error(`no recording for ${o.v} ${o.w ?? ""}`);
       clips[k] = [r.s, cl]; scripts.add("player");
       const full = r.w1 === 1 && r.w2 === parseRef(o.v!).w2;
+      if ("mini" in o) return `<figure class="ex mini" data-ex="${k}"><button class="play" type="button" data-act="play" aria-label="${T.play}"><span class="ic" aria-hidden="true"></span></button><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p><figcaption>${inner.trim()} <a class="ref" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a></figcaption><p class="msg" role="status"></p></figure>`;
       return `<figure class="ex" data-ex="${k}"><p class="q" lang="ar" dir="rtl">${phrase(r, rules, stop, "all" in o)}</p>${lang === "en" ? `<p class="tr" lang="ar-Latn">${translit(r, stop)}</p>` : ""}<figcaption>${inner.trim()}</figcaption>
-<div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button>${full ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${lang === "ar" ? RECITERS[0]!.ar : RECITERS[0]!.en}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
+<div class="ctl"><button class="play" type="button" data-act="play"><span class="ic" aria-hidden="true"></span><span class="lbl">${T.play}</span></button><button type="button" data-act="slow" aria-pressed="false">${T.slow}</button><button type="button" data-act="loop" aria-pressed="false">${T.loop}</button>${full ? "" : `<button type="button" data-act="ayah">${T.ayah}</button>`}<button type="button" data-act="rec" class="rec"><span class="rname">${lang === "ar" ? RECITERS[0]!.ar : RECITERS[0]!.en}</span><span class="vh">${T.change}</span></button><a class="ref" href="${mushaf(r.s, r.a)}">${refName(r.s, r.a)}</a></div><p class="msg" role="status"></p></figure>`;
     } catch (e) { return err(e) as never; }
   });
   b = b.replace(/<x-q ([^>]*?)\/>/g, (_, a: string) => {
@@ -113,7 +115,7 @@ function render(lang: Lang, doc: Doc): string {
   });
   b = b.replace(/<x-dg name="(\w+)">([\s\S]*?)<\/x-dg>/g, (_, n: string, cap: string) => `<figure class="dgf">${diagram(n, esc(cap.replace(/<[^>]+>/g, "").trim()), T.dg, lang === "ar")}<figcaption>${cap.trim()}</figcaption></figure>`);
   b = b.replace(/<x-len>([\s\S]*?)<\/x-len>/g, (_, rows: string) => lengths(rows.trim().split("\n").map((l) => { const [n, fam, label, nt] = l.split("|").map((x) => x.trim()); const q = n!.split("-").map(Number); return { n: q.length > 1 ? [q[0]!, q[1]!] : q[0]!, fam: fam!, label: label!, note: nt }; }), T.counts, num));
-  b = b.replace(/<x-cards p="([^"]+)"\s*\/>/g, (_, p: string) => `<ul class="cards">${p.split(",").map((x) => { const d = docs[lang].get(x.trim()), pg = PAGES.find((q) => q.id === x.trim()); if (!pg) throw new Error(`${where}: card ${x}`); if (!d) missing.add(`${where} -> ${x}`); return `<li><a href="${link(x.trim())}"><b>${pg[lang]}</b><span>${d?.meta.blurb ?? ""}</span></a></li>`; }).join("")}</ul>`);
+  b = b.replace(/<x-cards p="([^"]+)"\s*\/>/g, (_, p: string) => `<ul class="cards">${p.split(",").map((x) => { const d = docs[lang].get(x.trim()), pg = PAGES.find((q) => q.id === x.trim()); if (!pg) throw new Error(`${where}: card ${x}`); if (!d) missing.add(`${where} -> ${x}`); return d ? `<li><a href="${link(x.trim())}"><b>${pg[lang]}</b><span>${d.meta.blurb}</span></a></li>` : `<li class="soon"><b>${pg[lang]}</b><span>${T.soon}</span></li>`; }).join("")}</ul>`);
   b = b.replace(/<x-part name="([\w-]+)"\s*\/>/g, (_, n: string) => {
     let part = readFileSync(`${SRC}/parts/${n}.${lang}.html`, "utf8");
     part = part.replace(/\{\{(\w+)\}\}/g, (_, k: string) => partVars(k, lang, surahs));
@@ -121,7 +123,7 @@ function render(lang: Lang, doc: Doc): string {
     return part;
   });
   b = b.replace(/<x-a>([\s\S]*?)<\/x-a>/g, (_, t: string) => (lang === "ar" ? t : `<span class="ar" lang="ar" dir="rtl">${t}</span>`));
-  b = b.replace(/<x-l p="([\w-]+)(?:#([\w-]+))?">([\s\S]*?)<\/x-l>/g, (_, p: string, h: string, t: string) => `<a href="${link(p, h)}">${t}</a>`);
+  b = b.replace(/<x-l p="([\w-]+)(?:#([\w-]+))?">([\s\S]*?)<\/x-l>/g, (_, p: string, h: string, t: string) => { const u = link(p, h); return docs[lang].has(p) ? `<a href="${u}">${t}</a>` : t; });
   b = b.replace(/\s*<x-s id="([^"]+)"\s*\/>/g, (_, s: string) => s.split(/\s*;\s*/).map(note).join(""));
   const left = b.match(/<x-[a-z]+[^>]*>/); if (left) throw new Error(`${where}: unhandled ${left[0]}`);
 
@@ -135,15 +137,17 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace("<!--toc-->", tocHtml);
 
   const g = GROUPS[doc.page.group]!, hub = PAGES.find((p) => p.slug === g.hub)!;
-  const trail: Array<[string, string]> = id === "home" ? [] : [[T.home, href(lang, "")], ...(hub.id !== id && doc.page.group !== "ghunnah" && doc.page.group !== "about" ? [[g[lang], href(lang, hub.slug)] as [string, string]] : []), [doc.page[lang], href(lang, doc.page.slug)]];
+  const trail: Array<[string, string]> = id === "home" ? [] : [[T.home, href(lang, "")], ...(hub.id !== id && docs[lang].has(hub.id) && doc.page.group !== "ghunnah" && doc.page.group !== "about" ? [[g[lang], href(lang, hub.slug)] as [string, string]] : []), [doc.page[lang], href(lang, doc.page.slug)]];
   const url = SITE + href(lang, doc.page.slug), other: Lang = lang === "en" ? "ar" : "en", hasOther = docs[other].has(id);
   const ld: any[] = [];
   if (trail.length) ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })) });
   else ld.push({ "@context": "https://schema.org", "@type": "WebSite", name: "ghunna", alternateName: lang === "en" ? "ghunna: learn tajweed" : "غنة", url: SITE + "/" });
-  const nav = (Object.entries(GROUPS)).filter(([k]) => k !== "about").map(([k, x]) => `<a href="${href(lang, x.hub)}"${doc.page.group === k ? ' aria-current="true"' : ""}>${x[lang]}</a>`).join("");
+  const nav = (Object.entries(GROUPS)).filter(([k]) => k !== "about").map(([k, x]) => !docs[lang].has(PAGES.find((p) => p.slug === x.hub)!.id) ? `<span class="soon">${x[lang]}</span>` : `<a href="${href(lang, x.hub)}"${doc.page.group === k ? ' aria-current="true"' : ""}>${x[lang]}</a>`).join("");
   const og = `${SITE}/og/${lang}-${id}.jpg`;
   const next = (doc.meta.next ?? "").split(",").map((x) => x.trim()).filter(Boolean);
-  const nextHtml = next.length ? `<nav class="next" aria-label="${T.next}"><h2>${T.next}</h2><ul class="cards">${next.map((n) => `<li><a href="${link(n)}"><b>${PAGES.find((p) => p.id === n)![lang]}</b><span>${docs[lang].get(n)?.meta.blurb ?? ""}</span></a></li>`).join("")}</ul></nav>` : "";
+  const nextHtml = next.length ? `<nav class="next" aria-label="${T.next}"><h2>${T.next}</h2><ul class="cards">${next.filter((n) => link(n) && docs[lang].has(n)).map((n) => `<li><a href="${link(n)}"><b>${PAGES.find((p) => p.id === n)![lang]}</b><span>${docs[lang].get(n)?.meta.blurb ?? ""}</span></a></li>`).join("")}</ul></nav>` : "";
+  const pass = ["ghunnah", "rules"].includes(doc.page.group) || id === "charts" ? `<p class="pass noprint"><button type="button" class="btn" data-send="${T.copied}">${T.share}</button> <button type="button" class="btn" data-print>${T.print}</button> <span role="status"></span></p>` : "";
+  if (pass) scripts.add("share");
   const srcHtml = notes.length ? `<section class="src"><h2 id="sources">${T.sources}</h2><ol>${notes.map((n, i) => `<li id="s${i + 1}">${n}</li>`).join("")}</ol></section>` : "";
   const data = Object.keys(clips).length || scripts.has("whatrule") || scripts.has("practice") ? `<script type="application/json" id="clips">${JSON.stringify({ r: RECITERS.map((r) => [r.id, r[lang], r.host, r.url]), c: clips, t: T.player })}</script>` : "";
   return `<!doctype html>
@@ -167,6 +171,7 @@ ${hasOther ? `<link rel="alternate" hreflang="${lang}" href="${url}"><link rel="
 <main id="main">
 ${trail.length ? `<nav class="crumb" aria-label="${T.crumb}">${trail.map(([n, u], i) => (i === trail.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${u}">${n}</a>`)).join(" <span aria-hidden=\"true\">/</span> ")}</nav>` : ""}
 ${b}
+${pass}
 ${nextHtml}
 ${srcHtml}
 </main>
@@ -175,7 +180,7 @@ ${data}${[...scripts].map((s) => { if (!js[s]) throw new Error(`${where}: no scr
 </body>
 </html>`;
 }
-const missing = new Set<string>();
+const missing = new Set<string>(), todo = new Set<string>();
 const urls: Array<{ u: string; alt?: Array<[string, string]> }> = [];
 let n = 0;
 for (const lang of ["en", "ar"] as Lang[]) for (const doc of docs[lang].values()) {
@@ -198,3 +203,4 @@ writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${n} learning pages, ${examples} checked examples, ${saveClips()} clips${PREVIEW ? ", preview (noindex)" : ""}`);
 if (missing.size) { console.log(`links to pages not written yet (${missing.size}):`, [...new Set([...missing].map((x) => x.split("-> ")[1]))].join(", ")); if (process.argv.includes("--strict")) process.exit(1); }
+if (todo.size) { console.log(`claims without a source yet (${todo.size}):`, [...todo].join("; ")); if (process.argv.includes("--strict")) process.exit(1); }

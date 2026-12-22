@@ -2,16 +2,16 @@
 export type Lang = "en" | "ar";
 export interface Page { id: string; slug: string; group: string; en: string; ar: string; next?: string[] }
 export const GROUPS: Record<string, { en: string; ar: string; hub: string }> = {
-  ghunnah: { en: "Ghunnah", ar: "الغنة", hub: "" },
+  ghunnah: { en: "Ghunna", ar: "الغنة", hub: "" },
   rules: { en: "The rules", ar: "الأحكام", hub: "tajweed-rules" },
   recitations: { en: "Recitations", ar: "القراءات", hub: "qiraat" },
   practice: { en: "Practice", ar: "التدريب", hub: "practice" },
   about: { en: "About", ar: "عن الموقع", hub: "about" },
 };
 export const PAGES: Page[] = [
-  { id: "home", slug: "", group: "ghunnah", en: "What ghunnah is", ar: "ما الغنة" },
-  { id: "how-long", slug: "how-long-is-ghunnah", group: "ghunnah", en: "How long to hold it", ar: "مقدار الغنة" },
-  { id: "heavy-light-ghunnah", slug: "heavy-and-light-ghunnah", group: "ghunnah", en: "Heavy and light ghunnah", ar: "تفخيم الغنة وترقيقها" },
+  { id: "home", slug: "", group: "ghunnah", en: "What ghunna is", ar: "ما الغنة" },
+  { id: "how-long", slug: "how-long-is-ghunna", group: "ghunnah", en: "How long to hold it", ar: "مقدار الغنة" },
+  { id: "heavy-light-ghunnah", slug: "heavy-and-light-ghunna", group: "ghunnah", en: "Heavy and light ghunna", ar: "تفخيم الغنة وترقيقها" },
   { id: "rules", slug: "tajweed-rules", group: "rules", en: "All the rules", ar: "أحكام التجويد" },
   { id: "noon-sakinah", slug: "noon-sakinah-and-tanween", group: "rules", en: "Noon sakinah and tanween", ar: "النون الساكنة والتنوين" },
   { id: "izhar", slug: "izhar", group: "rules", en: "Izhar", ar: "الإظهار" },
@@ -30,6 +30,7 @@ export const PAGES: Page[] = [
   { id: "sifat", slug: "sifat", group: "rules", en: "Qualities of letters", ar: "صفات الحروف" },
   { id: "idgham-kinds", slug: "kinds-of-idgham", group: "rules", en: "Other kinds of idgham", ar: "أنواع الإدغام" },
   { id: "waqf", slug: "stopping-and-starting", group: "rules", en: "Stopping and stop signs", ar: "الوقف والابتداء" },
+  { id: "stop-shaddah", slug: "stopping-on-shaddah", group: "rules", en: "Stopping on a shaddah", ar: "الوقف على المشدد" },
   { id: "hamzat-wasl", slug: "hamzat-al-wasl", group: "rules", en: "Hamzat al-wasl", ar: "همزة الوصل" },
   { id: "special-words", slug: "special-words-in-hafs", group: "rules", en: "Special words and sakt", ar: "كلمات خاصة عند حفص" },
   { id: "basmalah", slug: "basmalah-between-surahs", group: "rules", en: "Basmalah between surahs", ar: "البسملة بين السورتين" },
@@ -43,6 +44,8 @@ export const PAGES: Page[] = [
   { id: "practice", slug: "practice", group: "practice", en: "Listen and choose", ar: "استمع واختر" },
   { id: "charts", slug: "tajweed-charts", group: "practice", en: "Charts to print", ar: "لوحات للطباعة" },
   { id: "teachers", slug: "for-teachers", group: "practice", en: "For teachers", ar: "للمعلمين" },
+  { id: "start", slug: "how-to-learn-tajweed", group: "practice", en: "How to start learning", ar: "كيف أتعلم التجويد" },
+  { id: "obligatory", slug: "is-tajweed-obligatory", group: "practice", en: "Is tajweed obligatory?", ar: "حكم التجويد" },
   { id: "about", slug: "about", group: "about", en: "About this site", ar: "عن الموقع" },
   { id: "privacy", slug: "privacy", group: "about", en: "Privacy", ar: "الخصوصية" },
 ];

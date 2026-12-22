@@ -34,7 +34,7 @@ async function start(id: string, push = true) {
     const heard = new Set<number>(), pick = [...stage.querySelectorAll<HTMLButtonElement>("[data-c]")]; pick.forEach((p) => (p.disabled = true));
     stage.querySelectorAll<HTMLButtonElement>("[data-p]").forEach((p) => p.addEventListener("click", () => {
       const i = +p.dataset.p!, it = pair[i]!, c = it[3][rec]!; if (p.classList.contains("playing")) return stop();
-      play(urlFor(rec, it[0]), c[0], c[1], p).then(() => { heard.add(i); if (heard.size === 2 && !stage.querySelector(".fb")!.innerHTML) pick.forEach((x) => (x.disabled = false)); }).catch(() => (stage.querySelector(".fb")!.textContent = T.fail));
+      play(urlFor(rec, it[0]), c[0], c[1], p).then((end) => { if (end) heard.add(i); if (heard.size === 2 && !stage.querySelector(".fb")!.innerHTML) pick.forEach((x) => (x.disabled = false)); }).catch(() => (stage.querySelector(".fb")!.textContent = T.fail));
     }));
     pick.forEach((p) => p.addEventListener("click", () => {
       const ok = pair[+p.dataset.c!] === a; pick.forEach((x) => (x.disabled = true));
