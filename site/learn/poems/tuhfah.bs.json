@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Uvod",
+  "6": "Nun sakin i tenvin",
+  "17": "Nun i mim s tešdidom",
+  "18": "Mim sakin",
+  "24": "Lam u „el-“ i lam u glagolu",
+  "30": "Isti harfovi, bliski harfovi i harfovi s istog mjesta",
+  "35": "Vrste medda",
+  "42": "Kategorije medda",
+  "48": "Vrste medda lazima",
+  "58": "Završetak"
+ },
+ "lines": {
+  "1": {
+   "tr": "Ovako govori onaj koji se uvijek nada milosti Onoga Koji prašta: Sulejman, to jest el-Džemzuri.",
+   "ex": "Pjesnik vam kaže svoje ime. Njegova porodica potječe iz mjesta Džemzur u Egiptu. Ovu pjesmu je završio 1198. h. g., oko 1784. godine."
+  },
+  "2": {
+   "tr": "Hvala pripada Allahu. Molim Ga da blagoslovi Muhammeda, njegovu porodicu i svakoga ko ih slijedi.",
+   "ex": "Pjesma počinje kao i mnoge islamske knjige: zahvalom Allahu i molitvom za Poslanika ﷺ."
+  },
+  "3": {
+   "tr": "A zatim: ova pjesma je za učenika koji želi znati. Govori o nunu, tenvinu i meddovima.",
+   "ex": "Tenvin je dodatno <i>n</i> na kraju riječi, koje se piše s dva mala znaka za vokal. Medd je dugi vokal koji držite. Usput pjesma podučava i o mimu i lamu."
+  },
+  "4": {
+   "tr": "Nazvao sam je Tuhfetul-etfal, dar djeci. Prenosim je od našeg učitelja el-Mihija, čovjeka lijepih osobina.",
+   "ex": "U svom komentaru pjesnik kaže da „djeca“ ovdje znači ljudi koji su još novi u ovoj nauci. Zato je dar i za odrasle. Njegov učitelj bio je Nuruddin Ali el-Mihi."
+  },
+  "5": {
+   "tr": "Nadam se da će koristiti učenicima. Nadam se i nagradi, primanju i lijepom uzvratu.",
+   "ex": "Nada se dvjema stvarima: da ćete vi nešto naučiti iz pjesme i da će je Allah primiti od njega."
+  },
+  "6": {
+   "tr": "Nun bez vokala i tenvin imaju četiri pravila. Zato uzmi moje objašnjenje.",
+   "ex": "Ovo dvoje zvuči isto, pa dijeli ista pravila. Pogledajte harf koji dolazi poslije. On vam kaže koje od četiri pravila da primijenite."
+  },
+  "7": {
+   "tr": "Prvo je izhar, ispred šest grlenih harfova. Poredani su redom, pa ih upoznaj.",
+   "ex": "Izhar znači da nun izgovorite jasno i da na njemu ne držite gunnu. Šest harfova navodi sljedeći stih."
+  },
+  "8": {
+   "tr": "Hemze i <x-a>هـ</x-a>, zatim <x-a>ع</x-a> i <x-a>ح</x-a>, koji nemaju tačaka, pa <x-a>غ</x-a> i <x-a>خ</x-a>.",
+   "ex": "Redoslijed ide uz grlo prema gore. <x-a>ء هـ</x-a> nastaju na dnu, <x-a>ع ح</x-a> u sredini, a <x-a>غ خ</x-a> na vrhu. Primjer je <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "Drugo je idgam, u šest harfova. Učitelji kiraeta skupili su ih u riječ <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "Idgam znači da se nun uklapa u sljedeći harf, a taj harf izgovarate udvojeno. Tih šest harfova su <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Ali oni su dvije vrste. U jednoj uklapaš s gunnom, a njeni harfovi se znaju po riječi <x-a>يَنْمُو</x-a>.",
+   "ex": "Gunna je glas koji izlazi kroz nos. Uz <x-a>ي ن م و</x-a> uklopite nun i držite gunnu oko dva hareketa, kao u <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Osim kada su oboje u jednoj riječi. Tada ne uklapaj, kao u <x-a>دُنْيَا</x-a>, pa zatim <x-a>صِنْوَان</x-a>.",
+   "ex": "Idgam nuna dešava se samo između dvije riječi. Kada su nun i <x-a>و</x-a> ili <x-a>ي</x-a> u istoj riječi, nun izgovorite jasno. U Kur’anu su četiri takve riječi: <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/> i <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "Druga vrsta je idgam bez gunne, u lam i ra. A harfu ra daj njegovo treperenje.",
+   "ex": "Ispred <x-a>ل</x-a> ili <x-a>ر</x-a> nun nestaje i gunna ne ostaje, kao u <x-q v=\"2:5\" w=\"4-5\"/>. Ra je harf koji može treperiti. Pjesnik objašnjava da to treperenje morate sakriti kada je na ra tešdid, pa neka jezik dodirne samo jednom."
+  },
+  "13": {
+   "tr": "Treće je iklab ispred ba: nun se pretvara u mim, s gunnom i skrivanjem.",
+   "ex": "Iklab znači pretvaranje. Napisan je nun, a vi izgovarate meki mim i držite gunnu oko dva hareketa, kao u <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "Četvrto je ihfa, ispred harfova koji preostaju. Vrstan učač je mora primijeniti.",
+   "ex": "Ihfa znači skrivanje. Jezik ne dodiruje mjesto nuna i ostaje samo gunna. Na arapskom se stih igra jednom riječju, <x-a>الفاضل</x-a>: prvo znači „ono što je preostalo“, a zatim „vrstan čovjek“."
+  },
+  "15": {
+   "tr": "Ima ih petnaest. Njihovu šifru stavio sam u riječi sljedećeg stiha.",
+   "ex": "Uzmite prvi harf svake riječi u sljedećem stihu. To je petnaest harfova ihfe."
+  },
+  "16": {
+   "tr": "Opiši onoga ko zaslužuje pohvalu. Kako je plemenit čovjek koji se uzdigao! Ostani dobar, budi sve bogobojazniji, a nasilniku ne daj visoko mjesto.",
+   "ex": "Prvi harfovi su <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Ispred svakog od njih sakrijte nun i držite gunnu oko dva hareketa, kao u <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Mim i nun s tešdidom uči s gunnom. Svaki od njih zovi harfom gunne, koja se jasno čuje.",
+   "ex": "Tešdid je znak <x-a>ـّ</x-a> i znači da je harf udvojen. Gunnu svaki put držite oko dva hareketa, kao u <x-q v=\"103:2\" w=\"1\"/> i <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Mim bez vokala može doći ispred harfova abecede, ali ne ispred mekog elifa. To zna svako ko razmišlja.",
+   "ex": "Meki elif je dugo <i>ā</i>. Harf prije njega uvijek ima fethu, pa mim bez vokala tu nikada ne može stajati."
+  },
+  "19": {
+   "tr": "Njegova pravila su tri, za onoga ko ih dobro nauči: ihfa, idgam i izhar, i to je sve.",
+   "ex": "To su ista imena koja ste sreli kod nuna: sakrijte, uklopite ili izgovorite jasno. I ovdje odlučuje sljedeći harf."
+  },
+  "20": {
+   "tr": "Prvo je ihfa ispred ba. Zovi je šefevi, kao što je zovu učači.",
+   "ex": "Šefevi znači „usneni“, jer se i <x-a>ب</x-a> i <x-a>م</x-a> izgovaraju usnama. Lagano ih sastavite i držite gunnu oko dva hareketa, kao u <x-q v=\"105:4\" w=\"1-2\"/>. Pjesnik kaže da je skrivanje odabrani način. Spominje i jasan i uklopljen mim, ali oba ta mišljenja naziva neobičnim."
+  },
+  "21": {
+   "tr": "Drugo je idgam u isti takav harf, u mim. Zovi ga mali idgam, mladiću.",
+   "ex": "Kada mim bez vokala susretne drugi mim, izgovorite jedan udvojen mim s gunnom, kao u <x-q v=\"2:10\" w=\"2-3\"/>. Šta znači „mali“, objašnjava 33. stih."
+  },
+  "22": {
+   "tr": "Treće je izhar ispred ostalih harfova. I njega zovi šefevi.",
+   "ex": "Ispred ostalih 26 harfova sastavite usne i mim izgovorite jasno. Ne držite dugu gunnu."
+  },
+  "23": {
+   "tr": "Čuvaj se da se mim ne sakrije ispred <x-a>و</x-a> i <x-a>ف</x-a>. S jednim dijeli isto mjesto, a drugom je blizu, pa to znaj.",
+   "ex": "Mim i <x-a>و</x-a> izgovaraju se usnama, a <x-a>ف</x-a> nastaje odmah do njih. Zato je mim lahko progutati. Izgovorite ga jasno u <x-q v=\"1:7\" w=\"7-8\"/> i <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "Lam u „el-“ ima dva stanja ispred harfova. Prvo je izhar, pa to znaj.",
+   "ex": "„El-“ je arapski određeni član. Nekada mu se <x-a>ل</x-a> čuje, a nekada ne. Izhar ovdje znači da se čuje."
+  },
+  "25": {
+   "tr": "To je ispred četrnaest harfova. Nauči ih iz rečenice: „Teži svome hadždžu, a boj se jalovog.“",
+   "ex": "Harfovi u šifri <x-a>إبغ حجك وخف عقيمه</x-a> su <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Ispred njih lam izgovorite jasno, kao u <x-q v=\"1:2\" w=\"1\"/>. Pjesnik kaže da je „jalov“ hadždž onaj koji su pokvarili ružan govor, grijeh i svađa."
+  },
+  "26": {
+   "tr": "Drugo stanje je idgam, također u četrnaest harfova. Zato zapamti i njihovu šifru.",
+   "ex": "Sada se lam uklapa u sljedeći harf. Lam se ne čuje, nego se sljedeći harf čuje udvojeno. Šifra je u sljedećem stihu."
+  },
+  "27": {
+   "tr": "Budi dobar, pa pazi rodbinu i uspjet ćeš. Budi gost darežljivom. Ostavi ružne sumnje i posjeti čestitog zbog njegove plemenitosti.",
+   "ex": "Uzmite prvi harf svake riječi: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Ispred njih se lam ne izgovara, kao u <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "Prvo lam zovi kamerijje, mjesečevo. Drugo lam zovi šemsijje, sunčevo.",
+   "ex": "Imena dolaze od dvije riječi. U <x-a>الْقَمَر</x-a>, mjesec, lam se čuje. U <x-a>الشَّمْس</x-a>, sunce, ne čuje se."
+  },
+  "29": {
+   "tr": "Lam u glagolu izgovori jasno gdje god bilo, kao u <x-a>قُلْ نَعَمْ</x-a>, <x-a>قُلْنَا</x-a> i <x-a>الْتَقَى</x-a>.",
+   "ex": "Glagol je riječ koja kaže šta neko radi. Njegovo lam ostaje jasno, kao u <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> i <x-q v=\"3:155\" w=\"6\"/>. Pjesnik u svom komentaru dodaje da se uklapa ispred drugog <x-a>ل</x-a> ili ispred <x-a>ر</x-a>, kao u <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "Ako se dva harfa slažu i u osobinama i u mahredžima, najbolje ime za njih je mislejn.",
+   "ex": "Mahredž je mjesto na kojem harf nastaje. Osobine su to kako zvuči, naprimjer krupno ili tanko. Mislejn znači dva ista, kao <x-a>ب</x-a> pa <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Ako su im mahredži bliski, a osobine različite, zovu se",
+   "ex": "Rečenica se završava u sljedećem stihu. Primjer dva bliska harfa su <x-a>ق</x-a> i <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mutekaribejn. A ako se slažu u mahredžu, ali ne i u osobinama, poznati su",
+   "ex": "Mutekaribejn znači dva bliska. Druga polovina počinje o drugoj skupini: o harfovima s istog mjesta koji zvuče različito, kao <x-a>ت</x-a> i <x-a>ط</x-a>. Njihovo ime dolazi u sljedećem stihu."
+  },
+  "33": {
+   "tr": "kao mutedžanisejn. Zatim, ako u bilo kojoj skupini prvi harf nema vokal, zovi to malim.",
+   "ex": "Mutedžanisejn znači dva od iste vrste. Kada samo drugi harf ima vokal, uklapanje traži malo truda, pa se zove mali idgam. Lekcija pokazuje koji se od ovih parova uklapaju po Hafsu."
+  },
+  "34": {
+   "tr": "A ako u bilo kojoj skupini oba harfa imaju vokal, reci da je svaki veliki. Shvati to kroz primjere.",
+   "ex": "Zove se veliki jer traži više truda. Prvi harf mora izgubiti vokal prije nego što se uklopi. U našim lekcijama po Hafsu harfovi se uklapaju malim idgamom."
+  },
+  "35": {
+   "tr": "Medd je osnovni i izvedeni. Prvi zovi prirodnim. To je",
+   "ex": "Medd znači držati dugi vokal. Prirodni medd je obični dugi vokal, od dva hareketa. Sljedeći stih kaže šta ga čini prirodnim."
+  },
+  "36": {
+   "tr": "onaj koji ne zavisi ni od kakvog uzroka i bez kojeg samih tih harfova nema.",
+   "ex": "Ako dugi vokal skratite, to više nije dugi vokal, a riječ se može promijeniti. Zato prirodni medd uvijek dobija svoja dva hareketa."
+  },
+  "37": {
+   "tr": "Koji god harf dođe poslije medda, ako nije hemze i nije sukun, medd je prirodni.",
+   "ex": "Pogledajte šta dolazi poslije dugog vokala. Ako nije ni hemze (<x-a>ء</x-a>) ni harf sa sukunom (bez vokala), držite ga dva hareketa i nastavite."
+  },
+  "38": {
+   "tr": "Drugi je izvedeni medd. On uvijek zavisi od uzroka, kao što je hemze ili sukun.",
+   "ex": "Ova dva uzroka produžavaju dugi vokal na više od dva hareketa. Sljedeći stihovi kažu kada i kako."
+  },
+  "39": {
+   "tr": "Harfovi medda su tri, pa ih zapamti iz riječi <x-a>وَاي</x-a>. Svi su u riječi <x-a>نُوحِيهَا</x-a>.",
+   "ex": "Dugi vokali su <i>ū</i>, <i>ā</i> i <i>ī</i>: <x-a>و ا ي</x-a>. Sva tri možete čuti u jednoj riječi Kur’ana: <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Uslov je kesra prije harfa ja, a damma prije harfa vav. Prije elifa je uvijek fetha.",
+   "ex": "To su tri kratka vokala: kesra je <i>i</i>, damma je <i>u</i>, a fetha je <i>e</i> ili <i>a</i>. Ja ili vav su dugi vokal samo kada nemaju svoj vokal, a prije njih stoji kratki vokal koji im odgovara."
+  },
+  "41": {
+   "tr": "Dva od njih su i lin: ja i vav bez vokala, kada je prije njih jasna fetha.",
+   "ex": "Lin znači meko, kao u <x-q v=\"2:38\" w=\"13\"/> i <x-q v=\"3:96\" w=\"3\"/>. Dok učite dalje, ne produžavate ih. Kada stanete na takvoj riječi, meki harf možete držati dva, četiri ili šest hareketa."
+  },
+  "42": {
+   "tr": "Medd ima tri stalne kategorije: obavezni, dozvoljeni i nužni.",
+   "ex": "Na arapskom su to vadžib, džaiz i lazim. Oni kažu koliko se karije slažu u tome da se taj medd produži. Sljedeći stihovi ih uzimaju jedan po jedan."
+  },
+  "43": {
+   "tr": "Vadžib je kada poslije medda dođe hemze u istoj riječi. To se ubraja u muttesil, sastavljeni.",
+   "ex": "Primjer je <x-q v=\"2:19\" w=\"4\"/>. Sve karije ga uče duže od prirodnog medda. Naša lekcija po Hafsu podučava četiri ili pet hareketa. Pjesnik u svom komentaru navodi pet za Asima, Hafsovog učitelja."
+  },
+  "44": {
+   "tr": "Džaiz je, i dugo i kratko, kada je svako u svojoj riječi. To je munfesil, rastavljeni.",
+   "ex": "Jedna riječ završava dugim vokalom, a sljedeća počinje hemzetom, kao u <x-q v=\"108:1\" w=\"1-2\"/>. Karije se razlikuju, pa se zove džaiz, dozvoljen. Naša lekcija po Hafsu podučava četiri ili pet hareketa."
+  },
+  "45": {
+   "tr": "Isto važi i za sukun koji nastaje samo zato što staješ, kao u <x-a>تَعْلَمُونَ</x-a> i <x-a>نَسْتَعِينُ</x-a>.",
+   "ex": "To je medd arid lis-sukun. Srećete ga na kraju skoro svakog ajeta, kao u <x-q v=\"1:5\" w=\"4\" stop/>. Držite ga dva, četiri ili šest hareketa."
+  },
+  "46": {
+   "tr": "Ili kada hemze dođe prije medda. To je bedel, kao u <x-a>آمَنُوا</x-a> i <x-a>إِيمَانًا</x-a>.",
+   "ex": "Primjeri u Kur’anu su <x-q v=\"2:9\" w=\"4\"/> i <x-q v=\"8:2\" w=\"14\"/>. Pjesnik ga ubraja u „dozvoljene“ jer ga neki po Veršovom rivajetu uče duže. Po Hafsu ga držite samo dva hareketa."
+  },
+  "47": {
+   "tr": "Lazim je kada je sukun stalan, i kad nastavljaš i kad staješ, poslije dugog vokala koji se produžava.",
+   "ex": "Ovdje harf poslije dugog vokala nikada ne dobija vokal, pa se dugi medd ne može izbjeći. Sve karije ga drže šest hareketa."
+  },
+  "48": {
+   "tr": "Vrste lazima su četiri, kako kažu učitelji. Neke su u riječi i zovu se kelimi, a neke u harfu i zovu se harfi.",
+   "ex": "Kelimi se dešava u običnoj riječi. Harfi se dešava u harfovima kojima počinju neke sure, a koje učite po njihovim imenima."
+  },
+  "49": {
+   "tr": "Svaka od te dvije može biti laka ili teška. To su četiri, i bit će objašnjene.",
+   "ex": "Teški (musekkal) znači da je harf poslije dugog vokala uklopljen i da ima tešdid. Laki (muhaffef) znači da nije. To nema veze s krupnim i tankim harfovima kao što su <x-a>ص</x-a> i <x-a>س</x-a>."
+  },
+  "50": {
+   "tr": "Ako se sukun i harf medda sastanu u jednoj riječi, to je vrsta kelimi.",
+   "ex": "Primjeri su <x-q v=\"80:33\" w=\"3\"/>, gdje harf poslije dugog vokala ima tešdid, i <x-q v=\"10:51\" w=\"7\"/>, gdje ima samo sukun."
+  },
+  "51": {
+   "tr": "A ako se nađe u harfu čije ime ima tri harfa, s meddom u sredini, to je vrsta harfi.",
+   "ex": "Na početku <x-q v=\"50:1\" w=\"1\"/> izgovarate ime harfa, <x-a>قَافْ</x-a>. To ime ima tri harfa. Dugo <i>ā</i> je u sredini, a posljednji harf ima sukun."
+  },
+  "52": {
+   "tr": "Obje su teške ako ima idgama. Svaka je laka ako idgama nema.",
+   "ex": "Tako dobijate četiri vrste. U riječi: <x-q v=\"80:33\" w=\"3\"/> je teški, a <x-q v=\"10:51\" w=\"7\"/> laki. U harfu: lam u <x-q v=\"2:1\" w=\"1\"/> je teški, jer se njegov posljednji mim uklapa u sljedeći mim, a <x-q v=\"38:1\" w=\"1\"/> je laki."
+  },
+  "53": {
+   "tr": "Lazim harfi se nalazi na početku sura, i to samo u osam harfova.",
+   "ex": "Nikada ga nećete sresti usred sure. Osam harfova navodi sljedeći stih."
+  },
+  "54": {
+   "tr": "Skupljeni su u riječima <x-a>كَمْ عَسَلْ نَقَصْ</x-a>. Harf ajn ima dva načina, a poznatije je dugo.",
+   "ex": "Šifra znači „koliko je meda ponestalo!“ Harfovi su <x-a>ك م ع س ل ن ق ص</x-a>, a drže se šest hareketa. Ajn je jedan od harfova kojima počinju sure Merjem <x-q v=\"19:1\" w=\"1\"/> i Eš-Šura <x-q v=\"42:2\" w=\"1\"/>. Tu ga možete držati šest ili četiri, a šest ima prednost."
+  },
+  "55": {
+   "tr": "Kod ostalih harfova, čije ime nema tri harfa, medd je prirodni. Elif je izuzet.",
+   "ex": "Neki harfovi imaju kratko ime koje samo završava dugim vokalom, kao <x-a>طا</x-a> i <x-a>ها</x-a>. Držite ih dva hareketa. U imenu elifa nema dugog vokala, pa se nema šta produžiti."
+  },
+  "56": {
+   "tr": "I to je na počecima sura, samo u harfovima iz riječi <x-a>حَيٍّ طَاهِرٍ</x-a>.",
+   "ex": "Šifra znači „živ, čist“. Harfovi su <x-a>ح ي ط هـ ر</x-a>, svaki po dva hareketa. Elif iz šifre se ovdje ne računa, kao što je rekao prethodni stih. Primjer je <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Svih četrnaest početnih harfova skuplja poznata rečenica: „Pred zoru obnovi vezu s onim ko ju je s tobom prekinuo.“",
+   "ex": "Šifra je <x-a>صله سحيرا من قطعك</x-a>. U njoj je svaki harf kojim počinje neka sura, po jednom: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. To je i dobar savjet: prvi pružite ruku pomirenja."
+  },
+  "58": {
+   "tr": "Ova pjesma je završena, uz zahvalu Allahu što je dovršena, zahvalu kojoj nema kraja.",
+   "ex": "Pjesnik završava kako je i počeo: zahvalom Allahu."
+  },
+  "59": {
+   "tr": "Njeni stihovi su „miris koji se pojavio“ ljudima od razuma. Njen datum je „radosna vijest onome ko je savlada“.",
+   "ex": "Po jednom starom sistemu svaki arapski harf označava i broj. Saberite harfove u <x-a>نَدٌّ بَدَا</x-a> i dobit ćete 61, broj stihova. Saberite <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a> i dobit ćete 1198, hidžretsku godinu u kojoj ju je završio."
+  },
+  "60": {
+   "tr": "Zatim neka su blagoslov i mir zauvijek na pečata svih vjerovjesnika, Ahmeda.",
+   "ex": "Ahmed je jedno od imena Poslanika Muhammeda ﷺ. Naći ćete ga u suri Es-Saff, <x-q v=\"61:6\" w=\"23-24\"/>. „Pečat“ znači da je on posljednji vjerovjesnik."
+  },
+  "61": {
+   "tr": "I na njegovu porodicu, ashabe, svakoga ko ih slijedi, svakoga ko uči i svakoga ko sluša.",
+   "ex": "Posljednja dova obuhvata mnoge. Bilo da učite ili slušate, možete se nadati da ste i vi u njoj."
+  }
+ }
+}

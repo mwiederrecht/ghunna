@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Uvod",
+  "9": "Gdje harfovi nastaju",
+  "20": "Osobine harfova",
+  "27": "Tedžvid",
+  "34": "Na šta treba paziti",
+  "41": "Harf ra",
+  "44": "Harf lam i druga pravila",
+  "52": "Dad i za",
+  "62": "Nun i mim s tešdidom i mim sakin",
+  "65": "Nun sakin i tenvin",
+  "69": "Medd",
+  "73": "Gdje stati i odakle početi",
+  "79": "Riječi pisane odvojeno i riječi pisane spojeno",
+  "94": "Otvoreno ta",
+  "101": "Hemzetul-vasl",
+  "104": "Kako stati na kraju riječi"
+ },
+ "lines": {
+  "1": {
+   "tr": "Ovako govori onaj koji se nada oprostu Gospodara Koji sve čuje: Muhammed ibnul-Džezeri, šafija.",
+   "ex": "Pjesnik vam kaže svoje ime. Rođen je 751. h. g., a umro 833. h. g., to jest 1429. godine. Šafija znači da je slijedio mezheb imama eš-Šafije."
+  },
+  "2": {
+   "tr": "Hvala pripada Allahu, i neka Allah blagoslovi Svoga vjerovjesnika, Svoga odabranika,",
+   "ex": "Rečenica se nastavlja u sljedećem stihu, u kojem je Poslanik ﷺ spomenut po imenu."
+  },
+  "3": {
+   "tr": "Muhammeda, i njegovu porodicu i ashabe, i onoga ko podučava Kur’an, i onoga ko ga voli.",
+   "ex": "Pogledajte ko je sve u ovoj dovi: učitelji Kur’ana i svako ko ga voli."
+  },
+  "4": {
+   "tr": "A zatim: ovo je mukaddima, uvod u ono što učač Kur’ana mora znati.",
+   "ex": "Odatle pjesmi ime El-Mukaddima. Ljudi dodaju „El-Džezerijja“ po pjesniku, Ibnul-Džezeriju."
+  },
+  "5": {
+   "tr": "Jer njima je čvrsta dužnost da prije nego što počnu, prvo upoznaju",
+   "ex": "Rečenica se nastavlja još tri stiha. Komentatori objašnjavaju ovu „dužnost“. Ali el-Kari kaže da je to uglavnom dužnost kakvu ima svaki zanat, nešto bez čega se ne može. Zekerijja el-Ensari dodaje da je to i vjerska dužnost tamo gdje bi greška pokvarila značenje ili gramatiku."
+  },
+  "6": {
+   "tr": "mahredže harfova i njihove osobine, da bi govorili najjasnijim jezikom,",
+   "ex": "Mahredž je mjesto u ustima ili grlu na kojem harf nastaje. Osobine su to kako harf zvuči. Naučite oboje i vaši harfovi će zvučati kao jasni arapski na kojem je Kur’an objavljen."
+  },
+  "7": {
+   "tr": "kao oni koji su dobro savladali tedžvid i mjesta za stajanje, i ono što je napisano u mushafima:",
+   "ex": "Tedžvid znači dati svakom harfu ono što mu pripada. Mushaf je napisani primjerak Kur’ana. Ovaj i sljedeći stih nabrajaju šta će pjesma podučiti."
+  },
+  "8": {
+   "tr": "svaku riječ koja je u njima napisana odvojeno ili spojeno, i svako ta ženskog roda koje nije napisano kao <x-a>ة</x-a>.",
+   "ex": "Neke male riječi su na jednom mjestu napisane kao dvije riječi, a na drugom kao jedna. Neke riječi završavaju otvorenim <x-a>ت</x-a> tamo gdje očekujete <x-a>ة</x-a>. To je važno kada vam ponestane daha i morate tu stati."
+  },
+  "9": {
+   "tr": "Mahredža harfova ima sedamnaest, po mišljenju koje biraju oni koji su ih ispitali.",
+   "ex": "To mjesto se zove mahredž. Da ga nađete, izgovorite harf bez vokala i osjetite gdje se glas zaustavlja. Drugi učenjaci broje šesnaest ili četrnaest, ali se harfovi izgovaraju isto."
+  },
+  "10": {
+   "tr": "Otvorenom prostoru pripadaju elif i dvije njegove sestre. To su harfovi medda, i završavaju se u zraku.",
+   "ex": "Medd znači dugi vokal. Tri duga vokala <x-a>ا و ي</x-a> ne dodiruju nijedan dio usta. Glas teče sve dok dah ne prestane."
+  },
+  "11": {
+   "tr": "Zatim najdubljem dijelu grla pripadaju hemze i <x-a>هـ</x-a>, a njegovoj sredini <x-a>ع</x-a> i <x-a>ح</x-a>.",
+   "ex": "Hemze je mali prekid u glasu, <x-a>ء</x-a>. Najdublji dio je onaj koji je najbliži prsima."
+  },
+  "12": {
+   "tr": "Vrhu grla pripadaju <x-a>غ</x-a> i uz njega <x-a>خ</x-a>. A krupno kaf je sa samog kraja jezika, gore. Zatim tanko kaf",
+   "ex": "Vrh grla je dio koji je najbliži ustima. Kod <x-a>ق</x-a> zadnji dio jezika dodiruje meko nepce iznad sebe. Mjesto harfa <x-a>ك</x-a> dolazi u sljedećem stihu."
+  },
+  "13": {
+   "tr": "je niže. U sredini jezika su <x-a>ج</x-a>, <x-a>ش</x-a> i <x-a>ي</x-a>. A dad je sa strane jezika, kada se ona približi",
+   "ex": "„Niže“ znači malo više naprijed u ustima. Sredina jezika diže se prema nepcu za <x-a>ج ش ي</x-a>. Ovdje je <x-a>ي</x-a> suglasnik, a ne dugi vokal."
+  },
+  "14": {
+   "tr": "kutnjacima, s lijeve ili s desne strane. A lam je od prednjeg dijela ruba jezika do njegovog kraja.",
+   "ex": "Za <x-a>ض</x-a> pritisnite stranu jezika duž gornjih kutnjaka. Ali el-Kari kaže da je lijeva strana lakša i češća. Za <x-a>ل</x-a> koristite prednji rub jezika, uz desni iznad zuba."
+  },
+  "15": {
+   "tr": "A nun izgovarajte vrhom jezika, ispod toga. Ra mu je blizu, ali ulazi malo više prema gornjoj strani jezika.",
+   "ex": "„Ispod toga“ znači odmah ispod mjesta lama. Za <x-a>ر</x-a> vrh jezika ide blizu mjesta za <x-a>ن</x-a>, a pomaže i malo njegove gornje strane."
+  },
+  "16": {
+   "tr": "Ta, dal i tanko ta su od vrha jezika i od gornjih prednjih zuba. A zviždavi harfovi imaju mjesto",
+   "ex": "<x-a>ط د ت</x-a> dijele jedno mjesto: vrh jezika uz korijen gornjih prednjih zuba. Zviždavi harfovi su <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "također od vrha jezika, i odmah iznad donjih prednjih zuba. A <x-a>ظ</x-a>, <x-a>ذ</x-a> i <x-a>ث</x-a> pripadaju gornjim zubima,",
+   "ex": "Za <x-a>ص ز س</x-a> vrh jezika dođe blizu donjih prednjih zuba i ostavi uzak prolaz za zrak. Sljedeći stih dovršava mjesto harfova <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "od rubova i jednog i drugog. A s unutrašnje strane usne je fa, s rubovima gornjih prednjih zuba.",
+   "ex": "„I jedno i drugo“ su jezik i gornji zubi: za <x-a>ظ ذ ث</x-a> vrh jezika dodiruje rubove tih zuba. Za <x-a>ف</x-a> gornji zubi dodiruju unutrašnju stranu donje usne."
+  },
+  "19": {
+   "tr": "Dvjema usnama pripadaju <x-a>و</x-a>, <x-a>ب</x-a> i <x-a>م</x-a>. A gunni je mahredž hajšum, zadnji dio nosa.",
+   "ex": "Gunna je glas kroz nos u nunu i mimu. Začepite nos dok je držite, i ona prestaje. Po tome znate odakle dolazi."
+  },
+  "20": {
+   "tr": "Osobine su im: bez daha, tekući, spušteni, otvoreni i spori za izgovor. A sada reci i suprotne.",
+   "ex": "To je pet od deset osobina koje dolaze u parovima. Na arapskom su to džehr, rehavet, istifal, infitah i ismat. Sljedeći stihovi nabrajaju harfove koji imaju suprotnu osobinu."
+  },
+  "21": {
+   "tr": "Harfovi s dahom su u <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Zaustavljeni su u riječima <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Deset harfova pušta dah da teče: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. To je hems, suprotnost od džehra. U osam harfova glas se zatvara: <x-a>أ ج د ق ط ب ك ت</x-a>. To je šiddet, suprotnost od rehaveta."
+  },
+  "22": {
+   "tr": "Između tekućih i zaustavljenih su harfovi iz <x-a>لِنْ عُمَرْ</x-a>. A sedam podignutih sabrano je u <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "Kod <x-a>ل ن ع م ر</x-a> glas je napola zadržan, a napola teče. Kod <x-a>خ ص ض غ ط ق ظ</x-a> zadnji dio jezika ide gore i to ih čini krupnim. To je isti’la, suprotnost od istifala."
+  },
+  "23": {
+   "tr": "Sad, dad, ta i za su poklopljeni harfovi. A <x-a>فَرَّ مِنْ لُبِّ</x-a> su harfovi koji su laki za izgovor.",
+   "ex": "Kod <x-a>ص ض ط ظ</x-a> jezik poklapa nepce kao poklopac. To je itbak, suprotnost od infitaha. Harfovi <x-a>ف ر م ن ل ب</x-a> lahko sklizne s vrha jezika ili s usana. To je izlak, suprotnost od ismata."
+  },
+  "24": {
+   "tr": "Zviždavi harfovi su <x-a>ص</x-a>, <x-a>ز</x-a> i <x-a>س</x-a>. Kalkala je u <x-a>قُطْبُ جَدٍ</x-a>. A meki harfovi, harfovi lina, jesu",
+   "ex": "Sada dolazi sedam osobina bez suprotnosti. Tanak zvižduk ide uz <x-a>ص ز س</x-a>. Kalkala je mali odskok na <x-a>ق ط ب ج د</x-a> kada nemaju vokal. Harfovi lina su u sljedećem stihu."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> i <x-a>ي</x-a> bez vokala, kada je prije njih fetha. A skretanje je, kako je ispravno,",
+   "ex": "Fetha je kratko <i>e</i> ili <i>a</i>. Lin je, dakle, meki glas u <x-q v=\"2:38\" w=\"13\"/> i <x-q v=\"3:96\" w=\"3\"/>. Skretanje (inhiraf) pripada dvama harfovima iz sljedećeg stiha."
+  },
+  "26": {
+   "tr": "u harfovima lam i ra. Harfu ra pripisano je i treperenje. Širenje pripada harfu šin. A dad izduži.",
+   "ex": "Glas harfova <x-a>ل</x-a> i <x-a>ر</x-a> skreće oko jezika. Treperenje znači da <x-a>ر</x-a> može zatreperiti. Zrak harfa <x-a>ش</x-a> širi se kroz usta. Glas harfa <x-a>ض</x-a> ide duž strane jezika."
+  },
+  "27": {
+   "tr": "Primjena tedžvida je čvrsta dužnost. Ko Kur’an ne uči ispravno, griješan je.",
+   "ex": "Ove riječi su do nas došle na dva načina, i oba se vežu za pjesnika: „ko ne uči <b>ispravno</b>“, kako je ovdje štampano, i „ko ne uči <b>s tedžvidom</b>“. Prvo kori pogrešno učenje. Drugo, ako se uzme doslovno, kori izostavljanje tedžvida. Zekerijja el-Ensari i Ali el-Kari objašnjavaju da je grijeh učenje koje kvari značenje ili gramatiku, a el-Kari za finije pojedinosti kaže da su preporučene. El-Kari prenosi da je pjesnikov sin tu ubrojao i skrivene greške. Lekcija navodi šta učenjaci kažu o ovoj dužnosti."
+  },
+  "28": {
+   "tr": "Jer ga je Allah s njim objavio, i tako je od Njega do nas stigao.",
+   "ex": "Kur’an nije samo zapisan. Od početka se pažljivo učio, i svaki učitelj je taj način učenja prenosio sljedećem."
+  },
+  "29": {
+   "tr": "On je i ukras učenja, i ljepota izgovora i čitanja.",
+   "ex": "Dobar tedžvid uljepšava vaše učenje, kao nakit na nečemu što je već dragocjeno."
+  },
+  "30": {
+   "tr": "To je dati harfovima njihovo pravo, svaku osobinu koja im pripada, i ono što iz toga slijedi.",
+   "ex": "„Pravo“ harfa je ono što on uvijek ima, naprimjer podignut jezik kod <x-a>ص</x-a>. A ono što „slijedi“ jeste posljedica toga, naprimjer krupan glas."
+  },
+  "31": {
+   "tr": "I vratiti svaki harf njegovom izvoru, i svaki njemu sličan izgovoriti na isti način.",
+   "ex": "Izvor je mjesto na kojem harf nastaje. Budite ujednačeni: ako <x-a>ق</x-a> dobro izgovorite u jednoj riječi, isto tako dobro ga izgovorite i u sljedećoj."
+  },
+  "32": {
+   "tr": "Neka bude potpuno, bez usiljenosti, blago u izgovoru, bez pretjerivanja.",
+   "ex": "Svako pravilo primijenite do kraja, ali ne pretjerujte. Dobar tedžvid zvuči lahko, a ne ukočeno."
+  },
+  "33": {
+   "tr": "A između toga da ga imaš i da ga nemaš ne stoji ništa osim vježbanja vlastitim ustima.",
+   "ex": "Ovog stiha se sjetite kada vam je teško. Do tedžvida se dolazi ponavljanjem za dobrim učiteljem, iznova i iznova."
+  },
+  "34": {
+   "tr": "Zato spuštene harfove izgovaraj tanko i čuvaj se da elif ne izgovoriš krupno.",
+   "ex": "Spušteni harfovi su svi osim <x-a>خ ص ض غ ط ق ظ</x-a>. Stih govori o svakom elifu, ali pjesnikova knjiga En-Nešr kaže da elif slijedi harf prije sebe. I naša lekcija podučava tako: krupan je poslije krupnog harfa, a tanak poslije tankog."
+  },
+  "35": {
+   "tr": "Tanko izgovori hemze u <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> i <x-a>اللَّه</x-a>. Zatim lam u <x-a>لِلَّهِ</x-a> i <x-a>لَنَا</x-a>,",
+   "ex": "Ove riječi vidite u <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> i <x-q v=\"2:7\" w=\"2\"/>, pa u <x-q v=\"1:2\" w=\"2\"/> i <x-q v=\"2:32\" w=\"5\"/>. Ne dajte da hemze postane krupno, čak ni kada je harf poslije njega krupan."
+  },
+  "36": {
+   "tr": "i u <x-a>وَلْيَتَلَطَّفْ</x-a>, u <x-a>عَلَى اللَّه</x-a> i u <x-a>وَلَا الض</x-a>. I mim u <x-a>مَخْمَصَة</x-a> i u <x-a>مَرَض</x-a>,",
+   "ex": "Ovdje svaki tanki harf stoji blizu krupnog, pa ga je lahko greškom izgovoriti krupno. Mjesta su <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> i <x-q v=\"2:10\" w=\"3\"/>. Pjesnik <x-a>ولا الضالين</x-a> skraćuje samo zato da stane u stih."
+  },
+  "37": {
+   "tr": "i ba u <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> i <x-a>بِذِي</x-a>. I pazi da sačuvaš jačinu i zvučnost koja je",
+   "ex": "Riječi su u <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> i <x-q v=\"4:36\" w=\"9\"/>. Ba izgovorite tanko, ali ga i zadržite jakim. Sljedeći stih daje primjere."
+  },
+  "38": {
+   "tr": "u njemu i u džimu, kao u <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> i <x-a>الْفَجْر</x-a>.",
+   "ex": "Mjesta su <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> i <x-q v=\"2:187\" w=\"42\"/>. Glas potpuno zatvorite i ne puštajte dah. Inače <x-a>ب</x-a> počne zvučati kao <x-a>ف</x-a>, a <x-a>ج</x-a> kao <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Jasno izgovori harf kalkale kada nema vokal. A ako na njemu staneš, neka bude još jasniji.",
+   "ex": "Kalkala je mali odskok na <x-a>ق ط ب ج د</x-a>. Usred učenja je lagan, a jači je kada stanete."
+  },
+  "40": {
+   "tr": "Jasno izgovori i <x-a>ح</x-a> u <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> i <x-a>الْحَقّ</x-a>, i <x-a>س</x-a> u <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> i <x-a>يَسْقُو</x-a>.",
+   "ex": "Neka <x-a>ح</x-a> i <x-a>س</x-a> ostanu tanki iako je blizu krupan harf. Ako <x-a>س</x-a> postane krupno, pretvara se u <x-a>ص</x-a>. Mjesta su <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> i <x-q v=\"28:23\" w=\"10\"/>. Pjesnik posljednje dvije riječi skraćuje da stanu u stih."
+  },
+  "41": {
+   "tr": "Tanko izgovori ra kada ima kesru. Isto tako i poslije kesre, kada ra nema vokal,",
+   "ex": "Kesra je kratko <i>i</i>. Primjeri su <x-q v=\"2:22\" w=\"16\"/>, gdje ra ima kesru, i <x-q v=\"2:49\" w=\"5\"/>, gdje dolazi poslije nje. Sljedeći stih daje ograničenja."
+  },
+  "42": {
+   "tr": "ako poslije njega ne dolazi podignut harf i ako je kesra izvorna.",
+   "ex": "Ako poslije njega u istoj riječi dođe podignut harf, ra ostaje krupno: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> i <x-q v=\"89:14\" w=\"3\"/>. Kesra nije izvorna kada je tu samo da pomogne da počnete ili spojite, kao u <x-q v=\"89:28\" w=\"1\"/>. I tada je ra krupno."
+  },
+  "43": {
+   "tr": "O riječi <x-a>فِرْق</x-a> postoji razilaženje, jer je tu kesra. A kada je ra s tešdidom, sakrij njegovo treperenje.",
+   "ex": "Riječ je u suri Eš-Šu’ara <x-q v=\"26:63\" w=\"11\"/>. Poslije ra dolazi podignut harf, ali on ima kesru, koja ga slabi. Zato ra može biti krupno ili tanko. Naša lekcija kaže da je tanko poznatije. Kod udvojenog ra neka jezik dodirne samo jednom."
+  },
+  "44": {
+   "tr": "Krupno izgovori lam u Allahovom imenu, poslije fethe ili damme, kao u <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "Damma je kratko <i>u</i>, kao na kraju prve riječi u <x-q v=\"19:30\" w=\"3-4\"/>. Poslije kesre je lam u Imenu tanko."
+  },
+  "45": {
+   "tr": "Podignute harfove izgovori krupno, a poklopljenim daj još više snage, kao u <x-a>قَالَ</x-a> i <x-a>الْعَصَا</x-a>.",
+   "ex": "Harf <x-a>ق</x-a> u <x-a>قال</x-a> je podignut, pa je krupan. Harf <x-a>ص</x-a> u <x-a>العصا</x-a> je i podignut i poklopljen, pa je još krupniji. Poklopljeni harfovi su <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Jasno izgovori poklopljenost u <x-a>أَحَطتُ</x-a> i <x-a>بَسَطتَ</x-a>. A o <x-a>نَخْلُقكُّم</x-a> postoji razilaženje.",
+   "ex": "U <x-q v=\"27:22\" w=\"5\"/> i <x-q v=\"5:28\" w=\"2\"/> harf <x-a>ط</x-a> uklapa se u <x-a>ت</x-a>, ali zadržava svoju krupnoću. U <x-q v=\"77:20\" w=\"2\"/> harf <x-a>ق</x-a> prelazi u <x-a>ك</x-a>. Neki učači zadrže trag njegove krupnoće. Potpuno uklapanje je ono čemu je pjesnik dao prednost i što većina radi."
+  },
+  "47": {
+   "tr": "Pazi na sukun u <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> i <x-a>الْمَغْضُوب</x-a>, zajedno sa <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Sukun znači da harf nema vokal. Pazite da se poslije <x-a>ل</x-a>, <x-a>ن</x-a>, <x-a>غ</x-a> ili drugog <x-a>ل</x-a> ne provuče mali vokal. Mjesta su <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> i <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Neka otvoren glas u <x-a>مَحْذُورًا</x-a> i <x-a>عَسَى</x-a> ostane čist, iz straha da se ne pomiješaju sa <x-a>مَحْظُورًا</x-a> i <x-a>عَصَى</x-a>.",
+   "ex": "Jedan krupan harf mijenja riječ. <x-q v=\"17:57\" w=\"18\"/> je nešto čega se treba bojati, a <x-q v=\"17:20\" w=\"12\"/> je nešto što je uskraćeno. <x-q v=\"17:79\" w=\"7\"/> znači „možda“, a <x-q v=\"20:121\" w=\"12\"/> znači „i on nije poslušao“."
+  },
+  "49": {
+   "tr": "Vodi računa o jačini tankog kafa i tankog ta, kao u <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> i <x-a>فِتْنَة</x-a>.",
+   "ex": "Zatvorite glas kod svakog <x-a>ك</x-a> i svakog <x-a>ت</x-a>. Kada isti harf dođe dva puta, oba izgovorite jasno, kao u <x-q v=\"35:14\" w=\"14\"/> i <x-q v=\"16:28\" w=\"2\"/>. Treća riječ je u <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Kada su dva harfa ista ili s istog mjesta, a prvi nema vokal, uklopi ih, kao u <x-a>قُل رَّبِّ</x-a> i <x-a>بَل لَّا</x-a>. A razdvoji",
+   "ex": "Izgovorite jedan udvojen harf u <x-q v=\"20:114\" w=\"14-15\"/> i <x-q v=\"23:56\" w=\"5-6\"/>. Stih <x-a>ل</x-a> i <x-a>ر</x-a> ubraja u istu vrstu. Mnogi učenjaci, a i naša lekcija, zovu ih bliskim harfovima. Uklapanje je isto."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, zajedno sa <x-a>قَالُوا وَهُمْ</x-a> i <x-a>قُلْ نَعَمْ</x-a>, i <x-a>سَبِّحْهُ</x-a>, i <x-a>لَا تُزِغْ قُلُوبَ</x-a>, i <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Ovdje ne uklapajte. U <x-q v=\"32:5\" w=\"10-11\"/> i <x-q v=\"26:96\" w=\"1-2\"/> prvi harf je dugi vokal. U <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> i <x-q v=\"37:142\" w=\"1\"/> dva harfa su blizu jedan drugom, ali se svaki izgovara jasno."
+  },
+  "52": {
+   "tr": "Dad razlikuj od za, po izduživanju i po mahredžu. Sve riječi sa za sada slijede:",
+   "ex": "<x-a>ض</x-a> je sa strane jezika, a <x-a>ظ</x-a> s vrha. Oba su krupna, pa ih ljudi miješaju. Riječi sa za je manje, pa pjesnik u sljedećim stihovima nabraja njihove porodice. Ako riječ nije sa spiska, u njoj je <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "u riječima za putovanje, hlad, podne, veličinu i čuvanje; za budnost, odgađanje, kost, leđa i izgovaranje;",
+   "ex": "Kur’anske riječi iz ovih porodica: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> i <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "za ono što je vanjsko, razbuktalu vatru, plamen, suzdržavanje srdžbe i nepravdu; budi oštar, tmina, nokat, čekaj i žeđ;",
+   "ex": "Iz ovih porodica: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> i <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "dao je pobjedu, mišljenje u svakom obliku i savjet, ali ne i <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> je jednako u surama En-Nahl i Ez-Zuhruf;",
+   "ex": "Iz ovih porodica: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> i <x-q v=\"4:63\" w=\"10\"/>. Riječ u suri El-Hidžr <x-q v=\"15:91\" w=\"4\"/> liči na „savjet“, ali ima <x-a>ض</x-a> i znači „na dijelove“. <x-a>ظل</x-a> ovdje znači „postao je“: En-Nahl <x-q v=\"16:58\" w=\"5\"/> i Ez-Zuhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "i <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, a u suri Er-Rum <x-a>ظَلُّوا</x-a>, kao i u suri El-Hidžr; <x-a>ظَلَّتْ</x-a> u suri Eš-Šu’ara, i <x-a>نَظَلُّ</x-a>;",
+   "ex": "To su drugi oblici istog glagola, „postati“ ili „i dalje raditi“. Nalaze se u surama Ta-Ha <x-q v=\"20:97\" w=\"20\"/>, El-Vakia <x-q v=\"56:65\" w=\"5\"/>, Er-Rum <x-q v=\"30:51\" w=\"6\"/>, El-Hidžr <x-q v=\"15:14\" w=\"7\"/> i dva puta u suri Eš-Šu’ara, <x-q v=\"26:4\" w=\"8\"/> i <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, i <x-a>مَحْظُورًا</x-a> sa <x-a>الْمُحْتَظِر</x-a>, i <x-a>كُنتَ فَظًّا</x-a>, i sve riječi o gledanju,",
+   "ex": "Mjesta su Eš-Šura <x-q v=\"42:33\" w=\"5\"/>, El-Isra <x-q v=\"17:20\" w=\"12\"/>, El-Kamer <x-q v=\"54:31\" w=\"8\"/> i Alu Imran <x-q v=\"3:159\" w=\"8-9\"/>. Riječ u suri Eš-Šura je deveto i posljednje mjesto glagola koji je počeo u 55. stihu. Primjer za gledanje je <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "osim u „Teško“, u „Zar“ i u prvom <x-a>نَاضِرَة</x-a>. I srdžba, ali ne riječi u surama Er-Ra’d i Hud, koje su druge riječi.",
+   "ex": "Tri riječi o svijetlom, radosnom licu imaju <x-a>ض</x-a>: u surama El-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, El-Insan <x-q v=\"76:11\" w=\"7\"/> i El-Kijame <x-q v=\"75:22\" w=\"3\"/>. Srdžba ima <x-a>ظ</x-a>, kao u <x-q v=\"3:119\" w=\"19\"/>. Riječi u surama Er-Ra’d <x-q v=\"13:8\" w=\"8\"/> i Hud <x-q v=\"11:44\" w=\"7\"/> imaju <x-a>ض</x-a>, jer govore o vodi ili materici koja se smanjuje."
+  },
+  "59": {
+   "tr": "I udio, ali ne i podsticanje da se siromah nahrani. A o <x-a>ظَنِين</x-a> postoji poznato razilaženje.",
+   "ex": "„Udio“ ima <x-a>ظ</x-a>, kao u <x-q v=\"3:176\" w=\"17\"/>. „Podsticanje“ ima <x-a>ض</x-a>, u surama El-Hakka <x-q v=\"69:34\" w=\"2\"/>, El-Fedžr <x-q v=\"89:18\" w=\"2\"/> i El-Ma’un <x-q v=\"107:3\" w=\"2\"/>. U suri Et-Tekvir Hafs i većina karija uče <x-q v=\"81:24\" w=\"5\"/> sa <x-a>ض</x-a>: Poslanik ﷺ ne uskraćuje ono što mu se objavljuje. Od sedam najpoznatijih karija, Ibn Kesir, Ebu Amr i el-Kisai uče sa <x-a>ظ</x-a>: Poslanik u vezi s Objavom nije osumnjičen."
+  },
+  "60": {
+   "tr": "A ako se njih dva sretnu, svaki se mora izgovoriti jasno: <x-a>أَنقَضَ ظَهْرَكَ</x-a> i <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "„Njih dva“ su <x-a>ض</x-a> i <x-a>ظ</x-a>. U <x-q v=\"94:3\" w=\"2-3\"/> i <x-q v=\"25:27\" w=\"2-3\"/> izgovorite <x-a>ض</x-a> sa strane jezika, a zatim <x-a>ظ</x-a> s njegovog vrha. Nemojte ih uklapati."
+  },
+  "61": {
+   "tr": "Isto i u <x-a>اضْطُرَّ</x-a>, sa <x-a>وَعَظْتَ</x-a> i <x-a>أَفَضْتُمْ</x-a>. A <x-a>هـ</x-a> izgovori čisto u <x-a>جِبَاهُهُمْ</x-a> i <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Neka <x-a>ض</x-a> i <x-a>ظ</x-a> ostanu jasni ispred <x-a>ط</x-a> i <x-a>ت</x-a>, i nemojte ih uklapati: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> i <x-q v=\"2:198\" w=\"10\"/>. <x-a>هـ</x-a> je slab glas koji se lahko izgubi, pa ga izgovorite jasno u <x-q v=\"9:35\" w=\"9\"/> i <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Neka se gunna čuje u nunu i u mimu kada imaju tešdid. I sakrij",
+   "ex": "Tešdid znači da je harf udvojen. Gunnu držite oko dva hareketa, kao u <x-q v=\"103:2\" w=\"1\"/> i <x-q v=\"78:1\" w=\"1\"/>. Drugo pravilo se završava u sljedećem stihu."
+  },
+  "63": {
+   "tr": "mim, ako nema vokal, s gunnom, ispred ba. To je izbor učitelja kiraeta.",
+   "ex": "To je ihfa šefevi, skrivanje na usnama. Lagano ih sastavite i držite gunnu oko dva hareketa, kao u <x-q v=\"105:4\" w=\"1-2\"/>. Neki učitelji su ovdje mim izgovarali jasno. Pjesnik je dao prednost skrivanju."
+  },
+  "64": {
+   "tr": "Ispred ostalih harfova izgovori ga jasno. A ispred <x-a>و</x-a> i <x-a>ف</x-a> čuvaj se da se ne sakrije.",
+   "ex": "Mim nastaje na usnama, kao i <x-a>و</x-a>, a blizu harfa <x-a>ف</x-a>, pa ga je lahko progutati. Izgovorite ga jasno u <x-q v=\"1:7\" w=\"7-8\"/> i <x-q v=\"2:39\" w=\"8-9\"/>. Ispred drugog mima se uklapa, kao što je podučio 50. stih."
+  },
+  "65": {
+   "tr": "Propis tenvina i nuna je izhar, idgam, pretvaranje ili ihfa.",
+   "ex": "Tenvin je dodatno <i>n</i> na kraju riječi, koje se piše s dva mala znaka za vokal. On dijeli četiri pravila s nunom bez vokala: izgovorite ga jasno, uklopite ga, pretvorite ga u drugi harf ili ga sakrijte."
+  },
+  "66": {
+   "tr": "Ispred grlenih harfova izgovori ga jasno. A uklopi ga u lam i ra, uvijek bez gunne.",
+   "ex": "Grleni harfovi su <x-a>ء هـ ع ح غ خ</x-a>, kao u <x-q v=\"2:62\" w=\"8-9\"/>. Ispred <x-a>ل</x-a> ili <x-a>ر</x-a> nun nestaje i ne ostavlja gunnu, kao u <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "I uklopi ga s gunnom u harfove iz <x-a>يُومِنُ</x-a>, osim kada su u jednoj riječi, kao u <x-a>دُنْيَا</x-a> i <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Uz <x-a>ي و م ن</x-a> uklopite i držite gunnu oko dva hareketa, kao u <x-q v=\"2:8\" w=\"3-4\"/>. U istoj riječi nun izgovorite jasno, kao u <x-q v=\"79:38\" w=\"3\"/>. Riječ <x-a>عنونوا</x-a> nije iz Kur’ana. Ona je samo primjer za nun ispred <x-a>و</x-a>. Primjer iz samog Kur’ana je <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Ispred ba se pretvara, s gunnom. Isto tako se ihfa primjenjuje uz harfove koji preostaju.",
+   "ex": "Ispred <x-a>ب</x-a> nun postaje meki mim s gunnom. To je iklab, kao u <x-q v=\"2:27\" w=\"5-6\"/>. Ispred ostalih petnaest harfova ga sakrijte: odvojite jezik i zadržite gunnu, kao u <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Medd dolazi kao nužni, kao obavezni i kao dozvoljeni. U ovom posljednjem utvrđeni su i dužina i kratkoća.",
+   "ex": "Na arapskom su to lazim, vadžib i džaiz. Prirodni dugi vokal ima dva hareketa. Ova tri mogu biti duža, iz razloga koje navode sljedeći stihovi."
+  },
+  "70": {
+   "tr": "Nužni je ako poslije harfa medda dođe harf koji je bez vokala u oba slučaja. Duži se punom dužinom.",
+   "ex": "„Oba slučaja“ znači: i kad nastavljate i kad stajete. Harf poslije dugog vokala nikada nema svoj vokal, kao u <x-q v=\"80:33\" w=\"3\"/>. Držite ga šest hareketa."
+  },
+  "71": {
+   "tr": "Obavezni je ako dođe prije hemzeta, sastavljen s njim, tako da su oboje u jednoj riječi.",
+   "ex": "To je medd muttesil, kao u <x-q v=\"2:19\" w=\"4\"/>. Stih ne navodi broj. Naša lekcija po Hafsu podučava četiri ili pet hareketa."
+  },
+  "72": {
+   "tr": "Dozvoljeni je ako dođe rastavljen, ili ako sukun nastane samo zato što staješ, u svakom slučaju.",
+   "ex": "Kada hemze počinje sljedeću riječ, to je medd munfesil, kao u <x-q v=\"108:1\" w=\"1-2\"/>. Po Hafsu naša lekcija podučava četiri ili pet hareketa. Kada stanete, kao u <x-q v=\"1:5\" w=\"4\" stop/>, dugi vokal možete držati dva, četiri ili šest."
+  },
+  "73": {
+   "tr": "A pošto si harfove dobro savladao, moraš upoznati i mjesta za stajanje",
+   "ex": "Dobro učenje je više od harfova. Ako stanete na pogrešnom mjestu, slušalac može razumjeti nešto drugo."
+  },
+  "74": {
+   "tr": "i za počinjanje. Ona se dijele na tri: tam, kafi i hasen.",
+   "ex": "Tam znači potpuno, kafi znači dovoljno, a hasen znači dobro. To su tri dobra stajanja. 77. stih dodaje četvrto, ružno."
+  },
+  "75": {
+   "tr": "Ona su za riječi čiji je smisao potpun. Ako s onim što slijedi nema veze, ili je veza samo u značenju, počni od onoga što slijedi.",
+   "ex": "Ovaj stih vam daje dva stajanja. Ako nema nikakve veze, to je potpuno stajanje. Ako se nastavlja samo tema, to je dovoljno stajanje. U oba slučaja stanite, udahnite i nastavite od sljedeće riječi."
+  },
+  "76": {
+   "tr": "To su tam, pa kafi. A ako je veza u izrazu, ne počinji odatle, osim na krajevima ajeta, gdje je dozvoljeno. To je hasen.",
+   "ex": "Poslije <x-q v=\"1:2\" w=\"1-2\"/> možete stati, jer ima smisla. Ali sljedeće riječi gramatički pripadaju tome, pa se malo vratite i spojite. Na kraju ajeta možete jednostavno nastaviti sa sljedećim ajetom."
+  },
+  "77": {
+   "tr": "Stajanje gdje smisao nije potpun je ružno. Tu možeš stati kada si prisiljen, a onda počinješ od onoga što je prije toga.",
+   "ex": "Primjer je stati samo na <x-q v=\"1:2\" w=\"1\"/>: „Hvala“ nam još ništa ne govori. Ako vam ponestane daha, stanite, pa se vratite i spojite riječi."
+  },
+  "78": {
+   "tr": "U Kur’anu nema stajanja koje je obavezno, niti onoga koje je zabranjeno, osim ako za to ima razlog.",
+   "ex": "Zekerijja el-Ensari i Ali el-Kari to objašnjavaju ovako. Propustiti stajanje samo po sebi nije grijeh. Stajanje je zabranjeno ako ga neko namjerno izabere da bi dao pogrešno značenje, naprimjer da stane poslije „Nema boga“."
+  },
+  "79": {
+   "tr": "Upoznaj riječi pisane odvojeno i spojeno, i ta, onako kako su došle u glavnom mushafu.",
+   "ex": "Ovo pomaže kada vam ponestane daha. Ako su dvije male riječi napisane odvojeno, možete stati na prvoj. Ako su napisane kao jedna, stanite samo na kraju. Zekerijja el-Ensari kaže da je glavni mushaf Osmanov vlastiti primjerak. Ali el-Kari kaže da to znači sve primjerke koje je on razaslao."
+  },
+  "80": {
+   "tr": "Na deset mjesta odvoji <x-a>أَن لَّا</x-a>: uz <x-a>مَلْجَأ</x-a>, i uz <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "„Da ne“ je na deset mjesta napisano kao dvije riječi. Na drugim mjestima je obično jedna riječ, <x-a>ألا</x-a>. Prva dva mjesta su Et-Tevbe <x-q v=\"9:118\" w=\"16-18\"/> i Hud <x-q v=\"11:14\" w=\"9-13\"/>. O mjestu u suri El-Enbija <x-q v=\"21:87\" w=\"14-16\"/> postoji razilaženje. U našem mushafu je odvojeno."
+  },
+  "81": {
+   "tr": "i uz <x-a>تَعْبُدُوا</x-a> u suri Ja-Sin i drugo u suri Hud; uz <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> i <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "To je još šest: Ja-Sin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, El-Mumtehina <x-q v=\"60:12\" w=\"8-10\"/>, El-Hadždž <x-q v=\"22:26\" w=\"6-8\"/>, El-Kalem <x-q v=\"68:24\" w=\"1-3\"/> i Ed-Duhan <x-q v=\"44:19\" w=\"1-4\"/>. Prvo u suri Hud je spojeno: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "i uz <x-a>أَن لَّا يَقُولُوا</x-a> i <x-a>لَا أَقُولَ</x-a>. Odvoji <x-a>إِن مَّا</x-a> u suri Er-Ra’d. Ono s fethom spoji. A <x-a>عَن مَّا</x-a>",
+   "ex": "Posljednja dva od deset su u suri El-A’raf: <x-q v=\"7:169\" w=\"24-26\"/> i <x-q v=\"7:105\" w=\"3-5\"/>. „Ako“ je odvojeno u suri Er-Ra’d <x-q v=\"13:40\" w=\"1-2\"/>. Ono s fethom je <x-a>أما</x-a>, uvijek jedna riječ, kao u <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "uz <x-a>نُهُوا</x-a> odvoji. Odvoji <x-a>مِن مَّا</x-a> u surama Er-Rum i En-Nisa. O onome u suri El-Munafikun postoji razilaženje. Odvoji <x-a>أَم مَّنْ</x-a> uz <x-a>أَسَّسَ</x-a>,",
+   "ex": "Mjesta su El-A’raf <x-q v=\"7:166\" w=\"3-5\"/>, Er-Rum <x-q v=\"30:28\" w=\"8-10\"/>, En-Nisa <x-q v=\"4:25\" w=\"10-12\"/> i Et-Tevbe <x-q v=\"9:109\" w=\"10-12\"/>. U suri El-Munafikun stari primjerci su se razlikovali. U našem mushafu je odvojeno: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "u suri Fussilet, u suri En-Nisa i u suri o žrtvi. Odvoji <x-a>حَيْثُ مَا</x-a>, i <x-a>أَن لَّمْ</x-a> s fethom. A s kesrom, <x-a>إِنَّ مَا</x-a>",
+   "ex": "Tri mjesta za <x-a>أم من</x-a> su Fussilet <x-q v=\"41:40\" w=\"14-15\"/>, En-Nisa <x-q v=\"4:109\" w=\"14-15\"/> i Es-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> je dva puta u suri El-Bekare: <x-q v=\"2:144\" w=\"15-16\"/> i <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> je u surama El-En’am <x-q v=\"6:131\" w=\"2-3\"/> i El-Beled <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "u suri El-En’am. S fethom ga odvoji ispred <x-a>يَدْعُونَ</x-a>, oba puta. O onima u surama El-Enfal i En-Nahl postoji razilaženje.",
+   "ex": "Ono s kesrom je u suri El-En’am <x-q v=\"6:134\" w=\"1-2\"/>. Dva s fethom su u surama El-Hadždž <x-q v=\"22:62\" w=\"6-8\"/> i Lukman <x-q v=\"31:30\" w=\"6-8\"/>. Razilaženje je o onima u surama El-Enfal <x-q v=\"8:41\" w=\"2\"/> i En-Nahl <x-q v=\"16:95\" w=\"7\"/>. U našem mushafu su oba spojena."
+  },
+  "86": {
+   "tr": "Odvoji <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Razilaze se o onome uz <x-a>رُدُّوا</x-a>, a tako i o <x-a>قُلْ بِئْسَمَا</x-a>. A spajanje je u",
+   "ex": "Prvo je u suri Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. Drugo je u suri En-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, u našem mushafu odvojeno. Treće je u suri El-Bekare <x-q v=\"2:93\" w=\"20-22\"/>, u našem mushafu spojeno. Rečenica se završava u sljedećem stihu."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> i <x-a>اشْتَرَوْا</x-a>. Odvoji <x-a>فِي مَا</x-a> uz <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, i uz <x-a>يَبْلُوَ</x-a> oba puta,",
+   "ex": "<x-a>بئسما</x-a> je jedna riječ u surama El-A’raf <x-q v=\"7:150\" w=\"9-10\"/> i El-Bekare <x-q v=\"2:90\" w=\"1-2\"/>. Zatim dolazi jedanaest mjesta za <x-a>في ما</x-a>. Prvih pet su El-En’am <x-q v=\"6:145\" w=\"4-6\"/>, En-Nur <x-q v=\"24:14\" w=\"10-12\"/>, El-Enbija <x-q v=\"21:102\" w=\"5-7\"/>, El-Maide <x-q v=\"5:48\" w=\"37-39\"/> i kraj sure El-En’am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "drugo uz <x-a>فَعَلْنَ</x-a>, El-Vakia, Er-Rum, oba u suri Ez-Zumer, i Eš-Šu’ara. A ostale spoji.",
+   "ex": "Ovih šest su El-Bekare <x-q v=\"2:240\" w=\"18-20\"/>, El-Vakia <x-q v=\"56:61\" w=\"6-7\"/>, Er-Rum <x-q v=\"30:28\" w=\"14-15\"/>, Ez-Zumer <x-q v=\"39:3\" w=\"21-22\"/> i <x-q v=\"39:46\" w=\"13-14\"/>, i Eš-Šu’ara <x-q v=\"26:146\" w=\"2-3\"/>. Pjesnikov sin posljednje riječi shvata kao „spoji svako mjesto osim ovih jedanaest“. El-Kari kaže da slaganje postoji samo o onome u suri Eš-Šu’ara. Na drugih deset mjesta primjerci se razlikuju, a prednost ima odvojeno pisanje."
+  },
+  "89": {
+   "tr": "Spoji <x-a>فَأَيْنَمَا</x-a>, kao i ono u suri En-Nahl. O onima u surama Eš-Šu’ara, El-Ahzab i En-Nisa preneseno je razilaženje.",
+   "ex": "„Gdje god“ je jedna riječ u surama El-Bekare <x-q v=\"2:115\" w=\"4\"/> i En-Nahl <x-q v=\"16:76\" w=\"15\"/>. Od tri mjesta o kojima postoji razilaženje, u našem mushafu je odvojeno u suri Eš-Šu’ara <x-q v=\"26:92\" w=\"3-4\"/>, a spojeno u surama El-Ahzab <x-q v=\"33:61\" w=\"2\"/> i En-Nisa <x-q v=\"4:78\" w=\"1\"/>. Svugdje drugdje je odvojeno."
+  },
+  "90": {
+   "tr": "Spoji <x-a>فَإِلَّمْ</x-a> u suri Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> i <x-a>نَجْمَعَ</x-a>, i <x-a>كَيْلَا</x-a> uz <x-a>تَحْزَنُوا</x-a> i uz <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Mjesta su Hud <x-q v=\"11:14\" w=\"1\"/>, El-Kehf <x-q v=\"18:48\" w=\"13-14\"/>, El-Kijame <x-q v=\"75:3\" w=\"3-4\"/>, Alu Imran <x-q v=\"3:153\" w=\"14-15\"/> i El-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Svako je napisano kao jedna riječ, pa nemojte stati usred nje."
+  },
+  "91": {
+   "tr": "i u suri El-Hadždž, i uz <x-a>عَلَيْكَ حَرَج</x-a>. A odvojili su <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> i <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Posljednja dva spojena su El-Hadždž <x-q v=\"22:5\" w=\"50\"/> i El-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Odvojeno su pisani En-Nur <x-q v=\"24:43\" w=\"31-33\"/>, En-Nedžm <x-q v=\"53:29\" w=\"2-4\"/>, Gafir <x-q v=\"40:16\" w=\"1-2\"/> i Ez-Zarijat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Odvoji <x-a>مَالِ</x-a> uz <x-a>هَٰذَا</x-a>, uz <x-a>الَّذِينَ</x-a> i uz <x-a>هَٰؤُلَاءِ</x-a>. <x-a>تَحِينَ</x-a> u glavnom mushafu spoji, ali za to je rečeno da je greška.",
+   "ex": "Prvo je odvojeno u surama El-Kehf <x-q v=\"18:49\" w=\"10-11\"/>, El-Furkan <x-q v=\"25:7\" w=\"2-3\"/>, El-Mearidž <x-q v=\"70:36\" w=\"1-2\"/> i En-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. Drugo je u suri Sad. Ebu Ubejd je rekao da je u tom mushafu vidio <x-a>ت</x-a> spojeno sa <x-a>حين</x-a>. Pjesnik u svojoj knjizi En-Nešr kaže da ga je i on vidio tako. Većina učenjaka nije prihvatila ovo spajanje, i u našem mushafu stoji <x-q v=\"38:3\" w=\"8-9\"/>. U nekim primjercima pjesme ovdje piše „rečeno je: ne“."
+  },
+  "93": {
+   "tr": "Spoji <x-a>وَزَنُوهُمْ</x-a> i <x-a>كَالُوهُمْ</x-a>. Isto tako ne odvajaj riječ od <x-a>ال</x-a>, <x-a>يَا</x-a> ni <x-a>هَا</x-a>.",
+   "ex": "U suri El-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> poslije <x-a>و</x-a> nema elifa, pa je „njima“ dio riječi i ne možete stati ispred toga. „El-“ (određeni član), <i>jā</i> („o“) i <i>hā</i> koje skreće pažnju također pripadaju sljedećoj riječi, kao u <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> i <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> u suri Ez-Zuhruf napisao je otvorenim ta, i u surama El-A’raf, Er-Rum, Hud, Merjem i El-Bekare.",
+   "ex": "„Milost“ se obično piše sa <x-a>ة</x-a>, i na njoj stajete s glasom <i>h</i>. Na sedam mjesta ima otvoreno <x-a>ت</x-a>, i Hafs staje s glasom <i>t</i>: Ez-Zuhruf <x-q v=\"43:32\" w=\"3\"/> i <x-q v=\"43:32\" w=\"21\"/>, El-A’raf <x-q v=\"7:56\" w=\"11\"/>, Er-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Merjem <x-q v=\"19:2\" w=\"2\"/> i El-Bekare <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> je i tamo, i tri puta u suri En-Nahl, dva puta u suri Ibrahim, i sve su to posljednje, i druga u suri El-Maide, uz <x-a>هَمَّ</x-a>;",
+   "ex": "„Blagodat“ ima otvoreno <x-a>ت</x-a> na jedanaest mjesta. „Tamo“ je El-Bekare <x-q v=\"2:231\" w=\"27\"/>. U suri En-Nahl su <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> i <x-q v=\"16:114\" w=\"8\"/>. U suri Ibrahim su <x-q v=\"14:28\" w=\"6\"/> i <x-q v=\"14:34\" w=\"8\"/>. U suri El-Maide je <x-q v=\"5:11\" w=\"5\"/>, ajet o ljudima koji su „naumili“ da napadnu."
+  },
+  "96": {
+   "tr": "zatim Lukman i Fatir, kao i Et-Tur, i Alu Imran. <x-a>لَعْنَت</x-a> je tamo i u suri En-Nur.",
+   "ex": "Posljednja četiri od jedanaest su Lukman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, Et-Tur <x-q v=\"52:29\" w=\"4\"/> i Alu Imran <x-q v=\"3:103\" w=\"8\"/>. „Prokletstvo“ ima otvoreno <x-a>ت</x-a> u surama Alu Imran <x-q v=\"3:61\" w=\"22\"/> i En-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "A <x-a>امْرَأَت</x-a> je u surama Jusuf, Alu Imran, El-Kasas i Et-Tahrim. <x-a>مَعْصِيَت</x-a> je samo u suri koja počinje s „Allah je čuo“.",
+   "ex": "„Žena“ (supruga) ima otvoreno <x-a>ت</x-a> kada je uz nju spomenut njen muž: Jusuf <x-q v=\"12:30\" w=\"5\"/> i <x-q v=\"12:51\" w=\"18\"/>, Alu Imran <x-q v=\"3:35\" w=\"3\"/>, El-Kasas <x-q v=\"28:9\" w=\"2\"/>, i Et-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> i <x-q v=\"66:11\" w=\"6\"/>. „Neposlušnost“ je dva puta u suri El-Mudžadela: <x-q v=\"58:8\" w=\"16\"/> i <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> je u suri Ed-Duhan. <x-a>سُنَّت</x-a> je u suri Fatir, svaki put, u suri El-Enfal, i još jedan u suri Gafir.",
+   "ex": "„Drvo“ je u suri Ed-Duhan <x-q v=\"44:43\" w=\"2\"/>. „Običaj“ ima otvoreno <x-a>ت</x-a> na pet mjesta: tri u jednom ajetu sure Fatir, <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> i <x-q v=\"35:43\" w=\"24\"/>, zatim El-Enfal <x-q v=\"8:38\" w=\"15\"/> i Gafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> u suri El-Vakia, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a> i <x-a>كَلِمَت</x-a>",
+   "ex": "Svaka od ovih riječi ima otvoreno <x-a>ت</x-a> na jednom mjestu: El-Kasas <x-q v=\"28:9\" w=\"4\"/>, El-Vakia <x-q v=\"56:89\" w=\"3\"/>, Er-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> i Et-Tahrim <x-q v=\"66:12\" w=\"2\"/>. Mjesto posljednje riječi dolazi u sljedećem stihu."
+  },
+  "100": {
+   "tr": "u sredini sure El-A’raf. I svaka riječ o kojoj se razilaze, je li množina ili jednina, poznata je po otvorenom ta.",
+   "ex": "Mjesto u suri El-A’raf je <x-q v=\"7:137\" w=\"13\"/>. Drugi dio daje opće pravilo. Ako neke karije neku riječ uče u jednini, a druge u množini, ona se piše otvorenim <x-a>ت</x-a>, kao u <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> i <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Glagol koji ima hemzetul-vasl počni dammom, ako treći harf glagola ima dammu.",
+   "ex": "Hemzetul-vasl (spojno hemze, <x-a>ٱ</x-a>) izgovara se samo kada počinjete tom riječju. Damma je kratko <i>u</i>. U <x-q v=\"2:58\" w=\"3\"/> treći harf je ima, pa počnite s <i>u</i>. Lekcija navodi pet glagola u kojima ipak počinjete s <i>i</i>."
+  },
+  "102": {
+   "tr": "Daj mu kesru kada taj harf ima kesru ili fethu. I u imenicama, osim kod lama u „el-“, ima kesru, i u",
+   "ex": "Ako treći harf ima kesru ili fethu, počnite s <i>i</i>, kao u <x-q v=\"2:60\" w=\"6\"/> i <x-q v=\"20:24\" w=\"1\"/>. Član „el-“ počinje s <i>e</i>, kao u <x-q v=\"1:2\" w=\"1\"/>. El-Kari posljednju riječ ovog stiha čita kao „potpuno“, a ne kao „i u“."
+  },
+  "103": {
+   "tr": "sin, s riječju kćerka, čovjek, i dva, i žena, i ime, s ženskim oblikom broja dva.",
+   "ex": "I ovih sedam imenica počinje s <i>i</i>. U Kur’anu izgledaju ovako: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> i <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Čuvaj se da ne staneš s punim vokalom. Osim ako koristiš revm, a tada samo s dijelom vokala,",
+   "ex": "Stajete na harfu bez vokala. Revm je dodatni način: izgovorite mali dio vokala, tako tiho da ga može čuti samo neko ko je blizu vas."
+  },
+  "105": {
+   "tr": "ali ne kod fethe ni kod nasba. A išmam, znak za glas <i>u</i>, čini kod ref’a i damme.",
+   "ex": "Revm je za <i>u</i> i <i>i</i>, a ne za <i>a</i>. Išmam je samo za <i>u</i>: stanite bez vokala, pa zaoblite usne bez glasa. To se vidi, a ne čuje. Nasb i ref’ su imena za <i>a</i> i <i>u</i> koji dolaze zbog gramatike."
+  },
+  "106": {
+   "tr": "Moja pjesma, El-Mukaddima, došla je do kraja. Ona je moj dar učaču Kur’ana.",
+   "ex": "Pjesnik cijelu pjesmu naziva poklonom vama koji učite Kur’an."
+  },
+  "107": {
+   "tr": "Njeni stihovi su po broju kaf i zaj. Ko savlada tedžvid, dobit će uputu.",
+   "ex": "Ovaj stih nije Ibnul-Džezerijev. Dodali su ga kasniji učenjaci da izbroje stihove. U starom sistemu harfovi označavaju brojeve: <x-a>ق</x-a> je 100, a <x-a>ز</x-a> je 7, pa pjesma ima 107 stihova. Dva dodana stiha nisu u tom broju."
+  },
+  "108": {
+   "tr": "Hvala Allahu njen je pečat, a zatim blagoslov i mir",
+   "ex": "Pečatom se zatvara pismo. Pjesnik zatvara pjesmu zahvalom i dovom, onako kako je i počela."
+  },
+  "109": {
+   "tr": "na odabranog Vjerovjesnika, njegovu porodicu, njegove ashabe i one koji slijede njegov put.",
+   "ex": "I ovaj stih su dodali kasniji učenjaci, da dovrše dovu iz prethodnog stiha. Zato se štampana izdanja ne slažu oko njegovih riječi, a neka ga i izostavljaju."
+  }
+ }
+}

@@ -122,6 +122,9 @@
   "about": "O stranici"
  },
  "pages": {
+  "poems": "Pjesme o tedžvidu",
+  "tuhfah": "Tuhfetul-etfal, stih po stih",
+  "jazariyyah": "El-Džezerijja, stih po stih",
   "404": "Stranica nije pronađena",
   "home": "Šta je gunna",
   "how-long": "Koliko se gunna drži",
@@ -164,6 +167,9 @@
   "privacy": "Privatnost"
  },
  "slugs": {
+  "poems": "pjesme-o-tedzvidu",
+  "tuhfah": "tuhfetul-etfal-prijevod",
+  "jazariyyah": "dzezerijja-prijevod",
   "404": "404",
   "home": "",
   "how-long": "koliko-traje-gunna",
@@ -384,12 +390,19 @@
  },
  "name": "Bosanski",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} hareket",
   "few": "{n} hareketa",
   "other": "{n} hareketa"
  },
  "ui": {
+  "poemFrom": "Stih o ovom pravilu",
+  "poemLesson": "Lekcija:",
+  "poemSep": ", ",
+  "poemAlso": "U nekim izdanjima piše",
+  "poemFor": "umjesto",
+  "poemSend": "Pošaljite ovaj stih",
   "play": "Pusti",
   "slow": "Sporije",
   "loop": "Ponavljaj",

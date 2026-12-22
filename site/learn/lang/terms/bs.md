@@ -83,3 +83,9 @@ One **elif** is two **hareketa** (the "counts" of this site).
 - **Finger.** Raising one finger is one elif, two counts ([S]). Stretching a finger and bending it back is one hareket, one count ([Š]).
 - **Qalqalah.** [Š] counts three degrees: great, middle and small.
 - **Stop signs.** [S] explains the signs of mushafs printed in Turkey, which are not all the same as those of the Madinah mushaf that [Š] explains.
+
+## Words added for the two poems (23 Dec 2026)
+
+- **osnovni i izvedeni medd** (asli, fer'i): [S], commentary, "osnovna dužina" and "izvedene dužine". **Vadžib**: [S] "to je reći vadžib ga je tegliti". **Stalan sukun**: [S] "Stalan sukun iza harfi medda kad dođe".
+- **mali idgam** (sagir): [S] "idgam mislejn sagir". **Veliki idgam** (kebir): not found in a Bosnian source here; the plain opposite.
+- **kelimi, harfi, musekkal (teški), muhaffef (laki)**, **odvojeno i spojeno** (maktu', mevsul), **glavni mushaf** (al-mushaf al-imam): not found in the sources above. The first four are the Arabic names in Bosnian spelling, the others plain Bosnian words.
