@@ -2,6 +2,21 @@
 
 This run fixes and tests substantial Warsh classes, but it does not prove a complete or perfectly correct teaching engine. The independent word and letter checks below still have unverified classifications; some emitted annotations remain flagged. Do not treat the current package as a verified teaching release.
 
+## Run 7 (latest)
+
+Which rules may be shown to a reader, with the evidence and the exceptions for each, is in [docs/warsh-safe-rules.md](docs/warsh-safe-rules.md).
+
+- Duplicate `ibdal-hamzah` annotations: 351 per mode → 0.
+- A sākin first radical after a dropped connecting hamzah is changed in connection in 16 verses (214–215), with the missing long vowel in 12 of them.
+- Ikhfāʾ at 2:30, 5:103, 22:63 and 26:187, after a changed second hamzah.
+- Three letters that carry a vowel were called sākin (9:75, 33:53, 41:43); those labels are gone.
+- Flagged annotations: 330 → 39 in connection, about 2,200 → 841 with a stop at every verse end.
+- In `both` mode one annotation can carry both readings in `contexts`. Compared with the separate modes, `both` still omits a length in 47:25, 53:3, 79:30, 79:42, 79:43 and 91:11, and a heavy rāʾ in 20:22.
+
+Checked by the separate judge: Ḥafṣ output identical (31,180 records); results independent of verse order and of the new one-verse cache (6,214 verses); 96.54% agreement with quranic-phonemizer 3.0.5, with every group of differences settled from the texts.
+
+The sections from here to "Still open" describe run 6.
+
 ## Changes and counts
 
 The following counts compare the committed run-5 baseline with this worktree, using the ignored KFGQPC corpus. Census numbers are **emitted annotations**, not independently established pronunciations. Run `node --import tsx tools/riwayat/census.ts --write` to reproduce them.
@@ -49,14 +64,13 @@ The [letter ledger](reports/warsh-letter-ledger.md) lists 677,618 token occurren
 
 ## Still open:
 
-- Remove 351 duplicate `ibdal-hamzah` annotations per mode (same rule and range; for example 2:2, 2:3, 2:5, 2:54), found by the separate judge.
-- Emit the connected long vowel (214) at 2:282, 6:71, 7:76, 9:49, 10:15, 10:79, 12:50, 12:54, 12:59, 20:63, 29:29 and 45:24, where a sākin first radical follows a dropped connecting hamzah.
-- Emit the missing ikhfāʾ across words at 2:30, 5:103, 22:63 and 26:187, after a changed second hamzah.
+- Make `both` mode agree with the separate modes at the seven verses named above.
+- Check stops and starts inside a verse (`stopAt`, `startFresh`) independently.
 - Prove the letter ledger's candidate consonants, merges, dropped vowels, seats and arbitrary boundaries independently, and make every remaining contradiction fail.
 - Resolve all 347 unaligned words and 1,281 weakly aligned word/mode rows, and independently substantiate each Warsh–Tanzil long-vowel difference.
 - Adjudicate every mixed or skipped evidence-audit site and substantiate certainty for every naql, waṣl, ibdāl, silent, ṣilah and iqlāb classification.
-- Resolve the flagged same-word hamzahs, including *aʿjamiyyun*, and the unanchored 33:6 cross-word junction.
-- Resolve the remaining flagged madd, rāʾ, stop-vowel, additional-yāʾ and consonant readings and prove arbitrary `stopAt` positions.
+- Resolve the flagged same-word hamzah at 41:43 (*aʿjamiyyun*) and the hamzah of 70:1.
+- Resolve the remaining flagged madd (4:15, 4:23, 4:34, 4:126, 12:50, 24:58, 33:50; at stops 4:136, 4:156, 25:10, 48:11, 55:43) and the 822 flagged stop-vowel choices.
 - Complete the order-dependent taḥrīrāt refinement and verify every option and coupling outside the tested parameter sets.
 - Prove the full input-profile and corpus behavior against independent phonological evidence and complete remaining rule coverage and documentation.
 - Exercise the corpus fetch and checksum verification over a network when one is available.

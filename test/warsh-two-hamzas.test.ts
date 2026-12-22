@@ -23,7 +23,12 @@ describe("two open hamzahs in a word", () => {
   it("uses tashīl when stopping on aʾanta", () => {
     const stop = annotate("ءَآنتَ", { ...opts, mode: "stop" }).find((a) => a.rule === "hamzatayn-kalima")!;
     expect(stop.wajh).toEqual({ selected: "tashil", options: ["tashil"] });
-    expect(annotate("ءَآنتَ", { ...opts, mode: "both" }).filter((a) => a.rule === "hamzatayn-kalima").map((a) => a.appliesIn)).toEqual(["wasl", "waqf"]);
+    const connected = annotate("ءَآنتَ", { ...opts, mode: "continue" }).find((a) => a.rule === "hamzatayn-kalima")!;
+    expect(connected.wajh?.selected).toBe("ibdal");
+    const both = annotate("ءَآنتَ", { ...opts, mode: "both" }).filter((a) => a.rule === "hamzatayn-kalima");
+    expect(both).toHaveLength(1); // one span, with each reading in its own context
+    expect(both[0]!.contexts?.wasl.wajh).toEqual(connected.wajh);
+    expect(both[0]!.contexts?.waqf.wajh).toEqual(stop.wajh);
   });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("recognizes the ha-antum transmission in three verses", () => {
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
