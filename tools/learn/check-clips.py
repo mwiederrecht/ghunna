@@ -1,55 +1,52 @@
 """
 Listens to every clip the site publishes and keeps the verdict in clip-checks.json.
 
-Each clip is cut from the recording exactly as the player plays it, and a speech recogniser that
-never sees our timings writes down what it hears. The clip passes when the letters it heard are the
-letters of the words on the page: nothing missing at either end, nothing added from the neighbours.
-The recogniser sometimes invents words for a very short sound, so a clip that fails is tried again
-with other padding; it passes only if one honest hearing matches. A clip that never matches is not
-offered on the site. --control also tries every clip moved by 0.45 s, to show the check notices.
+Each clip is cut from the recording exactly as the player plays it. A speech recogniser that never
+sees our timings then weighs, for that sound, how likely the words on the page are against the ways
+a cut can be wrong: the first or last word or letters missing, or the word before or after coming
+in. The clip passes only if the words on the page win. (Asking the recogniser to write freely what
+it hears does not work here: on half a second of sound it adds words of its own.)
+A clip that does not pass is not offered on the site. --control also moves every clip by 0.4 s
+both ways, to show how many wrong cuts the check notices.
 
   whisper-venv/bin/python tools/learn/check-clips.py <clips-to-check.json> <clip-checks.json> [--control]
 Audio is fetched one surah at a time into a temporary file and deleted.
 """
 import json, os, re, subprocess, sys, tempfile, time, urllib.request, collections
-import numpy as np, mlx_whisper
+import numpy as np, mlx.core as mx
+from mlx_whisper.load_models import load_model
+from mlx_whisper.audio import log_mel_spectrogram, pad_or_trim
+from mlx_whisper.tokenizer import get_tokenizer
 MODEL = "mlx-community/whisper-large-v3-turbo"; SR = 16000
-CONTROL = "--control" in sys.argv
-OUT = sys.argv[2]
+CONTROL = "--control" in sys.argv; OUT = sys.argv[2]
 items = json.load(open(sys.argv[1], encoding="utf8"))
 done = json.load(open(OUT, encoding="utf8")) if os.path.exists(OUT) else {}
+model = load_model(MODEL, dtype=mx.float16)
+tok = get_tokenizer(model.is_multilingual, num_languages=model.num_languages, language="ar", task="transcribe")
+SOT = list(tok.sot_sequence_including_notimestamps)
 
-def letters(t):
-    t = t.replace("\u0670", "")  # small alif is written or not by habit: ignore it, and all alifs
-    t = re.sub("[\u0622\u0623\u0625\u0671\u0627\u0621\u0640]", "", t).replace("\u0649", "\u064a").replace("\u0629", "\u0647").replace("\u0624", "\u0648").replace("\u0626", "\u064a")
-    return re.sub("[^\u0628-\u063a\u0641-\u064a]", "", t)
-def dist(a, b):
-    p = list(range(len(b) + 1))
-    for i, x in enumerate(a, 1):
-        q = [i]
-        for j, y in enumerate(b, 1): q.append(min(p[j] + 1, q[-1] + 1, p[j - 1] + (x != y)))
-        p = q
-    return p[-1]
-def hear(x, words=False):
-    r = mlx_whisper.transcribe(x.astype(np.float32), path_or_hf_repo=MODEL, language="ar", temperature=0.0, condition_on_previous_text=False, word_timestamps=words, no_speech_threshold=None, logprob_threshold=None, compression_ratio_threshold=None)
-    return r
-def similar(a, b): return 1 - dist(a, b) / max(len(a), len(b), 1)
-
-def judge(exp, got):
-    """whole phrase alike, and neither edge cut nor spilling over (one letter of slack: merged letters)"""
-    if similar(exp, got) >= .9: return True
-    if similar(exp, got) < .72: return False
-    k = min(3, len(exp))
-    return dist(exp[:k], got[:k]) <= 1 and dist(exp[-k:], got[-k:]) <= 1 and abs(len(got) - len(exp)) <= 1 + len(exp) // 8
-def listen(A, s, e, exp):
-    c = A[int(max(0, s - .04) * SR):int((e + .06) * SR)]; z = lambda t: np.zeros(int(t * SR), np.float32); best = ("", 0.)
-    c = c / max(.05, float(np.abs(c).max())) * .7
-    for n, x in enumerate(([z(.5), c, z(.5)], [z(.15), c, z(1.5)], [z(1), c, z(.05)], [z(.3), c, z(.9), c, z(.9), c, z(.3)])):
-        got = letters(hear(np.concatenate(x))["text"])
-        if n == 3 and len(got) % 3 == 0 and got[:len(got) // 3] * 3 == got: got = got[:len(got) // 3]
-        if judge(exp, got): return True, got, n + 1
-        if similar(exp, got) >= best[1]: best = (got, similar(exp, got))
-    return False, best[0], 4
+def plain(w):
+    """everyday spelling, which is what the recogniser writes"""
+    w = w.replace("\u0671", "\u0627").replace("\u0670", "\u0627").replace("\u0649\u0627", "\u0649").replace("\u0648\u0627\u0629", "\u0627\u0629")
+    return re.sub("[^\u0621-\u063a\u0641-\u064a]", "", w.replace("\u0640", ""))
+def readings(x):
+    """the words on the page, and the wrong cuts to weigh them against"""
+    a, b = x["w"][0] - 1, x["w"][1]; W = [plain(w) for w in x["text"]]; e = " ".join(W[a:b]); out = [("exact", e)]
+    if b - a > 1: out += [("first word missing", " ".join(W[a + 1:b])), ("last word missing", " ".join(W[a:b - 1]))]
+    if len(e) > 3: out += [("start cut", e[1:].strip()), ("start cut", e[2:].strip()), ("end cut", e[:-1].strip()), ("end cut", e[:-2].strip())]
+    if a: out += [("word before", W[a - 1] + " " + e), ("word before", W[a - 1][-2:] + " " + e), ("word before", W[a - 1])]
+    if b < len(W): out += [("word after", e + " " + W[b]), ("word after", e + " " + W[b][:2]), ("word after", W[b])]
+    return out
+def weigh(c, texts):
+    c = c / max(.05, float(np.abs(c).max())) * .7; z = np.zeros(int(.4 * SR), np.float32)
+    mel = pad_or_trim(log_mel_spectrogram(np.concatenate([z, c.astype(np.float32), z]), n_mels=model.dims.n_mels, padding=480000), 3000, axis=-2).astype(mx.float16)
+    xa = model.encoder(mel[None]); T = [SOT + tok.encode(" " + t) + [tok.eot] for t in texts]; n = max(map(len, T))
+    ids = mx.array([t + [tok.eot] * (n - len(t)) for t in T]); lg = model.decoder(ids[:, :-1], mx.repeat(xa, len(T), axis=0))[0]
+    lp = np.array((lg.astype(mx.float32) - mx.logsumexp(lg.astype(mx.float32), axis=-1, keepdims=True)))
+    return [float(sum(lp[i, j - 1, t[j]] for j in range(len(SOT), len(t)))) for i, t in enumerate(T)]
+def listen(A, s, e, x):
+    r = readings(x); v = weigh(A[int(max(0, s - .04) * SR):int((e + .06) * SR)], [t for _, t in r]); k = int(np.argmax(v[1:])) + 1 if len(v) > 1 else 0
+    return (v[0] - v[k] if k else 9.), r[k][0]
 
 items = [x for x in items if done.get(x["k"], {}).get("at") != f'{x["t"][0]}-{x["t"][1]}' or CONTROL]
 by = collections.defaultdict(list)
@@ -67,11 +64,10 @@ for url, xs in by.items():
         raw = subprocess.run(["/opt/homebrew/bin/ffmpeg", "-v", "error", "-i", f, "-t", str(end), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     A = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     for x in xs:
-        s, e = x["t"][0] / 1000, x["t"][1] / 1000; exp = "".join(letters(w) for w in x["text"][x["w"][0] - 1:x["w"][1]])
-        ok, got, n = listen(A, s, e, exp); seen += 1; bad += not ok
+        s, e = x["t"][0] / 1000, x["t"][1] / 1000; margin, other = listen(A, s, e, x); ok = margin > 0; seen += 1; bad += not ok
         if CONTROL:
-            for sh in (-.45, .45): caught[0] += not listen(A, s + sh, e + sh, exp)[0]; caught[1] += 1
-        done[x["k"]] = dict(ok=ok, at=f'{x["t"][0]}-{x["t"][1]}', heard=got, tries=n)
-        if not ok: print("not matched", x["k"], exp, "| heard", got, flush=True)
+            for sh in (-.4, .4): m = listen(A, s + sh, e + sh, x); caught[0] += m[0] <= 0; caught[1] += 1; print("  moved", sh, x["k"], round(margin, 1), "->", round(m[0], 1), m[1])
+        done[x["k"]] = dict(ok=ok, at=f'{x["t"][0]}-{x["t"][1]}', margin=round(margin, 1), other=other)
+        if not ok: print("not matched", x["k"], " ".join(x["text"][x["w"][0] - 1:x["w"][1]]), round(margin, 1), other, flush=True)
     json.dump(dict(sorted(done.items())), open(OUT, "w", encoding="utf8"), ensure_ascii=False, indent=0)
     print(seen, "/", len(items), "not matched", bad, f"moved clips noticed {caught[0]}/{caught[1]}" if CONTROL else "", round(time.time() - t0), "s", flush=True)
