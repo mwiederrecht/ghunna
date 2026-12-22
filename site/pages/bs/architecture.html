@@ -1,0 +1,87 @@
+<!-- title: Arhitektura | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Arhitektura</p>
+  <h1>Kako je mehanizam izgrađen.</h1>
+  <p class="lede">Oko 2,100 linija TypeScripta u tri sloja: model harfova, interpreter pravila i
+  deklarativni podaci o pravilima s navodima izvora. Bez zavisnosti pri izvršavanju.</p>
+</section>
+
+<section id="principles">
+  <h2>Načela dizajna</h2>
+  <ul>
+    <li><b>Izvodi se samo iz harfova i dijakritičkih znakova.</b> Mehanizam nikada ne čita
+      štampane upute za izgovor u osmanskom zapisu (mali mim, znak medda, male harfove bez vokala
+      kao oznake ishoda). One su ostavljene za provjeru.</li>
+    <li><b>Pravila su podaci, mehanizam je interpreter.</b> Nazivi, navod izvora i predlošci
+      obrazloženja svakog pravila nalaze se u deklarativnoj tabeli (<code>RULE_META</code>);
+      mehanizam provodi uslove. Testovi čuvaju usklađenost mehanizma i specifikacije namijenjene
+      učenjacima (<code>docs/SPEC.md</code>).</li>
+    <li><b>Što se ne može izvesti, to je podatak, i tako je označeno.</b> Četiri prenesena mjesta
+      sekte po Hafsu podaci su o rivajetu; štampani znakovi vakfa podaci su o mushafu; davanje
+      prednosti nekom stajanju zbog značenja preneseno je mišljenje. Ništa od toga ne može se
+      izvesti iz pravopisa, pa ih biblioteka nosi kao izričite podatke i ne pravi se da ih
+      izvodi.</li>
+    <li><b>Greške su glasne.</b> Nepoznate kodne tačke, znakovi bez osnovnog harfa i prazan ulaz
+      bacaju grešku. Gdje izvori prenose dva dozvoljena učenja, anotacija se izdaje s
+      <code>confidence: "flagged"</code>, umjesto da se jedno prešutno izabere.</li>
+    <li><b>Rivajet je parametar.</b> Hafs putem Šatibijje je zadani skup parametara, a ne
+      pretpostavka upisana u kod. Arhitektura odvaja usul (parametre pravila) od ferša (učenja
+      pojedinih riječi), tako da se drugi rivajeti mogu dodati kao skupovi parametara.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Sloj 1: model harfova</h2>
+  <p>Tokenizator string ajeta pretvara u riječi i harfove i pritom rješava pitanja zapisa od
+  kojih zavisi može li ijedno kasnije pravilo biti tačno:</p>
+  <ul>
+    <li>nosači hemzeta: hemze napisano na elifu, vavu, jau, crtici ili malom elifu jedan je harf,
+      hemze, a nosač nije poseban harf;</li>
+    <li>mali elif i mali harfovi sile kao dugi vokali prethodnog harfa;</li>
+    <li>tešdid kao udvajanje, uključujući udvajanje koje nastaje idgamom preko granice riječi ili
+      ajeta;</li>
+    <li>tenvin, za potrebe pravila, kao sakin nun koji nosi posljednji vokal;</li>
+    <li>redoslijed kombinujućih znakova sačuvan tačno onako kako ga piše Tanzil, zbog čega se
+      ulaz ne smije normalizovati u NFC.</li>
+  </ul>
+  <p>Jedna greška nađena tokom provjere bila je u ovom sloju (hemze na malom elifu pročitano kao
+  harf medda, <a href="/bs/residue#r-006">R-006</a>). Takve se greške kriju u modelu harfova, a ne u
+  pravilima, i zato je on poseban sloj s vlastitim testovima.</p>
+</section>
+
+<section id="engine">
+  <h2>Sloj 2: interpreter</h2>
+  <p>Mehanizam prolazi kroz tokenizirani tekst i ispituje uslove svake porodice pravila: porodice
+  sakin nuna i sakin mima preko granica riječi, pravila o lamu s oblicima u kojima se određeni član
+  spaja, pravila tefhima s uslovima za ra koji zavise od okoline, cijelu porodicu medda s pravilom
+  prednosti (akval-meddejn) kada se dva uzroka nadmeću za isti harf medda i model fevatiha, u kojem
+  se početni harfovi razvijaju u svoje nazive onako kako se uče, pa pravila važe između tih naziva.
+  Okolnosti učenja (nastavljanje, stajanje, stajanje na određenoj riječi, novi početak) ulaze kao
+  <a href="/bs/waqf">izričiti parametri</a>, a anotacije koje zavise od načina nose oznaku
+  <code>appliesIn</code> kada se traže oba načina.</p>
+</section>
+
+<section id="data">
+  <h2>Sloj 3: podaci o pravilima</h2>
+  <p><code>RULE_META</code> za svako od 41 pravila nosi: ustaljeni arapski naziv, latinični zapis,
+  englesko značenje, predloške obrazloženja na engleskom i arapskom, navod izvora s brojevima
+  stihova i oznaku zavisnosti od vakfa. Navodi upućuju na prijepise pjesama u
+  <code>docs/sources/</code>. <a href="/bs/rules">Katalog pravila</a> na ovoj stranici generisan je iz
+  te tabele, a skup testova osigurava da se specifikacija, tabela i mehanizam slažu.</p>
+</section>
+
+<section id="numbers">
+  <h2>Omjeri</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>dio</th><th>linije</th><th>uloga</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>interpreter: svi uslovi pravila</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>tabela pravila: nazivi, navodi izvora, obrazloženja</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>model harfova</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>tabele kodnih tačaka; profili harfova s mahredžom i sifatima</td></tr>
+    <tr><td>ostalo</td><td class="mono">~300</td><td>javni API, dohvat ajeta, znakovi vakfa, podaci o rivajetu</td></tr>
+    <tr><td>testovi</td><td class="mono">692</td><td>117 testova, uključujući usklađenost specifikacije i mehanizma</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Alat za provjeru (program za poređenje, uparivanje s referentnim
+  podacima, izvještaji o odstupanjima) veći je od same biblioteke i nalazi se u privatnom radnom
+  prostoru za provjeru; biblioteka isporučuje samo ono što korisnik izvršava.</p>
+</section>

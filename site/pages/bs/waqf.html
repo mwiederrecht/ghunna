@@ -1,0 +1,74 @@
+<!-- title: Model vakfa | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Model vakfa</p>
+  <h1>Stajanje je parametar.</h1>
+  <p class="lede">Neka pravila postoje samo pri stajanju, a neka pri stajanju nestaju. Zato gotova
+  tabela anotacija mora pretpostaviti jedno ponašanje pri stajanju i ugraditi ga u sebe. Ovaj
+  mehanizam okolnosti učenja prima kao ulaz.</p>
+</section>
+
+<section id="why">
+  <h2>Zašto je to važno</h2>
+  <p>Uzmite kraj ajeta. Ako učač nastavi, posljednji vokal zadnje riječi se izgovara i tekst se
+  prelijeva u sljedeći ajet: na spoju može nastati idgam, a harf medda na kraju riječi ispred hemzeta
+  u sljedećem ajetu postaje munfesil. Ako učač stane, posljednji harf gubi vokal i tačno na tom
+  mjestu pojavljuje se drugi skup pravila: medd arid na harfu medda koji prethodi, medd lin na harfu
+  lina koji prethodi, velika kalkala na završnom harfu kalkale, zamjenski medd (ivad) umjesto tenvina
+  s fethom te preneseni načini stajanja revm i išmam na izgubljenom vokalu. Jedan tekst, dvije
+  ispravne i različite anotacije. Svaki alat koji vrati samo jedan odgovor, a ne pita, u tišini je
+  izabrao umjesto vas.</p>
+</section>
+
+<section id="modes">
+  <h2>Načini</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>opcija</th><th>značenje</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>zadano; tekst se nastavlja na ono što slijedi, bez stajanja na kraju</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>vakf na kraju teksta: na posljednjoj riječi važe pravila stajanja</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>unija oba prolaza; anotacije koje pripadaju samo jednom načinu nose <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>stajanje poslije riječi n i nastavak od riječi n+1: pravila stajanja na riječi n, pravila početka na sljedećoj riječi</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>početak teksta uzima se kao početak učenja: hemzetul-vasl se izgovara s izvedenim početnim vokalom, a udvajanje preneseno idgamom iz prethodnog ajeta otpada</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Šta se mijenja pri stajanju</h2>
+  <ul>
+    <li><b>medd arid</b>: harf medda ispred posljednjeg harfa riječi na kojoj se staje; pri
+      stajanju dva, četiri ili šest hareketa.</li>
+    <li><b>medd lin</b>: vav ili ja bez vokala poslije fethe, a ispred sukuna nastalog stajanjem;
+      iste tri dužine.</li>
+    <li><b>velika kalkala</b>: harf kalkale na kojem se učenje završava.</li>
+    <li><b>medd ivad</b>: umjesto tenvina s fethom dolazi elif od dva hareketa.</li>
+    <li><b>revm i išmam</b>: preneseni načini izvedbe na izgubljenoj dammi ili kesri, izdati kao
+      mogućnosti, a ne kao obaveza.</li>
+    <li><b>otvoreno ta</b>: gdje je ta ženskog roda u osmanskom pravopisu napisano otvoreno, pri
+      stajanju ostaje glas t; mehanizam to bilježi pri stajanju.</li>
+    <li>a u drugom smjeru, idgam preko spoja, munfesil prema sljedećem ajetu i slična pravila
+      preko granice postoje samo kada se učenje nastavlja.</li>
+  </ul>
+  <p>Gdje se pri stajanju nadmeću dva uzroka medda (naprimjer arid i muttesil koji već postoji),
+  primjenjuje se pravilo prednosti akval-meddejn: odlučuje jači uzrok.</p>
+</section>
+
+<section id="marks">
+  <h2>Štampani znakovi za stajanje</h2>
+  <p>Znakovi za stajanje u mushafu su uputa štampana za učača: gdje je stajanje potrebno, gdje ima
+  prednost, gdje je dozvoljeno ili nepoželjno i gdje je prenesena stanka bez uzimanja zraka. Ne mogu
+  se izvesti iz pravopisa i ne tretiraju se kao pravila; biblioteka ih nosi kao podatke, po ajetima,
+  kroz <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>znak</th><th>vrsta</th><th>značenje</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>stajanje je potrebno</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>stajanje ima prednost (kila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>stajanje je dozvoljeno (džim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>nastavljanje ima prednost (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>ne stajati (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>stati na jednom od dva mjesta, ne na oba</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>stanka bez uzimanja zraka, na prenesenim mjestima</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>znak za sedždu</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Četiri prenesena mjesta sekte po Hafsu, putem Šatibijje, podaci su o
+  rivajetu (<code>HAFS_SAKT_SITES</code>); sekta sprečava uklapanje preko sebe, a
+  <code>annotateVerse</code> ta mjesta primjenjuje sam.</p>
+</section>

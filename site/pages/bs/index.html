@@ -1,0 +1,78 @@
+<!-- title: ghunna, tedžvidska biblioteka | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Tedžvidska pravila, izvedena iz teksta.</h1>
+  <p class="lede">Mehanizam koji izvodi pravila klasičnog tedžvida. Ulaz je osmanski tekst s
+  vokalima, izlaz su anotacije pravila: svaki raspon nosi harfove koji su pravilo pokrenuli,
+  obrazloženje na engleskom i arapskom i navod stiha izvorne pjesme iz kojeg pravilo dolazi.</p>
+  <div class="facts">
+    <span><b>41</b> pravilo</span>
+    <span><b>2</b> klasična izvora, navedena do stiha</span>
+    <span><b>99.80%</b> slaganja s nezavisnim skupovima podataka na cijelom tekstu</span>
+    <span><b>108</b> mjesta neslaganja, svako ispitano i dokumentovano</span>
+    <span><b>117</b> testova</span>
+    <span><b>0</b> zavisnosti pri izvršavanju</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Šta poziv vraća</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Obuhvaćen je rivajet Hafsa od Asima, putem Šatibijje. Biblioteka je čisti TypeScript,
+  radi jednako u pregledniku i u Nodeu, a isporučuje se kao ESM i CJS.</p>
+</section>
+
+<section id="derived">
+  <h2>Izvedeno, a ne prepisano iz tabele</h2>
+  <p>Postojeći digitalni tedžvidski resursi su, bez izuzetka koji nam je poznat, zapisi već
+  označenog mushafa: gotova tabela obojenih raspona prepisana sa štampane stranice. Ova
+  biblioteka ide obrnutim putem. Ona provodi pravila onako kako su izrečena u dvije temeljne
+  pjesme za podučavanje, <a href="/bs/sources">Tuhfetul-etfal i el-Mukaddimetul-Džezerijje</a>, i
+  svaku anotaciju izvodi samo iz harfova i dijakritičkih znakova u tekstu.</p>
+  <p>Ta razlika ima tačan tehnički oblik. Osmanski zapis nosi upute za izgovor štampane u
+  mushafu: mali mim na mjestima iklaba i znak medda iznad dugih meddova. Mehanizam ih nikada ne
+  čita. One su ostavljene za <a href="/bs/verification">provjeru</a>, u kojoj se izvedeni rezultat
+  poredi s onim što mushafska tradicija štampa. Mehanizam koji izvodi pravila može se provjeriti
+  prema štampanoj tradiciji. Prijepis štampane tradicije ne može se provjeriti ni prema čemu.</p>
+  <p>Iz toga slijede tri stvari. Prvo, svaka anotacija može objasniti samu sebe: rezultat nosi
+  obrazloženje i navod izvora, a ne samo klasu boje. Drugo, način učenja postaje parametar, a ne
+  ugrađena pretpostavka; pogledajte <a href="/bs/waqf">model vakfa</a>. Treće, porodice pravila koje
+  digitalni skupovi podataka nikada nisu ni sadržavali, kao što su tefhim i terkik, mogu se
+  izvesti kao i sve druge; pogledajte <a href="/bs/rules">katalog pravila</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>Provjereno prema štampanoj tradiciji</h2>
+  <p>Rezultat mehanizma na svih 6,236 ajeta poredi se s dva nezavisna skupa podataka, a na svakom
+  spornom mjestu i s fotografijama stranica samog štampanog tedžvidskog mushafa izdavača Darul-Ma’rife.
+  Slaganje u uparenim kategorijama iznosi 99.80% kada se učenje nastavlja i 99.82% kada se staje.
+  108 mjesta neslaganja nije utopljeno u prosjek: svako je razvrstano, istraženo u objavljenoj
+  tedžvidskoj literaturi i dokumentovano u <a href="/bs/residue">ostatku</a>. U svakoj grupi dokazi
+  idu u prilog pravilima kako su zapisana, a ne skupovima podataka, a 90 od 108 svodi se na jednu
+  prepoznatljivu grešku u klasifikatoru medda referentnog skupa podataka.</p>
+  <p><a href="/bs/verification">Metoda i rezultati u cijelosti.</a></p>
+</section>
+
+<section id="install">
+  <h2>Instalacija</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/bs/start">Prvi koraci →</a></p>
+</section>

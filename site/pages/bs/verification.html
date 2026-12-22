@@ -1,0 +1,141 @@
+<!-- title: Provjera: metoda i rezultati | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Provjera</p>
+  <h1>Metoda i rezultati.</h1>
+  <p class="lede">Mehanizam koji izvodi pravila može pogriješiti na načine na koje gotova tabela ne
+  može. Ova stranica tačno opisuje kako je njegov rezultat provjeren, prema čemu i s kakvim
+  ishodom.</p>
+</section>
+
+<section id="problem">
+  <h2>Šta treba provjeriti</h2>
+  <p>Biblioteka anotacije izvodi iz harfova i dijakritičkih znakova u tekstu. Svaki korisnik treba
+  pitati slažu li se ta izvođenja s naslijeđenom tradicijom označavanja tedžvida: s obojenim
+  mushafima koji su pregledani i štampani pod nadzorom učenjaka. Za odgovor je potreban nezavisan
+  zapis onoga što tradicija označava, način da se dva zapisa uporede raspon po raspon i strog
+  postupak za mjesta na kojima se ne slažu.</p>
+  <p>Cijelim poslom upravlja jedno načelo. Osmanski zapis teksta nosi štampane upute za izgovor:
+  mali mim na mjestima iklaba, znak medda iznad meddova koje treba produžiti i male harfove bez
+  vokala. Mehanizmu je zabranjeno da ih čita. To su oznake ishoda, a mehanizam koji čita oznake
+  ishoda ništa ne izvodi, nego prepisuje. Te su upute ostavljene za ispitnu stranu poređenja, gdje su
+  dio onoga što tradicija kaže da ishod treba biti. Upravo to razdvajanje daje poređenju smisao u oba
+  smjera.</p>
+</section>
+
+<section id="materials">
+  <h2>S čime se poredi</h2>
+  <h3>Skup podataka 1: cpfair/quran-tajweed</h3>
+  <p>Glavna mašinski čitljiva referenca je
+  <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), tabela
+  tedžvidskih raspona za cijeli Kur’an, koja navodi da potječe od obojenog tedžvidskog mushafa
+  izdavača Darul-Ma’rife. Obuhvata porodice sakin nuna i sakin mima, gunnu, kalkalu, pravila o lamu,
+  hemzetul-vasl, neme harfove i podjelu medda. Indeksi njenih raspona vezani su za verziju Tanzilovog
+  teksta iz 2017. godine; trenutna Tanzilova verzija, koju biblioteka nosi, malo se razlikuje, pa ih
+  premošćuje izričit sloj koji uparuje indekse ajet po ajet. Svako preostalo pomjeranje pojavilo bi
+  se kao lažna razlika, a takvih nema.</p>
+  <h3>Skup podataka 2: tedžvidsko izdanje stranice Quran.com</h3>
+  <p>Drugi skup podataka je tedžvidski tekst Quran.com v4 (način označavanja KFGQPC-a, kao oznake
+  unutar teksta). Na nekim mjestima je grublji: muttesil i munfesil spaja u jednu klasu obaveznog
+  produžavanja, pa je u nekim sporovima neutralan; gdje se izjašnjava, njegovo svjedočenje je
+  zabilježeno za svako mjesto. Konsultovan je na svakom mjestu neslaganja, a sporni ajeti čuvaju se u
+  privatnom radnom prostoru za provjeru.</p>
+  <h3>Posljednja instanca: štampana stranica</h3>
+  <p>Oba skupa podataka navode da potječu od načina označavanja u štampanim mushafima. Gdje se ne
+  slažu s mehanizmom, ili međusobno, konsultovan je sam štampani tedžvidski mushaf izdavača
+  Darul-Ma’rife: skeniran je na stranici archive.org, a sporna mjesta pregledana su neposredno na
+  slikama stranica, s isječcima sačuvanim u radnom prostoru za provjeru. To je važno zato što je skup
+  podataka i sam digitalizacija, s greškama digitalizacije; štampana stranica je ono što oba skupa
+  tvrde da zapisuju.</p>
+  <h3>Literatura</h3>
+  <p>Iznad sva tri stoji objavljena tedžvidska literatura: dvije izvorne pjesme, njihovi komentari i
+  uobičajeni savremeni priručnici (el-Mizan fi ahkami tedžvidil-Kur’an, Hidajetul-kari,
+  Gajetul-murid, Šerhu Tajjibetin-Nešr, te fetve i nastavna literatura). Svaka grupa neslaganja
+  istražena je u njoj dva puta, 2026-07-11 i ponovo, nezavisno, 2026-07-12. Mehanizam slijedi knjige;
+  gdje se skup podataka i knjige ne slažu, knjige imaju zadnju riječ.</p>
+</section>
+
+<section id="procedure">
+  <h2>Postupak</h2>
+  <p>Program za poređenje pokreće mehanizam na svih 6,236 ajeta i njegov rezultat poredi s
+  referentnim skupom podataka raspon po raspon, u oba okvira učenja: kada se nastavlja i kada se
+  staje, uz pretpostavke o stajanju koje ima sama referenca. Prije nego što se išta ubroji u
+  neslaganje, program razvrstava i odvaja sistematske razlike u obuhvatu, koje uopće nisu sporovi o
+  pravilima:</p>
+  <ul>
+    <li><b>Besmela na početku sure.</b> Referentni skup podataka ne označava besmelu na početku
+      sura, a mehanizam je označava. Ti rasponi su isključeni iz poređenja, a ne ubrojani kao
+      pobjede.</li>
+    <li><b>Pretpostavke o stajanju na granici ajeta.</b> Rasponi koji postoje samo zato što dvije
+      strane pretpostavljaju različito ponašanje na spoju ajeta razvrstani su kao pojave na granici i
+      porede se posebno unutar svakog okvira.</li>
+    <li><b>Obuhvat običnog prirodnog medda.</b> Referenca obični medd od dva hareketa označava samo
+      u ograničenim slučajevima (mali elif, sila); mehanizam označava svaki prirodni medd. Takve
+      razlike u obuhvatu nisu neslaganja o pravilima.</li>
+    <li><b>Obuhvat fevatiha.</b> U ajetima s početnim harfovima pravila se odnose na nazive harfova,
+      a ne na napisane harfove; načini označavanja se tu razlikuju po samoj građi (pogledajte grupu
+      R-007 u <a href="/bs/residue">ostatku</a>).</li>
+  </ul>
+  <p>Ono što ostane poslije tog razvrstavanja jeste pravo neslaganje: mjesta na kojima mehanizam i
+  referenca, pod istim pretpostavkama, za iste harfove tvrde različita pravila. Svako takvo mjesto
+  zatim se istražuje pojedinačno.</p>
+</section>
+
+<section id="results">
+  <h2>Rezultati</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>kada se nastavlja</th><th>kada se staje</th></tr>
+    <tr><td>slaganje u uparenim kategorijama</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>mjesta neslaganja, cijeli Kur’an</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>objašnjena i dokumentovana mjesta</td><td class="mono">108 od 108</td><td class="mono">108 od 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">108 mjesta svrstano je u šest grupa, koje su u cijelosti popisane u
+  <a href="/bs/residue">ostatku</a>. Nalaz, jednostavno rečeno: u svih šest grupa objavljena
+  literatura i, gdje se izjašnjava, štampana stranica podržavaju izvođenje mehanizma, a ne oznake
+  skupova podataka. Nijedna grupa nije tražila da se mehanizam promijeni da bi odgovarao podacima;
+  jedno rano odstupanje (2:72) pokazalo se kao greška u modelu harfova samog mehanizma i tako je
+  dokumentovano.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Osnovni uzrok većine neslaganja</h2>
+  <p>Devedeset od 108 mjesta svodi se na jednu grešku u referentnom skupu podataka, a ta greška nije
+  naslućena: vidi se u njegovom vlastitom objavljenom izvornom kodu. cpfair isporučuje stabla
+  odlučivanja koja je njegov klasifikator naučio. Stabla za medd prvo se granaju po
+  <code>0_has_maddah</code>, štampanom znaku medda, a zatim muttesil od munfesila razlikuju po
+  pisanom obliku hemzeta: hemze na elifu vodi u munfesil, a samostalno hemze ili ono na vavu, jau ili
+  crtici vodi u muttesil.</p>
+  <p>Iz toga slijede dva zaključka. Prvo, taj skup podataka dekodira štampane upute, a ne izvodi
+  pravila; njegovo prvo grananje je doslovno štampana oznaka ishoda. Drugo, nosač hemzeta nije
+  mjerilo koje pravilo traži. Pravilo zavisi od toga pripadaju li harf medda i hemze jednoj riječi
+  ili dvjema, a u هَٰٓؤُلَآءِ i يَٰٓـَٔادَمُ (čestice za pokazivanje i dozivanje, napisane spojeno) granica
+  riječi upućuje na jednu stranu, a nosač hemzeta na drugu. Tačno na tim mjestima skup podataka
+  griješi u jednom smjeru, a kod تَبُوٓأَ, تَنُوٓأُ i ٱلسُّوٓأَىٰ, pojedinačnih riječi s hemzetom na elifu,
+  griješi u suprotnom. Isto mjerilo koje daje njegove tačne rezultate daje i svih devedeset grešaka.
+  Cijelo obrazloženje, s literaturom o kategoriji munfesil hukmi, nalazi se u
+  <a href="/bs/residue#r-003">grupi R-003 u ostatku</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Plava klasa koju skupovi podataka nikada nisu sadržavali</h2>
+  <p>Pregled štampanih stranica dao je jedan nalaz koji nekoliko grupa odjednom stavlja u novo
+  svjetlo. Izdanje Darul-Ma’rife ima klasu boje, plavu, za tefhim: za lam u Allahovom imenu na mjestima
+  tefhima, za harfove istila i za zadržani itbak djelimično uklopljenog ta u بَسَطتَ i njoj sličnim
+  riječima. Nijedan skup podataka uopće ne sadrži tu klasu. Taj jedan propust jednim potezom
+  objašnjava zašto im nedostaju anotacije lafzatul-dželale, zašto im nedostaju mjesta idgama nakis i
+  zašto ٱللَّهُمَّ tretiraju nedosljedno. Mehanizam izvodi cijelu porodicu; koliko nam je poznato, ova
+  biblioteka je prva digitalna primjena pravila tefhima i terkika, a na odabranim mjestima provjerena
+  je neposredno prema plavoj klasi u štampi.</p>
+</section>
+
+<section id="limits">
+  <h2>Šta ova provjera utvrđuje, a šta ne</h2>
+  <p>Utvrđuje da se u cijelom Kur’anu, u oba okvira učenja, izvođenja mehanizma podudaraju s
+  naslijeđenom tradicijom označavanja svugdje gdje se to dvoje izjašnjava o istom pitanju, osim na
+  108 mjesta; i da je na tim mjestima stav mehanizma onaj koji podržavaju objavljena literatura i
+  štampana stranica. Ne utvrđuje ispravnost u pitanjima kojih se nijedan materijal za poređenje ne
+  dotiče i nije zamjena za telekki: usmeno prenošenje učenja, primljeno od osposobljenog učitelja,
+  ostaje jedini autoritet za izvedbu. Biblioteka dokumentuje pravila; ona ne potvrđuje nečije
+  učenje.</p>
+  <p>Otvorena inženjerska i naučna pitanja koja preostaju zapisana su, s tragom koji se očekuje u
+  razlikama, u <a href="/bs/assumptions">pretpostavkama</a>.</p>
+</section>

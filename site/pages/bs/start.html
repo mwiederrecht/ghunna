@@ -1,0 +1,135 @@
+<!-- title: Prvi koraci | nav: start -->
+<section style="padding-bottom: 8px">
+  <p class="label">Prvi koraci</p>
+  <h1>Instalirajte, pozovite, pročitajte rezultat.</h1>
+  <p class="lede">Dvije su ulazne tačke: puni paket s ugrađenim tekstom Kur’ana i jezgro bez
+  teksta, za one koji daju vlastiti tekst.</p>
+</section>
+
+<section id="install">
+  <h2>Instalacija i uvoz</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 730 KB in the ESM build)</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core (about 34 KB): annotate your own text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p>Obje verzije se isporučuju kao ESM i CJS, s potpunim deklaracijama tipova. Pri izvršavanju
+  nema nikakvih zavisnosti.</p>
+</section>
+
+<section id="verse">
+  <h2>Anotiranje ajeta</h2>
+  <pre><code><span class="k">const</span> result = annotateVerse(36, 52);
+<span class="c">// result.text         the verse text (Tanzil Uthmani); ranges index into it by codepoint</span>
+<span class="c">// result.annotations  Annotation[]</span>
+<span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
+  <p>Svaka anotacija ima ovaj oblik:</p>
+  <pre><code>{
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 41 identifiers, see the catalog</span>
+  name: { arabic; transliteration; english };
+  range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
+  trigger: { letters; description };
+  derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
+  citation: { text: "tuhfah" | "jazariyyah"; lines: number[] };
+  waqfDependent: boolean;
+  appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
+  confidence: "certain" | "flagged";
+}</code></pre>
+  <p>Rasponi su indeksi kodnih tačaka, a ne UTF-16 jedinica. Prije isijecanja prođite kroz tekst
+  pomoću <code>[...text]</code> ili slične metode koja radi s kodnim tačkama.</p>
+</section>
+
+<section id="whole-verse">
+  <h2>Kako izgleda cijeli ajet</h2>
+  <p>Rezultat je jedan string i ravna lista raspona, a ne ispis harf po harf.
+  Za suru 36 (Jasin), ajet 52:</p>
+  <p class="ar verse">قَالُوا۟ يَٰوَيْلَنَا مَنۢ بَعَثَنَا مِن مَّرْقَدِنَا هَٰذَا مَا وَعَدَ ٱلرَّحْمَٰنُ وَصَدَقَ ٱلْمُرْسَلُونَ</p>
+  <p>Ajet ima 108 kodnih tačaka, a poziv vraća 26 anotacija. Evo izbora, s tekstom koji svaki
+  raspon isijeca:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>pravilo</th><th>raspon</th><th>tekst raspona</th></tr>
+    <tr><td class="mono">tafkhim-istila</td><td class="mono">[0, 2]</td><td class="ar">قَ</td></tr>
+    <tr><td class="mono">silent</td><td class="mono">[6, 8]</td><td class="ar">ا۟</td></tr>
+    <tr><td class="mono">iqlab</td><td class="mono">[24, 29]</td><td class="ar">نۢ بَ</td></tr>
+    <tr><td class="mono">idgham-bighunnah</td><td class="mono">[39, 44]</td><td class="ar">ن مَّ</td></tr>
+    <tr><td class="mono">hamzat-wasl</td><td class="mono">[72, 73]</td><td class="ar">ٱ</td></tr>
+    <tr><td class="mono">lam-shamsiyyah</td><td class="mono">[73, 77]</td><td class="ar">لرَّ</td></tr>
+    <tr><td class="mono">ra-takrir</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">ra-tafkhim</td><td class="mono">[74, 77]</td><td class="ar">رَّ</td></tr>
+    <tr><td class="mono">madd-tabii</td><td class="mono">[81, 82]</td><td class="ar">ٰ</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Tri zapažanja. Raspon obuhvata harf zajedno s njegovim
+  dijakritičkim znakovima, a gdje pravilo uključuje i sljedeći harf (iklab, idgam), obuhvata oba.
+  Rasponi se slobodno preklapaju: udvojeno ra u ٱلرَّحْمَٰنُ nalazi se u tri anotacije odjednom, a to su
+  uklapanje određenog člana, krupno ra i skriveno treperenje. A harfovi bez anotacije jednostavno
+  su jasni; mehanizam daje raspone samo tamo gdje neko pravilo važi.</p>
+</section>
+
+<section id="per-letter">
+  <h2>Pogled na jedan harf</h2>
+  <p>Ako želite znati šta važi za jedan harf, filtrirajte raspone po položaju.
+  <code>annotationsAt</code> radi upravo to:</p>
+  <pre><code><span class="k">import</span> { annotateVerse, annotationsAt } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
+<span class="k">const</span> cps = [...text];               <span class="c">// codepoints, not UTF-16 units</span>
+
+annotationsAt(annotations, 74);       <span class="c">// the ra of al-Rahman:</span>
+<span class="c">// [lam-shamsiyyah, ra-takrir, ra-tafkhim]</span>
+
+<span class="c">// a full letter-by-letter breakdown:</span>
+cps.map((ch, i) =&gt; ({ ch, rules: annotationsAt(annotations, i).map((a) =&gt; a.rule) }));</code></pre>
+  <p>Raspone isijecajte pomoću <code>[...text].slice(start, end)</code>, nikada pomoću
+  <code>text.slice()</code>: rasponi su indeksi kodnih tačaka, a isijecanje po UTF-16 jedinicama
+  kvari svaki tekst koji sadrži znakove izvan osnovne ravni.</p>
+</section>
+
+<section id="modes">
+  <h2>Okolnosti učenja</h2>
+  <p>Neka pravila postoje samo pri stajanju, a neka pri stajanju nestaju. Zato mehanizam
+  okolnosti učenja prima kao opcije, umjesto da ih pretpostavlja:</p>
+  <pre><code>annotateVerse(1, 7,   { mode: "stop" });     <span class="c">// waqf at verse end</span>
+annotateVerse(2, 255, { mode: "both" });     <span class="c">// union; per-mode spans carry appliesIn</span>
+annotateVerse(36, 52, { stopAt: 5 });        <span class="c">// stop after word 5, resume at word 6</span>
+annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start: hamzat al-wasl vowel rules</span></code></pre>
+  <p>Zadani način je nastavljanje na tekst koji slijedi. Značenje svakog načina određeno je u
+  <a href="/bs/waqf">modelu vakfa</a>.</p>
+</section>
+
+<section id="core">
+  <h2>Jezgro bez teksta</h2>
+  <pre><code><span class="k">import</span> { annotate } <span class="k">from</span> "ghunna/core";
+
+annotate("مِن رَّبِّهِمْ");
+<span class="c">// [{ rule: "idgham-bila-ghunnah", range: [...], ... }]</span></code></pre>
+  <p><code>annotate(text, options)</code> prima iste opcije načina i još
+  <code>saktAfterWord</code>, prenesena mjesta sekte koja <code>annotateVerse</code> sam
+  primjenjuje iz podataka o rivajetu.</p>
+</section>
+
+<section id="contract">
+  <h2>Uslovi za ulaz</h2>
+  <ul>
+    <li>Ulaz je arapski tekst s vokalima, osmanskog pravopisa, u Tanzilovom osmanskom zapisu.
+      Ugrađeni tekst je upravo taj, prenesen bez izmjena.</li>
+    <li>Redoslijed kombinujućih znakova se čuva. Nemojte ulaz normalizovati u NFC; normalizacija
+      mijenja redoslijed znakova i uništava razlike od kojih tokenizator zavisi.</li>
+    <li>Nepoznate kodne tačke, znakovi bez osnovnog harfa i prazan ulaz bacaju
+      <code>TokenizeError</code>. Greška je namjerno glasna: ovo je Kur’an i mehanizam ne
+      nagađa u tišini.</li>
+    <li>Gdje izvori za neko mjesto prenose dva dozvoljena učenja, anotacija se izdaje s
+      <code>confidence: "flagged"</code>, umjesto da se jedno prešutno izabere.</li>
+  </ul>
+</section>
+
+<section id="beyond">
+  <h2>Više od anotacija</h2>
+  <p>Paket izvozi i sastavne dijelove: <code>tokenize</code> (model harfova: harfovi, riječi,
+  nosači hemzeta, vokali), <code>RULE_META</code> (potpunu tabelu pravila s nazivima, navodima
+  izvora i oba predloška obrazloženja), <code>describeLetter</code> i
+  <code>LETTER_PROFILES</code> (mahredž i sifate svakog harfa, s navodom stihova Džezerijje),
+  <code>getWaqfMarks</code> (štampane znakove za stajanje iz mushafa po Hafsu, kao podatke) i
+  <code>HAFS_SHATIBIYYAH</code> (skup parametara rivajeta, uključujući četiri prenesena mjesta
+  sekte). Cijeli popis je u <a href="/bs/api">referenci API-ja</a>.</p>
+</section>
