@@ -93,7 +93,7 @@
    "ex": "Şefevi “dudakla ilgili” demektir, çünkü <x-a>ب</x-a> da <x-a>م</x-a> da dudaklardan çıkar. Dudaklarınızı hafifçe birbirine değdirin ve gunneyi yaklaşık iki hareke tutun, mesela: <x-q v=\"105:4\" w=\"1-2\"/>. Şair, tercih edilen yolun gizlemek olduğunu söyler. Mimi açık okuma ve katma görüşlerini de anar, ikisini de garip bulur."
   },
   "21": {
-   "tr": "İkincisi kendi benzerine, yani başka bir mime idgamdır. Ona küçük idgam de, ey genç.",
+   "tr": "İkincisi kendi benzerine, yani başka bir mime idgamdır. Ona küçük idgam deyin, ey genç.",
    "ex": "Sakin mimden sonra ikinci bir mim gelirse gunneyle tek bir şeddeli mim okuyun, mesela: <x-q v=\"2:10\" w=\"2-3\"/>. “Küçük” sözü 33. beyitte açıklanır."
   },
   "22": {
@@ -225,7 +225,7 @@
    "ex": "Ona surenin ortasında hiç rastlamazsınız. Sekiz harf sonraki beyittedir."
   },
   "54": {
-   "tr": "Onları <x-a>كَمْ عَسَلْ نَقَصْ</x-a> sözünün harfleri toplar. Ayn harfinin iki okunuşu vardır, uzun olanı önde gelir.",
+   "tr": "Onları <x-a>كَمْ عَسَلْ نَقَصْ</x-a> sözünün harfleri toplar. Ayn harfinin iki okunuşu vardır, uzun olanı daha çok bilinir.",
    "ex": "Şifre “ne kadar bal eksildi!” demektir. Harfler şunlardır: <x-a>ك م ع س ل ن ق ص</x-a>. Altı hareke uzarlar. Ayn, Meryem <x-q v=\"19:1\" w=\"1\"/> ve Şûrâ <x-q v=\"42:2\" w=\"1\"/> surelerini açan harflerden biridir. Orada onu altı veya dört hareke uzatabilirsiniz, altı tercih edilir."
   },
   "55": {

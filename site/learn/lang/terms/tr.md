@@ -61,6 +61,9 @@ So 2 counts are 1 elif, 4 to 5 are 2 to 2.5 elif, 6 are 3 elif.
 | vasıl hemzesi | hemze-i vasl | [11] "esreli vasıl hemzesi"; "hemze-i vasl": Recep Koyuncu, NEÜ İlahiyat Fakültesi Dergisi 44 (2017), https://dergipark.org.tr/download/article-file/415232 |
 | sekte | sekt | [B] "sesi bir müddet kesip nefes almaksızın devam etmektir" |
 | imale, işmam, teshil | imâle, işmâm, teshîl | [10] "“ra” harfi imale ile okunur"; "“işmam” yapılır"; "“teshil” ile yani yumuşatılarak" |
+| kelimî, harfî; müsakkal, muhaffef (medd-i lâzım) | kelime-i müsakkale, kelime-i muhaffefe, harf-i müsakkale, harf-i muhaffefe | [T] "Med-i Lâzım Kelimî Muhaffef tabiri kullanılabilir"; the four older names: İslam ve İhsan, https://www.islamveihsan.com/medd-i-lazim-ne-demektir.html |
+| büyük idgam; küçük idgam | idgam-ı kebîr; idgam-ı sagîr | "idgam-ı kebîr", because a letter with a hareke is merged: Ahmet Taşdoğan, İslami İlimler Dergisi, https://dergipark.org.tr/tr/download/article-file/5481640. *Küçük* is the plain Turkish for the poem's own word صغير; no Turkish source was opened for it. |
+| imam mushaf | | "Medîne’de bırakılan mushaf “İmam Mushaf” olarak anılagelmiştir": Yunus Emre Gördük, Dicle Üniversitesi Sosyal Bilimler Enstitüsü Dergisi 17 (2016), https://dergipark.org.tr/en/download/article-file/1716302 |
 | peltek harfler (ث ذ ظ) | | [9] "alfabesindeki üç harf peltektir" |
 | tahkik, tedvir, hadr | | [H] "hadr (hızlı), tedvir (orta) ve tahkik (yavaş)" |
 | kıraat, rivayet | | [10] "Asım kıraatinin Hafs rivayetinde" |
