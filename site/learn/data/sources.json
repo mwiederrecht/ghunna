@@ -1374,5 +1374,29 @@
  "IFTAQARI": {
   "en": "<a href=\"https://www.dar-alifta.org/ar/fatwaresearch/details/103/\" rel=\"noopener\">Abd al-Aziz al-Qari, quoted in the research fatwa of Dar al-Ifta</a>",
   "ar": "<a href=\"https://www.dar-alifta.org/ar/fatwaresearch/details/103/\" rel=\"noopener\">عبد العزيز القارئ، نقلًا عن فتوى دار الإفتاء المصرية</a>"
+ },
+ "FATHAQFAL": {
+  "en": "<a href=\"https://archive.org/details/20240517_20240517_1001\" rel=\"noopener\">al-Jamzuri, Fath al-Aqfal, his own commentary on Tuhfat al-Atfal, ed. Samir al-Qadi, 1987</a>",
+  "ar": "<a href=\"https://archive.org/details/20240517_20240517_1001\" rel=\"noopener\">الجمزوري، فتح الأقفال بشرح تحفة الأطفال، عناية سمير القاضي، ١٩٨٧م</a>"
+ },
+ "FATHINTRO": {
+  "en": "<a href=\"https://archive.org/details/20240517_20240517_1001\" rel=\"noopener\">Samir al-Qadi, introduction to his edition of Fath al-Aqfal, 1987</a>",
+  "ar": "<a href=\"https://archive.org/details/20240517_20240517_1001\" rel=\"noopener\">سمير القاضي، مقدمة نشرته لفتح الأقفال، ١٩٨٧م</a>"
+ },
+ "MINAHFIKRI": {
+  "en": "<a href=\"https://ketabonline.com/ar/books/40776\" rel=\"noopener\">Mulla Ali al-Qari, al-Minah al-Fikriyyah, commentary on al-Jazariyyah</a>",
+  "ar": "<a href=\"https://ketabonline.com/ar/books/40776\" rel=\"noopener\">ملا علي القاري، المنح الفكرية شرح المقدمة الجزرية</a>"
+ },
+ "DAQAIQ": {
+  "en": "<a href=\"https://archive.org/details/20251230_20251230_1823\" rel=\"noopener\">Zakariyya al-Ansari, al-Daqaiq al-Muhkamah, commentary on al-Jazariyyah</a>",
+  "ar": "<a href=\"https://archive.org/details/20251230_20251230_1823\" rel=\"noopener\">زكريا الأنصاري، الدقائق المحكمة في شرح المقدمة</a>"
+ },
+ "TEXTORDER": {
+  "en": "<a href=\"https://islamqa.info/ar/answers/372355\" rel=\"noopener\">Islam Question and Answer, no. 372355, on the texts of tajweed and qiraat (Arabic)</a>",
+  "ar": "<a href=\"https://islamqa.info/ar/answers/372355\" rel=\"noopener\">الإسلام سؤال وجواب، رقم ٣٧٢٣٥٥، التعريف ببعض متون التجويد والقراءات</a>"
+ },
+ "JAZCLASS": {
+  "en": "<a href=\"https://azharuljannah.squarespace.com/course-details-pages/jazariyyah6days-intensive\" rel=\"noopener\">Azharul Jannah, course page for al-Jazariyyah</a>",
+  "ar": "<a href=\"https://azharuljannah.squarespace.com/course-details-pages/jazariyyah6days-intensive\" rel=\"noopener\">موقع Azharul Jannah، صفحة دورة الجزرية</a>"
  }
 }
