@@ -1,0 +1,362 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "j": "j",
+  "sh": "sh",
+  "th": "s",
+  "dh": "z",
+  "kh": "x",
+  "gh": "gʻ",
+  "ḥ": "h",
+  "ṣ": "s",
+  "ḍ": "z",
+  "ṭ": "t",
+  "ẓ": "z",
+  "q": "q",
+  "w": "v",
+  "ʿ": "ʼ",
+  "ʾ": "ʼ",
+  "ā": "aa",
+  "ī": "ii",
+  "ū": "uu",
+  "ē": "ee",
+  " ʿ": " ",
+  " ʾ": " ",
+  "-ʿ": "-",
+  "-ʾ": "-"
+ },
+ "mushaf": "uz/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfatul atfol",
+  "jazariyyah": "Muqaddimatul Jazariya"
+ },
+ "groups": {
+  "ghunnah": "Gʻunna",
+  "rules": "Qoidalar",
+  "recitations": "Qiroatlar",
+  "practice": "Mashq",
+  "about": "Sayt haqida"
+ },
+ "pages": {
+  "404": "Sahifa topilmadi",
+  "home": "Gʻunna nima",
+  "how-long": "Gʻunna qancha choʻziladi",
+  "heavy-light-ghunnah": "Qalin va ingichka gʻunna",
+  "rules": "Hamma qoidalar",
+  "noon-sakinah": "Nun sokin va tanvin",
+  "izhar": "Izhor",
+  "idgham": "Idgʻom",
+  "iqlab": "Iqlob",
+  "ikhfa": "Ixfo",
+  "meem-sakinah": "Mim sokin",
+  "qalqalah": "Qalqala",
+  "madd": "Mad (choʻziq unlilar)",
+  "madd-hamzah": "Hamzadan oldingi mad",
+  "madd-sukoon": "Sukundan oldingi mad",
+  "heavy-light": "Qalin va ingichka harflar",
+  "ra": "Ro harfi qoidalari",
+  "lam": "Lom harfi qoidalari",
+  "makharij": "Maxrajlar: harflar chiqadigan joylar",
+  "sifat": "Harflarning sifatlari",
+  "idgham-kinds": "Idgʻomning boshqa turlari",
+  "waqf": "Toʻxtash va vaqf belgilari",
+  "stop-shaddah": "Tashdidli harfda toʻxtash",
+  "hamzat-wasl": "Hamzai vasl",
+  "special-words": "Alohida soʻzlar va sakta",
+  "basmalah": "Suralar orasida basmala",
+  "qiraat": "Oʻn qiroat",
+  "prophet": "Paygʻambar ﷺ qanday oʻqiganlar?",
+  "ahruf": "Yetti harf",
+  "hafs-warsh": "Hafs va Varsh",
+  "qiraat-tajweed": "Tajvid nimasi bilan farq qiladi",
+  "scripts": "Nega mushaflar har xil koʻrinadi",
+  "tool": "Bu qaysi qoida?",
+  "practice": "Tinglang va tanlang",
+  "charts": "Chop etish uchun jadvallar",
+  "teachers": "Ustozlarga",
+  "start": "Oʻrganishni nimadan boshlash",
+  "obligatory": "Tajvid vojibmi?",
+  "about": "Bu sayt haqida",
+  "privacy": "Maxfiylik"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "gunna-necha-harakat",
+  "heavy-light-ghunnah": "qalin-va-ingichka-gunna",
+  "rules": "tajvid-qoidalari",
+  "noon-sakinah": "nun-sokin-va-tanvin",
+  "izhar": "izhor",
+  "idgham": "idgom",
+  "iqlab": "iqlob",
+  "ikhfa": "ixfo",
+  "meem-sakinah": "mim-sokin",
+  "qalqalah": "qalqala",
+  "madd": "mad",
+  "madd-hamzah": "muttasil-va-munfasil-mad",
+  "madd-sukoon": "sukundan-oldingi-mad",
+  "heavy-light": "qalin-va-ingichka-harflar",
+  "ra": "ro-harfi-qoidalari",
+  "lam": "lom-harfi-qoidalari",
+  "makharij": "maxrajlar",
+  "sifat": "harf-sifatlari",
+  "idgham-kinds": "idgom-turlari",
+  "waqf": "vaqf-va-vaqf-belgilari",
+  "stop-shaddah": "tashdidli-harfda-toxtash",
+  "hamzat-wasl": "hamzai-vasl",
+  "special-words": "hafsdagi-alohida-sozlar",
+  "basmalah": "suralar-orasida-basmala",
+  "qiraat": "on-qiroat",
+  "prophet": "paygambar-qanday-oqiganlar",
+  "ahruf": "yetti-harf",
+  "hafs-warsh": "hafs-va-varsh",
+  "qiraat-tajweed": "boshqa-qiroatlarda-tajvid",
+  "scripts": "nega-mushaflar-har-xil",
+  "tool": "bu-qaysi-tajvid-qoidasi",
+  "practice": "mashq",
+  "charts": "tajvid-jadvallari",
+  "teachers": "ustozlarga",
+  "start": "tajvidni-qanday-organish",
+  "obligatory": "tajvid-vojibmi",
+  "about": "sayt-haqida",
+  "privacy": "maxfiylik"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Gʻunna",
+   "Tashdidli nun yoki mim: ovozni burundan chiqarib, taxminan ikki harakat ushlab turing."
+  ],
+  "izhar-halqi": [
+   "Izhor",
+   "Nun sokin (yoki tanvin) halq harfi {n} dan oldin kelgan: nunni aniq ayting, gʻunnani choʻzmang."
+  ],
+  "izhar-mutlaq": [
+   "Bir soʻz ichidagi izhor",
+   "Nun bilan {n} bir soʻz ichida uchrashgan, shuning uchun qoʻshilmaydi: nunni aniq ayting."
+  ],
+  "idgham-bighunnah": [
+   "Gʻunnali idgʻom",
+   "Nun tovushi keyingi soʻz boshidagi {n} ga qoʻshiladi, gʻunna taxminan ikki harakat ushlab turiladi."
+  ],
+  "idgham-bila-ghunnah": [
+   "Gʻunnasiz idgʻom",
+   "Nun tovushi {n} ga butunlay qoʻshilib ketadi. Gʻunna qolmaydi."
+  ],
+  "iqlab": [
+   "Iqlob",
+   "ب dan oldin nun tovushi yumshoq mimga aylanadi, gʻunna taxminan ikki harakat ushlab turiladi."
+  ],
+  "ikhfa-haqiqi": [
+   "Ixfo",
+   "{n} dan oldin nun yashiriladi: til nun joyiga bosilmaydi, gʻunna taxminan ikki harakat ushlab turiladi."
+  ],
+  "ikhfa-shafawi": [
+   "Mim ixfosi",
+   "Mim sokin ب dan oldin kelgan: yumshoq mim, gʻunna taxminan ikki harakat ushlab turiladi."
+  ],
+  "idgham-shafawi": [
+   "Mim idgʻomi",
+   "Mim sokin yana bir mimga duch kelgan: ikkalasi gʻunnali bitta mim boʻladi."
+  ],
+  "izhar-shafawi": [
+   "Aniq mim",
+   "Mim sokin {n} dan oldin kelgan: lablarni yumib, aniq ayting, gʻunnani choʻzmang."
+  ],
+  "lam-qamariyyah": [
+   "Qamariy harf",
+   "“Al-”dagi lom {n} dan oldin aniq aytiladi."
+  ],
+  "lam-shamsiyyah": [
+   "Shamsiy harf",
+   "“Al-”dagi lom yoziladi, lekin aytilmaydi; uning oʻrniga {n} ikkilanadi."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Alloh lafzidagi qalin lom",
+   "Oldingi unli a yoki u, shuning uchun Alloh lafzidagi lom qalin."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Alloh lafzidagi ingichka lom",
+   "Oldingi unli i, shuning uchun Alloh lafzidagi lom ingichka."
+  ],
+  "tafkhim-istila": [
+   "Qalin harf",
+   "Har doim qalin aytiladigan yetti harfdan biri: tilning orqasi koʻtariladi."
+  ],
+  "ra-tafkhim": [
+   "Qalin ro",
+   "Bu ro ustidagi yoki oldidagi unli tufayli yoki shu soʻzda undan keyin qalin harf kelgani uchun qalin."
+  ],
+  "ra-tarqiq": [
+   "Ingichka ro",
+   "Bu ro i unlisi tufayli yoki toʻxtaganda oldida yo turgani uchun ingichka."
+  ],
+  "ra-takrir": [
+   "Tashdidli ro",
+   "Uni titratmang: til bir marta, mahkam tegadi."
+  ],
+  "bayan-dad-zha": [
+   "Zod bilan zo yonma-yon",
+   "Ikki yaqin harf uchrashgan: har birini aniq ayting."
+  ],
+  "rawm": [
+   "Ravm (toʻxtaganda, ixtiyoriy)",
+   "Toʻxtaganda oxirgi unlining bir qismini past ovozda eshittirish mumkin."
+  ],
+  "ishmam": [
+   "Ishmom (toʻxtaganda, ixtiyoriy)",
+   "U unlisida toʻxtaganda lablarni ovozsiz yumaloqlash mumkin."
+  ],
+  "waqf-ta-maftuha": [
+   "T bilan toʻxtash",
+   "Bu qoʻshimcha ochiq to bilan yozilgan, shuning uchun bu yerda toʻxtaganda t tovushi saqlanadi."
+  ],
+  "idgham-mithlayn": [
+   "Ikki bir xil harf",
+   "Birinchisi sokin, shuning uchun ikkalasi bitta tashdidli harf boʻladi."
+  ],
+  "idgham-mutajanisayn": [
+   "Bir joydan chiqadigan ikki harf",
+   "Birinchisi oʻsha joydan chiqadigan {n} ga qoʻshiladi."
+  ],
+  "idgham-mutaqaribayn": [
+   "Ikki yaqin harf",
+   "Birinchisi yaqin joydan chiqadigan {n} ga qoʻshiladi."
+  ],
+  "qalqalah-sughra": [
+   "Qalqala",
+   "قطب جد harflaridan biri sokin: uni yengil silkitib ayting."
+  ],
+  "qalqalah-kubra": [
+   "Kuchli qalqala",
+   "قطب جد harflaridan birida toʻxtayapsiz: silkinish kuchliroq boʻladi."
+  ],
+  "madd-tabii": [
+   "Tabiiy mad",
+   "Choʻziq unlidan keyin uni yana choʻzdiradigan narsa yoʻq: ikki harakat."
+  ],
+  "madd-badal": [
+   "Badal mad",
+   "Hamza choʻziq unlidan oldin kelgan: Hafsda ikki harakat."
+  ],
+  "madd-muttasil": [
+   "Muttasil mad",
+   "Choʻziq unlidan keyin shu soʻzning oʻzida hamza kelgan: toʻrt yoki besh harakat."
+  ],
+  "madd-munfasil": [
+   "Munfasil mad",
+   "Choʻziq unli soʻz oxirida, keyingi soʻz hamza bilan boshlanadi: toʻrt yoki besh harakat."
+  ],
+  "madd-arid-lissukun": [
+   "Toʻxtaganda paydo boʻladigan mad",
+   "Toʻxtash choʻziq unlidan keyin sukun hosil qiladi: ikki, toʻrt yoki olti harakat."
+  ],
+  "madd-lin": [
+   "Lin mad",
+   "Yumshoq vov yoki yodan keyin toʻxtaysiz: ikki, toʻrt yoki olti harakat."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Lozim mad",
+   "Choʻziq unlidan keyin shu soʻzda tashdidli harf kelgan: olti harakat."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Lozim mad",
+   "Choʻziq unlidan keyin doimiy sukunli harf kelgan: olti harakat."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Sura boshidagi harfda lozim mad",
+   "Harfning nomi olti harakat choʻziladi va keyingisiga qoʻshiladi."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Sura boshidagi harfda lozim mad",
+   "Harfning nomi olti harakat choʻziladi."
+  ],
+  "madd-iwad": [
+   "“-an”da toʻxtash",
+   "Toʻxtaganda “-an” ikki harakatli choʻziq a boʻladi (yumaloq toda emas)."
+  ],
+  "hamzat-wasl": [
+   "Ulovchi alif",
+   "Yoziladi, lekin oldingi soʻzdan ulab oʻqilganda aytilmaydi."
+  ],
+  "silent": [
+   "Oʻqilmaydigan harf",
+   "Yoziladi, lekin aytilmaydi."
+  ],
+  "sakt": [
+   "Sakta",
+   "Nafas olmasdan bir lahza toʻxtang, keyin davom eting."
+  ]
+ },
+ "reciters": {
+  "6": "Mahmud Xalil Husariy",
+  "13": "Saʼd Gʻomidiy",
+  "7": "Mishariy Rashid Afasiy",
+  "9008": "Mohir Muayqiliy",
+  "1": "Abdulbosit (mujavvad, sekin)",
+  "9002": "Muhammad Luhaydon",
+  "warsh": "Husariy (Varsh)",
+  "qalun": "Husariy (Qolun)",
+  "duri": "Husariy (Duriy)"
+ },
+ "name": "Oʻzbekcha",
+ "checked": false,
+ "count": {
+  "one": "{n} harakat",
+  "other": "{n} harakat"
+ },
+ "ui": {
+  "play": "Tinglash",
+  "slow": "Sekinroq",
+  "loop": "Takrorlash",
+  "soon": "Yozilmoqda",
+  "share": "Bu sahifani guruhga yuborish",
+  "copied": "Havola nusxalandi. Uni guruhingizga joylang.",
+  "print": "Bu sahifani chop etish",
+  "sheet": "Bu jadvalni chop etish",
+  "ayah": "Butun oyat",
+  "change": "(qorini almashtirish uchun bosing)",
+  "line": "bayt",
+  "fullPoem": "nazm toʻliq holda",
+  "read": "oʻqish",
+  "source": "Manba",
+  "onPage": "Bu sahifada",
+  "home": "Gʻunna",
+  "next": "Keyin nimani oʻrganish",
+  "sources": "Bular qayerdan olingan",
+  "skip": "Sahifa matniga oʻtish",
+  "menu": "Asosiy menyu",
+  "dev": "Dasturchilarga",
+  "devLong": "Dasturchilarga: ghunna kutubxonasi",
+  "crumb": "Siz shu yerdasiz",
+  "footer": "Sayt",
+  "teacher": "Tajvid ustozdan eshitib oʻrganiladi. Bu sahifalar tushunish va mashq qilish uchun; oʻqishingizni esa ustozga tinglating.",
+  "credit": "Qurʼon matni: Tanzil. Tilovatlar quranicaudio.com va mp3quran.net saytlaridan eshittiriladi. Sahifada boshqacha aytilmagan boʻlsa, qoidalar Hafs an Osim rivoyatining Shotibiya yoʻli boʻyicha berilgan.",
+  "dg": {
+   "nose": "burun",
+   "mouth": "ogʻiz",
+   "tongue": "til",
+   "palate": "yumshoq tanglay",
+   "lips": "lablar"
+  },
+  "player": {
+   "play": "Tinglash",
+   "stop": "Toʻxtatish",
+   "fail": "Bu yozuv ochilmadi. Boshqa qorini tanlab koʻring.",
+   "from": "Tilovat manbasi:",
+   "now": "Qori:"
+  }
+ },
+ "sources": {
+  "UZGUNNA": "<a href=\"https://old.quran.uz/tajvid/tajvid-ilmi/191-sukunlik-nun-va-tanvin.html\" rel=\"noopener\">Quran.uz, «Sukunlik nun va tanvin»</a>",
+  "UZMAD": "<a href=\"https://www.gulistonacademy.com/blog/madd-turlari\" rel=\"noopener\">Guliston Academy, «Madd turlari»</a>",
+  "UZALIF": "<a href=\"https://tymm.meb.gov.tr/assets/pdf/kuran-i-kerim-9sinif-ders-kitabi_20261003_192716_339.pdf\" rel=\"noopener\">Turkiya Milliy taʼlim vazirligi, Kur’an-ı Kerim 9 darsligi, 58-bet</a>",
+  "UZALIFBO": "<a href=\"https://old.quran.uz/tajvid/tajvid-ilmi/1198-kitob.html\" rel=\"noopener\">Quran.uz, «Arab alifbosi»</a>",
+  "UZMAXRAJ": "<a href=\"https://www.gulistonacademy.com/blog/maxraj-harflar-chiqish-joylari\" rel=\"noopener\">Guliston Academy, «Maxraj nima? Arab harflarining chiqish joylari»</a>",
+  "UZQALQALA": "<a href=\"https://old.quran.uz/tajvid/tajvid-ilmi/190-ziddi-yuq-sifatlar.html\" rel=\"noopener\">Quran.uz, «Ziddi yoʻq sifatlar»</a>",
+  "UZBASMALA": "<a href=\"https://old.quran.uz/tajvid/tajvid-ilmi/187-istioza-va-basmala.html\" rel=\"noopener\">Quran.uz, «Istioza va basmala»</a>",
+  "UZHARAKAT": "<a href=\"https://www.gulistonacademy.com/blog/muallim-soniy-nima\" rel=\"noopener\">Guliston Academy, «Muallim soniy nima?»</a>"
+ }
+}

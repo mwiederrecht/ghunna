@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Sura <select name="surah"></select></label><label>Oyat <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Oyat oxirida toʻxtayman</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Oyatni tinglash</span></button><button type="button" data-prev>Oldingi oyat</button><button type="button" data-next>Keyingi oyat</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Bu oyatdagi hamma qoidalar</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"Ochilmadi. Internet aloqasini tekshirib, qaytadan urinib koʻring.","word":"Shu soʻzdagi qoidalar:","all":"Bu oyatdagi hamma qoidalar. Faqat bitta soʻzning qoidalarini koʻrish uchun oʻsha soʻzni bosing.","none":"Bu yerda alohida qoida yoʻq: har bir harfni yozilganidek ayting.","learn":"Bu qoidani oʻrganish","src":"Manba:","tuhfah":"Tuhfatul atfol, bayt","jazariyyah":"Jazariya, bayt","next":"keyingi harf"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
