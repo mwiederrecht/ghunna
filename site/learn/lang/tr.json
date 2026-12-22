@@ -1,0 +1,431 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "j": "c",
+  "sh": "ş",
+  "th": "s",
+  "dh": "z",
+  "kh": "h",
+  "gh": "ğ",
+  "ḥ": "h",
+  "ṣ": "s",
+  "ḍ": "d",
+  "ṭ": "t",
+  "ẓ": "z",
+  "q": "k",
+  "w": "v",
+  "ʿ": "'",
+  "ʾ": "'",
+  "ā": "â",
+  "ī": "î",
+  "ū": "û",
+  "ē": "ê",
+  " ʿ": " ",
+  "-ʿ": "-",
+  "a": "e",
+  "u": "ü",
+  "aʿ": "a'",
+  "aṭʿ": "at'",
+  "ʿayn": "ayn",
+  "wa l-l": "va l-l",
+  "naṣr": "nasr",
+  "ba": "be",
+  "bu": "bü",
+  "ta": "te",
+  "tu": "tü",
+  "tha": "se",
+  "thu": "sü",
+  "ja": "ce",
+  "ju": "cü",
+  "da": "de",
+  "du": "dü",
+  "dha": "ze",
+  "dhu": "zü",
+  "za": "ze",
+  "zu": "zü",
+  "sa": "se",
+  "su": "sü",
+  "sha": "şe",
+  "shu": "şü",
+  "fa": "fe",
+  "fu": "fü",
+  "ka": "ke",
+  "ku": "kü",
+  "la": "le",
+  "lu": "lü",
+  "ma": "me",
+  "mu": "mü",
+  "na": "ne",
+  "nu": "nü",
+  "ha": "he",
+  "hu": "hü",
+  "wa": "ve",
+  "wu": "vü",
+  "ya": "ye",
+  "yu": "yü",
+  "ʾa": "'e",
+  "ʾu": "'ü",
+  "ṣa": "sa",
+  "ṣu": "su",
+  "ṣi": "sı",
+  "ḍa": "da",
+  "ḍu": "du",
+  "ḍi": "dı",
+  "ṭa": "ta",
+  "ṭu": "tu",
+  "ṭi": "tı",
+  "ẓa": "za",
+  "ẓu": "zu",
+  "ẓi": "zı",
+  "qa": "ka",
+  "qu": "ku",
+  "qi": "kı",
+  "gha": "ğa",
+  "ghu": "ğu",
+  "ghi": "ğı",
+  "kha": "ha",
+  "khu": "hu",
+  "khi": "hı",
+  "ḥa": "ha",
+  "ḥu": "hu",
+  "ʿa": "'a",
+  "ʿu": "'ü",
+  "ra": "ra",
+  "ru": "ru",
+  "yaʿ": "ya'",
+  "naʿ": "na'",
+  "taʿ": "ta'",
+  "baʿ": "ba'",
+  "maʿ": "ma'",
+  "ʾaʿ": "'a'",
+  "-ʾa": "-e",
+  "aʿū": "e'û",
+  "aṭʿa": "at'a",
+  "laq": "lak",
+  "laqa": "leka"
+ },
+ "mushaf": "tr/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfetü’l-Etfâl",
+  "jazariyyah": "el-Mukaddimetü’l-Cezeriyye"
+ },
+ "groups": {
+  "ghunnah": "Gunne",
+  "rules": "Kurallar",
+  "recitations": "Kıraatler",
+  "practice": "Alıştırma",
+  "about": "Hakkında"
+ },
+ "pages": {
+  "404": "Sayfa bulunamadı",
+  "home": "Gunne nedir?",
+  "how-long": "Gunne ne kadar tutulur?",
+  "heavy-light-ghunnah": "Kalın ve ince gunne",
+  "rules": "Bütün kurallar",
+  "noon-sakinah": "Sakin nun ve tenvin",
+  "izhar": "İzhar",
+  "idgham": "İdgam",
+  "iqlab": "İklab",
+  "ikhfa": "İhfa",
+  "meem-sakinah": "Sakin mim",
+  "qalqalah": "Kalkale",
+  "madd": "Med (uzatma)",
+  "madd-hamzah": "Hemze sebebiyle med",
+  "madd-sukoon": "Sükûn sebebiyle med",
+  "heavy-light": "Kalın ve ince harfler",
+  "ra": "Ra harfinin hükümleri",
+  "lam": "Lam harfinin hükümleri",
+  "makharij": "Harflerin mahreçleri",
+  "sifat": "Harflerin sıfatları",
+  "idgham-kinds": "Diğer idgam çeşitleri",
+  "waqf": "Vakıf ve durak işaretleri",
+  "stop-shaddah": "Şeddeli harfte durmak",
+  "hamzat-wasl": "Vasıl hemzesi",
+  "special-words": "Özel kelimeler ve sekte",
+  "basmalah": "İki sure arasında besmele",
+  "qiraat": "On kıraat",
+  "prophet": "Peygamberimiz ﷺ nasıl okudu?",
+  "ahruf": "Yedi harf",
+  "hafs-warsh": "Hafs ve Verş",
+  "qiraat-tajweed": "Kıraatlerde tecvid farkları",
+  "scripts": "Mushaflar neden farklı görünür?",
+  "tool": "Bu hangi kural?",
+  "practice": "Dinleyin ve seçin",
+  "charts": "Yazdırılacak tablolar",
+  "teachers": "Öğretmenler için",
+  "start": "Öğrenmeye nasıl başlanır?",
+  "obligatory": "Tecvid farz mı?",
+  "about": "Bu site hakkında",
+  "privacy": "Gizlilik"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "gunne-ne-kadar-tutulur",
+  "heavy-light-ghunnah": "kalin-ve-ince-gunne",
+  "rules": "tecvid-kurallari",
+  "noon-sakinah": "sakin-nun-ve-tenvin",
+  "izhar": "izhar",
+  "idgham": "idgam",
+  "iqlab": "iklab",
+  "ikhfa": "ihfa",
+  "meem-sakinah": "sakin-mim",
+  "qalqalah": "kalkale",
+  "madd": "med",
+  "madd-hamzah": "muttasil-ve-munfasil",
+  "madd-sukoon": "ariz-lin-ve-lazim",
+  "heavy-light": "kalin-ve-ince-harfler",
+  "ra": "ra-harfinin-hukumleri",
+  "lam": "lam-harfinin-hukumleri",
+  "makharij": "mahrecler",
+  "sifat": "harflerin-sifatlari",
+  "idgham-kinds": "idgam-cesitleri",
+  "waqf": "vakif-ve-durak-isaretleri",
+  "stop-shaddah": "seddeli-harfte-durmak",
+  "hamzat-wasl": "vasil-hemzesi",
+  "special-words": "ozel-kelimeler-ve-sekte",
+  "basmalah": "iki-sure-arasinda-besmele",
+  "qiraat": "on-kiraat",
+  "prophet": "peygamberimiz-nasil-okudu",
+  "ahruf": "yedi-harf",
+  "hafs-warsh": "hafs-ve-vers",
+  "qiraat-tajweed": "kiraatlerde-tecvid-farklari",
+  "scripts": "mushaflar-neden-farkli",
+  "tool": "bu-hangi-tecvid-kurali",
+  "practice": "alistirma",
+  "charts": "tecvid-tablolari",
+  "teachers": "ogretmenler-icin",
+  "start": "tecvid-nasil-ogrenilir",
+  "obligatory": "tecvid-farz-mi",
+  "about": "hakkinda",
+  "privacy": "gizlilik"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Gunne",
+   "Şeddeli nun veya mim: sesi genizden getirin ve yaklaşık iki hareke tutun."
+  ],
+  "izhar-halqi": [
+   "İzhar",
+   "Boğaz harfi {n} gelmeden önce sakin nun (veya tenvin): nunu açıkça okuyun, gunneyi tutmayın."
+  ],
+  "izhar-mutlaq": [
+   "Tek kelimede izhar",
+   "Nun ile {n} aynı kelimede yan yana gelir, bu yüzden birbirine katılmaz: nunu açıkça okuyun."
+  ],
+  "idgham-bighunnah": [
+   "Gunneli idgam",
+   "Nun sesi, sonraki kelimenin başındaki {n} harfine katılır ve gunne yaklaşık iki hareke tutulur."
+  ],
+  "idgham-bila-ghunnah": [
+   "Gunnesiz idgam",
+   "Nun sesi {n} harfine tamamen katılır. Gunne kalmaz."
+  ],
+  "iqlab": [
+   "İklab",
+   "Nun sesi ب harfinden önce yumuşak bir mime döner; gunne yaklaşık iki hareke tutulur."
+  ],
+  "ikhfa-haqiqi": [
+   "İhfa",
+   "Nun, {n} harfinden önce gizlenir: dil nun için yerine basmaz, gunne yaklaşık iki hareke tutulur."
+  ],
+  "ikhfa-shafawi": [
+   "Dudak ihfası",
+   "Sakin mimden sonra ب gelir: yumuşak bir mim, yaklaşık iki hareke tutulan bir gunneyle."
+  ],
+  "idgham-shafawi": [
+   "Mimin mime idgamı",
+   "Sakin mimden sonra bir mim daha gelir: ikisi, gunnesi tutulan tek bir mim olur."
+  ],
+  "izhar-shafawi": [
+   "Mimin izharı",
+   "Sakin mimden sonra {n} gelir: dudakları kapatıp mimi açıkça okuyun, gunneyi tutmayın."
+  ],
+  "lam-qamariyyah": [
+   "Kamerî harf",
+   "“el-” takısının lamı, {n} harfinden önce açıkça okunur."
+  ],
+  "lam-shamsiyyah": [
+   "Şemsî harf",
+   "“el-” takısının lamı yazılır ama okunmaz; onun yerine {n} şeddeli okunur."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Allah lafzında kalın lam",
+   "Lamdan önceki hareke üstün veya ötre, bu yüzden Allah lafzının lamı kalın okunur."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Allah lafzında ince lam",
+   "Lamdan önceki hareke esre, bu yüzden Allah lafzının lamı ince okunur."
+  ],
+  "tafkhim-istila": [
+   "Kalın harf",
+   "Her zaman kalın okunan yedi harften biri: dilin arkası yükselir."
+  ],
+  "ra-tafkhim": [
+   "Kalın ra",
+   "Bu ra, kendi harekesi veya önceki hareke sebebiyle ya da kelimede ardından kalın bir harf geldiği için kalın okunur."
+  ],
+  "ra-tarqiq": [
+   "İnce ra",
+   "Bu ra, esre sebebiyle veya dururken öncesinde ye bulunduğu için ince okunur."
+  ],
+  "ra-takrir": [
+   "Şeddeli ra",
+   "Dili titretip uzatmayın: tek ve sağlam bir dokunuş yeter."
+  ],
+  "bayan-dad-zha": [
+   "Zı yanında dad",
+   "Birbirine yakın iki harf yan yana gelir: her birini ayrı ve açık okuyun."
+  ],
+  "rawm": [
+   "Revm (dururken isteğe bağlı)",
+   "Dururken son harekenin küçük bir kısmını hafifçe duyurabilirsiniz."
+  ],
+  "ishmam": [
+   "İşmam (dururken isteğe bağlı)",
+   "Ötreli harfte dururken dudakları ses çıkarmadan yuvarlayabilirsiniz."
+  ],
+  "waqf-ta-maftuha": [
+   "T ile durma",
+   "Bu kelimenin sonu açık te ile yazılmıştır, bu yüzden burada durulunca t sesi kalır."
+  ],
+  "idgham-mithlayn": [
+   "Aynı harften iki tane",
+   "İlki sakindir, bu yüzden ikisi tek bir şeddeli harf olur."
+  ],
+  "idgham-mutajanisayn": [
+   "Mahreci bir iki harf",
+   "İlk harf, aynı yerden çıkan {n} harfine katılır."
+  ],
+  "idgham-mutaqaribayn": [
+   "Mahreci yakın iki harf",
+   "İlk harf, yakın bir yerden çıkan {n} harfine katılır."
+  ],
+  "qalqalah-sughra": [
+   "Kalkale",
+   "قطب جد harflerinden biri sakin: sesi hafifçe sektirin."
+  ],
+  "qalqalah-kubra": [
+   "Güçlü kalkale",
+   "قطب جد harflerinden birinde duruyorsunuz: ses daha güçlü seker."
+  ],
+  "madd-tabii": [
+   "Medd-i tabiî",
+   "Uzun sesten sonra onu daha da uzatacak bir şey yok: iki hareke (bir elif)."
+  ],
+  "madd-badal": [
+   "Medd-i bedel",
+   "Hemze uzun sesten önce gelir: Hafs’ta iki hareke (bir elif)."
+  ],
+  "madd-muttasil": [
+   "Medd-i muttasıl",
+   "Uzun sesten sonra aynı kelimede hemze gelir: dört veya beş hareke."
+  ],
+  "madd-munfasil": [
+   "Medd-i munfasıl",
+   "Uzun ses bir kelimenin sonunda, hemze sonraki kelimenin başında: dört veya beş hareke."
+  ],
+  "madd-arid-lissukun": [
+   "Medd-i ârız",
+   "Durunca uzun sesten sonra bir sükûn oluşur: iki, dört veya altı hareke."
+  ],
+  "madd-lin": [
+   "Medd-i lîn",
+   "Yumuşak vav veya yeden sonra duruyorsunuz: iki, dört veya altı hareke."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Medd-i lâzım",
+   "Uzun sesten sonra aynı kelimede şeddeli bir harf gelir: altı hareke."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Medd-i lâzım",
+   "Uzun sesten sonra sükûnu hiç değişmeyen bir harf gelir: altı hareke."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Sure başındaki harfte medd-i lâzım",
+   "Harfin adı altı hareke uzatılır ve sonraki harfe katılır."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Sure başındaki harfte medd-i lâzım",
+   "Harfin adı altı hareke uzatılır."
+  ],
+  "madd-iwad": [
+   "İki üstünde durma",
+   "Dururken sondaki “-en” sesi iki harekelik uzun bir “â” olur (yuvarlak tede olmaz)."
+  ],
+  "hamzat-wasl": [
+   "Vasıl hemzesi",
+   "Yazılır, ama önceki kelimeden geçerek okuyunca söylenmez."
+  ],
+  "silent": [
+   "Okunmayan harf",
+   "Yazılır, ama okunmaz."
+  ],
+  "sakt": [
+   "Sekte",
+   "Nefes almadan bir an durun, sonra devam edin."
+  ]
+ },
+ "reciters": {
+  "6": "Mahmud Halil el-Husarî",
+  "13": "Sa‘d el-Gâmidî",
+  "7": "Mişari Râşid el-Afâsî",
+  "9008": "Mâhir el-Muaykılî",
+  "1": "Abdülbâsit Abdüssamed (yavaş, makamlı)",
+  "9002": "Muhammed el-Luhaydân",
+  "warsh": "el-Husarî (Verş)",
+  "qalun": "el-Husarî (Kâlûn)",
+  "duri": "el-Husarî (Dûrî)"
+ },
+ "name": "Türkçe",
+ "checked": false,
+ "count": {
+  "one": "{n} hareke",
+  "other": "{n} hareke"
+ },
+ "ui": {
+  "play": "Dinle",
+  "slow": "Yavaşlat",
+  "loop": "Tekrarla",
+  "soon": "Yazılıyor",
+  "share": "Bu sayfayı sınıfa gönder",
+  "copied": "Bağlantı kopyalandı. Sınıfınızla paylaşabilirsiniz.",
+  "print": "Bu sayfayı yazdır",
+  "sheet": "Bu tabloyu yazdır",
+  "ayah": "Ayetin tamamı",
+  "change": "(okuyucuyu değiştirmek için basın)",
+  "line": "beyit",
+  "fullPoem": "şiirin tamamı",
+  "read": "okuyun",
+  "source": "Kaynak",
+  "onPage": "Bu sayfada",
+  "home": "Gunne",
+  "next": "Sıradaki konu",
+  "sources": "Bilgilerin kaynağı",
+  "skip": "Sayfaya geç",
+  "menu": "Ana menü",
+  "dev": "Geliştiriciler için",
+  "devLong": "Geliştiriciler için: ghunna kütüphanesi",
+  "crumb": "Buradasınız",
+  "footer": "Site",
+  "teacher": "Tecvid, bir hocadan dinleyerek öğrenilir. Bu sayfaları anlamak ve alıştırma yapmak için kullanın; okuyuşunuzu da bir hocaya dinletin.",
+  "credit": "Kur’an metni: Tanzil. Ses kayıtları quranicaudio.com ve mp3quran.net sitelerinden gelir. Sayfada başka bir şey yazmıyorsa kurallar, Şâtıbiyye yoluyla Âsım’ın Hafs rivayetine göredir.",
+  "dg": {
+   "nose": "burun",
+   "mouth": "ağız",
+   "tongue": "dil",
+   "palate": "yumuşak damak",
+   "lips": "dudaklar"
+  },
+  "player": {
+   "play": "Dinle",
+   "stop": "Durdur",
+   "fail": "Bu kayıt açılmadı. Başka bir okuyucu deneyin.",
+   "now": "Okuyan:",
+   "from": "Okuma kaynağı:"
+  }
+ }
+}

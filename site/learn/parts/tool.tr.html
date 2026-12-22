@@ -1,0 +1,10 @@
+<section class="wide tool" data-tool data-script="whatrule">
+<div class="pick"><label>Sure <select name="surah"></select></label><label>Ayet <select name="ayah"></select></label><label class="chk"><input type="checkbox" name="stop"> Ayetin sonunda duruyorum</label></div>
+<p class="verse" data-verse lang="ar" dir="rtl"></p>
+<p class="ctl"><button type="button" class="play" data-listen><span class="ic" aria-hidden="true"></span><span class="lbl">Ayeti dinle</span></button><button type="button" data-prev>Önceki ayet</button><button type="button" data-next>Sonraki ayet</button></p>
+<p role="status" class="msg"></p>
+<h2 data-info>Bu ayetteki bütün kurallar</h2>
+<ul class="rl" data-list></ul>
+<script type="application/json" data-t>{"fail":"Bu bölüm açılmadı. Bağlantınızı kontrol edip yeniden deneyin.","word":"Kelimedeki kurallar:","all":"Bu ayetteki bütün kurallar. Yalnız bir kelimenin kurallarını görmek için o kelimeye basın.","none":"Burada özel bir kural yok: her harfi yazıldığı gibi okuyun.","learn":"Bu kuralı öğrenin","src":"Kaynak:","tuhfah":"Tuhfetü’l-Etfâl, beyit","jazariyyah":"el-Mukaddimetü’l-Cezeriyye, beyit","next":"sonraki harf"}</script>
+<script type="application/json" data-surahs>{{surahs}}</script><script type="application/json" data-pages>{{pages}}</script><script type="application/json" data-rules>{{rules}}</script>
+</section>
