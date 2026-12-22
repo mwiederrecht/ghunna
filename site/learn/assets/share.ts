@@ -18,4 +18,11 @@ document.querySelectorAll<HTMLElement>(".sheet").forEach((sheet) => {
   b.onclick = () => { document.body.classList.add("one"); sheet.classList.add("now"); print(); document.body.classList.remove("one"); sheet.classList.remove("now"); };
   sheet.append(b);
 });
+// A link to one line opens at that line, also after the fonts arrive and move the text. Not once the reader has moved.
+const at = /^#[\w-]+$/.test(location.hash) ? document.querySelector(location.hash) : null;
+if (at) {
+  let moved = false; for (const e of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(e, () => { moved = true; }, { once: true, passive: true });
+  const again = () => { if (!moved) at.scrollIntoView(); };
+  void document.fonts.ready.then(again); addEventListener("load", () => setTimeout(again, 100));
+}
 export {};

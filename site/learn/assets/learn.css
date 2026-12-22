@@ -118,7 +118,7 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 @font-face{font-family:"Literata G";src:url("/fonts/literata-ext.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+102-129,U+12C-169,U+16C-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DC,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+300-304,U+306-30C,U+30F,U+311-312,U+31B,U+323-324,U+326-328,U+32E,U+1E08-1E09,U+1E0E-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E61,U+1E64-1E69,U+1E6E-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E97,U+1E9E,U+1EA0-1EF9,U+20BA,U+2116}
 @font-face{font-family:"Literata G";src:url("/fonts/literata-cyr.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+401-44F,U+451-45F,U+462-463,U+46A-46B,U+490-493,U+496-497,U+49A-49B,U+4A2-4A3,U+4AE-4B1,U+4BA-4BB,U+4D8-4D9,U+4E8-4E9,U+2116}
 @font-face{font-family:"Atkinson";src:url("/fonts/golos-cyr.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+401-40C,U+40E-44F,U+451-45C,U+45E-45F,U+490-49D,U+4A0-4A5,U+4AA-4AB,U+4AE-4B3,U+4B6-4BB,U+4C0,U+4C3-4C4,U+4C7-4C8,U+4CB-4CC,U+4CF-4DF,U+4E2-4EB,U+4EE-4F5,U+4F8-4F9,U+512-513,U+2116}
-@font-face{font-family:"Vazirmatn";src:url("/fonts/vazirmatn.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/vazirmatn.woff2") format("woff2");font-weight:400 700;font-display:optional}
 :is([lang=fa],[lang=ur],[lang=ps]):root{--body:Vazirmatn,"Vazirmatn Fallback",Tahoma,sans-serif;--disp:Vazirmatn,"Vazirmatn Fallback",Tahoma,sans-serif}
 [data-nu=arabext] .steps li::before{content:counter(s,persian)}[data-nu=arabext] .src ol{list-style:persian}[data-nu=beng] .steps li::before{content:counter(s,bengali)}[data-nu=beng] .src ol{list-style:bengali}[data-nu=deva] .steps li::before{content:counter(s,devanagari)}[data-nu=deva] .src ol{list-style:devanagari}
 /* narrow phones: the globe alone, its name still read out */
@@ -144,7 +144,4 @@ h1,h2,h3,b,summary,td,th{overflow-wrap:break-word}@media(max-width:560px){[lang=
 @font-face{font-family:"Vazirmatn Fallback";src:local("Tahoma Bold"),local("Tahoma-Bold");font-weight:600 800;size-adjust:85%}
 @font-face{font-family:"Plex Fallback";src:local("Tahoma");size-adjust:88%}
 @font-face{font-family:"Cairo Fallback";src:local("Tahoma Bold"),local("Tahoma-Bold");size-adjust:94%}
-/* a long poem: lines far from the screen are laid out when they come near */
-/* but not when the address names a place on the page: it must open exactly there */
-@media screen{:root:not(:has(:target)) .pl{content-visibility:auto;contain-intrinsic-size:auto 420px}}
 .p-charts .fn a{display:inline-block;min-width:26px;line-height:26px;padding:0;text-align:center}
