@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Hyrje",
+  "9": "Ku dalin shkronjat",
+  "20": "Cilësitë e shkronjave",
+  "27": "Vetë texhvidi",
+  "34": "Për çfarë duhet kujdes",
+  "41": "Shkronja ra",
+  "44": "Shkronja lam dhe rregulla të tjera",
+  "52": "Dadi dhe dha-ja",
+  "62": "Nuni dhe mimi me teshdid, dhe mimi sakin",
+  "65": "Nuni sakin dhe tenvini",
+  "69": "Meddi",
+  "73": "Ku të ndalesh dhe nga ku të fillosh",
+  "79": "Fjalë të shkruara ndarë dhe fjalë të shkruara bashkë",
+  "94": "Ta-ja e hapur",
+  "101": "Elifi lidhës",
+  "104": "Si të ndalesh në fund të fjalës"
+ },
+ "lines": {
+  "1": {
+   "tr": "Kështu thotë ai që shpreson në faljen e një Zoti që dëgjon: Muhamed ibn el-Xhezeri, shafiiu.",
+   "ex": "Poeti ju thotë emrin e vet. Lindi në vitin 751 sipas hixhrit dhe vdiq në vitin 833 sipas hixhrit, që është viti 1429. Shafii do të thotë se ndiqte medhhebin e imam esh-Shafiut."
+  },
+  "2": {
+   "tr": "Lavdërimi i takon Allahut, dhe Allahu dërgoftë bekim mbi Pejgamberin e Tij, të zgjedhurin e Tij:",
+   "ex": "Fjalia vazhdon në vargun tjetër, ku Pejgamberi ﷺ përmendet me emër."
+  },
+  "3": {
+   "tr": "Muhamedin, dhe familjen e shokët e tij, dhe atë që mëson të tjerët Kur'anin, dhe atë që e do atë.",
+   "ex": "Shikoni kush është në këtë lutje: mësuesit e Kur'anit dhe kushdo që e do atë."
+  },
+  "4": {
+   "tr": "Dhe më tej: kjo është një mukaddime, një hyrje për atë që lexuesi i Kur'anit duhet ta dijë.",
+   "ex": "Nga këtu e ka emrin poema, el-Mukaddime. Njerëzit shtojnë „el-Xhezerijje“ sipas poetit, Ibn el-Xhezeriut."
+  },
+  "5": {
+   "tr": "Sepse për ta është detyrë e prerë që, para se të fillojnë, të njohin së pari",
+   "ex": "Fjalia vazhdon edhe tri vargje. Komentuesit e shpjegojnë këtë „detyrë“. Ali el-Kari thotë se është kryesisht detyrë siç e ka çdo zanat, një gjë pa të cilën nuk bëhet. Zekerijja el-Ensari shton se është edhe detyrë fetare aty ku një gabim do ta prishte kuptimin ose gramatikën."
+  },
+  "6": {
+   "tr": "vendet ku dalin shkronjat dhe cilësitë e tyre, që të flasin me gjuhën më të qartë,",
+   "ex": "Vendi i shkronjës është aty ku e formon goja ose fyti. Cilësitë janë mënyra si tingëllon. Mësojini të dyja dhe shkronjat tuaja do të tingëllojnë si arabishtja e qartë me të cilën zbriti Kur'ani."
+  },
+  "7": {
+   "tr": "si njohës të kujdesshëm të texhvidit, të vendeve të ndaljes dhe të asaj që është shkruar në mus'hafe:",
+   "ex": "Texhvid do të thotë t'i jepni çdo shkronje atë që i takon. Mus'hafi është një kopje e shkruar e Kur'anit. Ky varg dhe tjetri janë lista e asaj që do të mësojë poema."
+  },
+  "8": {
+   "tr": "çdo fjalë që në to është shkruar ndarë ose bashkë, dhe çdo ta femërore që nuk është shkruar si <x-a>ة</x-a>.",
+   "ex": "Disa fjalëza janë shkruar si dy fjalë në një vend dhe si një fjalë në një tjetër. Disa fjalë mbarojnë me <x-a>ت</x-a> të hapur aty ku prisni <x-a>ة</x-a>. Kjo ka rëndësi kur ju mbaron fryma dhe duhet të ndaleni aty."
+  },
+  "9": {
+   "tr": "Vendet ku dalin shkronjat janë shtatëmbëdhjetë, sipas mendimit që zgjedhin ata që i kanë provuar.",
+   "ex": "Ky vend quhet mahrexh. Për ta gjetur, thoni shkronjën pa zanore dhe ndieni ku ndalet tingulli. Dijetarë të tjerë numërojnë gjashtëmbëdhjetë ose katërmbëdhjetë, por shkronjat thuhen njësoj."
+  },
+  "10": {
+   "tr": "Hapësira e lirë ka elifin dhe dy motrat e tij. Këto janë shkronjat e meddit, dhe mbarojnë në ajër.",
+   "ex": "Medd do të thotë zanore e gjatë. Tri zanoret e gjata <x-a>ا و ي</x-a> nuk prekin asnjë pjesë të gojës. Tingulli rrjedh derisa të mbarojë fryma."
+  },
+  "11": {
+   "tr": "Pastaj pjesa më e thellë e fytit ka hemzen dhe <x-a>هـ</x-a>. Pastaj mesi i tij ka <x-a>ع</x-a> dhe <x-a>ح</x-a>.",
+   "ex": "Hemzeja është mbyllja e shkurtër në fyt, <x-a>ء</x-a>. Pjesa më e thellë është ajo që ka më afër gjoksin."
+  },
+  "12": {
+   "tr": "Pjesa e fytit më pranë gojës ka <x-a>غ</x-a> dhe fqinjën e saj <x-a>خ</x-a>. Dhe kafi i trashë është nga fundi i gjuhës, lart. Pastaj kafi i hollë",
+   "ex": "Kjo është pjesa e sipërme e fytit, aty ku fillon goja. Për <x-a>ق</x-a> fundi i gjuhës takon qiellzën e butë sipër tij. Vendi i <x-a>ك</x-a> vjen në vargun tjetër."
+  },
+  "13": {
+   "tr": "është më poshtë. Mesi i gjuhës është për <x-a>ج</x-a>, <x-a>ش</x-a> dhe <x-a>ي</x-a>. Dhe dadi është nga ana e gjuhës, kur ajo u afrohet",
+   "ex": "„Më poshtë“ do të thotë pak më përpara në gojë. Mesi i gjuhës ngrihet drejt qiellzës për <x-a>ج ش ي</x-a>. Këtu <x-a>ي</x-a> është bashkëtingëllore, jo zanore e gjatë."
+  },
+  "14": {
+   "tr": "dhëmballëve, majtas ose djathtas. Dhe lami është nga pjesa e përparme e buzës së gjuhës deri aty ku ajo mbaron.",
+   "ex": "Për <x-a>ض</x-a> shtypeni anën e gjuhës përgjatë dhëmballëve të sipërme. Ali el-Kari thotë se ana e majtë është më e lehtë dhe më e zakonshme. Për <x-a>ل</x-a> përdorni buzën e përparme të gjuhës, me mishin mbi dhëmbët."
+  },
+  "15": {
+   "tr": "Dhe nunin nxirre nga maja e gjuhës, nën të. Ra-ja e ka afër, por hyn pak më shumë nga shpina e gjuhës.",
+   "ex": "„Nën të“ do të thotë pak nën vendin e lamit. Për <x-a>ر</x-a> maja e gjuhës shkon afër vendit të <x-a>ن</x-a>, dhe merr pjesë edhe pak nga ana e saj e sipërme."
+  },
+  "16": {
+   "tr": "Ta-ja e trashë, dali dhe ta-ja e hollë janë nga maja e gjuhës dhe nga dhëmbët e përparmë të sipërm. Dhe shkronjat e fërshëllimës e kanë vendin",
+   "ex": "<x-a>ط د ت</x-a> kanë një vend: maja e gjuhës te rrënjët e dhëmbëve të përparmë të sipërm. Shkronjat e fërshëllimës janë <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "edhe ato nga maja e gjuhës, dhe pak mbi dhëmbët e përparmë të poshtëm. Dhe <x-a>ظ</x-a>, <x-a>ذ</x-a> e <x-a>ث</x-a> u takojnë dhëmbëve të sipërm,",
+   "ex": "Për <x-a>ص ز س</x-a> maja e gjuhës u afrohet dhëmbëve të përparmë të poshtëm dhe lë një kalim të ngushtë për ajrin. Vargu tjetër e plotëson vendin e <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "nga skajet e të dyjave. Dhe nga ana e brendshme e buzës së poshtme është fa-ja, me skajet e dhëmbëve të përparmë të sipërm.",
+   "ex": "„Të dyja“ janë gjuha dhe dhëmbët e sipërm: për <x-a>ظ ذ ث</x-a> maja e gjuhës prek skajet e tyre. Për <x-a>ف</x-a> dhëmbët e sipërm prekin anën e brendshme të buzës së poshtme."
+  },
+  "19": {
+   "tr": "Dy buzëve u takojnë <x-a>و</x-a>, <x-a>ب</x-a> dhe <x-a>م</x-a>. Dhe gunneja e ka vendin në hajshum, fundin e hundës.",
+   "ex": "Gunneja është tingulli hundor i nunit dhe i mimit. Mbylleni hundën me gishta ndërsa e mbani, dhe ajo pushon. Kështu e dini nga vjen."
+  },
+  "20": {
+   "tr": "Cilësitë e tyre janë: pa frymë, rrjedhëse, e ulët, e hapur dhe e ngadaltë për t'u thënë. Tani thuaji të kundërtat.",
+   "ex": "Këto janë pesë nga dhjetë cilësi që vijnë në çifte. Në arabisht janë xhehr, rehavet, istifal, infitah dhe ismat. Vargjet që vijnë rendisin shkronjat që kanë cilësinë e kundërt."
+  },
+  "21": {
+   "tr": "Shkronjat me frymë janë te <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Të mbyllurat janë te fjalët <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Dhjetë shkronja e lënë frymën të dalë: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Ky është hemsi, e kundërta e xhehrit. Te tetë shkronja tingulli mbyllet: <x-a>أ ج د ق ط ب ك ت</x-a>. Kjo është shiddeja, e kundërta e rehavetit."
+  },
+  "22": {
+   "tr": "Mes rrjedhëseve dhe të mbyllurave janë shkronjat e <x-a>لِنْ عُمَرْ</x-a>. Shtatë të ngriturat i mbledh <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "Te <x-a>ل ن ع م ر</x-a> tingulli gjysmë mbahet e gjysmë rrjedh. Te <x-a>خ ص ض غ ط ق ظ</x-a> pjesa e pasme e gjuhës ngrihet, dhe kjo i bën të trasha. Kjo është isti'laja, e kundërta e istifalit."
+  },
+  "23": {
+   "tr": "Sadi, dadi, ta-ja dhe dha-ja janë shkronja të mbuluara. Dhe <x-a>فَرَّ مِنْ لُبِّ</x-a> janë shkronjat e shpejta për t'u thënë.",
+   "ex": "Te <x-a>ص ض ط ظ</x-a> gjuha e mbulon qiellzën si një kapak. Ky është itbaku, e kundërta e infitahut. Shkronjat <x-a>ف ر م ن ل ب</x-a> rrëshqasin lehtë nga maja e gjuhës ose nga buzët. Ky është idhlaku, e kundërta e ismatit."
+  },
+  "24": {
+   "tr": "Shkronjat e fërshëllimës janë <x-a>ص</x-a>, <x-a>ز</x-a> dhe <x-a>س</x-a>. Kalkaleja është te <x-a>قُطْبُ جَدٍ</x-a>. Dhe shkronjat e buta, të linit, janë",
+   "ex": "Tani vijnë shtatë cilësitë pa të kundërt. Një fërshëllimë e hollë shoqëron <x-a>ص ز س</x-a>. Kalkaleja është një kërcim i lehtë te <x-a>ق ط ب ج د</x-a> kur nuk kanë zanore. Shkronjat e linit janë në vargun tjetër."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> dhe <x-a>ي</x-a> pa zanore, kur para tyre ka fet'ha. Dhe animi, sipas mendimit të saktë, është",
+   "ex": "Fet'haja është një <i>e</i> ose <i>a</i> e shkurtër. Pra lini është tingulli i butë te <x-q v=\"2:38\" w=\"13\"/> dhe <x-q v=\"3:96\" w=\"3\"/>. Animi (inhiraf) u takon dy shkronjave në vargun tjetër."
+  },
+  "26": {
+   "tr": "te lami dhe te ra-ja. Ra-së i është dhënë edhe dridhja. Përhapja është për shinin. Dhe dadin shtrije.",
+   "ex": "Tingulli i <x-a>ل</x-a> dhe i <x-a>ر</x-a> kthehet rreth gjuhës. Dridhja do të thotë se <x-a>ر</x-a> mund të dridhet. Ajri i <x-a>ش</x-a> përhapet nëpër gojë. Tingulli i <x-a>ض</x-a> shkon përgjatë anës së gjuhës."
+  },
+  "27": {
+   "tr": "Praktikimi i texhvidit është detyrë e prerë. Kush nuk e lexon Kur'anin drejt, bën mëkat.",
+   "ex": "Këto fjalë na kanë ardhur në dy mënyra, dhe të dyja çojnë te poeti: „nuk e lexon <b>drejt</b>“, siç është shtypur këtu, dhe „nuk e lexon <b>me texhvid</b>“. E para qorton leximin e gabuar. E dyta, po ta marrim fjalë për fjalë, qorton lënien e texhvidit. Zekerijja el-Ensari dhe Ali el-Kari e shpjegojnë mëkatin si lexim që prish kuptimin ose gramatikën, dhe el-Kari i quan hollësitë e imta të pëlqyeshme. El-Kari tregon se i biri i poetit përfshiu edhe gabimet e fshehura. Mësimi tregon çfarë thonë dijetarët për këtë detyrë."
+  },
+  "28": {
+   "tr": "Sepse me të Allahu e zbriti Kur'anin, dhe kështu na arriti ai prej Tij.",
+   "ex": "Kur'ani nuk u shkrua vetëm. Që në fillim u lexua me kujdes, dhe çdo mësues ia përcolli tjetrit atë mënyrë leximi."
+  },
+  "29": {
+   "tr": "Ai është edhe stolia e leximit, dhe bukuria e shqiptimit dhe e këndimit të tij.",
+   "ex": "Texhvidi i mirë jua zbukuron leximin, si një stoli mbi diçka që është e çmuar tashmë."
+  },
+  "30": {
+   "tr": "Ai është t'u japësh shkronjave të drejtën e tyre, çdo cilësi që kanë, dhe atë që u takon prej saj.",
+   "ex": "„E drejta“ e shkronjës është ajo që e ka gjithmonë, si gjuha e ngritur te <x-a>ص</x-a>. „Ajo që i takon“ është ajo që rrjedh prej saj, si tingulli i trashë."
+  },
+  "31": {
+   "tr": "Dhe ta kthesh secilën në burimin e saj, dhe shoqen e saj ta thuash po njësoj.",
+   "ex": "Burimi është vendi ku del shkronja. Jini të njëtrajtshëm: nëse një <x-a>ق</x-a> e thoni mirë në një fjalë, thojeni po aq mirë edhe në tjetrën."
+  },
+  "32": {
+   "tr": "Të jetë i plotë, pa sforcim, me butësi në të folur, pa e tepruar.",
+   "ex": "Zbatojeni çdo rregull deri në fund, por mos e teproni. Texhvidi i mirë tingëllon i lehtë, jo i ngurtë."
+  },
+  "33": {
+   "tr": "Dhe mes atij që e ka dhe atij që e lë nuk qëndron asgjë, përveç ushtrimit me gojën e vet.",
+   "ex": "Ky është vargu për t'u kujtuar kur ju duket e vështirë. Texhvidi fitohet duke përsëritur pas një mësuesi të mirë, përsëri e përsëri."
+  },
+  "34": {
+   "tr": "Lexoji hollë, pra, shkronjat e ulëta, dhe ruaju që elifin të mos e lexosh trashë.",
+   "ex": "Shkronjat e ulëta janë të gjitha, përveç <x-a>خ ص ض غ ط ق ظ</x-a>. Vargu flet për çdo elif, por libri i vetë poetit, en-Neshr, thotë se elifi ndjek shkronjën para tij. Po kështu mëson edhe mësimi ynë: i trashë pas një shkronje të trashë, i hollë pas një shkronje të hollë."
+  },
+  "35": {
+   "tr": "Lexoje hollë hemzen te <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> dhe <x-a>اللَّه</x-a>. Pastaj lamin te <x-a>لِلَّهِ</x-a> dhe <x-a>لَنَا</x-a>,",
+   "ex": "Këto i shihni te <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> dhe <x-q v=\"2:7\" w=\"2\"/>, pastaj te <x-q v=\"1:2\" w=\"2\"/> dhe <x-q v=\"2:32\" w=\"5\"/>. Mos e lini hemzen të trashet, edhe kur shkronja pas saj është e trashë."
+  },
+  "36": {
+   "tr": "dhe te <x-a>وَلْيَتَلَطَّفْ</x-a>, te <x-a>عَلَى اللَّه</x-a> dhe te <x-a>وَلَا الض</x-a>. Dhe mimin e <x-a>مَخْمَصَة</x-a> dhe të <x-a>مَرَض</x-a>,",
+   "ex": "Këtu çdo shkronjë e hollë ka pranë një të trashë, prandaj është lehtë ta trashësh gabimisht. Vendet janë <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> dhe <x-q v=\"2:10\" w=\"3\"/>. Poeti e shkurton <x-a>ولا الضالين</x-a> vetëm që të hyjë në varg."
+  },
+  "37": {
+   "tr": "dhe ba-në e <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> dhe <x-a>بِذِي</x-a>. Dhe kujdesu të ruash fortësinë dhe zërin që është",
+   "ex": "Fjalët janë te <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> dhe <x-q v=\"4:36\" w=\"9\"/>. Ba-në mbajeni të hollë, por edhe të fortë. Vargu tjetër jep shembuj."
+  },
+  "38": {
+   "tr": "tek ajo dhe te xhimi, si te <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> dhe <x-a>الْفَجْر</x-a>.",
+   "ex": "Vendet janë <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> dhe <x-q v=\"2:187\" w=\"42\"/>. Mbylleni tingullin plotësisht dhe mos lini frymë të dalë. Përndryshe <x-a>ب</x-a> fillon të tingëllojë si <x-a>ف</x-a>, dhe <x-a>ج</x-a> si <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Bëje të qartë shkronjën e kalkales kur nuk ka zanore. Dhe nëse ndalesh te ajo, le të jetë edhe më e qartë.",
+   "ex": "Kalkaleja është një kërcim i lehtë te <x-a>ق ط ب ج د</x-a>. Në mes të leximit është e lehtë, dhe më e fortë kur ndaleni."
+  },
+  "40": {
+   "tr": "Dhe bëje të qartë <x-a>ح</x-a>-në e <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> dhe <x-a>الْحَقّ</x-a>, dhe <x-a>س</x-a>-në e <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> dhe <x-a>يَسْقُو</x-a>.",
+   "ex": "Mbajini <x-a>ح</x-a> dhe <x-a>س</x-a> të holla, edhe pse pranë ka një shkronjë të trashë. Nëse <x-a>س</x-a> trashet, bëhet <x-a>ص</x-a>. Vendet janë <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> dhe <x-q v=\"28:23\" w=\"10\"/>. Poeti i shkurton dy fjalët e fundit që të hyjnë në varg."
+  },
+  "41": {
+   "tr": "Lexoje hollë ra-në kur ka kesre. Po kështu edhe pas kesres, kur ra-ja nuk ka zanore,",
+   "ex": "Kesreja është një <i>i</i> e shkurtër. Shembuj janë <x-q v=\"2:22\" w=\"16\"/>, ku ra-ja ka kesre, dhe <x-q v=\"2:49\" w=\"5\"/>, ku vjen pas saj. Vargu tjetër jep kufijtë."
+  },
+  "42": {
+   "tr": "nëse pas saj nuk vjen një shkronjë e ngritur, dhe nëse kesreja është e saj nga origjina.",
+   "ex": "Një shkronjë e ngritur pas saj në të njëjtën fjalë e mban ra-në të trashë: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> dhe <x-q v=\"89:14\" w=\"3\"/>. Kesreja nuk është nga origjina kur është aty vetëm për t'ju ndihmuar të filloni ose të lidhni, si te <x-q v=\"89:28\" w=\"1\"/>. Edhe atëherë ra-ja është e trashë."
+  },
+  "43": {
+   "tr": "Për fjalën <x-a>فِرْق</x-a> ka mospajtim, sepse aty gjendet një kesre. Dhe fshihe dridhjen e ra-së kur ka teshdid.",
+   "ex": "Fjala është në suren esh-Shuara <x-q v=\"26:63\" w=\"11\"/>. Pas ra-së vjen një shkronjë e ngritur, por ajo ka kesre, dhe kjo e dobëson. Prandaj ra-ja mund të jetë e trashë ose e hollë. Mësimi ynë thotë se e holla është më e njohur. Te ra-ja e dyfishuar gjuha le të prekë vetëm një herë."
+  },
+  "44": {
+   "tr": "Lexoje trashë lamin në emrin e Allahut, pas fet'hasë ose dammes, si te <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "Dammeja është një <i>u</i> e shkurtër, si në fund të fjalës së parë te <x-q v=\"19:30\" w=\"3-4\"/>. Pas kesres lami i Emrit është i hollë."
+  },
+  "45": {
+   "tr": "Lexoji trashë shkronjat e ngritura, dhe të mbuluarave jepu edhe më shumë fortësi, si te <x-a>قَالَ</x-a> dhe <x-a>الْعَصَا</x-a>.",
+   "ex": "Shkronja <x-a>ق</x-a> te <x-a>قال</x-a> është e ngritur, prandaj është e trashë. Shkronja <x-a>ص</x-a> te <x-a>العصا</x-a> është e ngritur dhe e mbuluar, prandaj është edhe më e trashë. Shkronjat e mbuluara janë <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Bëje të qartë mbulimin te <x-a>أَحَطتُ</x-a> dhe <x-a>بَسَطتَ</x-a>. Dhe për <x-a>نَخْلُقكُّم</x-a> ka mospajtim.",
+   "ex": "Te <x-q v=\"27:22\" w=\"5\"/> dhe <x-q v=\"5:28\" w=\"2\"/> shkronja <x-a>ط</x-a> shkrihet në <x-a>ت</x-a>, por e ruan trashësinë. Te <x-q v=\"77:20\" w=\"2\"/> shkronja <x-a>ق</x-a> hyn në <x-a>ك</x-a>. Disa lexues lënë një gjurmë të trashësisë së saj. Shkrirja e plotë është ajo që parapëlqeu poeti dhe ajo që bëjnë shumica."
+  },
+  "47": {
+   "tr": "Kujdesu për sukunin te <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> dhe <x-a>الْمَغْضُوب</x-a>, bashkë me <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Sukun do të thotë se shkronja nuk ka zanore. Mos lini të futet një zanore e vogël pas <x-a>ل</x-a>, <x-a>ن</x-a>, <x-a>غ</x-a> ose pas <x-a>ل</x-a> të dytë. Vendet janë <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> dhe <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Mbaje të pastër tingullin e hapur te <x-a>مَحْذُورًا</x-a> dhe <x-a>عَسَى</x-a>, nga frika se ngatërrohen me <x-a>مَحْظُورًا</x-a> dhe <x-a>عَصَى</x-a>.",
+   "ex": "Një shkronjë e trashë e ndryshon fjalën. <x-q v=\"17:57\" w=\"18\"/> është diçka për t'u pasur frikë, dhe <x-q v=\"17:20\" w=\"12\"/> është diçka e ndaluar për dikë. <x-q v=\"17:79\" w=\"7\"/> do të thotë „ndoshta“, dhe <x-q v=\"20:121\" w=\"12\"/> do të thotë „dhe ai nuk iu bind“."
+  },
+  "49": {
+   "tr": "Ruaje fortësinë e kafit të hollë dhe të ta-së së hollë, si te <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> dhe <x-a>فِتْنَة</x-a>.",
+   "ex": "Mbylleni tingullin për çdo <x-a>ك</x-a> dhe për çdo <x-a>ت</x-a>. Kur e njëjta shkronjë vjen dy herë, thojini të dyja qartë, si te <x-q v=\"35:14\" w=\"14\"/> dhe <x-q v=\"16:28\" w=\"2\"/>. Fjala e tretë është te <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Kur dy shkronja janë të njëjta ose të një lloji, dhe e para nuk ka zanore, shkrije, si te <x-a>قُل رَّبِّ</x-a> dhe <x-a>بَل لَّا</x-a>. Por mbaj ndarë",
+   "ex": "Thoni një shkronjë të dyfishuar te <x-q v=\"20:114\" w=\"14-15\"/> dhe <x-q v=\"23:56\" w=\"5-6\"/>. Vargu i numëron <x-a>ل</x-a> dhe <x-a>ر</x-a> si një lloj. Shumë dijetarë, dhe mësimi ynë, i quajnë shkronja të afërta. Shkrirja është e njëjtë."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, me <x-a>قَالُوا وَهُمْ</x-a> dhe <x-a>قُلْ نَعَمْ</x-a>, dhe <x-a>سَبِّحْهُ</x-a>, dhe <x-a>لَا تُزِغْ قُلُوبَ</x-a>, dhe <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Këtu mos shkrini. Te <x-q v=\"32:5\" w=\"10-11\"/> dhe <x-q v=\"26:96\" w=\"1-2\"/> shkronja e parë është zanore e gjatë. Te <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> dhe <x-q v=\"37:142\" w=\"1\"/> dy shkronjat janë afër njëra-tjetrës, por secila thuhet qartë."
+  },
+  "52": {
+   "tr": "Dalloje dadin nga dha-ja, me shtrirjen dhe me vendin e tij. Të gjitha fjalët me dha vijnë tani:",
+   "ex": "<x-a>ض</x-a> është nga ana e gjuhës dhe <x-a>ظ</x-a> nga maja. Të dyja janë të trasha, prandaj njerëzit i ngatërrojnë. Fjalët me dha janë më të pakta, prandaj poeti i rendit familjet e tyre në vargjet që vijnë. Nëse një fjalë nuk është nga lista, ka <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "te fjalët për udhëtimin, hijen, mesditën, madhështinë dhe ruajtjen; zgjuar, shtyrja e afatit, kocka, shpina dhe shqiptimi;",
+   "ex": "Fjalë të Kur'anit nga këto familje: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> dhe <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "e jashtmja, zjarri flakërues, flaka, mbajtja e zemërimit dhe padrejtësia; ji i ashpër, errësira, thoi, prit dhe etja;",
+   "ex": "Nga këto familje: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> dhe <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "dha fitoren, mendimi në çdo trajtë, dhe këshilla, por jo <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> është njësoj në en-Nahl dhe ez-Zuhruf;",
+   "ex": "Nga këto familje: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> dhe <x-q v=\"4:63\" w=\"10\"/>. Fjala në el-Hixhr <x-q v=\"15:91\" w=\"4\"/> i ngjan „këshillës“, por ka <x-a>ض</x-a> dhe do të thotë „pjesë-pjesë“. <x-a>ظل</x-a> këtu do të thotë „u bë“: en-Nahl <x-q v=\"16:58\" w=\"5\"/> dhe ez-Zuhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "dhe <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, dhe në er-Rum <x-a>ظَلُّوا</x-a>, si në el-Hixhr; <x-a>ظَلَّتْ</x-a> në esh-Shuara, dhe <x-a>نَظَلُّ</x-a>;",
+   "ex": "Këto janë trajta të tjera të së njëjtës folje, „bëhem“ ose „vazhdoj të bëj“. Janë në Ta-Ha <x-q v=\"20:97\" w=\"20\"/>, el-Vakia <x-q v=\"56:65\" w=\"5\"/>, er-Rum <x-q v=\"30:51\" w=\"6\"/>, el-Hixhr <x-q v=\"15:14\" w=\"7\"/>, dhe dy herë në esh-Shuara, <x-q v=\"26:4\" w=\"8\"/> dhe <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, dhe <x-a>مَحْظُورًا</x-a> me <x-a>الْمُحْتَظِر</x-a>, dhe <x-a>كُنتَ فَظًّا</x-a>, dhe çdo fjalë për shikimin,",
+   "ex": "Vendet janë esh-Shura <x-q v=\"42:33\" w=\"5\"/>, el-Isra <x-q v=\"17:20\" w=\"12\"/>, el-Kamer <x-q v=\"54:31\" w=\"8\"/> dhe Ali Imran <x-q v=\"3:159\" w=\"8-9\"/>. Fjala në esh-Shura është vendi i nëntë dhe i fundit i foljes që nisi te vargu 55. Një shembull për shikimin është <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "përveç te „Mjerë“, te „A“, dhe te <x-a>نَاضِرَة</x-a> e parë. Dhe zemërimi, por jo fjalët në er-Ra'd dhe Hud, që janë fjalë të tjera.",
+   "ex": "Tri fjalë për një fytyrë të ndritur e të gëzuar kanë <x-a>ض</x-a>: në el-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, el-Insan <x-q v=\"76:11\" w=\"7\"/> dhe el-Kijame <x-q v=\"75:22\" w=\"3\"/>. Zemërimi ka <x-a>ظ</x-a>, si te <x-q v=\"3:119\" w=\"19\"/>. Fjalët në er-Ra'd <x-q v=\"13:8\" w=\"8\"/> dhe Hud <x-q v=\"11:44\" w=\"7\"/> kanë <x-a>ض</x-a>, sepse flasin për ujin ose mitrat që pakësohen."
+  },
+  "59": {
+   "tr": "Dhe pjesa që i takon dikujt, por jo nxitja për të ushqyer të varfrin. Dhe për <x-a>ظَنِين</x-a> ka një mospajtim të njohur.",
+   "ex": "„Pjesa“ ka <x-a>ظ</x-a>, si te <x-q v=\"3:176\" w=\"17\"/>. „Nxitja“ ka <x-a>ض</x-a>, në el-Hakka <x-q v=\"69:34\" w=\"2\"/>, el-Fexhr <x-q v=\"89:18\" w=\"2\"/> dhe el-Maun <x-q v=\"107:3\" w=\"2\"/>. Në et-Tekvir Hafsi dhe shumica e imamëve të leximit lexojnë <x-q v=\"81:24\" w=\"5\"/> me <x-a>ض</x-a>: Pejgamberi ﷺ nuk e mban për vete atë që i shpallet. Nga shtatë imamët më të njohur të leximit, Ibn Kethiri, Ebu Amri dhe el-Kisai e lexojnë me <x-a>ظ</x-a>: Pejgamberi nuk është i dyshuar për shpalljen."
+  },
+  "60": {
+   "tr": "Dhe nëse këto dyja takohen, secila duhet thënë qartë: <x-a>أَنقَضَ ظَهْرَكَ</x-a> dhe <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "„Këto dyja“ janë <x-a>ض</x-a> dhe <x-a>ظ</x-a>. Te <x-q v=\"94:3\" w=\"2-3\"/> dhe <x-q v=\"25:27\" w=\"2-3\"/> thojeni <x-a>ض</x-a> nga ana e gjuhës, pastaj <x-a>ظ</x-a> nga maja e saj. Mos i shkrini."
+  },
+  "61": {
+   "tr": "Edhe te <x-a>اضْطُرَّ</x-a>, me <x-a>وَعَظْتَ</x-a> dhe <x-a>أَفَضْتُمْ</x-a>. Dhe mbaje të pastër <x-a>هـ</x-a> te <x-a>جِبَاهُهُمْ</x-a> dhe <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Mbajini të qarta <x-a>ض</x-a> dhe <x-a>ظ</x-a> para <x-a>ط</x-a> dhe <x-a>ت</x-a>, dhe mos i shkrini: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> dhe <x-q v=\"2:198\" w=\"10\"/>. Shkronja <x-a>هـ</x-a> është një tingull i dobët që humbet lehtë, prandaj thojeni qartë te <x-q v=\"9:35\" w=\"9\"/> dhe <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Nxirre qartë gunnen e nunit dhe të mimit kur kanë teshdid. Dhe fshihe",
+   "ex": "Teshdidi do të thotë se shkronja është e dyfishuar. Mbajeni gunnen rreth dy kohë, si te <x-q v=\"103:2\" w=\"1\"/> dhe <x-q v=\"78:1\" w=\"1\"/>. Rregulli i dytë mbaron në vargun tjetër."
+  },
+  "63": {
+   "tr": "mimin, nëse nuk ka zanore, me gunne, para shkronjës ba. Kjo është zgjedhja e njohësve të leximit.",
+   "ex": "Kjo është ihfa shefevi, fshehja te buzët. Mbyllini lehtë dhe mbajeni gunnen rreth dy kohë, si te <x-q v=\"105:4\" w=\"1-2\"/>. Disa mësues e thonin mimin qartë këtu. Poeti parapëlqeu fshehjen."
+  },
+  "64": {
+   "tr": "Thuaje qartë para shkronjave të tjera. Dhe para <x-a>و</x-a> dhe <x-a>ف</x-a> ki kujdes që të mos fshihet.",
+   "ex": "Mimi del nga buzët, si <x-a>و</x-a>, dhe afër <x-a>ف</x-a>, prandaj gëlltitet lehtë. Thojeni qartë te <x-q v=\"1:7\" w=\"7-8\"/> dhe <x-q v=\"2:39\" w=\"8-9\"/>. Para një mimi tjetër shkrihet, siç mësoi vargu 50."
+  },
+  "65": {
+   "tr": "Rregulli i tenvinit dhe i nunit gjendet: idhhar, idgam, kthim ose ihfa.",
+   "ex": "Tenvini është tingulli shtesë <i>n</i> në fund të fjalës, që shkruhet me dy shenja të vogla zanoresh. Ai ka katër rregulla të përbashkëta me nunin pa zanore: thojeni qartë, shkrijeni, ktheni në një shkronjë tjetër, ose fshiheni."
+  },
+  "66": {
+   "tr": "Para shkronjave të fytit thuaje qartë. Dhe shkrije në lam dhe në ra, gjithmonë pa gunne.",
+   "ex": "Shkronjat e fytit janë <x-a>ء هـ ع ح غ خ</x-a>, si te <x-q v=\"2:62\" w=\"8-9\"/>. Para <x-a>ل</x-a> ose <x-a>ر</x-a> nuni zhduket dhe nuk lë gunne, si te <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "Dhe shkrije me gunne te shkronjat e <x-a>يُومِنُ</x-a>, përveç kur janë në një fjalë, si te <x-a>دُنْيَا</x-a> dhe <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Me <x-a>ي و م ن</x-a> shkrijeni dhe mbajeni gunnen rreth dy kohë, si te <x-q v=\"2:8\" w=\"3-4\"/>. Brenda një fjale thojeni nunin qartë, si te <x-q v=\"79:38\" w=\"3\"/>. Fjala <x-a>عنونوا</x-a> nuk është në Kur'an. Është vetëm një shembull i nunit para <x-a>و</x-a>. Shembulli i vetë Kur'anit është <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Ai kthehet para shkronjës ba, me gunne. Dhe po kështu ihfaja zbatohet te shkronjat që mbeten.",
+   "ex": "Para <x-a>ب</x-a> nuni bëhet një mim i butë me gunne. Ky është iklabi, si te <x-q v=\"2:27\" w=\"5-6\"/>. Para pesëmbëdhjetë shkronjave të tjera fshiheni: largojeni gjuhën dhe mbajeni gunnen, si te <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Meddi vjen i domosdoshëm, i detyrueshëm dhe i lejuar. Te ky i fundit janë të vërtetuara edhe gjatësia, edhe shkurtësia.",
+   "ex": "Në arabisht janë lazim, vaxhib dhe xhaiz. Zanorja e gjatë e natyrshme ka dy kohë. Këto tri mund të jenë më të gjata, për shkaqe që i japin vargjet që vijnë."
+  },
+  "70": {
+   "tr": "Është i domosdoshëm kur pas shkronjës së meddit vjen një shkronjë pa zanore në të dyja gjendjet. Zgjatet në gjatësinë e plotë.",
+   "ex": "„Të dyja gjendjet“ do të thotë si kur vazhdoni, ashtu edhe kur ndaleni. Shkronja pas zanores së gjatë nuk ka kurrë zanore të vetën, si te <x-q v=\"80:33\" w=\"3\"/>. Mbajeni gjashtë kohë."
+  },
+  "71": {
+   "tr": "Është i detyrueshëm kur vjen para një hemzeje, i ngjitur me të, me të dyja në një fjalë.",
+   "ex": "Ky është meddi muttasil, si te <x-q v=\"2:19\" w=\"4\"/>. Vargu nuk jep numër. Mësimi ynë për Hafsin mëson katër ose pesë kohë."
+  },
+  "72": {
+   "tr": "Është i lejuar kur vjen i ndarë, ose kur sukuni është aty vetëm sepse ndalesh, në çdo rast.",
+   "ex": "Kur hemzeja fillon fjalën tjetër, ky është meddi munfasil, si te <x-q v=\"108:1\" w=\"1-2\"/>. Te Hafsi mësimi ynë mëson katër ose pesë kohë. Kur ndaleni, si te <x-q v=\"1:5\" w=\"4\" stop/>, zanoren e gjatë mund ta mbani dy, katër ose gjashtë."
+  },
+  "73": {
+   "tr": "Dhe pasi t'i kesh bërë mirë shkronjat, duhet patjetër të njohësh vendet e ndaljes",
+   "ex": "Të lexosh mirë është më shumë se shkronjat. Nëse ndaleni në vend të gabuar, dëgjuesi mund të kuptojë diçka tjetër."
+  },
+  "74": {
+   "tr": "dhe të fillimit. Ato ndahen në tri: tam, kafi dhe hasen.",
+   "ex": "Tam do të thotë e plotë, kafi do të thotë e mjaftueshme dhe hasen do të thotë e mirë. Këto janë tri ndaljet e mira. Vargu 77 shton të katërtën, të shëmtuarën."
+  },
+  "75": {
+   "tr": "Ato janë për fjalë me kuptim të plotë. Nëse nuk ka lidhje me ato që vijnë, ose nëse lidhja është vetëm në kuptim, fillo me ato që vijnë.",
+   "ex": "Ky varg ju jep dy ndalje. Nëse nuk ka asnjë lidhje, është ndalje e plotë. Nëse vazhdon vetëm tema, është ndalje e mjaftueshme. Në të dyja rastet ndaluni, merrni frymë dhe vazhdoni nga fjala tjetër."
+  },
+  "76": {
+   "tr": "Këto janë tam dhe pastaj kafi. Por nëse lidhja është në ndërtimin e fjalisë, mos fillo aty, përveç në fund të ajeteve, ku lejohet. Kjo është hasen.",
+   "ex": "Pas <x-q v=\"1:2\" w=\"1-2\"/> mund të ndaleni, sepse ka kuptim. Por fjalët që vijnë lidhen me të nga gramatika, prandaj kthehuni pak dhe lidhini. Në fund të ajetit mund të vazhdoni thjesht me ajetin tjetër."
+  },
+  "77": {
+   "tr": "Ndalja aty ku kuptimi nuk është i plotë është e shëmtuar. Aty mund të ndalesh kur je i detyruar, dhe pastaj fillon përsëri nga më para.",
+   "ex": "Një shembull është të ndalesh vetëm te <x-q v=\"1:2\" w=\"1\"/>: „Lavdërimi“ ende nuk na thotë asgjë. Nëse ju mbaron fryma, ndaluni, pastaj kthehuni dhe lidhini fjalët."
+  },
+  "78": {
+   "tr": "Në Kur'an nuk ka ndalje që është e detyrueshme, dhe as ndalje që është e ndaluar, përveç asaj që ka një shkak.",
+   "ex": "Zekerijja el-Ensari dhe Ali el-Kari e shpjegojnë kështu. Të mos ndalesh diku nuk është mëkat në vetvete. Ndalja është e ndaluar nëse dikush e zgjedh me qëllim për të dhënë një kuptim të gabuar, si për shembull të ndalet pas „Nuk ka zot“."
+  },
+  "79": {
+   "tr": "Njihi fjalët që shkruhen ndarë dhe bashkë, dhe ta-në, ashtu siç kanë ardhur në mus'hafin prijës.",
+   "ex": "Kjo ju ndihmon kur ju mbaron fryma. Nëse dy fjalëza janë shkruar ndarë, mund të ndaleni te e para. Nëse janë shkruar si një, ndaluni vetëm në fund. Zekerijja el-Ensari thotë se mus'hafi prijës është kopja e vetë Uthmanit. Ali el-Kari thotë se janë të gjitha kopjet që ai dërgoi."
+  },
+  "80": {
+   "tr": "Ndaje, pra, në dhjetë fjalë <x-a>أَن لَّا</x-a>: me <x-a>مَلْجَأ</x-a>, dhe me <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "„Që nuk“ shkruhet si dy fjalë në dhjetë vende. Në vende të tjera zakonisht është një fjalë, <x-a>ألا</x-a>. Dy vendet e para janë et-Tevbe <x-q v=\"9:118\" w=\"16-18\"/> dhe Hud <x-q v=\"11:14\" w=\"9-13\"/>. Për një vend në el-Enbija <x-q v=\"21:87\" w=\"14-16\"/> ka mospajtim. Mus'hafi ynë e shkruan ndarë."
+  },
+  "81": {
+   "tr": "dhe me <x-a>تَعْبُدُوا</x-a> në Ja-Sin dhe të dytën në Hud; me <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> dhe <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "Kështu bëhen edhe gjashtë: Ja-Sin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, el-Mumtehine <x-q v=\"60:12\" w=\"8-10\"/>, el-Haxh <x-q v=\"22:26\" w=\"6-8\"/>, el-Kalem <x-q v=\"68:24\" w=\"1-3\"/> dhe ed-Duhan <x-q v=\"44:19\" w=\"1-4\"/>. E para në Hud është e bashkuar: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "dhe me <x-a>أَن لَّا يَقُولُوا</x-a> dhe <x-a>لَا أَقُولَ</x-a>. Ndaje <x-a>إِن مَّا</x-a> në er-Ra'd. Atë me fet'ha bashkoje. Dhe <x-a>عَن مَّا</x-a>",
+   "ex": "Dy të fundit nga të dhjetat janë të dyja në el-A'raf: <x-q v=\"7:169\" w=\"24-26\"/> dhe <x-q v=\"7:105\" w=\"3-5\"/>. „Nëse“ shkruhet ndarë në er-Ra'd <x-q v=\"13:40\" w=\"1-2\"/>. Ajo me fet'ha është <x-a>أما</x-a>, gjithmonë një fjalë, si te <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "me <x-a>نُهُوا</x-a>, ndaje. Ndaje <x-a>مِن مَّا</x-a> në er-Rum dhe en-Nisa. Për atë në el-Munafikun ka mospajtim. Ndaje <x-a>أَم مَّنْ</x-a> me <x-a>أَسَّسَ</x-a>,",
+   "ex": "Vendet janë el-A'raf <x-q v=\"7:166\" w=\"3-5\"/>, er-Rum <x-q v=\"30:28\" w=\"8-10\"/>, en-Nisa <x-q v=\"4:25\" w=\"10-12\"/> dhe et-Tevbe <x-q v=\"9:109\" w=\"10-12\"/>. Në el-Munafikun kopjet e vjetra ndryshonin. Mus'hafi ynë e shkruan ndarë: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "në Fussilet, në en-Nisa dhe në suren e flijimit. Ndaje <x-a>حَيْثُ مَا</x-a>, dhe <x-a>أَن لَّمْ</x-a> me fet'ha. Dhe me kesre, <x-a>إِنَّ مَا</x-a>",
+   "ex": "Tri vendet e <x-a>أم من</x-a> janë Fussilet <x-q v=\"41:40\" w=\"14-15\"/>, en-Nisa <x-q v=\"4:109\" w=\"14-15\"/> dhe es-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> është dy herë në el-Bekare: <x-q v=\"2:144\" w=\"15-16\"/> dhe <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> është në el-En'am <x-q v=\"6:131\" w=\"2-3\"/> dhe el-Beled <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "në el-En'am. Me fet'ha ndaje para <x-a>يَدْعُونَ</x-a>, të dyja herët. Për ato në el-Enfal dhe en-Nahl ka mospajtim.",
+   "ex": "Ajo me kesre është në el-En'am <x-q v=\"6:134\" w=\"1-2\"/>. Dy me fet'ha janë në el-Haxh <x-q v=\"22:62\" w=\"6-8\"/> dhe Lukman <x-q v=\"31:30\" w=\"6-8\"/>. Ato me mospajtim janë në el-Enfal <x-q v=\"8:41\" w=\"2\"/> dhe en-Nahl <x-q v=\"16:95\" w=\"7\"/>. Mus'hafi ynë i bashkon të dyja."
+  },
+  "86": {
+   "tr": "Ndaje <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Nuk pajtohen për atë me <x-a>رُدُّوا</x-a>, dhe as për <x-a>قُلْ بِئْسَمَا</x-a>. Dhe bashkimi është mënyra te",
+   "ex": "E para është në Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. E dyta është në en-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, e shkruar ndarë në mus'hafin tonë. E treta është në el-Bekare <x-q v=\"2:93\" w=\"20-22\"/>, e bashkuar në mus'hafin tonë. Fjalia mbaron në vargun tjetër."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> dhe <x-a>اشْتَرَوْا</x-a>. Ndaje <x-a>فِي مَا</x-a> me <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, dhe me <x-a>يَبْلُوَ</x-a> të dyja herët,",
+   "ex": "<x-a>بئسما</x-a> është një fjalë në el-A'raf <x-q v=\"7:150\" w=\"9-10\"/> dhe el-Bekare <x-q v=\"2:90\" w=\"1-2\"/>. Pastaj vijnë njëmbëdhjetë vende të <x-a>في ما</x-a>. Pesë të parat janë el-En'am <x-q v=\"6:145\" w=\"4-6\"/>, en-Nur <x-q v=\"24:14\" w=\"10-12\"/>, el-Enbija <x-q v=\"21:102\" w=\"5-7\"/>, el-Maide <x-q v=\"5:48\" w=\"37-39\"/> dhe fundi i el-En'am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "të dytën me <x-a>فَعَلْنَ</x-a>, el-Vakia, er-Rum, të dyja në ez-Zumer, dhe esh-Shuara. Dhe të tjerat bashkoji.",
+   "ex": "Këto gjashtë janë el-Bekare <x-q v=\"2:240\" w=\"18-20\"/>, el-Vakia <x-q v=\"56:61\" w=\"6-7\"/>, er-Rum <x-q v=\"30:28\" w=\"14-15\"/>, ez-Zumer <x-q v=\"39:3\" w=\"21-22\"/> dhe <x-q v=\"39:46\" w=\"13-14\"/>, dhe esh-Shuara <x-q v=\"26:146\" w=\"2-3\"/>. I biri i poetit i kupton fjalët e fundit si „bashko çdo vend përveç këtyre njëmbëdhjetëve“. El-Kari thotë se vetëm për atë në esh-Shuara ka pajtim. Te dhjetë të tjerat kopjet ndryshojnë, dhe parapëlqehet shkrimi ndarë."
+  },
+  "89": {
+   "tr": "Bashkoje <x-a>فَأَيْنَمَا</x-a>, si atë në en-Nahl. Është përcjellë mospajtim në esh-Shuara, el-Ahzab dhe en-Nisa.",
+   "ex": "„Kudo që“ është një fjalë në el-Bekare <x-q v=\"2:115\" w=\"4\"/> dhe en-Nahl <x-q v=\"16:76\" w=\"15\"/>. Në tri vendet me mospajtim mus'hafi ynë e shkruan ndarë në esh-Shuara <x-q v=\"26:92\" w=\"3-4\"/>, dhe e bashkon në el-Ahzab <x-q v=\"33:61\" w=\"2\"/> dhe en-Nisa <x-q v=\"4:78\" w=\"1\"/>. Kudo tjetër shkruhet ndarë."
+  },
+  "90": {
+   "tr": "Bashkoje <x-a>فَإِلَّمْ</x-a> në Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> dhe <x-a>نَجْمَعَ</x-a>, dhe <x-a>كَيْلَا</x-a> me <x-a>تَحْزَنُوا</x-a>, dhe me <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Vendet janë Hud <x-q v=\"11:14\" w=\"1\"/>, el-Kehf <x-q v=\"18:48\" w=\"13-14\"/>, el-Kijame <x-q v=\"75:3\" w=\"3-4\"/>, Ali Imran <x-q v=\"3:153\" w=\"14-15\"/> dhe el-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Secila është shkruar si një fjalë, prandaj mos u ndalni në mes të saj."
+  },
+  "91": {
+   "tr": "dhe në el-Haxh, dhe me <x-a>عَلَيْكَ حَرَج</x-a>. Dhe ata i ndajnë <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> dhe <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Dy të fundit të bashkuara janë el-Haxh <x-q v=\"22:5\" w=\"50\"/> dhe el-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Të shkruara ndarë janë en-Nur <x-q v=\"24:43\" w=\"31-33\"/>, en-Nexhm <x-q v=\"53:29\" w=\"2-4\"/>, Gafir <x-q v=\"40:16\" w=\"1-2\"/> dhe edh-Dharijat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Ndaje <x-a>مَالِ</x-a> me <x-a>هَٰذَا</x-a>, me <x-a>الَّذِينَ</x-a> dhe me <x-a>هَٰؤُلَاءِ</x-a>. Bashkoje <x-a>تَحِينَ</x-a> në mus'hafin prijës, por kjo është quajtur gabim.",
+   "ex": "E para shkruhet ndarë në el-Kehf <x-q v=\"18:49\" w=\"10-11\"/>, el-Furkan <x-q v=\"25:7\" w=\"2-3\"/>, el-Mearixh <x-q v=\"70:36\" w=\"1-2\"/> dhe en-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. E dyta është në suren Sad. Ebu Ubejdi tha se në atë mus'haf e pa <x-a>ت</x-a> të bashkuar me <x-a>حين</x-a>. Poeti thotë në librin e tij en-Neshr se edhe ai e pa ashtu. Shumica e dijetarëve nuk e pranuan këtë bashkim, dhe mus'hafi ynë ka <x-q v=\"38:3\" w=\"8-9\"/>. Disa kopje të poemës këtu kanë „u tha: jo“."
+  },
+  "93": {
+   "tr": "Bashkoji <x-a>وَزَنُوهُمْ</x-a> dhe <x-a>كَالُوهُمْ</x-a>. Po kështu, mos e ndaj fjalën nga <x-a>ال</x-a>, <x-a>يَا</x-a> ose <x-a>هَا</x-a>.",
+   "ex": "Në el-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> nuk ka elif pas <x-a>و</x-a>, prandaj „atyre“ është pjesë e fjalës dhe nuk mund të ndaleni para saj. Nyja „el-“, <i>jaa</i> (o) dhe <i>haa</i> që tërheq vëmendjen i takojnë gjithashtu fjalës tjetër, si te <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> dhe <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> në ez-Zuhruf e shkroi me ta të hapur, dhe në el-A'raf, er-Rum, Hud, Merjem dhe el-Bekare.",
+   "ex": "„Mëshira“ zakonisht shkruhet me <x-a>ة</x-a>, dhe te ajo ndaleni me <i>h</i>. Në shtatë vende ka <x-a>ت</x-a> të hapur, dhe Hafsi ndalet me <i>t</i>: ez-Zuhruf <x-q v=\"43:32\" w=\"3\"/> dhe <x-q v=\"43:32\" w=\"21\"/>, el-A'raf <x-q v=\"7:56\" w=\"11\"/>, er-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Merjem <x-q v=\"19:2\" w=\"2\"/> dhe el-Bekare <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> është edhe aty, dhe tri herë në en-Nahl, dy herë në Ibrahim, të gjitha të fundit, dhe e dyta në el-Maide, me <x-a>هَمَّ</x-a>;",
+   "ex": "„Mirësia“ ka <x-a>ت</x-a> të hapur në njëmbëdhjetë vende. „Aty“ është el-Bekare <x-q v=\"2:231\" w=\"27\"/>. Në en-Nahl janë <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> dhe <x-q v=\"16:114\" w=\"8\"/>. Në Ibrahim janë <x-q v=\"14:28\" w=\"6\"/> dhe <x-q v=\"14:34\" w=\"8\"/>. Në el-Maide është <x-q v=\"5:11\" w=\"5\"/>, ajeti për njerëzit që „synuan“ të sulmonin."
+  },
+  "96": {
+   "tr": "pastaj Lukman dhe Fatir, si et-Tur, dhe Ali Imran. <x-a>لَعْنَت</x-a> është aty dhe në en-Nur.",
+   "ex": "Katër të fundit nga njëmbëdhjetë janë Lukman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, et-Tur <x-q v=\"52:29\" w=\"4\"/> dhe Ali Imran <x-q v=\"3:103\" w=\"8\"/>. „Mallkimi“ ka <x-a>ت</x-a> të hapur në Ali Imran <x-q v=\"3:61\" w=\"22\"/> dhe en-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "Dhe <x-a>امْرَأَت</x-a> është në Jusuf, Ali Imran, el-Kasas dhe et-Tahrim. <x-a>مَعْصِيَت</x-a> është vetëm në suren që fillon me „Allahu e dëgjoi“.",
+   "ex": "„Gruaja“ (bashkëshortja) ka <x-a>ت</x-a> të hapur kur përmendet bashkë me burrin e saj: Jusuf <x-q v=\"12:30\" w=\"5\"/> dhe <x-q v=\"12:51\" w=\"18\"/>, Ali Imran <x-q v=\"3:35\" w=\"3\"/>, el-Kasas <x-q v=\"28:9\" w=\"2\"/>, dhe et-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> dhe <x-q v=\"66:11\" w=\"6\"/>. „Mosbindja“ është dy herë në el-Muxhadele: <x-q v=\"58:8\" w=\"16\"/> dhe <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> është në ed-Duhan. <x-a>سُنَّت</x-a> është në Fatir, të gjitha, në el-Enfal, dhe një tjetër në Gafir.",
+   "ex": "„Pema“ është në ed-Duhan <x-q v=\"44:43\" w=\"2\"/>. „Rruga e zakonshme“ ka <x-a>ت</x-a> të hapur në pesë vende: tri në një ajet të Fatirit, <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> dhe <x-q v=\"35:43\" w=\"24\"/>, pastaj el-Enfal <x-q v=\"8:38\" w=\"15\"/> dhe Gafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> në el-Vakia, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a>, dhe <x-a>كَلِمَت</x-a>",
+   "ex": "Secila nga këto ka <x-a>ت</x-a> të hapur në një vend: el-Kasas <x-q v=\"28:9\" w=\"4\"/>, el-Vakia <x-q v=\"56:89\" w=\"3\"/>, er-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> dhe et-Tahrim <x-q v=\"66:12\" w=\"2\"/>. Vendi i fjalës së fundit vjen në vargun tjetër."
+  },
+  "100": {
+   "tr": "në mes të el-A'raf. Dhe çdo fjalë për të cilën ndryshojnë, në shumës apo në njëjës, njihet me ta të hapur.",
+   "ex": "Vendi në el-A'raf është <x-q v=\"7:137\" w=\"13\"/>. Pjesa e dytë jep një rregull të përgjithshëm. Nëse disa imamë të leximit e lexojnë një fjalë në njëjës dhe të tjerë në shumës, ajo shkruhet me <x-a>ت</x-a> të hapur, si te <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> dhe <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Fillo me damme një folje që ka elif lidhës, nëse shkronja e tretë e foljes ka damme.",
+   "ex": "Elifi lidhës (hemzetul-vasl, <x-a>ٱ</x-a>) thuhet vetëm kur filloni me atë fjalë. Dammeja është një <i>u</i> e shkurtër. Te <x-q v=\"2:58\" w=\"3\"/> shkronja e tretë e ka, prandaj filloni me <i>u</i>. Mësimi rendit pesë folje ku megjithatë filloni me <i>i</i>."
+  },
+  "102": {
+   "tr": "Jepi kesre kur ajo shkronjë ka kesre ose fet'ha. Edhe tek emrat, përveç lamit të „el-“, ka kesre, dhe te",
+   "ex": "Nëse shkronja e tretë ka kesre ose fet'ha, filloni me <i>i</i>, si te <x-q v=\"2:60\" w=\"6\"/> dhe <x-q v=\"20:24\" w=\"1\"/>. Nyja „el-“ fillon me fet'ha, si te <x-q v=\"1:2\" w=\"1\"/>. El-Kari e lexon fjalën e fundit të këtij vargu „i plotë“, jo „dhe te“."
+  },
+  "103": {
+   "tr": "biri, me bijën, burri, dhe dy, dhe gruaja, dhe emri, me dy-shin femëror.",
+   "ex": "Edhe këta shtatë emra fillojnë me <i>i</i>. Në Kur'an duken kështu: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> dhe <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Ruaju të mos ndalesh me zanoren e plotë. Por nëse bën revm, atëherë me një pjesë të zanores,",
+   "ex": "Ndaleni mbi një shkronjë pa zanore. Revmi është një mënyrë shtesë: thoni një pjesë të vogël të zanores, aq ulët sa mund ta dëgjojë vetëm dikush pranë jush."
+  },
+  "105": {
+   "tr": "por jo te fet'haja ose te nasbi. Dhe bëj ishmam, një shenjë për tingullin <i>u</i>, te ref'i dhe te dammeja.",
+   "ex": "Revmi është për <i>u</i> dhe <i>i</i>, jo për <i>a</i>. Ishmami është vetëm për <i>u</i>: ndaluni pa zanore, pastaj rrumbullakosni buzët pa zë. Shihet, nuk dëgjohet. Nasb dhe ref' janë emrat e një <i>a</i>-je dhe të një <i>u</i>-je që vijnë nga gramatika."
+  },
+  "106": {
+   "tr": "Poema ime, el-Mukaddime, arriti tani në fund. Është dhuratë nga unë për lexuesin e Kur'anit.",
+   "ex": "Poeti e quan gjithë poemën një dhuratë për ju që lexoni."
+  },
+  "107": {
+   "tr": "Vargjet e saj janë në numër kaf dhe zaj. Kush e zotëron texhvidin, fiton udhëzimin e drejtë.",
+   "ex": "Ky varg nuk është i Ibn el-Xhezeriut. E shtuan dijetarë të mëvonshëm për të numëruar vargjet. Në sistemin e vjetër shkronjat tregojnë numra: <x-a>ق</x-a> është 100 dhe <x-a>ز</x-a> është 7, pra poema ka 107 vargje. Dy vargjet e shtuara nuk janë në këtë numër."
+  },
+  "108": {
+   "tr": "Lavdërimi i Allahut është vula e saj, dhe pas tij bekimi dhe paqja",
+   "ex": "Vula e mbyll një letër. Poeti e mbyll poemën me lavdërim dhe me lutje, ashtu siç filloi."
+  },
+  "109": {
+   "tr": "mbi Pejgamberin e zgjedhur, familjen e tij, shokët e tij dhe ata që ndjekin rrugën e tij.",
+   "ex": "Edhe këtë varg e shtuan dijetarë të mëvonshëm, për të plotësuar lutjen e vargut para tij. Prandaj botimet e shtypura nuk pajtohen për fjalët e tij, dhe disa e lënë jashtë."
+  }
+ }
+}

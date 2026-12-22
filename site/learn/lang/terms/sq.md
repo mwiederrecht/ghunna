@@ -103,3 +103,10 @@ Where Albanian letters mislead:
 - **Ghunna.** [G] gives two for all of them, as these pages do. [Ç] pp. 10-14 gives one and a half elif for idgham and iqlab, one elif for ikhfa, and one and a half vowels for the rules of meem. These pages give about two counts for all.
 - **Finger.** In [Ç] raising and lowering a finger once is one elif, two counts. Elsewhere on this site closing or opening it is one count.
 - **Stop signs.** [Ç] pp. 51-53 explains the signs of al-Sajawandi. These pages explain those of the Madinah mushaf and point to the others.
+
+## Words added for the two poems (23 Dec 2026)
+
+- **meddi bazë dhe i degëzuar** (asli, fer'i), **idgam i vogël dhe i madh** (sagir, kebir), **kelimi, harfi, muthekkal (i rëndë), muhaffef (i lehtë)**, **ndarë dhe bashkë** (maktu', mevsul), **mus'hafi prijës** (al-mushaf al-imam): not looked up in the sources above for this list. The Arabic names are in Albanian spelling, the others are plain Albanian words.
+- **i rëndë, i lehtë** are only for these kinds of madd; **trashë, hollë** stay for letters.
+- **kategoritë e meddit** for vaxhib, xhaiz and lazim, so that they do not read as religious judgements.
+- **varg** for a line of a poem.

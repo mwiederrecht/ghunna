@@ -121,6 +121,9 @@
   "about": "Rreth faqes"
  },
  "pages": {
+  "poems": "Poemat e texhvidit",
+  "tuhfah": "Tuhfetul-Etfal, varg pas vargu",
+  "jazariyyah": "El-Xhezerijje, varg pas vargu",
   "404": "Faqja nuk u gjet",
   "home": "Çfarë është gunneja",
   "how-long": "Sa zgjat gunneja",
@@ -163,6 +166,9 @@
   "privacy": "Privatësia"
  },
  "slugs": {
+  "poems": "poemat-e-texhvidit",
+  "tuhfah": "tuhfetul-etfal-shqip",
+  "jazariyyah": "el-xhezerijje-shqip",
   "404": "404",
   "home": "",
   "how-long": "sa-zgjat-gunneja",
@@ -383,11 +389,18 @@
  },
  "name": "Shqip",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} kohë",
   "other": "{n} kohë"
  },
  "ui": {
+  "poemFrom": "Vargu për këtë rregull",
+  "poemLesson": "Mësimi:",
+  "poemSep": ", ",
+  "poemAlso": "Disa botime kanë",
+  "poemFor": "në vend të",
+  "poemSend": "Dërgojeni këtë varg",
   "play": "Luaj",
   "slow": "Më ngadalë",
   "loop": "Përsërit",

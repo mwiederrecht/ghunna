@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Hyrje",
+  "6": "Nuni sakin dhe tenvini",
+  "17": "Nuni dhe mimi me teshdid",
+  "18": "Mimi sakin",
+  "24": "Lami i nyjës „el-“ dhe lami i foljes",
+  "30": "Shkronja të njëjta, të afërta dhe nga një vend",
+  "35": "Llojet e meddit",
+  "42": "Kategoritë e meddit",
+  "48": "Llojet e meddit lazim",
+  "58": "Mbyllje"
+ },
+ "lines": {
+  "1": {
+   "tr": "Kështu thotë ai që shpreson gjithmonë në mëshirën e Falësit: Sulejmani, domethënë el-Xhemzuri.",
+   "ex": "Poeti ju thotë emrin e vet. Familja e tij vinte nga Xhemzuri në Egjipt. Këtë poemë e mbaroi në vitin 1198 sipas hixhrit, rreth vitit 1784."
+  },
+  "2": {
+   "tr": "Lavdërimi i takon Allahut. Atij i lutem të dërgojë bekim mbi Muhamedin, familjen e tij dhe këdo që i ndjek.",
+   "ex": "Poema fillon si shumë libra islamë: me lavdërimin e Allahut dhe me një lutje për Pejgamberin ﷺ."
+  },
+  "3": {
+   "tr": "Dhe më tej: këto vargje janë për nxënësin që dëshiron të mësojë. Flasin për nunin, tenvinin dhe meddet.",
+   "ex": "Tenvini është tingulli shtesë <i>n</i> në fund të fjalës, që shkruhet me dy shenja të vogla zanoresh. Meddi është një zanore e gjatë që e mbani. Rrugës poema mëson edhe për mimin dhe lamin."
+  },
+  "4": {
+   "tr": "E quajta Tuhfetul-Etfal, dhuratë për fëmijët. Vjen nga mësuesi ynë el-Mihi, njeri me cilësi të larta.",
+   "ex": "Në komentin e vet poeti thotë se „fëmijë“ këtu do të thotë njerëz që janë ende të rinj në këtë dije. Pra dhurata është edhe për të rriturit. Mësuesi i tij ishte Nuruddin Ali el-Mihi."
+  },
+  "5": {
+   "tr": "Shpresoj që t'u sjellë dobi nxënësve. Shpresoj edhe për shpërblim, pranim dhe mirësi nga Allahu.",
+   "ex": "Ai shpreson dy gjëra: që ju të mësoni nga poema dhe që Allahu ta pranojë prej tij."
+  },
+  "6": {
+   "tr": "Nuni pa zanore dhe tenvini kanë katër rregulla. Merre, pra, shpjegimin tim.",
+   "ex": "Këta të dy tingëllojnë njësoj, prandaj kanë të njëjtat rregulla. Shikoni shkronjën që vjen pas. Ajo ju tregon cilin nga të katër duhet të zbatoni."
+  },
+  "7": {
+   "tr": "I pari është idhhari, para gjashtë shkronjave të fytit. Ato janë vënë me radhë, prandaj njihi.",
+   "ex": "Idhhar do të thotë ta thoni nunin qartë dhe të mos e mbani zërin në hundë. Gjashtë shkronjat i përmend vargu tjetër."
+  },
+  "8": {
+   "tr": "Hemzeja dhe <x-a>هـ</x-a>, pastaj <x-a>ع</x-a> dhe <x-a>ح</x-a>, që nuk kanë pika, pastaj <x-a>غ</x-a> dhe <x-a>خ</x-a>.",
+   "ex": "Radha ngjitet nëpër fyt. <x-a>ء هـ</x-a> dalin në fund, <x-a>ع ح</x-a> në mes dhe <x-a>غ خ</x-a> sipër. Një shembull është <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "I dyti është idgami, te gjashtë shkronja. Mësuesit e leximit i kanë mbledhur te fjala <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "Idgam do të thotë se nuni shkrihet në shkronjën tjetër, dhe ju atë shkronjë e thoni të dyfishuar. Gjashtë shkronjat janë <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Por ato janë dy llojesh. Te njëri lloj shkrin me gunne, dhe shkronjat e tij njihen nga fjala <x-a>يَنْمُو</x-a>.",
+   "ex": "Gunneja është tingulli që ju del nga hunda. Me <x-a>ي ن م و</x-a> shkrijeni nunin dhe mbajeni gunnen rreth dy kohë, si te <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Përveç kur të dy janë në një fjalë. Atëherë mos shkri, si te <x-a>دُنْيَا</x-a>, e pas saj <x-a>صِنْوَان</x-a>.",
+   "ex": "Idgami i nunit ndodh vetëm mes dy fjalëve. Kur nuni dhe një <x-a>و</x-a> ose <x-a>ي</x-a> janë brenda një fjale, thojeni nunin qartë. Në Kur'an ka katër fjalë të tilla: <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/> dhe <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "Lloji i dytë është idgami pa gunne, te lami dhe te ra. Dhe shkronjës ra jepi dridhjen e saj.",
+   "ex": "Para <x-a>ل</x-a> ose <x-a>ر</x-a> nuni zhduket dhe nuk mbetet gunne, si te <x-q v=\"2:5\" w=\"4-5\"/>. Ra është një shkronjë që mund të dridhet. Poeti shpjegon se këtë dridhje duhet ta fshihni kur ra-ja ka teshdid, prandaj gjuha le të prekë vetëm një herë."
+  },
+  "13": {
+   "tr": "I treti është iklabi para shkronjës ba: nuni kthehet në mim, me gunne dhe me fshehje.",
+   "ex": "Iklab do të thotë kthim. Lexoni një nun, por thoni një mim të butë dhe mbajeni gunnen rreth dy kohë, si te <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "I katërti është ihfaja, para shkronjave që mbeten. Lexuesi i shkëlqyer duhet ta zbatojë.",
+   "ex": "Ihfa do të thotë fshehje. Gjuha nuk e prek vendin e nunit dhe mbetet vetëm gunneja. Në arabisht vargu luan me një fjalë, <x-a>الفاضل</x-a>: herën e parë do të thotë „ajo që mbetet“, herën e dytë „njeri i shkëlqyer“."
+  },
+  "15": {
+   "tr": "Janë pesëmbëdhjetë. Kodin e tyre e kam futur në fjalët e vargut tjetër.",
+   "ex": "Merrni shkronjën e parë të çdo fjale në vargun tjetër. Ato janë pesëmbëdhjetë shkronjat e ihfasë."
+  },
+  "16": {
+   "tr": "Përshkruaje atë që e meriton lavdërimin. Sa bujar është ai që është lartuar! Qëndro i mirë, shtoje devotshmërinë, dhe mos i jep vend të lartë të padrejtit.",
+   "ex": "Shkronjat e para janë <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Para secilës prej tyre fshiheni nunin dhe mbajeni gunnen rreth dy kohë, si te <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Lexoji me gunne mimin dhe nunin kur kanë teshdid. Secilin quaje shkronjë gunneje, që dëgjohet qartë.",
+   "ex": "Teshdidi është shenja <x-a>ـّ</x-a> dhe tregon se shkronja është e dyfishuar. Mbajeni gunnen rreth dy kohë çdo herë, si te <x-q v=\"103:2\" w=\"1\"/> dhe <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Mimi pa zanore mund të vijë para shkronjave të alfabetit, por jo para elifit të butë. Këtë e di kushdo që ka mend.",
+   "ex": "Elifi i butë është <i>aa</i>-ja e gjatë. Shkronja para tij ka gjithmonë fet'ha, prandaj aty nuk mund të ketë kurrë mim pa zanore."
+  },
+  "19": {
+   "tr": "Rregullat e tij janë tri, për atë që i mëson mirë: ihfa, idgam dhe idhhar, dhe kaq.",
+   "ex": "Janë të njëjtat emra që i takuat te nuni: fshiheni, shkrijeni ose thojeni qartë. Edhe këtu vendos shkronja tjetër."
+  },
+  "20": {
+   "tr": "I pari është ihfaja para shkronjës ba. Quaje shefevi, siç e quajnë lexuesit.",
+   "ex": "Shefevi do të thotë „e buzëve“, sepse <x-a>ب</x-a> dhe <x-a>م</x-a> dalin të dyja nga buzët. Mbyllini lehtë dhe mbajeni gunnen rreth dy kohë, si te <x-q v=\"105:4\" w=\"1-2\"/>. Poeti thotë se fshehja është mënyra e zgjedhur. Ai përmend edhe mimin e qartë dhe mimin e shkrirë, dhe të dy këto mendime i quan të pazakonta."
+  },
+  "21": {
+   "tr": "I dyti është idgami në një tjetër mim. Quaje idgam i vogël, o djalosh.",
+   "ex": "Kur mimi pa zanore takon një mim të dytë, thoni një mim të dyfishuar me gunne, si te <x-q v=\"2:10\" w=\"2-3\"/>. Fjala „i vogël“ shpjegohet te vargu 33."
+  },
+  "22": {
+   "tr": "I treti është idhhari para shkronjave të tjera. Edhe këtë quaje shefevi.",
+   "ex": "Para 26 shkronjave të tjera mbyllni buzët dhe thojeni mimin qartë. Mos mbani gunne të gjatë."
+  },
+  "23": {
+   "tr": "Para <x-a>و</x-a> dhe <x-a>ف</x-a> ki kujdes që mimi të mos fshihet. Me njërën ka vendin e njëjtë dhe tjetrën e ka afër, dije pra këtë.",
+   "ex": "Mimi dhe <x-a>و</x-a> dalin të dy nga buzët, dhe <x-a>ف</x-a> del aty pranë. Prandaj mimi gëlltitet lehtë. Thojeni qartë te <x-q v=\"1:7\" w=\"7-8\"/> dhe <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "Lami i nyjës „el-“ ka dy gjendje para shkronjave. E para është idhhari, dije pra këtë.",
+   "ex": "„El-“ është nyja e arabishtes, që e bën emrin të shquar. Ndonjëherë <x-a>ل</x-a> e saj dëgjohet e ndonjëherë jo. Këtu idhhar do të thotë se dëgjohet."
+  },
+  "25": {
+   "tr": "Kjo është para katërmbëdhjetë shkronjave. Mësoji nga kjo fjali: „Kërkoje haxhin tënd dhe ruaju nga haxhi shterpë.“",
+   "ex": "Shkronjat e kodit <x-a>إبغ حجك وخف عقيمه</x-a> janë <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Para tyre thojeni lamin qartë, si te <x-q v=\"1:2\" w=\"1\"/>. Poeti thotë se haxhi „shterpë“ është ai që prishet nga fjalët e këqija, mëkati dhe grindjet."
+  },
+  "26": {
+   "tr": "Gjendja e dytë është idgami, edhe ai te katërmbëdhjetë shkronja. Mbaje mend, pra, kodin e tyre.",
+   "ex": "Tani lami shkrihet në shkronjën tjetër. Lami nuk dëgjohet. Dëgjohet shkronja tjetër e dyfishuar. Kodi është në vargun tjetër."
+  },
+  "27": {
+   "tr": "Ji i mirë, pastaj mbaji lidhjet me të afërmit dhe do të fitosh. Bëhu mysafir i atij që ka mirësi. Lëre dyshimin e keq dhe vizitoje njeriun fisnik për bujarinë e tij.",
+   "ex": "Merrni shkronjën e parë të çdo fjale: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Para tyre lami nuk thuhet, si te <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "Lamin e parë quaje kamerijje, hënor. Lamin tjetër quaje shemsijje, diellor.",
+   "ex": "Emrat vijnë nga dy fjalë. Te <x-a>الْقَمَر</x-a>, hëna, lami dëgjohet. Te <x-a>الشَّمْس</x-a>, dielli, nuk dëgjohet."
+  },
+  "29": {
+   "tr": "Thoje qartë lamin e foljes kudo që të jetë, si te <x-a>قُلْ نَعَمْ</x-a>, <x-a>قُلْنَا</x-a> dhe <x-a>الْتَقَى</x-a>.",
+   "ex": "Folja tregon një veprim. Lami i saj mbetet i qartë, si te <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/> dhe <x-q v=\"3:155\" w=\"6\"/>. Poeti shton në komentin e vet se ai shkrihet para një tjetër <x-a>ل</x-a> ose para <x-a>ر</x-a>, si te <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "Nëse dy shkronja përputhen në cilësi dhe në vend, emri që u shkon më mirë është mithlejn.",
+   "ex": "Vendi është aty ku del shkronja. Cilësitë janë mënyra si tingëllon, për shembull trashë ose hollë. Mithlejn do të thotë dy të njëjta, si <x-a>ب</x-a> e pastaj <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Nëse vendet i kanë të afërta dhe cilësitë të ndryshme, quhen",
+   "ex": "Fjalia mbaron në vargun tjetër. Një shembull i dy shkronjave të afërta janë <x-a>ق</x-a> dhe <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mutekaribejn. Ose nëse përputhen në vend, por jo në cilësi, njihen",
+   "ex": "Mutekaribejn do të thotë dy të afërta. Gjysma e dytë nis me një grup tjetër: shkronja nga një vend që tingëllojnë ndryshe, si <x-a>ت</x-a> dhe <x-a>ط</x-a>. Emri i tyre vjen në vargun tjetër."
+  },
+  "33": {
+   "tr": "si mutexhanisejn. Pastaj, në çdo grup, nëse shkronja e parë nuk ka zanore, quaje të vogël.",
+   "ex": "Mutexhanisejn do të thotë dy të një lloji. Kur vetëm shkronja e dytë ka zanore, shkrirja kërkon pak punë, prandaj quhet idgam i vogël. Mësimi tregon cilat nga këto çifte shkrihen te Hafsi."
+  },
+  "34": {
+   "tr": "Ose nëse të dyja shkronjat kanë zanore, në cilindo grup, thuaj se secila është e madhe. Kuptoje nga shembujt.",
+   "ex": "Quhet i madh sepse kërkon më shumë punë. Shkronja e parë duhet ta humbë zanoren para se të shkrihet. Në mësimet tona për Hafsin shkrirjet janë idgam i vogël."
+  },
+  "35": {
+   "tr": "Meddi është bazë ose i degëzuar. Të parin quaje të natyrshëm. Ai është",
+   "ex": "Medd do të thotë ta mbani një zanore të gjatë. Meddi i natyrshëm është zanorja e gjatë e zakonshme, me dy kohë. Vargu tjetër thotë çfarë e bën të natyrshëm."
+  },
+  "36": {
+   "tr": "ai që nuk varet nga asnjë shkak, dhe pa të cilin vetë shkronjat e tij nuk qëndrojnë.",
+   "ex": "Nëse e shkurtoni zanoren e gjatë, ajo nuk është më e gjatë dhe fjala mund të ndryshojë. Prandaj meddi i natyrshëm i merr gjithmonë dy kohët e veta."
+  },
+  "37": {
+   "tr": "Cilado shkronjë që vjen pas meddit, nëse nuk është hemze dhe nuk është sukun, meddi është i natyrshëm.",
+   "ex": "Shikoni çfarë vjen pas zanores së gjatë. Nëse nuk është hemze (<x-a>ء</x-a>) dhe nuk është shkronjë me sukun (pa zanore), mbajeni dy kohë dhe vazhdoni."
+  },
+  "38": {
+   "tr": "Tjetri është meddi i degëzuar. Ai varet gjithmonë nga një shkak, si hemzeja ose sukuni.",
+   "ex": "Këto dy shkaqe e zgjatin zanoren e gjatë mbi dy kohë. Vargjet që vijnë ju tregojnë kur dhe si."
+  },
+  "39": {
+   "tr": "Shkronjat e tij janë tri, mbaji mend nga fjala <x-a>وَاي</x-a>. Të gjitha janë te <x-a>نُوحِيهَا</x-a>.",
+   "ex": "Zanoret e gjata janë <i>uu</i>, <i>aa</i> dhe <i>ii</i>: <x-a>و ا ي</x-a>. Të trija mund t'i dëgjoni në një fjalë të Kur'anit, <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Kesreja para shkronjës ja dhe dammeja para vavit janë kusht. Para elifit është gjithmonë fet'ha.",
+   "ex": "Këto janë tri zanoret e shkurtra: kesreja është <i>i</i>, dammeja është <i>u</i>, fet'haja është <i>e</i> ose <i>a</i>. Ja-ja ose vavi janë zanore e gjatë vetëm kur nuk kanë shenjë zanoreje të vetën dhe para tyre vjen zanorja e shkurtër që u përgjigjet."
+  },
+  "41": {
+   "tr": "Dy prej tyre janë edhe lin: ja-ja dhe vavi pa zanore, kur para secilit ka një fet'ha të qartë.",
+   "ex": "Lin do të thotë i butë, si te <x-q v=\"2:38\" w=\"13\"/> dhe <x-q v=\"3:96\" w=\"3\"/>. Kur vazhdoni leximin, nuk i zgjatni. Kur ndaleni te një fjalë e tillë, shkronjën e butë mund ta mbani dy, katër ose gjashtë kohë."
+  },
+  "42": {
+   "tr": "Meddi ka tri kategori të përhershme: i detyrueshëm, i lejuar dhe i domosdoshëm.",
+   "ex": "Në arabisht janë vaxhib, xhaiz dhe lazim. Ato ju tregojnë sa pajtohen imamët e leximit që ai medd të zgjatet. Vargjet që vijnë i marrin një nga një."
+  },
+  "43": {
+   "tr": "Është vaxhib kur pas meddit vjen hemze në të njëjtën fjalë. Ky quhet muttasil, i ngjitur.",
+   "ex": "Një shembull është <x-q v=\"2:19\" w=\"4\"/>. Të gjithë imamët e leximit e bëjnë më të gjatë se meddin e natyrshëm. Mësimi ynë për Hafsin mëson katër ose pesë kohë. Në komentin e vet poeti jep pesë për Asimin, mësuesin e Hafsit."
+  },
+  "44": {
+   "tr": "Lejohet i gjatë ose i shkurtër kur secili është në fjalën e vet. Ky është munfasil, i ndarë.",
+   "ex": "Zanorja e gjatë mbyll një fjalë dhe hemzeja fillon tjetrën, si te <x-q v=\"108:1\" w=\"1-2\"/>. Imamët e leximit ndryshojnë, prandaj quhet xhaiz, i lejuar. Mësimi ynë për Hafsin mëson katër ose pesë kohë."
+  },
+  "45": {
+   "tr": "Po kështu është edhe kur sukuni vjen vetëm sepse ndalesh, si te <x-a>تَعْلَمُونَ</x-a> dhe <x-a>نَسْتَعِينُ</x-a>.",
+   "ex": "Ky është medd arid lis-sukun. E takoni në fund të pothuajse çdo ajeti, si te <x-q v=\"1:5\" w=\"4\" stop/>. Mbajeni dy, katër ose gjashtë kohë."
+  },
+  "46": {
+   "tr": "Ose kur hemzeja vjen para meddit. Ky është bedeli, si te <x-a>آمَنُوا</x-a> dhe <x-a>إِيمَانًا</x-a>.",
+   "ex": "Shembuj në Kur'an janë <x-q v=\"2:9\" w=\"4\"/> dhe <x-q v=\"8:2\" w=\"14\"/>. Poeti e rendit te „i lejuari“, sepse disa e lexojnë më të gjatë në rivajetin e Vershit. Te Hafsi e mbani vetëm dy kohë."
+  },
+  "47": {
+   "tr": "Është lazim kur sukuni është i përhershëm, si kur vazhdon, ashtu edhe kur ndalesh, pas një zanoreje të gjatë që zgjatet.",
+   "ex": "Këtu shkronja pas zanores së gjatë nuk merr kurrë zanore, prandaj meddi i gjatë nuk mund të shmanget. Të gjithë imamët e leximit e mbajnë gjashtë kohë."
+  },
+  "48": {
+   "tr": "Llojet e lazimit janë katër, siç thonë mësuesit. Disa janë në fjalë dhe quhen kelimi, disa në shkronjë dhe quhen harfi.",
+   "ex": "Kelimi ndodh brenda një fjale të zakonshme. Harfi ndodh te shkronjat me të cilat fillojnë disa sure dhe që lexohen me emrat e tyre."
+  },
+  "49": {
+   "tr": "Secili nga të dy mund të jetë i lehtë ose i rëndë. Kështu bëhen katër, dhe do të shpjegohen.",
+   "ex": "I rëndë (muthekkal) do të thotë se shkronja pas zanores së gjatë është shkrirë dhe ka teshdid. I lehtë (muhaffef) do të thotë se nuk është shkrirë. Kjo nuk ka të bëjë me shkronjat e trasha dhe të holla, si <x-a>ص</x-a> dhe <x-a>س</x-a>."
+  },
+  "50": {
+   "tr": "Nëse një sukun takohet me një shkronjë meddi në një fjalë, ky është lloji kelimi.",
+   "ex": "Shembuj janë <x-q v=\"80:33\" w=\"3\"/>, ku shkronja pas zanores së gjatë ka teshdid, dhe <x-q v=\"10:51\" w=\"7\"/>, ku ka vetëm sukun."
+  },
+  "51": {
+   "tr": "Ose nëse gjendet te një shkronjë me emër prej tri shkronjash, me meddin në mes, ky është lloji harfi.",
+   "ex": "Në fillim të <x-q v=\"50:1\" w=\"1\"/> thoni emrin e shkronjës, <x-a>قَافْ</x-a>. Ky emër ka tri shkronja. <i>Aa</i>-ja e gjatë është në mes dhe shkronja e fundit ka sukun."
+  },
+  "52": {
+   "tr": "Të dy janë të rëndë nëse ka idgam. Secili është i lehtë nëse nuk ka idgam.",
+   "ex": "Kështu dalin katër llojet. Në fjalë: <x-q v=\"80:33\" w=\"3\"/> është i rëndë dhe <x-q v=\"10:51\" w=\"7\"/> është i lehtë. Në shkronjë: lami te <x-q v=\"2:1\" w=\"1\"/> është i rëndë, sepse mimi i tij i fundit shkrihet në mimin tjetër, dhe <x-q v=\"38:1\" w=\"1\"/> është i lehtë."
+  },
+  "53": {
+   "tr": "Lazimi harfi gjendet në fillim të sureve, dhe vetëm te tetë shkronja.",
+   "ex": "Nuk do ta takoni kurrë në mes të një sureje. Tetë shkronjat vijnë në vargun tjetër."
+  },
+  "54": {
+   "tr": "I mbledhin fjalët <x-a>كَمْ عَسَلْ نَقَصْ</x-a>. Shkronja ajn ka dy mënyra, dhe e gjata është më e njohur.",
+   "ex": "Kodi do të thotë „sa shumë mjaltë u pakësua!“ Shkronjat janë <x-a>ك م ع س ل ن ق ص</x-a>, dhe mbahen gjashtë kohë. Ajni është një nga shkronjat me të cilat fillojnë Merjem <x-q v=\"19:1\" w=\"1\"/> dhe esh-Shura <x-q v=\"42:2\" w=\"1\"/>. Aty mund ta mbani gjashtë ose katër, dhe gjashta parapëlqehet."
+  },
+  "55": {
+   "tr": "Te çdo shkronjë tjetër, emri i së cilës nuk ka tri shkronja, meddi është i natyrshëm. Elifi përjashtohet.",
+   "ex": "Disa shkronja kanë emër të shkurtër që vetëm mbaron me zanore të gjatë, si <x-a>طا</x-a> dhe <x-a>ها</x-a>. Mbajini dy kohë. Emri i elifit nuk ka zanore të gjatë, prandaj nuk ka çfarë të zgjatet."
+  },
+  "56": {
+   "tr": "Edhe ky është në hyrjet e sureve, vetëm te shkronjat e fjalëve <x-a>حَيٍّ طَاهِرٍ</x-a>.",
+   "ex": "Kodi do të thotë „i gjallë, i pastër“. Shkronjat janë <x-a>ح ي ط هـ ر</x-a>, me nga dy kohë secila. Elifi i kodit nuk numërohet këtu, siç ju tha vargu para këtij. Një shembull është <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Të katërmbëdhjetë shkronjat hyrëse i mbledh një fjali e njohur: „Lidhu, para agimit, me atë që i ka këputur lidhjet me ty.“",
+   "ex": "Kodi është <x-a>صله سحيرا من قطعك</x-a>. Ai ka çdo shkronjë me të cilën fillon ndonjë sure, nga një herë: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Është edhe këshillë e mirë: bëhuni i pari që pajtohet."
+  },
+  "58": {
+   "tr": "Kjo poemë mbaroi, me lavdërimin e Allahut për përfundimin e saj, lavdërim që nuk ka fund.",
+   "ex": "Poeti mbyll siç filloi, duke lavdëruar Allahun."
+  },
+  "59": {
+   "tr": "Vargjet e saj janë „një aromë që u shfaq“ për njerëzit me mend. Data e saj është „lajm i mirë për atë që e zotëron“.",
+   "ex": "Në një sistem të vjetër çdo shkronjë arabe tregon edhe një numër. Mblidhni shkronjat e <x-a>نَدٌّ بَدَا</x-a> dhe dalin 61, numri i vargjeve. Mblidhni <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a> dhe del 1198, viti sipas hixhrit kur e mbaroi."
+  },
+  "60": {
+   "tr": "Pastaj bekimi dhe paqja qofshin përgjithmonë mbi vulën e pejgamberëve, Ahmedin.",
+   "ex": "Ahmed është një emër i Pejgamberit Muhamed ﷺ. E gjeni në suren es-Saff, <x-q v=\"61:6\" w=\"23-24\"/>. „Vula“ do të thotë se ai është pejgamberi i fundit."
+  },
+  "61": {
+   "tr": "Dhe mbi familjen e tij, shokët e tij, këdo që i ndjek, këdo që lexon dhe këdo që dëgjon.",
+   "ex": "Lutja e fundit arrin larg. Qoftë duke lexuar, qoftë duke dëgjuar, mund të shpresoni se jeni edhe ju në të."
+  }
+ }
+}
