@@ -1,0 +1,326 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "sh": "ch",
+  "ū": "oû",
+  "u": "ou",
+  "ā": "â",
+  "ī": "î",
+  "ē": "é"
+ },
+ "mushaf": "fr/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuhfat al-Atfal",
+  "jazariyyah": "al-Muqaddima al-Jazariyya"
+ },
+ "groups": {
+  "ghunnah": "Ghunna",
+  "rules": "Les règles",
+  "recitations": "Les lectures",
+  "practice": "S'entraîner",
+  "about": "À propos"
+ },
+ "pages": {
+  "404": "Page introuvable",
+  "home": "Qu’est-ce que la ghunna ?",
+  "how-long": "Combien de temps la tenir",
+  "heavy-light-ghunnah": "Ghunna emphatique ou fine",
+  "rules": "Toutes les règles",
+  "noon-sakinah": "Noun sakina et tanwin",
+  "izhar": "Izhar",
+  "idgham": "Idgham",
+  "iqlab": "Iqlab",
+  "ikhfa": "Ikhfa",
+  "meem-sakinah": "Mim sakina",
+  "qalqalah": "Qalqala",
+  "madd": "Madd (voyelles longues)",
+  "madd-hamzah": "Madd et hamza",
+  "madd-sukoon": "Madd et soukoun",
+  "heavy-light": "Lettres emphatiques et fines",
+  "ra": "Les règles du ra",
+  "lam": "Les règles du lam",
+  "makharij": "D’où sortent les lettres",
+  "sifat": "Les caractéristiques des lettres",
+  "idgham-kinds": "Les autres idgham",
+  "waqf": "L’arrêt et ses signes",
+  "stop-shaddah": "S’arrêter sur une chadda",
+  "hamzat-wasl": "Hamzat al-wasl",
+  "special-words": "Mots particuliers et sakt",
+  "basmalah": "La basmala entre deux sourates",
+  "qiraat": "Les dix lectures",
+  "prophet": "Comment récitait le Prophète ﷺ ?",
+  "ahruf": "Les sept ahruf",
+  "hafs-warsh": "Hafs et Warch",
+  "qiraat-tajweed": "Le tajwid des autres lectures",
+  "scripts": "Pourquoi les mushafs diffèrent",
+  "tool": "Quelle est cette règle ?",
+  "practice": "Écouter et choisir",
+  "charts": "Tableaux à imprimer",
+  "teachers": "Pour les enseignants",
+  "start": "Par où commencer",
+  "obligatory": "Le tajwid est-il obligatoire ?",
+  "about": "À propos du site",
+  "privacy": "Confidentialité"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "duree-de-la-ghunna",
+  "heavy-light-ghunnah": "ghunna-emphatique-ou-fine",
+  "rules": "regles-de-tajwid",
+  "noon-sakinah": "noun-sakina-et-tanwin",
+  "izhar": "izhar",
+  "idgham": "idgham",
+  "iqlab": "iqlab",
+  "ikhfa": "ikhfa",
+  "meem-sakinah": "mim-sakina",
+  "qalqalah": "qalqala",
+  "madd": "madd",
+  "madd-hamzah": "madd-muttasil-et-munfasil",
+  "madd-sukoon": "madd-et-soukoun",
+  "heavy-light": "lettres-emphatiques-et-fines",
+  "ra": "regles-du-ra",
+  "lam": "regles-du-lam",
+  "makharij": "makharij",
+  "sifat": "sifat",
+  "idgham-kinds": "types-d-idgham",
+  "waqf": "waqf-signes-d-arret",
+  "stop-shaddah": "arret-sur-une-chadda",
+  "hamzat-wasl": "hamzat-al-wasl",
+  "special-words": "mots-particuliers-chez-hafs",
+  "basmalah": "basmala-entre-deux-sourates",
+  "qiraat": "qiraat",
+  "prophet": "comment-recitait-le-prophete",
+  "ahruf": "sept-ahruf",
+  "hafs-warsh": "hafs-et-warch",
+  "qiraat-tajweed": "tajwid-des-autres-lectures",
+  "scripts": "pourquoi-les-mushafs-different",
+  "tool": "quelle-regle-de-tajwid",
+  "practice": "exercices",
+  "charts": "tableaux-de-tajwid",
+  "teachers": "pour-les-enseignants",
+  "start": "apprendre-le-tajwid",
+  "obligatory": "le-tajwid-est-il-obligatoire",
+  "about": "a-propos",
+  "privacy": "confidentialite"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Ghunna",
+   "Noun ou mim avec une chadda : faites passer le son par le nez et tenez-le environ deux temps."
+  ],
+  "izhar-halqi": [
+   "Izhar",
+   "Noun sans voyelle (ou tanwin) devant la lettre de la gorge {n} : dites le noun clairement, sans tenir le son nasal."
+  ],
+  "izhar-mutlaq": [
+   "Izhar dans un seul mot",
+   "Le noun et {n} se suivent dans le même mot, donc ils ne fusionnent pas : dites le noun clairement."
+  ],
+  "idgham-bighunnah": [
+   "Idgham avec ghunna",
+   "Le noun se fond dans {n} au début du mot suivant, et le son nasal dure environ deux temps."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idgham sans ghunna",
+   "Le noun se fond entièrement dans {n}. Il ne reste aucun son nasal."
+  ],
+  "iqlab": [
+   "Iqlab",
+   "Devant ب, le noun devient un mim léger, avec un son nasal tenu environ deux temps."
+  ],
+  "ikhfa-haqiqi": [
+   "Ikhfa",
+   "Devant {n}, le noun est caché : la langue ne se pose pas, et le son nasal dure environ deux temps."
+  ],
+  "ikhfa-shafawi": [
+   "Ikhfa du mim",
+   "Mim avec soukoun devant ب : un mim léger, avec un son nasal tenu environ deux temps."
+  ],
+  "idgham-shafawi": [
+   "Idgham du mim",
+   "Mim avec soukoun devant un autre mim : ils n’en font plus qu’un, avec un son nasal tenu."
+  ],
+  "izhar-shafawi": [
+   "Mim clair",
+   "Mim avec soukoun devant {n} : fermez les lèvres et dites-le clairement, sans tenir le son nasal."
+  ],
+  "lam-qamariyyah": [
+   "Lettre lunaire",
+   "Le lam de « al- » se prononce clairement devant {n}."
+  ],
+  "lam-shamsiyyah": [
+   "Lettre solaire",
+   "Le lam de « al- » s’écrit mais ne se prononce pas ; c’est {n} qui est doublé."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Lam emphatique du nom d’Allah",
+   "La voyelle qui précède est « a » ou « ou » : le lam du Nom est emphatique."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Lam fin du nom d’Allah",
+   "La voyelle qui précède est « i » : le lam du Nom est fin."
+  ],
+  "tafkhim-istila": [
+   "Lettre emphatique",
+   "C’est l’une des sept lettres toujours emphatiques : l’arrière de la langue se lève."
+  ],
+  "ra-tafkhim": [
+   "Ra emphatique",
+   "Ce ra est emphatique à cause de sa voyelle ou de celle qui précède, ou parce qu’une lettre emphatique le suit dans le mot."
+  ],
+  "ra-tarqiq": [
+   "Ra fin",
+   "Ce ra est fin à cause d’une voyelle « i », ou d’un ya qui le précède quand vous vous arrêtez."
+  ],
+  "ra-takrir": [
+   "Ra doublé",
+   "Ne le roulez pas : une seule touche ferme de la langue."
+  ],
+  "bayan-dad-zha": [
+   "Dad à côté de zha",
+   "Deux lettres proches se rencontrent : dites chacune clairement."
+  ],
+  "rawm": [
+   "Rawm (facultatif à l’arrêt)",
+   "En vous arrêtant, vous pouvez laisser entendre une petite partie de la dernière voyelle."
+  ],
+  "ishmam": [
+   "Ichmam (facultatif à l’arrêt)",
+   "En vous arrêtant sur une voyelle « ou », vous pouvez arrondir les lèvres sans produire de son."
+  ],
+  "waqf-ta-maftuha": [
+   "Arrêt avec « t »",
+   "Cette fin de mot s’écrit avec un ta ouvert : à l’arrêt, on garde donc le son « t »."
+  ],
+  "idgham-mithlayn": [
+   "Deux fois la même lettre",
+   "La première porte un soukoun : les deux deviennent une seule lettre doublée."
+  ],
+  "idgham-mutajanisayn": [
+   "Deux lettres du même endroit",
+   "La première se fond dans {n}, qui se forme au même endroit."
+  ],
+  "idgham-mutaqaribayn": [
+   "Deux lettres proches",
+   "La première se fond dans {n}, qui se forme tout près."
+  ],
+  "qalqalah-sughra": [
+   "Qalqala",
+   "Une lettre de قطب جد avec un soukoun : donnez-lui un léger rebond."
+  ],
+  "qalqalah-kubra": [
+   "Qalqala forte",
+   "Vous vous arrêtez sur une lettre de قطب جد : le rebond est plus fort."
+  ],
+  "madd-tabii": [
+   "Madd naturel",
+   "Une voyelle longue sans rien après elle pour l’allonger : deux temps."
+  ],
+  "madd-badal": [
+   "Madd badal",
+   "La hamza vient avant la voyelle longue : deux temps chez Hafs."
+  ],
+  "madd-muttasil": [
+   "Madd muttasil",
+   "Une hamza suit la voyelle longue dans le même mot : quatre ou cinq temps."
+  ],
+  "madd-munfasil": [
+   "Madd munfasil",
+   "La voyelle longue finit un mot et une hamza commence le suivant : quatre ou cinq temps."
+  ],
+  "madd-arid-lissukun": [
+   "Madd dû à l’arrêt",
+   "L’arrêt met un soukoun après la voyelle longue : deux, quatre ou six temps."
+  ],
+  "madd-lin": [
+   "Madd lin",
+   "Vous vous arrêtez après un waw ou un ya doux : deux, quatre ou six temps."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Madd lazim",
+   "Une lettre doublée suit la voyelle longue dans le même mot : six temps."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Madd lazim",
+   "Une lettre avec un soukoun permanent suit la voyelle longue : six temps."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Madd lazim d’une lettre d’ouverture",
+   "Le nom de la lettre s’allonge de six temps et se fond dans la suivante."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Madd lazim d’une lettre d’ouverture",
+   "Le nom de la lettre s’allonge de six temps."
+  ],
+  "madd-iwad": [
+   "Arrêt sur « -an »",
+   "À l’arrêt, la fin « -an » devient un « a » long de deux temps (sauf sur un ta rond)."
+  ],
+  "hamzat-wasl": [
+   "Alif de liaison",
+   "Il s’écrit, mais il est muet quand vous enchaînez depuis le mot précédent."
+  ],
+  "silent": [
+   "Lettre muette",
+   "Elle s’écrit, mais ne se prononce pas."
+  ],
+  "sakt": [
+   "Sakt",
+   "Coupez la voix un instant sans reprendre votre souffle, puis continuez."
+  ]
+ },
+ "reciters": {},
+ "name": "Français",
+ "checked": false,
+ "count": {
+  "one": "{n} temps",
+  "many": "{n} temps",
+  "other": "{n} temps"
+ },
+ "ui": {
+  "play": "Écouter",
+  "slow": "Plus lentement",
+  "loop": "Répéter",
+  "soon": "En préparation",
+  "share": "Envoyer cette page à une classe",
+  "copied": "Lien copié. Collez-le pour votre classe.",
+  "print": "Imprimer cette page",
+  "sheet": "Imprimer ce tableau",
+  "ayah": "Verset entier",
+  "change": "(appuyez pour changer de récitateur)",
+  "line": "vers",
+  "fullPoem": "le poème en entier",
+  "read": "lire la page",
+  "source": "Source",
+  "onPage": "Sur cette page",
+  "home": "Ghunna",
+  "next": "À voir ensuite",
+  "sources": "D’où vient ce qui est écrit ici",
+  "skip": "Aller au contenu",
+  "menu": "Menu principal",
+  "dev": "Développeurs",
+  "devLong": "Développeurs : la bibliothèque ghunna",
+  "crumb": "Vous êtes ici",
+  "footer": "Le site",
+  "teacher": "Le tajwid s’apprend à l’oreille, auprès d’un enseignant. Servez-vous de ces pages pour comprendre et vous entraîner, et faites écouter votre récitation à quelqu’un qui peut la corriger.",
+  "credit": "Texte du Coran : Tanzil. Les récitations sont diffusées depuis quranicaudio.com et mp3quran.net. Sauf indication contraire, les règles sont celles de Hafs d’après Asim, par la voie d’al-Chatibiyya. Vous récitez selon Warch ? Certaines règles sont différentes.",
+  "dg": {
+   "nose": "nez",
+   "mouth": "bouche",
+   "tongue": "langue",
+   "palate": "voile du palais",
+   "lips": "lèvres"
+  },
+  "player": {
+   "play": "Écouter",
+   "stop": "Arrêter",
+   "fail": "Cet enregistrement ne s’est pas chargé. Essayez un autre récitateur.",
+   "from": "Récitation diffusée par",
+   "now": "Récitateur :"
+  }
+ }
+}
