@@ -17,6 +17,9 @@
   "about": "زموږ په اړه"
  },
  "pages": {
+  "poems": "د تجوید نظمونه",
+  "tuhfah": "تحفة الأطفال، بیت په بیت",
+  "jazariyyah": "المقدمة الجزرية، بیت په بیت",
   "404": "پاڼه ونه موندل شوه",
   "home": "غنه څه ده",
   "how-long": "د غنې اندازه",
@@ -59,6 +62,9 @@
   "privacy": "محرمیت"
  },
  "slugs": {
+  "poems": "da-tajwid-nazmuna",
+  "tuhfah": "tuhfat-al-atfal-pashto",
+  "jazariyyah": "jazariyya-pashto",
   "404": "404",
   "home": "",
   "how-long": "da-ghunne-andaza",
@@ -287,11 +293,18 @@
  },
  "name": "پښتو",
  "checked": true,
+ "poemsChecked": false,
  "count": {
   "one": "{n} حرکت",
   "other": "{n} حرکته"
  },
  "ui": {
+  "poemFrom": "هغه بیت چې دا قاعده پکې ده",
+  "poemLesson": "درس:",
+  "poemSep": "، ",
+  "poemAlso": "په ځینو چاپونو کې",
+  "poemFor": "دی، د دې پر ځای:",
+  "poemSend": "دا بیت ولېږئ",
   "play": "غږول",
   "slow": "ورو",
   "loop": "تکرار",

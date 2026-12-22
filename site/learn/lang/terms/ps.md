@@ -35,6 +35,21 @@ Sources, all in Pashto, opened on 22 December 2026. Page numbers are the printed
 | short pause without breath | سکته | سکت | S 95: «آواز به بندوي ليکن ساه به نه ماتوي» |
 | recitation, transmission | قرائت، روایت | قراءت | S 106 to 111 |
 
+## Terms of the two poems
+
+From **S**, opened again on 23 December 2026:
+
+| Meaning | Word on the site | Source and short quotation |
+|---|---|---|
+| original and branched madd | اصلي مد، فرعي مد | S 73: «د فرعي مد ډولونه»; S 78, the chart |
+| the four kinds of lazim | کلمي، حرفي؛ مثقل، مخفف | S 73: «مثقل کلمي ، مخفف کلمي ، مثقل حرفي او مخفف حرفي» |
+| muthaqqal, explained | دروند | S 75: «مثقل (دروند)». دروند here is not ډک, which is a heavy letter |
+| wajib, ja'iz, lazim of a madd | واجب، جائز، لازم | S 73: «مد متصل واجب», «مد منفصل جايز»; S 74: «ددې مد حکم لازم دی» |
+| the ten paired qualities | همس، جهر، شدت، رخاوت، استعلاء، استفال، اطباق، انفتاح، اذلاق، اصمات | S 47 to 50 |
+| idgham of two alike, of one place, of two close | متماثلین، متجانسین، متقاربین | S 57: «د جنسینو ادغام», «د مثلینو ادغام», «د متقاربینو ادغام» |
+
+Not found in the parts of S that were read, so UNVERIFIED as local usage, and explained where they first appear: صغیر (وړوکی) and کبیر (لوی) ادغام, امام مصحف, نصب and رفع. بیت is one line of a poem, both halves. درجې is the word for the three categories of madd, apart from ډولونه, the kinds.
+
 ## Choices
 
 - حرکت also means a vowel sign in Pashto. On these pages it means only a count of time. The vowel signs are always named: زور، زېر، پېښ. The home page and the page on the length of ghunna say so.
