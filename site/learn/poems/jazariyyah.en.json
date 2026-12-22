@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Introduction",
+  "9": "Where the letters are made",
+  "20": "The qualities of the letters",
+  "27": "Tajweed itself",
+  "34": "Some things to watch",
+  "41": "The letter ra",
+  "44": "The letter lam, and other rules",
+  "52": "Dad and zha",
+  "62": "Noon and meem with a shaddah, and meem sakinah",
+  "65": "Noon sakinah and tanween",
+  "69": "Madd",
+  "73": "Where to stop and where to start",
+  "79": "Words written apart and words written together",
+  "94": "The open ta",
+  "101": "The joining alif",
+  "104": "How to stop on the end of a word"
+ },
+ "lines": {
+  "1": {
+   "tr": "So speaks one who hopes for the pardon of a Lord who hears: Muhammad ibn al-Jazari, the Shafi‘i.",
+   "ex": "The poet tells you his name. He was born in 751 AH and died in 833 AH, which is 1429 CE. Shafi‘i means that he followed the law school of Imam al-Shafi‘i."
+  },
+  "2": {
+   "tr": "Praise be to Allah, and may Allah bless His Prophet, the one He chose:",
+   "ex": "The sentence goes on in the next line, where the Prophet ﷺ is named."
+  },
+  "3": {
+   "tr": "Muhammad, and his family and companions, and whoever teaches the Quran, and whoever loves it.",
+   "ex": "Look who is in this prayer: the teachers of the Quran, and everyone who loves it."
+  },
+  "4": {
+   "tr": "Next: this is a muqaddimah, an introduction, to what a reader of the Quran must know.",
+   "ex": "This is where the poem gets its name, al-Muqaddimah. People add “al-Jazariyyah” after the poet, Ibn al-Jazari."
+  },
+  "5": {
+   "tr": "For it is a firm duty on them, before they begin, to know first",
+   "ex": "The sentence goes on for three more lines. The commentators explain this “duty”. Ali al-Qari says it is mostly the kind of duty that a craft has, a thing you cannot do without. Zakariyya al-Ansari adds that it is also a religious duty where a mistake would spoil the meaning."
+  },
+  "6": {
+   "tr": "the places of the letters and their qualities, so that they speak in the clearest of tongues.",
+   "ex": "A letter’s place is where your mouth or throat makes it. Its qualities are how it sounds. Learn both and your letters will sound like the clear Arabic in which the Quran came down."
+  },
+  "7": {
+   "tr": "They should be careful learners of tajweed and of the places to stop, and of what is written in the mushafs:",
+   "ex": "Tajweed means giving every letter its due. A mushaf is a written copy of the Quran. This line and the next are a list of what the poem will teach."
+  },
+  "8": {
+   "tr": "every word that is written apart or together in them, and every feminine ta that is not written as a <x-a>ة</x-a>.",
+   "ex": "Some small words are written as two words in one place and as one word in another. Some words end in an open <x-a>ت</x-a> where you expect a <x-a>ة</x-a>. It matters when you run out of breath and have to stop there."
+  },
+  "9": {
+   "tr": "The places of the letters are seventeen, in the view that is chosen by those who have tested them.",
+   "ex": "This place is called a makhraj. To find one, say a letter with no vowel and feel where the sound stops. Other scholars count sixteen or fourteen, but the letters are said the same way."
+  },
+  "10": {
+   "tr": "The open space has alif and its two sisters. These are the letters of madd, and they end in the air.",
+   "ex": "Madd means a long vowel. The three long vowels <x-a>ا و ي</x-a> do not touch any part of your mouth. The sound flows out until the breath ends."
+  },
+  "11": {
+   "tr": "Next, the deepest part of the throat has hamzah and <x-a>هـ</x-a>. Then its middle has <x-a>ع</x-a> and <x-a>ح</x-a>.",
+   "ex": "Hamzah is the small catch in your voice, <x-a>ء</x-a>. The deepest part is the one nearest your chest."
+  },
+  "12": {
+   "tr": "The nearest part has <x-a>غ</x-a> and its neighbour <x-a>خ</x-a>. And qaf is from the very back of the tongue, high up. Then the kaf",
+   "ex": "The nearest part of the throat is the part next to your mouth. For <x-a>ق</x-a> the back of your tongue meets the soft roof above it. The place of <x-a>ك</x-a> comes in the next line."
+  },
+  "13": {
+   "tr": "is lower. The middle is for <x-a>ج</x-a>, <x-a>ش</x-a> and <x-a>ي</x-a>. And dad is from the side of the tongue, when it comes close to",
+   "ex": "“Lower” means a little further forward in your mouth. The middle of the tongue rises to the roof for <x-a>ج ش ي</x-a>. Here <x-a>ي</x-a> is the consonant, not the long vowel."
+  },
+  "14": {
+   "tr": "the back teeth, on the left or on the right. And lam is from the nearest part of the side up to its end.",
+   "ex": "For <x-a>ض</x-a> press the side of the tongue along the upper back teeth. Ali al-Qari says that the left side is easier and more common. For <x-a>ل</x-a> use the front edge of the tongue, against the gum above the teeth."
+  },
+  "15": {
+   "tr": "And make noon from the tip of the tongue, below that. The ra is close to it, a little further in on the top of the tongue.",
+   "ex": "“Below that” means just under the place of lam. For <x-a>ر</x-a> the tip of the tongue goes near the place of <x-a>ن</x-a>, and a little of its upper side joins in."
+  },
+  "16": {
+   "tr": "Ta, dal and the light ta are from the tip and from the top front teeth. The whistling letters have their place",
+   "ex": "<x-a>ط د ت</x-a> share one place: the tip of the tongue at the roots of the top front teeth. The whistling letters are <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "from the tip too, and just above the lower front teeth. And <x-a>ظ</x-a>, <x-a>ذ</x-a> and <x-a>ث</x-a> belong to the upper teeth,",
+   "ex": "For <x-a>ص ز س</x-a> the tip comes close to the lower front teeth and leaves a narrow gap for the air. The next line completes the place of <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "from the edges of both. And from the inside of the lip comes fa, with the edges of the top front teeth.",
+   "ex": "“Both” means the tongue and the top teeth, so the tip of your tongue touches their edges for <x-a>ظ ذ ث</x-a>. For <x-a>ف</x-a> the top teeth touch the inside of your lower lip."
+  },
+  "19": {
+   "tr": "The two lips have <x-a>و</x-a>, <x-a>ب</x-a> and <x-a>م</x-a>. And ghunna has its place in the khayshum, the back of the nose.",
+   "ex": "Ghunna is the hum in noon and meem. Hold your nose while you hum and it stops. That is how you know where it comes from."
+  },
+  "20": {
+   "tr": "Their qualities are voiced, flowing, low, open and slow to say. Now name the opposites.",
+   "ex": "These are five of ten qualities that come in pairs. In Arabic they are jahr, rakhawah, istifal, infitah and ismat. The next lines list the letters that have the opposite quality."
+  },
+  "21": {
+   "tr": "The letters with breath are in <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. The blocked ones are in the words <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Ten letters let breath run: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. This is hams, the opposite of voiced. In eight letters the sound is shut off: <x-a>أ ج د ق ط ب ك ت</x-a>. This is shiddah, the opposite of flowing."
+  },
+  "22": {
+   "tr": "Between flowing and blocked are the letters of <x-a>لِنْ عُمَرْ</x-a>. The seven raised letters are all held in <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "In <x-a>ل ن ع م ر</x-a> the sound is half held and half flowing. For <x-a>خ ص ض غ ط ق ظ</x-a> the back of your tongue goes up, and that makes them heavy. This is isti‘la, the opposite of low."
+  },
+  "23": {
+   "tr": "Sad, dad, ta and zha are closed letters. And <x-a>فَرَّ مِنْ لُبِّ</x-a> holds the quick ones.",
+   "ex": "For <x-a>ص ض ط ظ</x-a> the tongue covers the roof of the mouth like a lid. This is itbaq, the opposite of open. The letters <x-a>ف ر م ن ل ب</x-a> slip easily off the tip of the tongue or the lips. This is idhlaq, the opposite of slow to say."
+  },
+  "24": {
+   "tr": "The whistling letters are <x-a>ص</x-a>, <x-a>ز</x-a> and <x-a>س</x-a>. Qalqalah is in <x-a>قُطْبُ جَدٍ</x-a>. And the soft letters, of leen, are",
+   "ex": "Now come the seven qualities with no opposite. A thin whistle goes with <x-a>ص ز س</x-a>. Qalqalah is a small bounce on <x-a>ق ط ب ج د</x-a> when they have no vowel. The letters of leen are in the next line."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> and <x-a>ي</x-a> with no vowel, when there is a fathah before them. And leaning is rightly said to be",
+   "ex": "A fathah is a short <i>a</i>. So leen is the soft sound in <x-q v=\"2:38\" w=\"13\"/> and <x-q v=\"3:96\" w=\"3\"/>. Leaning (inhiraf) belongs to the two letters in the next line."
+  },
+  "26": {
+   "tr": "in lam and ra. The ra is also given repeating. Spreading is for the shin. And the dad: stretch it along.",
+   "ex": "The sound of <x-a>ل</x-a> and <x-a>ر</x-a> bends around the tongue. Repeating means that <x-a>ر</x-a> can tremble. The air of <x-a>ش</x-a> spreads through the mouth. The sound of <x-a>ض</x-a> runs along the side of the tongue."
+  },
+  "27": {
+   "tr": "To take up tajweed is a firm duty. Whoever does not recite the Quran correctly is in sin.",
+   "ex": "These words reached us in two ways, both traced to the poet: “does not recite <b>correctly</b>”, as printed here, and “does not recite <b>with tajweed</b>”. The first blames wrong reading. The second, taken by its wording, blames leaving tajweed. Zakariyya al-Ansari and Ali al-Qari explain the sin as reading that spoils the meaning or the grammar, and al-Qari calls the fine points recommended. Al-Qari reports that the poet’s son included hidden mistakes too. The lesson sets out what scholars say about this duty."
+  },
+  "28": {
+   "tr": "Because with it Allah sent the Quran down, and in this way it came from Him to us.",
+   "ex": "The Quran was not only written down. It was recited with care from the start, and each teacher passed that way of reciting on to the next."
+  },
+  "29": {
+   "tr": "It is also the ornament of recitation, and the beauty of performing it and reading it.",
+   "ex": "Good tajweed makes your reading beautiful, like jewellery on something that is precious already."
+  },
+  "30": {
+   "tr": "It is to give the letters their right, each quality that belongs to them, and what is due from that.",
+   "ex": "The “right” of a letter is what it always has, such as the raised tongue in <x-a>ص</x-a>. What is “due” is what follows from it, such as the heavy sound."
+  },
+  "31": {
+   "tr": "And it is to bring each letter back to its source, and to say its like in the same way.",
+   "ex": "The source is the place where the letter is made. Be steady: if you say a <x-a>ق</x-a> well in one word, say it just as well in the next."
+  },
+  "32": {
+   "tr": "It should be complete, with no strain, gentle in speech, with no force.",
+   "ex": "Do every rule fully, but do not overdo it. Good tajweed sounds easy, not stiff."
+  },
+  "33": {
+   "tr": "And nothing stands between having it and going without it except a person’s practice with their own mouth.",
+   "ex": "This is the line to remember when it feels hard. You get tajweed by repeating after a good teacher, again and again."
+  },
+  "34": {
+   "tr": "So make the low letters light, and take care not to make the alif heavy.",
+   "ex": "The low letters are all except <x-a>خ ص ض غ ط ق ظ</x-a>. The line speaks of any alif, but the poet’s own book al-Nashr says that an alif follows the letter before it. Our lesson teaches the same: heavy after a heavy letter, light after a light one."
+  },
+  "35": {
+   "tr": "Make the hamzah light in <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> and <x-a>اللَّه</x-a>. Then the lam in <x-a>لِلَّهِ</x-a> and <x-a>لَنَا</x-a>,",
+   "ex": "You see these in <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> and <x-q v=\"2:7\" w=\"2\"/>, then <x-q v=\"1:2\" w=\"2\"/> and <x-q v=\"2:32\" w=\"5\"/>. Do not let the hamzah turn thick, even when the letter after it is heavy."
+  },
+  "36": {
+   "tr": "and in <x-a>وَلْيَتَلَطَّفْ</x-a>, in <x-a>عَلَى اللَّه</x-a>, and in <x-a>وَلَا الض</x-a>. And the meem of <x-a>مَخْمَصَة</x-a> and of <x-a>مَرَض</x-a>,",
+   "ex": "Here each light letter stands near a heavy one, so it is easy to make it heavy by mistake. The places are <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> and <x-q v=\"2:10\" w=\"3\"/>. The poet cuts <x-a>ولا الضالين</x-a> short only to fit the line."
+  },
+  "37": {
+   "tr": "and the ba of <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> and <x-a>بِذِي</x-a>. And take care to keep the strength and the voice that are",
+   "ex": "The words are in <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> and <x-q v=\"4:36\" w=\"9\"/>. Keep the ba light, and also keep it strong. The next line gives examples."
+  },
+  "38": {
+   "tr": "in it and in the jim, as in <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> and <x-a>الْفَجْر</x-a>.",
+   "ex": "The places are <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> and <x-q v=\"2:187\" w=\"42\"/>. Shut the sound off fully and let no breath out. If not, <x-a>ب</x-a> starts to sound like <x-a>ف</x-a>, and <x-a>ج</x-a> like <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Make a qalqalah letter clear when it has no vowel. And if you stop on it, it is clearer still.",
+   "ex": "Qalqalah is the small bounce on <x-a>ق ط ب ج د</x-a>. It is light in the middle of your reading and stronger when you stop."
+  },
+  "40": {
+   "tr": "And make clear the <x-a>ح</x-a> of <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> and <x-a>الْحَقّ</x-a>, and the <x-a>س</x-a> of <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> and <x-a>يَسْقُو</x-a>.",
+   "ex": "Keep <x-a>ح</x-a> and <x-a>س</x-a> light although a heavy letter is near. If <x-a>س</x-a> turns heavy it becomes <x-a>ص</x-a>. The places are <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> and <x-q v=\"28:23\" w=\"10\"/>. The poet cuts the last two words short to fit the line."
+  },
+  "41": {
+   "tr": "Make the ra light when it has a kasrah. Also after a kasrah, when the ra has no vowel,",
+   "ex": "A kasrah is a short <i>i</i>. Examples are <x-q v=\"2:22\" w=\"16\"/>, where the ra has a kasrah, and <x-q v=\"2:49\" w=\"5\"/>, where it comes after one. The next line gives the limits."
+  },
+  "42": {
+   "tr": "as long as no raised letter comes after it, and as long as the kasrah is an original one.",
+   "ex": "A raised letter after it in the same word keeps the ra heavy: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> and <x-q v=\"89:14\" w=\"3\"/>. A kasrah is not original when it is there only to help you begin or join, as in <x-q v=\"89:28\" w=\"1\"/>. Then the ra is heavy too."
+  },
+  "43": {
+   "tr": "There is a difference over the word <x-a>فِرْق</x-a>, because a kasrah is found there. And hide the repeating of the ra when it has a shaddah.",
+   "ex": "The word is in al-Shu‘ara <x-q v=\"26:63\" w=\"11\"/>. A raised letter comes after the ra, but it has a kasrah, which makes it weaker. So the ra may be heavy or light. Our lesson says that light is better known. For a doubled ra, let your tongue touch only once."
+  },
+  "44": {
+   "tr": "Make the lam heavy in the name of Allah, after a fathah or a dammah, as in <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "A dammah is a short <i>u</i>, as at the end of the first word in <x-q v=\"19:30\" w=\"3-4\"/>. After a kasrah the lam of the name is light."
+  },
+  "45": {
+   "tr": "Make the raised letters heavy, and give the closed ones more strength, as in <x-a>قَالَ</x-a> and <x-a>الْعَصَا</x-a>.",
+   "ex": "The <x-a>ق</x-a> of <x-a>قال</x-a> is raised, so it is heavy. The <x-a>ص</x-a> of <x-a>العصا</x-a> is raised and closed, so it is heavier. The closed letters are <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Make the closed sound clear in <x-a>أَحَطتُ</x-a> and <x-a>بَسَطتَ</x-a>. And there is a difference over <x-a>نَخْلُقكُّم</x-a>.",
+   "ex": "In <x-q v=\"27:22\" w=\"5\"/> and <x-q v=\"5:28\" w=\"2\"/> the <x-a>ط</x-a> merges into the <x-a>ت</x-a> but keeps its weight. In <x-q v=\"77:20\" w=\"2\"/> the <x-a>ق</x-a> goes into the <x-a>ك</x-a>. Some readers keep a trace of its weight. Merging it completely is what the poet preferred, and what most do."
+  },
+  "47": {
+   "tr": "Take care of the sukoon in <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> and <x-a>الْمَغْضُوب</x-a>, along with <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "A sukoon means that the letter has no vowel. Do not let a small vowel slip in after the <x-a>ل</x-a>, the <x-a>ن</x-a>, the <x-a>غ</x-a> or the second <x-a>ل</x-a>. The places are <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> and <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Keep the open sound of <x-a>مَحْذُورًا</x-a> and <x-a>عَسَى</x-a> pure, for fear of mixing them up with <x-a>مَحْظُورًا</x-a> and <x-a>عَصَى</x-a>.",
+   "ex": "One heavy letter changes the word. <x-q v=\"17:57\" w=\"18\"/> is something feared, and <x-q v=\"17:20\" w=\"12\"/> is something held back. <x-q v=\"17:79\" w=\"7\"/> means “perhaps”, and <x-q v=\"20:121\" w=\"12\"/> means “and he disobeyed”."
+  },
+  "49": {
+   "tr": "Watch the strength of the kaf and the ta, as in <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> and <x-a>فِتْنَة</x-a>.",
+   "ex": "Shut the sound off for each <x-a>ك</x-a> and each <x-a>ت</x-a>. When the same letter comes twice, say both clearly, as in <x-q v=\"35:14\" w=\"14\"/> and <x-q v=\"16:28\" w=\"2\"/>. The third word is in <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "When two letters are alike or from one place, and the first has no vowel, merge them, as in <x-a>قُل رَّبِّ</x-a> and <x-a>بَل لَّا</x-a>. But keep apart",
+   "ex": "Say one doubled letter in <x-q v=\"20:114\" w=\"14-15\"/> and <x-q v=\"23:56\" w=\"5-6\"/>. The line counts <x-a>ل</x-a> and <x-a>ر</x-a> as one kind. Many scholars, and our lesson, call them close letters. The merging is the same."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, with <x-a>قَالُوا وَهُمْ</x-a> and <x-a>قُلْ نَعَمْ</x-a>, and <x-a>سَبِّحْهُ</x-a>, and <x-a>لَا تُزِغْ قُلُوبَ</x-a>, and <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Do not merge here. In <x-q v=\"32:5\" w=\"10-11\"/> and <x-q v=\"26:96\" w=\"1-2\"/> the first letter is a long vowel. In <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> and <x-q v=\"37:142\" w=\"1\"/> the two letters are near each other, but each is said clearly."
+  },
+  "52": {
+   "tr": "Tell the dad apart from the zha, by its lengthening and by its place. All the words with zha now follow:",
+   "ex": "<x-a>ض</x-a> is from the side of the tongue and <x-a>ظ</x-a> from the tip. Both are heavy, so people mix them up. Zha words are fewer, so the poet lists their word families in the next lines. If a word is not from the list, it has <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "in the words for travel, shade, noon, greatness and keeping; awake, delay, bone, back and utterance;",
+   "ex": "Quran words from these families: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> and <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "what is outward, blazing fire, flame, holding anger in and wrong; be harsh, darkness, nail, wait and thirst;",
+   "ex": "From these families: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> and <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "gave victory, thinking in all its forms, and advice, but not <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> is in al-Nahl and al-Zukhruf alike;",
+   "ex": "From these families: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> and <x-q v=\"4:63\" w=\"10\"/>. The word in al-Hijr <x-q v=\"15:91\" w=\"4\"/> looks close to “advice”, but it has <x-a>ض</x-a> and means “in parts”. <x-a>ظل</x-a> here means “became”: al-Nahl <x-q v=\"16:58\" w=\"5\"/> and al-Zukhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "and <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, and in al-Rum <x-a>ظَلُّوا</x-a>, as in al-Hijr; <x-a>ظَلَّتْ</x-a> in al-Shu‘ara, and <x-a>نَظَلُّ</x-a>;",
+   "ex": "These are more forms of the same verb, “to become” or “to go on”. They are in Ta-Ha <x-q v=\"20:97\" w=\"20\"/>, al-Waqi‘ah <x-q v=\"56:65\" w=\"5\"/>, al-Rum <x-q v=\"30:51\" w=\"6\"/>, al-Hijr <x-q v=\"15:14\" w=\"7\"/>, and twice in al-Shu‘ara <x-q v=\"26:4\" w=\"8\"/> and <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, and <x-a>مَحْظُورًا</x-a> with <x-a>الْمُحْتَظِر</x-a>, and <x-a>كُنتَ فَظًّا</x-a>, and every word about looking,",
+   "ex": "The places are al-Shura <x-q v=\"42:33\" w=\"5\"/>, al-Isra <x-q v=\"17:20\" w=\"12\"/>, al-Qamar <x-q v=\"54:31\" w=\"8\"/> and Al Imran <x-q v=\"3:159\" w=\"8-9\"/>. In al-Shura the word is the ninth and last place of the verb that began in line 55. An example of looking is <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "except in “Woe”, in “Has there”, and the first <x-a>نَاضِرَة</x-a>. And anger, but not the words in al-Ra‘d and Hud, which are other words.",
+   "ex": "Three words about a bright, happy face have <x-a>ض</x-a>: in al-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, al-Insan <x-q v=\"76:11\" w=\"7\"/> and al-Qiyamah <x-q v=\"75:22\" w=\"3\"/>. Anger has <x-a>ظ</x-a>, as in <x-q v=\"3:119\" w=\"19\"/>. The words in al-Ra‘d <x-q v=\"13:8\" w=\"8\"/> and Hud <x-q v=\"11:44\" w=\"7\"/> have <x-a>ض</x-a>, because they are about water or wombs growing less."
+  },
+  "59": {
+   "tr": "And a share, but not urging others to give food. And over <x-a>ظَنِين</x-a> there is a well-known difference.",
+   "ex": "“Share” has <x-a>ظ</x-a>, as in <x-q v=\"3:176\" w=\"17\"/>. “Urging” has <x-a>ض</x-a>, in al-Haqqah <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> and al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. In al-Takwir, Hafs and most readers say <x-q v=\"81:24\" w=\"5\"/> with <x-a>ض</x-a>: the Prophet ﷺ does not hold back what is revealed to him. Ibn Kathir, Abu Amr and al-Kisai read it with <x-a>ظ</x-a>: he is not accused about it."
+  },
+  "60": {
+   "tr": "And if the two meet, you must make each one clear: <x-a>أَنقَضَ ظَهْرَكَ</x-a> and <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "“The two” are <x-a>ض</x-a> and <x-a>ظ</x-a>. In <x-q v=\"94:3\" w=\"2-3\"/> and <x-q v=\"25:27\" w=\"2-3\"/>, say the <x-a>ض</x-a> from the side of your tongue, then the <x-a>ظ</x-a> from its tip. Do not merge them."
+  },
+  "61": {
+   "tr": "Also in <x-a>اضْطُرَّ</x-a>, with <x-a>وَعَظْتَ</x-a> and <x-a>أَفَضْتُمْ</x-a>. And keep the <x-a>هـ</x-a> pure in <x-a>جِبَاهُهُمْ</x-a> and <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Keep <x-a>ض</x-a> and <x-a>ظ</x-a> clear before <x-a>ط</x-a> and <x-a>ت</x-a>, and do not merge them: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> and <x-q v=\"2:198\" w=\"10\"/>. The <x-a>هـ</x-a> is a weak sound that is easy to lose, so say it clearly in <x-q v=\"9:35\" w=\"9\"/> and <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Let the ghunna be heard from noon and from meem when they have a shaddah. And hide",
+   "ex": "A shaddah means that the letter is doubled. Hold the hum for about two counts, as in <x-q v=\"103:2\" w=\"1\"/> and <x-q v=\"78:1\" w=\"1\"/>. The second rule is finished in the next line."
+  },
+  "63": {
+   "tr": "the meem, if it has no vowel, with ghunna, before a ba. This is the choice of the people of recitation.",
+   "ex": "This is ikhfa shafawi, hiding at the lips. Close them lightly and hum for about two counts, as in <x-q v=\"105:4\" w=\"1-2\"/>. Some teachers said the meem clearly here. The poet preferred hiding."
+  },
+  "64": {
+   "tr": "Say it clearly before the other letters. And before <x-a>و</x-a> and <x-a>ف</x-a>, take care that it does not get hidden.",
+   "ex": "The meem is made with the lips, like <x-a>و</x-a> and near <x-a>ف</x-a>, so it is easy to swallow. Say it clearly in <x-q v=\"1:7\" w=\"7-8\"/> and <x-q v=\"2:39\" w=\"8-9\"/>. Before another meem it merges, as line 50 taught."
+  },
+  "65": {
+   "tr": "The rule of a tanween and a noon is found to be izhar, idgham, turning, or ikhfa.",
+   "ex": "Tanween is the extra <i>n</i> at the end of a word, written with two small vowel signs. It shares four rules with a noon that has no vowel: say it clearly, merge it, turn it into another letter, or hide it."
+  },
+  "66": {
+   "tr": "With the throat letters, say it clearly. And merge it into lam and ra, always without ghunna.",
+   "ex": "The throat letters are <x-a>ء هـ ع ح غ خ</x-a>, as in <x-q v=\"2:62\" w=\"8-9\"/>. Before <x-a>ل</x-a> or <x-a>ر</x-a> the noon disappears and leaves no hum, as in <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "And merge it with ghunna in the letters of <x-a>يُومِنُ</x-a>, unless they are in one word, as in <x-a>دُنْيَا</x-a> and <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "With <x-a>ي و م ن</x-a>, merge and hum for about two counts, as in <x-q v=\"2:8\" w=\"3-4\"/>. Inside one word say the noon clearly, as in <x-q v=\"79:38\" w=\"3\"/>. The word <x-a>عنونوا</x-a> is not in the Quran. It is only an example of a noon before a <x-a>و</x-a>. The Quran’s own example is <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "It turns before the ba, with ghunna. And in the same way ikhfa is used with the letters that are left.",
+   "ex": "Before <x-a>ب</x-a> the noon becomes a light meem with a hum. This is iqlab, as in <x-q v=\"2:27\" w=\"5-6\"/>. Before the other fifteen letters hide it: lift the tongue away and keep the hum, as in <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Madd comes as necessary, as required and as allowed. In this last one both long and short are established.",
+   "ex": "In Arabic they are lazim, wajib and ja’iz. A natural long vowel has two counts. These three can be longer, for a reason that the next lines give."
+  },
+  "70": {
+   "tr": "It is necessary when, after a madd letter, comes one that has no vowel in both states. It is stretched to the full length.",
+   "ex": "“Both states” means whether you go on or stop. The letter after the long vowel never has a vowel of its own, as in <x-q v=\"80:33\" w=\"3\"/>. Hold it for six counts."
+  },
+  "71": {
+   "tr": "It is required when it comes before a hamzah, joined to it, with both in one word.",
+   "ex": "This is madd muttasil, as in <x-q v=\"2:19\" w=\"4\"/>. The line gives no number. Our lesson on Hafs teaches four or five counts."
+  },
+  "72": {
+   "tr": "It is allowed when it comes separated, or when the sukoon is there only because you stop, in every case.",
+   "ex": "When the hamzah starts the next word it is madd munfasil, as in <x-q v=\"108:1\" w=\"1-2\"/>. In Hafs our lesson teaches four or five counts. When you stop, as in <x-q v=\"1:5\" w=\"4\" stop/>, you may hold the long vowel for two, four or six."
+  },
+  "73": {
+   "tr": "And after you have made the letters good, you must know the places to stop",
+   "ex": "Reading well is more than letters. If you stop in the wrong place, the listener may understand something else."
+  },
+  "74": {
+   "tr": "and to start. They are divided, then, into three: tamm, kafi and hasan.",
+   "ex": "Tamm means complete, kafi means sufficient and hasan means good. These are the three good stops. Line 77 adds a fourth, the ugly one."
+  },
+  "75": {
+   "tr": "They are for words that make complete sense. If there is no link with what follows, or if the link is only in meaning, start with what follows.",
+   "ex": "This line gives you two stops. With no link at all, it is a complete stop. If only the subject goes on, it is a sufficient one. After both, stop, breathe and go on with the next word."
+  },
+  "76": {
+   "tr": "These are the tamm and then the kafi. But if the link is in the wording, do not start there, except at the ends of ayahs, where you may. That one is the hasan.",
+   "ex": "After <x-q v=\"1:2\" w=\"1-2\"/> you may stop, because it makes sense. But the next words belong to it in grammar, so go back a little and join. At the end of an ayah you may simply go on with the next ayah."
+  },
+  "77": {
+   "tr": "A stop where the sense is not complete is ugly. You may stop there when you are forced to, and then you start again from before it.",
+   "ex": "An example is to stop on <x-q v=\"1:2\" w=\"1\"/> alone: “Praise” does not tell us anything yet. If your breath runs out, stop, then go back and join the words."
+  },
+  "78": {
+   "tr": "There is no stop in the Quran that you must make, and none that is forbidden, except one that has a reason.",
+   "ex": "Zakariyya al-Ansari and Ali al-Qari explain it like this. Missing a stop is not a sin in itself. A stop is forbidden if someone chooses it on purpose to give a false meaning, such as stopping after “There is no god”."
+  },
+  "79": {
+   "tr": "Know the words that are written apart and together, and the ta, as they have come in the leading mushaf.",
+   "ex": "This helps when your breath runs out. If two small words are written apart, you may stop on the first. If they are written as one, stop only at the end. Zakariyya al-Ansari says that the leading mushaf is Uthman’s own copy. Ali al-Qari says it means all the copies that he sent out."
+  },
+  "80": {
+   "tr": "So cut in ten words <x-a>أَن لَّا</x-a>: with <x-a>مَلْجَأ</x-a>, and with <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "“That not” is written as two words in ten places. In other places it is usually one word, <x-a>ألا</x-a>. The first two places are al-Tawbah <x-q v=\"9:118\" w=\"16-18\"/> and Hud <x-q v=\"11:14\" w=\"9-13\"/>. A place in al-Anbiya <x-q v=\"21:87\" w=\"14-16\"/> is disputed. Our mushaf writes it apart."
+  },
+  "81": {
+   "tr": "and with <x-a>تَعْبُدُوا</x-a> in Ya-Sin and the second in Hud; with <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a>, and <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "That makes six more: Ya-Sin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, al-Mumtahanah <x-q v=\"60:12\" w=\"8-10\"/>, al-Hajj <x-q v=\"22:26\" w=\"6-8\"/>, al-Qalam <x-q v=\"68:24\" w=\"1-3\"/> and al-Dukhan <x-q v=\"44:19\" w=\"1-4\"/>. The first one in Hud is joined: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "and with <x-a>أَن لَّا يَقُولُوا</x-a> and <x-a>لَا أَقُولَ</x-a>. Cut <x-a>إِن مَّا</x-a> in al-Ra‘d. Join the one with a fathah. And <x-a>عَن مَّا</x-a>",
+   "ex": "The last two of the ten are both in al-A‘raf: <x-q v=\"7:169\" w=\"24-26\"/> and <x-q v=\"7:105\" w=\"3-5\"/>. “If” is written apart in al-Ra‘d <x-q v=\"13:40\" w=\"1-2\"/>. The one with a fathah is <x-a>أما</x-a>, always one word, as in <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "with <x-a>نُهُوا</x-a>, cut it. Cut <x-a>مِن مَّا</x-a> in al-Rum and al-Nisa. The one in al-Munafiqun is disputed. Cut <x-a>أَم مَّنْ</x-a> with <x-a>أَسَّسَ</x-a>,",
+   "ex": "The places are al-A‘raf <x-q v=\"7:166\" w=\"3-5\"/>, al-Rum <x-q v=\"30:28\" w=\"8-10\"/>, al-Nisa <x-q v=\"4:25\" w=\"10-12\"/> and al-Tawbah <x-q v=\"9:109\" w=\"10-12\"/>. In al-Munafiqun the old copies differed. Our mushaf writes it apart: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "in Fussilat, in al-Nisa and in the surah of the sacrifice. Cut <x-a>حَيْثُ مَا</x-a>, and <x-a>أَن لَّمْ</x-a> with a fathah. And with a kasrah, <x-a>إِنَّ مَا</x-a>",
+   "ex": "The three places of <x-a>أم من</x-a> are Fussilat <x-q v=\"41:40\" w=\"14-15\"/>, al-Nisa <x-q v=\"4:109\" w=\"14-15\"/> and al-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> is twice in al-Baqarah: <x-q v=\"2:144\" w=\"15-16\"/> and <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> is in al-An‘am <x-q v=\"6:131\" w=\"2-3\"/> and al-Balad <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "in al-An‘am. With a fathah, cut it before <x-a>يَدْعُونَ</x-a>, both times. Those in al-Anfal and al-Nahl are disputed.",
+   "ex": "The one with a kasrah is al-An‘am <x-q v=\"6:134\" w=\"1-2\"/>. The two with a fathah are al-Hajj <x-q v=\"22:62\" w=\"6-8\"/> and Luqman <x-q v=\"31:30\" w=\"6-8\"/>. The disputed ones are al-Anfal <x-q v=\"8:41\" w=\"2\"/> and al-Nahl <x-q v=\"16:95\" w=\"7\"/>. Our mushaf joins both."
+  },
+  "86": {
+   "tr": "Cut <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. They differ over the one with <x-a>رُدُّوا</x-a>, and over <x-a>قُلْ بِئْسَمَا</x-a> too. And joining is the way in",
+   "ex": "The first is in Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. The second is in al-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, written apart in our mushaf. The third is in al-Baqarah <x-q v=\"2:93\" w=\"20-22\"/>, joined in our mushaf. The sentence ends in the next line."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> and <x-a>اشْتَرَوْا</x-a>. Cut <x-a>فِي مَا</x-a> with <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, and <x-a>يَبْلُوَ</x-a> both times,",
+   "ex": "<x-a>بئسما</x-a> is one word in al-A‘raf <x-q v=\"7:150\" w=\"9-10\"/> and al-Baqarah <x-q v=\"2:90\" w=\"1-2\"/>. Then come eleven places of <x-a>في ما</x-a>. The first five are al-An‘am <x-q v=\"6:145\" w=\"4-6\"/>, al-Nur <x-q v=\"24:14\" w=\"10-12\"/>, al-Anbiya <x-q v=\"21:102\" w=\"5-7\"/>, al-Ma’idah <x-q v=\"5:48\" w=\"37-39\"/> and the end of al-An‘am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "the second with <x-a>فَعَلْنَ</x-a>, al-Waqi‘ah, al-Rum, both in al-Zumar, and al-Shu‘ara. And join the others.",
+   "ex": "These six are al-Baqarah <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqi‘ah <x-q v=\"56:61\" w=\"6-7\"/>, al-Rum <x-q v=\"30:28\" w=\"14-15\"/>, al-Zumar <x-q v=\"39:3\" w=\"21-22\"/> and <x-q v=\"39:46\" w=\"13-14\"/>, and al-Shu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. The poet’s son takes the last words as “join every place but these eleven”. Al-Qari says that only al-Shu‘ara is agreed. In the other ten the copies differ, and apart is preferred."
+  },
+  "89": {
+   "tr": "Join <x-a>فَأَيْنَمَا</x-a>, like the one in al-Nahl. A difference is reported in al-Shu‘ara, al-Ahzab and al-Nisa.",
+   "ex": "“Wherever” is one word in al-Baqarah <x-q v=\"2:115\" w=\"4\"/> and al-Nahl <x-q v=\"16:76\" w=\"15\"/>. In the three disputed places our mushaf writes it apart in al-Shu‘ara <x-q v=\"26:92\" w=\"3-4\"/>, and joins it in al-Ahzab <x-q v=\"33:61\" w=\"2\"/> and al-Nisa <x-q v=\"4:78\" w=\"1\"/>. Everywhere else it is apart."
+  },
+  "90": {
+   "tr": "Join <x-a>فَإِلَّمْ</x-a> in Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> and <x-a>نَجْمَعَ</x-a>, and <x-a>كَيْلَا</x-a> with <x-a>تَحْزَنُوا</x-a>, and with <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "The places are Hud <x-q v=\"11:14\" w=\"1\"/>, al-Kahf <x-q v=\"18:48\" w=\"13-14\"/>, al-Qiyamah <x-q v=\"75:3\" w=\"3-4\"/>, Al Imran <x-q v=\"3:153\" w=\"14-15\"/> and al-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Each is written as one word, so do not stop in the middle of it."
+  },
+  "91": {
+   "tr": "and in al-Hajj, and with <x-a>عَلَيْكَ حَرَج</x-a>. And they cut <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> and <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "The last two joined ones are al-Hajj <x-q v=\"22:5\" w=\"50\"/> and al-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Written apart are al-Nur <x-q v=\"24:43\" w=\"31-33\"/>, al-Najm <x-q v=\"53:29\" w=\"2-4\"/>, Ghafir <x-q v=\"40:16\" w=\"1-2\"/> and al-Dhariyat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Cut <x-a>مَالِ</x-a> with <x-a>هَٰذَا</x-a>, with <x-a>الَّذِينَ</x-a> and with <x-a>هَٰؤُلَاءِ</x-a>. Join <x-a>تَحِينَ</x-a> in the leading mushaf, but this was called a mistake.",
+   "ex": "The first is written apart in al-Kahf <x-q v=\"18:49\" w=\"10-11\"/>, al-Furqan <x-q v=\"25:7\" w=\"2-3\"/>, al-Ma‘arij <x-q v=\"70:36\" w=\"1-2\"/> and al-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. The second is in surah Sad. Abu Ubayd said that he saw the <x-a>ت</x-a> joined to <x-a>حين</x-a> in that mushaf. Others did not accept it, and our mushaf has <x-q v=\"38:3\" w=\"8-9\"/>. Some copies of the poem say “it was said: no” here."
+  },
+  "93": {
+   "tr": "Join <x-a>وَزَنُوهُمْ</x-a> and <x-a>كَالُوهُمْ</x-a>. In the same way, do not separate a word from <x-a>ال</x-a>, <x-a>يَا</x-a> or <x-a>هَا</x-a>.",
+   "ex": "In al-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> there is no alif after the <x-a>و</x-a>, so “them” is part of the word and you cannot stop before it. Al- (the), <i>ya</i> (O) and the <i>ha</i> that calls attention also belong to the next word, as in <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> and <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> in al-Zukhruf he wrote with an open ta, and in al-A‘raf, al-Rum, Hud, Maryam and al-Baqarah.",
+   "ex": "“Mercy” is usually written with <x-a>ة</x-a>, and you stop on it with an <i>h</i>. In seven places it has an open <x-a>ت</x-a>, and Hafs stops with a <i>t</i>: al-Zukhruf <x-q v=\"43:32\" w=\"3\"/> and <x-q v=\"43:32\" w=\"21\"/>, al-A‘raf <x-q v=\"7:56\" w=\"11\"/>, al-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/> and al-Baqarah <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> is there too, and three times in al-Nahl, twice in Ibrahim, all of them the last ones, and the second in al-Ma’idah, with <x-a>هَمَّ</x-a>;",
+   "ex": "“Favour” has an open <x-a>ت</x-a> in eleven places. “There” is al-Baqarah <x-q v=\"2:231\" w=\"27\"/>. In al-Nahl they are <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> and <x-q v=\"16:114\" w=\"8\"/>. In Ibrahim they are <x-q v=\"14:28\" w=\"6\"/> and <x-q v=\"14:34\" w=\"8\"/>. In al-Ma’idah it is <x-q v=\"5:11\" w=\"5\"/>, the ayah about the people who “planned” to attack."
+  },
+  "96": {
+   "tr": "then Luqman and Fatir, like al-Tur, and Al Imran. <x-a>لَعْنَت</x-a> is there and in al-Nur.",
+   "ex": "The last four of the eleven are Luqman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, al-Tur <x-q v=\"52:29\" w=\"4\"/> and Al Imran <x-q v=\"3:103\" w=\"8\"/>. “Curse” has an open <x-a>ت</x-a> in Al Imran <x-q v=\"3:61\" w=\"22\"/> and al-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "And <x-a>امْرَأَت</x-a> is in Yusuf, Al Imran, al-Qasas and al-Tahrim. <x-a>مَعْصِيَت</x-a> is only in the surah that begins “Allah has heard”.",
+   "ex": "“Wife” has an open <x-a>ت</x-a> when her husband is named with her: Yusuf <x-q v=\"12:30\" w=\"5\"/> and <x-q v=\"12:51\" w=\"18\"/>, Al Imran <x-q v=\"3:35\" w=\"3\"/>, al-Qasas <x-q v=\"28:9\" w=\"2\"/>, and al-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> and <x-q v=\"66:11\" w=\"6\"/>. “Disobedience” is twice in al-Mujadilah: <x-q v=\"58:8\" w=\"16\"/> and <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> is in al-Dukhan. <x-a>سُنَّت</x-a> is in Fatir, every one, in al-Anfal, and another in Ghafir.",
+   "ex": "“Tree” is in al-Dukhan <x-q v=\"44:43\" w=\"2\"/>. “Way” has an open <x-a>ت</x-a> in five places: three in one ayah of Fatir <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> and <x-q v=\"35:43\" w=\"24\"/>, then al-Anfal <x-q v=\"8:38\" w=\"15\"/> and Ghafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> in al-Waqi‘ah, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a>, and <x-a>كَلِمَت</x-a>",
+   "ex": "Each of these has an open <x-a>ت</x-a> in one place: al-Qasas <x-q v=\"28:9\" w=\"4\"/>, al-Waqi‘ah <x-q v=\"56:89\" w=\"3\"/>, al-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> and al-Tahrim <x-q v=\"66:12\" w=\"2\"/>. The place of the last word comes in the next line."
+  },
+  "100": {
+   "tr": "in the middle of al-A‘raf. And every word over which they differ, as plural or as singular, is known with the open ta.",
+   "ex": "The place in al-A‘raf is <x-q v=\"7:137\" w=\"13\"/>. The second part gives a general rule. If some readers read a word as one and others read it as many, it is written with an open <x-a>ت</x-a>, as in <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> and <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Begin a verb that has a joining alif with a dammah, if the third letter of the verb has a dammah.",
+   "ex": "A joining alif (hamzat al-wasl, <x-a>ٱ</x-a>) is said only when you begin with the word. A dammah is a short <i>u</i>. In <x-q v=\"2:58\" w=\"3\"/> the third letter has one, so begin with <i>u</i>. The lesson lists five verbs where you begin with <i>i</i> all the same."
+  },
+  "102": {
+   "tr": "Give it a kasrah when that letter has a kasrah or a fathah. In nouns, other than the lam of al-, it has a kasrah too, and in",
+   "ex": "If the third letter has <i>i</i> or <i>a</i>, begin with <i>i</i>, as in <x-q v=\"2:60\" w=\"6\"/> and <x-q v=\"20:24\" w=\"1\"/>. The word al- begins with <i>a</i>, as in <x-q v=\"1:2\" w=\"1\"/>. Al-Qari reads the last word of this line as “complete”, not as “and in”."
+  },
+  "103": {
+   "tr": "son, with daughter, man, and two, and woman, and name, with the feminine two.",
+   "ex": "These seven nouns also begin with <i>i</i>. In the Quran they look like this: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> and <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Take care not to stop with the full vowel. But if you use rawm, then a part of the vowel,",
+   "ex": "You stop on a letter with no vowel. Rawm is an extra way: you say a small part of the vowel, so softly that only someone near you can hear it."
+  },
+  "105": {
+   "tr": "except with a fathah or a nasb. And make ishmam, a sign for the <i>u</i> sound, in raf‘ and dammah.",
+   "ex": "Rawm is for <i>u</i> and <i>i</i>, not for <i>a</i>. Ishmam is only for <i>u</i>: stop with no vowel, then round your lips with no sound. It is seen, not heard. Nasb and raf‘ are the names of an <i>a</i> and a <i>u</i> that come from grammar."
+  },
+  "106": {
+   "tr": "My poem, the Muqaddimah, has now reached its end. It is a gift from me to the reader of the Quran.",
+   "ex": "The poet calls the whole poem a present to you, the one who recites."
+  },
+  "107": {
+   "tr": "Its lines are qaf and zay in number. Whoever masters tajweed will win right guidance.",
+   "ex": "This line is not by Ibn al-Jazari. Later scholars added it to count the lines. In the old system letters stand for numbers: <x-a>ق</x-a> is 100 and <x-a>ز</x-a> is 7, so the poem has 107 lines. The two added lines are not in that number."
+  },
+  "108": {
+   "tr": "Praise of Allah is its seal, and after that, blessings and peace.",
+   "ex": "A seal closes a letter. The poet closes the poem with praise and a prayer, just as it began."
+  },
+  "109": {
+   "tr": "On the chosen Prophet, his family, his companions and those who follow his way.",
+   "ex": "This line was also added by later scholars, to complete the prayer in the line before it. That is why printed copies do not agree on its words, and some leave it out."
+  }
+ }
+}
