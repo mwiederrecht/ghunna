@@ -1,0 +1,346 @@
+{
+ "dir": "ltr",
+ "nu": "latn",
+ "names": "en",
+ "translit": {
+  "ḥ": "x",
+  "ʿ": "c",
+  "dh": "ḏ",
+  "ā": "aa",
+  "ī": "ii",
+  "ū": "uu",
+  "ē": "ee",
+  "ʾ": "’"
+ },
+ "mushaf": "so/",
+ "font": "atkinson",
+ "poem": {
+  "tuhfah": "Tuxfatul Atfaal",
+  "jazariyyah": "al-Muqaddimah al-Jazariyyah"
+ },
+ "groups": {
+  "ghunnah": "Ghunnada",
+  "rules": "Xeerarka",
+  "recitations": "Qiraa’ooyinka",
+  "practice": "Tababar",
+  "about": "Ku saabsan"
+ },
+ "pages": {
+  "404": "Bogga lama helin",
+  "home": "Waa maxay ghunno?",
+  "how-long": "Intee baa la hayaa?",
+  "heavy-light-ghunnah": "Ghunno culus iyo mid fudud",
+  "rules": "Xeerarka oo dhan",
+  "noon-sakinah": "Nuunka reeban iyo tanwiinta",
+  "izhar": "Idhaar",
+  "idgham": "Idqaam",
+  "iqlab": "Iqlaab",
+  "ikhfa": "Ikhfaa",
+  "meem-sakinah": "Miimka reeban",
+  "qalqalah": "Qalqala",
+  "madd": "Madka (shaqalka dheer)",
+  "madd-hamzah": "Madka iyo hamsada",
+  "madd-sukoon": "Madka iyo reebka",
+  "heavy-light": "Xarfaha culus iyo kuwa fudud",
+  "ra": "Xeerarka ra’da",
+  "lam": "Xeerarka laamka",
+  "makharij": "Meelaha xarfuhu ka soo baxaan",
+  "sifat": "Sifooyinka xarfaha",
+  "idgham-kinds": "Noocyada kale ee idqaamka",
+  "waqf": "Istaagga iyo calaamadihiisa",
+  "stop-shaddah": "Ku istaagga xaraf shadda leh",
+  "hamzat-wasl": "Hamsatul wasl",
+  "special-words": "Erayada gaarka ah iyo saktiga",
+  "basmalah": "Basmalada labada suuradood dhexdooda",
+  "qiraat": "Tobanka qiraa’o",
+  "prophet": "Sidee buu Nabigu ﷺ u akhrin jiray?",
+  "ahruf": "Toddobada xaraf",
+  "hafs-warsh": "Xafs iyo Warsh",
+  "qiraat-tajweed": "Sida tajwiidku ugu kala duwan yahay",
+  "scripts": "Sababta musxafyadu u kala muuqaal duwan yihiin",
+  "tool": "Waa xeerkee kani?",
+  "practice": "Dhegayso oo dooro",
+  "charts": "Jadwallo la daabaco",
+  "teachers": "Macallimiinta",
+  "start": "Sidee loo bilaabaa barashada?",
+  "obligatory": "Tajwiidku ma waajib baa?",
+  "about": "Ku saabsan boggan",
+  "privacy": "Asturnaanta"
+ },
+ "slugs": {
+  "404": "404",
+  "home": "",
+  "how-long": "intee-le-eg-tahay-ghunnadu",
+  "heavy-light-ghunnah": "ghunno-culus-iyo-mid-fudud",
+  "rules": "xeerarka-tajwiidka",
+  "noon-sakinah": "nuunka-reeban-iyo-tanwiinta",
+  "izhar": "idhaar",
+  "idgham": "idqaam",
+  "iqlab": "iqlaab",
+  "ikhfa": "ikhfaa",
+  "meem-sakinah": "miimka-reeban",
+  "qalqalah": "qalqala",
+  "madd": "madka",
+  "madd-hamzah": "mad-mutasil-iyo-munfasil",
+  "madd-sukoon": "mad-caarid-iyo-laasim",
+  "heavy-light": "xarfaha-culus-iyo-kuwa-fudud",
+  "ra": "xeerarka-rada",
+  "lam": "xeerarka-laamka",
+  "makharij": "makhaarijta-xuruufta",
+  "sifat": "sifooyinka-xarfaha",
+  "idgham-kinds": "noocyada-idqaamka",
+  "waqf": "waqfiga-iyo-calaamadihiisa",
+  "stop-shaddah": "ku-istaagga-shaddada",
+  "hamzat-wasl": "hamsatul-wasl",
+  "special-words": "erayada-gaarka-ah-ee-xafs",
+  "basmalah": "basmalada-suuradaha-dhexdooda",
+  "qiraat": "tobanka-qiraao",
+  "prophet": "sidee-buu-nabigu-u-akhrin-jiray",
+  "ahruf": "toddobada-xaraf",
+  "hafs-warsh": "xafs-iyo-warsh",
+  "qiraat-tajweed": "tajwiidka-qiraaooyinka-kale",
+  "scripts": "farta-musxafyada",
+  "tool": "waa-xeerkee",
+  "practice": "tababar",
+  "charts": "jadwallada-tajwiidka",
+  "teachers": "macallimiinta",
+  "start": "sida-loo-barto-tajwiidka",
+  "obligatory": "tajwiidku-ma-waajib-baa",
+  "about": "ku-saabsan",
+  "privacy": "asturnaanta"
+ },
+ "rules": {
+  "ghunnah-mushaddadah": [
+   "Ghunno",
+   "Nuun ama miim shadda leh: codka ka soo saar sanka oo hay qiyaastii laba xarako."
+  ],
+  "izhar-halqi": [
+   "Idhaar",
+   "Nuun reeban (ama tanwiin) oo ka horreeya xarafka dhuunta {n}: nuunka si cad u dheh, codka sankana ha hayn."
+  ],
+  "izhar-mutlaq": [
+   "Idhaar hal eray gudihiis",
+   "Nuunka iyo {n} waxay ku kulmeen hal eray gudihiis, markaa isma milmaan: nuunka si cad u dheh."
+  ],
+  "idgham-bighunnah": [
+   "Idqaam ghunno leh",
+   "Codka nuunku wuxuu ku milmaa {n} oo erayga xiga ku bilaabmo, codka sankana waxaa la hayaa qiyaastii laba xarako."
+  ],
+  "idgham-bila-ghunnah": [
+   "Idqaam aan ghunno lahayn",
+   "Codka nuunku gebi ahaanba wuxuu ku milmaa {n}. Cod san ahi kuma haro."
+  ],
+  "iqlab": [
+   "Iqlaab",
+   "Marka ب ku xigto, codka nuunku wuxuu noqdaa miim jilicsan, codka sankana waxaa la hayaa qiyaastii laba xarako."
+  ],
+  "ikhfa-haqiqi": [
+   "Ikhfaa",
+   "Marka {n} ku xigto, nuunka waa la qariyaa: carrabku meesha nuunka ma taabto, codka sankana waxaa la hayaa qiyaastii laba xarako."
+  ],
+  "ikhfa-shafawi": [
+   "Ikhfaaga miimka",
+   "Miim reeban oo ب ku xigto: miim jilicsan oo codka sanka la hayo qiyaastii laba xarako."
+  ],
+  "idgham-shafawi": [
+   "Idqaamka miimka",
+   "Miim reeban ayaa la kulantay miim kale: waxay noqdaan hal miim oo codka sanka la hayo."
+  ],
+  "izhar-shafawi": [
+   "Miim cad",
+   "Miim reeban oo {n} ku xigto: bushimaha isku qabo oo si cad u dheh, codka sankana ha hayn."
+  ],
+  "lam-qamariyyah": [
+   "Xaraf dayaxeed",
+   "Laamka “al-” si cad ayaa loo dhahaa marka {n} ku xigto."
+  ],
+  "lam-shamsiyyah": [
+   "Xaraf qorraxeed",
+   "Laamka “al-” waa la qoraa laakiin lama dhaho; beddelkeeda {n} ayaa shadda qaadata."
+  ],
+  "lam-jalalah-tafkhim": [
+   "Laamka culus ee magaca Allaah",
+   "Shaqalka ka horreeya waa a ama u, markaa laamka magacu waa culus yahay."
+  ],
+  "lam-jalalah-tarqiq": [
+   "Laamka fudud ee magaca Allaah",
+   "Shaqalka ka horreeya waa i, markaa laamka magacu waa fudud yahay."
+  ],
+  "tafkhim-istila": [
+   "Xaraf culus",
+   "Mid ka mid ah toddobada xaraf ee had iyo jeer culus: gadaasha carrabka ayaa kor u kacda."
+  ],
+  "ra-tafkhim": [
+   "Ra’ culus",
+   "Ra’dani waa culus tahay, waxaana sabab u ah shaqalka saaran ama ka horreeya, ama xaraf culus oo isla erayga kaga dambeeya."
+  ],
+  "ra-tarqiq": [
+   "Ra’ fudud",
+   "Ra’dani waa fudud tahay, waxaana sabab u ah shaqalka i, ama ya’ ka horraysa marka la istaago."
+  ],
+  "ra-takrir": [
+   "Ra’ shadda leh",
+   "Ha gariirin: hal taabasho oo adag oo carrabka ah."
+  ],
+  "bayan-dad-zha": [
+   "ض oo ظ ku xigto",
+   "Laba xaraf oo isku dhow ayaa kulmay: mid walba si cad u dheh."
+  ],
+  "rawm": [
+   "Rawm (ikhtiyaar marka la istaago)",
+   "Marka aad istaagto waxaad maqashiin kartaa qayb yar oo daciif ah oo ka mid ah shaqalka ugu dambeeya."
+  ],
+  "ishmam": [
+   "Ishmaam (ikhtiyaar marka la istaago)",
+   "Marka aad ku istaagto shaqalka u, bushimaha waad soo ururin kartaa adigoon cod samayn."
+  ],
+  "waqf-ta-maftuha": [
+   "Ku istaag t",
+   "Dhammaadkan waxaa lagu qoray ta’ furan, markaa haddii halkan la istaago codka t waa haraa."
+  ],
+  "idgham-mithlayn": [
+   "Laba xaraf oo isku mid ah",
+   "Kan hore waa reeban yahay, markaa labadu waxay noqdaan hal xaraf oo shadda leh."
+  ],
+  "idgham-mutajanisayn": [
+   "Laba xaraf oo meel qura ka soo baxa",
+   "Kan hore wuxuu ku milmaa {n}, oo isla meesha ka soo baxda."
+  ],
+  "idgham-mutaqaribayn": [
+   "Laba xaraf oo isku dhow",
+   "Kan hore wuxuu ku milmaa {n}, oo meel u dhow ka soo baxda."
+  ],
+  "qalqalah-sughra": [
+   "Qalqala",
+   "Xaraf ka mid ah قطب جد oo reeban: codku si fudud ha u boodo."
+  ],
+  "qalqalah-kubra": [
+   "Qalqala xoog leh",
+   "Waxaad ku istaagaysaa xaraf ka mid ah قطب جد: boodada codku way ka xoog badan tahay."
+  ],
+  "madd-tabii": [
+   "Mad dabiici",
+   "Shaqal dheer oo aan wax dheereeya ka dambayn: laba xarako."
+  ],
+  "madd-badal": [
+   "Mad badal",
+   "Hamsadu waxay ka horraysaa shaqalka dheer: Xafs waa u laba xarako."
+  ],
+  "madd-muttasil": [
+   "Mad mutasil",
+   "Hamso ayaa isla erayga kaga dambaysa shaqalka dheer: afar ama shan xarako."
+  ],
+  "madd-munfasil": [
+   "Mad munfasil",
+   "Shaqalka dheer wuxuu ku dhammaaday eray, hamsona erayga xiga ayay ku bilaabatay: afar ama shan xarako."
+  ],
+  "madd-arid-lissukun": [
+   "Mad caarid (istaagga dartiis)",
+   "Istaaggu wuxuu reeb geliyaa shaqalka dheer gadaashiis: laba, afar ama lix xarako."
+  ],
+  "madd-lin": [
+   "Mad liin (mad jilicsan)",
+   "Waxaad istaagtay woow ama ya’ jilicsan ka dib: laba, afar ama lix xarako."
+  ],
+  "madd-lazim-kalimi-muthaqqal": [
+   "Mad laasim",
+   "Xaraf shadda leh ayaa isla erayga kaga dambeeya shaqalka dheer: lix xarako."
+  ],
+  "madd-lazim-kalimi-mukhaffaf": [
+   "Mad laasim",
+   "Xaraf had iyo jeer reeban ayaa ka dambeeya shaqalka dheer: lix xarako."
+  ],
+  "madd-lazim-harfi-muthaqqal": [
+   "Mad laasim oo xarafka furitaanka ah",
+   "Magaca xarafka waxaa la dheereeyaa lix xarako, wuxuuna ku milmaa kan xiga."
+  ],
+  "madd-lazim-harfi-mukhaffaf": [
+   "Mad laasim oo xarafka furitaanka ah",
+   "Magaca xarafka waxaa la dheereeyaa lix xarako."
+  ],
+  "madd-iwad": [
+   "Mad ciwad (ku istaagga -an)",
+   "Marka la istaago, dhammaadka -an wuxuu noqdaa aa dheer oo laba xarako ah (ta’da xiran ma aha)."
+  ],
+  "hamzat-wasl": [
+   "Alifka isku xirka",
+   "Waa la qoraa, laakiin lama dhaho marka erayga laga soo xiro kii ka horreeyay."
+  ],
+  "silent": [
+   "Xaraf aamusan",
+   "Waa la qoraa, laakiin lama dhaho."
+  ],
+  "sakt": [
+   "Sakt",
+   "In yar hakad adigoon neefsan, dabadeed sii wad."
+  ]
+ },
+ "reciters": {
+  "6": "Maxmuud Khaliil al-Xusari",
+  "13": "Sacad al-Ghaamidi",
+  "7": "Mishaari Raashid al-Cafaasi",
+  "9008": "Maahir al-Mucayqili",
+  "1": "Cabdulbaasid Cabdisamad (tartiib, codayn)",
+  "9002": "Maxamed al-Luxaydaan",
+  "warsh": "al-Xusari (Warsh)",
+  "qalun": "al-Xusari (Qaaluun)",
+  "duri": "al-Xusari (ad-Duuri)"
+ },
+ "name": "Soomaali",
+ "checked": false,
+ "count": {
+  "one": "{n} xarako",
+  "other": "{n} xarako"
+ },
+ "ui": {
+  "play": "Daar",
+  "slow": "Ka gaabi",
+  "loop": "Ku celi",
+  "soon": "Weli waa la qorayaa",
+  "share": "Boggan u dir fasalka",
+  "copied": "Linkiga waa la koobiyeeyay. Fasalkaaga ugu dheji.",
+  "print": "Daabac boggan",
+  "sheet": "Daabac jadwalkan",
+  "ayah": "Aayadda oo dhan",
+  "change": "(taabo si aad qaariga u beddesho)",
+  "line": "baydka",
+  "fullPoem": "gabayga oo dhammaystiran",
+  "read": "akhri",
+  "source": "Isha",
+  "onPage": "Boggan waxaa ku jira",
+  "home": "Ghunno",
+  "next": "Marka xigta baro",
+  "sources": "Halka ay tani ka timid",
+  "skip": "U bood bogga",
+  "menu": "Liiska weyn",
+  "dev": "Barnaamij-sameeyayaasha",
+  "devLong": "Barnaamij-sameeyayaasha: maktabadda ghunna",
+  "crumb": "Halkan ayaad joogtaa",
+  "footer": "Bogga",
+  "teacher": "Tajwiidka dhegta ayaa lagu bartaa, macallinna waa laga qaataa. Bogaggan u isticmaal inaad ku fahamto oo ku tababarato, macallinna ha ku dhegaysto.",
+  "credit": "Qoraalka Quraanka: Tanzil. Akhriska waxaa laga soo daarayaa quranicaudio.com iyo mp3quran.net. Xeerarku waa riwaayadda Xafs ee Caasim, dariiqa ash-Shaadibiyya, haddii aan bog kale sheegin.",
+  "dg": {
+   "nose": "san",
+   "mouth": "af",
+   "tongue": "carrab",
+   "palate": "dhabxanagga jilicsan",
+   "lips": "bushimo"
+  },
+  "player": {
+   "play": "Daar",
+   "stop": "Jooji",
+   "fail": "Duubistan ma soo furmin. Qaari kale isku day.",
+   "from": "Akhriska waxaa laga keenay",
+   "now": "Qaariga:"
+  }
+ },
+ "sources": {
+  "SOXARAF": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 6</a>",
+  "SOREEB": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 7-8</a>",
+  "SOMAD": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 25-26</a>",
+  "SOWEYN": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 34-35</a>",
+  "SOXAFS": "<a href=\"https://d1.islamhouse.com/data/so/ih_books/single/so_the_rulings_of_the_tajweed.pdf\" rel=\"noopener\">CabdiRisaaq Maxamed Cilmi, Xeerarka tajwiidka Qur’aanka, b. 44</a>",
+  "SOKORDHAB": "<a href=\"https://files.eric.ed.gov/fulltext/EJ1412614.pdf\" rel=\"noopener\">Abdinur Sheikh Mohamed Mohamud, Contested education: A case study of Somalia</a>",
+  "SODUURI": "<a href=\"https://iqraonline.net/how-the-quranic-recital-of-hafs-from-asim-became-mainstream/\" rel=\"noopener\">Muhammad Sunni, How the Quranic Recital of Hafs from Asim Became Mainstream (iqraonline.net, 2023)</a>"
+ }
+}
