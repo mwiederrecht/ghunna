@@ -1,0 +1,76 @@
+<!-- title: Modeli ya waqfu | nav: waqf -->
+<section style="padding-bottom: 8px">
+  <p class="label">Modeli ya waqfu</p>
+  <h1>Kusimama ni parameter.</h1>
+  <p class="lede">Baadhi ya hukumu huwepo tu wakati wa kusimama; baadhi hutoweka kwa sababu ya
+  kusimama. Kwa hiyo jedwali lisilobadilika la annotation hulazimika kuchukulia aina moja ya
+  kusimama na kuifungia ndani. Injini hii badala yake huipokea hali ya usomaji kama input.</p>
+</section>
+
+<section id="why">
+  <h2>Kwa nini ni muhimu</h2>
+  <p>Fikiria mwisho wa aya. Msomaji akiendelea, irabu ya mwisho ya neno la mwisho inatamkwa na
+  maandishi yanaingia katika aya inayofuata: idghamu inaweza kutokea kwenye maungio, na herufi
+  ya madda iliyo mwisho wa neno kabla ya hamza ya aya inayofuata inakuwa munfaswil. Msomaji
+  akisimama, herufi ya mwisho inapoteza irabu yake, na seti nyingine ya hukumu inajitokeza
+  mahali hapo hapo: madda aridh lis-sukun kwenye herufi ya madda iliyotangulia, madda lin kwenye
+  herufi ya lin iliyotangulia, qalqala kubwa kwenye herufi ya mwisho ya qalqala, madda ya badala
+  (iwadh) kwa tanwini ya fat-ha, na chaguo za kusimama zilizopokewa, rawm na ishmam, kwa irabu
+  iliyoondoka. Maandishi mamoja, annotation mbili sahihi na tofauti. Chombo chochote
+  kinachorudisha jibu moja bila kuuliza kimekuchagulia, kimyakimya.</p>
+</section>
+
+<section id="modes">
+  <h2>Mode zilizopo</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>option</th><th>maana</th></tr>
+    <tr><td class="mono">mode: "continue"</td><td>default; maandishi yanaendelea na yanayofuata, hakuna kusimama mwishoni</td></tr>
+    <tr><td class="mono">mode: "stop"</td><td>waqfu mwisho wa maandishi: hukumu za kusimama zinatumika kwenye neno la mwisho</td></tr>
+    <tr><td class="mono">mode: "both"</td><td>muungano wa matokeo ya mode zote mbili; annotation zilizo za mode moja tu hubeba <code>appliesIn: "wasl" | "waqf"</code></td></tr>
+    <tr><td class="mono">stopAt: n</td><td>simama baada ya neno la n na uendelee kwenye neno la n+1: hukumu za kusimama kwenye neno la n, hukumu za kuanza tena kwenye neno linalofuata</td></tr>
+    <tr><td class="mono">startFresh: true</td><td>chukulia mwanzo wa maandishi kuwa mwanzo wa kusoma: hamzatul-wasl inatamkwa kwa irabu yake ya kuanzia iliyokokotolewa, na shadda iliyotokana na idghamu ya kutoka aya iliyotangulia inaondolewa</td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Nini kinabadilika wakati wa kusimama</h2>
+  <ul>
+    <li><b>madda aridh lis-sukun</b>: herufi ya madda kabla ya herufi ya mwisho ya neno
+      linalosimamiwa; harakah mbili, nne au sita wakati wa kusimama.</li>
+    <li><b>madda lin</b>: waw au ya yenye sukuni baada ya fat-ha kabla ya sukuni ya kusimama;
+      urefu ule ule wa aina tatu.</li>
+    <li><b>qalqala kubwa</b>: herufi ya qalqala inayomalizia usomaji.</li>
+    <li><b>madda iwadh</b>: tanwini ya fat-ha inabadilishwa na alif ya harakah mbili.</li>
+    <li><b>rawm na ishmam</b>: chaguo za utendaji zilizopokewa kwa dhamma au kasra iliyoondoka,
+      zinazotolewa kama hiari na si wajibu.</li>
+    <li><b>ta iliyo wazi</b>: pale ta ya kike inapoandikwa wazi katika rasm, kusimama
+      hubakiza sauti ya t; injini hulitaja hilo wakati wa kusimama.</li>
+    <li>na kwa upande wa pili, idghamu kwenye maungio, munfaswil kuingia aya inayofuata, na
+      hukumu kama hizo zinazovuka mipaka huwepo tu katika kuendelea.</li>
+  </ul>
+  <p>Pale sababu mbili za madda zinapogombana wakati wa kusimama (kwa mfano aridh dhidi ya
+  muttaswil iliyopo), kipaumbele cha aqwa al-maddayn hutumika: sababu yenye nguvu zaidi ndiyo
+  inayotawala.</p>
+</section>
+
+<section id="marks">
+  <h2>Alama za kusimama zilizochapishwa</h2>
+  <p>Alama za kusimama za msahafu ni mwongozo uliochapishwa kwa ajili ya msomaji: wapi kusimama
+  ni lazima, kunapendelewa, kunaruhusiwa au hakupendezi, na wapi kipumziko bila kuvuta pumzi
+  kimepokewa. Haziwezi kukokotolewa kutoka maandishi na hazichukuliwi kuwa hukumu; maktaba
+  inazibeba kama data, kwa kila aya, kupitia <code>getWaqfMarks</code>:</p>
+  <div class="scroller"><table class="canon">
+    <tr><th>alama</th><th>aina</th><th>maana</th></tr>
+    <tr><td class="ar">ۘ</td><td class="mono">lazim</td><td>ni lazima kusimama</td></tr>
+    <tr><td class="ar">ۗ</td><td class="mono">preferred-stop</td><td>kusimama kunapendelewa (qila)</td></tr>
+    <tr><td class="ar">ۚ</td><td class="mono">permitted</td><td>kusimama kunaruhusiwa (jim)</td></tr>
+    <tr><td class="ar">ۖ</td><td class="mono">preferred-continue</td><td>kuendelea kunapendelewa (sila)</td></tr>
+    <tr><td class="ar">ۙ</td><td class="mono">forbidden</td><td>usisimame (la)</td></tr>
+    <tr><td class="ar">ۛ</td><td class="mono">muanaqah</td><td>simama mahali pamoja kati ya pawili, si pote</td></tr>
+    <tr><td class="ar">ۜ</td><td class="mono">sakt</td><td>kipumziko bila kuvuta pumzi, sehemu zilizopokewa</td></tr>
+    <tr><td class="ar">۩</td><td class="mono">sajdah</td><td>alama ya sijda</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Sehemu nne za sakt za Hafs kwa njia ya al-Shatibiyyah ni data ya
+  riwaya (<code>HAFS_SAKT_SITES</code>); sakt huzuia herufi kuingizwa kuivuka, na
+  <code>annotateVerse</code> huzitumia sehemu hizo yenyewe.</p>
+</section>

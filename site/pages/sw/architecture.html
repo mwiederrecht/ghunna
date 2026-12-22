@@ -1,0 +1,94 @@
+<!-- title: Usanifu | nav: architecture -->
+<section style="padding-bottom: 8px">
+  <p class="label">Usanifu</p>
+  <h1>Jinsi injini ilivyojengwa.</h1>
+  <p class="lede">Takriban mistari 2,100 ya TypeScript katika tabaka tatu: modeli ya herufi,
+  interpreter ya hukumu, na data ya hukumu ya declarative yenye marejeo. Hakuna dependency za
+  runtime.</p>
+</section>
+
+<section id="principles">
+  <h2>Kanuni za usanifu</h2>
+  <ul>
+    <li><b>Kokotoa kutoka herufi na alama za irabu tu.</b> Vidokezo vya matamshi
+      vilivyochapishwa katika usimbaji wa Uthmani (mim ndogo, alama ya madda, herufi ndogo
+      zisizo na irabu kama alama za matokeo) havisomwi kamwe na injini. Vimetengwa kwa ajili ya
+      uthibitishaji.</li>
+    <li><b>Hukumu ni data, injini ni interpreter.</b> Majina, marejeo na template za maelezo za
+      kila hukumu ziko katika jedwali la declarative (<code>RULE_META</code>); injini
+      hutekeleza masharti. Maelezo rasmi kwa ajili ya wanachuoni
+      (<code>docs/SPEC.md</code>) yanabaki sawa na injini kwa kutumia test.</li>
+    <li><b>Kisichoweza kukokotolewa ni data, na kinaitwa hivyo.</b> Sehemu nne za sakt za Hafs
+      ni data ya riwaya; alama za kusimama zilizochapishwa ni data ya msahafu; mapendekezo ya
+      kusimama kwa kuzingatia maana ni maoni yaliyopokewa. Hakuna kati ya haya kinachoweza
+      kukokotolewa kutoka maandishi, kwa hiyo maktaba inayabeba kama data iliyo wazi badala ya
+      kujifanya inayakokotoa.</li>
+    <li><b>Shindwa kwa kelele.</b> Codepoint zisizojulikana, alama zisizo na herufi na input
+      tupu hutupa error. Pale vyanzo vinapopokea njia mbili zinazokubalika za kusoma,
+      annotation hutolewa ikiwa na <code>confidence: "flagged"</code> badala ya kuchagua moja
+      kimyakimya.</li>
+    <li><b>Riwaya ni parameter.</b> Hafs kwa njia ya al-Shatibiyyah ni seti ya parameter ya
+      default, si dhana iliyo hard-coded. Usanifu unatenganisha usul (parameter za hukumu) na
+      farsh (usomaji wa maneno mahususi) ili riwaya nyingine ziweze kuongezwa kama seti za
+      parameter.</li>
+  </ul>
+</section>
+
+<section id="tokenizer">
+  <h2>Tabaka la 1: modeli ya herufi</h2>
+  <p>Tokenizer hugeuza string ya aya kuwa maneno na herufi, na hutatua maswali ya usimbaji
+  yanayoamua kama hukumu yoyote inayofuata inaweza kuwa sahihi:</p>
+  <ul>
+    <li>viti vya hamza: hamza iliyoandikwa juu ya alif, waw, ya, kiti cha kawaida au alif ndogo
+      ya juu ni herufi moja, yaani hamza, na kiti chake si herufi ya peke yake;</li>
+    <li>alif ndogo ya juu na herufi ndogo za sila kama irabu ndefu za herufi iliyotangulia;</li>
+    <li>shadda kama herufi kuwa maradufu, ikiwemo shadda inayotokana na idghamu kati ya maneno
+      na kati ya aya;</li>
+    <li>tanwini kama nun sakina kwa ajili ya hukumu, ikibebwa na irabu ya mwisho;</li>
+    <li>mpangilio wa combining mark unahifadhiwa kama Tanzil inavyouandika, na ndiyo maana input
+      haipaswi kufanyiwa NFC-normalize.</li>
+  </ul>
+  <p>Kasoro moja iliyopatikana wakati wa uthibitishaji ilikuwa katika tabaka hili (hamza juu ya
+  alif ndogo iliyosomwa kama herufi ya madda, <a href="/sw/residue#r-006">R-006</a>); makosa ya
+  aina hii hujificha katika modeli ya herufi, si katika hukumu, na ndiyo maana ni tabaka la
+  peke yake lenye test zake.</p>
+</section>
+
+<section id="engine">
+  <h2>Tabaka la 2: interpreter</h2>
+  <p>Injini hupitia maandishi yaliyogawanywa na kupima masharti ya kila familia ya hukumu:
+  familia za nun sakina na mim sakina kati ya maneno, hukumu za lam pamoja na maumbo ya “al-”
+  inapoungana na neno, hukumu za tafkhim pamoja na masharti ya ra kulingana na jirani zake,
+  familia nzima ya madda pamoja na kipaumbele cha aqwa al-maddayn (madda yenye nguvu zaidi)
+  pale sababu mbili zinapogombania herufi moja ya madda, na modeli ya fawatih, ambayo ndani yake
+  herufi za ufunguzi hupanuliwa kuwa majina yake yanayosomwa na hukumu hutumika kati ya majina
+  hayo. Hali ya usomaji (kuendelea, kusimama, kusimama kwenye neno, kuanza upya) huingia kama
+  <a href="/sw/waqf">parameter zilizo wazi</a>, na annotation zinazotegemea mode hubeba lebo ya
+  <code>appliesIn</code> mode zote mbili zinapoombwa.</p>
+</section>
+
+<section id="data">
+  <h2>Tabaka la 3: data ya hukumu</h2>
+  <p><code>RULE_META</code> inabeba, kwa kila moja ya hukumu 41: jina rasmi la Kiarabu,
+  transliteration, maana kwa Kiingereza, template za maelezo kwa Kiingereza na Kiarabu, marejeo
+  ya chanzo pamoja na namba za beti, na alama inayosema kama inategemea waqfu. Nakala za
+  mashairi zilizo katika <code>docs/sources/</code> ndizo ambazo marejeo yanazielekea;
+  <a href="/sw/rules">katalogi ya hukumu</a> ya tovuti hii inatengenezwa kutoka jedwali hili, na
+  test suite huhakikisha kwamba maelezo rasmi, jedwali na injini vinakubaliana.</p>
+</section>
+
+<section id="numbers">
+  <h2>Ukubwa wa sehemu</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th>sehemu</th><th>mistari</th><th>kazi</th></tr>
+    <tr><td>engine.ts</td><td class="mono">917</td><td>interpreter: masharti yote ya hukumu</td></tr>
+    <tr><td>rules/meta.ts</td><td class="mono">307</td><td>jedwali la hukumu: majina, marejeo, maelezo</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>modeli ya herufi</td></tr>
+    <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>majedwali ya codepoint; wasifu wa herufi pamoja na makhraj na sifa</td></tr>
+    <tr><td>zilizobaki</td><td class="mono">~300</td><td>API ya umma, kutafuta aya, alama za waqfu, data ya riwaya</td></tr>
+    <tr><td>test</td><td class="mono">692</td><td>test 117, zikiwemo za kulinganisha maelezo rasmi na injini</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Vifaa vya uthibitishaji (diff harness, uoanishaji wa oracle, ripoti
+  za drift) ni vikubwa kuliko maktaba yenyewe na viko katika workspace ya faragha ya
+  uthibitishaji; maktaba hutoa tu kile ambacho mtumiaji anakiendesha.</p>
+</section>

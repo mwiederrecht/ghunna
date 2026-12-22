@@ -1,0 +1,85 @@
+<!-- title: ghunna, maktaba ya tajwid | nav: index -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>Hukumu za tajwid, zinazokokotolewa.</h1>
+  <p class="lede">Injini inayokokotoa hukumu za tajwid ya jadi. Unaingiza maandishi ya
+  Uthmani yenye irabu, unapata annotation za hukumu: kila span ina herufi zilizoisababisha,
+  maelezo ya jinsi ilivyopatikana kwa Kiingereza na Kiarabu, na marejeo hadi kwenye ubeti wa
+  shairi inakotoka.</p>
+  <div class="facts">
+    <span>Hukumu <b>41</b></span>
+    <span>Vyanzo <b>2</b> vya jadi, marejeo hadi kwenye ubeti</span>
+    <span>Kulingana kwa <b>99.80%</b> na dataset huru katika Qur’ani nzima</span>
+    <span>Sehemu <b>108</b> za tofauti, kila moja imechunguzwa na kuandikwa</span>
+    <span>Test <b>117</b></span>
+    <span>Dependency <b>0</b> za runtime</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>Mwito mmoja unarudisha nini</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>Mawanda yake ni riwaya ya Hafs kutoka kwa Asim kwa njia (tariq) ya al-Shatibiyyah.
+  Maktaba hii ni TypeScript tupu, inafanya kazi sawasawa kwenye kivinjari na kwenye Node, na
+  inatolewa kama ESM na CJS.</p>
+</section>
+
+<section id="derived">
+  <h2>Zinakokotolewa, hazitafutwi kwenye jedwali</h2>
+  <p>Rasilimali za kidijitali za tajwid zilizopo, zote tunazozijua, ni usimbaji wa msahafu
+  ambao tayari umewekewa alama: jedwali lisilobadilika la span zenye rangi, lililonakiliwa
+  kutoka ukurasa uliochapishwa. Maktaba hii inafuata njia ya kinyume. Inatekeleza hukumu kama
+  zilivyoelezwa katika mashairi mawili ya kufundishia yanayotegemewa,
+  <a href="/sw/sources">Tuhfatul Atfaal na al-Muqaddimah al-Jazariyyah</a>, na inakokotoa kila
+  annotation kutoka herufi na alama za irabu za maandishi peke yake.</p>
+  <p>Tofauti hii ina umbo mahususi la kiufundi. Usimbaji wa Uthmani una vidokezo vya
+  matamshi vilivyochapishwa katika msahafu: mim ndogo kwenye sehemu za iqlabu, na alama ya
+  madda juu ya madda ndefu. Injini haivisomi kamwe. Vimetengwa kwa ajili ya
+  <a href="/sw/verification">uthibitishaji</a>, ambapo matokeo yaliyokokotolewa
+  yanalinganishwa na kile ambacho desturi ya msahafu inachapisha. Injini inayokokotoa inaweza
+  kukaguliwa dhidi ya desturi iliyochapishwa; nakala ya desturi iliyochapishwa haiwezi
+  kukaguliwa dhidi ya chochote.</p>
+  <p>Kuna matokeo matatu ya hili. Kwanza, kila annotation inaweza kujieleza: matokeo yana
+  maelezo ya ukokotoaji na marejeo, si aina ya rangi tu. Pili, hali ya usomaji inakuwa
+  parameter badala ya dhana iliyofungiwa ndani; tazama
+  <a href="/sw/waqf">modeli ya waqfu</a>. Tatu, familia za hukumu ambazo dataset za kidijitali
+  hazikuwahi kuwa nazo, kama familia ya tafkhim na tarqiq, zinaweza kukokotolewa kama nyingine
+  yoyote; tazama <a href="/sw/rules">katalogi ya hukumu</a>.</p>
+</section>
+
+<section id="verified">
+  <h2>Imethibitishwa dhidi ya desturi iliyochapishwa</h2>
+  <p>Matokeo ya injini kwa aya zote 6,236 yamelinganishwa na dataset mbili huru na, katika
+  kila sehemu yenye mzozo, na picha za kurasa za msahafu wa tajwid wa Dar al-Maarifah wenyewe.
+  Kulingana katika makundi yaliyooanishwa ni 99.80% katika hali ya kuendelea na 99.82% katika
+  hali ya kusimama. Sehemu 108 za kutolingana hazikufichwa ndani ya wastani: kila moja
+  imeainishwa, imechunguzwa katika maandiko ya tajwid yaliyochapishwa, na imeandikwa katika
+  <a href="/sw/residue">orodha ya tofauti</a>. Katika kila kundi ushahidi unaunga mkono hukumu
+  kama zilivyoandikwa kuliko dataset, na 90 kati ya 108 zinarudi kwenye kasoro moja
+  inayotambulika katika classifier ya madda ya dataset ya marejeo.</p>
+  <p><a href="/sw/verification">Mbinu na matokeo kwa ukamilifu.</a></p>
+</section>
+
+<section id="install">
+  <h2>Kusakinisha</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/sw/start">Kuanza kutumia →</a></p>
+</section>

@@ -1,0 +1,150 @@
+<!-- title: Uthibitishaji: mbinu na matokeo | nav: verification -->
+<section style="padding-bottom: 8px">
+  <p class="label">Uthibitishaji</p>
+  <h1>Mbinu na matokeo.</h1>
+  <p class="lede">Injini inayokokotoa inaweza kukosea kwa njia ambazo jedwali la kutafutia
+  haliwezi. Ukurasa huu unaeleza hasa jinsi matokeo ya injini yalivyokaguliwa, dhidi ya nini, na
+  nini kilipatikana.</p>
+</section>
+
+<section id="problem">
+  <h2>Tatizo la uthibitishaji</h2>
+  <p>Maktaba hukokotoa annotation zake kutoka herufi na alama za irabu za maandishi. Swali
+  ambalo mtumiaji yeyote anapaswa kuuliza ni kama ukokotoaji huo unalingana na desturi
+  iliyopokewa ya kuweka alama za tajwid: misahafu yenye rangi iliyokaguliwa na kuchapishwa chini
+  ya usimamizi wa wanachuoni. Kulijibu swali hilo kunahitaji rekodi huru ya kile ambacho desturi
+  hiyo inakiwekea alama, njia ya kuzipanga rekodi mbili span kwa span, na utaratibu wenye
+  nidhamu kwa sehemu ambazo hazilingani.</p>
+  <p>Kanuni moja inaongoza kazi yote. Usimbaji wa maandishi ya Uthmani una vidokezo vya matamshi
+  vilivyochapishwa: mim ndogo iliyowekwa kwenye sehemu za iqlabu, alama ya madda iliyoandikwa
+  juu ya madda zinazopaswa kurefushwa, na herufi ndogo zisizo na irabu. Injini imekatazwa
+  kuvisoma hivi. Ni alama za matokeo, na injini inayosoma alama za matokeo haikokotoi chochote;
+  inanakili. Vidokezo hivi vimetengwa kwa ajili ya upande wa majaribio wa ulinganisho, ambako ni
+  sehemu ya kile ambacho desturi inasema matokeo yanapaswa kuwa. Utengano huu ndio unaoupa
+  ulinganisho maana kwa pande zote mbili.</p>
+</section>
+
+<section id="materials">
+  <h2>Nyenzo za ulinganisho</h2>
+  <h3>Dataset ya 1: cpfair/quran-tajweed</h3>
+  <p>Marejeo makuu yanayosomeka na mashine ni
+  <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0),
+  jedwali la span za tajwid za Qur’ani nzima linalotaja kwamba asili yake ni msahafu wa tajwid
+  wenye rangi wa Dar al-Maarifah. Linahusu familia za nun sakina na mim sakina, ghunna, qalqala,
+  hukumu za lam, hamzatul-wasl, herufi zisizotamkwa, na uainishaji wa madda. Namba za nafasi za
+  span zake zimefungwa kwenye snapshot ya 2017 ya maandishi ya Tanzil; snapshot ya sasa ya
+  Tanzil iliyomo katika maktaba inatofautiana kidogo, kwa hiyo tabaka lililo wazi la kuoanisha
+  nafasi kwa kila aya linaziunganisha. Kutopangana kokote kulikobaki kungeonekana kama diff za
+  uongo, na hakuna hata moja.</p>
+  <h3>Dataset ya 2: toleo la tajwid la Quran.com</h3>
+  <p>Dataset ya pili ni maandishi ya tajwid ya Quran.com v4 (desturi ya alama ya KFGQPC kama
+  markup ya ndani). Katika baadhi ya sehemu haina undani wa kutosha: inaunganisha aina za madda
+  muttaswil na munfaswil kuwa aina moja ya urefu wa wajibu, kwa hiyo haina upande katika baadhi
+  ya mizozo; pale inaposema, ushahidi wake umerekodiwa kwa kila sehemu. Iliangaliwa katika kila
+  sehemu ya kutolingana, na aya zenye mzozo zimehifadhiwa katika workspace ya faragha ya
+  uthibitishaji.</p>
+  <h3>Chanzo cha mwisho: ukurasa uliochapishwa</h3>
+  <p>Dataset zote mbili zinadai asili yake ni desturi za misahafu iliyochapishwa. Pale
+  zilipotofautiana na injini, au zenyewe kwa zenyewe, msahafu wa tajwid wa Dar al-Maarifah
+  wenyewe uliangaliwa: msahafu huo umeskaniwa kwenye archive.org, na sehemu zenye mzozo
+  zilikaguliwa moja kwa moja katika picha za kurasa, na vipande vyake vimehifadhiwa katika
+  workspace ya uthibitishaji. Hili ni muhimu kwa sababu dataset yenyewe ni kazi ya kuweka
+  maandishi katika mfumo wa kidijitali, pamoja na makosa ya kazi hiyo; ukurasa uliochapishwa
+  ndicho kitu ambacho dataset zote mbili zinadai kukisimba.</p>
+  <h3>Maandiko ya kielimu</h3>
+  <p>Juu ya yote matatu kuna maandiko ya tajwid yaliyochapishwa: mashairi mawili ya chanzo,
+  sherehe zake, na marejeo ya kisasa yanayotegemewa (al-Mizan fi Ahkam Tajwid al-Quran, Hidayat
+  al-Qari, Ghayat al-Murid, Sharh Tayyibat al-Nashr, na maandiko ya fatwa na ya kufundishia).
+  Kila kundi la kutolingana lilichunguzwa humo mara mbili, tarehe 2026-07-11 na tena kwa
+  kujitegemea tarehe 2026-07-12. Injini hufuata vitabu; pale dataset na vitabu
+  vinapotofautiana, vitabu ndivyo vinavyoshinda.</p>
+</section>
+
+<section id="procedure">
+  <h2>Utaratibu</h2>
+  <p>Diff harness huendesha injini juu ya aya zote 6,236 na kupanga matokeo yake na dataset ya
+  marejeo span kwa span, katika hali zote mbili za usomaji: hali ya kuendelea, na hali ya
+  kusimama chini ya dhana za kusimama za oracle yenyewe. Kabla ya chochote kuhesabiwa kuwa
+  kutolingana, harness huainisha na kuweka kando tofauti za mfululizo za mawanda ambazo si
+  mizozo kuhusu hukumu hata kidogo:</p>
+  <ul>
+    <li><b>Basmala ya mwanzoni.</b> Dataset ya marejeo haiwekei alama mstari wa basmala mwanzoni
+      mwa sura; injini huweka. Span hizi zimeondolewa katika ulinganisho badala ya kuhesabiwa
+      kama ushindi.</li>
+    <li><b>Dhana za kusimama kwenye mpaka wa aya.</b> Span zilizopo tu kwa sababu pande mbili
+      zinachukulia tabia tofauti kwenye maungio ya aya zimeainishwa kama matokeo ya mpaka na
+      kulinganishwa ndani ya kila hali peke yake.</li>
+    <li><b>Mawanda ya madda ya asili.</b> Marejeo huweka alama kwenye madda ya kawaida ya harakah
+      mbili katika hali chache tu (alif ndogo ya juu, sila); injini huweka alama kwenye kila
+      madda ya asili. Tofauti za mawanda za aina hii si kutolingana kuhusu hukumu.</li>
+    <li><b>Mawanda ya fawatih.</b> Aya za herufi za ufunguzi zina hukumu zinazohusu majina ya
+      herufi badala ya herufi zilizoandikwa; desturi za kuweka alama hapo zinatofautiana
+      kimuundo (tazama kundi la R-007 katika <a href="/sw/residue">orodha ya tofauti</a>).</li>
+  </ul>
+  <p>Kinachobaki baada ya uainishaji huu ndicho kutolingana halisi: sehemu ambazo injini na
+  marejeo zinadai hukumu tofauti kwa herufi zile zile chini ya dhana zile zile. Kila sehemu kama
+  hiyo kisha huchunguzwa peke yake.</p>
+</section>
+
+<section id="results">
+  <h2>Matokeo</h2>
+  <div class="scroller"><table class="canon">
+    <tr><th></th><th>hali ya kuendelea</th><th>hali ya kusimama</th></tr>
+    <tr><td>kulingana katika makundi yaliyooanishwa</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
+    <tr><td>sehemu za kutolingana, Qur’ani nzima</td><td class="mono">108</td><td class="mono">108</td></tr>
+    <tr><td>sehemu zilizoelezwa na kuandikwa</td><td class="mono">108 kati ya 108</td><td class="mono">108 kati ya 108</td></tr>
+  </table></div>
+  <p style="margin-top:1.2em">Sehemu 108 zimo katika makundi sita, yaliyoorodheshwa kikamilifu
+  katika <a href="/sw/residue">orodha ya tofauti</a>. Kilichopatikana, kwa maneno ya wazi: katika
+  makundi yote sita maandiko yaliyochapishwa na, pale unaposema, ukurasa uliochapishwa vinaunga
+  mkono ukokotoaji wa injini kuliko alama za dataset. Hakuna kundi lililoilazimu injini
+  kubadilika ili ilingane na data; tofauti moja ya mwanzoni (2:72) ilionekana kuwa kasoro katika
+  modeli ya herufi ya injini yenyewe, na imeandikwa hivyo.</p>
+</section>
+
+<section id="root-cause">
+  <h2>Chanzo cha sehemu kubwa ya tofauti</h2>
+  <p>Tisini kati ya sehemu 108 zinarudi kwenye kasoro moja katika dataset ya marejeo, na kasoro
+  hiyo haikukisiwa; inaonekana katika source ya dataset yenyewe iliyochapishwa. cpfair hutoa
+  decision tree ambazo classifier yake ilijifunza. Tree za madda hugawanyika kwanza kwa
+  <code>0_has_maddah</code>, yaani alama ya madda iliyochapishwa, kisha hutofautisha muttaswil na
+  munfaswil kwa umbo la maandishi ya hamza: hamza iliyo juu ya alif hupelekwa kwenye munfaswil,
+  huku hamza iliyo peke yake au iliyo juu ya waw, ya au kiti cha kawaida ikipelekwa kwenye
+  muttaswil.</p>
+  <p>Mahitimisho mawili yanafuata. Kwanza, dataset hii ni kisimbuzi cha vidokezo vya alama
+  vilivyochapishwa, si ukokotoaji wa hukumu; mgawanyiko wake wa kwanza kabisa ndio hasa alama ya
+  matokeo iliyochapishwa. Pili, kigezo cha kiti cha hamza si hukumu yenyewe. Hukumu inategemea
+  kama herufi ya madda na hamza ni za neno moja au mawili, na mpaka wa neno katika هَٰٓؤُلَآءِ na يَٰٓـَٔادَمُ
+  (viambishi vya kuita na vya kuonyesha, vilivyoandikwa vikiwa vimeungana) unaelekeza upande mmoja
+  huku kiti cha hamza kikielekeza upande mwingine. Katika sehemu hizo hasa dataset inaainisha
+  vibaya kwa upande mmoja, na katika تَبُوٓأَ, تَنُوٓأُ na ٱلسُّوٓأَىٰ, maneno ya peke yake yenye hamza juu ya alif,
+  inaainisha vibaya kwa upande wa kinyume. Kigezo kile kile kinachotoa majibu yake sahihi ndicho
+  kinachotoa makosa yote tisini. Hoja kamili, pamoja na maandiko kuhusu aina ya munfaswil hukmi,
+  iko katika <a href="/sw/residue#r-003">kundi la R-003</a>.</p>
+</section>
+
+<section id="tafkhim">
+  <h2>Aina ya bluu ambayo dataset hazikuwahi kuwa nayo</h2>
+  <p>Ukaguzi wa kurasa zilizochapishwa ulitoa jambo moja linalobadilisha mtazamo wa makundi kadhaa
+  kwa pamoja. Chapa ya Dar al-Maarifah hutumia aina ya rangi, bluu, kwa tafkhim: lam ya jina la
+  Allah kwenye sehemu za tafkhim, herufi za isti‘laa, na itbaq inayobaki ya ta nzito
+  iliyoingizwa kwa sehemu katika بَسَطتَ na maneno ya familia yake. Hakuna dataset yoyote kati ya
+  hizo mbili iliyo na aina hii. Upungufu huo mmoja unaeleza, kwa mpigo mmoja, kwa nini dataset
+  hazina alama za lam ya Jina la Allah, hazina sehemu za idghamu naqis, na zinaishughulikia ٱللَّهُمَّ
+  bila uwiano. Injini hukokotoa familia yote; kadiri tunavyojua maktaba hii ni utekelezaji wa
+  kwanza wa kidijitali wa hukumu za tafkhim na tarqiq, na ilithibitishwa kwa sampuli moja kwa
+  moja dhidi ya aina ya bluu ya chapa hiyo.</p>
+</section>
+
+<section id="limits">
+  <h2>Uthibitishaji huu unathibitisha nini na hauthibitishi nini</h2>
+  <p>Unathibitisha kwamba katika Qur’ani nzima, katika hali zote mbili za usomaji, ukokotoaji wa
+  injini unaafikiana na desturi iliyopokewa ya kuweka alama kila mahali ambapo vyote viwili
+  vinazungumzia swali moja, isipokuwa katika sehemu 108; na kwamba katika sehemu hizo msimamo wa
+  injini ndio unaoungwa mkono na maandiko yaliyochapishwa na ukurasa uliochapishwa. Hauthibitishi
+  usahihi katika maswali ambayo hakuna nyenzo yoyote ya ulinganisho inayoyagusa, na si mbadala wa
+  talaqqi: mapokezi ya kisomo kwa mdomo kutoka kwa mwalimu mwenye sifa yanabaki kuwa mamlaka
+  pekee kuhusu jinsi ya kusoma. Maktaba inaandika hukumu; haitoi cheti cha kisomo.</p>
+  <p>Maswali ya kihandisi na ya kielimu yaliyobaki wazi yameandikwa pamoja na alama za diff
+  zinazotarajiwa katika <a href="/sw/assumptions">dhana zilizochukuliwa</a>.</p>
+</section>
