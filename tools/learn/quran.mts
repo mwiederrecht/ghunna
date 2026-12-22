@@ -107,6 +107,7 @@ export function translit(r: Ref, stop = false): string {
       if (l.silent) continue;
       if (l.ortho.includes(0x6ec) && l.vowel === null) { o += "ʾa"; first = false; continue; } // softened hamzah (41:44)
       if (l.base === 0x671) { // connective alif: heard only when the phrase starts here
+        if (r.w1 > 1 && wi === 0) first = false;
         if (wi === 0 && i === 0) o += L[1]?.base === 0x644 ? "a" : startVowel(L);
         continue;
       }

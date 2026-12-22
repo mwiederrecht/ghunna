@@ -18,7 +18,7 @@ import { diagram, lengths } from "./diagrams.mts";
 import { GROUPS, PAGES, type Lang, type Page } from "./pages.mts";
 import { LANGS as ALL, PACKS, digits, href } from "./langs.mts";
 import { buildData, partVars } from "./data.mts";
-import { buildDevelopers } from "../build-site.mts";
+import { buildDevelopers, devLangs } from "../build-site.mts";
 
 const SITE = "https://ghunna.com", OUT = "site/public", SRC = "site/learn";
 const PREVIEW = process.argv.includes("--preview");
@@ -89,7 +89,7 @@ function render(lang: Lang, doc: Doc): string {
   };
   // a source for a whole table or list belongs at its end, not at the start of the next paragraph
   let b = doc.body.replace(/(<\/(?:td|li)>(?:<\/tr><\/tbody><\/table><\/div>|\s*<\/tr>\s*<\/tbody><\/table><\/div>|\s*<\/ul>)\s*(?:<div class="dgs">.*?<\/div>\s*)?)<p>(<x-s id="[^"]+"\/>) /g, (_, end: string, src: string) => end.replace(/(<\/(?:td|li)>)/, src + "$1") + "<p>");
-  const dev = existsSync(`site/pages/${lang}`) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
+  const dev = devLangs(process.argv.includes("--all")).includes(lang) && lang !== "en" ? `/${lang}/developers/` : "/developers/";
   const reciter = (r: { id: string; en: string; ar: string }) => P.reciters[r.id] ?? r[P.names];
   const roman = (t: string) => { const m = P.translit ?? {}, k = Object.keys(m).sort((a, b) => b.length - a.length); return k.length ? t.replace(new RegExp(k.join("|"), "g"), (x) => m[x]!) : t; };
   const err = (e: unknown) => { throw new Error(`${where}: ${(e as Error).message}`); };
@@ -218,7 +218,7 @@ writeFileSync("site/og-cards.json", JSON.stringify({ css, cards: cards.filter((c
 buildData(OUT, surahs);
 
 // ---------- the library's documentation, redirects, sitemap ----------
-for (const r of buildDevelopers(OUT, PREVIEW)) urls.push({ u: SITE + r });
+for (const r of buildDevelopers(OUT, PREVIEW, process.argv.includes("--all"))) urls.push({ u: SITE + r });
 const OLD = ["start", "api", "architecture", "rules", "waqf", "sources", "verification", "residue", "assumptions"];
 writeFileSync(join(OUT, "_redirects"), ["", "/ar"].flatMap((p) => OLD.flatMap((o) => [`${p}/${o} ${p}/developers/${o} 301`, `${p}/${o}/ ${p}/developers/${o} 301`, `${p}/${o}.html ${p}/developers/${o} 301`])).join("\n") + "\n/ghunnah / 301\n/ghunna / 301\n");
 writeFileSync(join(OUT, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n${PREVIEW ? "  X-Robots-Tag: noindex, nofollow\n" : ""}/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/a/*\n  Cache-Control: public, max-age=31536000, immutable\n`);

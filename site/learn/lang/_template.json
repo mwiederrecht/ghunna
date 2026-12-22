@@ -163,11 +163,11 @@
   ],
   "ra-tafkhim": [
    "Heavy ra",
-   "This ra is heavy because of the vowel on it or before it."
+   "This ra is heavy because of the vowel on it or before it, or because a heavy letter follows it in the word."
   ],
   "ra-tarqiq": [
    "Light ra",
-   "This ra is light because of an i-vowel."
+   "This ra is light because of an i-vowel, or a ya before it when you stop."
   ],
   "ra-takrir": [
    "Doubled ra",
@@ -251,7 +251,7 @@
   ],
   "madd-iwad": [
    "Stopping on -an",
-   "At a stop the ending -an becomes a long a of two counts."
+   "At a stop the ending -an becomes a long a of two counts (not on a round ta)."
   ],
   "hamzat-wasl": [
    "Joining alif",

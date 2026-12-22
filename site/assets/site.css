@@ -44,7 +44,8 @@ body { margin: 0; background: var(--paper); color: var(--ink);
 .rail .wordmark .dot { width: .38em; height: .38em; border-radius: 50%; background: var(--acc); }
 .rail .tag { font: 400 12px/1.5 var(--serif); font-style: italic; color: var(--quiet);
   margin: 8px 0 14px; }
-.rail .langswitch { display: inline-block; margin: 0 0 22px; font: 600 12px/1 var(--sans);
+.rail .langs { margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+.rail .langswitch { display: inline-block; margin: 0; font: 600 12px/1 var(--sans);
   color: var(--acc); text-decoration: none; border: 1px solid var(--hair); border-radius: 3px;
   padding: 5px 10px; }
 .rail .langswitch:hover { border-color: var(--acc); }

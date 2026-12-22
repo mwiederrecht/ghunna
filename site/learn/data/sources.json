@@ -1241,7 +1241,7 @@
  },
  "ASHAB": {
   "en": "Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/11 and 1/70: <a href=\"https://shamela.ws/book/57/7\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/57/66\" rel=\"noopener\">link 2</a>",
-  "ar": "عبد الفتاح القاضي، البدور الزاهرة ١/١١ و١/٧٠: <a href=\"https://shamela.ws/book/57/7\" rel=\"noopener\">رابط ١</a>, <a href=\"https://shamela.ws/book/57/66\" rel=\"noopener\">رابط ٢</a>"
+  "ar": "عبد الفتاح القاضي، البدور الزاهرة ١/١١ و١/٧٠: <a href=\"https://shamela.ws/book/57/7\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/57/66\" rel=\"noopener\">رابط ٢</a>"
  },
  "KHALAF": {
   "en": "<a href=\"https://shamela.ws/book/5527/6\" rel=\"noopener\">al-Dani, al-Taysir, p. 7</a>",
@@ -1249,7 +1249,7 @@
  },
  "MIX": {
   "en": "Ibn al-Jazari, al-Nashr, 1/18-19: <a href=\"https://shamela.ws/book/22642/26\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/22642/27\" rel=\"noopener\">link 2</a>",
-  "ar": "ابن الجزري، النشر في القراءات العشر ١/١٨-١٩: <a href=\"https://shamela.ws/book/22642/26\" rel=\"noopener\">رابط ١</a>, <a href=\"https://shamela.ws/book/22642/27\" rel=\"noopener\">رابط ٢</a>"
+  "ar": "ابن الجزري، النشر في القراءات العشر ١/١٨-١٩: <a href=\"https://shamela.ws/book/22642/26\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/22642/27\" rel=\"noopener\">رابط ٢</a>"
  },
  "NAFI": {
   "en": "<a href=\"https://shamela.ws/book/22642/120\" rel=\"noopener\">Ibn al-Jazari, al-Nashr, 1/112</a>",
@@ -1291,9 +1291,21 @@
   "en": "<a href=\"https://shamela.ws/book/7311/363\" rel=\"noopener\">Atiyyah Nasr, Ghayat al-Murid, p. 293</a>",
   "ar": "<a href=\"https://shamela.ws/book/7311/363\" rel=\"noopener\">عطية نصر، غاية المريد، ص ٢٩٣</a>"
  },
+ "IBNHAJAR": {
+  "en": "<a href=\"https://shamela.ws/book/1673/5122\" rel=\"noopener\">Ibn Hajar, Fath al-Bari, 9/33</a>",
+  "ar": "<a href=\"https://shamela.ws/book/1673/5122\" rel=\"noopener\">ابن حجر، فتح الباري ٩/٣٣</a>"
+ },
+ "WASLDOT": {
+  "en": "al-Dani, al-Muhkam, p. 86, and al-Marighni, Dalil al-Hayran: <a href=\"https://shamela.ws/book/5552/86\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/1484/416\" rel=\"noopener\">link 2</a>",
+  "ar": "الداني، المحكم في نقط المصاحف، ص ٨٦، والمارغني، دليل الحيران: <a href=\"https://shamela.ws/book/5552/86\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/1484/416\" rel=\"noopener\">رابط ٢</a>"
+ },
  "WASLDROP": {
-  "en": "<a href=\"https://shamela.ws/book/7311/252\" rel=\"noopener\">Atiyyah Nasr, Ghayat al-Murid, p. 198</a>",
-  "ar": "<a href=\"https://shamela.ws/book/7311/252\" rel=\"noopener\">عطية نصر، غاية المريد، ص ١٩٨</a>"
+  "en": "Atiyyah Nasr, Ghayat al-Murid, pp. 198 and 205: <a href=\"https://shamela.ws/book/7311/252\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/7311/259\" rel=\"noopener\">link 2</a>",
+  "ar": "عطية نصر، غاية المريد، ص ١٩٨ و٢٠٥: <a href=\"https://shamela.ws/book/7311/252\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/7311/259\" rel=\"noopener\">رابط ٢</a>"
+ },
+ "GAP": {
+  "en": "<a href=\"https://shamela.ws/book/38104/112\" rel=\"noopener\">Feryal al-Abd, al-Mizan, p. 119</a>",
+  "ar": "<a href=\"https://shamela.ws/book/38104/112\" rel=\"noopener\">فريال العبد، الميزان في أحكام تجويد القرآن، ص ١١٩</a>"
  },
  "TATA": {
   "en": "<a href=\"https://shamela.ws/book/7311/239\" rel=\"noopener\">Atiyyah Nasr, Ghayat al-Murid, p. 186</a>",
@@ -1301,11 +1313,11 @@
  },
  "RASTOP": {
   "en": "Atiyyah Nasr, Ghayat al-Murid, pp. 165-166: <a href=\"https://shamela.ws/book/7311/214\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/7311/215\" rel=\"noopener\">link 2</a>",
-  "ar": "عطية نصر، غاية المريد، ص ١٦٥-١٦٦: <a href=\"https://shamela.ws/book/7311/214\" rel=\"noopener\">رابط ١</a>, <a href=\"https://shamela.ws/book/7311/215\" rel=\"noopener\">رابط ٢</a>"
+  "ar": "عطية نصر، غاية المريد، ص ١٦٥-١٦٦: <a href=\"https://shamela.ws/book/7311/214\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/7311/215\" rel=\"noopener\">رابط ٢</a>"
  },
  "RABOTH": {
   "en": "Atiyyah Nasr, Ghayat al-Murid, pp. 162-163: <a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/7311/212\" rel=\"noopener\">link 2</a>",
-  "ar": "عطية نصر، غاية المريد، ص ١٦٢-١٦٣: <a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">رابط ١</a>, <a href=\"https://shamela.ws/book/7311/212\" rel=\"noopener\">رابط ٢</a>"
+  "ar": "عطية نصر، غاية المريد، ص ١٦٢-١٦٣: <a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/7311/212\" rel=\"noopener\">رابط ٢</a>"
  },
  "RASAKIN": {
   "en": "<a href=\"https://shamela.ws/book/7311/211\" rel=\"noopener\">Atiyyah Nasr, Ghayat al-Murid, p. 162</a>",
@@ -1321,7 +1333,7 @@
  },
  "TAF7": {
   "en": "Atiyyah Nasr, Ghayat al-Murid, pp. 157-159: <a href=\"https://shamela.ws/book/7311/204\" rel=\"noopener\">link 1</a>, <a href=\"https://shamela.ws/book/7311/206\" rel=\"noopener\">link 2</a>, <a href=\"https://shamela.ws/book/7311/207\" rel=\"noopener\">link 3</a>",
-  "ar": "عطية نصر، غاية المريد، ص ١٥٧-١٥٩: <a href=\"https://shamela.ws/book/7311/204\" rel=\"noopener\">رابط ١</a>, <a href=\"https://shamela.ws/book/7311/206\" rel=\"noopener\">رابط ٢</a>, <a href=\"https://shamela.ws/book/7311/207\" rel=\"noopener\">رابط ٣</a>"
+  "ar": "عطية نصر، غاية المريد، ص ١٥٧-١٥٩: <a href=\"https://shamela.ws/book/7311/204\" rel=\"noopener\">رابط ١</a>، <a href=\"https://shamela.ws/book/7311/206\" rel=\"noopener\">رابط ٢</a>، <a href=\"https://shamela.ws/book/7311/207\" rel=\"noopener\">رابط ٣</a>"
  },
  "IJMA": {
   "en": "<a href=\"https://shamela.ws/book/7311/52\" rel=\"noopener\">Atiyyah Nasr, Ghayat al-Murid, p. 41</a>",

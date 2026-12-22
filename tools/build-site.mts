@@ -14,8 +14,8 @@
  * shipped .d.ts). SEO: per-page <title>/description, canonical, Open Graph,
  * hreflang alternates, sitemap.xml, robots.txt.
  */
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
-import { join, basename, dirname } from "node:path";
+import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
 import { RULE_META } from "../src/rules/meta.js";
 import type { RuleId } from "../src/annotation.js";
 
@@ -23,27 +23,48 @@ const SITE = "https://ghunna.com";
 const PAGES = "site/pages";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-type Lang = "en" | "ar";
+/** English and Arabic live here; every other language is site/pages/lang/<code>.json (English sentence -> its translation)
+ *  plus the seven hand-written bodies in site/pages/<code>/. Published only when its "checked" is true. */
+type Lang = string;
+type Two = { en: string; ar: string };
+const DEV: Record<string, { name: string; dir: "ltr" | "rtl"; locale: string; checked: boolean; text: Record<string, string> }> = {};
+if (existsSync("site/pages/lang")) for (const f of readdirSync("site/pages/lang").filter((f) => /^[a-z]{2}\.json$/.test(f))) DEV[f.slice(0, 2)] = JSON.parse(readFileSync(`site/pages/lang/${f}`, "utf8"));
+/** every English sentence this file prints, for the translators' template */
+export const USED = new Set<string>();
+const T = (lang: Lang, en: string, ar: string): string => {
+  if (!en) return "";
+  if (lang === "en") { USED.add(en); return en; }
+  if (lang === "ar") return ar;
+  const t = DEV[lang]!.text[en]; if (!t) throw new Error(`site/pages/lang/${lang}.json has no text for: ${en}`);
+  return t;
+};
+const R = (lang: Lang, x: Two) => T(lang, x.en, x.ar);
+export const devLangs = (all = false) => ["en", "ar", ...Object.keys(DEV).filter((l) => all || DEV[l]!.checked)];
+let SHOWN: Lang[] = ["en", "ar"];
 
 // ---- language framing ----
-const LANG: Record<Lang, {
+const LANG: Record<"en" | "ar", {
   htmlLang: string; dir: "ltr" | "rtl"; tag: string; nameFoot: string;
-  switchLabel: string; footer: string;
+  name: string; locale: string; footer: string;
 }> = {
   en: {
     htmlLang: "en", dir: "ltr", tag: "the tajweed library", nameFoot: "ghunna",
-    switchLabel: "العربية",
+    name: "English", locale: "en_US",
     footer: `<b>ghunna</b> (<span class="ar">غُنّة</span>): the nasal resonance of tajweed; the library is named for it. MIT license. Qurʾān text: Tanzil (carried intact, with attribution). Every rule cites its line.`,
   },
   ar: {
     htmlLang: "ar", dir: "rtl", tag: "مكتبة التجويد", nameFoot: "غُنّة",
-    switchLabel: "English",
+    name: "العربية", locale: "ar_AR",
     footer: `<b>غُنّة</b>: الرنين الأنفي في التجويد، وبه سُمّيت المكتبة. رخصة MIT. النص القرآني: تنزيل (منقول كما هو مع النسبة). كلُّ حكمٍ يُحيل إلى بيته.`,
   },
 };
 
+const framing = (l: Lang) => l === "en" || l === "ar" ? LANG[l] : {
+  htmlLang: l, dir: DEV[l]!.dir, nameFoot: "ghunna", name: DEV[l]!.name, locale: DEV[l]!.locale,
+  tag: T(l, LANG.en.tag, ""), footer: T(l, LANG.en.footer, ""),
+};
 // ---- navigation (routes + per-language labels) ----
-const NAV: Array<{ group: Record<Lang, string>; items: Array<{ id: string; route: string; label: Record<Lang, string> }> }> = [
+const NAV: Array<{ group: Two; items: Array<{ id: string; route: string; label: Two }> }> = [
   { group: { en: "The library", ar: "المكتبة" }, items: [
     { id: "index", route: "/", label: { en: "Overview", ar: "نظرة عامة" } },
     { id: "start", route: "/start", label: { en: "Getting started", ar: "البداية" } },
@@ -62,14 +83,15 @@ const NAV: Array<{ group: Record<Lang, string>; items: Array<{ id: string; route
   ]},
 ];
 const ROUTE: Record<string, string> = {};
-const TITLE: Record<Lang, Record<string, string>> = { en: {}, ar: {} };
+const LABEL: Record<string, Two> = {};
+const titleOf = (l: Lang, id: string) => R(l, LABEL[id]!);
 for (const g of NAV) for (const it of g.items) {
   ROUTE[it.id] = it.route;
-  TITLE.en[it.id] = it.label.en; TITLE.ar[it.id] = it.label.ar;
+  LABEL[it.id] = it.label;
 }
 
 // per-page meta descriptions (own description per page is an SEO signal)
-const DESC: Record<Lang, Record<string, string>> = {
+const DESC: Record<"en" | "ar", Record<string, string>> = {
   en: {
     index: "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.",
     start: "Install ghunna and annotate a verse. Options, input contract, the whole-verse output shape, and the per-letter view with annotationsAt.",
@@ -111,10 +133,9 @@ const POEMS = {
 };
 
 // ============ generated pages, per language ============
-const T = (lang: Lang, en: string, ar: string) => (lang === "en" ? en : ar);
 
 // ---- /rules ----
-const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; ids: RuleId[] }> = [
+const GROUPS: Array<{ title: Two; note: Two; ids: RuleId[] }> = [
   { title: { en: "Nūn sākinah and tanwīn", ar: "النون الساكنة والتنوين" },
     note: { en: "The nūn sākinah family of Tuḥfat al-Aṭfāl: what happens to an unvoweled nūn, or to tanwīn, before each class of following letter.",
       ar: "أحكام النون الساكنة والتنوين من تحفة الأطفال: ما يعرض للنون الساكنة أو التنوين أمام كل صنفٍ من الحروف بعدها." },
@@ -165,7 +186,7 @@ function ruleCard(id: RuleId, lang: Lang): string {
   <div class="rn"><span class="ar">${esc(m.name.arabic)}</span><span class="id">${id}</span>${m.waqfDependent ? `<span class="badge">${T(lang, "waqf-dependent", "متعلّق بالوقف")}</span>` : ""}</div>
   <div class="tr">${esc(m.name.transliteration)} · ${esc(m.name.english)}</div>
   ${lang === "ar" ? derivAr + derivEn : derivEn + derivAr}
-  <div class="cite">${T(lang, src.name, src.nameAr)} ${m.citation.lines.join(", ")}</div>
+  <div class="cite">${lang === "ar" ? src.nameAr : src.name} ${m.citation.lines.join(", ")}</div>
   ${couplets}
 </div>`;
 }
@@ -185,8 +206,8 @@ function rulesBody(lang: Lang): string {
   for (const g of GROUPS) {
     const anchor = g.title.en.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
     body += `<section id="${anchor}">
-  <h2>${T(lang, g.title.en, g.title.ar)}</h2>
-  ${g.note[lang] ? `<p>${g.note[lang]}</p>` : ""}
+  <h2>${R(lang, g.title)}</h2>
+  ${g.note.en ? `<p>${R(lang, g.note)}</p>` : ""}
   ${g.ids.map((id) => ruleCard(id, lang)).join("\n")}
 </section>\n`;
   }
@@ -195,7 +216,7 @@ function rulesBody(lang: Lang): string {
 
 // ---- /sources ----
 function sourcesBody(lang: Lang): string {
-  const about: Record<"tuhfah" | "jazariyyah", Record<Lang, string>> = {
+  const about: Record<"tuhfah" | "jazariyyah", Two> = {
     tuhfah: {
       en: "By Sulaymān al-Jamzūrī (1198 AH). The standard introductory poem on the rules of nūn sākinah and tanwīn, mīm sākinah, ghunnah, the lām rules, adjacent-consonant idghām, and the madd family. Text from Arabic Wikisource (CC BY-SA), fetched 2026-07-11. The line numbers below are the citation targets used throughout the library.",
       ar: "لسليمان الجمزوري (١١٩٨ﻫ). المنظومة التعليمية المشهورة في أحكام النون الساكنة والتنوين، والميم الساكنة، والغنّة، وأحكام اللام، وإدغام المتجاورَين، والمدود. النص من ويكي مصدر العربية (رخصة CC BY-SA)، جُلب في ٢٠٢٦-٠٧-١١. وأرقام الأبيات أدناه هي مرجع الإحالة في المكتبة كلها.",
@@ -224,8 +245,8 @@ function sourcesBody(lang: Lang): string {
         : `<span class="h wide">${esc(a)}</span><span class="ln">${n}</span>`;
     }).join("\n    ");
     body += `<section id="${key}">
-  <h2>${T(lang, POEMS[key].name, POEMS[key].nameAr)}</h2>
-  <p>${about[key][lang]}</p>
+  <h2>${lang === "ar" ? POEMS[key].nameAr : POEMS[key].name}</h2>
+  <p>${R(lang, about[key])}</p>
   <div class="scroller"><div class="poem">
     ${rows}
   </div></div>
@@ -245,8 +266,8 @@ function apiBody(lang: Lang): string {
     "The two blocks below are the declaration files the npm package ships, reproduced without editing. The reference cannot drift from the code because it is the code's own type declaration.",
     "الكتلتان أدناه هما ملفّا التصريح اللذان تُشحن بهما حزمة npm، منقولان بلا تعديل. ولا يمكن للمرجع أن يفارق الكود لأنه تصريح الكود نفسه.")}</p>
   <p>${T(lang,
-    "For a guided introduction, read <a href=\"" + relHref(lang, "start") + "\">getting started</a>. For the meaning of each rule identifier, see <a href=\"" + relHref(lang, "rules") + "\">the rule catalog</a>.",
-    "لمدخلٍ موجَّه، اقرأ <a href=\"" + relHref(lang, "start") + "\">البداية</a>. ولمعنى كل مُعرِّف حكم، انظر <a href=\"" + relHref(lang, "rules") + "\">فهرس الأحكام</a>.")}</p>
+    "For a guided introduction, read <a href=\"{start}\">getting started</a>. For the meaning of each rule identifier, see <a href=\"{rules}\">the rule catalog</a>.",
+    "لمدخلٍ موجَّه، اقرأ <a href=\"{start}\">البداية</a>. ولمعنى كل مُعرِّف حكم، انظر <a href=\"{rules}\">فهرس الأحكام</a>.")}</p>
 </section>
 <section id="entry-full">
   <h2>${T(lang, "The full entry: <code>ghunna</code>", "المدخل الكامل: <code>ghunna</code>")}</h2>
@@ -267,25 +288,24 @@ function apiBody(lang: Lang): string {
 // href helper: English routes at /, Arabic at /ar
 function relHref(lang: Lang, id: string): string {
   const r = ROUTE[id];
-  return (lang === "en" ? "" : "/ar") + "/developers" + r;
+  return (lang === "en" ? "" : `/${lang}`) + "/developers" + r;
 }
 
 // ---- the shell ----
 const css = readFileSync("site/assets/site.css", "utf8");
 
 function rail(lang: Lang, current: string): string {
-  const L = LANG[lang];
-  const otherHref = relHref(lang === "en" ? "ar" : "en", current);
+  const L = framing(lang);
   return `
 <aside class="rail">
   <a class="wordmark" href="${relHref(lang, "index")}">ghunna<span class="dot" aria-hidden="true"></span></a>
   <div class="tag">${L.tag}</div>
-  <a class="langswitch" href="${otherHref}" hreflang="${lang === "en" ? "ar" : "en"}">${L.switchLabel}</a>
-  <a class="nav" href="${lang === "en" ? "/" : "/ar/"}">${T(lang, "Learn tajweed", "تعلّم التجويد")}</a>
+  <p class="langs">${SHOWN.filter((l) => l !== lang).map((l) => `<a class="langswitch" href="${relHref(l, current)}" hreflang="${l}" lang="${l}">${framing(l).name}</a>`).join(" ")}</p>
+  <a class="nav" href="${lang === "en" ? "/" : `/${lang}/`}">${T(lang, "Learn tajweed", "تعلّم التجويد")}</a>
   <nav>
-  ${NAV.map((g) => `<h5>${g.group[lang]}</h5>
+  ${NAV.map((g) => `<h5>${R(lang, g.group)}</h5>
   ${g.items.map((it) =>
-    `<a class="nav" href="${relHref(lang, it.id)}"${it.id === current ? ' aria-current="page"' : ""}>${it.label[lang]}</a>`).join("\n  ")}`).join("\n  ")}
+    `<a class="nav" href="${relHref(lang, it.id)}"${it.id === current ? ' aria-current="page"' : ""}>${R(lang, it.label)}</a>`).join("\n  ")}`).join("\n  ")}
   </nav>
   <div class="foot">
     <a href="https://github.com/mwiederrecht/ghunna">GitHub</a>
@@ -298,11 +318,9 @@ function rail(lang: Lang, current: string): string {
 
 // No analytics snippet: Cloudflare adds its own cookieless Web Analytics to ghunna.com at the edge.
 function shell(lang: Lang, id: string, titleText: string, body: string, preview: boolean): string {
-  const L = LANG[lang];
-  const canonEn = SITE + relHref("en", id);
-  const canonAr = SITE + relHref("ar", id);
-  const canonical = lang === "en" ? canonEn : canonAr;
-  const desc = DESC[lang][id] ?? DESC[lang].index;
+  const L = framing(lang);
+  const canonical = SITE + relHref(lang, id);
+  const desc = T(lang, DESC.en[id]!, DESC.ar[id]!);
   const title = `${titleText} · ${L.nameFoot}`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" dir="${L.dir}">
@@ -312,16 +330,15 @@ function shell(lang: Lang, id: string, titleText: string, body: string, preview:
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
 ${preview ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${canonical}">
-<link rel="alternate" hreflang="en" href="${canonEn}">
-<link rel="alternate" hreflang="ar" href="${canonAr}">
-<link rel="alternate" hreflang="x-default" href="${canonEn}">
+${SHOWN.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE + relHref(l, id)}">`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${SITE + relHref("en", id)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ghunna">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:locale" content="${lang === "en" ? "en_US" : "ar_AR"}">
-<meta property="og:locale:alternate" content="${lang === "en" ? "ar_AR" : "en_US"}">
+<meta property="og:locale" content="${L.locale}">
+${SHOWN.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${framing(l).locale}">`).join("\n")}
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%2314684f'/></svg>">
 <style>${css}</style>
@@ -340,23 +357,23 @@ ${body}
 }
 
 // ============ build ============
-const OLD_LINK = /href="(\/ar)?\/(start|api|architecture|rules|waqf|sources|verification|residue|assumptions)(#[\w-]*)?"/g;
-export function buildDevelopers(OUT: string, preview: boolean): string[] {
+const WRITTEN = ["index", "start", "architecture", "waqf", "verification", "residue", "assumptions"];
+const OLD_LINK = /href="(\/[a-z]{2})?\/(start|api|architecture|rules|waqf|sources|verification|residue|assumptions)(#[\w-]*)?"/g;
+export function buildDevelopers(OUT: string, preview: boolean, all = false): string[] {
   const routes: string[] = [];
-  for (const lang of ["en", "ar"] as Lang[]) {
+  SHOWN = devLangs(all);
+  for (const lang of SHOWN) {
     const dir = join(PAGES, lang);
-    // write the generated pages into the language dir
-    writeFileSync(join(dir, "rules.html"), `<!-- title: ${TITLE[lang].rules} -->\n` + rulesBody(lang));
-    writeFileSync(join(dir, "sources.html"), `<!-- title: ${TITLE[lang].sources} -->\n` + sourcesBody(lang));
-    writeFileSync(join(dir, "api.html"), `<!-- title: ${TITLE[lang].api} -->\n` + apiBody(lang));
-    for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) {
-      const id = basename(f, ".html");
-      const src = readFileSync(join(dir, f), "utf8");
+    const made: Record<string, string> = { rules: rulesBody(lang), sources: sourcesBody(lang), api: apiBody(lang).replace("{start}", relHref(lang, "start")).replace("{rules}", relHref(lang, "rules")) };
+    // English and Arabic copies of the generated pages are kept in the repository
+    if (lang === "en" || lang === "ar") for (const [id, b] of Object.entries(made)) writeFileSync(join(dir, id + ".html"), `<!-- title: ${titleOf(lang, id)} -->\n` + b);
+    for (const id of [...WRITTEN, ...Object.keys(made)]) {
+      const src = made[id] !== undefined ? `<!-- title: ${titleOf(lang, id)} -->\n` + made[id] : readFileSync(join(dir, id + ".html"), "utf8");
       const head = src.match(/<!--\s*title:\s*([^|]+?)\s*(?:\|.*?)?-->/);
-      const titleText = head ? head[1]! : (TITLE[lang][id] ?? id);
+      const titleText = head ? head[1]! : titleOf(lang, id);
       const body = (head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim())
-        .replace(OLD_LINK, (_, ar, p, h) => `href="${ar ?? ""}/developers/${p}${h ?? ""}"`);
-      const outPath = join(OUT, lang === "ar" ? "ar" : "", "developers", id + ".html");
+        .replace(OLD_LINK, (_, l, p, h) => `href="${l ?? ""}/developers/${p}${h ?? ""}"`);
+      const outPath = join(OUT, lang === "en" ? "" : lang, "developers", id + ".html");
       mkdirSync(dirname(outPath), { recursive: true });
       writeFileSync(outPath, shell(lang, id, titleText, body, preview));
       routes.push(relHref(lang, id));
