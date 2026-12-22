@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Einleitung",
+  "9": "Woher die Buchstaben kommen",
+  "20": "Die Eigenschaften der Buchstaben",
+  "27": "Über den Tajweed",
+  "34": "Worauf du achten sollst",
+  "41": "Der Buchstabe Ra",
+  "44": "Der Buchstabe Lam und andere Regeln",
+  "52": "Dad und Zha",
+  "62": "Nun und Mim mit Schadda, und Mim sakina",
+  "65": "Nun sakina und Tanwin",
+  "69": "Der Madd",
+  "73": "Wo du anhältst und wo du beginnst",
+  "79": "Getrennt und verbunden geschriebene Wörter",
+  "94": "Das offene Ta",
+  "101": "Das Verbindungs-Alif",
+  "104": "Wie man am Ende eines Wortes anhält"
+ },
+ "lines": {
+  "1": {
+   "tr": "So spricht, wer auf die Verzeihung eines Herrn hofft, der hört: Muhammad ibn al-Jazari, der Schafiit.",
+   "ex": "Der Dichter nennt dir seinen Namen. Er wurde im Jahr 751 nach der Hidschra geboren und starb im Jahr 833, das ist 1429. Schafiit heißt, dass er der Rechtsschule des Imam al-Schafi‘i folgte."
+  },
+  "2": {
+   "tr": "Lob sei Allah, und Allah segne Seinen Propheten, den Er erwählt hat:",
+   "ex": "Der Satz geht in der nächsten Zeile weiter. Dort wird der Prophet ﷺ genannt."
+  },
+  "3": {
+   "tr": "Muhammad, und seine Familie und seine Gefährten, und wer den Koran lehrt, und wer ihn liebt.",
+   "ex": "Schau, wer in diesem Gebet vorkommt: alle, die den Koran lehren, und alle, die ihn lieben."
+  },
+  "4": {
+   "tr": "Und nun: Dies ist eine Muqaddima, eine Einführung in das, was jeder wissen muss, der den Koran liest.",
+   "ex": "Daher hat das Gedicht seinen Namen, al-Muqaddima. Nach dem Dichter Ibn al-Jazari sagt man dazu noch „al-Jazariyya“."
+  },
+  "5": {
+   "tr": "Denn es ist für sie eine feste Pflicht, bevor sie beginnen, zuerst zu kennen:",
+   "ex": "Der Satz geht noch drei Zeilen weiter. Die Erklärer sagen, was diese „Pflicht“ meint. Ali al-Qari sagt, es ist vor allem die Art Pflicht, die ein Handwerk hat, etwas, ohne das es nicht geht. Zakariyya al-Ansari fügt hinzu, dass es auch eine religiöse Pflicht ist, wo ein Fehler den Sinn oder die Grammatik verderben würde."
+  },
+  "6": {
+   "tr": "die Orte der Buchstaben und ihre Eigenschaften, damit sie in der klarsten Sprache sprechen.",
+   "ex": "Der Ort eines Buchstabens ist dort, wo dein Mund oder deine Kehle ihn bildet. Seine Eigenschaften sind, wie er klingt. Lern beides, und deine Buchstaben klingen wie das klare Arabisch, in dem der Koran herabkam."
+  },
+  "7": {
+   "tr": "Dabei sollen sie den Tajweed und die Stellen zum Anhalten genau lernen, und was in den Mushafs geschrieben steht:",
+   "ex": "Tajweed heißt, jedem Buchstaben zu geben, was ihm zusteht. Ein Mushaf ist ein geschriebenes Exemplar des Koran. Diese und die nächste Zeile zählen auf, was das Gedicht lehren wird."
+  },
+  "8": {
+   "tr": "jedes Wort, das darin getrennt oder verbunden steht, und jedes weibliche Ta, das nicht als <x-a>ة</x-a> geschrieben ist.",
+   "ex": "Manche kleinen Wörter schreibt man an einer Stelle als zwei und an einer anderen als eines. Manche Wörter enden mit einem offenen <x-a>ت</x-a>, wo du ein <x-a>ة</x-a> erwartest. Das ist wichtig, wenn dir die Luft ausgeht und du dort anhalten musst."
+  },
+  "9": {
+   "tr": "Die Orte der Buchstaben sind siebzehn, nach der Ansicht, die wählt, wer sie geprüft hat.",
+   "ex": "So ein Ort heißt Makhradsch. Um einen zu finden, sprich einen Buchstaben ohne Vokal und fühl, wo der Ton stehen bleibt. Andere Gelehrte zählen sechzehn oder vierzehn, aber die Buchstaben werden gleich gesprochen."
+  },
+  "10": {
+   "tr": "Der freie Raum hat das Alif und seine zwei Schwestern. Das sind die Buchstaben des Madd, und sie enden in der Luft.",
+   "ex": "Madd heißt langer Vokal. Die drei langen Vokale <x-a>ا و ي</x-a> berühren keine Stelle in deinem Mund. Der Ton strömt, bis der Atem zu Ende ist."
+  },
+  "11": {
+   "tr": "Dann hat der tiefste Teil der Kehle Hamza und <x-a>هـ</x-a>. Dann hat ihre Mitte <x-a>ع</x-a> und <x-a>ح</x-a>.",
+   "ex": "Die Hamza ist der kleine Knacklaut in der Stimme, <x-a>ء</x-a>. Der tiefste Teil ist der, der deiner Brust am nächsten ist."
+  },
+  "12": {
+   "tr": "Ihr nächster Teil hat <x-a>غ</x-a> und seinen Nachbarn <x-a>خ</x-a>. Und das Qaf kommt ganz hinten von der Zunge, oben. Dann ist das Kaf",
+   "ex": "Der nächste Teil der Kehle ist der direkt am Mund. Bei <x-a>ق</x-a> trifft der hintere Teil der Zunge den weichen Gaumen darüber. Der Ort des <x-a>ك</x-a> kommt in der nächsten Zeile."
+  },
+  "13": {
+   "tr": "weiter unten. Die Mitte ist für <x-a>ج</x-a>, <x-a>ش</x-a> und <x-a>ي</x-a>. Und das Dad kommt von der Seite der Zunge, wenn sie nahe kommt",
+   "ex": "„Weiter unten“ heißt ein wenig weiter vorn im Mund. Bei <x-a>ج ش ي</x-a> hebt sich die Mitte der Zunge zum Gaumen. <x-a>ي</x-a> ist hier der Konsonant, nicht der lange Vokal."
+  },
+  "14": {
+   "tr": "an die Backenzähne, links oder rechts. Und das Lam kommt vom nächsten Teil der Seite bis zu ihrem Ende.",
+   "ex": "Für <x-a>ض</x-a> drückst du die Seite der Zunge an den oberen Backenzähnen entlang. Ali al-Qari sagt, dass die linke Seite leichter und üblicher ist. Für <x-a>ل</x-a> nimmst du den vorderen Rand der Zunge, am Zahnfleisch über den Zähnen."
+  },
+  "15": {
+   "tr": "Und das Nun bildet mit der Zungenspitze, darunter. Das Ra ist ihm nah, etwas weiter innen, zum Zungenrücken hin.",
+   "ex": "„Darunter“ heißt knapp unter der Stelle des Lam. Bei <x-a>ر</x-a> geht die Zungenspitze in die Nähe der Stelle von <x-a>ن</x-a>, und ein wenig vom Zungenrücken hilft mit."
+  },
+  "16": {
+   "tr": "Das schwere Ta, das Dal und das leichte Ta kommen von der Spitze und von den oberen Schneidezähnen. Und die pfeifenden Buchstaben haben ihren Platz",
+   "ex": "<x-a>ط د ت</x-a> teilen einen Ort: die Zungenspitze an den Wurzeln der oberen Schneidezähne. Die pfeifenden Buchstaben sind <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "auch an der Spitze, knapp über den unteren Schneidezähnen. Und <x-a>ظ</x-a>, <x-a>ذ</x-a> und <x-a>ث</x-a> gehören zu den oberen Zähnen,",
+   "ex": "Bei <x-a>ص ز س</x-a> kommt die Spitze nahe an die unteren Schneidezähne und lässt der Luft einen schmalen Spalt. Den Ort von <x-a>ظ ذ ث</x-a> ergänzt die nächste Zeile."
+  },
+  "18": {
+   "tr": "an den Kanten von beiden. Und aus dem Inneren der Lippe kommt das Fa, mit den Kanten der oberen Schneidezähne.",
+   "ex": "„Beide“ sind die Zunge und die oberen Zähne. Bei <x-a>ظ ذ ث</x-a> berührt also deine Zungenspitze die Zahnkanten. Bei <x-a>ف</x-a> berühren die oberen Zähne die Innenseite der Unterlippe."
+  },
+  "19": {
+   "tr": "Die zwei Lippen haben <x-a>و</x-a>, <x-a>ب</x-a> und <x-a>م</x-a>. Und die Ghunna hat ihren Ort im Khaischum, hinten in der Nase.",
+   "ex": "Ghunna ist das Summen in Nun und Mim. Halt dir beim Summen die Nase zu, und es hört auf. So weißt du, woher es kommt."
+  },
+  "20": {
+   "tr": "Ihre Eigenschaften sind: ohne Hauch, fließend, tief, offen und langsam gesprochen. Nun nenn die Gegenteile.",
+   "ex": "Das sind fünf von zehn Eigenschaften, die in Paaren auftreten. Auf Arabisch heißen sie Dschahr, Rakhawa, Istifal, Infitah und Ismat. Die nächsten Zeilen zählen die Buchstaben mit der gegenteiligen Eigenschaft auf."
+  },
+  "21": {
+   "tr": "Die Buchstaben mit Hauch stehen in <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Die gestoppten stehen in den Wörtern <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Bei zehn Buchstaben strömt der Atem: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Das ist Hams, das Gegenteil von Dschahr. Bei acht Buchstaben wird der Ton abgesperrt: <x-a>أ ج د ق ط ب ك ت</x-a>. Das ist Schidda, das Gegenteil von Rakhawa."
+  },
+  "22": {
+   "tr": "Zwischen fließend und gestoppt liegen die Buchstaben von <x-a>لِنْ عُمَرْ</x-a>. Die sieben gehobenen Buchstaben stehen alle in <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "Bei <x-a>ل ن ع م ر</x-a> wird der Ton halb gehalten und fließt halb. Bei <x-a>خ ص ض غ ط ق ظ</x-a> hebt sich der hintere Teil der Zunge, und das macht sie schwer. Das ist Isti‘la, das Gegenteil von tief."
+  },
+  "23": {
+   "tr": "Sad, Dad, das schwere Ta und Zha sind geschlossene Buchstaben. Und <x-a>فَرَّ مِنْ لُبِّ</x-a> enthält die schnell gesprochenen.",
+   "ex": "Bei <x-a>ص ض ط ظ</x-a> legt sich die Zunge wie ein Deckel an den Gaumen. Das ist Itbaq, das Gegenteil von offen. Die Buchstaben <x-a>ف ر م ن ل ب</x-a> gleiten leicht von der Zungenspitze oder den Lippen. Das ist Idhlaq, das Gegenteil von langsam gesprochen."
+  },
+  "24": {
+   "tr": "Die pfeifenden Buchstaben sind <x-a>ص</x-a>, <x-a>ز</x-a> und <x-a>س</x-a>. Die Qalqalah steht in <x-a>قُطْبُ جَدٍ</x-a>. Und die weichen Buchstaben, die des Lin, sind",
+   "ex": "Jetzt kommen die sieben Eigenschaften ohne Gegenteil. Ein feines Pfeifen begleitet <x-a>ص ز س</x-a>. Qalqalah ist ein kleines Nachfedern bei <x-a>ق ط ب ج د</x-a>, wenn sie keinen Vokal haben. Die Buchstaben des Lin stehen in der nächsten Zeile."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> und <x-a>ي</x-a> ohne Vokal, wenn eine Fatha davor steht. Und das Abbiegen gilt als richtig",
+   "ex": "Eine Fatha ist ein kurzes a. Lin ist also der weiche Klang in <x-q v=\"2:38\" w=\"13\"/> und <x-q v=\"3:96\" w=\"3\"/>. Das Abbiegen (Inhiraf) gehört zu den zwei Buchstaben der nächsten Zeile."
+  },
+  "26": {
+   "tr": "für Lam und Ra. Dem Ra wird dazu das Zittern gegeben. Das Ausbreiten gehört zum Schin. Und das Dad: Zieh es in die Länge.",
+   "ex": "Der Ton von <x-a>ل</x-a> und <x-a>ر</x-a> biegt um die Zunge herum. Zittern heißt, dass das <x-a>ر</x-a> zittern kann. Die Luft des <x-a>ش</x-a> breitet sich im Mund aus. Der Ton des <x-a>ض</x-a> läuft an der Seite der Zunge entlang."
+  },
+  "27": {
+   "tr": "Den Tajweed anzuwenden ist eine feste Pflicht. Wer den Koran nicht richtig rezitiert, begeht eine Sünde.",
+   "ex": "Diese Worte sind auf zwei Arten zu uns gekommen, und beide gehen auf den Dichter zurück: „nicht <b>richtig</b> rezitiert“, wie es hier gedruckt ist, und „nicht <b>mit Tajweed</b> rezitiert“. Das erste tadelt falsches Lesen. Das zweite tadelt nach seinem Wortlaut, dass man den Tajweed weglässt. Zakariyya al-Ansari und Ali al-Qari erklären die Sünde als ein Lesen, das den Sinn oder die Grammatik verdirbt, und al-Qari nennt die feinen Punkte empfohlen. Al-Qari berichtet, dass der Sohn des Dichters auch verborgene Fehler dazuzählte. Die Lektion stellt dar, was die Gelehrten über diese Pflicht sagen."
+  },
+  "28": {
+   "tr": "Denn mit ihm hat Allah den Koran herabgesandt, und so ist er von Ihm zu uns gelangt.",
+   "ex": "Der Koran wurde nicht nur aufgeschrieben. Er wurde von Anfang an sorgfältig rezitiert, und jede Lehrkraft gab diese Art zu rezitieren an die nächste weiter."
+  },
+  "29": {
+   "tr": "Er ist auch der Schmuck der Rezitation und die Schönheit des Vortrags und des Lesens.",
+   "ex": "Guter Tajweed macht dein Lesen schön, wie ein Schmuckstück an etwas, das schon kostbar ist."
+  },
+  "30": {
+   "tr": "Er heißt, den Buchstaben ihr Recht zu geben, jede Eigenschaft, die ihnen gehört, und was ihnen daraus zusteht.",
+   "ex": "Das „Recht“ eines Buchstabens ist, was er immer hat, etwa die gehobene Zunge bei <x-a>ص</x-a>. Was ihm „zusteht“, ist, was daraus folgt, etwa der schwere Klang."
+  },
+  "31": {
+   "tr": "Und jeden Buchstaben zu seinem Ursprung zurückzubringen und seinesgleichen genauso zu sprechen.",
+   "ex": "Der Ursprung ist der Ort, an dem der Buchstabe entsteht. Bleib gleichmäßig: Sprichst du ein <x-a>ق</x-a> in einem Wort gut, dann sprich es im nächsten genauso gut."
+  },
+  "32": {
+   "tr": "Vollständig soll es sein, ohne Krampf, sanft im Sprechen und ohne Zwang.",
+   "ex": "Führ jede Regel ganz aus, aber übertreib nicht. Guter Tajweed klingt leicht, nicht steif."
+  },
+  "33": {
+   "tr": "Und zwischen dem, der ihn hat, und dem, der ihn lässt, steht nichts als die Übung mit dem eigenen Mund.",
+   "ex": "Denk an diese Zeile, wenn es dir schwerfällt. Tajweed bekommst du, indem du einer guten Lehrkraft nachsprichst, immer wieder."
+  },
+  "34": {
+   "tr": "Mach also die tiefen Buchstaben leicht und hüte dich davor, das Alif schwer zu sprechen.",
+   "ex": "Die tiefen Buchstaben sind alle außer <x-a>خ ص ض غ ط ق ظ</x-a>. Die Zeile spricht von jedem Alif, aber das eigene Buch des Dichters, al-Nashr, sagt, dass ein Alif dem Buchstaben davor folgt. Unsere Lektion lehrt dasselbe: schwer nach einem schweren Buchstaben, leicht nach einem leichten."
+  },
+  "35": {
+   "tr": "Mach die Hamza leicht in <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a> und <x-a>اللَّه</x-a>. Dann das Lam in <x-a>لِلَّهِ</x-a> und <x-a>لَنَا</x-a>,",
+   "ex": "Du siehst sie in <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/> und <x-q v=\"2:7\" w=\"2\"/>, dann in <x-q v=\"1:2\" w=\"2\"/> und <x-q v=\"2:32\" w=\"5\"/>. Lass die Hamza nicht dick werden, auch wenn der Buchstabe danach schwer ist."
+  },
+  "36": {
+   "tr": "und in <x-a>وَلْيَتَلَطَّفْ</x-a>, in <x-a>عَلَى اللَّه</x-a> und in <x-a>وَلَا الض</x-a>. Und das Mim von <x-a>مَخْمَصَة</x-a> und von <x-a>مَرَض</x-a>,",
+   "ex": "Hier steht jeder leichte Buchstabe in der Nähe eines schweren, darum macht man ihn leicht aus Versehen schwer. Die Stellen sind <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/> und <x-q v=\"2:10\" w=\"3\"/>. Der Dichter kürzt <x-a>ولا الضالين</x-a> nur, damit es in die Zeile passt."
+  },
+  "37": {
+   "tr": "und das Ba von <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a> und <x-a>بِذِي</x-a>. Und achte darauf, die Kraft und die Stimme zu bewahren, die",
+   "ex": "Die Wörter stehen in <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/> und <x-q v=\"4:36\" w=\"9\"/>. Halte das Ba leicht, aber halte es auch kräftig. Beispiele gibt die nächste Zeile."
+  },
+  "38": {
+   "tr": "in ihm und im Dschim sind, wie in <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a> und <x-a>الْفَجْر</x-a>.",
+   "ex": "Die Stellen sind <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/> und <x-q v=\"2:187\" w=\"42\"/>. Sperr den Ton ganz ab und lass keinen Hauch heraus. Sonst klingt das <x-a>ب</x-a> bald wie <x-a>ف</x-a> und das <x-a>ج</x-a> wie <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Mach einen Buchstaben der Qalqalah deutlich, wenn er keinen Vokal hat. Und hältst du auf ihm an, ist er noch deutlicher.",
+   "ex": "Qalqalah ist das kleine Nachfedern bei <x-a>ق ط ب ج د</x-a>. Mitten im Lesen ist es schwach, beim Anhalten stärker."
+  },
+  "40": {
+   "tr": "Und mach das <x-a>ح</x-a> von <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a> und <x-a>الْحَقّ</x-a> deutlich und das <x-a>س</x-a> von <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a> und <x-a>يَسْقُو</x-a>.",
+   "ex": "Halte <x-a>ح</x-a> und <x-a>س</x-a> leicht, obwohl ein schwerer Buchstabe in der Nähe ist. Wird das <x-a>س</x-a> schwer, wird es zu <x-a>ص</x-a>. Die Stellen sind <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/> und <x-q v=\"28:23\" w=\"10\"/>. Der Dichter kürzt die letzten zwei Wörter, damit sie in die Zeile passen."
+  },
+  "41": {
+   "tr": "Mach das Ra leicht, wenn es eine Kasra hat. Ebenso nach einer Kasra, wenn das Ra keinen Vokal hat,",
+   "ex": "Eine Kasra ist ein kurzes i. Beispiele sind <x-q v=\"2:22\" w=\"16\"/>, wo das Ra eine Kasra hat, und <x-q v=\"2:49\" w=\"5\"/>, wo es nach einer steht. Die Grenzen nennt die nächste Zeile."
+  },
+  "42": {
+   "tr": "solange kein gehobener Buchstabe danach kommt und solange die Kasra ursprünglich ist.",
+   "ex": "Ein gehobener Buchstabe danach im selben Wort hält das Ra schwer: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/> und <x-q v=\"89:14\" w=\"3\"/>. Eine Kasra ist nicht ursprünglich, wenn sie dir nur beim Beginnen oder Verbinden hilft, wie in <x-q v=\"89:28\" w=\"1\"/>. Dann ist das Ra auch schwer."
+  },
+  "43": {
+   "tr": "Über das Wort <x-a>فِرْق</x-a> gibt es verschiedene Ansichten, weil dort eine Kasra steht. Und verbirg das Zittern des Ra, wenn es eine Schadda hat.",
+   "ex": "Das Wort steht in asch-Schu‘ara <x-q v=\"26:63\" w=\"11\"/>. Nach dem Ra kommt ein gehobener Buchstabe, aber er hat eine Kasra, und das macht ihn schwächer. Darum darf das Ra schwer oder leicht sein. Unsere Lektion sagt, dass leicht bekannter ist. Bei einem verdoppelten Ra soll deine Zunge nur einmal berühren."
+  },
+  "44": {
+   "tr": "Mach das Lam im Namen Allahs schwer, nach einer Fatha oder einer Damma, wie in <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "Eine Damma ist ein kurzes u, wie am Ende des ersten Wortes in <x-q v=\"19:30\" w=\"3-4\"/>. Nach einer Kasra ist das Lam des Namens leicht."
+  },
+  "45": {
+   "tr": "Mach die gehobenen Buchstaben schwer und gib den geschlossenen mehr Kraft, wie in <x-a>قَالَ</x-a> und <x-a>الْعَصَا</x-a>.",
+   "ex": "Das <x-a>ق</x-a> von <x-a>قال</x-a> ist gehoben, also ist es schwer. Das <x-a>ص</x-a> von <x-a>العصا</x-a> ist gehoben und geschlossen, also ist es schwerer. Die geschlossenen Buchstaben sind <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Mach den geschlossenen Klang deutlich in <x-a>أَحَطتُ</x-a> und <x-a>بَسَطتَ</x-a>. Und bei <x-a>نَخْلُقكُّم</x-a> gibt es verschiedene Ansichten.",
+   "ex": "In <x-q v=\"27:22\" w=\"5\"/> und <x-q v=\"5:28\" w=\"2\"/> verschmilzt das <x-a>ط</x-a> mit dem <x-a>ت</x-a>, behält aber seine Schwere. In <x-q v=\"77:20\" w=\"2\"/> geht das <x-a>ق</x-a> in das <x-a>ك</x-a> über. Manche Leser behalten eine Spur seiner Schwere. Es ganz verschmelzen zu lassen ist das, was der Dichter bevorzugte und was die meisten tun."
+  },
+  "47": {
+   "tr": "Achte auf den Sukun in <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a> und <x-a>الْمَغْضُوب</x-a>, dazu in <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Ein Sukun heißt, dass der Buchstabe keinen Vokal hat. Lass keinen kleinen Vokal hineinrutschen nach dem <x-a>ل</x-a>, dem <x-a>ن</x-a>, dem <x-a>غ</x-a> oder dem zweiten <x-a>ل</x-a>. Die Stellen sind <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/> und <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Halte den offenen Klang von <x-a>مَحْذُورًا</x-a> und <x-a>عَسَى</x-a> rein, damit man sie nicht mit <x-a>مَحْظُورًا</x-a> und <x-a>عَصَى</x-a> verwechselt.",
+   "ex": "Ein einziger schwerer Buchstabe ändert das Wort. <x-q v=\"17:57\" w=\"18\"/> ist etwas, das man fürchtet, und <x-q v=\"17:20\" w=\"12\"/> ist etwas, das verwehrt ist. <x-q v=\"17:79\" w=\"7\"/> heißt „vielleicht“, und <x-q v=\"20:121\" w=\"12\"/> heißt „und er war ungehorsam“."
+  },
+  "49": {
+   "tr": "Achte auf die Kraft des Kaf und des Ta, wie in <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a> und <x-a>فِتْنَة</x-a>.",
+   "ex": "Sperr den Ton bei jedem <x-a>ك</x-a> und jedem <x-a>ت</x-a> ab. Kommt derselbe Buchstabe zweimal, sprich beide klar, wie in <x-q v=\"35:14\" w=\"14\"/> und <x-q v=\"16:28\" w=\"2\"/>. Das dritte Wort steht in <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Sind zwei Buchstaben gleich oder von einer Art und hat der erste keinen Vokal, lass sie verschmelzen, wie in <x-a>قُل رَّبِّ</x-a> und <x-a>بَل لَّا</x-a>. Aber halte getrennt:",
+   "ex": "Sprich einen verdoppelten Buchstaben in <x-q v=\"20:114\" w=\"14-15\"/> und <x-q v=\"23:56\" w=\"5-6\"/>. Die Zeile zählt <x-a>ل</x-a> und <x-a>ر</x-a> als eine Art. Viele Gelehrte und unsere Lektion nennen sie nahe Buchstaben. Das Verschmelzen ist dasselbe."
+  },
+  "51": {
+   "tr": "<x-a>فِي يَوْمِ</x-a>, mit <x-a>قَالُوا وَهُمْ</x-a> und <x-a>قُلْ نَعَمْ</x-a>, und <x-a>سَبِّحْهُ</x-a>, und <x-a>لَا تُزِغْ قُلُوبَ</x-a>, und <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Hier verschmilzt nichts. In <x-q v=\"32:5\" w=\"10-11\"/> und <x-q v=\"26:96\" w=\"1-2\"/> ist der erste Buchstabe ein langer Vokal. In <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/> und <x-q v=\"37:142\" w=\"1\"/> liegen die zwei Buchstaben nah beieinander, aber jeder wird klar gesprochen."
+  },
+  "52": {
+   "tr": "Unterscheide das Dad vom Zha, durch seine Länge und durch seinen Ort. Alle Wörter mit Zha kommen jetzt:",
+   "ex": "<x-a>ض</x-a> kommt von der Seite der Zunge und <x-a>ظ</x-a> von der Spitze. Beide sind schwer, darum verwechselt man sie. Wörter mit Zha gibt es weniger, darum zählt der Dichter in den nächsten Zeilen ihre Wortfamilien auf. Gehört ein Wort nicht zur Liste, hat es ein <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "in den Wörtern für Reise, Schatten, Mittag, Größe und Bewahren; wach, gib Aufschub, Knochen, Rücken und Äußerung;",
+   "ex": "Wörter des Koran aus diesen Familien: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/> und <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "das Äußere, loderndes Feuer, Flamme, den Zorn zurückhalten und Unrecht; sei hart, Dunkelheit, Nagel, warte und Durst;",
+   "ex": "Aus diesen Familien: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/> und <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "er gab den Sieg, vermuten in allen Formen, und Ermahnung, aber nicht <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> steht in an-Nahl und az-Zukhruf gleich;",
+   "ex": "Aus diesen Familien: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/> und <x-q v=\"4:63\" w=\"10\"/>. Das Wort in al-Hijr <x-q v=\"15:91\" w=\"4\"/> sieht der „Ermahnung“ ähnlich, hat aber ein <x-a>ض</x-a> und bedeutet „in Teile“. <x-a>ظل</x-a> bedeutet hier „wurde“: an-Nahl <x-q v=\"16:58\" w=\"5\"/> und az-Zukhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "und <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, und in ar-Rum <x-a>ظَلُّوا</x-a>, wie in al-Hijr; <x-a>ظَلَّتْ</x-a> in asch-Schu‘ara, und <x-a>نَظَلُّ</x-a>;",
+   "ex": "Das sind weitere Formen desselben Verbs, „werden“ oder „weiter tun“. Sie stehen in Ta-Ha <x-q v=\"20:97\" w=\"20\"/>, al-Waqia <x-q v=\"56:65\" w=\"5\"/>, ar-Rum <x-q v=\"30:51\" w=\"6\"/>, al-Hijr <x-q v=\"15:14\" w=\"7\"/> und zweimal in asch-Schu‘ara, <x-q v=\"26:4\" w=\"8\"/> und <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, und <x-a>مَحْظُورًا</x-a> mit <x-a>الْمُحْتَظِر</x-a>, und <x-a>كُنتَ فَظًّا</x-a>, und alle Wörter vom Schauen,",
+   "ex": "Die Stellen sind asch-Schura <x-q v=\"42:33\" w=\"5\"/>, al-Isra <x-q v=\"17:20\" w=\"12\"/>, al-Qamar <x-q v=\"54:31\" w=\"8\"/> und Al Imran <x-q v=\"3:159\" w=\"8-9\"/>. In asch-Schura steht die neunte und letzte Stelle des Verbs, das in Zeile 55 begann. Ein Beispiel für das Schauen ist <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "außer in „Wehe“, in „Gab es nicht“ und beim ersten <x-a>نَاضِرَة</x-a>. Und die Wut, aber nicht die Wörter in ar-Ra‘d und Hud, das sind andere Wörter.",
+   "ex": "Drei Wörter über ein strahlendes, glückliches Gesicht haben ein <x-a>ض</x-a>: in al-Mutaffifin <x-q v=\"83:24\" w=\"4\"/>, al-Insan <x-q v=\"76:11\" w=\"7\"/> und al-Qiyama <x-q v=\"75:22\" w=\"3\"/>. Die Wut hat ein <x-a>ظ</x-a>, wie in <x-q v=\"3:119\" w=\"19\"/>. Die Wörter in ar-Ra‘d <x-q v=\"13:8\" w=\"8\"/> und Hud <x-q v=\"11:44\" w=\"7\"/> haben ein <x-a>ض</x-a>, denn sie sprechen davon, dass Wasser oder der Inhalt des Mutterleibs weniger wird."
+  },
+  "59": {
+   "tr": "Und der Anteil, aber nicht das Auffordern zum Speisen. Und bei <x-a>ظَنِين</x-a> ist der Unterschied bekannt.",
+   "ex": "„Anteil“ hat ein <x-a>ظ</x-a>, wie in <x-q v=\"3:176\" w=\"17\"/>. „Auffordern“ hat ein <x-a>ض</x-a>, in al-Haqqa <x-q v=\"69:34\" w=\"2\"/>, al-Fajr <x-q v=\"89:18\" w=\"2\"/> und al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. In at-Takwir sprechen Hafs und die meisten Leser <x-q v=\"81:24\" w=\"5\"/> mit <x-a>ض</x-a>: Der Prophet ﷺ hält nicht zurück, was ihm offenbart wird. Von den sieben bekanntesten Lesern lesen Ibn Kathir, Abu Amr und al-Kisai es mit <x-a>ظ</x-a>: Er steht darin nicht unter Verdacht."
+  },
+  "60": {
+   "tr": "Und treffen sich die beiden, muss jeder deutlich sein: <x-a>أَنقَضَ ظَهْرَكَ</x-a> und <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "„Die beiden“ sind <x-a>ض</x-a> und <x-a>ظ</x-a>. In <x-q v=\"94:3\" w=\"2-3\"/> und <x-q v=\"25:27\" w=\"2-3\"/> sprichst du das <x-a>ض</x-a> mit der Seite der Zunge und dann das <x-a>ظ</x-a> mit der Spitze. Lass sie nicht verschmelzen."
+  },
+  "61": {
+   "tr": "Auch in <x-a>اضْطُرَّ</x-a>, mit <x-a>وَعَظْتَ</x-a> und <x-a>أَفَضْتُمْ</x-a>. Und halte das <x-a>هـ</x-a> rein in <x-a>جِبَاهُهُمْ</x-a> und <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Halte <x-a>ض</x-a> und <x-a>ظ</x-a> vor <x-a>ط</x-a> und <x-a>ت</x-a> klar und lass sie nicht verschmelzen: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/> und <x-q v=\"2:198\" w=\"10\"/>. Das <x-a>هـ</x-a> ist ein schwacher Laut, der leicht verloren geht. Sprich es darum klar in <x-q v=\"9:35\" w=\"9\"/> und <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Lass die Ghunna von Nun und Mim hören, wenn sie eine Schadda haben. Und verbirg",
+   "ex": "Eine Schadda heißt, dass der Buchstabe verdoppelt ist. Halte das Summen etwa zwei Zählzeiten, wie in <x-q v=\"103:2\" w=\"1\"/> und <x-q v=\"78:1\" w=\"1\"/>. Die zweite Regel endet in der nächsten Zeile."
+  },
+  "63": {
+   "tr": "das Mim ohne Vokal, mit Ghunna, vor einem Ba. So haben es die Leute der Rezitation gewählt.",
+   "ex": "Das ist Ikhfa schafawi, das Verbergen an den Lippen. Leg sie leicht aufeinander und summ etwa zwei Zählzeiten, wie in <x-q v=\"105:4\" w=\"1-2\"/>. Manche Lehrer sprachen das Mim hier klar. Der Dichter zog das Verbergen vor."
+  },
+  "64": {
+   "tr": "Sprich es klar vor den übrigen Buchstaben. Und gib vor <x-a>و</x-a> und <x-a>ف</x-a> acht, dass es sich nicht verbirgt.",
+   "ex": "Das Mim entsteht mit den Lippen, wie das <x-a>و</x-a> und nahe beim <x-a>ف</x-a>, darum verschluckt man es leicht. Sprich es klar in <x-q v=\"1:7\" w=\"7-8\"/> und <x-q v=\"2:39\" w=\"8-9\"/>. Vor einem weiteren Mim verschmilzt es, wie Zeile 50 gelehrt hat."
+  },
+  "65": {
+   "tr": "Die Regel für Tanwin und Nun findet man so: Izhar, Idgham, Umwandeln oder Ikhfa.",
+   "ex": "Tanwin ist das zusätzliche n am Ende eines Wortes, geschrieben mit zwei kleinen Vokalzeichen. Es hat dieselben vier Regeln wie ein Nun ohne Vokal: klar sprechen, verschmelzen, in einen anderen Buchstaben umwandeln oder verbergen."
+  },
+  "66": {
+   "tr": "Vor den Buchstaben der Kehle sprich es klar. Und bei Lam und Ra lass es verschmelzen, immer ohne Ghunna.",
+   "ex": "Die Kehlbuchstaben sind <x-a>ء هـ ع ح غ خ</x-a>, wie in <x-q v=\"2:62\" w=\"8-9\"/>. Vor <x-a>ل</x-a> oder <x-a>ر</x-a> verschwindet das Nun und lässt kein Summen zurück, wie in <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "Und mit Ghunna lass es verschmelzen bei den Buchstaben von <x-a>يُومِنُ</x-a>, außer in einem einzigen Wort, wie <x-a>دُنْيَا</x-a> und <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Bei <x-a>ي و م ن</x-a> lässt du es verschmelzen und summst etwa zwei Zählzeiten, wie in <x-q v=\"2:8\" w=\"3-4\"/>. Innerhalb eines Wortes sprichst du das Nun klar, wie in <x-q v=\"79:38\" w=\"3\"/>. Das Wort <x-a>عنونوا</x-a> steht nicht im Koran. Es ist nur ein Beispiel für ein Nun vor einem <x-a>و</x-a>. Das Beispiel aus dem Koran selbst ist <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Umgewandelt wird es vor dem Ba, mit Ghunna. Und ebenso nimmt man den Ikhfa bei den übrigen Buchstaben.",
+   "ex": "Vor <x-a>ب</x-a> wird das Nun zu einem weichen Mim mit Summen. Das ist Iqlab, wie in <x-q v=\"2:27\" w=\"5-6\"/>. Vor den anderen fünfzehn Buchstaben verbirgst du es: Nimm die Zunge weg und behalte das Summen, wie in <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Der Madd kommt als notwendig, als verpflichtend und als zulässig. Beim letzten stehen Dehnen und Kurzlassen beide fest.",
+   "ex": "Auf Arabisch heißen sie lazim, wadschib und dscha’iz. Ein natürlicher langer Vokal hat zwei Zählzeiten. Diese drei können länger sein, aus einem Grund, den die nächsten Zeilen nennen."
+  },
+  "70": {
+   "tr": "Er ist notwendig, wenn nach einem Buchstaben des Madd einer kommt, der in beiden Fällen ohne Vokal ist. Er wird in voller Länge gedehnt.",
+   "ex": "„Beide Fälle“ heißt: ob du weiterliest oder anhältst. Der Buchstabe nach dem langen Vokal hat nie einen eigenen Vokal, wie in <x-q v=\"80:33\" w=\"3\"/>. Halte sechs Zählzeiten."
+  },
+  "71": {
+   "tr": "Er ist verpflichtend, wenn er vor einer Hamza steht, mit ihr verbunden, beide in einem Wort.",
+   "ex": "Das ist der Madd muttasil, wie in <x-q v=\"2:19\" w=\"4\"/>. Die Zeile nennt keine Zahl. Unsere Lektion zu Hafs lehrt vier oder fünf Zählzeiten."
+  },
+  "72": {
+   "tr": "Er ist zulässig, wenn er getrennt steht oder wenn der Sukun nur durch das Anhalten entsteht, in jedem Fall.",
+   "ex": "Beginnt die Hamza das nächste Wort, ist es der Madd munfasil, wie in <x-q v=\"108:1\" w=\"1-2\"/>. Für Hafs lehrt unsere Lektion vier oder fünf Zählzeiten. Hältst du an, wie in <x-q v=\"1:5\" w=\"4\" stop/>, darfst du den langen Vokal zwei, vier oder sechs halten."
+  },
+  "73": {
+   "tr": "Und nachdem du die Buchstaben schön gemacht hast, musst du die Stellen zum Anhalten kennen",
+   "ex": "Gut lesen ist mehr als Buchstaben. Hältst du an der falschen Stelle an, versteht der Zuhörer vielleicht etwas anderes."
+  },
+  "74": {
+   "tr": "und die Stellen zum Beginnen. Sie teilen sich also in drei: tamm, kafi und hasan.",
+   "ex": "Tamm heißt vollständig, kafi heißt ausreichend und hasan heißt gut. Das sind die drei guten Arten anzuhalten. Zeile 77 fügt eine vierte hinzu, die hässliche."
+  },
+  "75": {
+   "tr": "Sie gelten dort, wo der Sinn vollständig ist. Gibt es keine Verbindung zum Folgenden, oder nur eine im Sinn, dann beginn mit dem Folgenden.",
+   "ex": "Diese Zeile gibt dir zwei Arten. Gibt es gar keine Verbindung, ist das Anhalten vollständig. Geht nur das Thema weiter, ist es ausreichend. Nach beiden hältst du an, atmest und liest beim nächsten Wort weiter."
+  },
+  "76": {
+   "tr": "Das sind tamm und dann kafi. Liegt die Verbindung aber im Wortlaut, dann beginn dort nicht, außer an den Versenden, dort ist es erlaubt. Das ist hasan.",
+   "ex": "Nach <x-q v=\"1:2\" w=\"1-2\"/> darfst du anhalten, denn es ergibt einen Sinn. Aber die nächsten Wörter gehören grammatisch dazu, also geh ein Stück zurück und verbinde. Am Ende eines Verses darfst du einfach mit dem nächsten Vers weiterlesen."
+  },
+  "77": {
+   "tr": "Anhalten, wo der Sinn nicht vollständig ist, ist hässlich. Wer gezwungen ist, darf dort anhalten und beginnt dann wieder von weiter vorn.",
+   "ex": "Ein Beispiel ist, nur auf <x-q v=\"1:2\" w=\"1\"/> anzuhalten: „Das Lob“ sagt uns noch nichts. Geht dir die Luft aus, halte an, geh dann zurück und verbinde die Wörter."
+  },
+  "78": {
+   "tr": "Im Koran gibt es kein Anhalten, das Pflicht ist, und auch keines, das verboten ist, außer es hat einen Grund.",
+   "ex": "Zakariyya al-Ansari und Ali al-Qari erklären es so: Eine Stelle zum Anhalten auszulassen ist an sich keine Sünde. Verboten ist das Anhalten, wenn jemand es mit Absicht wählt, um einen falschen Sinn zu geben, etwa nach „Es gibt keinen Gott“."
+  },
+  "79": {
+   "tr": "Kenne das getrennt und das verbunden Geschriebene und das Ta, so wie sie im Muster-Mushaf stehen.",
+   "ex": "Das hilft dir, wenn die Luft ausgeht. Sind zwei kleine Wörter getrennt geschrieben, darfst du auf dem ersten anhalten. Sind sie wie eines geschrieben, halte nur am Ende an. Zakariyya al-Ansari sagt, der Muster-Mushaf ist Uthmans eigenes Exemplar. Ali al-Qari sagt, es sind alle Abschriften, die er verschickte."
+  },
+  "80": {
+   "tr": "Trenne also in zehn Ausdrücken <x-a>أَن لَّا</x-a>: mit <x-a>مَلْجَأ</x-a>, und mit <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "„Dass nicht“ ist an zehn Stellen in zwei Wörtern geschrieben. An anderen Stellen ist es meistens ein Wort, <x-a>ألا</x-a>. Die ersten zwei Stellen sind at-Tauba <x-q v=\"9:118\" w=\"16-18\"/> und Hud <x-q v=\"11:14\" w=\"9-13\"/>. Eine Stelle in al-Anbiya <x-q v=\"21:87\" w=\"14-16\"/> ist umstritten. Unser Mushaf schreibt sie getrennt."
+  },
+  "81": {
+   "tr": "und mit <x-a>تَعْبُدُوا</x-a> in Yasin und beim zweiten in Hud; mit <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a> und <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "Das sind sechs weitere: Yasin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, al-Mumtahana <x-q v=\"60:12\" w=\"8-10\"/>, al-Hajj <x-q v=\"22:26\" w=\"6-8\"/>, al-Qalam <x-q v=\"68:24\" w=\"1-3\"/> und ad-Dukhan <x-q v=\"44:19\" w=\"1-4\"/>. Das erste in Hud ist verbunden: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "und mit <x-a>أَن لَّا يَقُولُوا</x-a> und <x-a>لَا أَقُولَ</x-a>. Trenne <x-a>إِن مَّا</x-a> in ar-Ra‘d. Das mit Fatha verbinde. Und <x-a>عَن مَّا</x-a>",
+   "ex": "Die letzten zwei der zehn stehen beide in al-A‘raf: <x-q v=\"7:169\" w=\"24-26\"/> und <x-q v=\"7:105\" w=\"3-5\"/>. „Wenn“ ist in ar-Ra‘d getrennt geschrieben: <x-q v=\"13:40\" w=\"1-2\"/>. Das mit Fatha ist <x-a>أما</x-a>, immer ein Wort, wie in <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "mit <x-a>نُهُوا</x-a> trenne. Trenne <x-a>مِن مَّا</x-a> in ar-Rum und an-Nisa. Das in al-Munafiqun ist umstritten. Trenne <x-a>أَم مَّنْ</x-a> mit <x-a>أَسَّسَ</x-a>,",
+   "ex": "Die Stellen sind al-A‘raf <x-q v=\"7:166\" w=\"3-5\"/>, ar-Rum <x-q v=\"30:28\" w=\"8-10\"/>, an-Nisa <x-q v=\"4:25\" w=\"10-12\"/> und at-Tauba <x-q v=\"9:109\" w=\"10-12\"/>. Bei al-Munafiqun waren die alten Abschriften verschieden. Unser Mushaf schreibt es getrennt: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "in Fussilat, in an-Nisa und in der Sure des Opfers. Trenne <x-a>حَيْثُ مَا</x-a>, und <x-a>أَن لَّمْ</x-a> mit Fatha. Und mit Kasra <x-a>إِنَّ مَا</x-a>",
+   "ex": "Die drei Stellen von <x-a>أم من</x-a> sind Fussilat <x-q v=\"41:40\" w=\"14-15\"/>, an-Nisa <x-q v=\"4:109\" w=\"14-15\"/> und as-Saffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> steht zweimal in al-Baqara: <x-q v=\"2:144\" w=\"15-16\"/> und <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> steht in al-An‘am <x-q v=\"6:131\" w=\"2-3\"/> und al-Balad <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "in al-An‘am. Mit Fatha trenne es vor <x-a>يَدْعُونَ</x-a>, beide Male. Die in al-Anfal und an-Nahl sind umstritten.",
+   "ex": "Das mit Kasra ist al-An‘am <x-q v=\"6:134\" w=\"1-2\"/>. Die zwei mit Fatha sind al-Hajj <x-q v=\"22:62\" w=\"6-8\"/> und Luqman <x-q v=\"31:30\" w=\"6-8\"/>. Die umstrittenen sind al-Anfal <x-q v=\"8:41\" w=\"2\"/> und an-Nahl <x-q v=\"16:95\" w=\"7\"/>. Unser Mushaf verbindet beide."
+  },
+  "86": {
+   "tr": "Trenne <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Uneinig sind sie über das mit <x-a>رُدُّوا</x-a>, und ebenso über <x-a>قُلْ بِئْسَمَا</x-a>. Und verbunden schreibt man es in",
+   "ex": "Das erste steht in Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. Das zweite steht in an-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, in unserem Mushaf getrennt. Das dritte steht in al-Baqara <x-q v=\"2:93\" w=\"20-22\"/>, in unserem Mushaf verbunden. Der Satz endet in der nächsten Zeile."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> und <x-a>اشْتَرَوْا</x-a>. Trenne <x-a>فِي مَا</x-a> mit <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a> und <x-a>يَبْلُوَ</x-a> beide Male,",
+   "ex": "<x-a>بئسما</x-a> ist ein Wort in al-A‘raf <x-q v=\"7:150\" w=\"9-10\"/> und al-Baqara <x-q v=\"2:90\" w=\"1-2\"/>. Dann kommen elf Stellen von <x-a>في ما</x-a>. Die ersten fünf sind al-An‘am <x-q v=\"6:145\" w=\"4-6\"/>, an-Nur <x-q v=\"24:14\" w=\"10-12\"/>, al-Anbiya <x-q v=\"21:102\" w=\"5-7\"/>, al-Maida <x-q v=\"5:48\" w=\"37-39\"/> und das Ende von al-An‘am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "beim zweiten mit <x-a>فَعَلْنَ</x-a>, in al-Waqia, ar-Rum, beiden in az-Zumar und asch-Schu‘ara. Und die anderen verbinde.",
+   "ex": "Diese sechs sind al-Baqara <x-q v=\"2:240\" w=\"18-20\"/>, al-Waqia <x-q v=\"56:61\" w=\"6-7\"/>, ar-Rum <x-q v=\"30:28\" w=\"14-15\"/>, az-Zumar <x-q v=\"39:3\" w=\"21-22\"/> und <x-q v=\"39:46\" w=\"13-14\"/>, und asch-Schu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. Der Sohn des Dichters versteht die letzten Worte als „verbinde überall außer an diesen elf Stellen“. Al-Qari sagt, dass man sich nur bei asch-Schu‘ara einig ist. Bei den anderen zehn sind die Abschriften verschieden, und getrennt wird bevorzugt."
+  },
+  "89": {
+   "tr": "Verbinde <x-a>فَأَيْنَمَا</x-a>, wie das in an-Nahl. Ein Unterschied wird berichtet in asch-Schu‘ara, al-Ahzab und an-Nisa.",
+   "ex": "„Wo immer“ ist ein Wort in al-Baqara <x-q v=\"2:115\" w=\"4\"/> und an-Nahl <x-q v=\"16:76\" w=\"15\"/>. Von den drei umstrittenen Stellen schreibt unser Mushaf es in asch-Schu‘ara <x-q v=\"26:92\" w=\"3-4\"/> getrennt und in al-Ahzab <x-q v=\"33:61\" w=\"2\"/> und an-Nisa <x-q v=\"4:78\" w=\"1\"/> verbunden. Überall sonst ist es getrennt."
+  },
+  "90": {
+   "tr": "Verbinde <x-a>فَإِلَّمْ</x-a> in Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> und <x-a>نَجْمَعَ</x-a>, und <x-a>كَيْلَا</x-a> mit <x-a>تَحْزَنُوا</x-a>, und mit <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Die Stellen sind Hud <x-q v=\"11:14\" w=\"1\"/>, al-Kahf <x-q v=\"18:48\" w=\"13-14\"/>, al-Qiyama <x-q v=\"75:3\" w=\"3-4\"/>, Al Imran <x-q v=\"3:153\" w=\"14-15\"/> und al-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Jedes ist wie ein Wort geschrieben, also halte nicht in der Mitte an."
+  },
+  "91": {
+   "tr": "und in al-Hajj, und mit <x-a>عَلَيْكَ حَرَج</x-a>. Und sie trennen <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a> und <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Die letzten zwei verbundenen sind al-Hajj <x-q v=\"22:5\" w=\"50\"/> und al-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Getrennt geschrieben sind an-Nur <x-q v=\"24:43\" w=\"31-33\"/>, an-Najm <x-q v=\"53:29\" w=\"2-4\"/>, Ghafir <x-q v=\"40:16\" w=\"1-2\"/> und adh-Dhariyat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Trenne <x-a>مَالِ</x-a> mit <x-a>هَٰذَا</x-a>, mit <x-a>الَّذِينَ</x-a> und mit <x-a>هَٰؤُلَاءِ</x-a>. Verbinde <x-a>تَحِينَ</x-a> im Muster-Mushaf, doch das nannte man einen Irrtum.",
+   "ex": "Das erste ist getrennt geschrieben in al-Kahf <x-q v=\"18:49\" w=\"10-11\"/>, al-Furqan <x-q v=\"25:7\" w=\"2-3\"/>, al-Ma‘arij <x-q v=\"70:36\" w=\"1-2\"/> und an-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. Das zweite steht in der Sure Sad. Abu Ubayd sagte, er habe in jenem Mushaf das <x-a>ت</x-a> mit <x-a>حين</x-a> verbunden gesehen. Der Dichter sagt in seinem Buch al-Nashr, dass auch er es so gesehen hat. Die meisten Gelehrten nahmen diese Verbindung nicht an, und unser Mushaf hat <x-q v=\"38:3\" w=\"8-9\"/>. In manchen Abschriften des Gedichts steht hier „man sagte: nein“."
+  },
+  "93": {
+   "tr": "Verbinde <x-a>وَزَنُوهُمْ</x-a> und <x-a>كَالُوهُمْ</x-a>. Genauso trenne ein Wort nicht von <x-a>ال</x-a>, <x-a>يَا</x-a> oder <x-a>هَا</x-a>.",
+   "ex": "In al-Mutaffifin <x-q v=\"83:3\" w=\"2-4\"/> steht nach dem <x-a>و</x-a> kein Alif. „Ihnen“ ist also ein Teil des Wortes, und du kannst nicht davor anhalten. „Al-“ (der, die, das), <i>ya</i> (o) und das <i>ha</i>, das aufmerksam macht, gehören ebenso zum nächsten Wort, wie in <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/> und <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> in az-Zukhruf schrieb er mit offenem Ta, und in al-A‘raf, ar-Rum, Hud, Maryam und al-Baqara.",
+   "ex": "„Barmherzigkeit“ wird meistens mit <x-a>ة</x-a> geschrieben, und beim Anhalten sprichst du ein <i>h</i>. An sieben Stellen hat sie ein offenes <x-a>ت</x-a>, und Hafs hält mit <i>t</i> an: az-Zukhruf <x-q v=\"43:32\" w=\"3\"/> und <x-q v=\"43:32\" w=\"21\"/>, al-A‘raf <x-q v=\"7:56\" w=\"11\"/>, ar-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/> und al-Baqara <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> steht auch dort, dreimal in an-Nahl, zweimal in Ibrahim, alle die letzten, und das zweite in al-Maida, mit <x-a>هَمَّ</x-a>;",
+   "ex": "„Gnade“ hat an elf Stellen ein offenes <x-a>ت</x-a>. „Dort“ ist al-Baqara <x-q v=\"2:231\" w=\"27\"/>. In an-Nahl sind es <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/> und <x-q v=\"16:114\" w=\"8\"/>. In Ibrahim sind es <x-q v=\"14:28\" w=\"6\"/> und <x-q v=\"14:34\" w=\"8\"/>. In al-Maida ist es <x-q v=\"5:11\" w=\"5\"/>, der Vers über die Leute, die einen Angriff „planten“."
+  },
+  "96": {
+   "tr": "dann Luqman und Fatir, wie at-Tur, und Al Imran. <x-a>لَعْنَت</x-a> steht dort und in an-Nur.",
+   "ex": "Die letzten vier der elf sind Luqman <x-q v=\"31:31\" w=\"8\"/>, Fatir <x-q v=\"35:3\" w=\"4\"/>, at-Tur <x-q v=\"52:29\" w=\"4\"/> und Al Imran <x-q v=\"3:103\" w=\"8\"/>. „Fluch“ hat ein offenes <x-a>ت</x-a> in Al Imran <x-q v=\"3:61\" w=\"22\"/> und an-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "Und <x-a>امْرَأَت</x-a> steht in Yusuf, Al Imran, al-Qasas und at-Tahrim. <x-a>مَعْصِيَت</x-a> steht nur in der Sure, die mit „Allah hat gehört“ beginnt.",
+   "ex": "„Ehefrau“ hat ein offenes <x-a>ت</x-a>, wenn ihr Mann mit ihr genannt wird: Yusuf <x-q v=\"12:30\" w=\"5\"/> und <x-q v=\"12:51\" w=\"18\"/>, Al Imran <x-q v=\"3:35\" w=\"3\"/>, al-Qasas <x-q v=\"28:9\" w=\"2\"/>, und at-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/> und <x-q v=\"66:11\" w=\"6\"/>. „Ungehorsam“ steht zweimal in al-Mujadila: <x-q v=\"58:8\" w=\"16\"/> und <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> steht in ad-Dukhan. <x-a>سُنَّت</x-a> steht in Fatir, jedes Mal, in al-Anfal und noch einmal in Ghafir.",
+   "ex": "„Baum“ steht in ad-Dukhan <x-q v=\"44:43\" w=\"2\"/>. „Weg“ hat an fünf Stellen ein offenes <x-a>ت</x-a>: drei in einem einzigen Vers von Fatir <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/> und <x-q v=\"35:43\" w=\"24\"/>, dann al-Anfal <x-q v=\"8:38\" w=\"15\"/> und Ghafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> in al-Waqia, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a> und <x-a>كَلِمَت</x-a>",
+   "ex": "Jedes davon hat an einer Stelle ein offenes <x-a>ت</x-a>: al-Qasas <x-q v=\"28:9\" w=\"4\"/>, al-Waqia <x-q v=\"56:89\" w=\"3\"/>, ar-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/> und at-Tahrim <x-q v=\"66:12\" w=\"2\"/>. Die Stelle des letzten Wortes kommt in der nächsten Zeile."
+  },
+  "100": {
+   "tr": "in der Mitte von al-A‘raf. Und jedes Wort, bei dem sie uneinig sind, ob Mehrzahl oder Einzahl, kennt man mit dem offenen Ta.",
+   "ex": "Die Stelle in al-A‘raf ist <x-q v=\"7:137\" w=\"13\"/>. Der zweite Teil gibt eine allgemeine Regel. Lesen manche Leser ein Wort in der Einzahl und andere in der Mehrzahl, schreibt man es mit offenem <x-a>ت</x-a>, wie in <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/> und <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Beginn ein Verb mit Verbindungs-Alif mit einer Damma, wenn der dritte Buchstabe des Verbs eine Damma hat.",
+   "ex": "Ein Verbindungs-Alif (Hamzat al-Wasl, <x-a>ٱ</x-a>) sprichst du nur, wenn du mit dem Wort beginnst. Eine Damma ist ein kurzes u. In <x-q v=\"2:58\" w=\"3\"/> hat der dritte Buchstabe eine, also beginn mit <i>u</i>. Die Lektion nennt fünf Verben, bei denen du trotzdem mit <i>i</i> beginnst."
+  },
+  "102": {
+   "tr": "Gib ihm eine Kasra, wenn dieser Buchstabe eine Kasra oder Fatha hat. Auch bei Nomen, außer beim Lam von „al-“, hat es eine Kasra, und bei",
+   "ex": "Hat der dritte Buchstabe ein <i>i</i> oder <i>a</i>, beginn mit <i>i</i>, wie in <x-q v=\"2:60\" w=\"6\"/> und <x-q v=\"20:24\" w=\"1\"/>. „Al-“ beginnt mit <i>a</i>, wie in <x-q v=\"1:2\" w=\"1\"/>. Al-Qari liest das letzte Wort dieser Zeile als „vollständig“, nicht als „und bei“."
+  },
+  "103": {
+   "tr": "Sohn, mit Tochter, Mann und zwei, und Frau, und Name, mit dem weiblichen zwei.",
+   "ex": "Diese sieben Nomen beginnen ebenfalls mit <i>i</i>. Im Koran sehen sie so aus: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/> und <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Hüte dich davor, mit dem vollen Vokal anzuhalten. Machst du aber Rawm, dann ein Teil des Vokals,",
+   "ex": "Man hält auf einem Buchstaben ohne Vokal an. Rawm ist eine weitere Art: Du sprichst einen kleinen Teil des Vokals, so leise, dass nur jemand in deiner Nähe es hört."
+  },
+  "105": {
+   "tr": "außer bei einer Fatha oder einem Nasb. Und mach Ischmam, ein Zeichen für den u-Laut, bei Raf‘ und Damma.",
+   "ex": "Rawm gibt es bei <i>u</i> und <i>i</i>, nicht bei <i>a</i>. Ischmam gibt es nur bei <i>u</i>: Halte ohne Vokal an und runde dann ohne Ton die Lippen. Man sieht es, man hört es nicht. Nasb und Raf‘ sind die Namen für ein <i>a</i> und ein <i>u</i>, die aus der Grammatik kommen."
+  },
+  "106": {
+   "tr": "Nun ist mein Gedicht, die Muqaddima, zu Ende. Es ist ein Geschenk von mir an alle, die den Koran lesen.",
+   "ex": "Der Dichter nennt das ganze Gedicht ein Geschenk an dich, der oder die du rezitierst."
+  },
+  "107": {
+   "tr": "Seine Zeilen sind Qaf und Zay an der Zahl. Wer den Tajweed gut beherrscht, gewinnt die rechte Leitung.",
+   "ex": "Diese Zeile ist nicht von Ibn al-Jazari. Spätere Gelehrte fügten sie hinzu, um die Zeilen zu zählen. Im alten System stehen Buchstaben für Zahlen: <x-a>ق</x-a> ist 100 und <x-a>ز</x-a> ist 7, also hat das Gedicht 107 Zeilen. Die zwei hinzugefügten Zeilen sind in dieser Zahl nicht enthalten."
+  },
+  "108": {
+   "tr": "Das Lob Allahs ist sein Siegel, und danach Segen und Friede.",
+   "ex": "Ein Siegel verschließt einen Brief. Der Dichter schließt das Gedicht mit Lob und einem Gebet, so wie es begann."
+  },
+  "109": {
+   "tr": "Auf dem erwählten Propheten, seiner Familie, seinen Gefährten und denen, die seinem Weg folgen.",
+   "ex": "Auch diese Zeile fügten spätere Gelehrte hinzu, um das Gebet der Zeile davor zu vervollständigen. Darum stimmen gedruckte Ausgaben in ihrem Wortlaut nicht überein, und manche lassen sie weg."
+  }
+ }
+}
