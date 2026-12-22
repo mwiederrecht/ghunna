@@ -10,6 +10,7 @@ L = sys.argv[1]; only = sys.argv[2] if len(sys.argv) > 2 else None; C = "site/le
 def read(p): return open(p, encoding="utf8").read().replace("\r", "")
 import pathlib
 _p = pathlib.Path(f"site/learn/lang/{L}.json"); NOTR = L != "ar" and _p.exists() and json.loads(read(_p)).get("translit", {}) is None
+OWN = json.loads(read(_p)).get("sources", {}) if L != "ar" and _p.exists() else {}
 def digits(t): return "".join(str(unicodedata.digit(c)) if c.isdigit() and unicodedata.digit(c, None) is not None else c for c in t)
 def split(s):
     m = re.match(r"<!--\n(.*?)\n-->\n", s, re.S); return dict(l.split(":", 1) for l in m[1].split("\n")), s[m.end():]
@@ -24,6 +25,10 @@ def shape(b):
     for t in ("table", "tr", "li", "h2", "h3", "figure"): c[f"<{t}>"] = len(re.findall(rf"<{t}[ >]", b))
     x = digits(re.sub(r"<[^>]+>", " ", re.sub(r"<x-len>.*?</x-len>", " ", b, flags=re.S)))
     for n in re.findall(r"\d+(?:[.,:]\d+)*", x): c["number " + n.replace(",", "")] += 1
+    if OWN: # footnotes this language adds from its own sources ("sources" in its json)
+        for k in [k for k in c if k.startswith("<x-s")]:
+            ids = re.search(r'id="([^"]*)"', k)[1].split(";"); left = [i for i in ids if i not in OWN]
+            if left != ids: n = c.pop(k); c.update({f'<x-s id="{";".join(left)}"': n} if left else {})
     if NOTR: # a language without romanised readings words those places as the Arabic page does
         for k in [k for k in c if k.startswith("<x-tr")]: del c[k]
     return +c

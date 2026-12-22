@@ -17,7 +17,7 @@ import { clip, RECITERS, OTHER, otherClip, readings, saveClips, publish, uncheck
 import { diagram, lengths } from "./diagrams.mts";
 import { GROUPS, PAGES, type Lang, type Page } from "./pages.mts";
 import { LANGS as ALL, PACKS, digits, href } from "./langs.mts";
-import { buildData, partVars } from "./data.mts";
+import { buildData, partVars, surahName } from "./data.mts";
 import { buildDevelopers, devLangs } from "../build-site.mts";
 
 const SITE = "https://ghunna.com", OUT = "site/public", SRC = "site/learn";
@@ -76,13 +76,13 @@ function render(lang: Lang, doc: Doc): string {
     if (!docs[lang]!.has(p)) { missing.add(`${where} -> ${p}`); }
     return href(lang, p) + (hash ? "#" + hash : "");
   };
-  const refName = (s: number, a: number) => `${P.names === "ar" ? surahs[s - 1]![1] : surahs[s - 1]![0]} ${num(s)}:${num(a)}`;
+  const refName = (s: number, a: number) => `${surahName(lang, surahs, s - 1)} ${num(s)}:${num(a)}`;
   const mushaf = (s: number, a: number) => `https://mushaftajweed.com/${P.mushaf}#p${surahs[s - 1]![2][a - 1]}`;
   const note = (sid: string): string => {
     if (sid.startsWith("?")) { todo.add(`${where} ${sid}`); return ""; } // a source still to be found: fails --strict
     let html: string, m = sid.match(/^(tuhfah|jazariyyah):([\d,-]+)$/);
     if (m) html = `${P.poem[m[1] as "tuhfah"]}, ${T.line} ${num(m[2]!)} (<a href="${P.names === "en" ? "" : "/ar"}/developers/sources#${m[1]}">${T.fullPoem}</a>)`;
-    else { const s = sources[sid]; if (!s) throw new Error(`${where}: unknown source ${sid}`); html = s.url ? `${s[P.names]} <a href="${s.url}" rel="noopener">${T.read}</a>` : s[P.names]; }
+    else { const own = P.sources?.[sid]; const s = own ? { en: own, ar: own } as { en: string; ar: string; url?: string } : sources[sid]; if (!s) throw new Error(`${where}: unknown source ${sid}`); html = s.url ? `${s[P.names]} <a href="${s.url}" rel="noopener">${T.read}</a>` : s[P.names]; }
     if (!noteIx.has(html)) { notes.push(html); noteIx.set(html, notes.length); }
     const n = noteIx.get(html)!;
     return `<sup class="fn"><a href="#s${n}" aria-label="${T.source} ${num(n)}">${num(n)}</a></sup>`;
@@ -111,7 +111,7 @@ function render(lang: Lang, doc: Doc): string {
     } catch (e) { return err(e) as never; }
   });
   // another recitation: its own printed text (drawn from the King Fahd Complex file and font) and its own recording
-  const picture = (k: string, big = false) => { const p = readings.phrases[k]; if (!p) throw new Error(`no text ${k}`); const f = hashed(`r-${k.replace(/[^a-z0-9]+/g, "-")}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.b.join(" ")}"><path d="${p.d}"/></svg>`); return `<span class="rd${big ? " big" : ""}" role="img" lang="ar" dir="rtl" aria-label="${p.t}" style="--m:url(${f});width:${(p.b[2]! / p.u).toFixed(2)}em;height:${(p.b[3]! / p.u).toFixed(2)}em"></span>`; };
+  const picture = (k: string, big = false) => { const p = readings.phrases[k]; if (!p) throw new Error(`no text ${k}`); const f = hashed(`r-${k.replace(/[^a-z0-9]+/g, "-")}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.b.join(" ")}"><path d="${p.d}"/></svg>`); return `<span class="rd${big ? " big" : ""}" role="img" lang="ar" dir="rtl" aria-label="${p.t}" style="--m:url(${f});width:${(p.b[2]! / p.u).toFixed(2)}em;aspect-ratio:${p.b[2]}/${p.b[3]}"></span>`; };
   b = b.replace(/<x-au ([^>]*?)>([\s\S]*?)<\/x-au>/g, (_, a: string, inner: string) => {
     try {
       const o = attrs(a), c = otherClip(o.r!, o.v!), k = `e${Object.keys(clips).length + 1}`; if (!c) return `<figure class="ex mini"><span></span><p class="q">${picture(`${o.r}/${o.v}/${o.w}`)}</p><figcaption>${inner.trim()}</figcaption></figure>`;
@@ -123,6 +123,7 @@ function render(lang: Lang, doc: Doc): string {
   b = b.replace(/<x-q ([^>]*?)\/>/g, (_, a: string) => {
     try { const o = attrs(a), r = parseRef(o.v!, o.w); return `<span class="qi" lang="ar" dir="rtl">${phrase(r, (o.rule ?? "").split(",").filter(Boolean), "stop" in o, "all" in o)}</span>${"noref" in o ? "" : ` <a class="qr" href="${mushaf(r.s, r.a)}">${num(r.s)}:${num(r.a)}</a>`}`; } catch (e) { return err(e) as never; }
   });
+  b = b.replaceAll('href="https://mushaftajweed.com/"', `href="https://mushaftajweed.com/${P.mushaf}"`);
   b = b.replace(/<x-tr ([^>]*?)\/>/g, (_, a: string) => { if (!P.translit) throw new Error(`${where}: this language shows no romanised reading: word it the way the Arabic page does`); const o = attrs(a); return `<i class="tr" lang="${SCR}">${roman(translit(parseRef(o.v!, o.w), "stop" in o))}</i>`; });
   b = b.replace(/<x-poem ([^>]*?)\/>/g, (_, a: string) => {
     const o = attrs(a), p = o.t as "tuhfah";

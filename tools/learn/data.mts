@@ -69,8 +69,10 @@ export function buildData(OUT: string, surahs: Surahs) {
   }
   writeFileSync(`${OUT}/data/practice.json`, JSON.stringify(sets));
 }
+const NAMES: Record<string, string[]> = JSON.parse(readFileSync("site/learn/data/surah-names.json", "utf8"));
+export const surahName = (lang: Lang, surahs: Surahs, i: number) => NAMES[lang]?.[i] ?? surahs[i]![PACKS[lang]!.names === "ar" ? 1 : 0];
 export function partVars(k: string, lang: Lang, surahs: Surahs): string {
-  if (k === "surahs") return JSON.stringify(surahs.map((x) => [x[PACKS[lang]!.names === "ar" ? 1 : 0], x[2].length]));
+  if (k === "surahs") return JSON.stringify(surahs.map((x, i) => [surahName(lang, surahs, i), x[2].length]));
   if (k === "pages") return JSON.stringify(Object.fromEntries(Object.entries(RULE_PAGE).map(([r, p]) => [r, href(lang, p)])));
   if (k === "rules") return JSON.stringify(PACKS[lang]!.rules);
   if (k.startsWith("href:")) return href(lang, k.slice(5));

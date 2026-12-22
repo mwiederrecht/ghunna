@@ -17,6 +17,7 @@ export interface Pack {
   poem: { tuhfah: string; jazariyyah: string }; ui: any; counts: (n: string) => string;
   groups: Record<string, string>; pages: Record<string, string>; slugs: Record<string, string>;
   rules: Record<string, [string, string]>; reciters: Record<string, string>;
+  /** footnotes only this language uses: id -> html with its link */ sources?: Record<string, string>;
 }
 const pick = (o: Record<string, any>, l: string) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v[l]]));
 const own = (l: "en" | "ar", x: Partial<Pack>): Pack => ({

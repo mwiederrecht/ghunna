@@ -119,3 +119,4 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 @font-face{font-family:"Atkinson";src:url("/fonts/golos-cyr.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+401-40C,U+40E-44F,U+451-45C,U+45E-45F,U+490-49D,U+4A0-4A5,U+4AA-4AB,U+4AE-4B3,U+4B6-4BB,U+4C0,U+4C3-4C4,U+4C7-4C8,U+4CB-4CC,U+4CF-4DF,U+4E2-4EB,U+4EE-4F5,U+4F8-4F9,U+512-513,U+2116}
 @font-face{font-family:"Vazirmatn";src:url("/fonts/vazirmatn.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :is([lang=fa],[lang=ur]):root{--body:Vazirmatn,Tahoma,sans-serif;--disp:Vazirmatn,Tahoma,sans-serif}
+[data-nu=arabext] .steps li::before{content:counter(s,persian)}[data-nu=arabext] .src ol{list-style:persian}[data-nu=beng] .steps li::before{content:counter(s,bengali)}[data-nu=beng] .src ol{list-style:bengali}[data-nu=deva] .steps li::before{content:counter(s,devanagari)}[data-nu=deva] .src ol{list-style:devanagari}
