@@ -106,13 +106,13 @@
   "laq": "lak",
   "laqa": "leka",
   "y": "j",
-  "ray": "rej"
+  "ray": "rej", "kadh-dha": "kezze", "wash-sha": "vešše", "ākh-kha": "āhha"
  },
  "mushaf": "bs/",
  "font": "atkinson",
  "poem": {
   "tuhfah": "Tuhfetul-etfal",
-  "jazariyyah": "El-Mukaddima el-Džezerijja"
+  "jazariyyah": "El-Mukaddimetul-Džezerijja"
  },
  "groups": {
   "ghunnah": "Gunna",
@@ -308,7 +308,7 @@
   ],
   "qalqalah-sughra": [
    "Kalkala",
-   "Jedan od harfova قطب جد sa sukunom: neka lahko odskoči."
+   "Jedan od harfova قطب جد sa sukunom: neka lagano odskoči."
   ],
   "qalqalah-kubra": [
    "Jača kalkala",
@@ -383,7 +383,7 @@
   "duri": "el-Husari (Duri)"
  },
  "name": "Bosanski",
- "checked": false,
+ "checked": true,
  "count": {
   "one": "{n} hareket",
   "few": "{n} hareketa",

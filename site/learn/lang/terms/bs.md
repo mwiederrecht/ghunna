@@ -68,10 +68,16 @@ One **elif** is two **hareketa** (the "counts" of this site).
 - **muttesil, munfesil** as in [K], [J] and [Z]; [Š] writes muttasil and munfasil.
 - **krupno, tanko** in the text; tefhim and terkik are named once.
 - The romanised reading uses Bosnian letters: š, dž, j, h; a light letter takes e and a heavy one a. A bar marks a long vowel, as in [J].
+- **Hareket** also means the short vowel sign in Bosnian books ([S] "hareketa nestane", [Š] "kratkih vokala, hareketa"). On these pages it is only the count, and `how-long` says so; the vowel is always **vokal**.
+- **kaf** for both ق and ك, as in [U]; where they must be told apart, ق is **krupno kaf** (next to the Arabic letter).
+- **Lagano** for a light touch; **lahko** only for "easy" and "easily".
+- One recites **po Hafsu**, **po Veršu** ("according to"), never "uči Hafsa", which reads as studying the person.
+- **fetva** for a ruling the site does not give; **propis** only for a rule of tajweed.
 - "Vi" throughout.
 
 ## Where Bosnian teaching says something else
 
+- **Transmission.** Hafs: [S] "Mi hafsovci", [J] p. 54 "naš rāvija Hafs".
 - **Joined madd.** The verse in [S] gives four elif, which is eight counts. Its own commentary corrects this to six hareketa. [Š] and [J] give four to five hareketa for Hafs, as these pages do.
 - **Separated madd.** [Š] gives four or five and also allows two; the commentary in [S] gives two, four or six. [J] gives four to five for Hafs. These pages follow al-Shatibiyyah: four or five.
 - **Finger.** Raising one finger is one elif, two counts ([S]). Stretching a finger and bending it back is one hareket, one count ([Š]).
