@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{--page:#0b1220;--leaf:#111c2d;--ink:#e4ebf5;--muted:#a3b4cb;--line:#2a3c57;--acc:#7cc0e6;--gold:#d8b264;--on:#0b1220;
  --ghunnah:#43bd78;--gray:#a0a4ab;--tafkhim:#85a9f2;--qalq:#5fd3e8;--madd2:#eda63e;--madd45:#ef7386;--madd6:#ff8fa3;--perf:#c79be2;
  --head:#3a3f4f;--air:#0f1a2b;--tongue:#b5655a;--velum:#d39a6d;color-scheme:dark}}
-[lang=ar]:root{--body:Dubai,"IBM Plex Sans Arabic",Tahoma,sans-serif;--disp:"Cairo",Tahoma,sans-serif}
+[lang=ar]:root{--body:Dubai,"IBM Plex Sans Arabic","Plex Fallback",Tahoma,sans-serif;--disp:"Cairo","Cairo Fallback",Tahoma,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.62 var(--body)}
 [dir=rtl] body{font-size:1.16rem;line-height:1.85}
@@ -119,7 +119,7 @@ p .rd,td .rd{font-size:2.05rem}.ex .q .rd{font-size:2.25rem}.cmp .msg:empty{disp
 @font-face{font-family:"Literata G";src:url("/fonts/literata-cyr.woff2") format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+401-44F,U+451-45F,U+462-463,U+46A-46B,U+490-493,U+496-497,U+49A-49B,U+4A2-4A3,U+4AE-4B1,U+4BA-4BB,U+4D8-4D9,U+4E8-4E9,U+2116}
 @font-face{font-family:"Atkinson";src:url("/fonts/golos-cyr.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+401-40C,U+40E-44F,U+451-45C,U+45E-45F,U+490-49D,U+4A0-4A5,U+4AA-4AB,U+4AE-4B3,U+4B6-4BB,U+4C0,U+4C3-4C4,U+4C7-4C8,U+4CB-4CC,U+4CF-4DF,U+4E2-4EB,U+4EE-4F5,U+4F8-4F9,U+512-513,U+2116}
 @font-face{font-family:"Vazirmatn";src:url("/fonts/vazirmatn.woff2") format("woff2");font-weight:400 700;font-display:swap}
-:is([lang=fa],[lang=ur],[lang=ps]):root{--body:Vazirmatn,Tahoma,sans-serif;--disp:Vazirmatn,Tahoma,sans-serif}
+:is([lang=fa],[lang=ur],[lang=ps]):root{--body:Vazirmatn,"Vazirmatn Fallback",Tahoma,sans-serif;--disp:Vazirmatn,"Vazirmatn Fallback",Tahoma,sans-serif}
 [data-nu=arabext] .steps li::before{content:counter(s,persian)}[data-nu=arabext] .src ol{list-style:persian}[data-nu=beng] .steps li::before{content:counter(s,bengali)}[data-nu=beng] .src ol{list-style:bengali}[data-nu=deva] .steps li::before{content:counter(s,devanagari)}[data-nu=deva] .src ol{list-style:devanagari}
 /* narrow phones: the globe alone, its name still read out */
 @media(max-width:480px){.top{column-gap:12px}.side{gap:6px}.langs summary{min-width:44px;justify-content:center}.langs summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.langs svg{width:22px}}
@@ -139,3 +139,11 @@ h1,h2,h3,b,summary,td,th{overflow-wrap:break-word}@media(max-width:560px){[lang=
 /* a poem line by line */
 .pl{border-top:1px solid var(--line);padding:18px 0 14px;display:grid;grid-template-columns:2.4rem minmax(0,1fr);scroll-margin-top:12px}.pl>*{grid-column:2;margin:.25em 0}.pl>.pn{grid-column:1;grid-row:1/9;color:var(--muted);text-decoration:none;font-weight:700;padding-top:.5em}.pl:target{background:var(--leaf)}.pt{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:1.3rem;line-height:2.1;display:flex;flex-wrap:wrap;gap:0 2em}.ptr{font-family:var(--disp);font-weight:500}.pg{color:var(--muted)}.ls{font:inherit;font-size:.92em;color:var(--acc);background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media print{.p-charts .src{display:none}.p-charts .sheet:last-of-type{break-after:auto}}
+/* the font shown while ours loads, set as wide as ours, so that lines do not move when it arrives */
+@font-face{font-family:"Vazirmatn Fallback";src:local("Tahoma");font-weight:400 500;size-adjust:92%}
+@font-face{font-family:"Vazirmatn Fallback";src:local("Tahoma Bold"),local("Tahoma-Bold");font-weight:600 800;size-adjust:85%}
+@font-face{font-family:"Plex Fallback";src:local("Tahoma");size-adjust:88%}
+@font-face{font-family:"Cairo Fallback";src:local("Tahoma Bold"),local("Tahoma-Bold");size-adjust:94%}
+/* a long poem: lines far from the screen are laid out when they come near */
+@media screen{.pl{content-visibility:auto;contain-intrinsic-size:auto 420px}}
+.p-charts .fn a{display:inline-block;min-width:26px;line-height:26px;padding:0;text-align:center}

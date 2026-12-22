@@ -78,7 +78,7 @@ body { margin: 0; background: var(--paper); color: var(--ink);
 .rail a.nav[aria-current="page"] { border-left-color: var(--acc); color: var(--acc); }
 .rail .foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--hair);
   font: 500 11.5px/1.7 var(--sans); }
-.rail .foot a { color: var(--quiet); text-decoration: none; display: block; }
+.rail .foot a { color: var(--quiet); text-decoration: none; display: block; padding: 3px 0; }
 .rail .foot a:hover { color: var(--acc); }
 
 main { margin-left: var(--rail); padding: 0 var(--m); }
