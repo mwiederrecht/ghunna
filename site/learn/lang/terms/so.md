@@ -1,6 +1,6 @@
 # Somali terms (so)
 
-Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come from Somali teaching sources that were opened and read. Rules come from the site's own Arabic sources, never from this list. "No source found" means that the word is a transliteration or a plain Somali word chosen here.
+Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come from the Somali teaching sources below. What was read of each is stated there. Rules come from the site's own Arabic sources, never from this list. "No source found" means that the word is a transliteration or a plain Somali word chosen here.
 
 ## Sources
 
@@ -8,7 +8,7 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 - **[S]** Saabir Online Academy, tajweed lessons in Somali (titles and descriptions read, not the recordings): idgham https://www.youtube.com/watch?v=RYN_sFG3sKQ, iqlab https://www.youtube.com/watch?v=M_KraPVB24k, qalqalah https://www.youtube.com/watch?v=_9ToIOQiS-s, madd https://www.youtube.com/watch?v=xV7aBE1pmIE and https://www.youtube.com/watch?v=91N40knKcPs and https://www.youtube.com/watch?v=bDzuqSeWaPc
 - **[C]** cabdalla ina moha, "Izhaar vs Idgham: Farqiga u dhexeeya", description read. https://www.youtube.com/watch?v=vTm_TRpSUsI
 - **[A]** Macalin Aweys Khalif, lesson titles. https://www.youtube.com/watch?v=--V5nes33UA and https://www.youtube.com/watch?v=B1nTPrCvln8
-- **[M]** Lesson titles of other Somali teachers: https://www.youtube.com/watch?v=nrtlCNbmTNY, https://www.youtube.com/watch?v=Db6_x__viMg, https://www.youtube.com/watch?v=Eo_egmFrrqk, https://www.youtube.com/watch?v=ixGnhjH-vM4, https://www.youtube.com/watch?v=CDfDdY4Y9Xk, https://www.youtube.com/watch?v=ViiNYbQA7l4
+- **[M]** Lesson titles of other Somali teachers, read in the YouTube search list (the lessons themselves were not opened): https://www.youtube.com/watch?v=nrtlCNbmTNY, https://www.youtube.com/watch?v=Db6_x__viMg, https://www.youtube.com/watch?v=Eo_egmFrrqk, https://www.youtube.com/watch?v=ixGnhjH-vM4, https://www.youtube.com/watch?v=CDfDdY4Y9Xk, https://www.youtube.com/watch?v=ViiNYbQA7l4
 - **[E]** Abdinur Sheikh Mohamed Mohamud, "Contested education: A case study of Somalia". https://files.eric.ed.gov/fulltext/EJ1412614.pdf
 
 ## Terms
@@ -21,7 +21,7 @@ Written by AI, 22 Dec 2026. The spelling, meaning and usage of each term come fr
 | xarako (count) | xarakah; "xaraf" as a measure | [W] measures in "xaraf": p. 6 "labo xaraf", p. 25 "shan xaraf", p. 27 "lix xaraf". The page on length says so, with a footnote |
 | nuunka reeban | nuun saakin, nuunka reebban | [M] "si fudud ku baro nuunka reeban & tanwiinka"; [W] p. 7 "nuunka reebban"; [S] "nuunu saakina" |
 | miimka reeban | miim saakin, miimka reebban | [M] "Axkaamta Miimka-Reeban"; [A] "IDQAAM MIIM SAAKIN" |
-| tanwiin | labashaqle, labashaqlane | [M] "tanwiinka"; [W] p. 8 "nuunka reebban ama labashaqlanaha" |
+| tanwiin | labashaqlane | [M] "tanwiinka"; [W] p. 8 "nuunka reebban ama labashaqlanaha" |
 | shadda leh, laba-laaban | labolaaban | [W] p. 9 "xarafka labolaaban" |
 | sukuun, reeb | | [W] p. 24 "hamzo ama reeb" |
 | idhaar | izhaar, id-haar, "muujin" | [A] "AL-ID-HAAR"; [C] "Izhaar"; [W] p. 7 "Muujinta hunguriga" |
