@@ -1,0 +1,57 @@
+<!-- title: ghunna، تجوید کی لائبریری -->
+<section style="padding-bottom: 8px">
+  <p class="label">ghunna</p>
+  <h1>تجوید کے قاعدے، متن سے اخذ کیے ہوئے۔</h1>
+  <p class="lede">روایتی تجوید کے قاعدے اخذ کرنے والا انجن۔ اعراب والا عثمانی متن دیں اور قاعدوں کی اینوٹیشنز لیں: ہر ایک کے ساتھ وہ حروف جن کی وجہ سے قاعدہ بنا، انگریزی اور عربی میں اس کی وجہ، اور نظم کے اس شعر کا حوالہ جہاں سے قاعدہ آیا ہے۔</p>
+  <div class="facts">
+    <span><b>۴۱</b> قاعدے</span>
+    <span><b>۲</b> قدیم ماخذ، شعر کے نمبر تک حوالے کے ساتھ</span>
+    <span><b>۹۹٫۸۰٪</b> پورے قرآن میں آزاد ڈیٹا سیٹس سے مطابقت</span>
+    <span><b>۱۰۸</b> اختلافی مقامات، ہر ایک جانچا اور لکھا ہوا</span>
+    <span><b>۱۱۷</b> ٹیسٹ</span>
+    <span><b>۰</b> runtime dependencies</span>
+  </div>
+</section>
+
+<section id="example">
+  <h2>ایک کال کیا لوٹاتی ہے</h2>
+  <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+
+<span class="c">// each annotation:</span>
+<span class="c">// {</span>
+<span class="c">//   rule: "iqlab",</span>
+<span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
+<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
+<span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
+<span class="c">//   waqfDependent: false,</span>
+<span class="c">//   confidence: "certain",</span>
+<span class="c">// }</span></code></pre>
+  <p>دائرہ عاصم سے حفص کی روایت ہے، شاطبیہ کے طریق سے۔ لائبریری خالص TypeScript میں ہے، براؤزر اور Node میں ایک ہی طرح چلتی ہے، اور ESM اور CJS دونوں میں ملتی ہے۔</p>
+</section>
+
+<section id="derived">
+  <h2>اخذ کیا ہوا، فہرست سے اٹھایا ہوا نہیں</h2>
+  <p>جہاں تک ہمیں معلوم ہے، تجوید کے موجودہ ڈیجیٹل ذخیرے بلا استثنا کسی ایسے مصحف کی نقل ہیں جس پر پہلے سے نشان لگے ہوئے تھے: چھپے ہوئے صفحے سے اتارے گئے رنگین حصوں کی ایک طے شدہ فہرست۔ یہ لائبریری الٹا راستہ لیتی ہے۔ یہ قاعدوں کو ویسے ہی نافذ کرتی ہے جیسے وہ پڑھانے کی دو مستند نظموں، <a href="/ur/sources">تحفۃ الاطفال اور مقدمۂ جزریہ</a>، میں بیان ہوئے ہیں، اور ہر اینوٹیشن صرف متن کے حروف اور اعراب سے اخذ کرتی ہے۔</p>
+  <p>اس فرق کی ایک ٹھیک تکنیکی شکل ہے۔ عثمانی متن کی انکوڈنگ میں تلفظ کے وہ اشارے بھی ہیں جو مصحف میں چھپے ہوتے ہیں: اقلاب کی جگہوں پر چھوٹا میم، اور لمبے مد پر مد کا نشان۔ انجن انہیں کبھی نہیں پڑھتا۔ وہ <a href="/ur/verification">تصدیق</a> کے لیے رکھے گئے ہیں، جہاں اخذ کیے ہوئے نتیجے کا موازنہ اس سے ہوتا ہے جو مصحفوں میں چھپتا آیا ہے۔ اخذ کرنے والے انجن کو چھپی ہوئی روایت سے جانچا جا سکتا ہے۔ چھپی ہوئی روایت کی نقل کو کسی چیز سے نہیں جانچا جا سکتا۔</p>
+  <p>اس سے تین باتیں نکلتی ہیں۔ پہلی، ہر اینوٹیشن اپنی وجہ خود بتا سکتی ہے: نتیجے میں صرف رنگ نہیں، وجہ اور حوالہ بھی ہوتا ہے۔ دوسری، یہ کہ پڑھنے والا رک رہا ہے یا نہیں، ایک پیرامیٹر بن جاتا ہے، پہلے سے فرض کی ہوئی بات نہیں۔ دیکھیں <a href="/ur/waqf">وقف کا ماڈل</a>۔ تیسری، قاعدوں کے جو خاندان ڈیجیٹل ڈیٹا سیٹس میں کبھی تھے ہی نہیں، جیسے تفخیم اور ترقیق، وہ بھی باقی قاعدوں کی طرح اخذ ہو سکتے ہیں۔ دیکھیں <a href="/ur/rules">قاعدوں کی فہرست</a>۔</p>
+</section>
+
+<section id="verified">
+  <h2>چھپی ہوئی روایت سے تصدیق</h2>
+  <p>تمام ۶۲۳۶ آیتوں پر انجن کے نتیجے کا موازنہ دو آزاد ڈیٹا سیٹس سے کیا گیا، اور ہر اختلافی مقام پر دار المعرفہ کے چھپے ہوئے تجویدی مصحف کے صفحوں کی تصویروں سے۔ جن قسموں کا موازنہ ممکن ہے ان میں مطابقت ملا کر پڑھنے میں ۹۹٫۸۰٪ اور وقف کرنے میں ۹۹٫۸۲٪ ہے۔ اختلاف کے ۱۰۸ مقامات اوسط میں چھپائے نہیں گئے: ہر ایک کو درجہ دیا گیا، تجوید کی شائع شدہ کتابوں میں تحقیق کی گئی، اور <a href="/ur/residue">اختلافی مقامات</a> میں لکھا گیا۔ ہر گروہ میں ثبوت ڈیٹا سیٹس کی بجائے لکھے ہوئے قاعدوں کے حق میں ہیں، اور ۱۰۸ میں سے ۹۰ کی جڑ ایک ہی پہچانی جا سکنے والی خرابی ہے، جو حوالے والے ڈیٹا سیٹ میں مد کی درجہ بندی میں ہے۔</p>
+  <p><a href="/ur/verification">پورا طریقہ اور نتائج۔</a></p>
+</section>
+
+<section id="install">
+  <h2>انسٹال کریں</h2>
+  <pre><code>npm install ghunna</code></pre>
+  <pre><code><span class="c">// full package (bundled Qur'an text):</span>
+<span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
+
+<span class="c">// corpus-free core: bring your own Tanzil-Uthmani-encoded text</span>
+<span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
+  <p class="next"><a href="/ur/start">شروع کریں ←</a></p>
+</section>
