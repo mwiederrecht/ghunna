@@ -83,3 +83,7 @@ None of these was found in, or looked up again in, the sources above. They are p
 - **rukuni** for the three categories of madd, so that they do not read as judgements.
 - **haruffan ɗagawa** for the raised letters, not "haruffan sama", because wasalin sama is the fatha.
 - **a rabe, a haɗe** (maqtu', mawsul); **mushafin jagora** (al-mushaf al-imam).
+- **alama** for a code (ramz). "Lamba" is only a number.
+- **yake saura** for what is left. "Yake ragewa" can also mean that it gets less, and "ba ya barin" can mean that it does not give up. "Daga baya" also means later, so going back is **koma** and **kafin**.
+
+The poems were checked by a second AI on 23 Dec 2026, line by line beside the Arabic.

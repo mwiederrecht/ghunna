@@ -158,7 +158,7 @@
  "reciters": {},
  "name": "Hausa",
  "checked": true,
- "poemsChecked": false,
+ "poemsChecked": true,
  "count": { "one": "harka {n}", "other": "harka {n}" },
  "ui": {
   "poemFrom": "Baitin wannan hukunci",
