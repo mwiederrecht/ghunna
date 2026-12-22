@@ -1012,8 +1012,8 @@
   "ar": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٩، البيت ٢٢٦</a>"
  },
  "Q78": {
-  "en": "<a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 18, line 214</a>; <a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 18, line 216</a>",
-  "ar": "<a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٨، البيت ٢١٤</a>؛ <a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٨، البيت ٢١٦</a>"
+  "en": "<a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 18, line 214-215</a>; <a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 18, line 216</a>",
+  "ar": "<a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٨، البيت ٢١٤-٢١٥</a>؛ <a href=\"https://shamela.ws/book/7754/24\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٨، البيت ٢١٦</a>"
  },
  "Q79": {
   "en": "<a href=\"https://shamela.ws/book/7749/5\" rel=\"noopener\">Ibn al-Jazari, al-Durrah, p. 16, line 28</a>; <a href=\"https://shamela.ws/book/57/13\" rel=\"noopener\">Abd al-Fattah al-Qadi, al-Budur al-Zahirah, 1/17</a>",
@@ -1400,6 +1400,7 @@
   "ar": "<a href=\"https://azharuljannah.squarespace.com/course-details-pages/jazariyyah6days-intensive\" rel=\"noopener\">موقع Azharul Jannah، صفحة دورة الجزرية</a>"
  },
  "Q69X": {"en": "<a href=\"https://shamela.ws/book/7754/20\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 14, line 173</a>", "ar": "<a href=\"https://shamela.ws/book/7754/20\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٤، البيت ١٧٣</a>"},
+ "Q77X": {"en": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 19, line 234</a>", "ar": "<a href=\"https://shamela.ws/book/7754/25\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ١٩، البيت ٢٣٤</a>"},
  "Q81X": {"en": "<a href=\"https://shamela.ws/book/7754/35\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 29, line 361</a>", "ar": "<a href=\"https://shamela.ws/book/7754/35\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٩، البيت ٣٦١</a>"},
  "Q83X": {"en": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">al-Shatibi, al-Shatibiyyah, p. 28, line 346-347</a>", "ar": "<a href=\"https://shamela.ws/book/7754/34\" rel=\"noopener\">الشاطبي، حرز الأماني، ص ٢٨، البيت ٣٤٦-٣٤٧</a>"}
 }
