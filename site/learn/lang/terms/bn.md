@@ -79,3 +79,4 @@ The pages keep the counts of their Arabic sources and tell the reader about the 
 - No Latin reading line. Bengali readers read the Arabic with যবর, যের and পেশ.
 - আপনি throughout.
 - Stop signs in the table are those of the Madinah mushaf, as on the English page. The text adds the signs of the mushafs printed in Bangladesh and India.
+- Developer pages: অ্যানোটেশন, স্প্যান, রেঞ্জ, কোডপয়েন্ট, টোকেনাইজার, ডেটাসেট, প্যারামিটার, ডিপেনডেন্সি, as Bengali programmers say them. **অমিলের তালিকা** is the residue, **ধরে নেওয়া বিষয়** the assumptions, **যাচাই** verification.
