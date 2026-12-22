@@ -1,0 +1,458 @@
+{
+ "sections": {
+  "1": "Pembukaan",
+  "9": "Makharijul huruf",
+  "20": "Sifat-sifat huruf",
+  "27": "Tentang tajwid",
+  "34": "Hal-hal yang perlu dijaga",
+  "41": "Hukum bacaan ra",
+  "44": "Hukum bacaan lam dan hukum lainnya",
+  "52": "Dhad dan zha",
+  "62": "Nun dan mim bertasydid, dan mim mati",
+  "65": "Hukum nun mati dan tanwin",
+  "69": "Mad",
+  "73": "Waqaf dan ibtida",
+  "79": "Kata yang ditulis terpisah dan yang ditulis bersambung",
+  "94": "Ta terbuka",
+  "101": "Hamzah washal",
+  "104": "Cara berhenti di akhir kata"
+ },
+ "lines": {
+  "1": {
+   "tr": "Berkatalah orang yang mengharap ampunan Tuhan Yang Maha Mendengar, Muhammad ibnul Jazari Asy-Syafi‘i:",
+   "ex": "Penyair memperkenalkan dirinya. Ia lahir pada tahun 751 H dan wafat pada tahun 833 H, yaitu 1429 M. Asy-Syafi‘i berarti ia mengikuti mazhab Imam Asy-Syafi‘i."
+  },
+  "2": {
+   "tr": "Segala puji bagi Allah. Semoga Allah melimpahkan shalawat kepada Nabi-Nya, orang yang dipilih-Nya,",
+   "ex": "Kalimat ini berlanjut ke bait berikutnya. Di sanalah nama Nabi ﷺ disebut."
+  },
+  "3": {
+   "tr": "yaitu Muhammad, juga keluarga dan para sahabatnya, orang yang mengajarkan Al-Qur’an, dan orang yang mencintainya.",
+   "ex": "Lihat siapa saja yang didoakan di sini: para pengajar Al-Qur’an, dan semua orang yang mencintainya."
+  },
+  "4": {
+   "tr": "Selanjutnya, ini adalah muqaddimah, sebuah pengantar, tentang apa yang wajib diketahui oleh pembaca Al-Qur’an.",
+   "ex": "Dari bait inilah syair ini mendapat namanya, Al-Muqaddimah. Orang menambahkan “Al-Jazariyyah” dari nama penyairnya, Ibnul Jazari."
+  },
+  "5": {
+   "tr": "Sebab wajib dan pasti bagi mereka, sebelum mulai membaca, untuk lebih dulu mengetahui",
+   "ex": "Kalimat ini berlanjut sampai tiga bait lagi. Para pensyarah menjelaskan kata “wajib” ini. Ali Al-Qari mengatakan bahwa kebanyakannya wajib menurut ilmunya, yaitu hal yang tidak bisa ditinggalkan dalam sebuah keahlian. Zakariyya Al-Anshari menambahkan bahwa hukumnya juga wajib menurut agama kalau kesalahannya merusak makna atau tata bahasa."
+  },
+  "6": {
+   "tr": "makhraj huruf-huruf dan sifat-sifatnya, supaya mereka mengucapkannya dengan bahasa yang paling fasih;",
+   "ex": "Makhraj adalah tempat keluarnya huruf di mulut atau tenggorokan. Sifat adalah cara bunyinya. Pelajari keduanya, dan huruf Anda akan terdengar seperti bahasa Arab yang jernih, bahasa turunnya Al-Qur’an."
+  },
+  "7": {
+   "tr": "dengan menguasai tajwid dan tempat-tempat waqaf, serta apa yang ditulis dalam mushaf,",
+   "ex": "Tajwid berarti memberikan hak setiap huruf. Mushaf adalah Al-Qur’an dalam bentuk tertulis. Bait ini dan bait berikutnya adalah daftar isi syair ini."
+  },
+  "8": {
+   "tr": "yaitu setiap kata yang ditulis terpisah atau bersambung di dalamnya, dan ta muannats yang tidak ditulis dengan <x-a>ة</x-a>.",
+   "ex": "Beberapa kata kecil ditulis sebagai dua kata di satu tempat, dan sebagai satu kata di tempat lain. Beberapa kata berakhir dengan <x-a>ت</x-a> terbuka, padahal Anda mengira akan melihat <x-a>ة</x-a>. Ini penting ketika napas Anda habis dan Anda terpaksa berhenti di sana."
+  },
+  "9": {
+   "tr": "Makhraj huruf ada tujuh belas, menurut pendapat yang dipilih oleh orang yang telah mengujinya.",
+   "ex": "Untuk menemukan makhraj sebuah huruf, ucapkan huruf itu dalam keadaan mati dan rasakan di mana suaranya berhenti. Ulama lain menghitung enam belas atau empat belas, tetapi hurufnya diucapkan dengan cara yang sama."
+  },
+  "10": {
+   "tr": "Rongga (al-jauf) adalah tempat alif dan kedua saudaranya. Itulah huruf-huruf mad, yang berakhir di udara.",
+   "ex": "Mad berarti bacaan panjang. Ketiga huruf mad <x-a>ا و ي</x-a> tidak menyentuh bagian mulut mana pun. Suaranya mengalir sampai napasnya selesai."
+  },
+  "11": {
+   "tr": "Lalu tenggorokan yang paling dalam adalah tempat hamzah dan <x-a>هـ</x-a>. Kemudian bagian tengahnya tempat <x-a>ع</x-a> dan <x-a>ح</x-a>.",
+   "ex": "Hamzah adalah hentian kecil dalam suara Anda, <x-a>ء</x-a>. Bagian yang paling dalam adalah yang paling dekat dengan dada."
+  },
+  "12": {
+   "tr": "Bagian yang paling dekat adalah tempat <x-a>غ</x-a> dan tetangganya, <x-a>خ</x-a>. Dan qaf keluar dari pangkal lidah paling belakang, di bagian atas. Kemudian kaf",
+   "ex": "Bagian tenggorokan yang paling dekat adalah yang bersebelahan dengan mulut. Untuk <x-a>ق</x-a>, pangkal lidah bertemu langit-langit lunak di atasnya. Makhraj <x-a>ك</x-a> dilanjutkan di bait berikutnya."
+  },
+  "13": {
+   "tr": "lebih rendah. Bagian tengah lidah untuk <x-a>ج</x-a>, <x-a>ش</x-a>, dan <x-a>ي</x-a>. Dan dhad keluar dari sisi lidah, ketika mendekati",
+   "ex": "“Lebih rendah” berarti sedikit lebih ke depan di dalam mulut. Tengah lidah naik ke langit-langit untuk <x-a>ج ش ي</x-a>. Di sini yang dimaksud adalah <x-a>ي</x-a> konsonan, bukan huruf mad."
+  },
+  "14": {
+   "tr": "gigi geraham, dari sebelah kiri atau kanan. Dan lam keluar dari bagian terdekat sisi lidah itu sampai ke ujungnya.",
+   "ex": "Untuk <x-a>ض</x-a>, tekan sisi lidah sepanjang gigi geraham atas. Ali Al-Qari mengatakan bahwa sebelah kiri lebih mudah dan lebih umum. Untuk <x-a>ل</x-a>, gunakan tepi depan lidah, pada gusi di atas gigi."
+  },
+  "15": {
+   "tr": "Letakkan nun di ujung lidah, di bawah lam. Ra berdekatan dengannya, sedikit lebih masuk ke punggung lidah.",
+   "ex": "“Di bawah lam” berarti sedikit di bawah makhraj lam. Untuk <x-a>ر</x-a>, ujung lidah mendekati makhraj <x-a>ن</x-a>, dan sedikit bagian punggung lidah ikut serta."
+  },
+  "16": {
+   "tr": "Tha, dal, dan ta keluar dari ujung lidah dan gigi seri atas. Huruf-huruf berdesis menetap",
+   "ex": "<x-a>ط د ت</x-a> keluar dari satu makhraj: ujung lidah di pangkal gigi seri atas. Huruf-huruf berdesis (shafir) adalah <x-a>ص ز س</x-a>."
+  },
+  "17": {
+   "tr": "di ujung lidah juga, dan di atas gigi seri bawah. Sedangkan <x-a>ظ</x-a>, <x-a>ذ</x-a>, dan <x-a>ث</x-a> berpasangan dengan gigi atas,",
+   "ex": "Untuk <x-a>ص ز س</x-a>, ujung lidah mendekati gigi seri bawah dan menyisakan celah sempit untuk udara. Bait berikutnya melengkapi makhraj <x-a>ظ ذ ث</x-a>."
+  },
+  "18": {
+   "tr": "dari ujung keduanya. Dan dari bagian dalam bibir keluarlah fa, bersama ujung gigi seri atas.",
+   "ex": "“Keduanya” berarti lidah dan gigi atas. Jadi untuk <x-a>ظ ذ ث</x-a>, ujung lidah menyentuh ujung gigi itu. Untuk <x-a>ف</x-a>, gigi atas menyentuh bagian dalam bibir bawah."
+  },
+  "19": {
+   "tr": "Kedua bibir adalah tempat <x-a>و</x-a>, <x-a>ب</x-a>, dan <x-a>م</x-a>. Dan ghunnah, makhrajnya khaisyum, yaitu pangkal hidung.",
+   "ex": "Ghunnah adalah dengung pada nun dan mim. Pencet hidung Anda ketika mendengung, dan dengungnya berhenti. Begitulah Anda tahu dari mana asalnya."
+  },
+  "20": {
+   "tr": "Sifat-sifatnya adalah jahr, rakhawah, istifal, infitah, dan ishmat. Sekarang sebutkan lawan-lawannya.",
+   "ex": "Inilah lima dari sepuluh sifat yang berpasangan. Artinya berturut-turut: napas tertahan, suara mengalir, lidah rendah, lidah terbuka, dan berat diucapkan. Bait-bait berikutnya menyebutkan huruf-huruf yang memiliki sifat lawannya."
+  },
+  "21": {
+   "tr": "Huruf-huruf hams ada dalam <x-a>فَحَثَّهُ شَخْصٌ سَكَتْ</x-a>. Huruf-huruf syiddah ada dalam kata-kata <x-a>أَجِدْ قَطٍ بَكَتْ</x-a>.",
+   "ex": "Pada sepuluh huruf, napas mengalir: <x-a>ف ح ث هـ ش خ ص س ك ت</x-a>. Inilah hams, lawan dari jahr. Pada delapan huruf, suaranya tertahan: <x-a>أ ج د ق ط ب ك ت</x-a>. Inilah syiddah, lawan dari rakhawah."
+  },
+  "22": {
+   "tr": "Di antara rakhawah dan syiddah ada huruf-huruf <x-a>لِنْ عُمَرْ</x-a>. Tujuh huruf isti‘la semuanya terhimpun dalam <x-a>خُصَّ ضَغْطٍ قِظْ</x-a>.",
+   "ex": "Pada <x-a>ل ن ع م ر</x-a>, suaranya setengah tertahan dan setengah mengalir. Pada <x-a>خ ص ض غ ط ق ظ</x-a>, pangkal lidah terangkat, dan itulah yang membuatnya tebal. Inilah isti‘la, lawan dari istifal."
+  },
+  "23": {
+   "tr": "Shad, dhad, tha, dan zha adalah huruf ithbaq. Dan <x-a>فَرَّ مِنْ لُبِّ</x-a> menghimpun huruf-huruf idzlaq.",
+   "ex": "Pada <x-a>ص ض ط ظ</x-a>, lidah menutupi langit-langit seperti tutup panci. Inilah ithbaq, lawan dari infitah. Huruf-huruf <x-a>ف ر م ن ل ب</x-a> keluar dengan mudah dari ujung lidah atau bibir. Inilah idzlaq, lawan dari ishmat."
+  },
+  "24": {
+   "tr": "Huruf shafir adalah <x-a>ص</x-a>, <x-a>ز</x-a>, dan <x-a>س</x-a>. Qalqalah ada dalam <x-a>قُطْبُ جَدٍ</x-a>. Dan huruf lin adalah",
+   "ex": "Sekarang tujuh sifat yang tidak punya lawan. Desis tipis menyertai <x-a>ص ز س</x-a>. Qalqalah adalah pantulan kecil pada <x-a>ق ط ب ج د</x-a> ketika hurufnya mati. Huruf-huruf lin ada di bait berikutnya."
+  },
+  "25": {
+   "tr": "<x-a>و</x-a> dan <x-a>ي</x-a> yang mati, dan sebelumnya ada fathah. Dan inhiraf telah ditetapkan",
+   "ex": "Fathah adalah <i>a</i> pendek. Jadi lin adalah bunyi lembut pada <x-q v=\"2:38\" w=\"13\"/> dan <x-q v=\"3:96\" w=\"3\"/>. Inhiraf (condong) dimiliki oleh dua huruf di bait berikutnya."
+  },
+  "26": {
+   "tr": "pada lam dan ra. Ra juga diberi sifat takrir. Tafasysyi untuk syin. Dan dhad, panjangkanlah dengan istithalah.",
+   "ex": "Suara <x-a>ل</x-a> dan <x-a>ر</x-a> berbelok di sekitar lidah. Takrir berarti <x-a>ر</x-a> bisa bergetar. Udara pada <x-a>ش</x-a> menyebar di dalam mulut. Suara <x-a>ض</x-a> memanjang di sepanjang sisi lidah."
+  },
+  "27": {
+   "tr": "Mengamalkan tajwid adalah keharusan yang pasti. Siapa yang tidak membaca Al-Qur’an dengan benar, ia berdosa.",
+   "ex": "Kata-kata ini sampai kepada kita dalam dua bentuk, dan keduanya dinukil dari penyair: “tidak membacanya dengan <b>benar</b>”, seperti tercetak di sini, dan “tidak membacanya dengan <b>tajwid</b>”. Yang pertama mencela bacaan yang salah. Yang kedua, menurut bunyinya, mencela orang yang meninggalkan tajwid. Zakariyya Al-Anshari dan Ali Al-Qari menjelaskan dosa itu sebagai bacaan yang merusak makna atau tata bahasa, dan Al-Qari menyebut hal-hal yang halus sebagai anjuran. Al-Qari juga menyampaikan bahwa putra penyair memasukkan kesalahan yang tersembunyi. Pelajarannya memuat pendapat para ulama tentang kewajiban ini."
+  },
+  "28": {
+   "tr": "Karena dengan tajwidlah Allah menurunkannya, dan begitulah Al-Qur’an sampai dari-Nya kepada kita.",
+   "ex": "Al-Qur’an tidak hanya ditulis. Sejak awal Al-Qur’an dibaca dengan cermat, dan setiap guru mewariskan cara membacanya kepada murid sesudahnya."
+  },
+  "29": {
+   "tr": "Tajwid juga perhiasan tilawah, dan keindahan dalam membawakan serta membacanya.",
+   "ex": "Tajwid yang baik membuat bacaan Anda indah, seperti perhiasan pada sesuatu yang memang sudah berharga."
+  },
+  "30": {
+   "tr": "Tajwid adalah memberikan hak huruf-huruf, yaitu setiap sifat yang dimilikinya, dan juga mustahaknya.",
+   "ex": "“Hak” huruf adalah apa yang selalu ada padanya, seperti lidah yang terangkat pada <x-a>ص</x-a>. “Mustahak” adalah apa yang timbul darinya, seperti bunyi yang tebal."
+  },
+  "31": {
+   "tr": "Dan mengembalikan setiap huruf ke asalnya, dan mengucapkan yang serupa dengan cara yang sama.",
+   "ex": "Asal huruf adalah makhrajnya. Jagalah agar tetap sama: kalau Anda mengucapkan <x-a>ق</x-a> dengan baik di satu kata, ucapkan sebaik itu juga di kata berikutnya."
+  },
+  "32": {
+   "tr": "Sempurna, tanpa dibuat-buat, lembut dalam pengucapan, tanpa memaksakan diri.",
+   "ex": "Jalankan setiap hukum dengan penuh, tetapi jangan berlebihan. Tajwid yang baik terdengar ringan, tidak kaku."
+  },
+  "33": {
+   "tr": "Dan tidak ada jarak antara menguasainya dan meninggalkannya, selain latihan seseorang dengan mulutnya sendiri.",
+   "ex": "Inilah bait untuk diingat ketika terasa sulit. Tajwid didapat dengan menirukan guru yang baik, berulang-ulang."
+  },
+  "34": {
+   "tr": "Maka tipiskanlah huruf-huruf istifal, dan hati-hatilah, jangan menebalkan bunyi alif.",
+   "ex": "Huruf istifal adalah semua huruf selain <x-a>خ ص ض غ ط ق ظ</x-a>. Bait ini berbicara tentang alif secara umum, tetapi dalam kitabnya sendiri, An-Nasyr, penyair mengatakan bahwa alif mengikuti huruf sebelumnya. Pelajaran kami juga begitu: tebal setelah huruf tebal, tipis setelah huruf tipis."
+  },
+  "35": {
+   "tr": "Tipiskan hamzah pada <x-a>الْحَمْدُ</x-a>, <x-a>أَعُوذُ</x-a>, <x-a>اهْدِنَا</x-a>, dan <x-a>اللَّه</x-a>. Lalu lam pada <x-a>لِلَّهِ</x-a> dan <x-a>لَنَا</x-a>,",
+   "ex": "Kata-kata ini ada pada <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:67\" w=\"15\"/>, <x-q v=\"1:6\" w=\"1\"/>, dan <x-q v=\"2:7\" w=\"2\"/>, lalu <x-q v=\"1:2\" w=\"2\"/> dan <x-q v=\"2:32\" w=\"5\"/>. Jangan biarkan hamzah menjadi tebal, walaupun huruf sesudahnya tebal."
+  },
+  "36": {
+   "tr": "dan pada <x-a>وَلْيَتَلَطَّفْ</x-a>, pada <x-a>عَلَى اللَّه</x-a>, dan pada <x-a>وَلَا الض</x-a>. Juga mim pada <x-a>مَخْمَصَة</x-a> dan pada <x-a>مَرَض</x-a>,",
+   "ex": "Di sini setiap huruf tipis berada di dekat huruf tebal, jadi mudah keliru menjadi tebal. Tempatnya <x-q v=\"18:19\" w=\"34\"/>, <x-q v=\"3:122\" w=\"9-10\"/>, <x-q v=\"1:7\" w=\"8-9\"/>, <x-q v=\"5:3\" w=\"54\"/>, dan <x-q v=\"2:10\" w=\"3\"/>. Penyair memotong <x-a>ولا الضالين</x-a> hanya supaya pas dengan irama bait."
+  },
+  "37": {
+   "tr": "dan ba pada <x-a>بَرْق</x-a>, <x-a>بَاطِل</x-a>, <x-a>بِهِمْ</x-a>, dan <x-a>بِذِي</x-a>. Dan jagalah syiddah dan jahr yang ada",
+   "ex": "Kata-katanya ada pada <x-q v=\"2:19\" w=\"8\"/>, <x-q v=\"7:139\" w=\"7\"/>, <x-q v=\"2:15\" w=\"3\"/>, dan <x-q v=\"4:36\" w=\"9\"/>. Bacalah ba dengan tipis, tetapi tetap kuat. Bait berikutnya memberi contoh."
+  },
+  "38": {
+   "tr": "pada ba dan jim, seperti pada <x-a>حُبّ</x-a>, <x-a>الصَّبْر</x-a>, <x-a>رَبْوَة</x-a>, <x-a>اجْتُثَّتْ</x-a>, <x-a>حَجّ</x-a>, dan <x-a>الْفَجْر</x-a>.",
+   "ex": "Tempatnya <x-q v=\"2:165\" w=\"10\"/>, <x-q v=\"2:45\" w=\"2\"/>, <x-q v=\"2:265\" w=\"13\"/>, <x-q v=\"14:26\" w=\"6\"/>, <x-q v=\"3:97\" w=\"13\"/>, dan <x-q v=\"2:187\" w=\"42\"/>. Tahan suaranya sepenuhnya dan jangan biarkan napas keluar. Kalau tidak, <x-a>ب</x-a> mulai terdengar seperti <x-a>ف</x-a>, dan <x-a>ج</x-a> seperti <x-a>ش</x-a>."
+  },
+  "39": {
+   "tr": "Jelaskanlah huruf qalqalah ketika mati. Dan kalau terjadi ketika waqaf, lebih jelas lagi.",
+   "ex": "Qalqalah adalah pantulan kecil pada <x-a>ق ط ب ج د</x-a>. Pantulannya ringan di tengah bacaan dan lebih kuat ketika Anda berhenti."
+  },
+  "40": {
+   "tr": "Dan jelaskanlah <x-a>ح</x-a> pada <x-a>حَصْحَصَ</x-a>, <x-a>أَحَطتُ</x-a>, dan <x-a>الْحَقّ</x-a>, juga <x-a>س</x-a> pada <x-a>مُسْتَقِيم</x-a>, <x-a>يَسْطُو</x-a>, dan <x-a>يَسْقُو</x-a>.",
+   "ex": "Bacalah <x-a>ح</x-a> dan <x-a>س</x-a> dengan tipis walaupun ada huruf tebal di dekatnya. Kalau <x-a>س</x-a> menjadi tebal, bunyinya berubah menjadi <x-a>ص</x-a>. Tempatnya <x-q v=\"12:51\" w=\"21\"/>, <x-q v=\"27:22\" w=\"5\"/>, <x-q v=\"2:26\" w=\"17\"/>, <x-q v=\"2:142\" w=\"21\"/>, <x-q v=\"22:72\" w=\"13\"/>, dan <x-q v=\"28:23\" w=\"10\"/>. Penyair memotong dua kata terakhir supaya pas dengan irama bait."
+  },
+  "41": {
+   "tr": "Tipiskanlah ra kalau berharakat kasrah. Begitu juga setelah kasrah, ketika ra itu mati,",
+   "ex": "Kasrah adalah <i>i</i> pendek. Contohnya <x-q v=\"2:22\" w=\"16\"/>, yang ranya berkasrah, dan <x-q v=\"2:49\" w=\"5\"/>, yang ranya datang setelah kasrah. Bait berikutnya memberi batasnya."
+  },
+  "42": {
+   "tr": "asalkan ra itu tidak berada sebelum huruf isti‘la, dan kasrahnya kasrah asli.",
+   "ex": "Huruf isti‘la sesudahnya dalam kata yang sama membuat ra tetap tebal: <x-q v=\"6:7\" w=\"6\"/>, <x-q v=\"9:122\" w=\"10\"/>, <x-q v=\"9:107\" w=\"9\"/>, <x-q v=\"78:21\" w=\"4\"/>, dan <x-q v=\"89:14\" w=\"3\"/>. Kasrah tidak asli kalau hanya ada untuk membantu Anda memulai atau menyambung, seperti pada <x-q v=\"89:28\" w=\"1\"/>. Di sana ra juga tebal."
+  },
+  "43": {
+   "tr": "Ada perbedaan pendapat tentang kata <x-a>فِرْق</x-a>, karena di sana ada kasrah. Dan sembunyikan takrir ra ketika bertasydid.",
+   "ex": "Kata ini ada dalam surat Asy-Syu‘ara <x-q v=\"26:63\" w=\"11\"/>. Setelah ra ada huruf isti‘la, tetapi hurufnya berkasrah, sehingga lebih lemah. Jadi ranya boleh tebal boleh tipis. Menurut pelajaran kami, yang tipis lebih terkenal. Untuk ra bertasydid, cukup satu sentuhan lidah."
+  },
+  "44": {
+   "tr": "Tebalkanlah lam pada nama Allah, setelah fathah atau dhammah, seperti pada <x-a>عَبْدُ اللَّه</x-a>.",
+   "ex": "Dhammah adalah <i>u</i> pendek, seperti di akhir kata pertama pada <x-q v=\"19:30\" w=\"3-4\"/>. Setelah kasrah, lam pada nama Allah dibaca tipis."
+  },
+  "45": {
+   "tr": "Tebalkanlah huruf isti‘la, dan khususkan huruf ithbaq dengan tebal yang lebih kuat, seperti pada <x-a>قَالَ</x-a> dan <x-a>الْعَصَا</x-a>.",
+   "ex": "<x-a>ق</x-a> pada <x-a>قال</x-a> adalah huruf isti‘la, jadi tebal. <x-a>ص</x-a> pada <x-a>العصا</x-a> adalah huruf isti‘la dan juga ithbaq, jadi lebih tebal. Huruf ithbaq adalah <x-a>ص ض ط ظ</x-a>."
+  },
+  "46": {
+   "tr": "Jelaskanlah ithbaq pada <x-a>أَحَطتُ</x-a> dan <x-a>بَسَطتَ</x-a>. Dan ada perbedaan pendapat tentang <x-a>نَخْلُقكُّم</x-a>.",
+   "ex": "Pada <x-q v=\"27:22\" w=\"5\"/> dan <x-q v=\"5:28\" w=\"2\"/>, huruf <x-a>ط</x-a> melebur ke <x-a>ت</x-a> tetapi tebalnya tetap ada. Pada <x-q v=\"77:20\" w=\"2\"/>, huruf <x-a>ق</x-a> melebur ke <x-a>ك</x-a>. Sebagian ahli bacaan menyisakan sedikit tebalnya. Meleburkannya seluruhnya adalah pilihan penyair, dan itulah yang dilakukan kebanyakan orang."
+  },
+  "47": {
+   "tr": "Jagalah sukun pada <x-a>جَعَلْنَا</x-a>, <x-a>أَنْعَمْتَ</x-a>, dan <x-a>الْمَغْضُوب</x-a>, juga pada <x-a>ضَلَلْنَا</x-a>.",
+   "ex": "Sukun berarti hurufnya mati, tidak berharakat. Jangan sampai terselip vokal kecil setelah <x-a>ل</x-a>, <x-a>ن</x-a>, <x-a>غ</x-a>, atau <x-a>ل</x-a> yang kedua. Tempatnya <x-q v=\"2:125\" w=\"2\"/>, <x-q v=\"1:7\" w=\"3\"/>, <x-q v=\"1:7\" w=\"6\"/>, dan <x-q v=\"32:10\" w=\"3\"/>."
+  },
+  "48": {
+   "tr": "Murnikanlah infitah pada <x-a>مَحْذُورًا</x-a> dan <x-a>عَسَى</x-a>, supaya tidak tertukar dengan <x-a>مَحْظُورًا</x-a> dan <x-a>عَصَى</x-a>.",
+   "ex": "Satu huruf tebal mengubah katanya. <x-q v=\"17:57\" w=\"18\"/> berarti sesuatu yang ditakuti, dan <x-q v=\"17:20\" w=\"12\"/> berarti sesuatu yang dihalangi. <x-q v=\"17:79\" w=\"7\"/> berarti “mudah-mudahan”, dan <x-q v=\"20:121\" w=\"12\"/> berarti “dan ia mendurhakai”."
+  },
+  "49": {
+   "tr": "Perhatikanlah syiddah pada kaf dan ta, seperti pada <x-a>شِرْكِكُمْ</x-a>, <x-a>تَتَوَفَّى</x-a>, dan <x-a>فِتْنَة</x-a>.",
+   "ex": "Tahan suaranya pada setiap <x-a>ك</x-a> dan setiap <x-a>ت</x-a>. Kalau huruf yang sama datang dua kali, baca keduanya dengan jelas, seperti pada <x-q v=\"35:14\" w=\"14\"/> dan <x-q v=\"16:28\" w=\"2\"/>. Kata yang ketiga ada pada <x-q v=\"2:102\" w=\"32\"/>."
+  },
+  "50": {
+   "tr": "Kalau dua huruf sama atau sejenis, dan yang pertama mati, leburkanlah, seperti pada <x-a>قُل رَّبِّ</x-a> dan <x-a>بَل لَّا</x-a>. Tetapi bacalah dengan jelas",
+   "ex": "Ucapkan satu huruf bertasydid pada <x-q v=\"20:114\" w=\"14-15\"/> dan <x-q v=\"23:56\" w=\"5-6\"/>. Bait ini menganggap <x-a>ل</x-a> dan <x-a>ر</x-a> sejenis. Banyak ulama, dan juga pelajaran kami, menyebut keduanya berdekatan. Cara meleburkannya sama."
+  },
+  "51": {
+   "tr": "pada <x-a>فِي يَوْمِ</x-a>, bersama <x-a>قَالُوا وَهُمْ</x-a> dan <x-a>قُلْ نَعَمْ</x-a>, lalu <x-a>سَبِّحْهُ</x-a>, <x-a>لَا تُزِغْ قُلُوبَ</x-a>, dan <x-a>فَالْتَقَمْ</x-a>.",
+   "ex": "Di sini jangan dilebur. Pada <x-q v=\"32:5\" w=\"10-11\"/> dan <x-q v=\"26:96\" w=\"1-2\"/>, huruf pertamanya huruf mad. Pada <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"76:26\" w=\"5\"/>, <x-q v=\"3:8\" w=\"2-4\"/>, dan <x-q v=\"37:142\" w=\"1\"/>, kedua hurufnya berdekatan, tetapi masing-masing dibaca dengan jelas."
+  },
+  "52": {
+   "tr": "Bedakanlah dhad dari zha, dengan istithalahnya dan makhrajnya. Semua kata yang memakai zha berikut ini:",
+   "ex": "<x-a>ض</x-a> keluar dari sisi lidah dan <x-a>ظ</x-a> dari ujungnya. Keduanya tebal, jadi sering tertukar. Kata dengan zha lebih sedikit, maka penyair menyebutkan kelompok-kelompok katanya di bait-bait berikutnya. Kata di luar daftar itu memakai <x-a>ض</x-a>."
+  },
+  "53": {
+   "tr": "pada kata tentang bepergian, naungan, waktu zuhur, keagungan, dan penjagaan; bangun, menangguhkan, tulang, punggung, dan ucapan;",
+   "ex": "Kata-kata Al-Qur’an dari kelompok ini: <x-q v=\"16:80\" w=\"15\"/>, <x-q v=\"4:57\" w=\"19-20\"/>, <x-q v=\"30:18\" w=\"8\"/>, <x-q v=\"2:7\" w=\"12\"/>, <x-q v=\"2:238\" w=\"1\"/>, <x-q v=\"18:18\" w=\"2\"/>, <x-q v=\"7:14\" w=\"2\"/>, <x-q v=\"2:259\" w=\"51\"/>, <x-q v=\"2:101\" w=\"19\"/>, dan <x-q v=\"50:18\" w=\"2\"/>."
+  },
+  "54": {
+   "tr": "yang lahir (tampak), api yang menyala, jilatan api, menahan marah, dan kezaliman; bersikap keras, kegelapan, kuku, menunggu, dan kehausan;",
+   "ex": "Dari kelompok ini: <x-q v=\"6:120\" w=\"2\"/>, <x-q v=\"70:15\" w=\"3\"/>, <x-q v=\"55:35\" w=\"3\"/>, <x-q v=\"3:134\" w=\"6\"/>, <x-q v=\"2:35\" w=\"18\"/>, <x-q v=\"9:73\" w=\"6\"/>, <x-q v=\"2:17\" w=\"15\"/>, <x-q v=\"6:146\" w=\"7\"/>, <x-q v=\"6:158\" w=\"35\"/>, dan <x-q v=\"9:120\" w=\"23\"/>."
+  },
+  "55": {
+   "tr": "memberi kemenangan, sangkaan dalam segala bentuknya, dan nasihat, tetapi bukan <x-a>عِضِينَ</x-a>. <x-a>ظَلَّ</x-a> ada di An-Nahl dan Az-Zukhruf, keduanya sama;",
+   "ex": "Dari kelompok ini: <x-q v=\"48:24\" w=\"13\"/>, <x-q v=\"48:12\" w=\"16\"/>, dan <x-q v=\"4:63\" w=\"10\"/>. Kata di surat Al-Hijr <x-q v=\"15:91\" w=\"4\"/> mirip dengan kata untuk “nasihat”, tetapi memakai <x-a>ض</x-a> dan berarti “terbagi-bagi”. Di sini <x-a>ظل</x-a> berarti “menjadi”: An-Nahl <x-q v=\"16:58\" w=\"5\"/> dan Az-Zukhruf <x-q v=\"43:17\" w=\"8\"/>."
+  },
+  "56": {
+   "tr": "dan <x-a>ظَلْتَ</x-a>, <x-a>ظَلْتُمْ</x-a>, dan di Ar-Rum <x-a>ظَلُّوا</x-a>, seperti di Al-Hijr; <x-a>ظَلَّتْ</x-a> di Asy-Syu‘ara, dan <x-a>نَظَلُّ</x-a>;",
+   "ex": "Ini bentuk-bentuk lain dari kata kerja yang sama, “menjadi” atau “terus-menerus”. Tempatnya Thaha <x-q v=\"20:97\" w=\"20\"/>, Al-Waqi‘ah <x-q v=\"56:65\" w=\"5\"/>, Ar-Rum <x-q v=\"30:51\" w=\"6\"/>, Al-Hijr <x-q v=\"15:14\" w=\"7\"/>, dan dua kali di Asy-Syu‘ara, <x-q v=\"26:4\" w=\"8\"/> dan <x-q v=\"26:71\" w=\"4\"/>."
+  },
+  "57": {
+   "tr": "<x-a>يَظْلَلْنَ</x-a>, dan <x-a>مَحْظُورًا</x-a> bersama <x-a>الْمُحْتَظِر</x-a>, dan <x-a>كُنتَ فَظًّا</x-a>, dan semua kata tentang memandang,",
+   "ex": "Tempatnya Asy-Syura <x-q v=\"42:33\" w=\"5\"/>, Al-Isra <x-q v=\"17:20\" w=\"12\"/>, Al-Qamar <x-q v=\"54:31\" w=\"8\"/>, dan Ali ‘Imran <x-q v=\"3:159\" w=\"8-9\"/>. Kata di Asy-Syura adalah tempat kesembilan dan terakhir dari kata kerja yang dimulai di bait 55. Contoh kata tentang memandang adalah <x-q v=\"75:23\" w=\"3\"/>."
+  },
+  "58": {
+   "tr": "kecuali di surat “Celakalah”, di surat “Bukankah telah datang”, dan <x-a>نَاضِرَة</x-a> yang pertama. Juga kata tentang amarah, tetapi bukan yang di Ar-Ra‘d dan Hud, karena itu kata lain.",
+   "ex": "Tiga kata tentang wajah yang berseri-seri memakai <x-a>ض</x-a>: di Al-Muthaffifin <x-q v=\"83:24\" w=\"4\"/>, Al-Insan <x-q v=\"76:11\" w=\"7\"/>, dan Al-Qiyamah <x-q v=\"75:22\" w=\"3\"/>. Kata tentang amarah memakai <x-a>ظ</x-a>, seperti <x-q v=\"3:119\" w=\"19\"/>. Kata di Ar-Ra‘d <x-q v=\"13:8\" w=\"8\"/> dan Hud <x-q v=\"11:44\" w=\"7\"/> memakai <x-a>ض</x-a>, karena artinya berkurang: isi rahim, atau air."
+  },
+  "59": {
+   "tr": "Juga kata untuk bagian, tetapi bukan kata untuk mengajak memberi makan. Dan tentang <x-a>ظَنِين</x-a> ada perbedaan yang terkenal.",
+   "ex": "Kata “bagian” memakai <x-a>ظ</x-a>, seperti <x-q v=\"3:176\" w=\"17\"/>. Kata “mengajak” memakai <x-a>ض</x-a>, di Al-Haqqah <x-q v=\"69:34\" w=\"2\"/>, Al-Fajr <x-q v=\"89:18\" w=\"2\"/>, dan Al-Ma‘un <x-q v=\"107:3\" w=\"2\"/>. Di surat At-Takwir, Hafs dan kebanyakan imam qira’at membaca <x-q v=\"81:24\" w=\"5\"/> dengan <x-a>ض</x-a>: Nabi ﷺ tidak menahan wahyu yang beliau terima. Di antara tujuh imam qira’at yang paling terkenal, Ibnu Katsir, Abu ‘Amr, dan Al-Kisa’i membacanya dengan <x-a>ظ</x-a>: beliau bukan orang yang dicurigai tentang wahyu itu."
+  },
+  "60": {
+   "tr": "Kalau keduanya bertemu, wajib dibaca jelas: <x-a>أَنقَضَ ظَهْرَكَ</x-a> dan <x-a>يَعَضُّ الظَّالِمُ</x-a>.",
+   "ex": "“Keduanya” adalah <x-a>ض</x-a> dan <x-a>ظ</x-a>. Pada <x-q v=\"94:3\" w=\"2-3\"/> dan <x-q v=\"25:27\" w=\"2-3\"/>, ucapkan <x-a>ض</x-a> dari sisi lidah, lalu <x-a>ظ</x-a> dari ujungnya. Jangan dilebur."
+  },
+  "61": {
+   "tr": "Begitu juga <x-a>اضْطُرَّ</x-a>, bersama <x-a>وَعَظْتَ</x-a> dan <x-a>أَفَضْتُمْ</x-a>. Dan murnikanlah <x-a>هـ</x-a> pada <x-a>جِبَاهُهُمْ</x-a> dan <x-a>عَلَيْهِمْ</x-a>.",
+   "ex": "Jagalah <x-a>ض</x-a> dan <x-a>ظ</x-a> tetap jelas sebelum <x-a>ط</x-a> dan <x-a>ت</x-a>, dan jangan dilebur: <x-q v=\"2:173\" w=\"14\"/>, <x-q v=\"26:136\" w=\"4\"/>, dan <x-q v=\"2:198\" w=\"10\"/>. Bunyi <x-a>هـ</x-a> lemah dan mudah hilang, jadi ucapkan dengan jelas pada <x-q v=\"9:35\" w=\"9\"/> dan <x-q v=\"1:7\" w=\"4\"/>."
+  },
+  "62": {
+   "tr": "Tampakkanlah ghunnah pada nun dan mim ketika bertasydid. Dan samarkanlah",
+   "ex": "Tasydid berarti hurufnya dobel. Tahan dengungnya sekitar dua harakat, seperti pada <x-q v=\"103:2\" w=\"1\"/> dan <x-q v=\"78:1\" w=\"1\"/>. Hukum yang kedua diselesaikan di bait berikutnya."
+  },
+  "63": {
+   "tr": "mim kalau mati, dengan ghunnah, sebelum ba, menurut pendapat yang dipilih para ahli bacaan.",
+   "ex": "Inilah ikhfa syafawi, yaitu menyamarkan di bibir. Rapatkan bibir dengan ringan dan dengungkan sekitar dua harakat, seperti pada <x-q v=\"105:4\" w=\"1-2\"/>. Sebagian guru membaca mim dengan jelas di sini. Penyair lebih memilih ikhfa."
+  },
+  "64": {
+   "tr": "Bacalah mim dengan jelas sebelum huruf-huruf lainnya. Dan sebelum <x-a>و</x-a> dan <x-a>ف</x-a>, hati-hatilah supaya mim tidak tersamar.",
+   "ex": "Mim keluar dari bibir, sama seperti <x-a>و</x-a> dan dekat dengan <x-a>ف</x-a>, jadi mudah tertelan. Baca dengan jelas pada <x-q v=\"1:7\" w=\"7-8\"/> dan <x-q v=\"2:39\" w=\"8-9\"/>. Sebelum mim yang lain, mim dilebur, seperti diajarkan bait 50."
+  },
+  "65": {
+   "tr": "Hukum tanwin dan nun mati didapati ada empat: izhar, idgham, qalb, dan ikhfa.",
+   "ex": "Tanwin adalah bunyi <i>n</i> tambahan di akhir kata, yang ditulis dengan tanda harakat ganda. Hukumnya sama dengan nun mati, dan ada empat: dibaca jelas, dilebur, diubah menjadi huruf lain, atau disamarkan."
+  },
+  "66": {
+   "tr": "Pada huruf tenggorokan, bacalah dengan jelas. Dan leburkan ke lam dan ra, selalu tanpa ghunnah.",
+   "ex": "Huruf tenggorokan adalah <x-a>ء هـ ع ح غ خ</x-a>, seperti pada <x-q v=\"2:62\" w=\"8-9\"/>. Sebelum <x-a>ل</x-a> atau <x-a>ر</x-a>, bunyi nun hilang dan tidak menyisakan dengung, seperti pada <x-q v=\"2:5\" w=\"4-5\"/>."
+  },
+  "67": {
+   "tr": "Dan leburkan dengan ghunnah pada huruf-huruf <x-a>يُومِنُ</x-a>, kecuali kalau berada dalam satu kata, seperti <x-a>دُنْيَا</x-a> dan <x-a>عَنْوَنُوا</x-a>.",
+   "ex": "Pada <x-a>ي و م ن</x-a>, leburkan dan dengungkan sekitar dua harakat, seperti pada <x-q v=\"2:8\" w=\"3-4\"/>. Di dalam satu kata, baca nun dengan jelas, seperti pada <x-q v=\"79:38\" w=\"3\"/>. Kata <x-a>عنونوا</x-a> tidak ada dalam Al-Qur’an. Kata itu hanya contoh nun sebelum <x-a>و</x-a>. Contoh dari Al-Qur’an sendiri adalah <x-q v=\"13:4\" w=\"10\"/>."
+  },
+  "68": {
+   "tr": "Qalb terjadi sebelum ba, dengan ghunnah. Begitu juga, ikhfa dipakai pada huruf-huruf yang tersisa.",
+   "ex": "Sebelum <x-a>ب</x-a>, nun menjadi mim yang lembut dengan dengung. Qalb ini lebih dikenal sebagai iqlab, seperti pada <x-q v=\"2:27\" w=\"5-6\"/>. Sebelum lima belas huruf lainnya, samarkan nun: lepaskan lidah dan pertahankan dengungnya, seperti pada <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "69": {
+   "tr": "Mad itu ada yang lazim, ada yang wajib, dan ada yang jaiz. Pada yang jaiz, panjang dan pendek sama-sama ada dasarnya.",
+   "ex": "Lazim berarti pasti, wajib berarti harus, dan jaiz berarti boleh. Mad thabi‘i panjangnya dua harakat. Ketiga mad ini bisa lebih panjang, karena sebab yang disebut di bait-bait berikutnya."
+  },
+  "70": {
+   "tr": "Lazim kalau setelah huruf mad ada huruf yang mati dalam kedua keadaan. Mad ini dibaca dengan panjang penuh.",
+   "ex": "“Kedua keadaan” berarti baik Anda meneruskan maupun berhenti. Huruf setelah huruf mad itu tidak pernah berharakat, seperti pada <x-q v=\"80:33\" w=\"3\"/>. Tahan enam harakat."
+  },
+  "71": {
+   "tr": "Wajib kalau datang sebelum hamzah, bersambung dengannya, keduanya terkumpul dalam satu kata.",
+   "ex": "Inilah mad wajib muttasil, seperti pada <x-q v=\"2:19\" w=\"4\"/>. Bait ini tidak menyebut jumlahnya. Pelajaran kami untuk riwayat Hafs mengajarkan empat atau lima harakat."
+  },
+  "72": {
+   "tr": "Jaiz kalau datang terpisah, atau kalau sukunnya muncul hanya karena waqaf, secara mutlak.",
+   "ex": "Kalau hamzahnya ada di awal kata berikutnya, itulah mad jaiz munfasil, seperti pada <x-q v=\"108:1\" w=\"1-2\"/>. Dalam riwayat Hafs, pelajaran kami mengajarkan empat atau lima harakat. Ketika Anda berhenti, seperti pada <x-q v=\"1:5\" w=\"4\" stop/>, bacaan panjangnya boleh dua, empat, atau enam."
+  },
+  "73": {
+   "tr": "Dan setelah engkau memperindah huruf-hurufnya, engkau harus mengetahui tempat-tempat waqaf",
+   "ex": "Membaca dengan baik bukan hanya soal huruf. Kalau Anda berhenti di tempat yang salah, pendengar bisa memahami hal lain."
+  },
+  "74": {
+   "tr": "dan ibtida. Waqaf itu terbagi tiga: tam, kafi, dan hasan.",
+   "ex": "Ibtida adalah memulai bacaan. Tam berarti sempurna, kafi berarti cukup, dan hasan berarti baik. Inilah tiga waqaf yang baik. Bait 77 menambahkan yang keempat, yaitu yang buruk."
+  },
+  "75": {
+   "tr": "Ketiganya pada kalimat yang sempurna maknanya. Kalau tidak ada kaitan dengan sesudahnya, atau kaitannya hanya dalam makna, mulailah dari kata sesudahnya.",
+   "ex": "Bait ini memuat dua waqaf. Kalau tidak ada kaitan sama sekali, itulah waqaf tam. Kalau hanya pembahasannya yang berlanjut, itulah waqaf kafi. Pada keduanya, berhentilah, ambil napas, lalu lanjutkan dari kata berikutnya."
+  },
+  "76": {
+   "tr": "Itulah tam, lalu kafi. Tetapi kalau kaitannya dalam lafal, jangan memulai dari sana, kecuali di akhir ayat, di sana boleh. Itulah hasan.",
+   "ex": "Setelah <x-q v=\"1:2\" w=\"1-2\"/> Anda boleh berhenti, karena maknanya bisa dipahami. Tetapi kata-kata sesudahnya masih terkait dalam tata bahasa, jadi mundurlah sedikit dan sambungkan. Di akhir ayat, Anda boleh langsung melanjutkan ke ayat berikutnya."
+  },
+  "77": {
+   "tr": "Waqaf pada kalimat yang belum sempurna itu qabih (buruk). Orang boleh berhenti di sana kalau terpaksa, lalu memulai lagi dari sebelumnya.",
+   "ex": "Contohnya berhenti pada <x-q v=\"1:2\" w=\"1\"/> saja: “Segala puji” belum menjelaskan apa-apa. Kalau napas Anda habis, berhentilah, lalu mundur dan sambungkan kata-katanya."
+  },
+  "78": {
+   "tr": "Dalam Al-Qur’an tidak ada waqaf yang wajib, dan tidak ada yang haram, kecuali yang ada sebabnya.",
+   "ex": "Zakariyya Al-Anshari dan Ali Al-Qari menjelaskannya begini. Tidak berhenti di suatu tempat bukanlah dosa dengan sendirinya. Waqaf menjadi haram kalau orang sengaja memilihnya untuk memberi makna yang keliru, misalnya berhenti setelah “Tidak ada tuhan”."
+  },
+  "79": {
+   "tr": "Ketahuilah kata yang ditulis terpisah dan yang bersambung, dan ta, seperti yang terdapat dalam mushaf Al-Imam.",
+   "ex": "Ini berguna ketika napas Anda habis. Kalau dua kata kecil ditulis terpisah, Anda boleh berhenti pada kata yang pertama. Kalau ditulis menjadi satu, berhentilah hanya di akhirnya. Zakariyya Al-Anshari mengatakan bahwa mushaf Al-Imam (mushaf induk) adalah mushaf milik Utsman sendiri. Ali Al-Qari mengatakan maksudnya semua mushaf yang dikirim Utsman."
+  },
+  "80": {
+   "tr": "Maka pisahkanlah pada sepuluh kata <x-a>أَن لَّا</x-a>: bersama <x-a>مَلْجَأ</x-a>, dan bersama <x-a>لَا إِلَٰهَ إِلَّا</x-a>,",
+   "ex": "“Bahwa tidak” ditulis sebagai dua kata di sepuluh tempat. Di tempat lain biasanya ditulis satu kata, <x-a>ألا</x-a>. Dua tempat pertama adalah At-Taubah <x-q v=\"9:118\" w=\"16-18\"/> dan Hud <x-q v=\"11:14\" w=\"9-13\"/>. Satu tempat di Al-Anbiya <x-q v=\"21:87\" w=\"14-16\"/> diperselisihkan. Mushaf kami menulisnya terpisah."
+  },
+  "81": {
+   "tr": "dan bersama <x-a>تَعْبُدُوا</x-a> di Yasin dan yang kedua di Hud; bersama <x-a>يُشْرِكْنَ</x-a>, <x-a>تُشْرِكْ</x-a>, <x-a>يَدْخُلَنَّ</x-a>, dan <x-a>تَعْلُوا عَلَى</x-a>,",
+   "ex": "Ini menambah enam tempat lagi: Yasin <x-q v=\"36:60\" w=\"6-8\"/>, Hud <x-q v=\"11:26\" w=\"1-3\"/>, Al-Mumtahanah <x-q v=\"60:12\" w=\"8-10\"/>, Al-Hajj <x-q v=\"22:26\" w=\"6-8\"/>, Al-Qalam <x-q v=\"68:24\" w=\"1-3\"/>, dan Ad-Dukhan <x-q v=\"44:19\" w=\"1-4\"/>. Yang pertama di Hud ditulis bersambung: <x-q v=\"11:2\" w=\"1-2\"/>."
+  },
+  "82": {
+   "tr": "dan bersama <x-a>أَن لَّا يَقُولُوا</x-a> dan <x-a>لَا أَقُولَ</x-a>. Pisahkan <x-a>إِن مَّا</x-a> di Ar-Ra‘d. Sambungkan yang berfathah. Dan <x-a>عَن مَّا</x-a>",
+   "ex": "Dua terakhir dari sepuluh itu ada di Al-A‘raf: <x-q v=\"7:169\" w=\"24-26\"/> dan <x-q v=\"7:105\" w=\"3-5\"/>. Kata untuk “jika” ditulis terpisah di Ar-Ra‘d <x-q v=\"13:40\" w=\"1-2\"/>. Yang berfathah adalah <x-a>أما</x-a>, selalu satu kata, seperti pada <x-q v=\"6:143\" w=\"14\"/>."
+  },
+  "83": {
+   "tr": "bersama <x-a>نُهُوا</x-a>, pisahkanlah. Pisahkan <x-a>مِن مَّا</x-a> di Ar-Rum dan An-Nisa. Yang di Al-Munafiqun diperselisihkan. Pisahkan <x-a>أَم مَّنْ</x-a> bersama <x-a>أَسَّسَ</x-a>,",
+   "ex": "Tempatnya Al-A‘raf <x-q v=\"7:166\" w=\"3-5\"/>, Ar-Rum <x-q v=\"30:28\" w=\"8-10\"/>, An-Nisa <x-q v=\"4:25\" w=\"10-12\"/>, dan At-Taubah <x-q v=\"9:109\" w=\"10-12\"/>. Di Al-Munafiqun, mushaf-mushaf kuno berbeda. Mushaf kami menulisnya terpisah: <x-q v=\"63:10\" w=\"2-4\"/>."
+  },
+  "84": {
+   "tr": "di Fushshilat, di An-Nisa, dan di surat tentang penyembelihan. Pisahkan <x-a>حَيْثُ مَا</x-a>, dan <x-a>أَن لَّمْ</x-a> yang berfathah. Dan yang berkasrah, <x-a>إِنَّ مَا</x-a>,",
+   "ex": "Tiga tempat <x-a>أم من</x-a> adalah Fushshilat <x-q v=\"41:40\" w=\"14-15\"/>, An-Nisa <x-q v=\"4:109\" w=\"14-15\"/>, dan Ash-Shaffat <x-q v=\"37:11\" w=\"5-6\"/>. <x-a>حيث ما</x-a> ada dua kali di Al-Baqarah: <x-q v=\"2:144\" w=\"15-16\"/> dan <x-q v=\"2:150\" w=\"9-10\"/>. <x-a>أن لم</x-a> ada di Al-An‘am <x-q v=\"6:131\" w=\"2-3\"/> dan Al-Balad <x-q v=\"90:7\" w=\"2-3\"/>."
+  },
+  "85": {
+   "tr": "di Al-An‘am. Yang berfathah, pisahkan sebelum <x-a>يَدْعُونَ</x-a>, di kedua tempatnya. Yang di Al-Anfal dan An-Nahl diperselisihkan.",
+   "ex": "Yang berkasrah ada di Al-An‘am <x-q v=\"6:134\" w=\"1-2\"/>. Dua yang berfathah ada di Al-Hajj <x-q v=\"22:62\" w=\"6-8\"/> dan Luqman <x-q v=\"31:30\" w=\"6-8\"/>. Yang diperselisihkan ada di Al-Anfal <x-q v=\"8:41\" w=\"2\"/> dan An-Nahl <x-q v=\"16:95\" w=\"7\"/>. Mushaf kami menyambung keduanya."
+  },
+  "86": {
+   "tr": "Pisahkan <x-a>كُلِّ مَا سَأَلْتُمُوهُ</x-a>. Diperselisihkan yang bersama <x-a>رُدُّوا</x-a>, begitu juga <x-a>قُلْ بِئْسَمَا</x-a>. Dan sebutkan yang bersambung pada",
+   "ex": "Yang pertama ada di Ibrahim <x-q v=\"14:34\" w=\"3-5\"/>. Yang kedua ada di An-Nisa <x-q v=\"4:91\" w=\"8-10\"/>, ditulis terpisah dalam mushaf kami. Yang ketiga ada di Al-Baqarah <x-q v=\"2:93\" w=\"20-22\"/>, ditulis bersambung dalam mushaf kami. Kalimatnya selesai di bait berikutnya."
+  },
+  "87": {
+   "tr": "<x-a>خَلَفْتُمُونِي</x-a> dan <x-a>اشْتَرَوْا</x-a>. Pisahkan <x-a>فِي مَا</x-a> bersama <x-a>أُوحِيَ</x-a>, <x-a>أَفَضْتُمْ</x-a>, <x-a>اشْتَهَتْ</x-a>, dan <x-a>يَبْلُوَ</x-a> di kedua tempatnya,",
+   "ex": "<x-a>بئسما</x-a> ditulis satu kata di Al-A‘raf <x-q v=\"7:150\" w=\"9-10\"/> dan Al-Baqarah <x-q v=\"2:90\" w=\"1-2\"/>. Lalu ada sebelas tempat <x-a>في ما</x-a>. Lima yang pertama adalah Al-An‘am <x-q v=\"6:145\" w=\"4-6\"/>, An-Nur <x-q v=\"24:14\" w=\"10-12\"/>, Al-Anbiya <x-q v=\"21:102\" w=\"5-7\"/>, Al-Maidah <x-q v=\"5:48\" w=\"37-39\"/>, dan akhir Al-An‘am <x-q v=\"6:165\" w=\"11-13\"/>."
+  },
+  "88": {
+   "tr": "yang kedua bersama <x-a>فَعَلْنَ</x-a>, Al-Waqi‘ah, Ar-Rum, dua di Az-Zumar, dan Asy-Syu‘ara. Dan sambungkan yang lainnya.",
+   "ex": "Keenam tempat ini adalah Al-Baqarah <x-q v=\"2:240\" w=\"18-20\"/>, Al-Waqi‘ah <x-q v=\"56:61\" w=\"6-7\"/>, Ar-Rum <x-q v=\"30:28\" w=\"14-15\"/>, Az-Zumar <x-q v=\"39:3\" w=\"21-22\"/> dan <x-q v=\"39:46\" w=\"13-14\"/>, dan Asy-Syu‘ara <x-q v=\"26:146\" w=\"2-3\"/>. Putra penyair memahami kata-kata terakhir sebagai “sambungkan semua selain yang sebelas ini”. Al-Qari mengatakan bahwa hanya yang di Asy-Syu‘ara yang disepakati. Pada sepuluh lainnya mushaf-mushaf berbeda, dan yang terpisah lebih diutamakan."
+  },
+  "89": {
+   "tr": "Sambungkan <x-a>فَأَيْنَمَا</x-a>, sama seperti yang di An-Nahl. Perbedaan disebutkan pada Asy-Syu‘ara, Al-Ahzab, dan An-Nisa.",
+   "ex": "“Ke mana pun” ditulis satu kata di Al-Baqarah <x-q v=\"2:115\" w=\"4\"/> dan An-Nahl <x-q v=\"16:76\" w=\"15\"/>. Pada tiga tempat yang diperselisihkan, mushaf kami menulisnya terpisah di Asy-Syu‘ara <x-q v=\"26:92\" w=\"3-4\"/>, dan bersambung di Al-Ahzab <x-q v=\"33:61\" w=\"2\"/> dan An-Nisa <x-q v=\"4:78\" w=\"1\"/>. Di tempat lain semuanya terpisah."
+  },
+  "90": {
+   "tr": "Sambungkan <x-a>فَإِلَّمْ</x-a> di Hud, <x-a>أَلَّن نَّجْعَلَ</x-a> dan <x-a>نَجْمَعَ</x-a>, dan <x-a>كَيْلَا</x-a> bersama <x-a>تَحْزَنُوا</x-a>, dan bersama <x-a>تَأْسَوْا عَلَى</x-a>,",
+   "ex": "Tempatnya Hud <x-q v=\"11:14\" w=\"1\"/>, Al-Kahf <x-q v=\"18:48\" w=\"13-14\"/>, Al-Qiyamah <x-q v=\"75:3\" w=\"3-4\"/>, Ali ‘Imran <x-q v=\"3:153\" w=\"14-15\"/>, dan Al-Hadid <x-q v=\"57:23\" w=\"1-3\"/>. Masing-masing ditulis sebagai satu kata, jadi jangan berhenti di tengahnya."
+  },
+  "91": {
+   "tr": "dan di Al-Hajj, dan bersama <x-a>عَلَيْكَ حَرَج</x-a>. Dan mereka memisahkan <x-a>عَن مَّن يَشَاءُ</x-a>, <x-a>مَن تَوَلَّى</x-a>, dan <x-a>يَوْمَ هُمْ</x-a>.",
+   "ex": "Dua terakhir yang bersambung adalah Al-Hajj <x-q v=\"22:5\" w=\"50\"/> dan Al-Ahzab <x-q v=\"33:50\" w=\"54-57\"/>. Yang ditulis terpisah adalah An-Nur <x-q v=\"24:43\" w=\"31-33\"/>, An-Najm <x-q v=\"53:29\" w=\"2-4\"/>, Ghafir <x-q v=\"40:16\" w=\"1-2\"/>, dan Adz-Dzariyat <x-q v=\"51:13\" w=\"1-2\"/>."
+  },
+  "92": {
+   "tr": "Pisahkan <x-a>مَالِ</x-a> bersama <x-a>هَٰذَا</x-a>, bersama <x-a>الَّذِينَ</x-a>, dan bersama <x-a>هَٰؤُلَاءِ</x-a>. Sambungkan <x-a>تَحِينَ</x-a> dalam mushaf Al-Imam, tetapi pendapat ini dinilai keliru.",
+   "ex": "Yang pertama ditulis terpisah di Al-Kahf <x-q v=\"18:49\" w=\"10-11\"/>, Al-Furqan <x-q v=\"25:7\" w=\"2-3\"/>, Al-Ma‘arij <x-q v=\"70:36\" w=\"1-2\"/>, dan An-Nisa <x-q v=\"4:78\" w=\"30-31\"/>. Yang kedua ada di surat Shad. Abu ‘Ubaid mengatakan bahwa ia melihat <x-a>ت</x-a> bersambung dengan <x-a>حين</x-a> dalam mushaf itu. Dalam kitabnya An-Nasyr, penyair mengatakan bahwa ia juga melihatnya begitu. Kebanyakan ulama tidak menerima penyambungan ini, dan dalam mushaf kami tertulis <x-q v=\"38:3\" w=\"8-9\"/>. Di sini sebagian salinan syair berbunyi “dan dikatakan: tidak”."
+  },
+  "93": {
+   "tr": "Sambungkan <x-a>وَزَنُوهُمْ</x-a> dan <x-a>كَالُوهُمْ</x-a>. Begitu juga, jangan pisahkan kata dari <x-a>ال</x-a>, <x-a>يَا</x-a>, atau <x-a>هَا</x-a>.",
+   "ex": "Di Al-Muthaffifin <x-q v=\"83:3\" w=\"2-4\"/> tidak ada alif setelah <x-a>و</x-a>, jadi kata ganti “mereka” menjadi bagian dari katanya, dan Anda tidak bisa berhenti sebelumnya. Kata sandang “al-”, <i>ya</i> (wahai), dan <i>ha</i> untuk menarik perhatian juga menjadi satu dengan kata berikutnya, seperti pada <x-q v=\"1:2\" w=\"1\"/>, <x-q v=\"2:21\" w=\"1\"/>, dan <x-q v=\"4:78\" w=\"31\"/>."
+  },
+  "94": {
+   "tr": "<x-a>رَحْمَت</x-a> di Az-Zukhruf ditulisnya dengan ta terbuka, juga di Al-A‘raf, Ar-Rum, Hud, Maryam, dan Al-Baqarah.",
+   "ex": "Kata “rahmat” biasanya ditulis dengan <x-a>ة</x-a>, dan Anda berhenti dengan bunyi <i>h</i>. Di tujuh tempat kata ini ditulis dengan <x-a>ت</x-a> terbuka, dan Hafs berhenti dengan bunyi <i>t</i>: Az-Zukhruf <x-q v=\"43:32\" w=\"3\"/> dan <x-q v=\"43:32\" w=\"21\"/>, Al-A‘raf <x-q v=\"7:56\" w=\"11\"/>, Ar-Rum <x-q v=\"30:50\" w=\"4\"/>, Hud <x-q v=\"11:73\" w=\"6\"/>, Maryam <x-q v=\"19:2\" w=\"2\"/>, dan Al-Baqarah <x-q v=\"2:218\" w=\"12\"/>."
+  },
+  "95": {
+   "tr": "<x-a>نِعْمَت</x-a> di surat itu juga, tiga di An-Nahl, dua di Ibrahim, semuanya yang terakhir, dan yang kedua di Al-Maidah, bersama <x-a>هَمَّ</x-a>;",
+   "ex": "Kata “nikmat” ditulis dengan <x-a>ت</x-a> terbuka di sebelas tempat. “Surat itu” adalah Al-Baqarah <x-q v=\"2:231\" w=\"27\"/>. Di An-Nahl ada <x-q v=\"16:72\" w=\"18\"/>, <x-q v=\"16:83\" w=\"2\"/>, dan <x-q v=\"16:114\" w=\"8\"/>. Di Ibrahim ada <x-q v=\"14:28\" w=\"6\"/> dan <x-q v=\"14:34\" w=\"8\"/>. Di Al-Maidah ada <x-q v=\"5:11\" w=\"5\"/>, yaitu ayat tentang kaum yang “berniat” menyerang."
+  },
+  "96": {
+   "tr": "lalu Luqman dan Fathir, seperti Ath-Thur, dan Ali ‘Imran. <x-a>لَعْنَت</x-a> ada di sana dan di An-Nur.",
+   "ex": "Empat terakhir dari sebelas itu adalah Luqman <x-q v=\"31:31\" w=\"8\"/>, Fathir <x-q v=\"35:3\" w=\"4\"/>, Ath-Thur <x-q v=\"52:29\" w=\"4\"/>, dan Ali ‘Imran <x-q v=\"3:103\" w=\"8\"/>. Kata “laknat” ditulis dengan <x-a>ت</x-a> terbuka di Ali ‘Imran <x-q v=\"3:61\" w=\"22\"/> dan An-Nur <x-q v=\"24:7\" w=\"3\"/>."
+  },
+  "97": {
+   "tr": "Dan <x-a>امْرَأَت</x-a> ada di Yusuf, Ali ‘Imran, Al-Qashash, dan At-Tahrim. <x-a>مَعْصِيَت</x-a> hanya ada di surat yang diawali “Sungguh Allah telah mendengar”.",
+   "ex": "Kata “istri” ditulis dengan <x-a>ت</x-a> terbuka kalau suaminya disebut bersamanya: Yusuf <x-q v=\"12:30\" w=\"5\"/> dan <x-q v=\"12:51\" w=\"18\"/>, Ali ‘Imran <x-q v=\"3:35\" w=\"3\"/>, Al-Qashash <x-q v=\"28:9\" w=\"2\"/>, dan At-Tahrim <x-q v=\"66:10\" w=\"6\"/>, <x-q v=\"66:10\" w=\"8\"/>, dan <x-q v=\"66:11\" w=\"6\"/>. Kata “durhaka” ada dua kali di Al-Mujadilah: <x-q v=\"58:8\" w=\"16\"/> dan <x-q v=\"58:9\" w=\"10\"/>."
+  },
+  "98": {
+   "tr": "<x-a>شَجَرَت</x-a> ada di Ad-Dukhan. <x-a>سُنَّت</x-a> ada di Fathir, semuanya, di Al-Anfal, dan satu lagi di Ghafir.",
+   "ex": "Kata “pohon” ada di Ad-Dukhan <x-q v=\"44:43\" w=\"2\"/>. Kata “sunnah” (ketetapan) ditulis dengan <x-a>ت</x-a> terbuka di lima tempat: tiga dalam satu ayat surat Fathir, <x-q v=\"35:43\" w=\"15\"/>, <x-q v=\"35:43\" w=\"19\"/>, dan <x-q v=\"35:43\" w=\"24\"/>, lalu Al-Anfal <x-q v=\"8:38\" w=\"15\"/> dan Ghafir <x-q v=\"40:85\" w=\"8\"/>."
+  },
+  "99": {
+   "tr": "<x-a>قُرَّتُ عَيْن</x-a>, <x-a>جَنَّت</x-a> di Al-Waqi‘ah, <x-a>فِطْرَت</x-a>, <x-a>بَقِيَّت</x-a>, <x-a>ابْنَت</x-a>, dan <x-a>كَلِمَت</x-a>",
+   "ex": "Masing-masing ditulis dengan <x-a>ت</x-a> terbuka di satu tempat: Al-Qashash <x-q v=\"28:9\" w=\"4\"/>, Al-Waqi‘ah <x-q v=\"56:89\" w=\"3\"/>, Ar-Rum <x-q v=\"30:30\" w=\"5\"/>, Hud <x-q v=\"11:86\" w=\"1\"/>, dan At-Tahrim <x-q v=\"66:12\" w=\"2\"/>. Tempat kata yang terakhir ada di bait berikutnya."
+  },
+  "100": {
+   "tr": "di tengah Al-A‘raf. Dan setiap kata yang diperselisihkan, jamak atau tunggal, dikenal dengan ta terbuka.",
+   "ex": "Tempatnya di Al-A‘raf adalah <x-q v=\"7:137\" w=\"13\"/>. Bagian kedua bait ini memberi kaidah umum. Kalau sebagian imam qira’at membaca sebuah kata dalam bentuk tunggal dan sebagian lagi dalam bentuk jamak, kata itu ditulis dengan <x-a>ت</x-a> terbuka, seperti pada <x-q v=\"6:115\" w=\"2\"/>, <x-q v=\"12:10\" w=\"9\"/>, dan <x-q v=\"77:33\" w=\"2\"/>."
+  },
+  "101": {
+   "tr": "Mulailah hamzah washal pada kata kerja dengan dhammah, kalau huruf ketiga kata kerja itu berdhammah.",
+   "ex": "Hamzah washal (<x-a>ٱ</x-a>) hanya dibaca ketika Anda memulai dari kata itu. Dhammah adalah <i>u</i> pendek. Pada <x-q v=\"2:58\" w=\"3\"/> huruf ketiganya berdhammah, jadi mulailah dengan <i>u</i>. Pelajarannya menyebutkan lima kata kerja yang tetap dimulai dengan <i>i</i>."
+  },
+  "102": {
+   "tr": "Berilah kasrah kalau huruf ketiga itu berkasrah atau berfathah. Pada kata benda, selain lam pada “al-”, hamzahnya juga berkasrah, dan pada",
+   "ex": "Kalau huruf ketiganya <i>i</i> atau <i>a</i>, mulailah dengan <i>i</i>, seperti pada <x-q v=\"2:60\" w=\"6\"/> dan <x-q v=\"20:24\" w=\"1\"/>. Kata sandang “al-” dimulai dengan <i>a</i>, seperti pada <x-q v=\"1:2\" w=\"1\"/>. Al-Qari memahami kata terakhir bait ini sebagai “sempurna”, bukan “dan pada”."
+  },
+  "103": {
+   "tr": "anak laki-laki, bersama anak perempuan, laki-laki, dan dua, dan perempuan, dan nama, bersama dua untuk perempuan.",
+   "ex": "Ketujuh kata benda ini juga dimulai dengan <i>i</i>. Dalam Al-Qur’an bentuknya seperti ini: <x-q v=\"2:87\" w=\"11\"/>, <x-q v=\"66:12\" w=\"2\"/>, <x-q v=\"4:176\" w=\"8\"/>, <x-q v=\"9:40\" w=\"11\"/>, <x-q v=\"4:12\" w=\"56\"/>, <x-q v=\"5:4\" w=\"23\"/>, dan <x-q v=\"4:11\" w=\"13\"/>."
+  },
+  "104": {
+   "tr": "Hindarilah berhenti dengan harakat penuh. Tetapi kalau engkau memakai raum, maka sebagian harakatnya saja,",
+   "ex": "Anda berhenti pada huruf yang mati. Raum adalah cara tambahan: Anda membunyikan sebagian kecil harakatnya, begitu lirih sehingga hanya orang di dekat Anda yang mendengarnya."
+  },
+  "105": {
+   "tr": "kecuali pada fathah atau nashab. Dan lakukanlah isymam, isyarat dhammah, pada rafa‘ dan dhammah.",
+   "ex": "Raum untuk <i>u</i> dan <i>i</i>, bukan untuk <i>a</i>. Isymam hanya untuk <i>u</i>: berhentilah dengan huruf mati, lalu moncongkan bibir tanpa suara. Isymam terlihat, tidak terdengar. Nashab dan rafa‘ adalah nama untuk <i>a</i> dan <i>u</i> yang berasal dari tata bahasa."
+  },
+  "106": {
+   "tr": "Telah selesai syairku, Al-Muqaddimah. Inilah hadiah dariku untuk pembaca Al-Qur’an.",
+   "ex": "Penyair menyebut seluruh syair ini hadiah untuk Anda, yang membaca Al-Qur’an."
+  },
+  "107": {
+   "tr": "Bait-baitnya berjumlah qaf dan zai. Siapa yang membaguskan tajwid akan mendapat petunjuk.",
+   "ex": "Bait ini bukan karya Ibnul Jazari. Ulama sesudahnya menambahkannya untuk menghitung jumlah bait. Dalam sistem hitungan kuno, huruf mewakili angka: <x-a>ق</x-a> adalah 100 dan <x-a>ز</x-a> adalah 7, jadi syair ini 107 bait. Dua bait tambahan tidak termasuk dalam jumlah itu."
+  },
+  "108": {
+   "tr": "Dan segala puji bagi Allah adalah penutupnya, kemudian shalawat dan salam",
+   "ex": "Penyair menutup syairnya dengan pujian dan doa, sama seperti ketika ia membukanya."
+  },
+  "109": {
+   "tr": "untuk Nabi pilihan, keluarganya, para sahabatnya, dan orang-orang yang mengikuti jalannya.",
+   "ex": "Bait ini juga ditambahkan oleh ulama sesudahnya, untuk melengkapi doa di bait sebelumnya. Karena itulah kata-katanya tidak sama dalam semua cetakan, dan sebagian cetakan tidak memuatnya."
+  }
+ }
+}

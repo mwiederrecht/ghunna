@@ -60,6 +60,10 @@ Opened for the second check (22 December 2026), beside K1, K2, K3, U, R1, R2, T1
 | riwayat Hafs dari 'Ashim, jalur Asy-Syathibiyyah | Hafs 'an 'Ashim | K1 p. 2 "riwayat Hafs dari 'Asim melalui jalur (tariq) Syatibiyyah" |
 | Mushaf Standar Indonesia | MSI, mushaf Kemenag | K2 |
 | talaqqi, musyafahah | | K1 p. 2 |
+| mad far'i (cabang) | mad ashli and mad far'i | U p. 32 "Mad far'i (cabang) adalah mad yang telah berkembang" |
+| waqaf tam, kafi, hasan, qabih | waqf | U pp. 52-54 "Waqf Tam ... berhenti sempurna"; "Waqf Kafi ... memadai"; "Waqf Hasan ... elok dan baik"; "Waqf Qabih ... tidak elok" |
+| idzlaq, ishmat | | T3 "Idzlaq berarti mudah dikeluarkan (diucapkan) dari mulut"; "Ishmat berarti kebalikannya" |
+| idgham shaghir | mutaqaribain shaghir | [iNews](https://www.inews.id/lifestyle/muslim/huruf-idgham-mutaqaribain-shaghir-serta-ciri-cirinya/all) "di mana huruf yang pertama sukun dan yang kedua berharakat" (read 23 December 2026) |
 
 ## Counting
 

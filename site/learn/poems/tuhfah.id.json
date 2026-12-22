@@ -1,0 +1,260 @@
+{
+ "sections": {
+  "1": "Pembukaan",
+  "6": "Hukum nun mati dan tanwin",
+  "17": "Nun dan mim bertasydid",
+  "18": "Hukum mim mati",
+  "24": "Lam pada “al-” dan lam pada kata kerja",
+  "30": "Dua huruf yang sama, berdekatan, atau semakhraj",
+  "35": "Pembagian mad",
+  "42": "Hukum-hukum mad",
+  "48": "Pembagian mad lazim",
+  "58": "Penutup"
+ },
+ "lines": {
+  "1": {
+   "tr": "Berkatalah orang yang selalu mengharap rahmat Tuhan Yang Maha Pengampun, yaitu Sulaiman Al-Jamzuri:",
+   "ex": "Penyair memperkenalkan dirinya. Keluarganya berasal dari Jamzur di Mesir. Ia menyelesaikan syair ini pada tahun 1198 H, sekitar 1784 M."
+  },
+  "2": {
+   "tr": "Segala puji bagi Allah. Aku memohon shalawat-Nya untuk Muhammad, keluarganya, dan siapa saja yang mengikutinya.",
+   "ex": "Seperti banyak kitab ulama, syair ini dibuka dengan pujian kepada Allah dan shalawat untuk Nabi ﷺ."
+  },
+  "3": {
+   "tr": "Selanjutnya, syair ini untuk murid yang ingin belajar. Isinya tentang nun, tanwin, dan mad.",
+   "ex": "Tanwin adalah bunyi <i>n</i> tambahan di akhir kata, yang ditulis dengan tanda harakat ganda. Mad adalah bacaan panjang yang Anda tahan. Syair ini juga mengajarkan hukum mim dan lam."
+  },
+  "4": {
+   "tr": "Aku menamainya Tuhfatul Athfal, hadiah untuk anak-anak. Isinya kuambil dari guru kami Al-Mihi, orang yang luhur budinya.",
+   "ex": "Dalam syarahnya sendiri, penyair menjelaskan bahwa “anak-anak” berarti orang yang masih baru dalam ilmu ini. Jadi hadiah ini juga untuk orang dewasa. Gurunya bernama Nuruddin Ali Al-Mihi."
+  },
+  "5": {
+   "tr": "Aku berharap syair ini bermanfaat bagi para murid. Aku juga mengharap ganjaran, penerimaan, dan pahala.",
+   "ex": "Ia mengharap dua hal: Anda mendapat ilmu dari syair ini, dan Allah menerima amalnya."
+  },
+  "6": {
+   "tr": "Nun mati dan tanwin mempunyai empat hukum. Maka ambillah penjelasanku.",
+   "ex": "Bunyi keduanya sama, jadi hukumnya juga sama. Lihat huruf yang datang berikutnya. Huruf itulah yang menunjukkan mana dari empat hukum yang berlaku."
+  },
+  "7": {
+   "tr": "Yang pertama izhar, sebelum enam huruf tenggorokan. Huruf-huruf itu sudah diurutkan, maka kenalilah.",
+   "ex": "Izhar berarti Anda membaca nun dengan jelas dan tidak menahan dengungnya. Keenam hurufnya disebut dalam bait berikutnya."
+  },
+  "8": {
+   "tr": "Hamzah dan <x-a>هـ</x-a>, lalu <x-a>ع</x-a> dan <x-a>ح</x-a> yang tidak bertitik, kemudian <x-a>غ</x-a> dan <x-a>خ</x-a>.",
+   "ex": "Urutannya naik dari bawah tenggorokan. <x-a>ء هـ</x-a> keluar dari bagian paling dalam, <x-a>ع ح</x-a> dari bagian tengah, dan <x-a>غ خ</x-a> dari bagian atas. Contohnya <x-q v=\"2:62\" w=\"8-9\"/>."
+  },
+  "9": {
+   "tr": "Yang kedua idgham, pada enam huruf. Para ahli bacaan mengumpulkannya dalam kata <x-a>يَرْمُلُونَ</x-a>.",
+   "ex": "Idgham berarti bunyi nun masuk ke huruf berikutnya, lalu huruf itu Anda baca bertasydid. Keenam hurufnya adalah <x-a>ي ر م ل و ن</x-a>."
+  },
+  "10": {
+   "tr": "Tetapi idgham ini ada dua macam. Pada macam yang satu, nun dilebur dengan ghunnah, dan hurufnya dikenal dari kata <x-a>يَنْمُو</x-a>.",
+   "ex": "Ghunnah adalah dengung yang keluar dari hidung. Pada <x-a>ي ن م و</x-a>, leburkan nun dan dengungkan sekitar dua harakat, seperti pada <x-q v=\"2:8\" w=\"3-4\"/>."
+  },
+  "11": {
+   "tr": "Kecuali kalau keduanya berada dalam satu kata. Maka jangan dilebur, seperti <x-a>دُنْيَا</x-a>, lalu <x-a>صِنْوَان</x-a>.",
+   "ex": "Idgham nun hanya terjadi di antara dua kata. Kalau nun dan <x-a>و</x-a> atau <x-a>ي</x-a> berada dalam satu kata, baca nunnya dengan jelas. Dalam Al-Qur’an ada empat kata seperti ini: <x-q v=\"79:38\" w=\"3\"/>, <x-q v=\"13:4\" w=\"10\"/>, <x-q v=\"6:99\" w=\"23\"/>, dan <x-q v=\"61:4\" w=\"10\"/>."
+  },
+  "12": {
+   "tr": "Macam yang kedua adalah idgham tanpa ghunnah, pada lam dan ra. Dan berilah ra itu sifat takrirnya.",
+   "ex": "Sebelum <x-a>ل</x-a> atau <x-a>ر</x-a>, bunyi nun hilang dan tidak ada dengung, seperti pada <x-q v=\"2:5\" w=\"4-5\"/>. Ra adalah huruf yang bisa bergetar. Penyair menjelaskan bahwa getaran ini harus disembunyikan ketika ra bertasydid. Jadi cukup satu sentuhan lidah."
+  },
+  "13": {
+   "tr": "Yang ketiga iqlab, sebelum ba: nun berubah menjadi mim, dengan ghunnah dan disamarkan.",
+   "ex": "Iqlab berarti membalik. Yang Anda lihat nun, tetapi yang Anda ucapkan mim yang lembut, dengan dengung sekitar dua harakat, seperti pada <x-q v=\"2:27\" w=\"5-6\"/>."
+  },
+  "14": {
+   "tr": "Yang keempat ikhfa, sebelum huruf-huruf yang tersisa. Hukumnya wajib bagi orang yang utama.",
+   "ex": "Ikhfa berarti menyamarkan. Lidah tidak menyentuh tempat nun, dan yang tersisa hanya dengungnya. Dalam bahasa Arab, bait ini bermain dengan satu kata, <x-a>الفاضل</x-a>: yang pertama berarti “yang tersisa”, yang kedua berarti “orang yang utama”."
+  },
+  "15": {
+   "tr": "Jumlahnya lima belas. Rumusnya sudah kumasukkan ke dalam kata-kata bait berikut.",
+   "ex": "Ambil huruf pertama dari setiap kata dalam bait berikutnya. Itulah lima belas huruf ikhfa."
+  },
+  "16": {
+   "tr": "Gambarkanlah orang yang terpuji. Betapa dermawannya orang yang sudah tinggi derajatnya! Tetaplah baik, tambahlah takwa, dan jangan tinggikan orang zalim.",
+   "ex": "Huruf-huruf pertamanya adalah <x-a>ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ</x-a>. Sebelum setiap huruf itu, samarkan nun dan dengungkan sekitar dua harakat, seperti pada <x-q v=\"2:9\" w=\"8\"/>."
+  },
+  "17": {
+   "tr": "Dengungkan mim dan nun yang bertasydid. Sebutlah masing-masing huruf ghunnah, yang jelas terdengar.",
+   "ex": "Tasydid adalah tanda <x-a>ـّ</x-a>, artinya hurufnya dobel. Tahan dengungnya sekitar dua harakat setiap kali, seperti pada <x-q v=\"103:2\" w=\"1\"/> dan <x-q v=\"78:1\" w=\"1\"/>."
+  },
+  "18": {
+   "tr": "Mim mati bisa datang sebelum huruf-huruf hijaiyah, tetapi tidak sebelum alif yang lembut. Orang yang berakal tahu itu.",
+   "ex": "Alif yang lembut adalah <i>aa</i> panjang. Huruf sebelumnya selalu berharakat <i>a</i>, jadi mim mati tidak mungkin ada di sana."
+  },
+  "19": {
+   "tr": "Hukumnya tiga bagi orang yang menguasainya: ikhfa, idgham, dan izhar. Hanya itu.",
+   "ex": "Namanya sama dengan yang sudah Anda temui pada nun: disamarkan, dilebur, atau dibaca jelas. Sekali lagi, huruf berikutnya yang menentukan."
+  },
+  "20": {
+   "tr": "Yang pertama ikhfa, sebelum ba. Namailah syafawi, seperti para ahli bacaan menyebutnya.",
+   "ex": "Syafawi berarti “dari bibir”, karena <x-a>ب</x-a> dan <x-a>م</x-a> sama-sama keluar dari bibir. Rapatkan bibir dengan ringan dan dengungkan sekitar dua harakat, seperti pada <x-q v=\"105:4\" w=\"1-2\"/>. Penyair mengatakan bahwa ikhfa adalah cara yang dipilih. Ia juga menyebut pendapat yang membacanya jelas dan pendapat yang meleburkannya, dan menilai keduanya asing."
+  },
+  "21": {
+   "tr": "Yang kedua idgham, ke mim yang lain. Namailah idgham shaghir (kecil), wahai anak muda.",
+   "ex": "Kalau mim mati bertemu mim kedua, bacalah satu mim bertasydid dengan dengung, seperti pada <x-q v=\"2:10\" w=\"2-3\"/>. Arti “kecil” dijelaskan pada bait 33."
+  },
+  "22": {
+   "tr": "Yang ketiga izhar, sebelum huruf-huruf yang lain. Namailah syafawi.",
+   "ex": "Sebelum 26 huruf lainnya, rapatkan bibir dan baca mim dengan jelas. Dengungnya jangan ditahan lama."
+  },
+  "23": {
+   "tr": "Sebelum <x-a>و</x-a> dan <x-a>ف</x-a>, jagalah supaya mim tidak tersamar, karena mim semakhraj dengan yang satu dan berdekatan dengan yang lain. Ketahuilah itu.",
+   "ex": "Mim dan <x-a>و</x-a> sama-sama keluar dari bibir, dan <x-a>ف</x-a> keluar dari tempat yang dekat. Karena itu mim mudah tertelan. Baca dengan jelas pada <x-q v=\"1:7\" w=\"7-8\"/> dan <x-q v=\"2:39\" w=\"8-9\"/>."
+  },
+  "24": {
+   "tr": "Lam pada “al-” mempunyai dua keadaan sebelum huruf-huruf. Yang pertama izhar, maka ketahuilah.",
+   "ex": "“Al-” adalah kata sandang bahasa Arab di awal kata benda. Kadang bunyi <x-a>ل</x-a> terdengar, kadang tidak. Di sini izhar berarti bunyi lam itu terdengar."
+  },
+  "25": {
+   "tr": "Yaitu sebelum empat belas huruf. Pelajarilah dari kalimat ini: “Carilah hajimu, dan takutlah akan haji yang hampa.”",
+   "ex": "Huruf-huruf dalam rumus <x-a>إبغ حجك وخف عقيمه</x-a> adalah <x-a>ا ب غ ح ج ك و خ ف ع ق ي م هـ</x-a>. Baca lam dengan jelas sebelum huruf-huruf itu, seperti pada <x-q v=\"1:2\" w=\"1\"/>. Kata penyair, haji yang “hampa” adalah haji yang dirusak oleh ucapan kotor, dosa, dan pertengkaran."
+  },
+  "26": {
+   "tr": "Yang kedua idgham, pada empat belas huruf juga. Maka hafalkanlah rumusnya.",
+   "ex": "Sekarang lam melebur ke huruf berikutnya. Bunyi lam tidak terdengar. Yang terdengar adalah huruf berikutnya yang bertasydid. Rumusnya ada di bait berikutnya."
+  },
+  "27": {
+   "tr": "Jadilah orang baik, lalu sambunglah kekerabatan, niscaya engkau beruntung. Bertamulah kepada orang yang murah hati. Tinggalkan prasangka buruk, dan kunjungilah orang mulia karena kebaikannya.",
+   "ex": "Ambil huruf pertama dari setiap kata: <x-a>ط ث ص ر ت ض ذ ن د س ظ ز ش ل</x-a>. Sebelum huruf-huruf ini, lam tidak dibaca, seperti pada <x-q v=\"1:3\" w=\"1\"/>."
+  },
+  "28": {
+   "tr": "Lam yang pertama, namailah qamariyah (lam bulan). Lam yang lain, namailah syamsiyah (lam matahari).",
+   "ex": "Namanya diambil dari dua kata. Pada <x-a>الْقَمَر</x-a>, yang berarti bulan, lamnya terdengar. Pada <x-a>الشَّمْس</x-a>, yang berarti matahari, lamnya tidak terdengar."
+  },
+  "29": {
+   "tr": "Bacalah lam pada kata kerja dengan jelas di mana pun, seperti pada <x-a>قُلْ نَعَمْ</x-a>, <x-a>قُلْنَا</x-a>, dan <x-a>الْتَقَى</x-a>.",
+   "ex": "Lam pada kata kerja tetap jelas, seperti pada <x-q v=\"37:18\" w=\"1-2\"/>, <x-q v=\"2:34\" w=\"2\"/>, dan <x-q v=\"3:155\" w=\"6\"/>. Dalam syarahnya, penyair menambahkan bahwa lam ini dilebur kalau bertemu <x-a>ل</x-a> lain atau <x-a>ر</x-a>, seperti pada <x-q v=\"20:114\" w=\"14-15\"/>."
+  },
+  "30": {
+   "tr": "Kalau dua huruf sama dalam sifat dan makhrajnya, nama mitslain paling tepat untuk keduanya.",
+   "ex": "Makhraj adalah tempat keluarnya huruf. Sifat adalah cara bunyinya, misalnya tebal atau tipis. Mitslain berarti dua yang sama, misalnya <x-a>ب</x-a> bertemu <x-a>ب</x-a>."
+  },
+  "31": {
+   "tr": "Dan kalau makhraj keduanya berdekatan sedangkan sifatnya berbeda, keduanya dinamai",
+   "ex": "Kalimatnya selesai di bait berikutnya. Contoh dua huruf yang berdekatan adalah <x-a>ق</x-a> dan <x-a>ك</x-a>."
+  },
+  "32": {
+   "tr": "mutaqaribain. Atau kalau keduanya sama makhrajnya tetapi tidak sama sifatnya, keduanya dikenal",
+   "ex": "Mutaqaribain berarti dua yang berdekatan. Paruh kedua bait ini memulai kelompok lain: huruf-huruf dari satu makhraj yang bunyinya berbeda, misalnya <x-a>ت</x-a> dan <x-a>ط</x-a>. Namanya ada di bait berikutnya."
+  },
+  "33": {
+   "tr": "sebagai mutajanisain. Kemudian, dalam setiap kelompok, kalau huruf pertamanya mati, namailah shaghir (kecil).",
+   "ex": "Mutajanisain berarti dua yang sejenis. Kalau hanya huruf kedua yang berharakat, meleburkannya ringan, jadi disebut idgham shaghir (kecil). Pelajarannya menunjukkan pasangan mana yang dilebur dalam riwayat Hafs."
+  },
+  "34": {
+   "tr": "Atau kalau kedua hurufnya berharakat, dalam kelompok mana pun, katakanlah: semuanya kabir (besar). Pahamilah lewat contoh.",
+   "ex": "Disebut besar karena kerjanya lebih banyak. Huruf pertama harus kehilangan harakatnya dulu, baru bisa dilebur. Dalam pelajaran kami tentang riwayat Hafs, yang dilebur adalah yang shaghir."
+  },
+  "35": {
+   "tr": "Mad itu ada yang asli dan ada yang far‘i (cabang). Namailah yang pertama thabi‘i. Mad thabi‘i adalah",
+   "ex": "Mad berarti memanjangkan bacaan. Mad thabi‘i (alami) adalah bacaan panjang yang biasa, dua harakat. Bait berikutnya menjelaskan mengapa disebut alami."
+  },
+  "36": {
+   "tr": "mad yang tidak bergantung pada suatu sebab, dan tanpa mad itu hurufnya sendiri tidak akan ada.",
+   "ex": "Kalau bacaan panjang dipotong, bacaan itu tidak panjang lagi, dan katanya bisa berubah. Karena itu mad thabi‘i selalu mendapat dua harakatnya."
+  },
+  "37": {
+   "tr": "Huruf apa pun yang datang setelah mad, selain hamzah dan sukun, menjadikan mad itu thabi‘i.",
+   "ex": "Lihat apa yang datang setelah huruf mad. Kalau bukan hamzah (<x-a>ء</x-a>), dan bukan huruf bersukun (mati), tahan dua harakat lalu teruskan."
+  },
+  "38": {
+   "tr": "Yang lain adalah mad far‘i. Mad ini selalu bergantung pada suatu sebab, seperti hamzah atau sukun.",
+   "ex": "Dua sebab ini membuat bacaan panjang lebih dari dua harakat. Bait-bait berikutnya menjelaskan kapan dan bagaimana."
+  },
+  "39": {
+   "tr": "Hurufnya tiga, maka ingatlah, dari kata <x-a>وَاي</x-a>. Ketiganya ada dalam <x-a>نُوحِيهَا</x-a>.",
+   "ex": "Huruf mad berbunyi <i>uu</i>, <i>aa</i>, dan <i>ii</i>: <x-a>و ا ي</x-a>. Ketiganya bisa Anda dengar dalam satu kata Al-Qur’an, <x-q v=\"11:49\" w=\"5\"/>."
+  },
+  "40": {
+   "tr": "Syaratnya, sebelum ya ada kasrah dan sebelum wau ada dhammah. Sebelum alif selalu ada fathah.",
+   "ex": "Inilah tiga vokal pendek: kasrah berbunyi <i>i</i>, dhammah <i>u</i>, dan fathah <i>a</i>. Ya atau wau menjadi huruf mad hanya kalau tidak berharakat dan didahului vokal pendek yang sesuai."
+  },
+  "41": {
+   "tr": "Dua di antaranya juga huruf lin: ya dan wau yang mati, kalau sebelumnya jelas ada fathah.",
+   "ex": "Lin berarti lembut, seperti pada <x-q v=\"2:38\" w=\"13\"/> dan <x-q v=\"3:96\" w=\"3\"/>. Selama Anda terus membaca, huruf lin tidak dipanjangkan. Ketika Anda berhenti pada kata seperti itu, huruf lin boleh ditahan dua, empat, atau enam harakat."
+  },
+  "42": {
+   "tr": "Mad mempunyai tiga hukum yang tetap: wajib, jaiz, dan lazim.",
+   "ex": "Wajib berarti harus, jaiz berarti boleh, dan lazim berarti pasti. Ketiganya menunjukkan sejauh mana para imam qira’at sepakat memanjangkan mad itu. Bait-bait berikutnya menjelaskannya satu per satu."
+  },
+  "43": {
+   "tr": "Mad itu wajib kalau hamzah datang setelah huruf mad dalam satu kata. Ini disebut muttasil (bersambung).",
+   "ex": "Contohnya <x-q v=\"2:19\" w=\"4\"/>. Semua imam qira’at membacanya lebih panjang daripada mad thabi‘i. Pelajaran kami untuk riwayat Hafs mengajarkan empat atau lima harakat. Dalam syarahnya sendiri, penyair menyebut lima harakat untuk ‘Ashim, guru Hafs."
+  },
+  "44": {
+   "tr": "Dan jaiz, boleh panjang boleh pendek, kalau masing-masing berada di kata yang terpisah. Inilah munfasil (terpisah).",
+   "ex": "Huruf mad berada di akhir satu kata dan hamzah di awal kata berikutnya, seperti pada <x-q v=\"108:1\" w=\"1-2\"/>. Para imam qira’at berbeda di sini, karena itu disebut jaiz, artinya boleh. Pelajaran kami untuk riwayat Hafs mengajarkan empat atau lima harakat."
+  },
+  "45": {
+   "tr": "Begitu juga kalau sukunnya muncul hanya karena berhenti, seperti <x-a>تَعْلَمُونَ</x-a> dan <x-a>نَسْتَعِينُ</x-a>.",
+   "ex": "Inilah mad ‘aridh lissukun. Anda menemuinya di akhir hampir setiap ayat, seperti pada <x-q v=\"1:5\" w=\"4\" stop/>. Tahan dua, empat, atau enam harakat."
+  },
+  "46": {
+   "tr": "Atau kalau hamzah datang sebelum huruf mad. Itulah badal, seperti <x-a>آمَنُوا</x-a> dan <x-a>إِيمَانًا</x-a>.",
+   "ex": "Contohnya dalam Al-Qur’an adalah <x-q v=\"2:9\" w=\"4\"/> dan <x-q v=\"8:2\" w=\"14\"/>. Penyair memasukkannya ke dalam mad jaiz karena dalam riwayat Warsy sebagian ahli membacanya lebih panjang. Dalam riwayat Hafs, mad ini hanya dua harakat."
+  },
+  "47": {
+   "tr": "Mad itu lazim kalau sukunnya asli, baik disambung maupun berhenti, setelah huruf mad yang dipanjangkan.",
+   "ex": "Di sini huruf setelah huruf mad tidak pernah berharakat, jadi bacaan panjangnya selalu ada. Semua imam qira’at membacanya enam harakat."
+  },
+  "48": {
+   "tr": "Mad lazim menurut para ahlinya ada empat macam. Ada yang pada kata, disebut kilmi, dan ada yang pada huruf, disebut harfi.",
+   "ex": "Kilmi terjadi di dalam kata biasa. Harfi terjadi pada huruf-huruf pembuka beberapa surat, yang dibaca dengan nama hurufnya."
+  },
+  "49": {
+   "tr": "Masing-masing ada yang mukhaffaf (ringan) dan ada yang mutsaqqal (berat). Jadi semuanya empat, dan akan dirinci.",
+   "ex": "Mutsaqqal berarti huruf setelah huruf mad dilebur dan bertasydid. Mukhaffaf berarti tidak dilebur. Ini tidak ada hubungannya dengan huruf tebal dan tipis seperti <x-a>ص</x-a> dan <x-a>س</x-a>."
+  },
+  "50": {
+   "tr": "Kalau sukun bertemu huruf mad dalam satu kata, itulah lazim kilmi.",
+   "ex": "Contohnya <x-q v=\"80:33\" w=\"3\"/>, yang huruf setelah madnya bertasydid, dan <x-q v=\"10:51\" w=\"7\"/>, yang hurufnya hanya bersukun."
+  },
+  "51": {
+   "tr": "Atau kalau terdapat pada huruf yang namanya tiga huruf, dengan mad di tengahnya, itulah lazim harfi.",
+   "ex": "Di awal <x-q v=\"50:1\" w=\"1\"/>, Anda mengucapkan nama hurufnya, <x-a>قَافْ</x-a>. Nama itu terdiri dari tiga huruf. Bunyi <i>aa</i> panjang ada di tengah, dan huruf terakhirnya bersukun."
+  },
+  "52": {
+   "tr": "Keduanya mutsaqqal kalau ada idgham. Masing-masing mukhaffaf kalau tidak ada idgham.",
+   "ex": "Dari sini muncul empat macamnya. Pada kata: <x-q v=\"80:33\" w=\"3\"/> mutsaqqal, dan <x-q v=\"10:51\" w=\"7\"/> mukhaffaf. Pada huruf: lam pada <x-q v=\"2:1\" w=\"1\"/> mutsaqqal, karena mim terakhirnya dilebur ke mim berikutnya, sedangkan <x-q v=\"38:1\" w=\"1\"/> mukhaffaf."
+  },
+  "53": {
+   "tr": "Mad lazim harfi terdapat di awal surat, dan hanya pada delapan huruf.",
+   "ex": "Anda tidak akan pernah menemuinya di tengah surat. Kedelapan hurufnya ada di bait berikutnya."
+  },
+  "54": {
+   "tr": "Huruf-huruf itu terkumpul dalam kata-kata <x-a>كَمْ عَسَلْ نَقَصْ</x-a>. Huruf ‘ain punya dua cara, dan yang panjang lebih dikenal.",
+   "ex": "Rumusnya berarti “betapa banyak madu yang berkurang!” Hurufnya adalah <x-a>ك م ع س ل ن ق ص</x-a>, masing-masing enam harakat. ‘Ain termasuk huruf pembuka surat Maryam <x-q v=\"19:1\" w=\"1\"/> dan Asy-Syura <x-q v=\"42:2\" w=\"1\"/>. Di sana Anda boleh membacanya enam atau empat harakat, dan enam lebih diutamakan."
+  },
+  "55": {
+   "tr": "Selain huruf yang namanya tiga huruf, madnya mad thabi‘i. Alif tidak termasuk.",
+   "ex": "Beberapa huruf punya nama pendek yang berakhir dengan bacaan panjang, seperti <x-a>طا</x-a> dan <x-a>ها</x-a>. Tahan dua harakat. Nama huruf alif tidak mengandung huruf mad, jadi tidak ada yang dipanjangkan."
+  },
+  "56": {
+   "tr": "Yang itu pun terdapat di pembuka surat, hanya pada huruf-huruf dalam kata-kata <x-a>حَيٍّ طَاهِرٍ</x-a>.",
+   "ex": "Rumusnya berarti “yang hidup, yang suci”. Hurufnya adalah <x-a>ح ي ط هـ ر</x-a>, masing-masing dua harakat. Alif dalam rumus itu tidak dihitung, seperti dijelaskan dalam bait sebelumnya. Contohnya <x-q v=\"20:1\" w=\"1\"/>."
+  },
+  "57": {
+   "tr": "Keempat belas huruf pembuka surat terkumpul dalam kalimat yang terkenal: “Sambunglah, menjelang fajar, orang yang memutuskan hubungan denganmu.”",
+   "ex": "Rumusnya <x-a>صله سحيرا من قطعك</x-a>. Setiap huruf pembuka surat ada di dalamnya satu kali: <x-a>ص ل هـ س ح ي ر ا م ن ق ط ع ك</x-a>. Ini juga nasihat yang baik: jadilah orang pertama yang mengajak berdamai."
+  },
+  "58": {
+   "tr": "Selesailah syair ini dengan memuji Allah atas selesainya, pujian yang tiada akhirnya.",
+   "ex": "Penyair menutup seperti ia membuka, yaitu dengan memuji Allah."
+  },
+  "59": {
+   "tr": "Bait-baitnya adalah “wewangian yang tampak” bagi orang yang berakal. Tahunnya adalah “kabar gembira bagi siapa yang menguasainya”.",
+   "ex": "Dalam sistem hitungan kuno, setiap huruf Arab juga mewakili sebuah angka. Jumlahkan huruf-huruf <x-a>نَدٌّ بَدَا</x-a> dan hasilnya 61, yaitu jumlah baitnya. Jumlahkan <x-a>بُشْرَى لِمَنْ يُتْقِنُهَا</x-a> dan hasilnya 1198, yaitu tahun Hijriah ketika syair ini selesai."
+  },
+  "60": {
+   "tr": "Kemudian shalawat dan salam semoga selalu tercurah kepada penutup para nabi, Ahmad,",
+   "ex": "Ahmad adalah salah satu nama Nabi Muhammad ﷺ. Nama ini ada dalam surat Ash-Shaff, <x-q v=\"61:6\" w=\"23-24\"/>. “Penutup” berarti beliau nabi yang terakhir."
+  },
+  "61": {
+   "tr": "dan kepada keluarga, para sahabat, setiap pengikut, setiap pembaca, dan setiap pendengar.",
+   "ex": "Doa penutupnya luas sekali. Baik Anda membaca maupun mendengarkan, Anda boleh berharap termasuk di dalamnya."
+  }
+ }
+}

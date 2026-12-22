@@ -17,6 +17,9 @@
   "about": "Tentang"
  },
  "pages": {
+  "poems": "Syair-syair tajwid",
+  "tuhfah": "Tuhfatul Athfal, bait demi bait",
+  "jazariyyah": "Al-Jazariyyah, bait demi bait",
   "404": "Halaman tidak ditemukan",
   "home": "Apa itu ghunnah",
   "how-long": "Berapa lama ghunnah ditahan",
@@ -59,6 +62,9 @@
   "privacy": "Privasi"
  },
  "slugs": {
+  "poems": "syair-tajwid",
+  "tuhfah": "terjemahan-tuhfatul-athfal",
+  "jazariyyah": "terjemahan-matan-jazariyah",
   "404": "404",
   "home": "",
   "how-long": "berapa-harakat-ghunnah",
@@ -146,8 +152,15 @@
  "reciters": {},
  "name": "Bahasa Indonesia",
  "checked": true,
+ "poemsChecked": false,
  "count": { "other": "{n} harakat" },
  "ui": {
+  "poemFrom": "Bait syair yang memuat hukum ini",
+  "poemLesson": "Pelajaran:",
+  "poemSep": ", ",
+  "poemAlso": "Sebagian edisi memuat",
+  "poemFor": "sebagai ganti",
+  "poemSend": "Kirim bait ini",
   "play": "Putar",
   "slow": "Lebih pelan",
   "loop": "Ulangi",
