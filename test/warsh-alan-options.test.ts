@@ -38,6 +38,12 @@ it.skipIf(!corpus)("does not expose a longer second vowel with a short first vow
     } }).annotations.find(a => a.rule === "madd-badal" && a.citation.lines.includes(193))!);
     expect(second[0]!.wajh?.options).toEqual(["qasr-only: 2 ḥarakāt"]);
     expect(second[1]).toEqual(second[0]);
+    if (ayah === 91) {
+      const at = (maddBadal: 4 | 6) => annotateVerse(10, ayah, { corpus: corpus!, riwayah: {
+        ...WARSH_AZRAQ, stricterTahrirat: false, alanIbdalLength: 2, maddBadal,
+      } }).annotations;
+      expect(at(4)).toEqual(at(6));
+    }
     for (const changed of [{ alanIbdalLength: 6 as const }, { interrogativeWasl: "tashil" as const }]) {
       const alternative = annotateVerse(10, ayah, { corpus: corpus!, riwayah: {
         ...WARSH_AZRAQ, stricterTahrirat: false, maddBadal: 6, ...changed,

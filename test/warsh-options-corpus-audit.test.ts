@@ -17,7 +17,9 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 // naql for kitābiyah is its sourced projection to 69:19 (al-Wāfī on 234).
 const cases: { key: string; value: string | number; mode: "continue" | "stop"; verses: number; ranges: number; rules: Record<string, number>; errors: number; refs?: string[] }[] = [
   {"key": "maddBadal","value": 2,"mode": "continue","verses": 1437,"ranges": 1777,"rules": {"madd-badal": 1775,"hamzatayn-kalimatayn": 2},"errors": 0},
-  {"key": "maddBadal","value": 4,"mode": "continue","verses": 1437,"ranges": 1782,"rules": {"madd-badal": 1775,"madd-lin-mahmuz": 5,"hamzatayn-kalimatayn": 2},"errors": 0},
+  // The short first āl-āna vowel fixes its second vowel at two in both
+  // settings (Ghayth pp. 293–294); only 10:51 retains another changed badal.
+  {"key": "maddBadal","value": 4,"mode": "continue","verses": 1436,"ranges": 1780,"rules": {"madd-badal": 1773,"madd-lin-mahmuz": 5,"hamzatayn-kalimatayn": 2},"errors": 0},
   {"key": "maddLinMahmuz","value": 6,"mode": "continue","verses": 277,"ranges": 297,"rules": {"madd-lin-mahmuz": 297},"errors": 0},
   {"key": "dhawatAlYa","value": "fath","mode": "continue","verses": 950,"ranges": 1112,"rules": {"dhawat-al-ya": 1105,"taqlil": 1,"ra-tarqiq": 1,"fath-ra": 1,"ra-tafkhim": 1,"lam-tarqiq": 5,"lam-taghliz": 5},"errors": 0},
   {"key": "noonQalam","value": "izhar","mode": "continue","verses": 1,"ranges": 2,"rules": {"madd-lazim-harfi-muthaqqal": 1,"idgham-bighunnah": 1,"madd-lazim-harfi-mukhaffaf": 1,"izhar-mutlaq": 1},"errors": 0,"refs": ["68:1"]},
