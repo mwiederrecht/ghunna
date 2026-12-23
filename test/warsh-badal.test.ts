@@ -80,18 +80,26 @@ describe("Warsh fixed-hamzah badal subset", () => {
       const a = badal(text).find((ann) => ann.citation.lines.includes(174))!;
       expect(a.counts).toBe(2);
       expect(a.confidence).toBe("certain");
+      expect(a.derivation).toContain("2, 4 or 6");
+      expect(a.derivation).toContain("Al-Wāfī");
     }
     expect(badal("يُوَافِقُ").some((a) => a.citation.lines.includes(174))).toBe(false); // different root
   });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
-    "finds the yuʾākhidh exception in three corpus verses", () => {
+    "finds the yuʾākhidh exception in all seven corpus verses", () => {
       const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8"));
       const corpus = loadRiwayahCorpus(rows);
-      for (const [s, a] of [[2, 223], [2, 285], [5, 91]] as const) {
+      for (const [s, a] of [[2, 223], [2, 285], [5, 91], [16, 61], [18, 57], [18, 72], [35, 46]] as const) {
         expect(annotateVerse(s, a, { riwayah: params, corpus }).annotations.some((ann) => ann.rule === "madd-badal" && ann.citation.lines.includes(174))).toBe(true);
       }
     }
   );
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("keeps the uncertain origin of sāla separate from its natural length", () => {
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    const annotations = annotateVerse(70, 1, { riwayah: params, corpus }).annotations;
+    expect(annotations.some(a => a.rule === "madd-tabii" && a.counts === 2 && a.confidence === "certain")).toBe(true);
+    expect(annotations.find(a => a.rule === "ibdal-hamzah" && a.citation.lines.includes(1081))?.confidence).toBe("flagged");
+  });
   it("does not claim a continuation badal at a stop where ʿāriḍ can supersede it", () => {
     const text = "اِ۬لْقُرْءَانُ";
     expect(annotate(text, { riwayah: params, mode: "stop" }).some((a) => a.rule === "madd-badal")).toBe(false);

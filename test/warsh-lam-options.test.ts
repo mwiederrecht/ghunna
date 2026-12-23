@@ -32,6 +32,14 @@ describe("optional Warsh lām weights", () => {
     expect(both.find((x) => x.rule === "lam-tarqiq")?.appliesIn).toBe("waqf");
     expect(both.find((x) => x.rule === "lam-taghliz")?.appliesIn).toBe("wasl");
   });
+  it("names both transmitted weights when the current badal filters one choice", () => {
+    const annotations = annotate("يَصْلَيٰهَا كَلِمَةٞ", { ...opts, verseRef: { surah: 17, ayah: 18 } });
+    const lam = annotations.find(a => a.rule === "lam-tarqiq" && a.citation.lines.includes(362));
+    expect(lam?.wajh?.options).toEqual(["tarqiq"]);
+    expect(lam?.derivation).toContain("heavy lām");
+    expect(lam?.derivation).toContain("light lām");
+    expect(lam?.derivation).toContain("Both readings are transmitted");
+  });
   it("pairs lām weight with the selected yāʾ-derived alif and forces light lām at a head verse", () => {
     const fatḥ = { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 as const, dhawatAlYa: "fath" as const }, verseRef: { surah: 17, ayah: 18 } };
     const taqlīl = { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 as const, dhawatAlYa: "taqlil" as const }, verseRef: { surah: 17, ayah: 18 } };

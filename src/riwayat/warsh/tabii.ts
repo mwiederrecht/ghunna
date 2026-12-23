@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, BEH, KAF, LAM, TEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -96,4 +96,31 @@ function afterTanwinSeat(letters: readonly import("../../tokenizer.js").Letter[]
   return !!consonant && !!seat && index + 2 === letters.length - 1 && seat.base === ALEF &&
     (seat.tanwin === "fath" || seat.vowel === "fatha" && annotations.some(a => a.rule === "iqlab" && a.range[0] === seat.start ||
       a.rule === "madd-iwad" && a.range[0] === consonant.start && a.range[1] >= seat.end));
+}
+
+/** The aligned source distinguishes plural al-lātī from singular al-latī.
+ * Wāfī 387–388 names al-lātī; 965–966 enumerates the distinct al-lāʾī forms. */
+export function alignedPluralRelativeMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+  const out: Annotation[] = [], chars = [...verse.text];
+  const prefixes = [WAW, FEH, BEH, KAF, LAM];
+  for (const word of verse.words) {
+    const target = word.letters, source = opts.alignedSourceWords?.[word.index]?.letters;
+    if (!source) continue;
+    const i = target.findIndex((l, j) => l.base === ALEF && target[j + 1]?.base === LAM &&
+      target[j + 2]?.base === TEH && target[j + 3]?.base === YEH && j + 4 === target.length &&
+      target.slice(0, j).every(x => prefixes.includes(x.base)));
+    if (i < 0 || source.length !== i + 5 ||
+        !target.slice(0, i).every((x, j) => x.base === source[j]?.base) ||
+        source[i]?.base !== HAMZAT_WASL || source[i + 1]?.base !== LAM || !source[i + 1]?.shadda ||
+        source[i + 2]?.base !== DAGGER_ALIF || source[i + 3]?.base !== TEH ||
+        ![YEH, ALEF_MAKSURA].includes(source[i + 4]?.base ?? -1)) continue;
+    const lam = target[i + 1]!, meta = RULE_META["madd-tabii"];
+    out.push({ rule: "madd-tabii", name: meta.name, range: [lam.start, lam.end],
+      trigger: { letters: chars.slice(lam.start, lam.end).join(""), description: meta.name.english },
+      derivation: "the aligned plural relative al-lātī has a two-count alif after lām, although this spelling omits its written seat",
+      citation: { text: "shatibiyyah", lines: [168, 387, 965, 966] },
+      otherCitations: [{ text: "tuhfah", lines: [35, 36, 37] }],
+      waqfDependent: false, confidence: "certain", counts: 2 });
+  }
+  return out;
 }

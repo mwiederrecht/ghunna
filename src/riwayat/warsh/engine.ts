@@ -15,7 +15,7 @@ import { headAyahTaqlil } from "./head-ayah.js";
 import { restoredInclination } from "./stop-inclination.js";
 import { optionalLamRules } from "./lam-options.js";
 import { azraqRa } from "./ra.js";
-import { naturalMadd } from "./tabii.js";
+import { alignedPluralRelativeMadd, naturalMadd } from "./tabii.js";
 import { orthographicSilence } from "./orthographic-silence.js";
 import { aridMadd } from "./arid.js";
 import { mimRules } from "./mim.js";
@@ -61,7 +61,6 @@ import { ridaNaql } from "./rida.js";
 import { fathaIbdal } from "./fatha-ibdal.js";
 import { alignedSakinIbdal } from "./aligned-ibdal.js";
 import { alignedPrefixedWasl } from "./aligned-wasl.js";
-import { alignedAllati } from "./aligned-allati.js";
 import { medialIbdal } from "./medial-ibdal.js";
 import { dammaIbdal } from "./damma-ibdal.js";
 import { TANWIN_IQLAB_FORMS } from "./tanwin-iqlab-lexicon.js";
@@ -284,7 +283,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       waqfDependent: true, confidence: certainWasl ? "certain" : "flagged" });
   }
   out.push(...alignedPrefixedWasl(verse, opts, out));
-  out.push(...alignedAllati(verse, opts));
+  out.push(...alignedPluralRelativeMadd(verse, opts));
   // Naql makes the article lām moving in ʿādan al-ūlā, so the tanwīn of
   // ʿādan merges into it when the two words are connected.
   for (let i = 0; i + 1 < verse.words.length; i++) {
@@ -490,7 +489,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const trigger = chars.slice(waw.start, waw.end).join("");
     out.push({ rule: "madd-lin-mahmuz", name: linName, range: [waw.start, hamza.end],
       trigger: { letters: trigger, description: linName.english },
-      derivation: sawatLin === "qasr" ? "the wāw of sawʾāt is read without extra lengthening" : "the wāw of sawʾāt is lengthened to tawassuṭ, with badal tawassuṭ",
+      derivation: (sawatLin === "qasr" ? "the wāw of sawʾāt is read without extra lengthening" : "the wāw of sawʾāt is lengthened to tawassuṭ") + "; both qaṣr without extra lengthening and tawassuṭ are transmitted, with tawassuṭ requiring badal tawassuṭ. Al-Wāfī on 182 reports that the six-count reading was rejected by verifying scholars",
       citation: { text: "shatibiyyah", lines: [182] }, waqfDependent: false, confidence: "certain",
       ...(sawatLin === "tawassut" ? { counts: 4 } : {}),
       wajh: { selected: sawatLin, options: badalCounts === 4 ? ["qasr", "tawassut"] : ["qasr"] }, tahrirat: TAHRIRAT_SOURCE });
@@ -1075,7 +1074,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     out.push({
       rule: "madd-lin-mahmuz", name, range: [lin.start, hamza.end],
       trigger: { letters: trigger, description: "līn before hamzah in the same word" },
-      derivation: "līn wāw or yāʾ followed by hamzah in the same word has two transmitted lengths in continuation and at a stop",
+      derivation: "līn wāw or yāʾ followed by hamzah in the same word has transmitted lengths of 4 or 6 counts in continuation and at a stop; the listed options reflect the current badal choice",
       citation: { text: "shatibiyyah", lines: [179, 180] }, waqfDependent: false,
       confidence: "certain", counts: linCounts,
       wajh: { selected: `${linCounts} ḥarakāt`, options: availableLin(choices).map((v) => `${v} ḥarakāt`) }, tahrirat: TAHRIRAT_SOURCE,
