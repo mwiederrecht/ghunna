@@ -29,6 +29,7 @@ const unalignedArticleWasl = new Set([
 // These are source decisions, not independent Ḥafṣ alignment claims.
 const crossHamzaSourceDecisions:Record<string,string>={
   "15:61@16":"al-Wāfī expressly names jāʾa āla Lūṭ and gives both treatments of the second hamzah (206–207)",
+  "21:98@24":"al-Wāfī expressly names hāʾulāʾi ālihatan: the second fatḥah hamzah becomes yāʾ after kasrah (209–212)",
   "54:41@17":"al-Wāfī expressly names jāʾa āla Firʿawn and gives both treatments of the second hamzah (206–207)",
   "26:3@52":"al-Wāfī expressly names al-samāʾi āyatan: the second fatḥah hamzah is replaced by yāʾ after kasrah (209–212)",
   "33:6@14":"Nāfiʿ retains the final hamzah of al-nabīʾ (458–459); its ḍammah precedes the fatḥah of awlā, giving wāw for the second hamzah (209–212; al-Wāfī on both passages)",
@@ -495,6 +496,9 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         record("iqlab",ref,starts("iqlab"),letter.hints.includes(0x06e2),iqlabReason);
         const marked=letter.hints.includes(0x06df),silent=starts("silent");
         record("silent",ref,silent,marked,()=>marked&&!silent?otherSignTreatment()??explanation("silent"):explanation("silent"));
+        if(silent&&letter===word.letters.at(-1)&&word.letters.at(-2)?.base===0x0624&&
+          annotations.some(a=>a.rule==="silent"&&a.range[0]===letter.start&&a.derivation==="this final alif is an unpronounced orthographic separator"))
+          families.silent.notes.push({ref,reason:"the alif follows a hamzah on wāw; al-Wāfī on 174 discusses badal, not this spelling. Review the separator wording and citation in orthographic-silence.ts"});
         if(letter.base===HEH||letter.base===MEEM){
           const next=word.letters[word.letters.indexOf(letter)+1];
           const small=!!next&&[SMALL_WAW,SMALL_YEH].includes(next.base);
@@ -626,8 +630,17 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const touches=annotations.filter(a=>a.range[0]<=first.start&&first.start<a.range[1]);
         const candidate=touches.some(a=>a.rule==="naql")?"engine naql candidate":touches.some(a=>a.rule==="hamzatayn-kalima"||a.rule==="hamzatayn-kalimatayn")?"engine changed-hamzah candidate":"unresolved";
         const ref=`${row.sura_no}:${row.aya_no}@${first.start}`;
+        const crossHamza=touches.find(a=>a.rule==="hamzatayn-kalimatayn");
+        const declared=crossHamza&&/second qaṭʿ hamzah has (fatha|kasra|damma)/u.exec(crossHamza.derivation)?.[1];
+        const independentInitial=independentWord?.letters[0],tanzilInitial=aligned?.[word.index]?.letters[0];
+        const confirms=(letter:typeof independentInitial)=>!!declared&&!!letter&&HAMZA_FAMILY.has(letter.base)&&letter.vowel===declared;
+        const crossDecision=crossHamza&&previousHamza&&HAMZA_FAMILY.has(previousHamza.base)&&previousHamza.vowel&&
+          (confirms(independentInitial)||confirms(tanzilInitial)) ?
+          `${confirms(independentInitial)?"the independently aligned KFGQPC Ḥafṣ":"the aligned Tanzil"} initial confirms the second qaṭʿ vowel after the preceding ${previousHamza.vowel} hamzah; ${crossHamza.derivation} (Shāṭibiyyah ${crossHamza.citation.lines.join(", ")}; al-Wāfī on those lines)` :
+          crossHamzaSourceDecisions[ref];
         const reason=ref==="33:6@14" ? "Nāfiʿ retains the final hamzah of al-nabīʾ (Shāṭibiyyah 458–459; al-Wāfī f10). In connection its ḍammah precedes the fatḥah of awlā, so the second hamzah is replaced by wāw (209–212; al-Wāfī c131)." :
           candidate==="engine naql candidate"&&checkedCrossWordNaql.has(first.start) ? checkedCrossWordNaql.get(first.start)! :
+          candidate==="engine changed-hamzah candidate"&&crossDecision ? crossDecision :
           source==="qaṭʿ" && candidate==="engine naql candidate" ? "Aligned source begins with qaṭʿ; the engine identifies transferred hamzah (Shāṭibiyyah 226, al-Wāfī c142). The source position supports the class, but the individual transfer is not independently proven" :
           source==="qaṭʿ" && candidate==="engine changed-hamzah candidate" ? "Aligned source begins with qaṭʿ; the engine identifies a changed hamzah (Shāṭibiyyah 183–184, 206–212; al-Wāfī c119, c129, c131). The individual treatment needs verification" :
           "Alignment or phonological treatment needs an independent decision";

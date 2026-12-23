@@ -28,6 +28,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
         expect(result.families["naql-carrier"].mixed.find(x=>x.ref===ref)?.reason).toContain("confirms a sākin article lām");
       expect(result.families.silent.mixed.find(x=>x.ref==="39:33@57")?.reason).toContain("corresponding final hamzah");
       expect(result.families.silent.mixed.find(x=>x.ref==="30:38@40")?.reason).toContain("959");
+      expect(result.families.silent.notes.find(x=>x.ref==="4:175@79")?.reason).toContain("orthographic-silence.ts");
     }
     // This is one direction only. Sign-positive/non-waṣl sites require
     // source decisions and remain visible in the generated mixed-cell list.
@@ -36,7 +37,12 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.mixed).toHaveLength(202);
     expect(result.mixed.every(x => x.source === "qaṭʿ" || x.ref === "33:6@14")).toBe(true);
     expect(result.mixed.every(x => x.candidate !== "unresolved" && x.reason.length > 0)).toBe(true);
+    if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){
+      expect(result.mixed.filter(x=>x.reason.includes("not independently proven")||x.reason.includes("needs verification")||x.reason.includes("needs an independent decision"))).toEqual([]);
+      expect(result.mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
+    }
     expect(result.mixed.find(x=>x.ref==="33:6@14")?.reason).toContain("second hamzah is replaced by wāw");
+    expect(result.mixed.find(x=>x.ref==="21:98@24")?.reason).toContain("209–212");
     expect(result.sourceExceptions.filter(x=>x.source==="qaṭʿ").map(x=>x.ref)).toEqual([
       "18:87@6", "18:89@7", "20:76@44", "26:52@36",
     ]);
