@@ -176,7 +176,8 @@ from words and signs. Embedded digit runs remain invalid input.
 
 The outcome signs are recorded as hints, never used to choose a recitation
 rule. In particular, the profile does not yet reconstruct an unprinted
-fatḥah from U+065C or kasr tanwīn from kasrah plus U+06ED; lexical
+fatḥah from U+065C or a tanwīn implicit in a single vowel plus U+06E2
+or U+06ED (for example, fatḥ tanwīn at 59:7 or kasr tanwīn at 27:22); lexical
 information is needed to represent those cases without using outcome signs as
 rule predicates. This separate tokenizer is not wired into the existing
 annotation engine; its tokens are intended for the forthcoming shared core.
@@ -209,6 +210,10 @@ only for matching; it does not change source offsets or token boundaries.
 At 17:7, Tanzil supplies a small wāw in the word beginning *li-yasūʾū* that
 the KFGQPC spelling omits. The comparison records this omission as an
 explicit exception; the tokenizer does not invent the absent position.
+In the Shuʿbah–Ḥafṣ comparison at 6:124, the long alif after sīn is a
+superscript alif in Shuʿbah and a full alif in Ḥafṣ. The additional alif
+after lām is a separate, source-cited plural reading; it is not removed as
+a spelling convention.
 
 - hafs: 6236 records
 - shouba: 6236 records

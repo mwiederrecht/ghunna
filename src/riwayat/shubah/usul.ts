@@ -1,4 +1,35 @@
 /** Source-checked subset of Shuʿbah's uṣūl. Durations are in ḥarakāt. */
+/** Al-Shāṭibiyyah 111–113, al-Wāfī: the attached-pronoun case has a
+ * following suffix, rather than a stop or an independent next word. */
+export const SHUBAH_MIM_JAM = {
+  beforeMoving: { line: 112, readings: ["sukun"], hafs: "sukun" },
+  beforeSakin: { line: 113, readings: ["damma-without-silah"], hafs: "damma-without-silah" },
+  beforeAttachedPronoun: { line: 111, readings: ["damma-with-waw"], hafs: "damma-with-waw" },
+  atStop: { line: 112, readings: ["sukun"], hafs: "sukun" },
+} as const;
+
+export function shubahMimJam(context: { readonly stop: boolean; readonly following: "moving" | "sakin" | "attached-pronoun" | "unknown" }):
+  (typeof SHUBAH_MIM_JAM)[keyof typeof SHUBAH_MIM_JAM] | undefined {
+  if (context.following === "attached-pronoun") return context.stop ? undefined : SHUBAH_MIM_JAM.beforeAttachedPronoun;
+  if (context.stop) return SHUBAH_MIM_JAM.atStop;
+  if (context.following === "moving") return SHUBAH_MIM_JAM.beforeMoving;
+  if (context.following === "sakin") return SHUBAH_MIM_JAM.beforeSakin;
+  return undefined;
+}
+
+/** General rules whose shared phonological implementation belongs to the core. */
+export const SHUBAH_SHARED_PRINCIPLES = {
+  largeIdgham: { line: 116, shubah: "no-abu-amr-large-idgham", hafs: "no-abu-amr-large-idgham" },
+  crossWordNaql: { line: 226, shubah: "no-warsh-naql", hafs: "no-warsh-naql" },
+  stopOnHamza: { line: 235, shubah: "no-hamza-reciter-stop-easing", hafs: "no-hamza-reciter-stop-easing" },
+  nunBeforeLamRa: { line: 286, shubah: "merge-without-ghunna", hafs: "merge-without-ghunna" },
+  nunBeforeYanmu: { line: 287, shubah: "merge-with-ghunna", hafs: "merge-with-ghunna" },
+  nunBeforeYaWawInWord: { line: 288, shubah: "clear", hafs: "clear" },
+  nunBeforeThroat: { line: 289, shubah: "clear", hafs: "clear" },
+  nunBeforeBa: { line: 290, shubah: "convert-to-mim", hafs: "convert-to-mim" },
+  nunBeforeOther: { line: 290, shubah: "conceal-with-ghunna", hafs: "conceal-with-ghunna" },
+} as const;
+
 export const SHUBAH_MADD = {
   muttasil: { line: 168, durations: [4] },
   munfasil: { line: 169, durations: [4] },

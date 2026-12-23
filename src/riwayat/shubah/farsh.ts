@@ -1,5 +1,7 @@
 /** A partial, source-checked farsh table. wordIndex is zero-based in the supplied Shuʿbah verse. */
 export const SHUBAH_FARSH = [
+  { surah: 27, ayah: 25, word: "alla-naml", wordIndex: 0, line: 934, shubah: "Geminated lām in the conjunction.", hafs: "Geminated lām in the conjunction.", sharedText: true },
+  { surah: 27, ayah: 25, word: "yasjudu-naml", wordIndex: 1, line: 936, shubah: "Third-person yāʾ at the beginning of the verb.", hafs: "Third-person yāʾ at the beginning of the verb.", sharedText: true },
   { surah: 12, ayah: 80, word: "yayas-shared", wordIndex: 1, line: 782, shubah: "Sākin yāʾ precedes the realized fatḥa hamzah.", hafs: "Sākin yāʾ precedes the realized fatḥa hamzah.", sharedText: true },
   { surah: 12, ayah: 87, word: "yayas-shared", wordIndex: 7, line: 782, shubah: "Sākin yāʾ precedes the realized fatḥa hamzah.", hafs: "Sākin yāʾ precedes the realized fatḥa hamzah.", sharedText: true },
   { surah: 12, ayah: 87, word: "yayas-shared", wordIndex: 13, line: 782, shubah: "Sākin yāʾ precedes the realized fatḥa hamzah.", hafs: "Sākin yāʾ precedes the realized fatḥa hamzah.", sharedText: true },
