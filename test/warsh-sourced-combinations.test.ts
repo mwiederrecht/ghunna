@@ -133,15 +133,15 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
     const badal=result.annotations.find(x=>x.rule==="madd-badal"&&x.citation.lines.includes(193));
     expect(badal?.wajh?.options).toEqual(["qasr-only: 2 ḥarakāt"]);
   });
-  it.skipIf(!corpus).fails("should emit only one badal reading on interrogative āl-āna",()=>{
+  it.skipIf(!corpus)("emits only one badal reading on interrogative āl-āna",()=>{
     const result=annotateVerse(10,91,{riwayah:WARSH_AZRAQ,corpus:corpus!});
     const special=result.annotations.find(x=>x.rule==="madd-badal"&&x.citation.lines.includes(193))!;
     const word=tokenize(result.text,{profile:"kfgqpc"}).words.find(w=>w.start<=special.range[0]&&special.range[0]<w.end)!;
     const badals=result.annotations.filter(x=>x.rule==="madd-badal"&&word.start<=x.range[0]&&x.range[0]<word.end);
-    // The hamzah/badal package currently also emits a generic badal of four.
+    // The interrogative rule governs the first alif; the second has one badal.
     expect(badals.map(x=>x.counts)).toEqual([2]);
   });
-  it.skipIf(!corpus).fails("should not retain the connected second-alif badal at a stop on āl-āna",()=>{
+  it.skipIf(!corpus)("does not retain the connected second-alif badal at a stop on āl-āna",()=>{
     const riwayah={...WARSH_AZRAQ,alanBadal:"three-lengths" as const,maddArid:2 as const};
     const result=annotateVerse(10,91,{riwayah,corpus:corpus!,stopAt:0});
     expect(result.annotations.some(x=>x.rule==="madd-badal"&&x.citation.lines.includes(193))).toBe(false);

@@ -7,13 +7,13 @@ import { availableBadal, type Choices } from "./tahrirat.js";
 /** The al-Budūr transmission for the two interrogative āl-āna words.
  * At a stop the second vowel takes the independent ʿāriḍ lengths. */
 export function interrogativeAlanReadings(
-  method: "ibdal" | "tashil", firstLength: 2 | 6,
+  method: "ibdal" | "tashil", firstLength: 2 | 4 | 6,
   badalPolicy: "qasr-only" | "three-lengths", choices: Choices, stopped: boolean,
 ) {
   const badalLength = badalPolicy === "qasr-only" ? 2 : choices.badal;
   const shortIbdal = method === "ibdal" && firstLength === 2;
   if (!stopped && shortIbdal && badalLength !== 2) {
-    throw new RangeError("āl-āna: two-count ibdāl requires two counts on the following vowel in connection");
+    throw new RangeError("al-Qāḍī, al-Budūr: āl-āna two-count ibdāl requires two counts on the following vowel in connection");
   }
   const firstOptions = !stopped && badalLength !== 2 ? ["ibdal-6", "tashil"] : ["ibdal-2", "ibdal-6", "tashil"];
   const secondOptions = ["qasr-only: 2 ḥarakāt", ...availableBadal(choices)

@@ -1,24 +1,43 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { expect, it } from "vitest";
-import { letterLedger, letterViolations, lengthConfinedToSeat, renderLedger } from "../tools/riwayat/letter-ledger.js";
+import { letterLedger, letterViolations, lengthAppliesToLetter, lengthConfinedToSeat, lengthRule, renderLedger } from "../tools/riwayat/letter-ledger.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
+import type { Annotation } from "../src/annotation.js";
 
 it("detects missing lengths and contradictory letter rulings", () => {
   const base = { madd: true, silent: false, dropped: false, changed: false, lengths: 0, raWeights: [] as string[], initialWasl: 0, initialNaql: false };
   expect(letterViolations(base)).toContain("madd-candidate-without-length");
   expect(letterViolations({ ...base, lengths: 1 })).toEqual([]);
   expect(letterViolations({ ...base, silent: true, lengths: 1 })).toContain("silent-with-length");
+  expect(letterViolations({ ...base, silent: true, sounding: true, lengths: 1 })).toContain("silent-with-sounding-rule");
   expect(letterViolations({ ...base, dropped: true, lengths: 1 })).toContain("dropped-madd-with-length");
   expect(letterViolations({ ...base, deleted: true, lengths: 1 })).toContain("deleted-ya-with-length");
   expect(letterViolations({ ...base, seatWithLength: true })).toContain("seat-with-length");
   expect(letterViolations({ ...base, lengths: 2, lengthCounts: [2, 6] })).toContain("conflicting-lengths");
   expect(letterViolations({ ...base, lengths: 2, maddRules: 2, lengthCounts: [2, 2] })).toContain("multiple-madd-rulings");
   expect(letterViolations({ ...base, lengths: 1, raWeights: ["ra-tarqiq", "ra-tafkhim"] })).toContain("ra-conflicting-weight");
+  expect(letterViolations({ ...base, lengths: 1, noonRules: ["iqlab", "izhar-halqi"] })).toContain("noon-conflicting-rule");
+  expect(letterViolations({ ...base, lengths: 1, mimRules: ["ikhfa-shafawi", "izhar-shafawi"] })).toContain("mim-conflicting-rule");
+  expect(letterViolations({ ...base, lengths: 1, mergerActions: ["idgham", "izhar"] })).toContain("merger-conflicting-rule");
   expect(letterViolations({ ...base, lengths: 1, initialWasl: 1, initialNaql: true })).toContain("wasl-and-naql-same-start");
   expect(letterViolations({ ...base, lengths: 1, initialWasl: 1, changed: true })).toContain("wasl-and-changed-hamza");
   expect(lengthConfinedToSeat({rule:"madd-badal",range:[52,55]},54,55)).toBe(true); // The old lil-īmān span started on lām and ended on the seat.
   expect(lengthConfinedToSeat({rule:"madd-badal",range:[52,56]},54,55)).toBe(false); // This range also reaches the following sounded vowel.
+  for (const counts of [2, 4, 6]) {
+    const alan: Annotation = { rule: "hamzatayn-kalima", counts, citation: { text: "shatibiyyah", lines: [193] },
+      name: { arabic: "", transliteration: "", english: "" }, range: [0, 1],
+      trigger: { letters: "", description: "" }, derivation: "", waqfDependent: true, confidence: "certain",
+      wajh: { selected: `ibdal-${counts}`, options: [] } };
+    expect(lengthRule(alan)).toBe(true);
+    expect(lengthRule({ ...alan, citation: { text: "shatibiyyah", lines: [183, 184] },
+      wajh: { selected: "ibdal", options: ["ibdal", "tashil"] } })).toBe(true);
+    expect(lengthRule({ ...alan, wajh: { selected: "tashil", options: ["ibdal", "tashil"] } })).toBe(false);
+    const cross: Annotation = { ...alan, rule: "hamzatayn-kalimatayn", range: [0, 4],
+      wajh: { selected: "ibdal", options: ["ibdal", "tashil"] } };
+    expect(lengthAppliesToLetter(cross, 0, 1)).toBe(false);
+    expect(lengthAppliesToLetter(cross, 3, 4)).toBe(true);
+  }
 });
 
 it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
@@ -59,12 +78,12 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(missingRaw).toEqual([]);
     // Fail immediately if a detected contradiction returns. This does not
     // discharge the unresolved seat and consonant classifications.
-    const forbidden = new Set(["madd-candidate-without-length", "initial-alif-unclassified", "silent-with-length", "dropped-madd-with-length", "deleted-ya-with-length", "seat-with-length", "conflicting-lengths", "multiple-madd-rulings", "ra-without-weight", "ra-conflicting-weight", "jalalah-without-weight", "duplicate-wasl", "wasl-and-naql-same-start", "wasl-and-changed-hamza"]);
+    const forbidden = new Set(["madd-candidate-without-length", "initial-alif-unclassified", "silent-with-length", "silent-with-sounding-rule", "dropped-madd-with-length", "deleted-ya-with-length", "seat-with-length", "conflicting-lengths", "multiple-madd-rulings", "ra-without-weight", "ra-conflicting-weight", "noon-conflicting-rule", "mim-conflicting-rule", "merger-conflicting-rule", "jalalah-without-weight", "duplicate-wasl", "wasl-and-naql-same-start", "wasl-and-changed-hamza"]);
     expect(result.issues.filter(x => forbidden.has(x.kind))).toEqual([]);
     // This is deliberately a snapshot of unresolved candidates, not an
     // assertion that every provisional category is phonologically correct.
     // A compact digest retains full-output regression checking without writing
     // another multi-megabyte report to this resource-constrained machine.
     expect(createHash("sha256").update(renderLedger(result)).digest("hex"))
-      .toBe("5d6c99c2462b3146e3cf61f9ba1061d922071ce70403fd7370f9d6d19ce922d0");
+      .toBe("de6c94b1dbd3b60d6e39040ad0bd8420ed40f5c903dc7ce2f0cd590bc5ef8847");
   }, 180_000);

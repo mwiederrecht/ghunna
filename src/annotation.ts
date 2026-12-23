@@ -125,6 +125,9 @@ export interface Annotation {
   counts?: number;
   /** Explicit transmitted alternatives where a choice is applicable. */
   wajh?: { selected: string; options: string[] };
+  /** Source-bound alternatives attached by a rule take precedence over
+   * generic metadata added by a later pass. A fallback may list only the
+   * alternatives available with the current options. */
   transmittedReadings?: TransmittedReading[];
   /** Source for any cross-rule restrictions applied to the listed options. */
   tahrirat?: string;

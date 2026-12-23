@@ -121,10 +121,10 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
     if (!separator && (!ana || stopped || retainedAna) && (!lakinna || stopped)) continue;
     out.push({ rule: "silent", name: meta.name, range: [last.start, last.end],
       trigger: { letters: chars.slice(last.start, last.end).join(""), description: meta.name.english },
-      derivation: separator ? "this final alif is an unpronounced orthographic separator (Ibn al-Jazarī, al-Nashr, vol. 1 pp. 448, 452)" : lakinna ?
+      derivation: hamzaSeat ? "this alif after the hamzah written on wāw is an unpronounced spelling letter, including in singular forms (Ibn al-Jazarī, al-Nashr, vol. 1 pp. 448, 451–452)" : separator ? "this final alif is an unpronounced orthographic separator (Ibn al-Jazarī, al-Nashr, vol. 1 pp. 448, 452)" : lakinna ?
         "Warsh omits the final alif of lākinnā in connection and restores it at a stop" :
         "the alif of anā is omitted in connection except before an open or ḍamm qaṭʿ hamzah; it returns at a stop",
-      citation: { text: "shatibiyyah", lines: [lakinna ? 839 : ana ? 521 : 174] }, waqfDependent: ana || lakinna, confidence: ana && !following ? "flagged" : "certain",
+      citation: hamzaSeat ? meta.citation : { text: "shatibiyyah", lines: [lakinna ? 839 : ana ? 521 : 174] }, waqfDependent: ana || lakinna, confidence: ana && !following ? "flagged" : "certain",
       ...((ana || lakinna) && both ? { appliesIn: "wasl" as const } : {}) });
   }
   return out;

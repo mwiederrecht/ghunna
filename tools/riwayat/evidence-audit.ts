@@ -291,7 +291,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const index=target.indexOf(letter);
         if(letter.base===ALEF&&index>0&&HAMZA_FAMILY.has(target[index-1]!.base)&&target[index-1]!.vowel==="fatha"){
           const predicted=annotations.some(a=>a.rule==="silent"&&a.range[0]===letter.start&&
-            a.derivation.startsWith("the written alif is additional to the source-attested first-person"));
+            a.citation.text==="shatibiyyah"&&a.citation.lines.includes(1000));
           if(!sourceLetters||sourceLetters.length!==target.length||!aligned?.[word.index]||
             !independentIbdalCorresponds(word,aligned[word.index]!,index)){
             families["source-silent-hamza-seat"].skipped++;

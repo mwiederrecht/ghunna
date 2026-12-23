@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, LAM, MEEM, REH, SMALL_WAW, SMALL_YEH, YEH } from "../../src/chars.js";
 import { tokenize, isMaddLetter } from "../../src/tokenizer.js";
 import { annotateVerse } from "../../src/verse.js";
-import { WARSH_AZRAQ } from "../../src/riwayah.js";
+import { WARSH_AZRAQ, type RiwayahParams } from "../../src/riwayah.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
 import { openingWords } from "../../src/riwayat/warsh/fawatih.js";
@@ -20,27 +20,37 @@ const overlap = (a: Annotation, start: number, end: number) => a.range[0] < end 
 export function lengthConfinedToSeat(a:{rule:string;range:readonly [number,number]},start:number,end:number):boolean {
   return a.rule.startsWith("madd-")&&a.range[0]<end&&a.range[1]>start&&a.range[1]<=end;
 }
-// hamzatayn describes a change, not itself a length: in a-idhā the same
-// written alif represents an elided first hamzah and a softened second one.
-const lengthRule = (a: Annotation) => a.rule.startsWith("madd-") || a.rule === "taqlil" || a.rule === "dhawat-al-ya" || a.rule === "fath-ra" || a.rule === "imala-kubra" || a.rule === "sila-mim-jam" || a.rule === "sila-ha-kinayah" ||
-  a.rule === "hamzatayn-kalima" && a.counts === 2 && a.wajh?.selected === "ibdal";
+// A counted ibdāl annotation carries a length on its written alif; an
+// uncounted tashīl annotation describes a change rather than a length.
+export const lengthRule = (a: Annotation) => a.rule.startsWith("madd-") || a.rule === "taqlil" || a.rule === "dhawat-al-ya" || a.rule === "fath-ra" || a.rule === "imala-kubra" || a.rule === "sila-mim-jam" || a.rule === "sila-ha-kinayah" ||
+  a.rule === "hamzatayn-kalima" && a.counts !== undefined && /^ibdal(?:-|$)/.test(a.wajh?.selected ?? "");
+/** The cross-word annotation spans both hamzahs, but its count belongs to
+ * the replacement of the second one, at the end of that span. */
+export function lengthAppliesToLetter(a: Annotation, start: number, end: number): boolean {
+  return lengthRule(a) || a.rule === "hamzatayn-kalimatayn" && a.counts !== undefined &&
+    /^ibdal(?:-|$)/.test(a.wajh?.selected ?? "") && a.range[0] < end && a.range[1] === end && start < end;
+}
 /** Kept separate so that the ledger's actual failure conditions can be tested
  * with fixtures containing deliberate contradictions. */
-export function letterViolations(state: {madd:boolean; silent:boolean; dropped:boolean; deleted?:boolean; changed:boolean; lengths:number; seatWithLength?:boolean; maddRules?:number; lengthCounts?:number[]; raWeights:string[]; initialWasl:number; initialNaql:boolean}): string[] {
+export function letterViolations(state: {madd:boolean; silent:boolean; sounding?:boolean; dropped:boolean; deleted?:boolean; changed:boolean; lengths:number; seatWithLength?:boolean; maddRules?:number; lengthCounts?:number[]; raWeights:string[]; noonRules?:string[]; mimRules?:string[]; mergerActions?:string[]; initialWasl:number; initialNaql:boolean}): string[] {
   const issues: string[] = [];
   if (state.madd && !state.silent && !state.dropped && !state.changed && !state.lengths) issues.push("madd-candidate-without-length");
   if ((state.silent || state.dropped) && state.lengths) issues.push(state.dropped ? "dropped-madd-with-length" : "silent-with-length");
+  if (state.silent && state.sounding) issues.push("silent-with-sounding-rule");
   if (state.deleted && state.lengths) issues.push("deleted-ya-with-length");
   if (state.seatWithLength) issues.push("seat-with-length");
   if ((state.maddRules??0)>1) issues.push("multiple-madd-rulings");
   if (new Set(state.lengthCounts ?? []).size > 1) issues.push("conflicting-lengths");
   if (new Set(state.raWeights).size > 1) issues.push("ra-conflicting-weight");
+  if (new Set(state.noonRules ?? []).size > 1) issues.push("noon-conflicting-rule");
+  if (new Set(state.mimRules ?? []).size > 1) issues.push("mim-conflicting-rule");
+  if (new Set(state.mergerActions ?? []).size > 1) issues.push("merger-conflicting-rule");
   if (state.initialWasl > 1) issues.push("duplicate-wasl");
   if (state.initialWasl && state.initialNaql) issues.push("wasl-and-naql-same-start");
   if (state.initialWasl && state.changed) issues.push("wasl-and-changed-hamza");
   return issues;
 }
-export async function letterLedger(): Promise<LedgerResult> {
+export async function letterLedger(riwayah: RiwayahParams = WARSH_AZRAQ): Promise<LedgerResult> {
   const rows: Array<{sura_no:number; aya_no:number; aya_text:string}> = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8"));
   const corpus = loadRiwayahCorpus(rows);
   const tanzil = new Map<string,string>();
@@ -58,7 +68,7 @@ export async function letterLedger(): Promise<LedgerResult> {
     const nextRow=rows[n+1], sameSurah=nextRow?.sura_no===row.sura_no;
     let nextVerseWasl:boolean|undefined;
     for (const mode of ["continue", "stop"] as const) {
-      const anns = annotateVerse(row.sura_no, row.aya_no, { riwayah: WARSH_AZRAQ, corpus, mode }).annotations;
+      const anns = annotateVerse(row.sura_no, row.aya_no, { riwayah, corpus, mode }).annotations;
       const issue = (kind: string, offset: number) => issues.push({ kind, ref: `${row.sura_no}:${row.aya_no}:${mode}`, offset });
       for (const word of tokens.words) {
         const skeleton = word.letters.filter(l => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)).map(l => String.fromCodePoint(l.base)).join("");
@@ -72,7 +82,7 @@ export async function letterLedger(): Promise<LedgerResult> {
           const deletedZaidah = covering.some(a=>a.rule==="ya-zaidah"&&a.range[0]===letter.start&&a.wajh?.selected==="hadhf");
           // Madd annotations may start on their governing hamzah/consonant;
           // exact-start checks are only appropriate for a silent-seat conflict.
-          const length = covering.filter(lengthRule);
+          const length = covering.filter(a => lengthAppliesToLetter(a, letter.start, letter.end));
           const directLength = length.filter(a => a.range[0] === letter.start);
           const wasl = covering.filter(a => a.rule === "hamzat-wasl" && a.range[0] === letter.start);
           const sourceLetters = aligned?.[word.index]?.letters;
@@ -112,7 +122,7 @@ export async function letterLedger(): Promise<LedgerResult> {
           let followingWasl = !!next && anns.some(a => a.rule === "hamzat-wasl" && a.range[0] === next.letters[0]?.start);
           if(!next && mode==="continue" && madd && sameSurah && nextRow && terminal){
             if(nextVerseWasl===undefined){
-              const nv=annotateVerse(nextRow.sura_no,nextRow.aya_no,{riwayah:WARSH_AZRAQ,corpus});
+              const nv=annotateVerse(nextRow.sura_no,nextRow.aya_no,{riwayah,corpus});
               const first=tokenize(nv.text,{profile:"kfgqpc"}).words[0]?.letters[0];
               nextVerseWasl=!!first&&nv.annotations.some(a=>a.rule==="hamzat-wasl"&&a.range[0]===first.start);
             }
@@ -120,6 +130,13 @@ export async function letterLedger(): Promise<LedgerResult> {
           }
           const dropped = madd && terminal && followingWasl;
           const ra = covering.filter(a => (a.rule === "ra-tarqiq" || a.rule === "ra-tafkhim") && a.range[0] === letter.start);
+          const direct = covering.filter(a => a.range[0] === letter.start);
+          const noonRules = direct.filter(a => ["izhar-halqi", "idgham-bighunnah", "idgham-bila-ghunnah", "ikhfa-haqiqi", "iqlab"].includes(a.rule)).map(a => a.rule);
+          const mimRules = direct.filter(a => ["izhar-shafawi", "ikhfa-shafawi", "idgham-shafawi"].includes(a.rule)).map(a => a.rule);
+          const mergerActions = direct.flatMap(a => ["idgham-riwayah", "idgham-mithlayn"].includes(a.rule) ? ["idgham"] :
+            ["izhar-riwayah", "izhar-mutajanisayn"].includes(a.rule) ? ["izhar"] : []);
+          const sounding = covering.some(a => a.range[0] === letter.start &&
+            ["ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz", "lam-jalalah-tarqiq", "lam-jalalah-tafkhim", "qalqalah-sughra", "qalqalah-kubra", "izhar-halqi", "izhar-shafawi", "izhar-riwayah", "izhar-mutajanisayn", "izhar-mutlaq", "ghunnah-mushaddadah"].includes(a.rule));
           if (letter.base === REH && !ra.length) issue("ra-without-weight", letter.start);
           const naql = covering.some(a => a.rule === "naql" && a.range[0] === letter.start);
           // A range confined to a written seat purports to lengthen that seat.
@@ -128,7 +145,7 @@ export async function letterLedger(): Promise<LedgerResult> {
           // Include rulings whose ranges begin on the governing hamzah or
           // on a split vowel's seat: both can cover the sounded letter.
           const coveringLengths = madd ? length : directLength;
-          for (const violation of letterViolations({madd,silent,dropped,deleted:deletedZaidah,changed,lengths:silent || dropped ? directLength.length : length.length,seatWithLength,maddRules:madd?length.filter(a=>a.rule.startsWith("madd-")).length:0,lengthCounts:coveringLengths.flatMap(a=>typeof a.counts==="number"?[a.counts]:[]),raWeights:ra.map(a=>a.rule),initialWasl:wasl.length,initialNaql:naql})) issue(violation,letter.start);
+          for (const violation of letterViolations({madd,silent,sounding,dropped,deleted:deletedZaidah,changed,lengths:silent || dropped ? directLength.length : length.length,seatWithLength,maddRules:madd?length.filter(a=>a.rule.startsWith("madd-")).length:0,lengthCounts:coveringLengths.flatMap(a=>typeof a.counts==="number"?[a.counts]:[]),raWeights:ra.map(a=>a.rule),noonRules,mimRules,mergerActions,initialWasl:wasl.length,initialNaql:naql})) issue(violation,letter.start);
           const merged=!madd&&covering.some(a=>(a.rule.startsWith("idgham-")||a.rule==="lam-shamsiyyah")&&a.range[0]===letter.start);
           const isSeparator=silent&&letter.base===ALEF&&previous?.base===0x0648;
           const category = isSeparator ? "separator-alif" : silent ? "silent-annotation" : opening.has(word.index) ? "opening-letter-name" : wasl.length ? "connecting-hamzah" : naqlSeat ? "naql-hamzah-seat" : alifSeat ? "seat-of-written-long-alif" : tanwinSeat ? "tanwin-alif-seat" : tanwinConsonant ? "tanwin-bearing-consonant" : consonantalYa ? inclinedAfter || covering.some(a=>["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule)) ? "consonant-with-inclined-vowel" : "vocalized-consonant-candidate" : deletedZaidah ? "deleted-added-ya" : boundaryPause ? "suppressed-boundary-link" : dropped ? "dropped-madd-before-wasl-candidate" : changed ? "changed-hamzah" : originalQat ? "pronounced-qat-from-alignment-candidate" : merged ? "merged-letter-candidate" :

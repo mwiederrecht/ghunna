@@ -13,6 +13,40 @@ it.skipIf(!corpus)("rejects an untransmitted first-alif count", () => {
     .toThrow(/alanIbdalLength must be 2, 4 or 6/);
 });
 
+it.skipIf(!corpus)("rejects four on the first alif with six on the second even without al-Qāḍī's pairing", () => {
+  // Ghayth al-nafʿ, Yūnus pp. 293–294: on the obligatory-badal
+  // analysis the first alif's four counts pair with two or four, not six.
+  for (const ayah of [51, 91]) {
+    const base = { ...WARSH_AZRAQ, stricterTahrirat: false, maddBadal: 6 as const, alanBadal: "three-lengths" as const };
+    expect(() => annotateVerse(10, ayah, { corpus: corpus!, riwayah: { ...base, alanIbdalLength: 4 } })).toThrow(/Ghayth|Nashr/);
+    const allowed = annotateVerse(10, ayah, { corpus: corpus!, riwayah: { ...base, alanIbdalLength: 6 } });
+    const first = allowed.annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193));
+    expect(first?.wajh?.options).not.toContain("ibdal-4");
+    expect(first?.wajh?.options).not.toContain("ibdal-2");
+    const shortSecond = annotateVerse(10, ayah, { corpus: corpus!, riwayah: { ...base, alanBadal: "qasr-only", alanIbdalLength: 4 } });
+    const second = shortSecond.annotations.find(a => a.rule === "madd-badal" && a.citation.lines.includes(193));
+    expect(second?.wajh?.options).not.toContain("three-lengths: 6 ḥarakāt");
+  }
+});
+
+it.skipIf(!corpus)("does not expose a longer second vowel with a short first vowel", () => {
+  // Ghayth pp. 293–294: in connection the two-count replacement pairs
+  // only with a short second vowel, even without the general pairing table.
+  for (const ayah of [51, 91]) {
+    const second = ([4, 6] as const).map(maddBadal => annotateVerse(10, ayah, { corpus: corpus!, riwayah: {
+      ...WARSH_AZRAQ, stricterTahrirat: false, alanIbdalLength: 2, alanBadal: "qasr-only", maddBadal,
+    } }).annotations.find(a => a.rule === "madd-badal" && a.citation.lines.includes(193))!);
+    expect(second[0]!.wajh?.options).toEqual(["qasr-only: 2 ḥarakāt"]);
+    expect(second[1]).toEqual(second[0]);
+    for (const changed of [{ alanIbdalLength: 6 as const }, { interrogativeWasl: "tashil" as const }]) {
+      const alternative = annotateVerse(10, ayah, { corpus: corpus!, riwayah: {
+        ...WARSH_AZRAQ, stricterTahrirat: false, maddBadal: 6, ...changed,
+      } }).annotations.find(a => a.rule === "madd-badal" && a.citation.lines.includes(193))!;
+      expect(alternative.wajh?.options).toEqual(["qasr-only: 2 ḥarakāt", "three-lengths: 6 ḥarakāt"]);
+    }
+  }
+});
+
 it.skipIf(!corpus)("filters the first alif against the second and a preceding badal", () => {
   // Ghayth, Yūnus pp. 293–296; al-Nashr I:357–358.
   for (const [maddBadal, expected] of [

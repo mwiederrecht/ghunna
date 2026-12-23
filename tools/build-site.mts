@@ -101,7 +101,7 @@ function poemLines(path: string): Map<number, string> {
   const out = new Map<number, string>();
   for (const line of readFileSync(path, "utf8").split("\n")) {
     const m = line.match(/^(\d+)\. (.+)$/);
-    if (m) out.set(Number(m[1]), m[2].replace(/\s*\*\*\*\s*/, " ۞ "));
+    if (m) out.set(Number(m[1]), m[2]!.replace(/\s*\*\*\*\s*/, " ۞ "));
   }
   return out;
 }
@@ -222,8 +222,8 @@ function sourcesBody(lang: Lang): string {
     const rows = [...POEMS[key].lines.entries()].map(([n, t]) => {
       const [a, b] = t.split(" ۞ ");
       return b !== undefined
-        ? `<span class="h">${esc(a)}</span><span class="h">${esc(b)}</span><span class="ln">${n}</span>`
-        : `<span class="h wide">${esc(a)}</span><span class="ln">${n}</span>`;
+        ? `<span class="h">${esc(a!)}</span><span class="h">${esc(b)}</span><span class="ln">${n}</span>`
+        : `<span class="h wide">${esc(a!)}</span><span class="ln">${n}</span>`;
     }).join("\n    ");
     body += `<section id="${key}">
   <h2>${T(lang, POEMS[key].name, POEMS[key].nameAr)}</h2>
@@ -268,7 +268,7 @@ function apiBody(lang: Lang): string {
 
 // href helper: English routes at /, Arabic at /ar
 function relHref(lang: Lang, id: string): string {
-  const r = ROUTE[id];
+  const r = ROUTE[id]!;
   return lang === "en" ? r : (r === "/" ? "/ar/" : "/ar" + r);
 }
 
@@ -305,7 +305,7 @@ function shell(lang: Lang, id: string, titleText: string, body: string): string 
   const canonEn = SITE + route;
   const canonAr = SITE + (route === "/" ? "/ar/" : "/ar" + route);
   const canonical = lang === "en" ? canonEn : canonAr;
-  const desc = DESC[lang][id] ?? DESC[lang].index;
+  const desc = DESC[lang][id] ?? DESC[lang].index!;
   const title = `${titleText} · ${L.nameFoot}`;
   return `<!doctype html>
 <html lang="${L.htmlLang}" dir="${L.dir}">
@@ -357,7 +357,7 @@ for (const lang of ["en", "ar"] as Lang[]) {
     const id = basename(f, ".html");
     const src = readFileSync(join(dir, f), "utf8");
     const head = src.match(/<!--\s*title:\s*([^|]+?)\s*(?:\|.*?)?-->/);
-    const titleText = head ? head[1] : (TITLE[lang][id] ?? id);
+    const titleText = head ? head[1]! : (TITLE[lang][id] ?? id);
     const body = head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim();
     const outPath = lang === "en"
       ? join(OUT, id + ".html")

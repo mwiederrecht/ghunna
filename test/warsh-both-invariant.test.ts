@@ -46,8 +46,12 @@ describe.skipIf(!corpus)("Warsh both projects to each complete mode", () => {
   });
   const readings = [WARSH_AZRAQ,
     { ...WARSH_AZRAQ, maddBadal: 2 as const, maddLinMahmuz: 4 as const, dhawatAlYa: "fath" as const, surahBoundary: "wasl" as const, beforeBaraa: "wasl" as const },
-    { ...WARSH_AZRAQ, maddBadal: 6 as const, maddLinMahmuz: 6 as const, dhawatAlYa: "taqlil" as const, surahBoundary: "basmalah" as const, beforeBaraa: "waqf" as const, doubleHamzaFath: "tashil" as const, maddArid: 2 as const },
+    { ...WARSH_AZRAQ, maddBadal: 6 as const, maddLinMahmuz: 6 as const, dhawatAlYa: "taqlil" as const, surahBoundary: "basmalah" as const, beforeBaraa: "waqf" as const, doubleHamzaFath: "tashil" as const, maddArid: 2 as const, stricterTahrirat: false },
   ];
+  it("rejects the disputed short stop under al-Qāḍī's stricter pairing", () => {
+    expect(() => annotateVerse(2, 30, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6, maddArid: 2 }, corpus: corpus!, mode: "stop" }))
+      .toThrow(/stopped ʿāriḍ cannot be shorter/);
+  });
   for (const [index, riwayah] of readings.entries()) it(`holds for the whole corpus with reading ${index + 1}`, async () => {
     expect(rows.length).toBe(6214);
     for (const [i, row] of rows.entries()) {

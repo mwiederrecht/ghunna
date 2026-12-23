@@ -1,5 +1,4 @@
 import type { Annotation, TransmittedReading } from "../../annotation.js";
-export type { TransmittedReading } from "../../annotation.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 
@@ -10,6 +9,9 @@ const poem = (reading: string, lines: number[], conditions?: string): Transmitte
 /** Attach evidence without changing a selected reading or the filtered wajh. */
 export function transmittedReadings(annotations: Annotation[], verse: TokenizedVerse, opts: AnnotateOptions): void {
   for (const a of annotations) {
+    // A rule's own, site-specific evidence takes precedence over these
+    // generic fallbacks. In particular it can describe exceptional pairings.
+    if (a.transmittedReadings !== undefined) continue;
     const lines = a.citation.lines;
     let readings: TransmittedReading[] | undefined;
     if ((a.rule === "izhar-riwayah" || a.rule === "naql") && lines.includes(234) && a.tahrirat?.includes("234")) {
@@ -33,16 +35,19 @@ export function transmittedReadings(annotations: Annotation[], verse: TokenizedV
         conditions: "the stopped case under the obligatory-badal analysis; restrictions apply when a preceding badal is six counts" });
     } else if (a.rule === "madd-badal" && lines.includes(193) && a.derivation.includes("second alif")) {
       readings = [2, 4, 6].map(n => poem(`${n} ḥarakāt`, [174, 193, 226],
-        n === 2 ? "the first substitution may be 2 or 6, or the hamzah may be softened" : "the first substitution is 6, or the hamzah is softened; combinations with other badal require separate taḥrīrāt"));
+        n === 2 ? "the first substitution may be 2, 4 or 6, or the hamzah may be softened; four follows Ghayth's analysis" :
+          n === 4 ? "the first substitution may be 4 or 6, or the hamzah may be softened; four follows Ghayth's analysis" :
+            "the first substitution is 6, or the hamzah is softened; combinations with other badal require separate taḥrīrāt"));
     } else if (a.rule === "hamzatayn-kalimatayn" && lines.includes(206) && a.tahrirat && a.derivation.includes("jāʾa āli")) {
       readings = [...[2, 4, 6].map(n => poem(`tashil-${n}`, [171, 172, 206, 208], "the original following badal has this length; subject to the combination rules")),
         poem("ibdal-2", [206, 208]), poem("ibdal-6", [206, 208])];
     } else if (a.rule === "madd-badal" && a.wajh?.options.includes("qasr-only") && a.wajh.options.includes("three-lengths")) {
       readings = [poem("qasr-only", [174, 230]), poem("three-lengths", [171, 172, 230], "2, 4 or 6; alternative transmission")];
     } else if (a.rule === "madd-badal" && a.derivation.includes("Ibn Barrī 79")) {
-      readings = [poem("2 ḥarakāt", [174], "al-Wāfī reports consensus for qaṣr"),
-        ...[4, 6].map(n => ({ reading: `${n} ḥarakāt`, source: { work: "Ibn Barrī, al-Durar al-Lawāmiʿ", lines: [79] },
-          conditions: "reported as an alternative; al-Wāfī on 171–175 rejects the longer transmission" }))];
+      // The rule deliberately implements only qaṣr. Its derivation records
+      // the contrary report and al-Wāfī's objection without advertising an
+      // alternative that no engine setting can select.
+      readings = [poem("2 ḥarakāt", [174], "al-Wāfī reports consensus for qaṣr")];
     } else if (a.rule === "madd-badal" && a.tahrirat && !lines.includes(193)) {
       readings = [2, 4, 6].map(n => poem(`${n} ḥarakāt`, [171, 172], "subject to the combination rules"));
     } else if (a.rule === "madd-lin-mahmuz" && lines.includes(182)) {
@@ -60,6 +65,13 @@ export function transmittedReadings(annotations: Annotation[], verse: TokenizedV
       ["hamzatayn-kalima", "hamzatayn-kalimatayn", "tashil-hamzah", "ibdal-hamzah", "taamanna", "madd-tabii", "madd-muttasil", "madd-lazim-kalimi-mukhaffaf", "madd-lazim-kalimi-muthaqqal"].includes(a.rule) &&
       lines.some(n => [183, 184, 192, 193, 194, 206, 207, 208, 209, 210, 211, 212, 559, 560, 561, 562, 773, 774, 965, 966].includes(n))) {
       readings = a.wajh.options.map(option => poem(option, lines));
+    } else if (a.wajh && a.wajh.options.length > 1) {
+      // The rule already establishes these locally available choices. This
+      // fallback does not claim to enumerate readings excluded by other
+      // selected parameters; a source-bound list on the rule wins above.
+      readings = a.wajh.options.map(reading => ({ reading,
+        source: { work: a.citation.text, lines: [...lines] },
+        conditions: "Available under the displayed choices; see rule citation." }));
     }
     if (readings) a.transmittedReadings = readings;
   }

@@ -53,7 +53,11 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(result.families["independent-sila"].mixed.map(x=>x.ref)).toEqual(["27:28@36"]);
       expect(result.families["independent-sila"].mixed[0]?.reason).toContain("al-Wāfī c110");
       expect(result.families["independent-ibdal"].cells).toEqual({"yes/yes":935,"yes/no":51,"no/yes":0,"no/no":252825});
-      expect(result.families["independent-ibdal"].skippedSites).toHaveLength(24);
+      // The noun bīs at 7:165 is not the verb biʾsa: al-Wāfī on 704–705
+      // supports removing its false ibdāl prediction, so it is no longer
+      // counted among the unaligned predictions.
+      expect(result.families["independent-ibdal"].skippedSites).toHaveLength(23);
+      expect(result.families["independent-ibdal"].skippedSites.some(x=>x.ref==="7:165@134")).toBe(false);
       expect(result.families["independent-ibdal"].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
       expect(result.independentFirstRadical).toEqual({checked:842,issues:[]});
       expect(result.families["independent-lin-seat"].cells).toEqual({"yes/yes":4,"yes/no":0,"no/yes":0,"no/no":330});
@@ -81,8 +85,27 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     }
     // 43:58 has source-confirmed tanwīn without a printed small mīm;
     // 8:76's sign represents joining into Barāʾah, not the default sakt.
+    // The other entries are the new two-sided verse-junction projections:
+    // tanwīn meets bāʾ in connection (Shāṭibiyyah 290; al-Wāfī on 286–290).
     expect(result.families.iqlab.mixed.map(({ref,cell})=>({ref,cell}))).toEqual([
+      { ref: "4:136@171", cell: "yes/no" },
+      { ref: "4:137@0", cell: "yes/no" },
+      { ref: "4:156@288", cell: "yes/no" },
+      { ref: "4:157@0", cell: "yes/no" },
       { ref: "8:76@208", cell: "no/yes" },
+      { ref: "25:10@132", cell: "yes/no" },
+      { ref: "25:11@0", cell: "yes/no" },
+      { ref: "32:10@0", cell: "yes/no" },
+      { ref: "37:37@0", cell: "yes/no" },
+      { ref: "37:46@0", cell: "yes/no" },
       { ref: "43:58@76", cell: "yes/no" },
+      { ref: "48:11@321", cell: "yes/no" },
+      { ref: "48:12@0", cell: "yes/no" },
+      { ref: "50:5@0", cell: "yes/no" },
+      { ref: "74:51@1", cell: "yes/no" },
+      { ref: "80:15@0", cell: "yes/no" },
+      { ref: "85:21@0", cell: "yes/no" },
     ]);
+    expect(result.families.iqlab.mixed.filter(x=>x.ref!=="8:76@208"&&x.ref!=="43:58@76")
+      .every(x=>x.reason.includes("tanwīn meets ب at the beginning of the following verse")&&x.reason.includes("290"))).toBe(true);
   }, 180_000);

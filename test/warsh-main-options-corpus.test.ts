@@ -7,12 +7,17 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const tests: { key: keyof RiwayahParams; value: string | number | boolean; rules: string[]; counted: string; expected: number }[] = [
-  { key: "maddBadal", value: 2, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1777 },
-  { key: "maddBadal", value: 6, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1777 },
+  // The two interrogative first alifs have their own hamzah rule, not an
+  // additional ordinary badal (al-Budūr, Yūnus; Ghayth pp. 289–296).
+  { key: "maddBadal", value: 2, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1775 },
+  // With a short first āl-āna vowel, Ghayth pp. 293–294 allows only a
+  // short second vowel; changing ordinary badal 4→6 no longer changes its
+  // option list at either Yūnus site (warsh-alan-options.test.ts).
+  { key: "maddBadal", value: 6, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1773 },
   { key: "maddLinMahmuz", value: 6, rules: ["madd-lin-mahmuz"], counted: "madd-lin-mahmuz", expected: 297 },
   { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1105 },
   { key: "sawatLin", value: "tawassut", rules: ["madd-lin-mahmuz", "madd-badal", "hamzatayn-kalimatayn"], counted: "madd-lin-mahmuz", expected: 5 },
-  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "madd-arid-lissukun", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3204 },
+  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "madd-arid-lissukun", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3202 },
 ];
 function keyed(annotations: readonly Annotation[]): Map<string, Annotation> {
   return new Map(annotations.map(a => [`${a.rule}:${a.range[0]}:${a.range[1]}`, a]));
@@ -66,5 +71,5 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
   }
   expect(issues).toEqual([]);
   expect(sourcedInclinations).toBeGreaterThan(1000);
-  for (const [i, spec] of tests.entries()) expect(counts[i], `${spec.key}=${spec.value}`).toBe(spec.expected);
+  for (const [i, spec] of tests.entries()) expect.soft(counts[i], `${spec.key}=${spec.value}`).toBe(spec.expected);
 }, 180_000);

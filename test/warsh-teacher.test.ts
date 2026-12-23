@@ -69,6 +69,9 @@ const rows:readonly Row[] = [
   {rule:"hamzat-wasl",positive:[[2,259,"اَ۪جْعَل"],[7,138,"اَ۪جْعَل"],[29,45,"اَ۟تْلُ"]],near:[18,91,"اَجْعَل"],reason:"the first-person verb has qaṭʿ, unlike the imperative"},
   {rule:"naql",positive:[[2,195,"يَكُنَ"],[3,75,"مَنَ"],[5,50,"تَتَّبِعَ"]],near:[20,24,"اِ۪شْرَحْ"],reason:"the imperative begins with waṣl rather than transferred qaṭʿ",losesAtStop:true},
   {rule:"ibdal-hamzah",positive:[[12,66,"لَتَاتُنَّنِے"],[15,24,"اَ۬لْمُسْتَٰخِرِينَ"],[20,46,"فَاتِيَٰهُ"]],near:[3,151,"مَأْو"],reason:"the shelter root is excluded from the general substitution"},
+  // Al-Shāṭibiyyah 460 and al-Wāfī on that line: Nāfiʿ deletes the
+  // medial hamzah of al-ṣābiʾīn / al-ṣābiʾūn in these three places.
+  {rule:"hadhf-hamzah",positive:[[2,61,"وَالصَّٰبِينَ"],[5,71,"وَالصَّٰبُونَ"],[22,17,"وَالصَّٰبِينَ"]],near:[1,1,"اِ۬لْحَمْدُ"],reason:"this ordinary word does not have the deleted hamzah of al-ṣābiʾīn"},
   {rule:"madd-badal",positive:[[5,43,"اُوتِيتُمْ"],[6,159,"اِيمَٰنُهَا"],[7,38,"ا۟ول۪يٰهُمْ"]],near:[24,48,"ا۟وْلَٰٓئِكَ"],reason:"the first written wāw of ulāʾika is silent"},
   {rule:"madd-tabii",positive:[[20,13,"لِذِكْرِيَ"],[20,39,"عَيْنِيَ"],[20,86,"فَنَسِيَ"]],near:[20,86,"فَنَسِيَ"],reason:"the yāʾ is moving in connection and becomes long only at the stop",positiveStop:true},
   {rule:"ra-tarqiq",positive:[[24,31,"اِ۬لِارْبَةِ"],[55,25,"وَالِاكْرَامِ"],[48,11,"خَبِيرا"]],near:[20,24,"اِ۪شْرَحْ"],reason:"the initial kasrah is that of waṣl, not an original kasrah"},

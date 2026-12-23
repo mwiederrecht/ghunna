@@ -48,7 +48,7 @@ describe("Warsh fixed-hamzah badal subset", () => {
     expect(annotations.some(a => a.rule === "madd-tabii" && a.range[0] <= waw.start && waw.start < a.range[1])).toBe(false);
     const dispute = annotations.find(a => a.rule === "silent" && a.range[0] <= waw.start && waw.start < a.range[1]);
     expect(dispute?.confidence).toBe("flagged");
-    expect(dispute?.derivation).toContain("al-Dānī");
+    expect(dispute?.derivation).toContain("Al-Dānī");
     expect(dispute?.derivation).toContain("al-Nashr");
     expect(badal("سَأُوتِيكُمْ").some(a => a.counts === 6)).toBe(true);
   });

@@ -78,26 +78,34 @@ export function applyQadiPassageChoices(
     if (!word) continue;
     const second = prior.find(a => a.rule === "madd-badal" && a.citation.lines.includes(193) &&
       word.start <= a.range[0] && a.range[0] < word.end && a.wajh);
-    if (!second?.wajh || second.counts === undefined) continue;
     const stopped = opts.stopAt === word.index || (opts.stopAt === undefined && opts.mode === "stop" && word.index === verse.words.length - 1);
     const constrained = choices.stricter && !stopped;
     const stop = opts.stopAt === undefined ? undefined : verse.words[opts.stopAt];
     const earlierBadal = prior.some(a => a.rule === "madd-badal" && a.range[0] < word.start &&
       a.counts === choices.badal && !(stop && a.range[0] < stop.end && stop.end <= word.start));
+    if (stopped) {
+      first.wajh = { ...first.wajh, options: ["ibdal-2", "ibdal-4", "ibdal-6", "tashil"] };
+      if (earlierBadal && choices.badal === 6 && first.wajh.selected === "ibdal-4") {
+        first.confidence = "flagged";
+        first.derivation += "; Ghayth p. 292 states that only two stopped lengths remain with preceding six and first-alif four, without identifying them in this passage";
+      }
+      continue;
+    }
+    if (!second?.wajh || second.counts === undefined) continue;
     // Al-Ṣafāqusī, Ghayth al-nafʿ, Yūnus pp. 293–296: four counts on
     // the first alif pair with 2 or 4 on the second in connection; when
     // joined to the preceding āman-tum they require medium badal there.
     // Ibn al-Jazarī, al-Nashr I:357–358, also gives the isolated pairing.
-    const fourAllowed = !constrained || (second.counts <= 4 && (!earlierBadal || choices.badal === 4));
+    const fourAllowed = second.counts <= 4 && (!constrained || !earlierBadal || choices.badal === 4);
     if (first.wajh.selected === "ibdal-4" && !fourAllowed)
       throw new RangeError("al-Ṣafāqusī, Ghayth al-nafʿ; al-Nashr: this four-count āl-āna combination is not transmitted");
-    first.derivation = "in interrogative āl-āna al-Budūr gives tashīl or ibdāl with two or six counts; al-Ṣafāqusī and al-Nashr additionally describe four-count ibdāl on the obligatory-badal analysis";
+    first.derivation = "in interrogative āl-āna al-Budūr gives tashīl or ibdāl with two or six counts; al-Ṣafāqusī and al-Nashr additionally describe ibdāl-4 with 2 or 4 on the second vowel in isolation, on the obligatory-badal analysis";
     first.wajh = { ...first.wajh, options: ["ibdal-2", ...(fourAllowed ? ["ibdal-4"] : []), "ibdal-6", "tashil"] };
     if (constrained && first.wajh.selected === "ibdal-2" && second.counts > 2)
       throw new RangeError("al-Qāḍī, al-Budūr: connected āl-āna with short first replacement requires a short second alif");
-    first.wajh = { ...first.wajh, options: first.wajh.options.filter(x => !(constrained && second.counts! > 2 && x === "ibdal-2")) };
+    first.wajh = { ...first.wajh, options: first.wajh.options.filter(x => !(second.counts! > 2 && x === "ibdal-2")) };
     second.wajh = { ...second.wajh, options: [`qasr-only: 2 ḥarakāt`, `three-lengths: ${choices.badal} ḥarakāt`]
-      .filter(x => !(constrained && x.startsWith("three-lengths:") &&
+      .filter(x => !(x.startsWith("three-lengths:") &&
         (first.wajh!.selected === "ibdal-2" && choices.badal > 2 || first.wajh!.selected === "ibdal-4" && choices.badal > 4))) };
     if (constrained) {
       const source = "al-Qāḍī, al-Budūr al-zāhirah, Yūnus on āl-āna; al-Ṣafāqusī, Ghayth al-nafʿ, Yūnus pp. 293–296; al-Nashr I:357–358";
@@ -107,10 +115,6 @@ export function applyQadiPassageChoices(
     if (!stopped && earlierBadal && choices.badal === 2 && first.wajh.selected === "ibdal-6" && second.counts === 2) {
       first.confidence = "flagged";
       first.derivation += "; Ghayth p. 294 permits this preceding-short, first-long, second-short combination, while al-Ṣafāqusī's teacher forbids it";
-    }
-    if (stopped && earlierBadal && choices.badal === 6 && first.wajh.selected === "ibdal-4") {
-      first.confidence = "flagged";
-      first.derivation += "; Ghayth p. 292 states that only two stopped lengths remain with preceding six and first-alif four, without identifying them in this passage";
     }
   }
   const passageIsJoined = (first: number, second: number) => {
@@ -172,7 +176,14 @@ export function applyQadiPassageChoices(
     if (!choices.stricter && !(disputed && conflict)) continue;
     const source = disputed ? "al-Qāḍī, al-Budūr al-zāhirah, al-Baqarah on ṣādiqīn; al-Ṣafāqusī, Ghayth al-nafʿ, al-Baqarah on ṣādiqīn (different combinations)" :
       "al-Qāḍī, al-Budūr al-zāhirah, al-Raʿd on maʾāb; al-Ṣafāqusī, Ghayth al-nafʿ, al-Baqarah on mustahziʾūn";
-    if (choices.stricter && conflict) throw new RangeError(`al-Qāḍī, al-Budūr: stopped ʿāriḍ cannot be shorter than the earlier badal${disputed ? "; al-Ṣafāqusī permits this at 2:30" : ""}`);
+    if (choices.stricter && conflict) {
+      const aridOptions = [2, 4, 6].filter(n => n >= choices.badal).join(" or ");
+      const badalOptions = [2, 4, 6].filter(n => n <= a.counts!).map(n => n === 2 ?
+        "maddBadal 2 with dhawatAlYa fath, maddLinMahmuz 4 and sawatLin qasr" : n === 4 ?
+          "maddBadal 4 with dhawatAlYa taqlil and maddLinMahmuz 4" :
+          "maddBadal 6 with sawatLin qasr").join("; or ");
+      throw new RangeError(`al-Qāḍī, al-Budūr: stopped ʿāriḍ cannot be shorter than the earlier badal (maddArid ${a.counts}, maddBadal ${choices.badal}); use maddArid ${aridOptions}, or ${badalOptions}; stricterTahrirat: false lifts this pairing${disputed ? "; al-Ṣafāqusī permits this at 2:30" : ""}`);
+    }
     if (choices.stricter) {
       a.wajh = { ...a.wajh, options: a.wajh.options.filter(x => Number.parseInt(x, 10) >= choices.badal) };
       for (const b of earlier) if (b.wajh?.options.every(x => /^\d ḥarakāt$/.test(x))) {

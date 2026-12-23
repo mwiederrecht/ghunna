@@ -371,8 +371,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
             { afterSurah: "join" as const, afterBasmalah: "join" as const },
           ],
           forbidden: [{ afterSurah: "join" as const, afterBasmalah: "stop" as const }],
-        } } : {}),
-        ...(opts.mode === "both" && selected !== "waqf" ? { appliesIn: "wasl" as const } : {}) });
+        } } : {}) });
     }
   }
   // In these demonstratives an unvowelled initial alif is the deleted
@@ -593,21 +592,19 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
           trigger: { letters: sounding(madd.start, madd.end), description: name.english },
           derivation: "the final madd letter meets an initial qaṭʿ hamzah in the supplied following verse → six counts in connected recitation",
           citation: { text: "shatibiyyah", lines: ana ? [168, 169, 170, 521] : [168, 169, 170] }, waqfDependent: true,
-          confidence: "certain", counts: 6, ...(opts.mode === "both" ? { appliesIn: "wasl" as const } : {}) });
+          confidence: "certain", counts: 6 });
         if (madd.base === SMALL_WAW && prev.base === MEEM && prev.vowel === "damma") {
           const silaName = { arabic: "صلة ميم الجمع", transliteration: "ṣilat mīm al-jamʿ", english: "linking the plural mīm" };
           out.push({ rule: "sila-mim-jam", name: silaName, range: [prev.start, madd.end],
             trigger: { letters: sounding(prev.start, madd.end), description: silaName.english },
             derivation: "plural mīm links with wāw before a qaṭʿ hamzah at the beginning of the supplied following verse",
-            citation: { text: "shatibiyyah", lines: [112] }, waqfDependent: true, confidence: "certain",
-            ...(opts.mode === "both" ? { appliesIn: "wasl" as const } : {}) });
+            citation: { text: "shatibiyyah", lines: [112] }, waqfDependent: true, confidence: "certain" });
         } else if (prev.base === HEH && !demonstrativeHa(word) && ((madd.base === SMALL_WAW && prev.vowel === "damma") || (madd.base === SMALL_YEH && prev.vowel === "kasra"))) {
           const silaName = { arabic: "صلة هاء الكناية", transliteration: "ṣilat hāʾ al-kināyah", english: "linking the pronominal hāʾ" };
           out.push({ rule: "sila-ha-kinayah", name: silaName, range: [prev.start, madd.end],
             trigger: { letters: sounding(prev.start, madd.end), description: silaName.english },
             derivation: "the written pronominal hāʾ links with a small madd letter before the following verse's hamzah",
-          citation: { text: "shatibiyyah", lines: haCitations(word) }, waqfDependent: true, confidence: "certain",
-            ...(opts.mode === "both" ? { appliesIn: "wasl" as const } : {}) });
+            citation: { text: "shatibiyyah", lines: haCitations(word) }, waqfDependent: true, confidence: "certain" });
         }
       }
     }
@@ -624,19 +621,16 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const following = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     const first = following?.letters[0];
     if (!first || first.base === ALEF || HAMZA_FAMILY.has(first.base)) continue;
-    const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     const silaName = { arabic: "صلة هاء الكناية", transliteration: "ṣilat hāʾ al-kināyah", english: "linking the pronominal hāʾ" };
     if(!demonstrativeHa(word))out.push({ rule: "sila-ha-kinayah", name: silaName, range: [ha.start, small.end],
       trigger: { letters: sounding(ha.start, small.end), description: silaName.english },
       derivation: "the written pronominal hāʾ is linked with a small madd letter before a following non-hamzah consonant",
-      citation: { text: "shatibiyyah", lines: haCitations(word) }, waqfDependent: true, confidence: "certain",
-      ...(both ? { appliesIn: "wasl" as const } : {}) });
+      citation: { text: "shatibiyyah", lines: haCitations(word) }, waqfDependent: true, confidence: "certain" });
     const meta = RULE_META["madd-tabii"];
     out.push({ rule: "madd-tabii", name: meta.name, range: [small.start, small.end],
       trigger: { letters: sounding(small.start, small.end), description: meta.name.english },
       derivation: demonstrativeHa(word) ? "the written long vowel of the feminine demonstrative has two counts before the following consonant" : "ordinary ṣilat hāʾ has two counts when no hamzah follows",
-      citation: { text: "shatibiyyah", lines: demonstrativeHa(word)?[168]:haCitations(word,true) }, waqfDependent: true, confidence: "certain", counts: 2,
-      ...(both ? { appliesIn: "wasl" as const } : {}) });
+      citation: { text: "shatibiyyah", lines: demonstrativeHa(word)?[168]:haCitations(word,true) }, waqfDependent: true, confidence: "certain", counts: 2 });
   }
   for (const word of verse.words) {
     const letters = word.letters;
@@ -1220,6 +1214,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   if (boundaryPause && opts.mode !== "stop" && opts.stopAt !== verse.words.length - 1) {
     const stopped = annotateWarshPartial(verse, { ...opts, mode: "stop" });
     const markers = out.filter(a => a.rule === "surah-boundary");
+    transmittedReadings(markers, verse, opts);
     return [...stopped, ...markers].sort((a,b)=>a.range[0]-b.range[0]);
   }
   transmittedReadings(out, verse, opts);

@@ -239,7 +239,7 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
       tanzil.set(line.slice(0, second), line.slice(second + 1));
     }
     const riwayah = { ...WARSH_AZRAQ, surahBoundary: "wasl" as const, beforeBaraa: "wasl" as const };
-    let checked = 0;
+    let checked = 0, kitabiyah = 0;
     const failures: string[] = [];
     for (const [index, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
       if (index % 100 === 0) await new Promise<void>(resolve => setImmediate(resolve));
@@ -262,12 +262,25 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
       checked++;
       const joined = annotateVerse(surah, ayah, { corpus: corpus!, riwayah });
       const stopped = annotateVerse(surah, ayah, { corpus: corpus!, riwayah, mode: "stop" });
+      if (surah === 69 && ayah === 18) {
+        // Al-Wāfī on 234: the default retains sukūn in kitābiyah innī;
+        // naql is the other reading, coupled to idghām at māliyah halaka.
+        kitabiyah++;
+        const alternative = annotateVerse(surah, ayah, { corpus: corpus!, riwayah: { ...riwayah, kitabiyahHa: "naql" } });
+        if (!joined.annotations.some(a => a.rule === "izhar-riwayah" && a.range[0] === carrier.start && a.citation.lines.includes(234)) ||
+            joined.annotations.some(a => a.rule === "naql" && a.range[0] === carrier.start) ||
+            !alternative.annotations.some(a => a.rule === "naql" && a.range[0] === carrier.start && a.citation.lines.includes(234)) ||
+            stopped.annotations.some(a => a.rule === "naql" && a.range[0] === carrier.start && a.waqfDependent))
+          failures.push(`${surah}:${ayah} kitābiyah readings`);
+        continue;
+      }
       if (!joined.annotations.some(a => a.rule === "naql" && a.range[0] === carrier.start) && failures.length < 25) failures.push(`${surah}:${ayah} missing consonant naql`);
       if (joined.annotations.some(a => a.rule === "qalqalah-sughra" && a.range[0] === carrier.start) && failures.length < 25) failures.push(`${surah}:${ayah} qalqalah despite naql`);
       if (stopped.annotations.some(a => a.rule === "naql" && a.range[0] === carrier.start && a.waqfDependent) && failures.length < 25) failures.push(`${surah}:${ayah} stop naql`);
     }
     console.log(`Checked ${checked} source-confirmed non-nūn consonants before qaṭʿ`);
     expect(checked).toBeGreaterThan(0);
+    expect(kitabiyah).toBe(1);
     expect(failures).toEqual([]);
   }, 600000);
 

@@ -11,9 +11,11 @@ const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path
 describe.skipIf(!corpus)("the coupled lengths in interrogative āl-āna", () => {
   it("keeps substitution of two counts with two on the following vowel", () => {
     for (const ayah of [51, 91]) {
-      for (const maddBadal of [4, 6] as const) {
+      // Ghayth pp. 293–294 also excludes a long second alif with a
+      // short first, independently of the general al-Qāḍī pairing switch.
+      for (const maddBadal of [4, 6] as const) for (const stricterTahrirat of [true, false]) {
         expect(() => annotateVerse(10, ayah, { corpus: corpus!, riwayah: {
-          ...WARSH_AZRAQ, maddBadal, alanIbdalLength: 2, alanBadal: "three-lengths",
+          ...WARSH_AZRAQ, maddBadal, alanIbdalLength: 2, alanBadal: "three-lengths", stricterTahrirat,
         } })).toThrow(/āl-āna/);
       }
       const v = annotateVerse(10, ayah, { corpus: corpus!, riwayah: {
@@ -47,6 +49,25 @@ describe.skipIf(!corpus)("the coupled lengths in interrogative āl-āna", () => 
         if (maddBadal !== 2) expect(pair.wajh?.options).not.toContain("ibdal-2");
       }
   });
+  it("selects exactly the nine sourced connected pairs when the general pairing is lifted", () => {
+    // Al-Budūr gives seven pairs; Ghayth pp. 293–294 adds 4/2 and 4/4.
+    for (const ayah of [51, 91]) for (const first of [2, 4, 6, "tashil"] as const)
+      for (const second of [2, 4, 6] as const) {
+        const permitted = first === "tashil" || first === 6 || first === 4 && second <= 4 || first === 2 && second === 2;
+        const options = { corpus: corpus!, riwayah: { ...WARSH_AZRAQ, stricterTahrirat: false,
+          interrogativeWasl: first === "tashil" ? "tashil" as const : "ibdal" as const,
+          alanIbdalLength: first === "tashil" ? 6 as const : first,
+          alanBadal: "three-lengths" as const, maddBadal: second } };
+        if (!permitted) { expect(() => annotateVerse(10, ayah, options)).toThrow(); continue; }
+        const annotations = annotateVerse(10, ayah, options).annotations;
+        const initial = annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193))!;
+        const latter = annotations.find(a => a.rule === "madd-badal" && a.citation.lines.includes(193))!;
+        expect(initial.wajh?.selected, `${ayah} ${first}/${second}`).toBe(first === "tashil" ? "tashil" : `ibdal-${first}`);
+        expect(initial.counts).toBe(first === "tashil" ? undefined : first);
+        expect(latter.counts).toBe(second);
+        if (second > 2) expect(initial.wajh?.options).not.toContain("ibdal-2");
+      }
+  });
   it("offers all nine pairs at a stop, where the second vowel is stop-induced", () => {
     for (const ayah of [51, 91]) for (const method of ["ibdal-2", "ibdal-6", "tashil"] as const)
       for (const maddArid of [2, 4, 6] as const) {
@@ -60,6 +81,27 @@ describe.skipIf(!corpus)("the coupled lengths in interrogative āl-āna", () => 
         expect(pair.wajh?.selected).toBe(method);
         expect(v.annotations.find(a => a.rule === "madd-arid-lissukun" && a.range[0] >= word.start && a.range[1] <= word.end)?.counts).toBe(maddArid);
         expect(v.annotations.some(a => a.rule === "madd-badal" && a.range[0] >= word.start && a.range[1] <= word.end)).toBe(false);
+      }
+  });
+  it("labels each of the two vowels once, including the four-count treatment", () => {
+    for (const ayah of [51, 91]) for (const first of [2, 4, 6, "tashil"] as const)
+      for (const stopped of [false, true]) for (const maddArid of [2, 4, 6] as const) {
+        const text = corpus!.get(10, ayah)!;
+        const word = tokenize(text, { profile: "kfgqpc" }).words.find(w => w.letters.map(l => String.fromCodePoint(l.base)).join("") === "ءالٰن")!;
+        const firstAlif = word.letters[1]!, secondAlif = word.letters[3]!;
+        const v = annotateVerse(10, ayah, { corpus: corpus!, ...(stopped ? { stopAt: word.index } : {}), riwayah: {
+          ...WARSH_AZRAQ, interrogativeWasl: first === "tashil" ? "tashil" : "ibdal",
+          alanIbdalLength: first === "tashil" ? 2 : first, alanBadal: "qasr-only", maddArid,
+        } });
+        const countedAt = (start: number, end: number) => v.annotations.filter(a =>
+          a.counts !== undefined && a.range[0] < end && start < a.range[1]);
+        const label = `${ayah} ${first} ${stopped ? "stop" : "connection"} ${maddArid}`;
+        expect(countedAt(firstAlif.start, firstAlif.end).map(a => a.counts), label)
+          .toEqual(first === "tashil" ? [] : [first]);
+        expect(countedAt(secondAlif.start, secondAlif.end).map(a => [a.rule, a.counts]), label)
+          .toEqual([[stopped ? "madd-arid-lissukun" : "madd-badal", stopped ? maddArid : 2]]);
+        for (const vowel of [firstAlif, secondAlif])
+          expect(v.annotations.some(a => a.rule === "silent" && a.range[0] === vowel.start), label).toBe(false);
       }
   });
 });

@@ -108,6 +108,8 @@ Construct a parameter set with `{ ...WARSH_AZRAQ, option: value }`. Defaults bel
 
 ## Al-Qāḍī's combination practice
 
+`transmittedReadings` names source-backed readings separately from the currently available `wajh` options. A list attached by the rule takes precedence over the generic metadata pass. Where only the generic fallback is available, it lists the choices displayed under the current settings and does not claim to enumerate all other transmissions.
+
 Al-Qāḍī gives the following pairings in *al-Budūr al-zāhirah*, al-Baqarah, on *li-Ādam* and *min āyah … shayʾ*. The pairings are his presentation of the Shāṭibiyyah readings; they are not explicitly stated as a table in the poem or al-Wāfī. They are applied by default. Setting `stricterTahrirat: false` exposes the individual readings without claiming that every resulting combination is transmitted.
 
 | Badal | Dhawāt al-yāʾ | Līn mahmūz |
@@ -116,11 +118,23 @@ Al-Qāḍī gives the following pairings in *al-Budūr al-zāhirah*, al-Baqarah,
 | 4 | taqlīl | 4 |
 | 6 | fatḥ or taqlīl | 4 or 6 |
 
+The following complete selections keep the other Warsh defaults and work across the corpus with `stricterTahrirat: true`:
+
+| `maddBadal` | `dhawatAlYa` | `maddLinMahmuz` | `maddArid` |
+| --- | --- | --- | --- |
+| 2 | `fath` | 4 | 2 |
+| 4 | `taqlil` | 4 | 4 |
+| 6 | `taqlil` | 6 | 6 |
+
+For example, setting only `maddArid: 2` leaves the default badal at 4 and can be rejected when the two occur in a joined passage. Use the first row, or set `stricterTahrirat: false` to lift al-Qāḍī's pairing; that setting does not establish every combination as transmitted.
+
 Al-Qāḍī states the same four badal–yāʾ combinations whether badal precedes or follows the yāʾ word. In the specific sequence *yā banī Ādam … sawʾāt … al-taqwā*, al-Qāḍī and al-Ṣafāqusī list five readings: badal 2 with fatḥ and unextended wāw; badal 4 with taqlīl and either unextended or medium wāw; and badal 6 with unextended wāw and either fatḥ or taqlīl. Al-Wāfī c118 independently states the four internal *sawʾāt* pairings. Al-Wāfī c180 and al-Qāḍī in al-Anfāl give the two readings of *arākahum*, but the passages inspected do not state a separate badal-pairing table for it. The parameter is independent; that does not establish every pairing as transmitted.
 
 An order-dependent refinement that changes this set according to which word comes first is not stated in the poem or al-Wāfī passages on disk. Al-Qāḍī instead gives the same set in both orders. No different order-dependent table is enforced here.
 
 Ibn Barrī's *al-Durar al-lawāmiʿ* is a useful comparison, not a substitute for the Shāṭibiyyah's enumerated ways: lines 73 and 79–84 discuss badal, its named exceptions, līn and stops; 147–155 distinguish rāʾ words, *arākahum*, hāʾ endings, *al-jār* and *jabbārīn*. His line 175 gives heavy rāʾ for the *sitran* class, whereas al-Shāṭibī 346 and al-Wāfī c191 give the two readings implemented here. Lines 176 and 184 support light first and stopped final rāʾ in *bi-shararin*, and line 179 records the alternative in *firq*.
+
+For *yuʾākhidh*, Ibn Barrī 79 and the wording of al-Shāṭibiyyah 174 report a disagreement. Al-Wāfī on 171–175 rejects the longer transmission and reports consensus for qaṣr. The engine selects and lists two counts; the annotation's derivation records the source disagreement.
 
 For verse-ending inclination in all eleven sūrahs—Ṭā-Hā, al-Najm, al-Maʿārij, al-Qiyāmah, al-Nāziʿāt, ʿAbasa, al-Aʿlā, al-Shams, al-Layl, al-Ḍuḥā, and al-ʿAlaq—al-Qāḍī and al-Ṣafāqusī prefer the later Madinan count; they also report al-Dānī's earlier Madinan approach (*al-Budūr*, Ṭā-Hā p. 207; *Ghayth*, pp. 389–390). Al-Dānī's *al-Bayān*, Ṭā-Hā pp. 182–183, counts both *minnī hudā* and *zahrata l-ḥayāti d-dunyā* in both Madinan counts, so Warsh's latter ending has fixed taqlīl. Both counts leave *fa-ammā man ṭaghā* in al-Nāziʿāt outside the verse endings, giving Warsh both readings. They differ on *ilāhi Mūsā* in Ṭā-Hā: the preferred later count leaves it non-final and permits fatḥ, while the earlier count makes it an ending. At *man tawallā* in al-Najm, the available *Ghayth* transcription assigns the count to the opposite schools from al-Dānī's *al-Bayān*, p. 233, and al-Qāḍī's *al-Budūr*, p. 309. Fatḥ at these last two words is flagged with the respective source disagreement; taqlīl is common to the cited accounts.
 
@@ -130,13 +144,13 @@ The relationship of *al-jār* and *jabbārīn* to the yāʾ words has more than 
 
 Al-Wāfī c114 gives 2/4/6 for badal after a fixed hamzah and after hamzah changed by naql, tashīl, or ibdāl, with the exceptions it lists. For *jāʾa āli*, c129 specifies three badal lengths with tashīl and two ibdāl lengths, giving five readings. Al-Qāḍī (al-Baqarah, pp. 20–21, *āmannā … al-ākhir*) states that an ordinary badal and a badal changed by naql are equalized; he applies the same equalization to a preceding badal and the badal after tashīl in *jāʾa āli* (al-Ḥijr, p. 177). The engine's `maddBadal` is a single global selection and follows this equalization. Al-Wāfī c114 also reports the two policies for the second alif of interrogative *āl-āna* and for *ʿādan al-ūlā*.
 
-At connected *āl-āna*, al-Qāḍī (Yūnus) permits only a short second alif when the first replacement is short; the long replacement and tashīl each permit the three badal lengths. Al-Ṣafāqusī (*Ghayth*, Yūnus pp. 293–296) and Ibn al-Jazarī (*al-Nashr* I:357–358) also discuss a four-count first alif under the obligatory-badal analysis, paired in isolation with a two- or four-count second alif. Al-Ṣafāqusī gives further restrictions when a preceding *āmantum* is joined. He gives different combinations at a stop on the word. The local alternatives for *āl-āna* and *jāʾa āli* hold the other selected parameters fixed. Two lām/stop-inclination derivations still describe the badal restriction without saying that it is optional; their selected readings use the setting correctly.
+At connected *āl-āna*, al-Qāḍī (Yūnus) permits only a short second alif when the first replacement is short; the long replacement and tashīl each permit the three badal lengths. Al-Ṣafāqusī (*Ghayth*, Yūnus pp. 293–296) and Ibn al-Jazarī (*al-Nashr* I:357–358) also discuss a four-count first alif under the obligatory-badal analysis, paired in isolation with a two- or four-count second alif. Al-Ṣafāqusī gives further restrictions when a preceding *āmantum* is joined. He gives different combinations at a stop on the word. The local alternatives for *āl-āna* and *jāʾa āli* hold the other selected parameters fixed. The lām derivations identify al-Qāḍī's badal pairing and state that `stricterTahrirat: false` lifts it.
 
 For a stop on *āl-āna* after a six-count *āmantum*, *Ghayth* p. 292 says that four counts on the first alif leaves two stopped readings, without identifying those two in that passage. The implementation flags this selected first-alif reading and does not claim the three displayed stop lengths are all established for that combination.
 
 For connected short *āmantum*, long first alif and short second alif, al-Ṣafāqusī permits a reading that he reports his teacher forbids (*Ghayth* p. 294). That selected combination is flagged with the disagreement.
 
-Two remaining implementation conflicts require the badal/hamzah package. In both *āl-āna* sites the ordinary badal pass also annotates the first interrogative alif as badal, although it has its own ibdāl or tashīl reading. When stopping on the word, the special hamzah pass also retains its second-alif badal annotation alongside the ʿāriḍ annotation, so their displayed counts can disagree. The source combination checks do not treat the former annotation as an independent earlier badal.
+In *āl-āna*, the interrogative rule carries the first replacement's length. The second alif is carried by `madd-badal` in connection and by `madd-arid-lissukun` at a stop.
 
 For stopping, c115 gives ʿāriḍ 2/4/6 and c113 includes *maʾāb*, a badal word, among its examples. For non-hamzah līn at a stop, c117 gives unextended/4/6; when the final letter is hamzah, it retains Warsh's 4/6 līn-mahmūz readings. Al-Qāḍī on *āmanū … ṭūbā … maʾāb* gives the stop length as at least the preceding badal: 2 permits 2/4/6, 4 permits 4/6, and 6 permits 6. On *ʿallama Ādama … ṣādiqīn* (2:30), he applies the same relationship; al-Ṣafāqusī instead permits all three stop lengths with each badal length. The latter conflict is flagged if the broader choice is selected.
 

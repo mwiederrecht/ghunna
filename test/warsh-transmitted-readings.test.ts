@@ -4,12 +4,22 @@ import { annotateVerse } from "../src/verse.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { annotate } from "../src/engine.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
-import type { Annotation } from "../src/annotation.js";
-import type { TransmittedReading } from "../src/riwayat/warsh/transmitted-readings.js";
+import type { RiwayahParams } from "../src/riwayah.js";
+import type { Annotation, TransmittedReading } from "../src/annotation.js";
+import { transmittedReadings } from "../src/riwayat/warsh/transmitted-readings.js";
+import { tokenize } from "../src/tokenizer.js";
 
 const allReadings = (a: Annotation | undefined) => (a as (Annotation & { transmittedReadings?: TransmittedReading[] }) | undefined)?.transmittedReadings;
 
 describe("transmitted readings alongside choices valid under current settings", () => {
+  it("preserves source-bound readings supplied by the rule", () => {
+    const verse = tokenize("مُوسَىٰ", { profile: "kfgqpc" });
+    const source = [{ reading: "site-specific", source: { work: "site source" } }];
+    const annotation = { rule: "dhawat-al-ya", citation: { text: "shatibiyyah", lines: [291, 292] },
+      transmittedReadings: source } as Annotation;
+    transmittedReadings([annotation], verse, { riwayah: WARSH_AZRAQ });
+    expect(annotation.transmittedReadings).toBe(source);
+  });
   it("names all three ordinary badal lengths even when taḥrīrāt filters wajh", () => {
     const a = annotate("إِيمَٰنٞ", { riwayah: { ...WARSH_AZRAQ, maddBadal: 6, dhawatAlYa: "taqlil" } }).find(x => x.rule === "madd-badal")!;
     expect(a.wajh?.options).not.toContain("2 ḥarakāt");
@@ -17,6 +27,19 @@ describe("transmitted readings alongside choices valid under current settings", 
     expect(allReadings(a)?.every(x => x.source.lines?.includes(171))).toBe(true);
     const exception = annotate("إِسْرَآءِيلَ", { riwayah: WARSH_AZRAQ }).find(x => x.rule === "madd-badal")!;
     expect(allReadings(exception)).toBeUndefined();
+  });
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("does not advertise unavailable yuʾākhidh lengths", () => {
+    // Al-Wāfī on 171–175 rejects the longer report; the rule preserves the
+    // disagreement in its derivation while selecting qaṣr in every setting.
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    for (const [surah, ayah] of [[2, 223], [2, 285], [5, 91], [16, 61], [18, 57], [18, 72], [35, 46]] as const)
+      for (const maddBadal of [2, 4, 6] as const) {
+        const annotations = annotateVerse(surah, ayah, { corpus, riwayah: { ...WARSH_AZRAQ, maddBadal, stricterTahrirat: false } }).annotations;
+        const a = annotations.find(x => x.rule === "madd-badal" && x.derivation.includes("Ibn Barrī 79"))!;
+        expect(a.counts).toBe(2);
+        expect(a.transmittedReadings?.map(r => r.reading)).toEqual(["2 ḥarakāt"]);
+        expect(a.derivation).toContain("disputes the longer transmission");
+      }
   });
   it("names both ordinary līn lengths even when taḥrīrāt filters wajh", () => {
     const a = annotate("شَيْءٖ", { riwayah: { ...WARSH_AZRAQ, maddBadal: 4, dhawatAlYa: "taqlil", maddLinMahmuz: 4 } }).find(x => x.rule === "madd-lin-mahmuz")!;
@@ -79,6 +102,36 @@ describe("transmitted readings alongside choices valid under current settings", 
     const a = annotateVerse(6, 144, { riwayah: WARSH_AZRAQ, corpus }).annotations.find(x => x.rule === "hamzatayn-kalima" && x.citation.lines.includes(192))!;
     expect(allReadings(a)?.map(x => x.reading)).toEqual(["ibdal", "tashil"]);
     expect(allReadings(a)?.every(x => x.source.lines?.includes(192))).toBe(true);
+  });
+
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("can select both readings in the newly covered option families", () => {
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    type Case = { surah: number; ayah: number; rule: string; mode?: "stop"; choices: { reading: string; params?: Partial<RiwayahParams>; openingMimAllah?: 2 | 6 }[] };
+    const cases: Case[] = [
+      { surah: 1, ayah: 1, mode: "stop", rule: "madd-arid-lissukun", choices: [2, 4, 6].map(n => ({ reading: `${n} ḥarakāt`, params: { maddArid: n as 2 | 4 | 6 } })) },
+      { surah: 1, ayah: 2, mode: "stop", rule: "waqf-vowel", choices: ["sukun", "rawm"].map(n => ({ reading: n, params: { stopVowel: n as "sukun" | "rawm" } })) },
+      { surah: 1, ayah: 7, rule: "surah-boundary", choices: ["sakt", "wasl", "basmalah"].map(n => ({ reading: n, params: { surahBoundary: n as "sakt" | "wasl" | "basmalah" } })) },
+      { surah: 2, ayah: 199, rule: "ra-tafkhim", choices: ["tafkhim", "tarqiq"].map(n => ({ reading: n, params: { raTanwinFath: n as "tafkhim" | "tarqiq" } })) },
+      { surah: 3, ayah: 1, rule: "madd-lazim-harfi-mukhaffaf", choices: [6, 2].map(n => ({ reading: `${n} ḥarakāt`, openingMimAllah: n as 2 | 6 })) },
+      { surah: 4, ayah: 36, rule: "taqlil", choices: ["taqlil", "fath"].map(n => ({ reading: n, params: { jarJabbar: n as "taqlil" | "fath" } })) },
+      { surah: 6, ayah: 164, rule: "ya-idafah", choices: ["sukun", "fath"].map(n => ({ reading: n, params: { mahyaya: n as "sukun" | "fath" } })) },
+      { surah: 8, ayah: 44, rule: "ra-tarqiq", choices: ["taqlil", "fath"].map(n => ({ reading: n, params: { arakahum: n as "taqlil" | "fath" } })) },
+      { surah: 55, ayah: 15, mode: "stop", rule: "madd-lin", choices: ["qasr", 4, 6].map(n => ({ reading: n === "qasr" ? "qasr (unextended)" : `${n} ḥarakāt`, params: { maddLinStop: n as "qasr" | 4 | 6 } })) },
+      { surah: 68, ayah: 1, rule: "idgham-bighunnah", choices: ["idgham", "izhar"].map(n => ({ reading: n, params: { noonQalam: n as "idgham" | "izhar" } })) },
+      { surah: 77, ayah: 20, rule: "idgham-riwayah", choices: ["complete", "partial"].map(n => ({ reading: n, params: { nakhluqkum: n as "complete" | "partial" } })) },
+    ];
+    for (const c of cases) {
+      const base = annotateVerse(c.surah, c.ayah, { corpus, ...(c.mode ? { mode: c.mode } : {}), riwayah: { ...WARSH_AZRAQ, stricterTahrirat: false } });
+      const site = base.annotations.find(a => a.rule === c.rule && c.choices.every(choice => a.wajh?.options.includes(choice.reading)));
+      expect(site, `${c.surah}:${c.ayah} ${c.rule}`).toBeDefined();
+      for (const choice of c.choices) {
+        expect(site?.transmittedReadings?.some(r => r.reading === choice.reading), `${c.surah}:${c.ayah} ${choice.reading}`).toBe(true);
+        const selected = annotateVerse(c.surah, c.ayah, { corpus, ...(c.mode ? { mode: c.mode } : {}), ...(choice.openingMimAllah ? { openingMimAllah: choice.openingMimAllah } : {}),
+          riwayah: { ...WARSH_AZRAQ, stricterTahrirat: false, ...choice.params } });
+        expect(selected.annotations.some(a => a.range[0] === site!.range[0] && a.range[1] === site!.range[1] && a.wajh?.selected === choice.reading),
+          `${c.surah}:${c.ayah} cannot select ${choice.reading}`).toBe(true);
+      }
+    }
   });
 
 });
