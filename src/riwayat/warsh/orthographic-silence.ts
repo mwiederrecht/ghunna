@@ -16,9 +16,9 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
     if (seen?.base === SEEN && seen.vowel === "fatha" && carrier?.base === ALEF_HAMZA_ABOVE && carrier.vowel === "damma" &&
         waw?.base === WAW && isSakin(waw) && ra?.base === REH && ra.vowel === "kasra" && ya?.base === YEH &&
         kaf?.base === KAF && mim?.base === MEEM && written.length === 7) {
-      out.push({ rule: "silent", name: meta.name, range: [carrier.start, waw.end],
-        trigger: { letters: chars.slice(carrier.start, waw.end).join(""), description: meta.name.english },
-        derivation: "one of these written seats is extra: al-Dānī identifies the wāw as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 456 prefers the alif; the hamzah's ḍammah is short",
+      out.push({ rule: "silent", name: meta.name, range: [waw.start, waw.end],
+        trigger: { letters: chars.slice(waw.start, waw.end).join(""), description: meta.name.english },
+        derivation: "the written wāw is not pronounced here; retain the preceding hamzah and its short ḍammah. Al-Dānī identifies the wāw as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 456 prefers the alif in his analysis of the spelling",
         citation: meta.citation, waqfDependent: false, confidence: "flagged" });
     }
     // Al-Nashr 1:457 records opposite manuscript analyses of the two
@@ -32,10 +32,10 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
       letters[1]?.base === FEH && letters[2]?.base === ALEF_HAMZA_BELOW && letters[2]?.vowel === "kasra" &&
       letters[3]?.base === YEH && letters[4]?.base === NOON;
     if (disputedBi || disputedAfain) {
-      const alif = letters[disputedBi ? 1 : 2]!, ya = letters[disputedBi ? 2 : 3]!;
-      out.push({ rule: "silent", name: meta.name, range: [alif.start, ya.end],
-        trigger: { letters: chars.slice(alif.start, ya.end).join(""), description: meta.name.english },
-        derivation: "one of the written alif and yāʾ seats is extra: some rasm authorities identify the yāʾ, while Ibn al-Jazarī in al-Nashr vol. 1 p. 457 identifies the alif",
+      const ya = letters[disputedBi ? 2 : 3]!;
+      out.push({ rule: "silent", name: meta.name, range: [ya.start, ya.end],
+        trigger: { letters: chars.slice(ya.start, ya.end).join(""), description: meta.name.english },
+        derivation: "this written yāʾ is not pronounced; retain the hamzah on the preceding alif. Some rasm authorities identify the yāʾ as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 457 identifies the alif in his analysis of the spelling",
         citation: meta.citation, waqfDependent: false, confidence: "flagged" });
     }
     // In nabaʾi and malāʾihi/malāʾihim, al-Nashr 1:452,454 records
@@ -49,11 +49,11 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
       written[offset + 3]?.base === YEH && written[offset + 3]?.sukun && written[offset + 4]?.base === HEH &&
       (written.length === offset + 5 || written[offset + 5]?.base === MEEM);
     if (naba || mala) {
-      const carrier = written[(naba ? 0 : offset) + 2]!, ya = written[(naba ? 0 : offset) + 3]!;
-      out.push({ rule: "silent", name: meta.name, range: [carrier.start, ya.end],
-        trigger: { letters: chars.slice(carrier.start, ya.end).join(""), description: meta.name.english },
-        derivation: mala ? "one of the written alif and yāʾ seats is extra: al-Dānī and al-Shāṭibī identify the yāʾ, while Ibn al-Jazarī in al-Nashr vol. 1 p. 454 identifies the alif" :
-          "one of the written alif and yāʾ seats is extra: some rasm authorities identify the yāʾ, while Ibn al-Jazarī in al-Nashr vol. 1 p. 452 identifies the alif",
+      const ya = written[(naba ? 0 : offset) + 3]!;
+      out.push({ rule: "silent", name: meta.name, range: [ya.start, ya.end],
+        trigger: { letters: chars.slice(ya.start, ya.end).join(""), description: meta.name.english },
+        derivation: mala ? "this written yāʾ is not pronounced; retain the hamzah on the preceding alif. Al-Dānī and al-Shāṭibī identify the yāʾ as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 454 identifies the alif in his analysis of the spelling" :
+          "this written yāʾ is not pronounced; retain the hamzah on the preceding alif. Some rasm authorities identify the yāʾ as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 452 identifies the alif in his analysis of the spelling",
         citation: meta.citation, waqfDependent: false, confidence: "flagged" });
     }
     // The conventional alif in miʾah is a spelling seat, not a vowel.

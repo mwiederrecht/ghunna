@@ -28,20 +28,24 @@ it.skipIf(!existsSync(path))("does not turn the extra yāʾ of nabaʾi into a lo
   const v = annotateVerse(6,35,{riwayah:WARSH_AZRAQ,corpus});
   const word = tokenize(v.text,{profile:"kfgqpc"}).words.find(w=>w.start<=182&&182<w.end)!;
   const stopped = annotateVerse(6,35,{riwayah:WARSH_AZRAQ,corpus,stopAt:word.index});
+  const hamza = word.letters.find(l=>HAMZA_FAMILY.has(l.base))!;
+  const extraYa = word.letters.at(-1)!;
+  expect(stopped.annotations.some(a=>a.rule==="silent"&&a.range[0]<=hamza.start&&hamza.start<a.range[1])).toBe(false);
+  expect(stopped.annotations.some(a=>a.rule==="silent"&&a.range[0]===extraYa.start)).toBe(true);
   expect(stopped.annotations.filter(a=>a.rule.startsWith("madd-")&&a.range[0]>=word.start&&a.range[1]<=word.end)).toEqual([]);
 });
 
-it.skipIf(!existsSync(path))("never hides a pronounced written hamzah under a silent range in the joined corpus", () => {
+it.skipIf(!existsSync(path))("never hides a pronounced written hamzah under a silent range across the corpus", () => {
   const rows: Array<{sura_no:number;aya_no:number}> = JSON.parse(readFileSync(path,"utf8"));
   const corpus = loadRiwayahCorpus(rows), conflicts: string[] = [];
-  for (const row of rows) {
-    const v = annotateVerse(row.sura_no,row.aya_no,{riwayah:WARSH_AZRAQ,corpus});
+  for (const row of rows) for (const mode of ["continue", "stop", "both"] as const) {
+    const v = annotateVerse(row.sura_no,row.aya_no,{riwayah:WARSH_AZRAQ,corpus,mode});
     const letters = tokenize(v.text,{profile:"kfgqpc"}).words.flatMap(w=>w.letters);
     for (const a of v.annotations.filter(x=>x.rule==="silent")) for (const h of letters) {
       if (!HAMZA_FAMILY.has(h.base) || !(a.range[0] <= h.start && h.start < a.range[1])) continue;
       const explicitlyDropped = /naql|hamzah[^.;]*(?:omitted|dropped|deleted|elided)|(?:omitted|dropped|deleted|elided)[^.;]*hamzah/iu.test(a.derivation);
       const treatment = v.annotations.some(x=>x.rule==="naql"&&x.range[0]<=h.start&&h.start<x.range[1]);
-      if (!explicitlyDropped && !treatment && conflicts.length < 50) conflicts.push(`${row.sura_no}:${row.aya_no}@${h.start}: ${a.derivation}`);
+      if (!explicitlyDropped && !treatment && conflicts.length < 50) conflicts.push(`${row.sura_no}:${row.aya_no}/${mode}@${h.start}: ${a.derivation}`);
     }
   }
   expect(conflicts).toEqual([]);

@@ -41,7 +41,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json") || !exis
 
 it("keeps disputed alif and yāʾ seats explicitly flagged", () => {
   // Ibn al-Jazarī, al-Nashr vol. 1 p. 457, records opposite rasm analyses.
-  for (const text of ["بِأَيَيْدٖ", "بِأَييِّكُمُ", "أَفَإِيْنْ"]) {
+  for (const text of ["بِأَيْيْدٖ", "بِأَييِّكُمُ", "أَفَإِيْنْ"]) {
     const annotations = annotate(text, opts);
     const dispute = annotations.find(a => a.rule === "silent" && a.derivation.includes("al-Nashr"));
     expect(dispute?.confidence, text).toBe("flagged");
@@ -56,10 +56,13 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("retain
   const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
   for (const [s, ayah, offset] of [[6,35,182],[7,102,81],[10,75,75],[10,83,97],[11,97,24],
     [23,47,24],[28,32,177],[43,45,69],[7,145,160],[21,37,35]] as const) {
-    const annotations = annotateVerse(s, ayah, { riwayah: WARSH_AZRAQ, corpus }).annotations;
-    const a = annotations.find(x => x.rule === "silent" && x.range[0] === offset);
+    const verse = annotateVerse(s, ayah, { riwayah: WARSH_AZRAQ, corpus });
+    const annotations = verse.annotations;
+    const word = tokenize(verse.text, { profile: "kfgqpc" }).words.find(w => w.start <= offset && offset < w.end)!;
+    const a = annotations.find(x => x.rule === "silent" && x.derivation.includes("al-Nashr") && x.range[0] >= word.start && x.range[1] <= word.end);
     expect(a?.confidence, `${s}:${ayah}@${offset}`).toBe("flagged");
     expect(a?.derivation).toContain("al-Nashr");
+    expect(a!.range[0]).toBeGreaterThan(offset); // the sounded hamzah is retained
     expect(annotations.some(x => x.rule.startsWith("madd-") && x.range[0] < a!.range[1] && a!.range[0] < x.range[1]), `${s}:${ayah}`).toBe(false);
   }
 });
