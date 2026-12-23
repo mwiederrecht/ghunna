@@ -30,6 +30,14 @@ describe("KFGQPC Uthmani profile", () => {
     expect(t.words[0]!.letters[0]!.vowel).toBe("fatha");
     expect(tokenizeKfgqpcUthmani("ءَآ").words[0]!.letters.map((l) => l.base)).toEqual([0x0621, 0x0627]);
   });
+  it("accepts a terminal verse-number suffix while preserving source offsets", () => {
+    const text = "بَ ١٢٣";
+    const withNumber = tokenizeKfgqpcUthmani(text);
+    const withoutNumber = tokenizeKfgqpcUthmani("بَ");
+    expect(withNumber.words).toEqual(withoutNumber.words);
+    expect(withNumber.text).toBe(text);
+    expect(() => tokenizeKfgqpcUthmani("بَ ١ بَ")).toThrow();
+  });
   it("recognizes the dagger-alif hamzah seat in the spelling of 2:72", () => {
     const word = tokenizeKfgqpcUthmani("فَٱدَّٰرَٰءۡتُمۡ").words[0]!;
     expect(word.letters[5]).toMatchObject({ base: HAMZA, start: 9, end: 12, sukun: true });
@@ -61,6 +69,10 @@ describe("KFGQPC Uthmani profile", () => {
       for (const row of rows) {
         const text = row.aya_text.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
         const parsed = tokenizeKfgqpcUthmani(text);
+        const raw = tokenizeKfgqpcUthmani(row.aya_text);
+        expect(raw.words).toEqual(parsed.words);
+        expect(raw.signs).toEqual(parsed.signs);
+        expect(raw.text).toBe(row.aya_text);
         for (const word of parsed.words) for (const letter of word.letters) {
           if (letter.start < word.start || letter.end > word.end || letter.end <= letter.start) invalidRanges++;
         }

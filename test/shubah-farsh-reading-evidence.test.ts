@@ -60,7 +60,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
     else if (entry.word === "yarishun") pair(REH, "vowel", "damma", "kasra");
     else if (entry.word === "ibna-ummi") pair(MEEM, "vowel", "kasra", "fatha");
     else if (entry.word === "madhirah") pair(TEH_MARBUTA, "tanwin", "damm", "fath");
-    else if (entry.word === "yumsikun") pair(SEEN, "shadda", false, true);
+    else if (entry.word === "yumsikun") { pair(SEEN, "shadda", false, true); pair(MEEM, "vowel", null, "fatha"); expect(letter(a, MEEM)?.sukun, ref).toBe(true); }
     else if (entry.word === "shirkan") pair(SHEEN, "vowel", "kasra", "damma");
     else if (entry.word === "muhin") pair(NOON, "tanwin", "damm", null);
     else if (entry.word === "kayda") pair(DAL, "vowel", "fatha", "kasra");
@@ -69,7 +69,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
     } else if (entry.word === "hayıya") {
       expect(a.letters.filter((l) => l.base === YEH).map((l) => l.vowel), ref).toEqual(["kasra", "fatha"]); expect(letter(b, YEH)?.shadda, ref).toBe(true);
     } else if (entry.word === "silm") pair(SEEN, "vowel", "kasra", "fatha");
-    else if (entry.word === "nurahu") pair(REH, "vowel", "fatha", "kasra");
+    else if (entry.word === "nurahu") { pair(REH, "vowel", "fatha", "kasra"); pair(HEH, "vowel", "damma", "kasra"); }
     else if (entry.word === "mutimm") {
       const finalMim = (word: typeof a) => word.letters.filter((l) => l.base === MEEM).at(-1);
       expect(finalMim(a)?.tanwin, ref).toBe("damm"); expect(finalMim(b)?.tanwin, ref).toBeNull();

@@ -70,3 +70,18 @@ export const SHUBAH_INTERROGATIVE_ARTICLE = {
     { surah: 10, ayah: 91, wordIndex: 0 }, { surah: 27, ayah: 59, wordIndex: 8 },
   ],
 } as const;
+
+/** Al-Shāṭibiyyah 495–497 and al-Wāfī: ʿĀṣim breaks the meeting of
+ * ordinary final sukūn or tanwīn with a following waṣl-initial word whose
+ * starting vowel is ḍamma by kasra. Lexical and grammatical exceptions
+ * (such as a plural pronoun) must be resolved by the caller first. */
+export function shubahFirstSakinBeforeDammWasl(context: {
+  readonly continues: boolean;
+  readonly first: "ordinary-consonant" | "tanwin" | "exception-or-unknown";
+  readonly nextBeginsWithWasl: boolean;
+  readonly nextInitialVowel: "fatha" | "kasra" | "damma" | null;
+}): { readonly line: 495; readonly vowel: "kasra" } | undefined {
+  if (!context.continues || context.first === "exception-or-unknown" ||
+      !context.nextBeginsWithWasl || context.nextInitialVowel !== "damma") return undefined;
+  return { line: 495, vowel: "kasra" };
+}

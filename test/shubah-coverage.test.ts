@@ -56,6 +56,7 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
   expect(hafs).toHaveLength(6236);
   expect(shubah).toHaveLength(6236);
   const unresolved: string[] = [], segmented: string[] = [], shiftedAnchors: string[] = [], entriesWithoutLiteralDifference: string[] = [], firstUnmatched: string[] = [];
+  const candidateCounts = new Map<string, number>();
   let differences = 0, withoutCandidate = 0, candidates = 0, conventions = 0;
   for (let i = 0; i < shubah.length; i++) {
     const s = shubah[i]!, h = hafs[i]!;
@@ -71,7 +72,10 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
     for (const difference of result.differences) {
       differences++;
       if (difference.category !== "unreviewed") conventions++;
-      else if (difference.candidateEntries.length) candidates++;
+      else if (difference.candidateEntries.length) {
+        candidates++;
+        for (const id of difference.candidateEntries) candidateCounts.set(id, (candidateCounts.get(id) ?? 0) + 1);
+      }
       else {
         withoutCandidate++;
         if (firstUnmatched.length < 100) firstUnmatched.push(`${ref}:${difference.shubahIndices.join(",")}`);
@@ -79,7 +83,7 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
     }
     for (const id of result.entriesWithoutLiteralDifference) entriesWithoutLiteralDifference.push(`${ref}:${id}`);
   }
-  console.log({ unresolved, segmented, shiftedAnchors, differences, conventions, candidates, withoutCandidate, entriesWithoutLiteralDifference, firstUnmatched });
+  console.log({ unresolved, segmented, shiftedAnchors, differences, conventions, candidates, withoutCandidate, entriesWithoutLiteralDifference, firstUnmatched, mostFrequentCandidates: [...candidateCounts].sort((a, b) => b[1] - a[1]).slice(0, 30) });
   expect(unresolved).toEqual([]);
   expect(segmented).toEqual(["36:22", "37:17", "41:51"]);
   expect(shiftedAnchors).toEqual([]);

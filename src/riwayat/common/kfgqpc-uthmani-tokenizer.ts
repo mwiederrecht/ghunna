@@ -33,6 +33,12 @@ export function tokenizeKfgqpcUthmani(text: string): TokenizedVerse {
   for (let i = 0; i < cps.length; i++) {
     const cp = cps[i]!.codePointAt(0)!;
     if (cp === 0x20 || cp === 0xa0) { close(i); continue; }
+    // The supplied aya_text fields append the verse number as Arabic-Indic
+    // digits after a space. It is metadata, not a word or recitation sign.
+    // Only a terminal digit run is accepted; embedded digits remain errors.
+    if (cp >= 0x0660 && cp <= 0x0669 && i > 0 &&
+        (cps[i - 1] === " " || cps[i - 1] === "\u00a0") &&
+        cps.slice(i).every((ch) => { const n = ch.codePointAt(0)!; return n >= 0x0660 && n <= 0x0669; })) break;
     if (cp === 0x200d || cp === 0x200f) continue;
     if (STRUCTURE.has(cp)) {
       signs.push({ cp, afterWord: words.length - (letters.length ? 0 : 1), at: i });

@@ -169,6 +169,11 @@ either; and U+06DB ۛ marks a paired stop, where one stops at one member of
 the pair rather than both. These are suggestions or instructions for choosing
 a stop, not evidence for rules in uninterrupted recitation.
 
+The family profile accepts the Arabic-Indic verse number appended to an
+`aya_text` field when it is a terminal digit run preceded by whitespace. It
+keeps the original input string and source offsets, while excluding that suffix
+from words and signs. Embedded digit runs remain invalid input.
+
 The outcome signs are recorded as hints, never used to choose a recitation
 rule. In particular, the profile does not yet reconstruct an unprinted
 fatḥah from U+065C or kasr tanwīn from kasrah plus U+06ED; lexical
