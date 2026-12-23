@@ -176,6 +176,9 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         (!match||match.sourceIndex===left.sourceIndex+1)&&
         (!nextForQa||nextForQa.sourceIndex===left.sourceIndex+2)&&
         targetWords[i-1]&&source[left.sourceIndex]&&source[left.sourceIndex+1]&&
+        target.word.letters[0]?.base===ALEF&&
+        HAMZA_FAMILY.has(source[left.sourceIndex+1]!.word.letters[0]?.base??-1)&&
+        !!source[left.sourceIndex+1]!.word.letters[0]?.vowel&&
         naqlPredecessorMatches(targetWords[i-1]!.word,source[left.sourceIndex]!.word,target.word,source[left.sourceIndex+1]!.word,
           policy?.followingWordException?.(surah,target.ayah,target.index,source[left.sourceIndex+1]!.ayah,source[left.sourceIndex+1]!.index)??false)){
         match={sourceIndex:left.sourceIndex+1,strength:"weak"};
@@ -215,15 +218,23 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         // An explicitly unmatched lexical word may lie immediately before
         // a safe match. Preserve the source offset across it, bounded by
         // exact anchors. At a stream end use two preceding exact anchors.
-        const earlier=pairs[i-2],earliest=pairs[i-3];
+        const earlier=pairs[i-2];
         if(!left&&earlier?.strength==="exact"&&earlier.sourceIndex===match.sourceIndex-2){
           if(match.strength==="weak"&&right?.strength==="exact"&&right.sourceIndex===match.sourceIndex+1)anchored=true;
-          if(match.strength==="exact"&&earliest?.strength==="exact"&&earliest.sourceIndex===match.sourceIndex-3)anchored=true;
         }
         if(match.strength==="weak"&&i===targetWords.length-1&&match.sourceIndex===source.length-1&&
           left?.strength==="exact"&&earlier?.strength==="exact"&&
           left.sourceIndex===match.sourceIndex-1&&earlier.sourceIndex===match.sourceIndex-2)anchored=true;
       }
+      // An exact word can precede a two-target/one-source division. In
+      // addition to two exact predecessors, require the divided words to
+      // concatenate to the next source word and a further exact anchor.
+      if(!anchored&&match.strength==="exact"&&(!left||left.strength==="weak"&&left.sourceIndex===match.sourceIndex-1)&&
+        pairs[i-2]?.strength==="exact"&&pairs[i-3]?.strength==="exact"&&
+        pairs[i-2]!.sourceIndex===match.sourceIndex-2&&pairs[i-3]!.sourceIndex===match.sourceIndex-3&&
+        !pairs[i+1]&&pairs[i+2]?.sourceIndex===match.sourceIndex+1&&pairs[i+3]?.strength==="exact"&&
+        pairs[i+3]!.sourceIndex===match.sourceIndex+2&&targetWords[i+1]&&targetWords[i+2]&&source[match.sourceIndex+1]&&
+        tanwinSkeleton(targetWords[i+1]!.word)+tanwinSkeleton(targetWords[i+2]!.word)===tanwinSkeleton(source[match.sourceIndex+1]!.word))anchored=true;
       // At a sūrah end an exact final word has no right neighbor. A weak
       // predecessor and two exact predecessors still establish its unique
       // gap-free position when it also ends the source stream.
@@ -263,6 +274,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
       if(!anchored&&match.strength==="exact"&&right2?.strength==="exact"&&
         right2.sourceIndex===match.sourceIndex+2&&(!next||next.sourceIndex===match.sourceIndex+1)&&
         targetNext&&sourceNext&&source[match.sourceIndex]&&
+        targetNext.letters[0]?.base===ALEF&&HAMZA_FAMILY.has(sourceNext.letters[0]?.base??-1)&&!!sourceNext.letters[0]?.vowel&&
         naqlPredecessorMatches(target.word,source[match.sourceIndex]!.word,targetNext,sourceNext,
           policy?.followingWordException?.(surah,targetWords[i+1]!.ayah,targetWords[i+1]!.index,source[match.sourceIndex+1]!.ayah,source[match.sourceIndex+1]!.index)??false))anchored=true;
       if (anchored) row[target.index] = source[match.sourceIndex]?.word;

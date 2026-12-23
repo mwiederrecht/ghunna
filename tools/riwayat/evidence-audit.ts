@@ -11,7 +11,7 @@ import { annotateVerse } from "../../src/verse.js";
 import { WARSH_AZRAQ } from "../../src/riwayah.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { tanwinSkeleton } from "../../src/riwayat/common/tanwin-key.js";
-import { independentHafsWords, independentIbdalCorresponds } from "./independent-ibdal.js";
+import { independentHafsMatches, independentIbdalCorresponds } from "./independent-ibdal.js";
 type Cell = "yes/yes" | "yes/no" | "no/yes" | "no/no";
 type Family = "iqlab" | "silent" | "source-silent-hamza-seat" | "naql-carrier" | "sila" | "independent-sila" | "aligned-ibdal" | "independent-ibdal" | "independent-lin-seat" | "independent-cross-hamza" | "cross-vowel-agreement" | "independent-same-hamza" | "same-hamza-source-agreement" | "prefixed-wasl" | "article-naql" | "contracted-article-naql" | "cross-word-naql" | "cross-verse-naql";
 type FamilyResult = { cells:Record<Cell,number>; mixed:Array<{ref:string;cell:Cell;reason:string}>; skipped:number; skippedSites:Array<{ref:string;reason:string}>; notes:Array<{ref:string;reason:string}> };
@@ -37,6 +37,24 @@ const sameHamzaSourceDecisions:Record<string,string>={
   "3:80@60":"the initial long vowel belongs to ātaynākum; Nāfiʿ's suffix differs from Ḥafṣ (564–565; al-Wāfī on 564–565)",
   "37:17@7":"the editions divide the words differently; the intervening wāw is moving for Warsh (995–996; al-Wāfī on 995–996)",
   "37:130@18":"Nāfiʿ reads āli yāsīn where Ḥafṣ reads ilyāsīn (999–1000; al-Wāfī on 999–1000)",
+};
+// These positions cannot be compared letter-for-letter with a single Ḥafṣ
+// word. The cited readings establish the sounded vowel at each position;
+// they do not turn the skipped comparison into an alignment claim.
+const silentSeatSourceDecisions:Record<string,string>={
+  ...Object.fromEntries(["2:90@214","3:112@279","3:181@152","4:154@93","5:22@119"].map(ref=>
+    [ref,"Nāfiʿ retains the hamzah in the plural Prophet form; the following alif is a long vowel (458–459, 168–170; al-Wāfī on those lines)"])),
+  "3:80@60":"Nāfiʿ reads ātaynākum with its initial long vowel, although the suffix differs from Ḥafṣ (564–565, 168–170; al-Wāfī on those lines)",
+  ...Object.fromEntries(["7:122@19","20:70@8","26:48@8"].map(ref=>
+    [ref,"the interrogative āmantum has a long alif from the third hamzah, unlike the Ḥafṣ form (189–191; al-Wāfī on those lines)"])),
+  ...Object.fromEntries(["10:51@45","10:91@2"].map(ref=>
+    [ref,"the interrogative āl-āna has a treated waṣl hamzah, with the stated long and short alternatives after naql (192–194; al-Wāfī on those lines)"])),
+  "37:17@7":"the moving wāw precedes ābāʾunā; the initial alif is a long vowel (995–996, 168–170; al-Wāfī on those lines)",
+  "37:130@18":"Nāfiʿ reads āli yāsīn with a long alif where Ḥafṣ reads ilyāsīn (999–1000; al-Wāfī on those lines)",
+};
+const finalAlifFarsh:Record<string,string>={
+  "3:115@16":"Nāfiʿ reads the plural verb with tāʾ where Ḥafṣ reads yāʾ; its plural ending remains (566; al-Wāfī on 566)",
+  "30:38@40":"Nāfiʿ reads the plural second-person verb with sākin wāw where Ḥafṣ reads a third-person verb with moving wāw (959; al-Wāfī on 959)",
 };
 const articleSourceDecisions:Record<string,string>={
   "7:1@2":"this lām names a disconnected opening letter in alif-lām-mīm-ṣād, not an article (177–178; al-Wāfī on 177–178)",
@@ -118,10 +136,12 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
   for (const line of readFileSync("vendor/quran-uthmani-current.txt", "utf8").split("\n")) {
     const [s,a,text] = line.split("|"); if(s && a && text) tanzil.set(`${s}|${a}`,text);
   }
-  const independent=existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")?independentHafsWords(corpus):undefined;
+  const independentPositions=existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")?independentHafsMatches(corpus):undefined;
+  const independent=independentPositions&&new Map([...independentPositions].map(([ref,words])=>[ref,words.map(match=>match?.word)]));
   for (const [i,row] of rows.entries()) {
     const text=corpus.get(row.sura_no,row.aya_no)!, words=tokenize(text,{profile:"kfgqpc"}).words;
     const annotations=annotateVerse(row.sura_no,row.aya_no,{riwayah:WARSH_AZRAQ,corpus}).annotations;
+    const checkedCrossWordNaql=new Map<number,string>();
     const naqlRanges=new Set<string>();
     for(const a of annotations)if(a.rule==="naql"){
       const range=a.range.join(":");
@@ -148,6 +168,8 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const evidence=HAMZA_FAMILY.has(sourceInitial.base)&&originalSakinEvidence(sourceBefore);
         record("cross-verse-naql",ref,predicted,evidence,()=>"the source and verse-boundary transfer require an individual decision (226; al-Wāfī c142)");
         if(predicted&&evidence){
+          checkedCrossWordNaql.set(first.start,
+            "the aligned Ḥafṣ words across the verse boundary have initial qaṭʿ after a sākin or tanwīn; al-Wāfī gives its transfer in connection (226)");
           const sl=sourceBefore.letters.at(-1),sp=sourceBefore.letters.at(-2);
           const sourceTanwin=!!sl?.tanwin||!!sl&&[ALEF,ALEF_MAKSURA].includes(sl.base)&&!!sp?.tanwin;
           const tl=before.letters.at(-1),tp=before.letters.at(-2),carrier=tl?.base===ALEF&&tp?.base===WAW?tp:tl;
@@ -174,6 +196,12 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
       }
       const evidence=HAMZA_FAMILY.has(sourceInitial.base)&&originalSakinEvidence(sourceBefore);
       const left=tanwinSkeleton(before),right=tanwinSkeleton(after);
+      if(predicted&&evidence)checkedCrossWordNaql.set(first.start,
+        "the aligned Ḥafṣ source words have initial qaṭʿ after a sākin or tanwīn; al-Wāfī gives its transfer in connection (226)");
+      else if(predicted&&left==="قل"&&right==="اولو")checkedCrossWordNaql.set(first.start,
+        "Nāfiʿ has the sākin imperative qul where Ḥafṣ has qāla, followed by qaṭʿ (226, 1023; al-Wāfī on those lines)");
+      else if(predicted&&left==="بلغ"&&right==="امره")checkedCrossWordNaql.set(first.start,
+        "Nāfiʿ has tanwīn on bālighun where Ḥafṣ omits it, before qaṭʿ (226, 1074; al-Wāfī on those lines)");
       record("cross-word-naql",ref,predicted,evidence,()=>left==="ان"&&right==="اسر" ?
         "Nāfiʿ reads isri with waṣl, unlike the aligned Ḥafṣ qaṭʿ (765; al-Wāfī f223)" :
         left==="قل"&&right==="اولو" ? "Nāfiʿ has the sākin imperative qul where Ḥafṣ has qāla (1023; al-Wāfī f415)" :
@@ -203,6 +231,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
     for(const word of words) {
       const sourceLetters=aligned?.[word.index]?.letters.filter(l=>![SMALL_WAW,SMALL_YEH].includes(l.base));
       const target=word.letters.filter(l=>![SMALL_WAW,SMALL_YEH].includes(l.base));
+      const independentPosition=independentPositions?.get(`${row.sura_no}:${row.aya_no}`)?.[word.index];
       const independentWord=independent?.get(`${row.sura_no}:${row.aya_no}`)?.[word.index];
       const independentLetters=independentWord?.letters.filter(l=>![SMALL_WAW,SMALL_YEH].includes(l.base));
       if(target[0]?.base===HAMZA&&target[0].vowel==="fatha"&&target[1]?.base===ALEF&&target[2]){
@@ -368,15 +397,104 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
       for(const letter of word.letters){
         const ref=`${row.sura_no}:${row.aya_no}@${letter.start}`;
         const starts=(rule:string)=>annotations.some(a=>a.rule===rule&&a.range[0]===letter.start);
+        const sourceBackedSilence=(a:typeof annotations[number]):string|undefined=>{
+          const independentLettersForSilence=independentWord?.letters;
+          const sourceRef=independentPosition?`${row.sura_no}:${independentPosition.ayah}:${independentPosition.word.index}`:undefined;
+          if(a.derivation==="this final alif is an unpronounced orthographic separator"&&
+            letter===word.letters.at(-1)&&letter.base===ALEF){
+            if(finalAlifFarsh[ref])return finalAlifFarsh[ref];
+            const original=(independentLettersForSilence??aligned?.[word.index]?.letters)?.filter(l=>![DAGGER_ALIF,SMALL_WAW,SMALL_YEH].includes(l.base));
+            const targetLetters=word.letters.filter(l=>![DAGGER_ALIF,SMALL_WAW,SMALL_YEH].includes(l.base));
+            const last=original?.at(-1),before=original?.at(-2);
+            if(last?.base===ALEF&&(last.sukun||last.silent==="always")&&before&&
+              [WAW,0x0624].includes(before.base)&&targetLetters.at(-2)?.base===before.base)
+              return independentLettersForSilence?`the independent KFGQPC Ḥafṣ word ${sourceRef} marks the final alif after ${before.base===WAW?"wāw":"a hamzah on wāw"} as non-vocalic; al-Wāfī describes the conditions for a sounded long alif (168–170)`:
+                "the aligned Tanzil source marks the final alif after wāw as non-vocalic; al-Wāfī describes the conditions for a sounded long alif (168–170)";
+            if(["39:33@57","55:20@32"].includes(ref)&&targetLetters.at(-2)?.base===0x0624&&last&&HAMZA_FAMILY.has(last.base))
+              return `the independent Ḥafṣ word ${sourceRef} has the corresponding final hamzah without the additional alif; al-Wāfī describes the conditions for a sounded long alif (168–170)`;
+          }
+          if(a.derivation.startsWith("the first written wāw")&&independentLettersForSilence&&
+            independentLettersForSilence.some((l,i)=>l.base===WAW&&l.sukun&&
+              HAMZA_FAMILY.has(independentLettersForSilence[i-1]?.base??-1)&&independentLettersForSilence[i+1]?.base===LAM))
+            return `the independent KFGQPC Ḥafṣ word ${sourceRef} marks the first wāw as non-vocalic before the vowelled lām; the long-vowel conditions are described by al-Wāfī (168–170)`;
+          if(a.derivation.startsWith("the first written wāw")&&aligned?.[word.index]?.letters.some((l,i,ls)=>
+            l.base===WAW&&l.silent==="always"&&HAMZA_FAMILY.has(ls[i-1]?.base??-1)&&ls[i+1]?.base===LAM))
+            return "the aligned Tanzil source marks the first wāw as non-vocalic before the vowelled lām; al-Wāfī describes the long-vowel conditions (168–170)";
+          if(a.derivation.startsWith("the historical alif in miʾah")&&independentLettersForSilence&&
+            independentLettersForSilence.some((l,i)=>l.base===ALEF&&l.sukun&&
+              independentLettersForSilence[i-1]?.base===MEEM&&independentLettersForSilence[i-1]?.vowel==="kasra"&&
+              HAMZA_FAMILY.has(independentLettersForSilence[i+1]?.base??-1)))
+            return `the independent KFGQPC Ḥafṣ word ${sourceRef} marks the historical alif as non-vocalic (168–170, 837; al-Wāfī on those lines)`;
+          if(a.derivation.startsWith("the written alif is additional to the source-attested first-person"))
+            return "al-Wāfī gives the original first-person aḏbaḥ form without a sounded alif after its initial hamzah (1000)";
+          if(a.derivation.startsWith("the alif of anā is omitted"))
+            return "al-Wāfī specifies omission of anā's alif in connection and its stated hamzah exceptions, with restoration at a stop (521)";
+          if(a.derivation.startsWith("Warsh omits the final alif of lākinnā"))
+            return "al-Wāfī specifies omission of lākinnā's alif in connection and restoration at a stop (839)";
+          if(a.derivation.startsWith("the written alif before this līn yāʾ"))
+            return "the independent source distinguishes the orthographic seat from the pronounced līn yāʾ (179–181; al-Wāfī on 179–181)";
+          if(a.derivation.includes("initial hamzah is omitted after naql")&&letter===word.letters[0]&&independentWord){
+            const initial=independentWord.letters[0],previous=word.index>0?words[word.index-1]:beforeWord;
+            const previousAyah=word.index>0?row.aya_no:row.aya_no-1;
+            const originalPrevious=previous&&independent?.get(`${row.sura_no}:${previousAyah}`)?.[previous.index];
+            const transferred=annotations.some(x=>x.rule==="naql"&&x.range[0]<=letter.start&&x.range[1]>=letter.end);
+            if(initial&&HAMZA_FAMILY.has(initial.base)&&initial.vowel&&originalPrevious&&originalSakinEvidence(originalPrevious)&&transferred)
+              return `the independent Ḥafṣ word ${sourceRef} and its predecessor confirm the original qaṭʿ after a sākin or tanwīn; al-Wāfī gives its transfer and omission in connection (226)`;
+          }
+          if(a.derivation.includes("initial hamzah is omitted after naql")&&letter===word.letters[0])
+            return checkedCrossWordNaql.get(letter.start);
+          return undefined;
+        };
+        const sourceBackedNaql=():string|undefined=>{
+          const companion=annotations.find(x=>x.rule==="silent"&&x.range[0]<=letter.start&&letter.start<x.range[1]&&
+            x.derivation.includes("initial hamzah is omitted after naql"));
+          const paired=companion&&sourceBackedSilence(companion);
+          if(paired)return paired;
+          const naqlAnnotation=annotations.find(x=>x.rule==="naql"&&x.range[0]<=letter.start&&letter.start<x.range[1]);
+          const following=naqlAnnotation&&words.find(w=>w.letters[0]?.base===ALEF&&
+            w.letters[0].start>=naqlAnnotation.range[0]&&w.letters[0].end<=naqlAnnotation.range[1]);
+          const crossWordDecision=following&&checkedCrossWordNaql.get(following.letters[0]!.start);
+          if(crossWordDecision)return crossWordDecision;
+          const sourceWord=independentWord??aligned?.[word.index];
+          if(!sourceWord)return undefined;
+          const index=word.letters.indexOf(letter),targetLam=index>0?word.letters[index-1]:undefined;
+          const original=sourceWord.letters,article=original.findIndex(l=>l.base===HAMZAT_WASL);
+          // In contracted li-/la- articles the written waṣl alif is absent.
+          const sourceLam=article>=0?original[article+1]:original[index-1],hamza=article>=0?original[article+2]:original[index];
+          const prefix=article<0?original[index-2]:undefined;
+          const hamzaVowel=hamza?.vowel??(hamza?.hints.includes(0x0653)?"fatha":undefined);
+          if(targetLam?.base===LAM&&sourceLam?.base===LAM&&sourceSakin(sourceLam)&&
+            (article>=0||prefix?.base===LAM&&["kasra","fatha"].includes(prefix.vowel??""))&&
+            hamza&&HAMZA_FAMILY.has(hamza.base)&&hamzaVowel&&targetLam.vowel===hamzaVowel)
+            return independentPosition?`the independent Ḥafṣ word ${row.sura_no}:${independentPosition.ayah}:${independentPosition.word.index} confirms a sākin article lām before the transferred qaṭʿ vowel (226; al-Wāfī on 226)`:
+              "the aligned Tanzil source confirms a sākin article lām before the transferred qaṭʿ vowel (226; al-Wāfī on 226)";
+          return undefined;
+        };
         const explanation=(rule:string)=>{
           const a=annotations.find(x=>x.rule===rule&&x.range[0]<=letter.start&&x.range[1]>=letter.end);
-          return a ? `annotation: ${a.derivation} (${a.citation.text} ${a.citation.lines.join(", ")}); independent sign/source exception not yet adjudicated` :
-            "no matching annotation; sign or source position needs an independent decision";
+          const decision=a&&rule==="silent"?sourceBackedSilence(a):a&&rule==="naql"?sourceBackedNaql():undefined;
+          return decision??(a ? `annotation: ${a.derivation} (${a.citation.text} ${a.citation.lines.join(", ")}); independent sign/source exception not yet adjudicated` :
+            "no matching annotation; sign or source position needs an independent decision");
+        };
+        // A rounded sign is not exclusive to an always-silent letter or
+        // naql carrier. All three cases below are already named by a
+        // phonological annotation at this exact position.
+        const otherSignTreatment=():string|undefined=>{
+          const touches=(rule:string)=>annotations.find(a=>a.rule===rule&&a.range[0]<=letter.start&&letter.start<a.range[1]);
+          if(touches("hamzat-wasl"))return "the marked initial is hamzat al-waṣl, omitted in connection; this is not an independently established silent-letter or naql-carrier site (495–498; al-Wāfī on 495–498)";
+          const same=touches("hamzatayn-kalima");
+          if(same)return `the mark accompanies a same-word two-hamzah treatment, not an independently established silent-letter site (${same.citation.lines.join(", ")}; al-Wāfī on those lines)`;
+          if(touches("hamzatayn-kalimatayn")){
+            const lines=ref==="15:61@16"||ref==="54:41@17"?"206–207":"209–212";
+            return `the mark accompanies the two-word hamzah treatment, not an independent naql or always-silent-letter site (${lines}; al-Wāfī on ${lines})`;
+          }
+          return undefined;
         };
         const iqlabReason=()=>ref==="8:76@208"?"joining into Barāʾah permits iqlāb; default sakt does not (Shāṭibiyyah 105–107, 290; al-Wāfī c73, c172)":
           ref==="43:58@76"?"aligned Tanzil confirms tanwīn before bāʾ although the small mīm is absent (Shāṭibiyyah 290; al-Wāfī c172)":explanation("iqlab");
         record("iqlab",ref,starts("iqlab"),letter.hints.includes(0x06e2),iqlabReason);
-        record("silent",ref,starts("silent"),letter.hints.includes(0x06df),()=>explanation("silent"));
+        const marked=letter.hints.includes(0x06df),silent=starts("silent");
+        record("silent",ref,silent,marked,()=>marked&&!silent?otherSignTreatment()??explanation("silent"):explanation("silent"));
         if(letter.base===HEH||letter.base===MEEM){
           const next=word.letters[word.letters.indexOf(letter)+1];
           const small=!!next&&[SMALL_WAW,SMALL_YEH].includes(next.base);
@@ -389,7 +507,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         }
         if(letter.base===ALEF){
           const naql=annotations.some(a=>a.rule==="naql"&&a.range[0]<=letter.start&&a.range[1]>=letter.end);
-          record("naql-carrier",ref,naql,letter.hints.includes(0x06df),()=>explanation("naql"));
+          record("naql-carrier",ref,naql,marked,()=>marked&&!naql?otherSignTreatment()??explanation("naql"):explanation("naql"));
         }
         const index=target.indexOf(letter);
         if(letter.base===ALEF&&index>0&&HAMZA_FAMILY.has(target[index-1]!.base)&&target[index-1]!.vowel==="fatha"){
@@ -398,7 +516,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
           if(!sourceLetters||sourceLetters.length!==target.length||!aligned?.[word.index]||
             !independentIbdalCorresponds(word,aligned[word.index]!,index)){
             families["source-silent-hamza-seat"].skipped++;
-            families["source-silent-hamza-seat"].skippedSites.push({ref,reason:"no anchored, positionally comparable Tanzil word"});
+            families["source-silent-hamza-seat"].skippedSites.push({ref,reason:silentSeatSourceDecisions[ref]??"no anchored, positionally comparable Tanzil word"});
           }else{
             // The engine strips this field before using the source word;
             // here it is independent evidence, not a rule predicate.
@@ -509,6 +627,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const candidate=touches.some(a=>a.rule==="naql")?"engine naql candidate":touches.some(a=>a.rule==="hamzatayn-kalima"||a.rule==="hamzatayn-kalimatayn")?"engine changed-hamzah candidate":"unresolved";
         const ref=`${row.sura_no}:${row.aya_no}@${first.start}`;
         const reason=ref==="33:6@14" ? "Nāfiʿ retains the final hamzah of al-nabīʾ (Shāṭibiyyah 458–459; al-Wāfī f10). In connection its ḍammah precedes the fatḥah of awlā, so the second hamzah is replaced by wāw (209–212; al-Wāfī c131)." :
+          candidate==="engine naql candidate"&&checkedCrossWordNaql.has(first.start) ? checkedCrossWordNaql.get(first.start)! :
           source==="qaṭʿ" && candidate==="engine naql candidate" ? "Aligned source begins with qaṭʿ; the engine identifies transferred hamzah (Shāṭibiyyah 226, al-Wāfī c142). The source position supports the class, but the individual transfer is not independently proven" :
           source==="qaṭʿ" && candidate==="engine changed-hamzah candidate" ? "Aligned source begins with qaṭʿ; the engine identifies a changed hamzah (Shāṭibiyyah 183–184, 206–212; al-Wāfī c119, c129, c131). The individual treatment needs verification" :
           "Alignment or phonological treatment needs an independent decision";

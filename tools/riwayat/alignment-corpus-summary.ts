@@ -11,7 +11,7 @@ import { tanwinSkeleton } from "../../src/riwayat/common/tanwin-key.js";
 import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_ORTHOGRAPHIC_GAPS, WARSH_WORD_DIVISION_DIFFERENCES,type WordDivisionDifference } from "./warsh-farsh-alignment.js";
 import { QALOON_FARSH_WORD_DIFFERENCES, QALOON_WORD_DIVISION_DIFFERENCES } from "./qaloon-farsh-alignment.js";
 import { SHUBAH_ALIGNMENT_POLICY,SHUBAH_FARSH_WORD_DIFFERENCES, SHUBAH_WORD_DIVISION_DIFFERENCES } from "./shubah-farsh-alignment.js";
-import { ABU_AMR_FARSH_WORD_DIFFERENCES,ABU_AMR_WORD_DIVISION_DIFFERENCES } from "./abu-amr-farsh-alignment.js";
+import { DOORI_ALIGNMENT_POLICY,ABU_AMR_FARSH_WORD_DIFFERENCES,DOORI_FARSH_WORD_DIFFERENCES,SOOSI_FARSH_WORD_DIFFERENCES,ABU_AMR_WORD_DIVISION_DIFFERENCES,DOORI_WORD_DIVISION_DIFFERENCES,SOOSI_WORD_DIVISION_DIFFERENCES } from "./abu-amr-farsh-alignment.js";
 import { SOOSI_ALIGNMENT_POLICY } from "./soosi-alignment.js";
 
 type Indexed = { ayah:number; index:number; word:Word };
@@ -69,11 +69,15 @@ for (const [name,path] of Object.entries(files)) {
   const qaloonFarsh=new Map(QALOON_FARSH_WORD_DIFFERENCES.map(x=>[x.target,x]));
   const shubahFarsh=new Map(SHUBAH_FARSH_WORD_DIFFERENCES.map(x=>[x.target,x]));
   const abuAmrFarsh=new Map(ABU_AMR_FARSH_WORD_DIFFERENCES.map(x=>[x.target,x]));
+  const dooriFarsh=new Map(DOORI_FARSH_WORD_DIFFERENCES.map(x=>[x.target,x]));
+  const soosiFarsh=new Map(SOOSI_FARSH_WORD_DIFFERENCES.map(x=>[x.target,x]));
   const orthography=new Map<string,(typeof WARSH_ORTHOGRAPHIC_GAPS)[number]>(WARSH_ORTHOGRAPHIC_GAPS.map(x=>[x.target,x]));
   const divisions=new Map(WARSH_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
   const qaloonDivisions=new Map(QALOON_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
   const shubahDivisions=new Map(SHUBAH_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
   const abuAmrDivisions=new Map(ABU_AMR_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
+  const dooriDivisions=new Map(DOORI_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
+  const soosiDivisions=new Map(SOOSI_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
   for(let surah=1;surah<=114;surah++) {
     const target:Indexed[]=[],source:Indexed[]=[];
     for(let ayah=1;;ayah++) { const text=corpus.get(surah,ayah); if(text===undefined)break;
@@ -139,7 +143,7 @@ for (const [name,path] of Object.entries(files)) {
       const pair=pairs[i],word=target[i]!,ref=`${surah}:${word.ayah}:${word.index}`;
       const apiWord=alignedTanzilWords(corpus,tanzil,surah,word.ayah,
         name==="warsh"||name==="qaloon"?NAFI_ALIGNMENT_POLICY:name==="shouba"?SHUBAH_ALIGNMENT_POLICY:
-          name==="soosi"?SOOSI_ALIGNMENT_POLICY:undefined)?.[word.index];
+          name==="soosi"?SOOSI_ALIGNMENT_POLICY:name==="doori"?DOORI_ALIGNMENT_POLICY:undefined)?.[word.index];
       const sameCitedReading=name==="warsh"||name==="qaloon"&&sameNafiWord.has(ref);
       const sourceFits=(refs:readonly string[],grouped=false):boolean=>{
         if(name==="warsh")return true;
@@ -165,9 +169,11 @@ for (const [name,path] of Object.entries(files)) {
         const cited=citedWord(entry.target);return cited!==undefined&&readableFeatures(cited)===readableFeatures(word.word);
       });
       const farshCandidate=(name==="qaloon"?qaloonFarsh.get(ref):name==="shouba"?shubahFarsh.get(ref):
-        name==="doori"||name==="soosi"?abuAmrFarsh.get(ref):undefined)??(sameCitedReading?farsh.get(ref):undefined)??sharedFarsh;
+        name==="doori"?dooriFarsh.get(ref)??abuAmrFarsh.get(ref):name==="soosi"?soosiFarsh.get(ref)??abuAmrFarsh.get(ref):undefined)??
+        (sameCitedReading?farsh.get(ref):undefined)??sharedFarsh;
       const divisionCandidate=(name==="qaloon"?qaloonDivisions.get(ref):name==="shouba"?shubahDivisions.get(ref):
-        name==="doori"||name==="soosi"?abuAmrDivisions.get(ref):undefined)??(sameCitedReading?divisions.get(ref):undefined)??detectedDivisions.get(ref);
+        name==="doori"?dooriDivisions.get(ref)??abuAmrDivisions.get(ref):
+        name==="soosi"?soosiDivisions.get(ref)??abuAmrDivisions.get(ref):undefined)??(sameCitedReading?divisions.get(ref):undefined)??detectedDivisions.get(ref);
       const orthographicCandidate=sameCitedReading?orthography.get(ref):undefined;
       const f=farshCandidate&&sourceFits([farshCandidate.hafs])?farshCandidate:undefined;
       const d=divisionCandidate&&sourceFits(divisionCandidate.hafs,true)?divisionCandidate:undefined;

@@ -11,6 +11,24 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     const result = await evidenceAudit();
     expect(result.verses).toBe(6214);
     expect(result.duplicateNaql).toEqual([]);
+    for(const name of ["silent","naql-carrier"] as const){
+      const markedWithoutRule=result.families[name].mixed.filter(x=>x.cell==="no/yes");
+      expect(markedWithoutRule).toHaveLength(name==="silent"?158:143);
+      expect(markedWithoutRule.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
+      if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){
+        expect(result.families[name].mixed.filter(x=>x.reason.includes("not yet adjudicated"))).toEqual([]);
+        expect(result.families[name].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
+      }
+    }
+    expect(result.families.silent.mixed.some(x=>x.reason.includes("marks the final alif after wāw"))).toBe(true);
+    expect(result.families.silent.mixed.some(x=>x.reason.includes("and its predecessor confirm the original qaṭʿ"))).toBe(true);
+    expect(result.families["naql-carrier"].mixed.some(x=>x.reason.includes("confirms a sākin article lām"))).toBe(true);
+    if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){
+      for(const ref of ["2:3@80","3:167@215"])
+        expect(result.families["naql-carrier"].mixed.find(x=>x.ref===ref)?.reason).toContain("confirms a sākin article lām");
+      expect(result.families.silent.mixed.find(x=>x.ref==="39:33@57")?.reason).toContain("corresponding final hamzah");
+      expect(result.families.silent.mixed.find(x=>x.ref==="30:38@40")?.reason).toContain("959");
+    }
     // This is one direction only. Sign-positive/non-waṣl sites require
     // source decisions and remain visible in the generated mixed-cell list.
     expect(result.cells["yes/no"]).toBe(0);
@@ -31,6 +49,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(unalignedArticles.every(x=>x.reason.includes("alignment remains unavailable"))).toBe(true);
     expect(result.families["source-silent-hamza-seat"].cells).toEqual({"yes/yes":1,"yes/no":0,"no/yes":0,"no/no":1094});
     expect(result.families["source-silent-hamza-seat"].skippedSites).toHaveLength(13);
+    expect(result.families["source-silent-hamza-seat"].skippedSites.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
     expect(result.families["source-silent-hamza-seat"].skippedSites.some(x=>x.ref==="27:21@45")).toBe(false);
     expect(result.families["prefixed-wasl"].cells).toEqual({"yes/yes":2612,"yes/no":4,"no/yes":0,"no/no":1243});
     expect(result.families["prefixed-wasl"].mixed.map(x=>x.ref)).toEqual(["11:80@69","15:65@2","18:84@3","44:22@2"]);

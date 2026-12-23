@@ -10,6 +10,7 @@ import { normalizeHafsEvidenceText } from "../tools/riwayat/independent-ibdal.js
 import { compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
 import { SHUBAH_ALIGNMENT_POLICY } from "../tools/riwayat/shubah-farsh-alignment.js";
 import { SOOSI_ALIGNMENT_POLICY } from "../tools/riwayat/soosi-alignment.js";
+import { DOORI_ALIGNMENT_POLICY } from "../tools/riwayat/abu-amr-farsh-alignment.js";
 
 const editions=[
   ["warsh","vendor/riwayat/kfgqpc/warsh/warshData_v10.json"],
@@ -30,7 +31,7 @@ it.skipIf(!editions.every(([,path])=>existsSync(path)))(
     for(const [name,path] of editions){
       const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
       const policy=name==="warsh"||name==="qaloon"?NAFI_ALIGNMENT_POLICY:name==="shubah"?SHUBAH_ALIGNMENT_POLICY:
-        name==="susi"?SOOSI_ALIGNMENT_POLICY:undefined;
+        name==="susi"?SOOSI_ALIGNMENT_POLICY:name==="duri"?DOORI_ALIGNMENT_POLICY:undefined;
       for(let surah=1;surah<=114;surah++){
         const target:Entry[]=[],source:Entry[]=[];
         for(let ayah=1;;ayah++){
@@ -89,4 +90,25 @@ it.skipIf(!existsSync(editions[1][1])||!existsSync("vendor/riwayat/kfgqpc/hafs/h
     expect(original.length).toBe(independent.length);
     expect(compareHafsSources(original[4]!,independent[4]!,true)).not.toBe("different");
     expect(alignedTanzilWords(corpus,source,112,4,NAFI_ALIGNMENT_POLICY)?.[4]).toEqual(original[4]);
+  });
+
+it.skipIf(!existsSync(editions[3][1])||!existsSync(editions[4][1])||!existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"))(
+  "corroborates exact words next to a reading and word-division gap",()=>{
+    const source=new Map<string,string>();
+    for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
+      const [s,a,text]=line.split("|");if(s&&a&&text)source.set(`${s}|${a}`,text);
+    }
+    const rows=JSON.parse(readFileSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json","utf8")) as Array<{sora:number;aya_no:number;aya_text:string}>;
+    for(const [path,locations] of [[editions[3][1],[[37,16,6,16,6]]],[editions[4][1],[[16,47,7,47,7],[37,16,6,16,6],[56,50,8,47,8]]]] as const){
+      const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
+      for(const [surah,ayah,index,sourceAyah,sourceIndex] of locations){
+        const original=tokenize(source.get(`${surah}|${sourceAyah}`)!).words;
+        const row=rows.find(x=>x.sora===surah&&x.aya_no===sourceAyah)!;
+        const independent=tokenize(normalizeHafsEvidenceText(row.aya_text),{profile:"kfgqpc"}).words;
+        expect(original.length).toBe(independent.length);
+        for(let j=Math.max(0,sourceIndex-2);j<=sourceIndex;j++)
+          expect(compareHafsSources(original[j]!,independent[j]!,false),`${surah}:${sourceAyah}:${j}`).not.toBe("different");
+        expect(alignedTanzilWords(corpus,source,surah,ayah)?.[index],`${surah}:${ayah}:${index}`).toEqual(original[sourceIndex]);
+      }
+    }
   });

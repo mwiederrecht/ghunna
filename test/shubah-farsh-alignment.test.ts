@@ -8,6 +8,7 @@ import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
 import { normalizeHafsEvidenceText } from "../tools/riwayat/independent-ibdal.js";
 import { compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
+import { alignmentCorpusSummaries } from "../tools/riwayat/alignment-corpus-summary.js";
 import { SHUBAH_ALIGNMENT_POLICY,SHUBAH_FARSH_WORD_DIFFERENCES,SHUBAH_WORD_DIVISION_DIFFERENCES } from "../tools/riwayat/shubah-farsh-alignment.js";
 
 const path="vendor/riwayat/kfgqpc/shouba/ShoubaData08.json";
@@ -70,4 +71,13 @@ it.skipIf(!existsSync(path)||!existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v1
       expect(alignedTanzilWords(corpus,source,surah,ayah,SHUBAH_ALIGNMENT_POLICY)?.[index]).toEqual(original[index]);
     }
   });
+
+it.skipIf(!existsSync(path)||!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
+  "classifies every unavailable Shuʿbah word",()=>{
+    const summary=alignmentCorpusSummaries(true,["shouba"])[0]!;
+    expect(summary.counts.apiUnclassified).toBe(0);
+    expect(summary.apiGapDetails).toHaveLength(summary.counts.apiUnaligned!);
+    expect(summary.apiGapDetails!.filter(site=>site.kind==="farsh"||site.kind==="farsh-and-division")
+      .every(site=>!!site.shatibiyyah)).toBe(true);
+  },60_000);
 
