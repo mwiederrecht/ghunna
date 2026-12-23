@@ -25,7 +25,7 @@ it("uses the three unbasmaled ways for Baraa after another surah", () => {
   expect(surahJoin(7, 9)).toMatchObject({ kind: "reading", options: [
     { kind: "stop", basmala: false }, { kind: "sakt", basmala: false }, { kind: "wasl", basmala: false },
   ], note: expect.stringContaining("Ghayth") });
-  expect(surahJoin(9, 9).kind).toBe("undecided");
+  expect(surahJoin(9, 9)).toMatchObject({ kind: "partial", options: [{ kind: "stop", basmala: false }], unresolved: ["sakt", "wasl"] });
 });
 it("applies starts and records the minority view on the interior of Baraa", () => {
   expect(surahStart(1, true).readings).toEqual(["basmala"]);

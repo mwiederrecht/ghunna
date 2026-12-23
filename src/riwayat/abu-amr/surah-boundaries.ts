@@ -5,6 +5,7 @@ export type JoinOption =
   | { kind: "basmala"; beforeBasmala: "stop" | "wasl"; afterBasmala: "stop" | "wasl" };
 export type SurahJoinResult =
   | { kind: "reading"; options: readonly JoinOption[]; lines: readonly number[]; note?: string }
+  | { kind: "partial"; options: readonly JoinOption[]; unresolved: readonly string[]; lines: readonly number[] }
   | { kind: "undecided"; reason: string; lines: readonly number[] };
 const basmala: readonly JoinOption[] = [
   { kind: "basmala", beforeBasmala: "stop", afterBasmala: "stop" },
@@ -21,7 +22,8 @@ export function surahJoin(fromSurah: number, toSurah: number): SurahJoinResult {
   if (toSurah === 9 && fromSurah !== 9) return { kind: "reading", options: [
     { kind: "stop", basmala: false }, { kind: "sakt", basmala: false }, { kind: "wasl", basmala: false },
   ], lines: [105, 107], note: "Ghayth al-Nafʿ vol. 1 p. 34 extends these three ways to a join into Bara'a from another surah as well as al-Anfal." };
-  if (toSurah === 9) return { kind: "undecided", reason: "The cited general rule for repeating a surah and the exception for starting Bara'a need reconciliation for a repeated Bara'a.", lines: [102, 105, 107] };
+  if (toSurah === 9) return { kind: "partial", options: [{ kind: "stop", basmala: false }],
+    unresolved: ["sakt", "wasl"], lines: [102, 105, 106, 107] };
   if (toSurah <= fromSurah) return { kind: "reading", options: basmala, lines: [102, 107] };
   const fourZahra = [[74, 75], [82, 83], [89, 90], [103, 104]].some(([a, b]) => fromSurah === a && toSurah === b);
   return { kind: "reading", options: [{ kind: "sakt", basmala: false }, { kind: "wasl", basmala: false }, ...basmala],

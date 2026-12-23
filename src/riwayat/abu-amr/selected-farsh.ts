@@ -10,6 +10,10 @@ export interface FarshEntry {
   reading: { duri: readonly string[]; susi: readonly string[]; hafs: readonly string[] };
 }
 export const SELECTED_FARSH: readonly FarshEntry[] = [
+  { id: "la-tamanna-yusuf", lines: [216,217,773,774], reference: { duri: [12,11], susi: [12,11], hafs: [12,11] }, occurrence: 1, reading: { duri: ["hamza-retained-idgham-with-ishmam", "hamza-retained-separate-nuns-with-ikhtilas"], susi: ["hamza-replaced-with-alif-idgham-with-ishmam", "hamza-replaced-with-alif-separate-nuns-with-ikhtilas"], hafs: ["hamza-retained-idgham-with-ishmam", "hamza-retained-separate-nuns-with-ikhtilas"] } },
+  { id: "ya-bushraya-yusuf", lines: [775,776], reference: { duri: [12,19], susi: [12,19], hafs: [12,19] }, occurrence: 1, reading: { duri: ["possessive-ya-alif-fath", "possessive-ya-alif-imala", "possessive-ya-alif-taqlil"], susi: ["possessive-ya-alif-fath", "possessive-ya-alif-imala", "possessive-ya-alif-taqlil"], hafs: ["no-possessive-ya-alif-fath"] } },
+  { id: "nartaa-yusuf", lines: [774], reference: { duri: [12,12], susi: [12,12], hafs: [12,12] }, occurrence: 1, reading: { duri: ["nun-first-person-ayn-sukun"], susi: ["nun-first-person-ayn-sukun"], hafs: ["ya-third-person-ayn-sukun"] } },
+  { id: "nalab-yusuf", lines: [774], reference: { duri: [12,12], susi: [12,12], hafs: [12,12] }, occurrence: 1, reading: { duri: ["nun-first-person"], susi: ["nun-first-person"], hafs: ["ya-third-person"] } },
   { id: "tumna-qiyama", lines: [1092], reference: { duri: [75,36], susi: [75,36], hafs: [75,37] }, occurrence: 1, reading: { duri: ["initial-ta-feminine"], susi: ["initial-ta-feminine"], hafs: ["initial-ya-masculine"] } },
   { id: "jaa-ahad-nisa", lines: [202,203,204,205,208], reference: { duri: [4,43], susi: [4,43], hafs: [4,43] }, occurrence: 1, reading: { duri: ["first-hamza-dropped-in-continuation"], susi: ["first-hamza-dropped-in-continuation"], hafs: ["both-hamzas-pronounced"] } },
   { id: "lam-yakun-baynakum", lines: [602], reference: { duri: [4,72], susi: [4,72], hafs: [4,73] }, occurrence: 1, reading: { duri: ["initial-ya"], susi: ["initial-ya"], hafs: ["initial-ta"] } },

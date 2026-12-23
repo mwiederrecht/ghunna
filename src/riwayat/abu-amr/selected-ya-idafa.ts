@@ -64,13 +64,47 @@ export const SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA: readonly YaIdafaEntry[] = [
   entry("yadi-ilayka", 5, [402], "open"),
   entry("ummi-ilahayni", 5, [403], "open"),
   entry("ajri-illa-yunus", 10, [403], "open"),
-  entry("ajri-illa-hud", 11, [403], "open"),
+  { ...entry("ajri-illa-hud-first", 11, [403], "open"), occurrence: 1 },
+  { ...entry("ajri-illa-hud-second", 11, [403], "open"), occurrence: 2 },
   entry("ajri-illa-saba", 34, [403], "open"),
-  entry("ajri-illa-shuara", 26, [403], "open"),
+  ...([1, 2, 3, 4, 5] as const).map(occurrence => ({ ...entry(`ajri-illa-shuara-${occurrence}`, 26, [403], "open"), occurrence })),
   entry("duai-illa-firaran", 71, [403], "open"),
   entry("abai-ibrahima", 12, [403], "open"),
   entry("huzni-ila-allah", 12, [404], "open"),
   entry("tawfiqi-illa-billah", 11, [404], "open"),
+  entry("minni-illa-man", 2, [400], "open"),
+  entry("rabbi-ila-siratin", 6, [400], "open"),
+  entry("nafsi-inna-al-nafs", 12, [400], "open"),
+  entry("aduwwun-li-illa", 26, [400], "open"),
+];
+
+/** Open readings explicitly named in the fatḥ-hamza chapter, including
+ * cases singled out from its general rule. Occurrences are phrase ordinals
+ * within the stated sūrah, not verse or word indices. */
+export const NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN: readonly YaIdafaEntry[] = [
+  entry("qala-ahaduhuma-inni", 12, [393, 394], "open"),
+  entry("qala-al-akharu-inni", 12, [393, 394], "open"),
+  entry("yadhana-li-abi", 12, [393, 394], "open"),
+  entry("dayfi-alaysa", 11, [393, 394], "open"),
+  entry("yassir-li-amri", 20, [393, 394], "open"),
+  entry("min-duni-awliya", 18, [393, 394], "open"),
+  entry("ij-al-li-ayatan-imran", 3, [393, 395], "open"),
+  entry("ij-al-li-ayatan-maryam", 19, [393, 395], "open"),
+  entry("lakinni-arakum-hud", 11, [395], "open"),
+  entry("lakinni-arakum-ahqaf", 46, [395], "open"),
+  entry("tahti-afala", 43, [396], "open"),
+  entry("inni-arakum-bikhayr", 11, [396], "open"),
+  entry("arahti-aazzu", 11, [398], "open"),
+  entry("ma-li-adukum", 40, [398], "open"),
+  entry("laalli-arjiu", 12, [398], "open"),
+  entry("laalli-atikum-ta-ha", 20, [398], "open"),
+  entry("laalli-atikum-qasas", 28, [398], "open"),
+  entry("laalli-amalu", 23, [398], "open"),
+  entry("laalli-attaliu", 28, [398], "open"),
+  entry("laalli-ablu-ghafir", 40, [398], "open"),
+  entry("maiya-abadan", 9, [398, 399], "open"),
+  entry("maiya-aw-rahimana", 67, [398, 399], "open"),
+  entry("indi-awalam", 28, [399], "open"),
 ];
 
 /** Named exceptions to the opening of possessive yāʾ before fatḥa hamzah.

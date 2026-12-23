@@ -34,6 +34,26 @@ export function sakinHamza(input: SakinHamzaInput): SakinHamzaResult {
   }
 }
 
+/** A root-initial sākin hamza immediately after hamzat al-waṣl, such as
+ * liqāʾanā iʾti or thumma iʾtū. At a fresh start the sounded waṣl vowel
+ * governs the replacement for both transmitters; in continuation waṣl is
+ * elided and the actual preceding vowel governs al-Sūsī's replacement.
+ * The caller must resolve any vowel inserted to join two sukūns first.
+ * Al-Wāfī on 214–217 and 225; al-Budūr al-Zāhirah vol. 1, Yūnus 10:15. */
+export function waslInitialSakinHamza(input: {
+  transmitter: Transmitter;
+  boundary: "fresh-start" | "connected";
+  audiblePrecedingVowel: "a" | "i" | "u";
+}): SakinHamzaResult {
+  return sakinHamza({
+    transmitter: input.transmitter,
+    hamzaIsSakin: true,
+    precedingVowel: input.audiblePrecedingVowel,
+    classification: "ordinary",
+    secondOfTwoHamzasInOneWord: input.boundary === "fresh-start",
+  });
+}
+
 /** Exception families and their counts as explicitly enumerated in al-Wāfī.
  * These are not a lookup by spelling: morphology still has to be resolved. */
 export const SAKIN_HAMZA_EXCEPTION_FAMILIES = [

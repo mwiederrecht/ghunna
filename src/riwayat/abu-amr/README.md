@@ -19,9 +19,10 @@ requires madd-iwaḍ rather than treating that print sign as the source sound.
 `surahJoin` enumerates the permitted paired basmala choices and the sakt and
 continuation options. For a join into Barāʾah from another surah, Ghayth
 al-Nafʿ vol. 1 p. 34 explicitly gives stop, sakt and continuation without
-basmala, including when the preceding surah is not al-Anfāl. Repetition of
-Barāʾah itself remains unresolved: al-Wāfī's general rule for repetition and
-its exception at the start of Barāʾah need to be reconciled for that case.
+basmala, including when the preceding surah is not al-Anfāl. For repetition
+of Barāʾah, a full stop and a fresh start without basmala is established;
+sakt and continuation remain unresolved because al-Wāfī's general rule for
+repetition and its exception at the start of Barāʾah need reconciliation.
 
 `FARSH_SOURCE_NOTES` preserves a transcription inconsistency in al-Wāfī on
 line 825: it assigns nūn to Abū ʿAmr and Ibn Kathīr, then also says nūn for
@@ -116,8 +117,10 @@ skeletal matches in both the Dūrī–Sūsī and Dūrī–Ḥafṣ alignments, e
 the corresponding Ḥafṣ readings differ. These examples are not an exhaustive
 review of the exact matches.
 `remainingResiduals` checks that each reviewed pair exists in the raw ledger
-before removing it; it preserves the entire Dūrī–Sūsī residual and explicitly
-records the known exact-match sound difference. `reviewed-residuals.json`
+before removing it. It also removes sixteen source-verified Dūrī–Sūsī medial
+silent-hamza pairs; their individual references are in
+`reviewed-duri-susi.ts`. Their remaining Dūrī–Sūsī lists are 11 Dūrī-only,
+53 Sūsī-only and 648 weak pairs. `reviewed-residuals.json`
 contains the reference-only remaining lists; regenerate it through
 `bin/heavy` by setting `ABU_AMR_WRITE_REVIEWED_RESIDUALS=1` for
 `test/abu-amr-residual-review.test.ts`.
@@ -126,6 +129,14 @@ contains the reference-only remaining lists; regenerate it through
 candidates in the Dūrī–Sūsī ledger, covering six of its 27 Dūrī-only and 48
 of its 69 Sūsī-only references. These candidates preserve the original rows;
 their sound readings and lexical identities still require source review.
+`interrogative-segmentation-audit.json` identifies the moving *a-wa* prefix
+in 41 of those 44 candidates; it checks the split and prefix only, and does
+not certify the remainder of each word.
+For part 2, `wt-s1/src/riwayat/common/word-alignment.ts` currently returns a
+single `sourceIndex` per target word. The integration will need an aligned
+span representation and corresponding input handling in the shared core;
+the local candidate finder does not supply an engine interface or settle the
+readings of the split words.
 
 `haKinaya` handles the four general continuation contexts and the named
 exceptions on lines 160–167. It returns an unresolved result when a needed
@@ -232,6 +243,11 @@ named forms on 468–470. Its caller must supply the morphological and lexical
 classification; the occurrence-level census remains to be made.
 `tanzil-print-audit.json` verifies the eight source-named exception and example
 locations in all three editions; it is not a census of ordinary imperfects.
+`yaBushraya` preserves the three source-given alif qualities in Yūsuf, with
+fatḥ first, and the possessive yāʾ's continuation and stop forms. A later
+reader must give this named exception precedence over the generic final-alif
+after-rāʾ inclination rule. `laTamanna` preserves the two cited nūn
+performances and the transmitter-specific silent-hamza treatment.
 `nisa-patterns-audit.json` checks the four source-named patterns on 587, 589,
 595 and 597 in all three editions. `baqara-patterns-audit.json` checks the
 named forms on 503–518 and records generic lexical matches for *buyūt* and

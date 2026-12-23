@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
+import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
 import { DISPUTED_YA_ZAIDA, MUHTADI_SOURCE_DISAGREEMENT, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
 import { selectedFarshAt, SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
 import { ALLAI_YAISNA, FEMININE_FULA_SOURCE_LIST, INCLINED_VERSE_END_SURAHS, REPEATED_INTERROGATION_PASSAGES, SELECTED_USUL, VERSE_HEAD_COUNT_DIFFERENCES } from "../src/riwayat/abu-amr/selected-usul.js";
@@ -217,6 +217,8 @@ describe("selected possessive yas before kasra hamza", () => {
   it("keeps the source's open and sakin contexts distinct", () => {
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.find(e => e.id === "banati-in-kuntum")).toMatchObject({ surah: 15, lines: [401], continuation: "sakin" });
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.find(e => e.id === "yadi-ilayka")).toMatchObject({ surah: 5, lines: [402], continuation: "open" });
+    expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.filter(e => e.id.startsWith("ajri-illa-shuara-")).map(e => e.occurrence)).toEqual([1, 2, 3, 4, 5]);
+    expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.filter(e => e.id.startsWith("ajri-illa-hud-")).map(e => e.occurrence)).toEqual([1, 2]);
   });
 });
 
@@ -224,6 +226,8 @@ describe("possessive yas before other hamzas", () => {
   it("retains the named sakin exceptions and all twelve damma-hamza cases", () => {
     expect(YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN).toHaveLength(16);
     expect(YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN.find(e => e.id === "arini-anzur")).toMatchObject({ surah: 7, lines: [391], continuation: "sakin" });
+    expect(NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN).toHaveLength(23);
+    expect(NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN.every(e => e.continuation === "open" && e.stop === "retained-sakin")).toBe(true);
     expect(YA_IDAFA_BEFORE_DAMMA_HAMZA).toHaveLength(12);
     expect(YA_IDAFA_BEFORE_DAMMA_HAMZA.every(e => e.continuation === "sakin" && e.stop === "retained-sakin")).toBe(true);
   });
