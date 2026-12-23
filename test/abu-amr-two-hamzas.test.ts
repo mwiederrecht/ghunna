@@ -36,4 +36,10 @@ describe("Abu Amr: two moving hamzas in one word", () => {
     expect(twoHamzasInWord({ secondVowel: "u", lexicalCase: "ordinary" })).toMatchObject({ separatorLengths: [2, 0] });
     expect(twoHamzasInWord({ secondVowel: "i", lexicalCase: "aimma" })).toMatchObject({ separatorLengths: [0], lines: [199] });
   });
+  it("keeps aalihatuna's three hamzas and omits the separator", () => {
+    expect(twoHamzasInWord({ secondVowel: "a", lexicalCase: "aalihatuna" })).toEqual({
+      second: "tashil", separatorLengths: [0], thirdHamza: "replace-with-alif", lines: [225, 1026],
+    });
+    expect(() => twoHamzasInWord({ secondVowel: "i", lexicalCase: "aalihatuna" })).toThrow(/fatha/u);
+  });
 });

@@ -1,4 +1,4 @@
-/** Al-Shāṭibiyyah 131 with al-Wāfī; al-Budūr al-Zāhirah vol. 1 pp. 253,
+/** Al-Shāṭibiyyah 131 and 965–966 with al-Wāfī; al-Budūr al-Zāhirah vol. 1 pp. 253,
  * 322. The caller identifies al-lāʾī and whether the next sound is the yāʾ
  * of yaʾisna. Readings are ordered with the indicated madd first. */
 export interface AllaiOption {
@@ -18,8 +18,17 @@ export function allaiReading(input: { connected: boolean; followedByYaisna: bool
   const disputedJunction = input.connected && input.followedByYaisna;
   return {
     options: [tashil(4), tashil(2), ...(disputedJunction ? [ya("izhar"), ya("idgham")] : [ya("none")])],
-    lines: [131, 168, 169, 170],
+    lines: [131, 168, 169, 170, 965, 966],
     disagreements: disputedJunction ? [{ sources: ["al-Wafi on 131", "al-Budur al-Zahira vol. 1 p. 322"],
       detail: "Al-Wafi reports both junction readings as transmitted; al-Budur restricts the Shatibiyya route to izhar and attributes idgham to routes in al-Nashr." }] : [],
   };
 }
+
+/** Source-named phrase scopes and independently identified positions;
+ * each tuple is [surah, edition-specific ayah, zero-based word index]. */
+export const ALLAI_FOUR_OCCURRENCES = [
+  { surah: 33, phrase: "allai-tuzahirun", reference: { duri: [33,4,11], susi: [33,4,11], hafs: [33,4,11] } },
+  { surah: 58, phrase: "allai-waladnahum", reference: { duri: [58,2,11], susi: [58,2,11], hafs: [58,2,11] } },
+  { surah: 65, phrase: "allai-yaisna", reference: { duri: [65,3,0], susi: [65,3,0], hafs: [65,4,0] } },
+  { surah: 65, phrase: "allai-lam-yahidna", reference: { duri: [65,3,11], susi: [65,3,11], hafs: [65,4,11] } },
+] as const;

@@ -77,6 +77,12 @@ export function remainingResiduals(raw: RawResiduals) {
         source: "al-Shatibiyyah 108–109 with al-Wafi", difference: "Abu Amr maliki without a long alif; Hafs maliki with a long alif" },
       { duri: { surah: 29, ayah: 27, index: 4 }, hafs: { surah: 29, ayah: 28, index: 4 },
         source: "al-Shatibiyyah 789–793 with al-Wafi", difference: "Abu Amr interrogative; Hafs statement" },
+      { duri: { surah: 6, ayah: 106, index: 4 }, hafs: { surah: 6, ayah: 105, index: 4 },
+        source: "al-Shatibiyyah 657–658 with al-Wafi", difference: "Abu Amr darasta with a long alif; Hafs darasta without it" },
+      { duri: { surah: 6, ayah: 110, index: 16 }, hafs: { surah: 6, ayah: 109, index: 16 },
+        source: "al-Shatibiyyah 658 with al-Wafi", difference: "Abu Amr innaha with initial kasra; Hafs annaha with fatha" },
+      { duri: { surah: 18, ayah: 54, index: 18 }, hafs: { surah: 18, ayah: 55, index: 18 },
+        source: "al-Shatibiyyah 660 with al-Wafi", difference: "Abu Amr qibalan with kasra and fatha; Hafs qubulan with two dammas" },
     ],
     unresolved: { duriSusi, duriHafs },
   };

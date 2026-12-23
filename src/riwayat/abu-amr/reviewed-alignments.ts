@@ -7,7 +7,7 @@ export interface ReviewedAlignment {
   duri: readonly [number, number, number];
   susi: readonly [number, number, number];
   hafs: readonly [number, number, number];
-  analysis: "nun-vs-ya" | "ya-vs-nun" | "ya-vs-ta" | "ta-vs-ya" | "nun-vs-ba" | "khataya-vs-khatiatikum" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "nunshir-vs-nunshiz";
+  analysis: "nun-vs-ya" | "ya-vs-nun" | "ya-vs-ta" | "ta-vs-ya" | "nun-vs-ba" | "khataya-vs-khatiatikum" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "nunshir-vs-nunshiz" | "atbana-vs-ittabaat" | "witaan-vs-watan" | "zha-vs-dad";
   beforeOffset?: number;
   afterOffset?: number;
   explanation: string;
@@ -27,6 +27,19 @@ const earlyVariant = (farshId: string, lines: readonly number[], duri: readonly 
 
 /** Source-named variants; each keeps its poem line and analysis. */
 export const REVIEWED_ALIGNMENTS: readonly ReviewedAlignment[] = [
+  earlyVariant("atbanahum-tur", [1047], [52,19,2], [52,21,2], "atbana-vs-ittabaat"),
+  earlyVariant("naslukhu-jinn", [1086], [72,17,7], [72,17,7], "nun-vs-ya"),
+  earlyVariant("witaan-muzzammil", [1088], [73,6,5], [73,6,5], "witaan-vs-watan"),
+  earlyVariant("yuhibbuna-qiyama", [1092], [75,19,2], [75,20,2], "ya-vs-ta"),
+  earlyVariant("yadharuna-qiyama", [1092], [75,20,0], [75,21,0], "ya-vs-ta"),
+  earlyVariant("yashauna-insan", [1097], [76,30,1], [76,30,1], "ya-vs-ta"),
+  earlyVariant("zhanin-takwir", [1104], [81,24,4], [81,24,4], "zha-vs-dad"),
+  earlyVariant("yuthiruna-ala", [1108], [87,16,1], [87,16,1], "ya-vs-ta"),
+  earlyVariant("yusmau-ghashiya", [1108,1109], [88,11,1], [88,11,1], "ya-vs-ta"),
+  earlyVariant("yukrimuna-yatim-fajr", [1111], [89,19,3], [89,17,3], "ya-vs-ta"),
+  earlyVariant("yahudduna-fajr", [1111], [89,20,1], [89,18,1], "ya-vs-ta"),
+  earlyVariant("yakuluna-fajr", [1111], [89,21,0], [89,19,0], "ya-vs-ta"),
+  earlyVariant("yuhibbuna-mal-fajr", [1111], [89,22,0], [89,20,0], "ya-vs-ta"),
   earlyVariant("tumna-qiyama", [1092], [75,36,5], [75,37,5], "ta-vs-ya"),
   earlyVariant("jaa-ahad-nisa", [202,203,204,205,208], [4,43,26], [4,43,26], "two-hamzas-omission"),
   earlyVariant("lam-yakun-baynakum", [602], [4,72,8], [4,73,8], "ya-vs-ta"),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sakinHamza, waslInitialSakinHamza, type SakinHamzaInput } from "../src/riwayat/abu-amr/sakin-hamza.js";
+import { sakinHamza, sakinHamzaAtStop, waslInitialSakinHamza, type SakinHamzaInput } from "../src/riwayat/abu-amr/sakin-hamza.js";
 const base: SakinHamzaInput = { transmitter: "susi", hamzaIsSakin: true, precedingVowel: "a", classification: "ordinary", secondOfTwoHamzasInOneWord: false };
 
 describe("Abu Amr: underlying sakin hamza", () => {
@@ -28,4 +28,12 @@ it("distinguishes an elided waṣl from a fresh start before a root hamza", () =
   expect(waslInitialSakinHamza({ transmitter: "susi", boundary: "connected", audiblePrecedingVowel: "a" }))
     .toEqual({ treatment: "replace", replacement: "alif", lines: [216] });
   expect(waslInitialSakinHamza({ transmitter: "susi", boundary: "connected", audiblePrecedingVowel: "i" })).toMatchObject({ treatment: "replace", replacement: "ya" });
+});
+it("does not replace a moving hamza made silent only by a stop", () => {
+  expect(sakinHamzaAtStop({ transmitter: "susi", hamzaBeforeStop: "a", precedingVowel: "a", classification: "ordinary", secondOfTwoHamzasInOneWord: false }))
+    .toEqual({ treatment: "retain", lines: [216, 217] });
+  expect(sakinHamzaAtStop({ transmitter: "susi", hamzaBeforeStop: "sukun", precedingVowel: "a", classification: "ordinary", secondOfTwoHamzasInOneWord: false }))
+    .toMatchObject({ treatment: "replace", replacement: "alif" });
+  expect(sakinHamzaAtStop({ transmitter: "duri", hamzaBeforeStop: "sukun", precedingVowel: "a", classification: "ordinary", secondOfTwoHamzasInOneWord: false }))
+    .toMatchObject({ treatment: "retain" });
 });

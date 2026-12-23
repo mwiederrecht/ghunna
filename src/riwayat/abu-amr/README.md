@@ -32,6 +32,9 @@ On *khalqu al-awwalīn* (927–928), the al-Wāfī transcription places Ibn
 ʿĀmir in both reader groups. Al-Budūr on al-Shuʿarāʾ identifies the group
 with fatḥa and sukūn as Ibn Kathīr, Abū ʿAmr and al-Kisāʾī; Abū ʿAmr's
 reading is the same in both descriptions.
+On line 1003 the poem names *ittakhadhnāhum*, while the al-Wāfī
+transcription spells the verb *ittakhadhtuhum*. The cited context and the
+poem identify the former; the discrepancy is retained in the entry.
 
 `greatIdgham` consumes sounds after earlier sound-changing treatments. Its
 caller must provide the real word boundary, connection, vocalization,
@@ -68,6 +71,9 @@ uses printed outcome hints to decide rules.
 `waslInitialSakinHamza` distinguishes a fresh start from continuation, in
 which the waṣl is elided and the actual preceding vowel selects al-Sūsī's
 replacement. Its caller must resolve the boundary and that vowel first.
+`sakinHamzaAtStop` uses the sound before stopping: al-Budūr on *Sabaʾ* in
+al-Naml explicitly retains al-Sūsī's originally moving hamza when stopping
+makes it sākin.
 `ordinaryMaddPairs` and `changedHamzaMaddPairs` preserve the stated
 munfaṣil/muttaṣil combinations and the line-208 restriction for changed
 hamza; the latter orders short first for deletion and long first for tashīl.
@@ -108,6 +114,31 @@ al-Nashr. Both claims are preserved in `ALLAI_YAISNA`; the route scope of
 the second alternative remains unresolved. `allaiReading` pairs the
 tas-hīl lengths with rawm at a stop and the six-count substituted yāʾ with
 sukūn, following al-Budūr vol. 1 p. 253.
+`allai-print-audit.json` checks all four source-named occurrences in each
+edition: both Abū ʿAmr prints show the substituted sākin yāʾ, while Ḥafṣ
+prints hamza and yāʾ. At *yaʾisna* both Abū ʿAmr prints show separation;
+that observation does not resolve the cited source disagreement. Al-Ṭalāq
+uses 65:3 in the Basran editions and 65:4 in the Ḥafṣ edition.
+
+For the twelve hamzas in al-Jinn on line 1084, the source names each clause;
+`jinn-twelve-hamzas-audit.json` locates them at 72:3–14 in all three supplied
+editions and checks the following word and the printed initial vowel. All
+twelve have kasra in each Abū ʿAmr edition and fatḥa in Ḥafṣ.
+
+The available al-Wāfī transcription on line 1046 omits Abū ʿAmr from the
+genitive reading of *wa-qawmi Nūḥ*. The poem's ḥāʾ code, al-Taysīr on
+al-Dhāriyāt, and Ghayth al-Nafl vol. 1 p. 556 all include him; the table
+uses kasra for both transmitters and retains this source discrepancy here.
+
+`farsh-1047-1083-audit.json` and `farsh-1088-1120-audit.json` check 34
+source-selected examples against edition-specific references and written
+letter contrasts. They are samples of those source ranges, not a claim that
+every entry or every word in the ranges has been reconciled.
+`tur-dhurriyya-audit.json` separately checks both plural descendant forms in
+al-Ṭūr and their singular Ḥafṣ counterparts, including the case vowels.
+`farsh-ya-inventories.ts` records the chapter-end possessive-yāʾ phrase lists
+from ten additional poem sections. It is a source inventory: it does not yet
+assign readings or edition-specific locations to those phrases.
 
 `alignment-residuals.json` records the provisional unmatched and weak pairs
 from the supplied three editions, with zero-based per-verse skeletal word
@@ -116,14 +147,14 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records forty-eight source-explained Dūrī–Ḥafṣ pairs,
+`reviewed-alignments.ts` records sixty-one source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
 unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
 ledgers. The eleven repeated-interrogation passages account for sixteen more
 unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
-forty-eight. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
+sixty-one. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
 verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
-recite it at the start. After these explanations, 119 Dūrī-only, 119 Ḥafṣ-only,
+recite it at the start. After these explanations, 106 Dūrī-only, 106 Ḥafṣ-only,
 and 86 weak pairs remain for review. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first
@@ -148,6 +179,10 @@ contains the reference-only remaining lists; regenerate it through
 silent root hamza in the īmān family is source-identified and its omission
 is visible in the Sūsī print. Those pairs remain in the residual ledger:
 this accounts for the hamza only, not every sound in the word.
+`weak-named-hamza-audit.json` adds 143 nonoverlapping pairs: 40 *biʾsa*,
+38 *jiʾta/jīʾnā*, 10 *shiʾta*, 43 *ūti*, five *yuʾkhadh*, six *yuʾmar*,
+and one *yuʾlūn*. All show the expected omission of the hamza mark; their
+other sounds likewise remain unreviewed.
 
 `segmentation-candidates.json` records 44 unique local one-to-many spelling
 candidates in the Dūrī–Sūsī ledger, covering six of its 27 Dūrī-only and 48
@@ -188,8 +223,12 @@ with the fath preferred by the cited authorities first.
 `verse-head-candidates.json` records a provisional scan of the eleven
 surahs: 37 written-alif candidates, 227 further candidates supported by an
 exact Ḥafṣ alignment and its vowel, eight source-named original alifs, and
-eight source-named tanwīn-replacement alifs excluded from inclination. Another
-36 endings need stop-morphology or preceding-vowel analysis. The Ḥafṣ-supported
+eight source-named tanwīn-replacement alifs excluded from inclination.
+`verse-head-morphology.ts` additionally records 35 context-reviewed
+accusative tanwīn replacements and the silent plural alif in *waʿbudū*;
+all 36 have exact Sūsī alignment candidates. These decisions use fixed
+grammatical identities, with the printed signs checked only as evidence.
+The Ḥafṣ-supported
 words still need Abū ʿAmr source and morphological review. The scan does not
 account for every possible unwritten or differently encoded alif and is not a
 complete verse-head list.

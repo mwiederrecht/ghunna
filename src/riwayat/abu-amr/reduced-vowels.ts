@@ -36,3 +36,12 @@ export function yahiddiReading(): {
 } {
   return { duri: "ha-fatha-ikhtilas", susi: "ha-fatha-ikhtilas", hafs: "ha-kasra", dal: "shaddah", lines: [748] };
 }
+
+/** The Yā Sīn form reduces the fatḥa of khāʾ while retaining ṣād-shaddah,
+ * al-Wāfī on 988. This is distinct from Ḥafṣ's full kasra. */
+export function yakhassimunReading(): {
+  duri: "kha-fatha-ikhtilas"; susi: "kha-fatha-ikhtilas";
+  hafs: "kha-kasra"; sad: "shaddah"; lines: readonly number[];
+} {
+  return { duri: "kha-fatha-ikhtilas", susi: "kha-fatha-ikhtilas", hafs: "kha-kasra", sad: "shaddah", lines: [988] };
+}

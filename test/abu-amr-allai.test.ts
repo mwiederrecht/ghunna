@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { allaiReading } from "../src/riwayat/abu-amr/allai.js";
+import { ALLAI_FOUR_OCCURRENCES, allaiReading } from "../src/riwayat/abu-amr/allai.js";
 
 it("pairs the four and two counts with tashil and six with substituted ya", () => {
   expect(allaiReading({ connected: true, followedByYaisna: false }).options).toEqual([
@@ -12,6 +12,10 @@ it("preserves the source disagreement for the small merger in al-Talaq", () => {
   const result = allaiReading({ connected: true, followedByYaisna: true });
   expect(result.options.slice(2).map(option => option.junction)).toEqual(["izhar", "idgham"]);
   expect(result.disagreements[0]!.sources).toEqual(["al-Wafi on 131", "al-Budur al-Zahira vol. 1 p. 322"]);
+});
+it("names all four source occurrences and their general poem lines", () => {
+  expect(ALLAI_FOUR_OCCURRENCES.map(item => item.surah)).toEqual([33, 58, 65, 65]);
+  expect(allaiReading({ connected: true, followedByYaisna: false }).lines).toEqual([131, 168, 169, 170, 965, 966]);
 });
 it("uses rawm with tashil and sukun with substituted ya at a stop", () => {
   expect(allaiReading({ connected: false, followedByYaisna: true }).options).toEqual([
