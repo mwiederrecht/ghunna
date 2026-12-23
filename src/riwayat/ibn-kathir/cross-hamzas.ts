@@ -5,7 +5,7 @@ export type Vowel = "fath" | "kasr" | "damm";
 export interface CrossHamzaWay {
   readonly first: "realized" | "dropped" | "softened" | "waw-merged";
   readonly second: "realized" | "softened" | "alif" | "ya" | "waw";
-  /** Counts of the preceding long vowel when al-Wafi gives them here. */
+  /** Counts of a long vowel preceding the first hamza, when present. */
   readonly precedingCounts?: readonly number[];
   /** Counts of the vowel replacing the second hamza, if relevant. */
   readonly replacementCounts?: readonly number[];
@@ -24,23 +24,23 @@ export const CROSS_HAMZAS: readonly CrossHamzaCase[] = [
   { id: "same-fath", lines: [202, 203, 204, 205, 206, 207, 208], first: "fath", second: "fath", bazzi: [
     { first: "dropped", second: "realized", precedingCounts: [2, 4] },
   ], qunbul: [
-    { first: "realized", second: "softened" },
-    { first: "realized", second: "alif", replacementCounts: [2], condition: "following sound moves" },
-    { first: "realized", second: "alif", replacementCounts: [6], condition: "following sound is inherently sakin" },
+    { first: "realized", second: "softened", precedingCounts: [4] },
+    { first: "realized", second: "alif", precedingCounts: [4], replacementCounts: [2], condition: "following sound moves" },
+    { first: "realized", second: "alif", precedingCounts: [4], replacementCounts: [6], condition: "following sound is inherently sakin" },
   ] },
   { id: "same-kasr", lines: [202, 203, 204, 205, 206, 207, 208], first: "kasr", second: "kasr", bazzi: [
     { first: "softened", second: "realized", precedingCounts: [4, 2] },
   ], qunbul: [
-    { first: "realized", second: "softened" },
-    { first: "realized", second: "ya", replacementCounts: [2], condition: "following sound moves" },
-    { first: "realized", second: "ya", replacementCounts: [6], condition: "following sound is inherently sakin" },
+    { first: "realized", second: "softened", precedingCounts: [4] },
+    { first: "realized", second: "ya", precedingCounts: [4], replacementCounts: [2], condition: "following sound moves" },
+    { first: "realized", second: "ya", precedingCounts: [4], replacementCounts: [6], condition: "following sound is inherently sakin" },
   ] },
   { id: "same-damm", lines: [202, 203, 204, 205, 206, 207, 208], first: "damm", second: "damm", bazzi: [
     { first: "softened", second: "realized", precedingCounts: [4, 2] },
   ], qunbul: [
-    { first: "realized", second: "softened" },
-    { first: "realized", second: "waw", replacementCounts: [2], condition: "following sound moves" },
-    { first: "realized", second: "waw", replacementCounts: [6], condition: "following sound is inherently sakin" },
+    { first: "realized", second: "softened", precedingCounts: [4] },
+    { first: "realized", second: "waw", precedingCounts: [4], replacementCounts: [2], condition: "following sound moves" },
+    { first: "realized", second: "waw", precedingCounts: [4], replacementCounts: [6], condition: "following sound is inherently sakin" },
   ] },
   { id: "fath-kasr", lines: [209, 210, 211, 212], first: "fath", second: "kasr", bazzi: [{ first: "realized", second: "softened" }], qunbul: [{ first: "realized", second: "softened" }] },
   { id: "fath-damm", lines: [209, 210, 211, 212], first: "fath", second: "damm", bazzi: [{ first: "realized", second: "softened" }], qunbul: [{ first: "realized", second: "softened" }] },

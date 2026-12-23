@@ -1,6 +1,7 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { REVIEWED_BAZZI_QUNBUL, REVIEWED_SAME_FATH_FIRST_WORDS, REVIEWED_SAME_VOWEL_OTHER_FIRST_WORDS, REVIEWED_JAA_ALA_SECOND_WORDS, REVIEWED_BAZZI_QUNBUL_WEAK, REVIEWED_SAME_VOWEL_WEAK, remainingBazziQunbul, type ResidualReference, type GapReference } from "../src/riwayat/ibn-kathir/reviewed-alignments.js";
+import { REVIEWED_PRINT_SITES } from "../src/riwayat/ibn-kathir/reviewed-print-sites.js";
 import { BAZZI_TA_SITES } from "../src/riwayat/ibn-kathir/bazzi-ta-sites.js";
 import { BAZZI_DOUBLED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
 import { PRINT_SLIPS, QUNBUL_STOP_YA_PRINT_QUESTIONS } from "../src/riwayat/ibn-kathir/print-slips.js";
@@ -90,6 +91,58 @@ describe("source-identified Bazzi–Qunbul differences", () => {
     const previous = rows.find(x => x.sura_no === 67 && x.aya_no === 16)!.aya_text;
     expect(previous).toContain("ٱلنُّشُورُ");
   });
+  it("checks following words of the source-identified equal-vowel junctions", () => {
+    const open = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; target: GapReference; source: GapReference }>;
+    let count = 0;
+    for (const anchor of [...REVIEWED_SAME_FATH_FIRST_WORDS, ...REVIEWED_SAME_VOWEL_OTHER_FIRST_WORDS, ...REVIEWED_SAME_VOWEL_WEAK]) {
+      const target = { ayah: anchor.bazzi.ayah, word: anchor.bazzi.word + 1 };
+      const source = { ayah: anchor.qunbul.ayah, word: anchor.qunbul.word + 1 };
+      if (REVIEWED_JAA_ALA_SECOND_WORDS.some(x => x.surah === anchor.surah && x.bazzi.ayah === target.ayah && x.bazzi.word === target.word)) continue;
+      const matches = open.filter(x => x.surah === anchor.surah && x.target.ayah === target.ayah && x.target.word === target.word && x.source.ayah === source.ayah && x.source.word === source.word);
+      if (!matches.length) continue; // Already reviewed or no print difference.
+      expect(matches).toHaveLength(1);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", anchor.surah, target.ayah, target.word).normalize("NFD");
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", anchor.surah, source.ayah, source.word);
+      expect(a).not.toBe(b.normalize("NFD"));
+      expect(["ا", "ء"]).toContain([...a][0]);
+      expect([...b][0]).toBe("ا");
+      expect(anchor.lines).toContain(206);
+      count++;
+    }
+    expect(count).toBeGreaterThan(20);
+    console.log("Source-linked following hamza words:", count);
+  });
+  it("checks khutuwat, ha antum and the two bast readings against their source entries", () => {
+    type Pair = { surah: number; target: GapReference; source: GapReference };
+    const rows = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Pair[];
+    expect(SELECTED_FARSH.find(x => x.id === "khutuwat")?.lines).toEqual([494]);
+    expect(SELECTED_USUL.find(x => x.id === "ha-antum")?.lines).toEqual([559, 560, 561, 562]);
+    expect(SELECTED_FARSH.find(x => x.id === "yabsut-bastatan")?.lines).toEqual([514, 515]);
+    let khutuwat = 0, haAntum = 0;
+    for (const row of rows) {
+      const a = word("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", row.surah, row.target.ayah, row.target.word);
+      const aPrint = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", row.surah, row.target.ayah, row.target.word);
+      const bPrint = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", row.surah, row.source.ayah, row.source.word);
+      if (a.includes("خطوت")) {
+        expect(aPrint).toContain("طۡ");
+        expect(bPrint).toContain("طُ");
+        khutuwat++;
+      }
+      if (a === "هانتم") {
+        expect(aPrint).toContain("ٰ");
+        expect(aPrint.replace("ٰ", "")).toBe(bPrint);
+        haAntum++;
+      }
+    }
+    for (const [surah, ayah, index] of [[2, 243, 13], [7, 68, 21]] as const) {
+      expect(rows.filter(x => x.surah === surah && x.target.ayah === ayah && x.target.word === index)).toHaveLength(1);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", surah, ayah, index);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", surah, ayah, index);
+      expect(b.replace("ۜ", "")).toBe(a);
+    }
+    expect(khutuwat).toBe(5);
+    expect(haAntum).toBe(4);
+  });
   it("checks the raa al-Alaq weak match against the source-backed length alternatives", () => {
     const entry = REVIEWED_BAZZI_QUNBUL_WEAK.find(x => x.entry === "raahu-istaghna")!;
     const a = word("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", entry.surah, entry.bazzi.ayah, entry.bazzi.word);
@@ -101,14 +154,40 @@ describe("source-identified Bazzi–Qunbul differences", () => {
   });
   it("anchors each of the 31 source-named doubled ta sites in both prints", () => {
     expect(BAZZI_TA_SITES).toHaveLength(31);
+    const differences = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; strength: string; target: GapReference; source: GapReference }>;
     for (const [index, ref] of BAZZI_TA_SITES.entries()) {
       expect(ref.surah).toBe(BAZZI_DOUBLED_TA[index]!.surah);
       expect(ref.lines).toEqual(BAZZI_DOUBLED_TA[index]!.lines);
+      expect(differences.filter(x => x.surah === ref.surah && x.strength === "exact-skeleton" &&
+        x.target.ayah === ref.bazzi.ayah && x.target.word === ref.bazzi.word &&
+        x.source.ayah === ref.qunbul.ayah && x.source.word === ref.qunbul.word)).toHaveLength(1);
       const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", ref.surah, ref.bazzi.ayah, ref.bazzi.word);
       const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", ref.surah, ref.qunbul.ayah, ref.qunbul.word);
       expect(a).toContain("تّ");
       expect(a.replace("تّ", "ت")).toBe(b);
     }
+  });
+  it("checks preceding printed madd at the source-anchored doubled ta sites", () => {
+    const differences = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; strength: string; target: GapReference; source: GapReference }>;
+    let count = 0;
+    const seen = new Set<string>();
+    for (const ref of BAZZI_TA_SITES) {
+      if (ref.bazzi.word === 0 || ref.qunbul.word === 0) continue;
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", ref.surah, ref.bazzi.ayah, ref.bazzi.word - 1);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", ref.surah, ref.qunbul.ayah, ref.qunbul.word - 1);
+      if (!a.includes("ٓ") || a.replace("ٓ", "") !== b) continue;
+      expect(b).toMatch(/[اىويۥۦ]\p{M}*$/u);
+      const key = `${ref.surah}:${ref.bazzi.ayah}:${ref.bazzi.word - 1}`;
+      expect(seen.has(key)).toBe(false);
+      seen.add(key);
+      expect(BAZZI_TA_SITES.some(site => site.surah === ref.surah && site.bazzi.ayah === ref.bazzi.ayah && site.bazzi.word === ref.bazzi.word - 1)).toBe(false);
+      expect(differences.filter(x => x.surah === ref.surah && x.strength === "exact-skeleton" &&
+        x.target.ayah === ref.bazzi.ayah && x.target.word === ref.bazzi.word - 1 &&
+        x.source.ayah === ref.qunbul.ayah && x.source.word === ref.qunbul.word - 1)).toHaveLength(1);
+      count++;
+    }
+    expect(count).toBe(13);
+    console.log("Source-linked madd before doubled ta:", count);
   });
   it("checks the sourced sirat reading against matching print differences", () => {
     const rows = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; strength: "exact-skeleton" | "weak-skeleton"; target: GapReference; source: GapReference }>;
@@ -143,12 +222,87 @@ describe("source-identified Bazzi–Qunbul differences", () => {
       expect(ref.lines).toEqual([794]);
     }
   });
+  it("anchors both words of the al-Araf nun and lanata difference", () => {
+    const source = SELECTED_FARSH.find(x => x.id === "anna-lanata-araf")!;
+    expect(source.lines).toEqual([686]);
+    expect(source.bazzi).toEqual(["nun-shadda-lanata-fath"]);
+    expect(source.qunbul).toEqual(["nun-sukun-lanatu-damma"]);
+    expect(REVIEWED_PRINT_SITES.filter(x => x.entry === "anna-lanata-araf")).toHaveLength(2);
+    const differences = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; strength: string; target: GapReference; source: GapReference }>;
+    for (const ref of REVIEWED_PRINT_SITES.filter(x => x.entry === "anna-lanata-araf")) expect(differences.filter(x => x.surah === ref.surah && x.strength === "exact-skeleton" &&
+      x.target.ayah === ref.bazzi.ayah && x.target.word === ref.bazzi.word &&
+      x.source.ayah === ref.qunbul.ayah && x.source.word === ref.qunbul.word)).toHaveLength(1);
+    const first = REVIEWED_PRINT_SITES[0]!, second = REVIEWED_PRINT_SITES[1]!;
+    expect(rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", 7, 43, first.bazzi.word)).toBe("أَنَّ");
+    expect(rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", 7, 43, first.qunbul.word)).toBe("أَن");
+    expect(rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", 7, 43, second.bazzi.word)).toBe("لَعۡنَةَ");
+    expect(rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", 7, 43, second.qunbul.word)).toBe("لَّعۡنَةُ");
+  });
+  it("checks all named diya and yais print pairs against their source entries", () => {
+    const differences = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; target: GapReference; source: GapReference }>;
+    for (const [id, expected] of [["diya", 3], ["yais-forms", 5]] as const) {
+      const sites = REVIEWED_PRINT_SITES.filter(x => x.entry === id);
+      const reading = SELECTED_FARSH.find(x => x.id === id)!;
+      expect(sites).toHaveLength(expected);
+      for (const site of sites) {
+        expect(site.lines).toEqual(reading.lines);
+        expect(differences.filter(x => x.surah === site.surah && x.target.ayah === site.bazzi.ayah && x.target.word === site.bazzi.word && x.source.ayah === site.qunbul.ayah && x.source.word === site.qunbul.word)).toHaveLength(1);
+        const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word);
+        const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+        if (id === "diya") { expect(a).toContain("ي"); expect(b).toContain("ئ"); }
+        else { expect(a.normalize("NFD")).not.toContain("ٔ"); expect(b.normalize("NFD")).toContain("ٔ"); }
+      }
+    }
+  });
+  it("checks Saba, khushub and al-musaytirun against both prints", () => {
+    const sites = REVIEWED_PRINT_SITES.filter(x => ["saba-naml-saba", "khushub", "al-musaytirun"].includes(x.entry));
+    expect(sites).toHaveLength(4);
+    for (const site of sites) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      if (site.entry === "saba-naml-saba") { expect(a).toContain("أَ"); expect(b).toContain("أۡ"); }
+      else if (site.entry === "khushub") { expect(a).toContain("شُ"); expect(b).toContain("شۡ"); }
+      else { expect(b.replace("ۜ", "")).toBe(a); }
+    }
+  });
   it("documents the Qunbul print slip in the second verb of al-Nisa", () => {
     const slip = PRINT_SLIPS[0]!;
     expect(slip.lines).toEqual([610]);
-    expect(SELECTED_FARSH.find(x => x.id === slip.entry)?.qunbul).toEqual(["both-passive-zay-kasra"]);
+    expect(SELECTED_FARSH.find(x => x.id === slip.entry)?.qunbul).toEqual(["both-passive-zay-kasra-first-doubled-second-single"]);
     expect(rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", 4, 135, 13)).toBe("أُنزِلَ");
     expect(rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", 4, 135, 13)).toBe("أُنِزَلَ");
+  });
+  it("retains an explicit list of print-difference pairs still awaiting review", () => {
+    type Pair = { surah: number; strength: "exact-skeleton" | "weak-skeleton"; target: GapReference; source: GapReference };
+    const rows = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Pair[];
+    const key = (surah: number, ref: GapReference) => `${surah}:${ref.ayah}:${ref.word}`;
+    const reviewed = new Set<string>();
+    for (const anchor of [...REVIEWED_SAME_FATH_FIRST_WORDS, ...REVIEWED_SAME_VOWEL_OTHER_FIRST_WORDS, ...REVIEWED_SAME_VOWEL_WEAK]) {
+      reviewed.add(key(anchor.surah, { ayah: anchor.bazzi.ayah, word: anchor.bazzi.word + 1 }));
+    }
+    for (const [surah, ayah, index] of [[2, 243, 13], [7, 68, 21]] as const) reviewed.add(key(surah, { ayah, word: index }));
+    for (const ref of [...REVIEWED_BAZZI_QUNBUL_WEAK, ...REVIEWED_SAME_VOWEL_WEAK]) reviewed.add(key(ref.surah, ref.bazzi));
+    for (const ref of REVIEWED_PRINT_SITES) reviewed.add(key(ref.surah, ref.bazzi));
+    for (const ref of BAZZI_TA_SITES) {
+      reviewed.add(key(ref.surah, ref.bazzi));
+      if (ref.bazzi.word === 0) continue;
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", ref.surah, ref.bazzi.ayah, ref.bazzi.word - 1);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", ref.surah, ref.qunbul.ayah, ref.qunbul.word - 1);
+      if (a.includes("ٓ") && a.replace("ٓ", "") === b) reviewed.add(key(ref.surah, { ayah: ref.bazzi.ayah, word: ref.bazzi.word - 1 }));
+    }
+    for (const slip of PRINT_SLIPS) reviewed.add(key(slip.surah, slip.comparison.bazzi));
+    for (const row of rows) {
+      if (row.strength !== "exact-skeleton") continue;
+      const w = word("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", row.surah, row.target.ayah, row.target.word);
+      if (w.includes("صرط") || w.includes("خطوت") || w === "هانتم") reviewed.add(key(row.surah, row.target));
+    }
+    const remaining = rows.filter(row => !reviewed.has(key(row.surah, row.target)));
+    expect(remaining).toHaveLength(38);
+    expect(remaining.every(row => row.strength === "exact-skeleton")).toBe(true);
+    if (process.env.IBN_KATHIR_WRITE_PRINT_REVIEW === "1") {
+      writeFileSync("src/riwayat/ibn-kathir/unreviewed-print-differences.json", JSON.stringify(remaining, null, 2) + "\n");
+    }
   });
   it("checks the source-linked words against both external editions", () => {
     const expected = [["ليذيقهم", "لنذيقهم"], ["لتنذر", "لينذر"]];

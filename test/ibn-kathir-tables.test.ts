@@ -34,6 +34,9 @@ describe("selected Ibn Kathir readings", () => {
     const same = CROSS_HAMZAS.find(x => x.id === "same-fath")!;
     expect(same.bazzi[0]).toMatchObject({ first: "dropped", second: "realized", precedingCounts: [2, 4] });
     expect(same.qunbul.map(x => x.second)).toEqual(["softened", "alif", "alif"]);
+    for (const id of ["same-fath", "same-kasr", "same-damm"]) {
+      expect(CROSS_HAMZAS.find(x => x.id === id)!.qunbul.every(x => x.precedingCounts?.[0] === 4)).toBe(true);
+    }
     expect(BAZZI_LENGTH_PAIRS.every(x => x.munfasil === 2)).toBe(true);
     expect(CROSS_HAMZA_SPECIALS.find(x => x.id === "jaa-ala")!.ways).toHaveLength(3);
   });

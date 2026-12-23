@@ -52,8 +52,11 @@ a print encodes, or settle the pairings with Hafs.
 `bazzi-qunbul-print-differences.json` lists references for all 216 matched
 pairs with unequal print strings. Twenty are weak-skeleton pairs represented
 in the reviewed overlay. Of the 196 identical-skeleton print differences,
-45 sirat pairs have been checked against the source rule, and one Qunbul
-print slip is recorded. The other 150 still need sound-level review. Print inequality can be a sign or spelling difference,
+45 sirat pairs, all 31 source-named doubled-ta pairs, the 13 preceding
+long-vowel differences, the two al-Araf nun/lanata words, 43 following words
+of source-identified hamza junctions, and 11 khutuwat, ha antum, yabsut and
+bastatan pairs have been checked against the source rules. One Qunbul print
+slip is recorded. The other 50 still need sound-level review. Print inequality can be a sign or spelling difference,
 and print equality can still conceal a difference in the reading. The list
 therefore does not close the source-to-text proof.
 
@@ -68,3 +71,7 @@ The same file separately lists six Qunbul small-yāʾ print observations on
 *hādin*, *wālin*, *wāqin*, and *bāqin*. The source gives yāʾ at a stop and
 tanwīn in connection; whether the printed small yāʾ encodes only a stop form
 is a mode-aware reader question, so these are not classified as print slips.
+`unreviewed-print-differences.json` is the 50-reference remainder after
+those reviewed cases. Regenerate it with `IBN_KATHIR_WRITE_PRINT_REVIEW=1`
+and `test/ibn-kathir-reviewed-alignments.test.ts` through `bin/heavy`.
+The filter is an audit over the two supplied prints, not a rule selector.
