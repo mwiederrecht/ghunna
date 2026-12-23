@@ -5,7 +5,14 @@ import { tanwinSkeleton } from "./tanwin-key.js";
 import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 
 type Indexed = { ayah: number; index: number; word: Word };
-const cache = new WeakMap<RiwayahCorpus, Map<number, Map<number, Array<Word | undefined>>>>();
+const cache = new WeakMap<RiwayahCorpus, WeakMap<ReadonlyMap<string, string>, Map<number, Map<number, Array<Word | undefined>>>>>();
+
+/** Normalize edition-specific orthographic marks for word matching only. Returned
+ * target offsets must not be used against the original text. */
+export function alignmentTargetText(text:string):string {
+  return text.replace(/\u0622/gu,"ءَا").replace(/\u06e1/gu,"\u0652")
+    .replace(/[\u065c\u06d6-\u06e0\u06e3-\u06e4\u06e9-\u06ed\u200d]/gu,"");
+}
 
 /** Match a source sākin/tanwīn predecessor to the written transfer. This
  * deliberately ignores source and target outcome-sign fields. */
@@ -17,7 +24,7 @@ export function naqlPredecessorMatches(target:Word,source:Word,targetNext:Word,s
     targetHamza?.base!==ALEF||!sourceHamza||!HAMZA_FAMILY.has(sourceHamza.base)||!sourceHamza.vowel)return false;
   const targetKey=tanwinSkeleton(targetNext),sourceKey=tanwinSkeleton(sourceNext);
   // A source standalone hamzah followed by a written alif corresponds to
-  // the single alif carrying the long vowel in this Warsh spelling.
+  // the single alif carrying the long vowel in the target spelling.
   // Nāfiʿ's anjaytanā and Ḥafṣ's anjānā are a named farsh difference
   // (Shāṭibiyyah 644, al-Wāfī f141), with the same initial qaṭʿ vowel.
   const farshAnjaytana=targetKey==="انجيتنا"&&sourceKey==="انجينا";
@@ -49,27 +56,30 @@ function tanwinSeatPredecessorMatches(target:Word,source:Word):boolean {
   return t.slice(0,-2).every((l,i)=>l.base===s[i]!.base&&l.vowel===s[i]!.vowel&&l.shadda===s[i]!.shadda);
 }
 
-/** Align complete caller-supplied Warsh sūrah streams to the already bundled
+/** Align complete caller-supplied KFGQPC sūrah streams to the already bundled
  * Tanzil stream. Return exact matches supported by one adjacent exact match, and weak
  * matches supported by two; leave isolated matches unclassified. */
 export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number): readonly (Word | undefined)[] | undefined {
-  if (corpus.size !== 6214) return undefined;
-  let bySurah = cache.get(corpus); if (!bySurah) { bySurah = new Map(); cache.set(corpus, bySurah); }
+  // Reject obviously partial input; callers must still supply a complete
+  // corpus. KFGQPC editions have differing verse counts.
+  if (corpus.size < 6000) return undefined;
+  let bySource = cache.get(corpus); if (!bySource) { bySource = new WeakMap(); cache.set(corpus, bySource); }
+  let bySurah = bySource.get(tanzil); if (!bySurah) { bySurah = new Map(); bySource.set(tanzil, bySurah); }
   let byAyah = bySurah.get(surah);
   if (!byAyah) {
-    const warsh: Indexed[] = [], source: Indexed[] = [];
+    const targetWords: Indexed[] = [], source: Indexed[] = [];
     for (let a = 1; ; a++) {
       const text = corpus.get(surah, a); if (text === undefined) break;
-      for (const word of tokenize(text, { profile: "kfgqpc" }).words) warsh.push({ ayah: a, index: word.index, word });
+      for (const word of tokenize(alignmentTargetText(text), { profile: "kfgqpc" }).words) targetWords.push({ ayah: a, index: word.index, word });
     }
     for (let a = 1; ; a++) {
       const text = tanzil.get(`${surah}|${a}`); if (text === undefined) break;
       for (const word of tokenize(text).words) source.push({ ayah: a, index: word.index, word });
     }
-    const pairs = alignWords(warsh.map(x => x.word), source.map(x => x.word));
+    const pairs = alignWords(targetWords.map(x => x.word), source.map(x => x.word));
     byAyah = new Map();
-    for (let i = 0; i < warsh.length; i++) {
-      const target = warsh[i]!;
+    for (let i = 0; i < targetWords.length; i++) {
+      const target = targetWords[i]!;
       let match = pairs[i];
       let naqlQaAnchored = false;
       const row = byAyah.get(target.ayah) ?? []; byAyah.set(target.ayah, row);
@@ -90,15 +100,15 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         right2ForQa.sourceIndex===left.sourceIndex+3&&
         (!match||match.sourceIndex===left.sourceIndex+1)&&
         (!nextForQa||nextForQa.sourceIndex===left.sourceIndex+2)&&
-        warsh[i-1]&&source[left.sourceIndex]&&source[left.sourceIndex+1]&&
-        naqlPredecessorMatches(warsh[i-1]!.word,source[left.sourceIndex]!.word,target.word,source[left.sourceIndex+1]!.word)){
+        targetWords[i-1]&&source[left.sourceIndex]&&source[left.sourceIndex+1]&&
+        naqlPredecessorMatches(targetWords[i-1]!.word,source[left.sourceIndex]!.word,target.word,source[left.sourceIndex+1]!.word)){
         match={sourceIndex:left.sourceIndex+1,strength:"weak"};
         naqlQaAnchored=true;
       }
       // At the end of a stream, an exact qaṭʿ word can also be anchored by
       // its tanwīn predecessor and an exact word on the other side of that
       // predecessor, even if its source writes the hamzah seat differently.
-      const left2=pairs[i-2],previousTarget=warsh[i-1]?.word,previousSource=left&&source[left.sourceIndex]?.word;
+      const left2=pairs[i-2],previousTarget=targetWords[i-1]?.word,previousSource=left&&source[left.sourceIndex]?.word;
       const candidateSource=match&&source[match.sourceIndex]?.word;
       if(!naqlQaAnchored&&match?.strength==="exact"&&left?.strength==="weak"&&left2?.strength==="exact"&&
         left.sourceIndex===left2.sourceIndex+1&&match.sourceIndex===left.sourceIndex+1&&
@@ -130,7 +140,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
       // word and the exact word after it, with no intervening insertion.
       // This recovers the predecessor only when its full written transfer
       // agrees with the candidate source's consonants and vowels.
-      const right2=pairs[i+2],next=pairs[i+1],targetNext=warsh[i+1]?.word;
+      const right2=pairs[i+2],next=pairs[i+1],targetNext=targetWords[i+1]?.word;
       const sourceNext=source[match.sourceIndex+1]?.word;
       if(!anchored&&match.strength==="exact"&&right2?.strength==="exact"&&
         right2.sourceIndex===match.sourceIndex+2&&(!next||next.sourceIndex===match.sourceIndex+1)&&

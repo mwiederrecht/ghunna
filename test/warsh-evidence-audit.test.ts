@@ -18,10 +18,16 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.mixed).toHaveLength(202);
     expect(result.mixed.every(x => x.source === "qaṭʿ" || x.ref === "33:6@14")).toBe(true);
     expect(result.mixed.every(x => x.candidate !== "unresolved" && x.reason.length > 0)).toBe(true);
+    expect(result.mixed.find(x=>x.ref==="33:6@14")?.reason).toContain("second hamzah is replaced by wāw");
     expect(result.sourceExceptions.filter(x=>x.source==="qaṭʿ").map(x=>x.ref)).toEqual([
       "18:87@6", "18:89@7", "20:76@44", "26:52@36",
     ]);
     expect(result.sourceExceptions.filter(x=>x.source==="qaṭʿ").every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
+    expect(result.sourceExceptions.find(x=>x.ref==="9:108@1")?.reason).toContain("735");
+    expect(result.sourceExceptions.find(x=>x.ref==="2:282@126")?.reason).toContain("390–391");
+    const unalignedArticles=result.sourceExceptions.filter(x=>x.source==="unaligned"&&x.reason.includes("390–391"));
+    expect(unalignedArticles).toHaveLength(17);
+    expect(unalignedArticles.every(x=>x.reason.includes("alignment remains unavailable"))).toBe(true);
     expect(result.families["source-silent-hamza-seat"].cells).toEqual({"yes/yes":1,"yes/no":0,"no/yes":0,"no/no":1093});
     expect(result.families["source-silent-hamza-seat"].skippedSites).toHaveLength(14);
     expect(result.families["source-silent-hamza-seat"].skippedSites.some(x=>x.ref==="27:21@45")).toBe(false);

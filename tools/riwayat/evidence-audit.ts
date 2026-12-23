@@ -16,6 +16,16 @@ type Family = "iqlab" | "silent" | "source-silent-hamza-seat" | "naql-carrier" |
 type FamilyResult = { cells:Record<Cell,number>; mixed:Array<{ref:string;cell:Cell;reason:string}>; skipped:number; skippedSites:Array<{ref:string;reason:string}>; notes:Array<{ref:string;reason:string}> };
 export interface EvidenceResult { verses: number; cells: Record<Cell, number>; sourceClasses: Record<string, number>; sourceExceptions:Array<{ref:string;source:string;reason:string}>; duplicateNaql:string[]; mixed: Array<{ref:string;cell:Cell;sign:string;candidate:string;source:string;reason:string}>; families:Record<Family,FamilyResult>; independentFirstRadical:{checked:number;issues:string[]}; }
 
+// Independently inspected words beginning with al-, including al-ladhī
+// and al-ladhīna.
+// Al-Wāfī on 390–391 describes waṣl with the article; on 373 it gives
+// al-ladhīna after a preceding word in a discussion of connected speech.
+const unalignedArticleWasl = new Set([
+  "2:282@126","3:145@160","4:145@148","4:161@174","9:44@19","9:61@32","9:73@18",
+  "10:5@189","21:87@72","22:13@59","24:12@35","33:53@280","33:58@19",
+  "33:73@119","48:5@12","57:12@14","85:10@26",
+]);
+
 /** Source-side check implemented independently of the naql pass. It uses
  * letters, vowels, tanwīn and explicit sukūn, never source outcome signs. */
 const sourceSakin=(l:Word["letters"][number])=>l.sukun||(!l.vowel&&!l.tanwin&&!l.shadda);
@@ -379,16 +389,21 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
       const sourceKey=`${cell}:${source}`;sourceClasses[sourceKey]=(sourceClasses[sourceKey]??0)+1;
       if(predicted&&source!=="waṣl"){
         const key=tanwinSkeleton(word);
-        const reason=source==="qaṭʿ"&&key==="اسر" ? "Nāfiʿ reads this imperative with waṣl (Shāṭibiyyah 765; al-Wāfī f223)" :
+        const ref=`${row.sura_no}:${row.aya_no}@${first.start}`;
+        const reason=source==="unaligned"&&key.startsWith("ال")&&unalignedArticleWasl.has(ref) ?
+          "The target begins with al-; its initial is waṣl (al-Wāfī on Shāṭibiyyah 390–391; for al-ladhīna, also 373). The source word alignment remains unavailable." :
+          row.sura_no===9&&row.aya_no===108&&first.start===1&&source==="other"&&key==="الذين" ?
+          "The source has a prefixed wāw, while Nāfiʿ reads al-ladhīna without it (Shāṭibiyyah 735; al-Wāfī on 735). The target initial is the article's waṣl alif." :
+          source==="qaṭʿ"&&key==="اسر" ? "Nāfiʿ reads this imperative with waṣl (Shāṭibiyyah 765; al-Wāfī f223)" :
           source==="qaṭʿ"&&key==="اتبع" ? "Nāfiʿ reads this ittabaʿa with waṣl and doubled tāʾ (849; al-Wāfī f283)" :
           "source position is unavailable or has another initial; its individual classification remains open";
-        sourceExceptions.push({ref:`${row.sura_no}:${row.aya_no}@${first.start}`,source,reason});
+        sourceExceptions.push({ref,source,reason});
       }
       if(predicted!==evidence) {
         const touches=annotations.filter(a=>a.range[0]<=first.start&&first.start<a.range[1]);
         const candidate=touches.some(a=>a.rule==="naql")?"engine naql candidate":touches.some(a=>a.rule==="hamzatayn-kalima"||a.rule==="hamzatayn-kalimatayn")?"engine changed-hamzah candidate":"unresolved";
         const ref=`${row.sura_no}:${row.aya_no}@${first.start}`;
-        const reason=ref==="33:6@14" ? "Tanzil alignment differs at al-nabīʾ: Nāfiʿ preserves its hamzah (Shāṭibiyyah 458–459, al-Wāfī f10); the following changed hamzah still needs individual verification (209–212, c131)" :
+        const reason=ref==="33:6@14" ? "Nāfiʿ retains the final hamzah of al-nabīʾ (Shāṭibiyyah 458–459; al-Wāfī f10). In connection its ḍammah precedes the fatḥah of awlā, so the second hamzah is replaced by wāw (209–212; al-Wāfī c131)." :
           source==="qaṭʿ" && candidate==="engine naql candidate" ? "Aligned source begins with qaṭʿ; the engine identifies transferred hamzah (Shāṭibiyyah 226, al-Wāfī c142). The source position supports the class, but the individual transfer is not independently proven" :
           source==="qaṭʿ" && candidate==="engine changed-hamzah candidate" ? "Aligned source begins with qaṭʿ; the engine identifies a changed hamzah (Shāṭibiyyah 183–184, 206–212; al-Wāfī c119, c129, c131). The individual treatment needs verification" :
           "Alignment or phonological treatment needs an independent decision";
@@ -407,4 +422,12 @@ export function renderEvidence(result: EvidenceResult): string {
   `\n\n## Additional raw four-cell comparisons\n\nThese tests deliberately use broad sign or aligned-letter presence, not an adjudicated phonological interpretation. U+06DF has multiple uses, small letters can be lexical, and same-length source alignment does not identify every hamzah; therefore neither mixed cell is automatically an error or a justified exception. The engine itself reads written small letters, so the ṣilah comparison is not independent evidence of the rule. The prefixed-waṣl comparison requires a positionally aligned source with matching surrounding skeleton; the engine also uses that source, so it is not fully independent. Article-naql compares the aligned source's sākin article lām and qaṭʿ vowel with the written transferred vowel, and excludes positions without an anchored article source. Contracted-article-naql makes the analogous positional comparison after li- or la-. The engine now uses that source to assess confidence; the source comparisons were run before those changes. The cross-word and cross-verse naql comparisons check source sukūn or tanwīn and the next source hamzah without consulting outcome signs; their vowel differences are listed separately. The cross-verse comparison covers adjacent verses in the same sūrah, not sūrah boundaries. Unaligned and differently shaped words are outside the respective denominators. Skipped ibdāl predictions have no comparable source position. The independent-ibdal table instead uses the separately supplied KFGQPC Ḥafṣ corpus, which the engine does not read; its U+06E1 sukūn is normalized for this diagnostic. It compares anchored word and letter positions, and excludes all unaligned predictions. The separately counted first-radical annotations require the same preceding vowel in that independent source: ${result.independentFirstRadical.checked} match and ${result.independentFirstRadical.issues.length} remain incomparable or differ${result.independentFirstRadical.issues.length ? ` (${result.independentFirstRadical.issues.join(", ")})` : ""}. The broad naql-carrier comparison considers only alif positions. A complete evidence proof must adjudicate each mixed and skipped site.\n\n` +
   (Object.entries(result.families) as Array<[Family,FamilyResult]>).map(([name,f])=>`### ${name}\n\n| Rule / evidence | Count |\n| --- | ---: |\n${Object.entries(f.cells).map(([k,v])=>`| ${k} | ${v} |`).join("\n")}\n\nUncompared positions: ${f.skipped}.\n\n| Reference | Rule / evidence | Explanation or outstanding decision |\n| --- | --- | --- |\n${f.mixed.map(x=>`| ${x.ref} | ${x.cell} | ${x.reason} |`).join("\n")||"| — | — | No mixed sites. |"}\n${f.notes.length?`\n| Vowel-comparison reference | Evidence or outstanding decision |\n| --- | --- |\n${f.notes.map(x=>`| ${x.ref} | ${x.reason} |`).join("\n")}\n`:""}${f.skippedSites.length?`\n| Uncompared reference | Reason |\n| --- | --- |\n${f.skippedSites.map(x=>`| ${x.ref} | ${x.reason} |`).join("\n")}\n`:""}`).join("\n") + "\n";
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const r=await evidenceAudit();if(process.argv.includes("--write"))writeFileSync("reports/warsh-evidence-audit.md",renderEvidence(r));console.log(JSON.stringify({verses:r.verses,cells:r.cells,sourceClasses:r.sourceClasses,mixed:r.mixed.length},null,2));}
+/** Counts retain both mixed and skipped sites so neither disappears in a summary. */
+export function summarizeEvidence(result:EvidenceResult) {
+  return {verses:result.verses,cells:result.cells,sourceClasses:result.sourceClasses,
+    sourceExceptions:result.sourceExceptions.length,duplicateNaql:result.duplicateNaql.length,
+    mixed:result.mixed.length,independentFirstRadical:{checked:result.independentFirstRadical.checked,issues:result.independentFirstRadical.issues.length},
+    families:Object.fromEntries(Object.entries(result.families).map(([name,f])=>[name,
+      {cells:f.cells,mixed:f.mixed.length,skipped:f.skipped,notes:f.notes.length}]))};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const r=await evidenceAudit();const summary=summarizeEvidence(r);if(process.argv.includes("--write"))writeFileSync("reports/warsh-evidence-audit.md",process.argv.includes("--summary")?`# Evidence summary\n\nGenerated by \`node --import tsx tools/riwayat/evidence-audit.ts --summary --write\`. Mixed and skipped counts are not adjudications. Run without --summary for site details.\n\n\`\`\`json\n${JSON.stringify(summary,null,2)}\n\`\`\`\n`:renderEvidence(r));console.log(JSON.stringify(summary,null,2));}
