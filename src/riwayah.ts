@@ -37,8 +37,8 @@ export interface RiwayahParams {
   maddBadal?: 2 | 4 | 6;
   /** Dhawāt al-yāʾ reading. */
   dhawatAlYa?: "fath" | "taqlil";
-  /** Opt into the project's supplied, later pairwise taḥrīrāt table.
-   * This does not assert that the restrictions occur in al-Shāṭibiyyah. */
+  /** Opt into the project-supplied pairwise table; its attributed book is
+   * unavailable here and the restrictions are not stated by al-Shāṭibī. */
   stricterTahrirat?: boolean;
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";

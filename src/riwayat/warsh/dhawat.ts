@@ -39,7 +39,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
         const name = { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" };
         const common = { range: [hamza.start, alif.end] as [number, number], trigger: { letters: chars.slice(hamza.start, alif.end).join(""), description: name.english },
           citation: { text: "shatibiyyah" as const, lines: [171, 172, 291, 292, 314] }, waqfDependent: false, confidence: "certain" as const, tahrirat: TAHRIRAT_SOURCE };
-        out.push({ rule: "dhawat-al-ya", name, derivation: "the yāʾ-derived alif of naʾā has fatḥ and taqlīl subject to the selected badal", ...common,
+        out.push({ rule: "dhawat-al-ya", name, derivation: choices.stricter ? "the yāʾ-derived alif of naʾā has fatḥ and taqlīl, filtered by the optional project-supplied table" : "the yāʾ-derived alif of naʾā has fatḥ and taqlīl", ...common,
           wajh: { selected: choices.dhawat, options: availableDhawat(choices) } });
         out.push({ rule: "madd-badal", name: { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" },
           derivation: "the alif of naʾā follows an original hamzah", ...common, counts: choices.badal,

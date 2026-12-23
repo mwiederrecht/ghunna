@@ -9,17 +9,18 @@ const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const rows:{sura_no:number;aya_no:number}[]=existsSync(path)?JSON.parse(readFileSync(path,"utf8")):[];
 const corpus=rows.length?loadRiwayahCorpus(rows):undefined;
 const combinations=[[2,"fath",4],[4,"taqlil",4],[6,"fath",4],[6,"fath",6],[6,"taqlil",4],[6,"taqlil",6]] as const;
-const configurations=combinations.map(([badal,dhawat,lin])=>{
-  const riwayah={...WARSH_AZRAQ,maddBadal:badal,dhawatAlYa:dhawat,maddLinMahmuz:lin};
+const configurations=combinations.flatMap(([badal,dhawat,lin])=>[false,true].map(stricterTahrirat=>{
+  const riwayah={...WARSH_AZRAQ,maddBadal:badal,dhawatAlYa:dhawat,maddLinMahmuz:lin,stricterTahrirat};
   const choices=warshChoices(riwayah);
   return {badal,dhawat,lin,riwayah,choices,allowed:{
     "madd-badal":availableBadal(choices).map(x=>`${x} ḥarakāt`),
     "madd-lin-mahmuz":availableLin(choices).map(x=>`${x} ḥarakāt`),
     "dhawat-al-ya":availableDhawat(choices),
   }};
-});
+}));
 
-// All 6,214 verses and all six configurations are checked. Chunks keep the
+// All 6,214 verses and all six configurations, with and without the optional
+// project-supplied table, are checked. Chunks keep the
 // worker responsive and bound each test's runtime without reducing coverage.
 for(let start=0;start<6214;start+=500) it.skipIf(!corpus)(
   `keeps coupled options compatible for verses ${start+1}–${Math.min(start+500,6214)}`,async()=>{
@@ -45,6 +46,12 @@ for(let start=0;start<6214;start+=500) it.skipIf(!corpus)(
           };
           if(!a.wajh.options.includes(a.wajh.selected)||a.wajh.options.some(x=>!compatible(x)))
             issues.push(`${row.sura_no}:${row.aya_no}@${a.range[0]} ${badal}/${dhawat}/${lin} ${a.rule} ${JSON.stringify(a.wajh)}`);
+          // Numeric ordinary readings and the optional yāʾ alifs must list
+          // every compatible alternative, not merely a compatible subset.
+          const numeric=a.wajh.options.every(x=>/^\d ḥarakāt$/.test(x));
+          if((a.rule==="dhawat-al-ya"||numeric)&&
+              JSON.stringify([...a.wajh.options].sort())!==JSON.stringify([...allowed].sort()))
+            issues.push(`${row.sura_no}:${row.aya_no}@${a.range[0]} missing options ${badal}/${dhawat}/${lin} ${a.rule} ${JSON.stringify(a.wajh)}`);
         }
       }
     }

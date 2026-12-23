@@ -37,6 +37,18 @@ describe("al-Azraq taḥrīrāt", () => {
     const c = warshChoices({ ...WARSH_AZRAQ, maddBadal: 4, dhawatAlYa: "taqlil", sawatLin: "tawassut" });
     expect(availableBadal(c)).toEqual([4]);
   });
+  it("applies the selected reading to each of two ordinary badals in one verse", () => {
+    // Al-Wāfī c114 names āmana and ātā as examples and gives 2/4/6.
+    // This checks the single global selection, not a claimed source prohibition
+    // on choosing different lengths in one verse.
+    for (const maddBadal of [2, 4, 6] as const) {
+      const readings = annotate("ءَامَنَ ءَاتَى رَجُلٞ", { riwayah: { ...WARSH_AZRAQ, maddBadal } })
+        .filter(a => a.rule === "madd-badal" && a.citation.lines.includes(171));
+      expect(readings).toHaveLength(2);
+      expect(readings.map(a => a.counts)).toEqual([maddBadal, maddBadal]);
+      for (const reading of readings) expect(reading.wajh?.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
+    }
+  });
   it("rejects lengths that are not transmitted for al-Azraq's fixed-length madd", () => {
     for (const key of ["maddMuttasil", "maddMunfasil", "maddLazim"] as const) {
       expect(() => annotate("بِسْمِ", { riwayah: { ...WARSH_AZRAQ, [key]: 4 } })).toThrow(/six counts/);

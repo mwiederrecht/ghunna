@@ -41,6 +41,15 @@ describe("al-Azraq rāʾ after kasrah or sākin yāʾ", () => {
     expect(annotate("بِشَرَرٖ", opts).some((a) => a.rule === "ra-tarqiq" && a.citation.lines.includes(347))).toBe(true);
     expect(annotate("نَهَرِ", { ...opts, mode: "stop" }).some((a) => a.rule === "ra-tarqiq" && a.citation.lines.includes(355))).toBe(false); // its stop weight needs a separate decision
   });
+  it("keeps both rāʾs of bi-shararin light at a stop", () => {
+    // Al-Wāfī c192 on 347 explicitly gives both rāʾs tarqīq in waṣl and waqf.
+    for (const mode of ["continue", "stop"] as const) {
+      const readings = annotate("بِشَرَرٖ", { ...opts, mode }).filter(a => a.rule === "ra-tarqiq");
+      expect(readings).toHaveLength(2);
+      expect(annotate("بِشَرَرٖ", { ...opts, mode }).some(a => a.rule === "ra-tafkhim")).toBe(false);
+      if (mode === "stop") expect(readings.some(a => a.citation.lines.includes(347) && a.waqfDependent)).toBe(true);
+    }
+  });
   it("derives the shared heavy and sākin rāʾ cases", () => {
     for (const text of ["رَسُولٞ", "رُزِقُواْ", "قَرَدَةٗ", "قِرْطَاسٖ"]) {
       expect(annotate(text, opts).some((a) => a.rule === "ra-tafkhim")).toBe(true);

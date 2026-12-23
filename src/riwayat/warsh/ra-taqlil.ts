@@ -64,7 +64,7 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
       const name = choice === "taqlil" ? TAQLIL_RA_META.name : { arabic: "الفتح بعد الراء", transliteration: "fatḥ after rāʾ", english: "full opening after rāʾ" };
       out.push({ rule: choice === "taqlil" ? "taqlil" : "fath-ra", name, range: [ra.start, alif.end],
         trigger: { letters: chars.slice(ra.start, alif.end).join(""), description: name.english },
-        derivation: exception ? "arākahum has fatḥ and taqlīl, subject to the badal restriction" :
+        derivation: exception ? "arākahum has fatḥ and taqlīl" :
           "the stem-final alif immediately after rāʾ is read with taqlīl in Warsh, including before a pronoun suffix",
         citation: { text: "shatibiyyah", lines: context === "waqf" ? [314, 315, 335, 336] : [314, 315] }, waqfDependent: context === "waqf", confidence: "certain",
         wajh: { selected: choice, options: exception ? ["fath", "taqlil"] : ["taqlil"] }, ...(exception ? { tahrirat: TAHRIRAT_SOURCE } : {}),
