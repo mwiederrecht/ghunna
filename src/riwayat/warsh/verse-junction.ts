@@ -7,6 +7,7 @@ import { tanwinSkeleton } from "../common/tanwin-key.js";
 import { openingWords } from "./fawatih.js";
 import { NAQL_META } from "./naql.js";
 import { crossHamza } from "./cross-hamza.js";
+import { kitabiyahJunction } from "./ha-sakt.js";
 
 // Outcome signs never choose whether the consonant is sākin.
 const sakin = (letter: Letter) => letter.sukun || (!letter.vowel && !letter.tanwin && !letter.shadda);
@@ -194,7 +195,8 @@ export function verseFinalConsonantNaql(verse: TokenizedVerse, opts: WarshJuncti
       !sakin(original) || !hamza || !HAMZA_FAMILY.has(hamza.base) || !hamza.vowel ||
       original.base === WAW && before?.vowel === "damma" || original.base === YEH && before?.vowel === "kasra" ||
       openingWords(verse, opts).some(w => w.index === word.index) ||
-      existing.some(a => a.rule === "naql" && a.range[0] <= last.start && last.start < a.range[1])) return [];
+      existing.some(a => (a.rule === "naql" || a.rule === "izhar-riwayah" && a.citation.text === "shatibiyyah" && a.citation.lines.includes(234)) &&
+        a.range[0] <= last.start && last.start < a.range[1])) return [];
   return [{ rule: "naql", name: NAQL_META.name, range: [last.start, last.end],
     trigger: { letters: [...verse.text].slice(last.start, last.end).join(""), description: NAQL_META.name.english },
     derivation: "the vowel of the following verse's initial qaṭʿ hamzah transfers to this source-confirmed sākin consonant",
@@ -281,7 +283,12 @@ export function verseInitialJunction(verse: TokenizedVerse, opts: WarshJunctionO
     verseRef: previousRef, followingText: verse.text,
     ...(currentRef?.ayah === 1 ? { nextSurah: currentRef.surah } : {}),
     alignedSourceWords: alignedPrevious, ...(nextAligned ? { alignedNextWord: nextAligned } : {}) };
-  const rules = [...verseFinalNoon(previous, junctionOpts, []), ...verseFinalConsonantNaql(previous, junctionOpts, []),
+  // The selected kitābiyah reading takes precedence over general naql.
+  // In particular, the sukūn reading keeps the following hamzah sounded.
+  const previousLast = previous.words.at(-1)!;
+  const specific = kitabiyahJunction(previous, junctionOpts).filter(a => a.range[0] >= previousLast.start && a.range[0] < previousLast.end);
+  const rules = [...verseFinalNoon(previous, junctionOpts, []), ...verseFinalConsonantNaql(previous, junctionOpts, specific),
+    ...specific.filter(a => a.rule === "naql"),
     ...verseFinalConsonantBeforeWasl(previous, junctionOpts, []), ...verseFinalMim(previous, junctionOpts, [])];
   const opening = openingWords(verse, opts).length > 0;
   const result: Annotation[] = [], letters = [...verse.text].slice(first.start, first.end).join("");
