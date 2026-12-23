@@ -1,7 +1,8 @@
 /** Experimental partial Warsh pass: see docs/riwayat/warsh.md for omissions. */
 import type { Annotation, HafsRuleId, RuleId } from "../../annotation.js";
 import { mergeWarshModes } from "./both.js";
-import { openingMimBeforeAllah } from "./opening-mim-wasl.js";
+import { openingMimAllahWeight, openingMimBeforeAllah } from "./opening-mim-wasl.js";
+import { verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
 import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -153,7 +154,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...raAlifTaqlil(verse, opts));
   out.push(...optionalLamRules(verse, opts));
   out.push(...mimRules(verse, opts, out));
-  out.push(...jalalahLam(verse, opts));
+  out.push(...openingMimAllahWeight(verse, opts, jalalahLam(verse, opts)));
   out.push(...specialMadd(verse));
   out.push(...openHamzaIbdal(verse));
   out.push(...fathaIbdal(verse));
@@ -1186,11 +1187,24 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       if ((a.rule === "naql" || a.rule === "silent") && a.range[0] <= first.start && first.start < a.range[1]) out.splice(i, 1);
     }
   }
+  out.push(...verseFinalLongBeforeWasl(verse, opts, out));
+  out.push(...verseFinalTwoHamza(verse, opts));
+  out.push(...verseFinalNoon(verse, opts, out));
+  const finalNaql = verseFinalConsonantNaql(verse, opts, out);
+  // The source-confirmed transfer makes this consonant moving in waṣl.
+  for (const moved of finalNaql) for (let i = out.length - 1; i >= 0; i--) {
+    const a = out[i]!;
+    if (a.rule === "qalqalah-sughra" && a.range[0] === moved.range[0]) out.splice(i, 1);
+  }
+  out.push(...finalNaql);
+  out.push(...verseFinalMim(verse, opts, out));
+  out.push(...verseInitialJunction(verse, opts, out));
   // Sakt between sūrahs is a brief stop without a breath (Wāfī c73), so
   // the preceding word takes its stop form even in continuation mode.
   // Keep the boundary annotation from the joining request itself.
   const forwardBoundary = opts.nextSurah !== undefined && opts.verseRef && opts.nextSurah > opts.verseRef.surah;
-  const boundaryPause = forwardBoundary && (opts.nextSurah === 9 ? baraaBoundary !== "wasl" : boundary === "sakt");
+  const boundaryPause = forwardBoundary && (opts.nextSurah === 9 ? baraaBoundary !== "wasl" :
+    boundary === "sakt" || boundary === "basmalah" && (opts as WarshJunctionOptions).basmalahAfterSurah !== "join");
   if (boundaryPause && opts.mode !== "stop" && opts.stopAt !== verse.words.length - 1) {
     const stopped = annotateWarshPartial(verse, { ...opts, mode: "stop" });
     const markers = out.filter(a => a.rule === "surah-boundary");

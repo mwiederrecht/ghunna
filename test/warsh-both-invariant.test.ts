@@ -27,6 +27,23 @@ describe.skipIf(!corpus)("Warsh both projects to each complete mode", () => {
       }
     }
   });
+  it("preserves each mode with basmalah performances, a joined sūrah start, and the short opening mīm", () => {
+    const basmalahText = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+    const options = [
+      ...([ ["stop", "stop"], ["stop", "join"], ["join", "join"] ] as const).map(([afterSurah, afterBasmalah]) => ({
+        surah: 104, ayah: 9, opts: { corpus: corpus!, riwayah: { ...WARSH_AZRAQ, surahBoundary: "basmalah" as const },
+          basmalah: { text: basmalahText, afterSurah, afterBasmalah } },
+      })),
+      { surah: 5, ayah: 1, opts: { corpus: corpus!, riwayah: { ...WARSH_AZRAQ, surahBoundary: "wasl" as const }, previousSurahWasl: true } },
+      { surah: 3, ayah: 1, opts: { corpus: corpus!, riwayah: WARSH_AZRAQ, openingMimAllah: 2 as const } },
+    ];
+    for (const { surah, ayah, opts } of options) {
+      const both = annotateVerse(surah, ayah, { ...opts, mode: "both" }).annotations;
+      for (const [mode, context] of [["continue", "wasl"], ["stop", "waqf"]] as const) {
+        expect(canonical(project(both, context))).toEqual(canonical(annotateVerse(surah, ayah, { ...opts, mode }).annotations));
+      }
+    }
+  });
   const readings = [WARSH_AZRAQ,
     { ...WARSH_AZRAQ, maddBadal: 2 as const, maddLinMahmuz: 4 as const, dhawatAlYa: "fath" as const, surahBoundary: "wasl" as const, beforeBaraa: "wasl" as const },
     { ...WARSH_AZRAQ, maddBadal: 6 as const, maddLinMahmuz: 6 as const, dhawatAlYa: "taqlil" as const, surahBoundary: "basmalah" as const, beforeBaraa: "waqf" as const, doubleHamzaFath: "tashil" as const, maddArid: 2 as const },
