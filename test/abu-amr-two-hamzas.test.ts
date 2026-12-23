@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { twoHamzasBetweenWords, twoHamzasInWord } from "../src/riwayat/abu-amr/two-hamzas.js";
+import { interrogativeBeforeArticleWasl, twoHamzasBetweenWords, twoHamzasInWord } from "../src/riwayat/abu-amr/two-hamzas.js";
+
+describe("interrogative hamza before article wasl", () => {
+  it("keeps ibdal with six and tashil without a separator as paired options", () => {
+    for (const lexicalCase of ["adh-dhakarayn", "alan", "allah", "as-sihr-yunus"] as const)
+      expect(interrogativeBeforeArticleWasl({ lexicalCase })).toEqual({ readings: [{ treatment: "ibdal", alifLength: 6 }, { treatment: "tashil", separatorLength: 0 }], lines: [192, 193, 194] });
+  });
+});
 
 describe("Abu Amr: adjacent hamzas in two words", () => {
   const base = { transmitter: "duri" as const, connected: true, firstVowel: "a" as const, secondVowel: "a" as const, firstHasPrecedingMadd: true, otherMunfasil: 2 as const };

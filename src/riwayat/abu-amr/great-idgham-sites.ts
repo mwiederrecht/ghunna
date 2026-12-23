@@ -27,7 +27,8 @@ export const NAMED_IDENTICAL_CASES = [
   { id: "ya-qawmi-mali", surahs: [40], lines: [125], first: "م", second: "م", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
   { id: "ya-qawmi-man", surahs: [11], lines: [125], first: "م", second: "م", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
   { id: "al-lut", surahs: [15, 27, 54], lines: [126, 127], first: "ل", second: "ل", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
-  { id: "huwa-before-waw", surahs: [], lines: [129, 130], first: "و", second: "و", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
+  { id: "huwa-moving-ha-before-waw", surahs: [], lines: [129, 130], first: "و", second: "و", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
+  { id: "huwa-sakin-ha-before-waw", surahs: [6, 16, 42], lines: [129, 130], first: "و", second: "و", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
 ] as const;
 
 /** Source-limited near-letter cases for which al-Wāfī explicitly gives a
@@ -49,6 +50,43 @@ export interface IsolatedNearSite {
     hafs: readonly [readonly [number, number, number], readonly [number, number, number]] };
 }
 type RefPair = readonly [readonly [number, number, number], readonly [number, number, number]];
+
+export interface NamedIdenticalSite {
+  id: string;
+  lines: readonly number[];
+  first: string;
+  second: string;
+  firstVowel: "a" | "i" | "u";
+  secondVowel: "a" | "i" | "u";
+  before: "moving" | "consonant-sukun" | "long-vowel";
+  lexicalCase: "ordinary" | "deleted-root-letter" | "yahzunka-kufruhu";
+  readings: readonly ("idgham" | "izhar")[];
+  reference: { duri: RefPair; susi: RefPair; hafs: RefPair };
+}
+const identical = (id: string, lines: readonly number[], letter: string, firstVowel: NamedIdenticalSite["firstVowel"], secondVowel: NamedIdenticalSite["secondVowel"],
+  before: NamedIdenticalSite["before"], lexicalCase: NamedIdenticalSite["lexicalCase"], duri: RefPair, hafs: RefPair): NamedIdenticalSite => ({
+    id, lines, first: letter, second: letter, firstVowel, secondVowel, before, lexicalCase,
+    readings: lexicalCase === "yahzunka-kufruhu" ? ["izhar"] : lexicalCase === "deleted-root-letter" ? ["idgham", "izhar"] : ["idgham"],
+    reference: { duri, susi: duri, hafs },
+  });
+/** Edition-specific positions for the named cases on 122–130, excluding
+ * moving-hāʾ huwa, which is an unrestricted family. */
+export const NAMED_IDENTICAL_SITES: readonly NamedIdenticalSite[] = [
+  identical("yahzunka-kufruhu", [122], "ك", "a", "u", "consonant-sukun", "yahzunka-kufruhu", [[31,22,3],[31,22,4]], [[31,23,3],[31,23,4]]),
+  identical("yabtaghi-ghayra", [123,124], "غ", "i", "a", "moving", "deleted-root-letter", [[3,84,1],[3,84,2]], [[3,85,1],[3,85,2]]),
+  identical("yaku-kadhiban", [123,124], "ك", "u", "a", "moving", "deleted-root-letter", [[40,28,20],[40,28,21]], [[40,28,20],[40,28,21]]),
+  identical("yakhlu-lakum", [123,124], "ل", "u", "a", "consonant-sukun", "deleted-root-letter", [[12,9,5],[12,9,6]], [[12,9,5],[12,9,6]]),
+  identical("ya-qawmi-mali", [125], "م", "i", "a", "consonant-sukun", "ordinary", [[40,41,0],[40,41,1]], [[40,41,0],[40,41,1]]),
+  identical("ya-qawmi-man", [125], "م", "i", "a", "consonant-sukun", "ordinary", [[11,30,0],[11,30,1]], [[11,30,0],[11,30,1]]),
+  identical("al-lut-hijr-first", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[15,59,1],[15,59,2]], [[15,59,1],[15,59,2]]),
+  identical("al-lut-hijr-second", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[15,61,2],[15,61,3]], [[15,61,2],[15,61,3]]),
+  identical("al-lut-naml", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[27,58,8],[27,58,9]], [[27,56,8],[27,56,9]]),
+  identical("al-lut-qamar", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[54,34,5],[54,34,6]], [[54,34,5],[54,34,6]]),
+  identical("huwa-sakin-ha-anam", [129,130], "و", "a", "a", "consonant-sukun", "ordinary", [[6,128,5],[6,128,6]], [[6,127,5],[6,127,6]]),
+  identical("huwa-sakin-ha-nahl", [129,130], "و", "a", "a", "consonant-sukun", "ordinary", [[16,63,11],[16,63,12]], [[16,63,11],[16,63,12]]),
+  identical("huwa-sakin-ha-shura", [129,130], "و", "a", "a", "consonant-sukun", "ordinary", [[42,20,5],[42,20,6]], [[42,22,5],[42,22,6]]),
+];
+
 const near = (id: string, line: number, lexicalCase: IsolatedNearSite["lexicalCase"], first: string, second: string,
   firstVowel: IsolatedNearSite["firstVowel"], secondVowel: IsolatedNearSite["secondVowel"], before: IsolatedNearSite["before"],
   duri: RefPair, hafs: RefPair, optional = false): IsolatedNearSite => ({

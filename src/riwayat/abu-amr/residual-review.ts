@@ -1,0 +1,58 @@
+import { REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "./reviewed-alignments.js";
+import { REPEATED_INTERROGATION_PASSAGES } from "./selected-usul.js";
+
+export interface ResidualRef { surah: number; ayah: number; index: number; }
+export interface ResidualWeak { duri: ResidualRef; hafs: ResidualRef; }
+export interface RawResiduals {
+  unresolved: {
+    duriSusi: { duriOnly: ResidualRef[]; susiOnly: ResidualRef[]; weak: { duri: ResidualRef; susi: ResidualRef }[] };
+    duriHafs: { duriOnly: ResidualRef[]; hafsOnly: ResidualRef[]; weak: ResidualWeak[] };
+  };
+}
+const fromTuple = ([surah, ayah, index]: readonly [number, number, number]): ResidualRef => ({ surah, ayah, index });
+const key = (ref: ResidualRef) => `${ref.surah}:${ref.ayah}:${ref.index}`;
+
+/** Remove only explicitly reviewed source-backed pairs from the provisional
+ * ledger. The output remains incomplete: equal skeletal matches may conceal
+ * vocalization, morphology, or pronunciation differences. */
+export function remainingResiduals(raw: RawResiduals) {
+  const d = new Set<string>(), h = new Set<string>(), w = new Set<string>();
+  const addUnmatched = (duri: ResidualRef, hafs: ResidualRef) => {
+    const dk = key(duri), hk = key(hafs);
+    if (!raw.unresolved.duriHafs.duriOnly.some(ref => key(ref) === dk) || !raw.unresolved.duriHafs.hafsOnly.some(ref => key(ref) === hk))
+      throw new Error("reviewed unmatched pair is absent from the raw ledger");
+    if (d.has(dk) || h.has(hk)) throw new Error("reviewed unmatched pair overlaps another");
+    d.add(dk); h.add(hk);
+  };
+  const addWeak = (duri: ResidualRef, hafs: ResidualRef) => {
+    const wk = `${key(duri)}|${key(hafs)}`;
+    if (!raw.unresolved.duriHafs.weak.some(row => `${key(row.duri)}|${key(row.hafs)}` === wk))
+      throw new Error("reviewed weak pair is absent from the raw ledger");
+    if (w.has(wk)) throw new Error("reviewed weak pair overlaps another");
+    w.add(wk);
+  };
+  for (const site of REVIEWED_ALIGNMENTS) addUnmatched(fromTuple(site.duri), fromTuple(site.hafs));
+  for (const site of REVIEWED_WEAK_ALIGNMENTS) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
+  for (const site of REPEATED_INTERROGATION_PASSAGES) for (const i of [0, 1] as const) {
+    if (site.surah === 17 || (site.surah === 29 && i === 0)) continue;
+    const dr = { surah: site.surah, ayah: site.reference.duri[i][0], index: site.reference.duri[i][1] };
+    const hr = { surah: site.surah, ayah: site.reference.hafs[i][0], index: site.reference.hafs[i][1] };
+    if (site.surah === 29) addWeak(dr, hr);
+    else addUnmatched(dr, hr);
+  }
+  const duriHafs = {
+    duriOnly: raw.unresolved.duriHafs.duriOnly.filter(ref => !d.has(key(ref))),
+    hafsOnly: raw.unresolved.duriHafs.hafsOnly.filter(ref => !h.has(key(ref))),
+    weak: raw.unresolved.duriHafs.weak.filter(row => !w.has(`${key(row.duri)}|${key(row.hafs)}`)),
+  };
+  return {
+    status: "Provisional source-backed pair overlay; verify corpus-anchor tests. Exact skeletal matches can still conceal unexplained readings.",
+    referenceIndex: "zero-based per verse among words with recognized base letters",
+    counts: { duriSusiDuriOnly: raw.unresolved.duriSusi.duriOnly.length, susiOnly: raw.unresolved.duriSusi.susiOnly.length,
+      duriSusiWeak: raw.unresolved.duriSusi.weak.length, duriHafsDuriOnly: duriHafs.duriOnly.length,
+      hafsOnly: duriHafs.hafsOnly.length, duriHafsWeak: duriHafs.weak.length },
+    examplesOfExactSoundDifferences: [{ duri: { surah: 29, ayah: 27, index: 4 }, hafs: { surah: 29, ayah: 28, index: 4 },
+      source: "al-Shatibiyyah 789–793 with al-Wafi", difference: "Abu Amr interrogative; Hafs statement" }],
+    unresolved: { duriSusi: raw.unresolved.duriSusi, duriHafs },
+  };
+}

@@ -1,6 +1,19 @@
 import type { Transmitter } from "./great-idgham.js";
 
 type MovingVowel = "a" | "i" | "u";
+
+/** The source-named interrogative followed by the article's hamzat al-waṣl.
+ * The two options are alternatives, not independent choices of vowel length
+ * and hamza treatment. Al-Wāfī on 192–194 gives ibdāl first and prefers it. */
+export function interrogativeBeforeArticleWasl(input: {
+  lexicalCase: "adh-dhakarayn" | "alan" | "allah" | "as-sihr-yunus";
+}): { readings: readonly [{ treatment: "ibdal"; alifLength: 6 }, { treatment: "tashil"; separatorLength: 0 }]; lines: readonly number[] } {
+  // Both transmitters share the rule; the explicit identity prevents a
+  // caller from treating an arbitrary waṣl spelling as an interrogative.
+  void input.lexicalCase;
+  return { readings: [{ treatment: "ibdal", alifLength: 6 }, { treatment: "tashil", separatorLength: 0 }], lines: [192, 193, 194] };
+}
+
 export type TwoHamzasBetweenWords =
   | { kind: "separated"; first: "pronounced"; second: "pronounced"; lines: readonly number[] }
   | { kind: "same-vowel"; first: "dropped"; second: "pronounced"; precedingMadd: readonly (2 | 4)[] | null; omissionAnalyses: readonly { omitted: "first" | "second"; lengths: readonly (2 | 4)[] | null }[]; lines: readonly number[] }

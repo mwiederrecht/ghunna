@@ -5,6 +5,25 @@ const input = (changes: Partial<InclinationInput> = {}): InclinationInput => ({
   following: "moving", alifAfterRa: false, alifIsTanwinReplacement: false, followingIsJalala: false, ...changes,
 });
 describe("Abu Amr: selected inclination contexts", () => {
+  it("records the disputed stop on tatra with fath preferred", () => {
+    const stop = inclination(input({ lexicalCase: "tatra", connected: false, alifIsTanwinReplacement: true }));
+    expect(stop).toMatchObject({ kind: "reading", options: [{ alif: "present", quality: "fath" }, { alif: "present", quality: "imala", ra: "imala" }] });
+    expect(stop.kind === "reading" && stop.disagreements[0]?.sources).toContain("al-Nashr vol. 2 pp. 79–80");
+    expect(inclination(input({ lexicalCase: "tatra" }))).toMatchObject({ options: [{ alif: "elided" }] });
+  });
+  it("keeps the feminine-pattern alif before an attached pronoun", () => {
+    for (const transmitter of ["duri", "susi"] as const) {
+      const suqyaha = input({ transmitter, lexicalCase: "feminine-fula", alifFollowedByAttachedPronoun: true, following: "sakin" });
+      expect(inclination(suqyaha)).toMatchObject({ options: [{ alif: "present", quality: "taqlil" }], lines: [306, 307, 308, 316, 317] });
+      expect(inclination({ ...suqyaha, connected: false })).toMatchObject({ options: [{ alif: "present", quality: "taqlil" }] });
+    }
+  });
+  it("preserves the two sourced analyses of kilta, with fath first at a stop", () => {
+    const stop = inclination(input({ lexicalCase: "kilta", connected: false }));
+    expect(stop).toMatchObject({ kind: "reading", options: [{ alif: "present", quality: "fath" }, { alif: "present", quality: "taqlil" }] });
+    expect(stop.kind === "reading" && stop.disagreements[0]?.sources).toContain("al-Nashr vol. 2 p. 79");
+    expect(inclination(input({ lexicalCase: "kilta", following: "sakin" }))).toMatchObject({ options: [{ alif: "elided", quality: "not-applicable" }] });
+  });
   it("flags the poem and al-Wafi's disagreement about Susi naa", () => {
     const susi = inclination(input({ lexicalCase: "naa" }));
     expect(susi).toMatchObject({ kind: "reading", options: [{ quality: "fath", hamza: "fath" }] });

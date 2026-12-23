@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { scriptStop } from "../src/riwayat/abu-amr/script-stop.js";
+import { OPEN_TA_STOP_CASES, scriptStop } from "../src/riwayat/abu-amr/script-stop.js";
 describe("Abu Amr: selected stops and script", () => {
+  it("stops on yaqdi al-haqq without the final ya in the script", () => {
+    expect(scriptStop({ case: "yaqdi-al-haqq", atStop: true })).toMatchObject({ kind: "stop", readings: ["without-final-ya"], lines: [641, 642, 643] });
+  });
+  it("restores a final alif elided before a following wasl when stopping", () => {
+    expect(scriptStop({ case: "final-alif-elided-before-wasl", atStop: true })).toMatchObject({ kind: "stop", readings: ["restored-final-alif"], lines: [335, 336] });
+    expect(scriptStop({ case: "final-alif-elided-before-wasl", atStop: false }).kind).toBe("none");
+  });
   it("distinguishes the feminine ta from the expressly cited open-ta exceptions", () => {
+    expect(OPEN_TA_STOP_CASES.map(entry => entry.id)).toEqual(["al-lat", "mardat", "dhata-bahja", "walata-hina-manas", "hayhata"]);
     expect(scriptStop({ case: "feminine-ta", atStop: true })).toMatchObject({ readings: ["ha"], lines: [378] });
     expect(scriptStop({ case: "poem-open-ta-exception", atStop: true })).toMatchObject({ readings: ["ta"], lines: [379] });
     expect(scriptStop({ case: "ya-abati", atStop: true })).toMatchObject({ readings: ["ta"], lines: [380] });

@@ -23,3 +23,28 @@ export function stopPerformance(input: { vowel: "a" | "i" | "u" | "sukun"; case:
   };
   return { options, lines: [365, 366, 367, 368, 369, 370, 371] };
 }
+
+export interface StopMaddCombination {
+  performance: StopPerformance;
+  /** Counts for the actual madd sound before the final consonant. */
+  length: 2 | 4 | 6;
+}
+
+/** A madd letter immediately before a consonant whose sukun arises only at
+ * the stop. The caller supplies its already-resolved connected length: an
+ * existing cause such as muttasil must not be shortened. Rawm leaves audible
+ * movement and takes that connected length; ishmam follows sukun.
+ * This does not classify the word or handle a final alif with no consonant. */
+export function stopMaddBeforeFinal(input: { vowel: "a" | "i" | "u"; case: StopPerformanceCase; connectedLength: 2 | 4 | 6 }): {
+  combinations: readonly StopMaddCombination[];
+  lines: readonly number[];
+  disagreement?: StopPerformanceResult["disagreement"];
+} {
+  const performance = stopPerformance({ vowel: input.vowel, case: input.case });
+  const combinations: StopMaddCombination[] = [];
+  for (const option of performance.options) {
+    const lengths: readonly (2 | 4 | 6)[] = option === "rawm" ? [input.connectedLength] : ([6, 4, 2] as const).filter(length => length >= input.connectedLength);
+    for (const length of lengths) combinations.push({ performance: option, length });
+  }
+  return { combinations, lines: [176, ...performance.lines], ...(performance.disagreement ? { disagreement: performance.disagreement } : {}) };
+}

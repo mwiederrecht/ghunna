@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
 import { DISPUTED_YA_ZAIDA, MUHTADI_SOURCE_DISAGREEMENT, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
 import { selectedFarshAt, SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
-import { ALLAI_YAISNA, INCLINED_VERSE_END_SURAHS, REPEATED_INTERROGATION_PASSAGES, SELECTED_USUL } from "../src/riwayat/abu-amr/selected-usul.js";
+import { ALLAI_YAISNA, FEMININE_FULA_SOURCE_LIST, INCLINED_VERSE_END_SURAHS, REPEATED_INTERROGATION_PASSAGES, SELECTED_USUL, VERSE_HEAD_COUNT_DIFFERENCES } from "../src/riwayat/abu-amr/selected-usul.js";
 import { sakinHamza, SAKIN_HAMZA_EXCEPTION_FAMILIES } from "../src/riwayat/abu-amr/sakin-hamza.js";
 
 describe("selected Abu Amr usul", () => {
@@ -23,8 +23,14 @@ describe("selected Abu Amr usul", () => {
     expect(SELECTED_USUL.find(e => e.id === "sabiun-sabiin")).toMatchObject({ lines: [460, 461], duri: ["moving-hamza-retained"], susi: ["moving-hamza-retained"] });
     expect(SELECTED_USUL.find(e => e.id === "niimma")).toMatchObject({ lines: [536], duri: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], susi: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"] });
     expect(SELECTED_USUL.find(e => e.id === "repeated-interrogations")).toMatchObject({ duri: ["both-interrogative-second-hamza-tashil-with-separating-alif"], susi: ["both-interrogative-second-hamza-tashil-with-separating-alif"] });
+    expect(SELECTED_USUL.find(e => e.id === "interrogative-before-article-wasl")).toMatchObject({ lines: [192, 193, 194], duri: ["wasl-ibdal-alif-six", "wasl-tashil-no-separator"], susi: ["wasl-ibdal-alif-six", "wasl-tashil-no-separator"] });
     expect(REPEATED_INTERROGATION_PASSAGES).toHaveLength(11);
     expect(REPEATED_INTERROGATION_PASSAGES.filter(site => site.crossVerse).map(site => site.surah)).toEqual([29, 79]);
+    expect([FEMININE_FULA_SOURCE_LIST.damma.length, FEMININE_FULA_SOURCE_LIST.fatha.length, FEMININE_FULA_SOURCE_LIST.kasra.length]).toEqual([20, 11, 4]);
+    expect(FEMININE_FULA_SOURCE_LIST.damma).toContain("suqyaha");
+    expect(FEMININE_FULA_SOURCE_LIST.damma).toContain("al-dunya");
+    expect(VERSE_HEAD_COUNT_DIFFERENCES.filter(site => site.basri).map(site => site.id)).toEqual(["minni-hudan", "zahrata-al-hayati-al-dunya", "lam-yurid-illa-al-hayata-al-dunya", "fa-amma-man-tagha", "araayta-alladhi-yanha"]);
+    expect(VERSE_HEAD_COUNT_DIFFERENCES.find(site => site.id === "wa-ilaha-musa")).toMatchObject({ basri: false, madaniFirst: true, madaniLast: false, makki: true });
   });
   it("keeps both junction readings on the replaced-ya form of al-lai yaisna", () => {
     expect(ALLAI_YAISNA.transmitters).toEqual(["duri", "susi"]);
@@ -172,6 +178,17 @@ describe("selected farsh against the supplied editions", () => {
       const row = rows.find(r => (r.sura_no ?? r.sora) === 2 && r.aya_no === (i === 2 ? 271 : 270));
       const word = row!.aya_text.trim().split(/\s+/u)[12]!.normalize("NFD").replace(/\p{M}/gu, "");
       expect(word).toContain(i === 2 ? "يكفر" : "نكفر");
+    }
+  });
+  it.skipIf(paths.some(path => !existsSync(path)))("locates both adh-dhakarayn questions in each verse count", () => {
+    for (const [i, path] of paths.entries()) {
+      const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no?: number; sora?: number; aya_no: number; aya_text: string }[];
+      for (const hafsAyah of [143, 144]) {
+        const row = rows.find(r => (r.sura_no ?? r.sora) === 6 && r.aya_no === hafsAyah + (i === 2 ? 0 : 1));
+        expect(row).toBeDefined();
+        const keys = row!.aya_text.split(/\s+/u).map(w => w.normalize("NFD").replace(/\p{M}/gu, "").replace(/ٱ/gu, "ا").replace(/ى/gu, "ي"));
+        expect(keys).toContain("ءالذكرين");
+      }
     }
   });
 });

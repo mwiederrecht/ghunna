@@ -7,7 +7,7 @@ export interface ReviewedAlignment {
   duri: readonly [number, number, number];
   susi: readonly [number, number, number];
   hafs: readonly [number, number, number];
-  analysis: "nun-vs-ya" | "ya-vs-ta" | "ta-vs-ya" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana";
+  analysis: "nun-vs-ya" | "ya-vs-ta" | "ta-vs-ya" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "nunshir-vs-nunshiz";
   beforeOffset?: number;
   afterOffset?: number;
   explanation: string;
@@ -20,6 +20,9 @@ const personChange = (farshId: string, ayah: number, index: number): ReviewedAli
 
 const otherVariant = (farshId: string, ayah: number, index: number, line: number, analysis: ReviewedAlignment["analysis"], explanation: string): ReviewedAlignment => ({
   farshId, lines: [line], duri: [17, ayah, index], susi: [17, ayah, index], hafs: [17, ayah, index], analysis, explanation,
+});
+const earlyVariant = (farshId: string, lines: readonly number[], duri: readonly [number, number, number], hafs: readonly [number, number, number], analysis: ReviewedAlignment["analysis"]): ReviewedAlignment => ({
+  farshId, lines, duri, susi: duri, hafs, analysis, explanation: "The poem and al-Wafi specify the variant; adjacent words anchor the edition-specific correspondence.",
 });
 
 /** Source-named variants; each keeps its poem line and analysis. */
@@ -36,9 +39,64 @@ export const REVIEWED_ALIGNMENTS: readonly ReviewedAlignment[] = [
   otherVariant("a-inna-isra-first", 49, 5, 789, "interrogative-encoding", "Both read a question; Abu Amr inserts an alif and eases the second hamza."),
   otherVariant("a-idha-isra-second", 98, 6, 789, "interrogative-encoding", "Both read a question; Abu Amr inserts an alif and eases the second hamza."),
   otherVariant("a-inna-isra-second", 98, 10, 789, "interrogative-encoding", "Both read a question; Abu Amr inserts an alif and eases the second hamza."),
-  { farshId: "yaqdi-al-haqq", lines: [641, 642, 643], duri: [6, 58, 17], susi: [6, 58, 17], hafs: [6, 57, 17], analysis: "yaqdi-vs-yaquss", explanation: "Abu Amr reads yaqdi and Hafs reads yaquss; the adjacent words anchor the correspondence." },
+  { farshId: "yaqdi-al-haqq", lines: [641, 642, 643], duri: [6, 58, 17], susi: [6, 58, 17], hafs: [6, 57, 17], analysis: "yaqdi-vs-yaquss", explanation: "Abu Amr reads the yaqdi form and Hafs yaquss; the printed Abu Amr form omits its final ya, including at a stop following the script (al-Wafi on 641–643)." },
   { farshId: "lainn-anjaytana", lines: [644, 645], duri: [6, 64, 11], susi: [6, 64, 11], hafs: [6, 63, 11], analysis: "anjaytana-vs-anjana", explanation: "Abu Amr reads the addressed anjaytana and Hafs the anjana form; the adjacent words anchor the correspondence." },
   { farshId: "yajalunahu-qaratis", lines: [654], duri: [6, 92, 25], susi: [6, 92, 25], hafs: [6, 91, 25], analysis: "ya-vs-ta", explanation: "Abu Amr reads the third person and Hafs the second person." },
   { farshId: "yubdunaha-qaratis", lines: [654], duri: [6, 92, 27], susi: [6, 92, 27], hafs: [6, 91, 27], analysis: "ya-vs-ta", afterOffset: 2, explanation: "Abu Amr reads the third person and Hafs the second person; the following verb is also a variant." },
   { farshId: "wa-yukhfuna-kathiran", lines: [654], duri: [6, 92, 28], susi: [6, 92, 28], hafs: [6, 91, 28], analysis: "ya-vs-ta", beforeOffset: 2, explanation: "Abu Amr reads the third person and Hafs the second person; the preceding verb is also a variant." },
+  { farshId: "afala-yaqilun-anam", lines: [636, 637], duri: [6, 33, 12], susi: [6, 33, 12], hafs: [6, 32, 12], analysis: "ya-vs-ta", explanation: "Abu Amr reads the third person and Hafs the second person." },
+  { farshId: "yawma-nahshuruhum-anam", lines: [667], duri: [6, 129, 1], susi: [6, 129, 1], hafs: [6, 128, 1], analysis: "nun-vs-ya", explanation: "Abu Amr reads the first person plural and Hafs the third person." },
+  { farshId: "jaa-ahadakum", lines: [202, 203, 204, 205, 208], duri: [6, 62, 9], susi: [6, 62, 9], hafs: [6, 61, 9], analysis: "two-hamzas-omission", explanation: "In continuation Abu Amr drops the first of the two adjacent fatha hamzas; a stop restores it." },
+  earlyVariant("tuqbalu-shafaatun", [453], [2,47,9], [2,48,9], "ta-vs-ya"),
+  earlyVariant("am-yaquluna", [487], [2,139,1], [2,140,1], "ya-vs-ta"),
+  earlyVariant("amma-yamaluna-baqara", [488], [2,148,16], [2,149,16], "ya-vs-ta"),
+  earlyVariant("kayfa-nunshiruha", [522], [2,258,52], [2,259,52], "nunshir-vs-nunshiz"),
+  earlyVariant("wa-nukaffiru-ankum", [537], [2,270,12], [2,271,12], "nun-vs-ya"),
+  earlyVariant("wa-nuallimuhu", [557], [3,48,0], [3,48,0], "nun-vs-ya"),
+  earlyVariant("fa-nuwaffihim-ujurahum", [558], [3,56,5], [3,57,5], "nun-vs-ya"),
+  earlyVariant("wa-ilayhi-turjaun", [564,565], [3,82,13], [3,83,13], "ta-vs-ya"),
+  earlyVariant("wa-ma-tafalu-min-khayr", [566], [3,115,1], [3,115,1], "ta-vs-ya"),
+  earlyVariant("fa-lan-tukfaruh", [566], [3,115,5], [3,115,5], "ta-vs-ya"),
+  earlyVariant("khayrun-mimma-tajmaun", [575], [3,157,13], [3,157,13], "ta-vs-ya"),
+  earlyVariant("wa-allah-bima-yamalun-khabir", [579], [3,180,28], [3,180,28], "ya-vs-ta"),
+  earlyVariant("layubayyinunnahu-linnas", [583,584], [3,187,7], [3,187,7], "ya-vs-ta"),
+  earlyVariant("wa-la-yaktumunahu", [583,584], [3,187,10], [3,187,10], "ya-vs-ta"),
+  earlyVariant("la-yahsabanna-yafrahun", [538,583,584], [3,188,1], [3,188,1], "ya-vs-ta"),
+  earlyVariant("fa-la-yahsabannahum", [538,583,584], [3,188,13], [3,188,13], "ya-vs-ta"),
+];
+
+export interface ReviewedWeakAlignment {
+  farshId: string;
+  lines: readonly number[];
+  duri: readonly [number, number, number];
+  susi: readonly [number, number, number];
+  hafs: readonly [number, number, number];
+  analysis: "wasl-encoding" | "interrogative-tashil" | "interrogative-damma" | "zakariyya-hamza" | "risala-number" | "article-interrogative" | "as-sihr-interrogative" | "two-hamzas-omission" | "moving-hamza-retained" | "huzuwan-hamza" | "rauf-short" | "final-alif-wasl";
+  explanation: string;
+}
+
+/** Weak skeletal pairs require sound-level review even if their normalized
+ * spellings agree. These six are source-identified, not general heuristics. */
+export const REVIEWED_WEAK_ALIGNMENTS: readonly ReviewedWeakAlignment[] = [
+  { farshId: "istuhzia-anam", lines: [495, 496, 497], duri: [6, 11, 1], susi: [6, 11, 1], hafs: [6, 10, 1], analysis: "wasl-encoding", explanation: "The differing initial alif encoding represents omitted waṣl in continuation." },
+  { farshId: "a-innakum-latashhadun", lines: [196, 197, 198], duri: [6, 20, 18], susi: [6, 20, 18], hafs: [6, 19, 18], analysis: "interrogative-tashil", explanation: "Abu Amr eases the second hamza with an inserted separator; Hafs pronounces both without the separator." },
+  { farshId: "zakariyya-anam", lines: [553], duri: [6, 86, 0], susi: [6, 86, 0], hafs: [6, 85, 0], analysis: "zakariyya-hamza", explanation: "Abu Amr retains a final hamza; Hafs reads the name without it." },
+  { farshId: "risalatihi-anam", lines: [664, 665], duri: [6, 125, 17], susi: [6, 125, 17], hafs: [6, 124, 17], analysis: "risala-number", explanation: "Abu Amr reads the plural with kasra; Hafs reads the singular with fatha." },
+  { farshId: "adh-dhakarayn-anam-first", lines: [192, 193, 194], duri: [6, 144, 9], susi: [6, 144, 9], hafs: [6, 143, 9], analysis: "article-interrogative", explanation: "Both have the two source-named ways, ibdal with six or tashil without a separator." },
+  { farshId: "haulai-illa-isra", lines: [202, 203, 204, 205, 208], duri: [17, 102, 5], susi: [17, 102, 5], hafs: [17, 102, 5], analysis: "two-hamzas-omission", explanation: "In continuation Abu Amr drops the first of the adjacent kasra hamzas; a stop restores it." },
+  { farshId: "as-sihr-yunus", lines: [192, 193, 194], duri: [10, 81, 7], susi: [10, 81, 7], hafs: [10, 81, 7], analysis: "as-sihr-interrogative", explanation: "Abu Amr reads an interrogation with ibdal or tashil of article waṣl; Hafs reads a statement." },
+  { farshId: "yastahziu-bihim", lines: [216,217], duri: [2,14,1], susi: [2,14,1], hafs: [2,15,1], analysis: "moving-hamza-retained", explanation: "The hamza is moving and is retained in all three readings." },
+  { farshId: "haulai-in-baqara", lines: [202,203,204,205,208], duri: [2,30,11], susi: [2,30,11], hafs: [2,31,11], analysis: "two-hamzas-omission", explanation: "Abu Amr drops the first of the adjacent kasra hamzas in continuation." },
+  { farshId: "huzuwan-attakhidhuna", lines: [460,461], duri: [2,66,12], susi: [2,66,12], hafs: [2,67,12], analysis: "huzuwan-hamza", explanation: "Abu Amr retains the moving hamza; Hafs reads waw in its place." },
+  { farshId: "rauf-bil-nas-baqara", lines: [487], duri: [2,142,43], susi: [2,142,43], hafs: [2,143,43], analysis: "rauf-short", explanation: "Abu Amr omits the madd after hamza; Hafs retains it." },
+  { farshId: "rauf-bil-ibad-baqara", lines: [487], duri: [2,205,9], susi: [2,205,9], hafs: [2,207,9], analysis: "rauf-short", explanation: "Abu Amr omits the madd after hamza; Hafs retains it." },
+  { farshId: "huzuwan-ayat-allah", lines: [460,461], duri: [2,229,24], susi: [2,229,24], hafs: [2,231,24], analysis: "huzuwan-hamza", explanation: "Abu Amr retains the moving hamza; Hafs reads waw in its place." },
+  { farshId: "a-unabbiukum-khayr", lines: [200,201], duri: [3,15,1], susi: [3,15,1], hafs: [3,15,1], analysis: "interrogative-damma", explanation: "Abu Amr eases the second hamza with or without a separator; Hafs pronounces both without a separator." },
+  { farshId: "rauf-bil-ibad-imran", lines: [487], duri: [3,30,24], susi: [3,30,24], hafs: [3,30,24], analysis: "rauf-short", explanation: "Abu Amr omits the madd after hamza; Hafs retains it." },
+  { farshId: "zakariyya-kafalaha", lines: [553], duri: [3,37,8], susi: [3,37,8], hafs: [3,37,8], analysis: "zakariyya-hamza", explanation: "Abu Amr retains a final hamza; Hafs reads the name without it." },
+  { farshId: "zakariyya-al-mihrab", lines: [553], duri: [3,37,12], susi: [3,37,12], hafs: [3,37,12], analysis: "zakariyya-hamza", explanation: "Abu Amr retains a final hamza; Hafs reads the name without it." },
+  { farshId: "zakariyya-daa-rabbahu", lines: [553], duri: [3,38,2], susi: [3,38,2], hafs: [3,38,2], analysis: "zakariyya-hamza", explanation: "Abu Amr retains a final hamza; Hafs reads the name without it." },
+  { farshId: "wa-ubriu-al-akmah", lines: [216,217], duri: [3,48,28], susi: [3,48,28], hafs: [3,49,23], analysis: "moving-hamza-retained", explanation: "The hamza is moving and is retained in all three readings." },
+  { farshId: "tubawwiu-al-muminin", lines: [216,217], duri: [3,121,4], susi: [3,121,4], hafs: [3,121,4], analysis: "moving-hamza-retained", explanation: "The hamza is moving and is retained in all three readings." },
+  { farshId: "la-ila-allah", lines: [335,336], duri: [3,158,4], susi: [3,158,4], hafs: [3,158,4], analysis: "final-alif-wasl", explanation: "The final alif is elided before the following article in continuation." },
 ];

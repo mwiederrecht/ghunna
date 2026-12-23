@@ -6,7 +6,7 @@ import type { Transmitter } from "./great-idgham.js";
 export type InclinationCase =
   | "eligible-final-alif-after-ra" | "feminine-fula" | "eleven-surah-verse-end"
   | "alif-before-final-kasra-ra" | "kafirina" | "harin" | "genitive-al-nas"
-  | "duri-four-words" | "tawrat" | "naa" | "raa" | "jussive-ra-deleted-alif";
+  | "duri-four-words" | "tawrat" | "kilta" | "tatra" | "naa" | "raa" | "jussive-ra-deleted-alif";
 export interface InclinationInput {
   transmitter: Transmitter;
   lexicalCase: InclinationCase;
@@ -18,6 +18,10 @@ export interface InclinationInput {
   alifIsTanwinReplacement: boolean;
   /** Relevant only to an elided alif after rāʾ. */
   followingIsJalala: boolean;
+  /** A moving attached pronoun immediately follows the eligible alif within
+   * the same word, as in suqyāhā. `following` then describes what comes
+   * after the whole word, not the sound immediately after the alif. */
+  alifFollowedByAttachedPronoun?: boolean;
 }
 export type InclinationOption = {
   alif: "present" | "elided" | "not-modeled";
@@ -39,6 +43,12 @@ const option = (values: Partial<InclinationOption>): InclinationOption => ({
 /** Source-backed selected inclination cases, not a complete lexical resolver. */
 export function inclination(input: InclinationInput): InclinationResult {
   const { lexicalCase: c, transmitter: t } = input;
+  if (c === "tatra") {
+    const disagreements = [{ sources: ["al-Shatibiyyah 337–338", "al-Wafi on 337–338", "al-Nashr vol. 2 pp. 79–80", "al-Taysir as quoted by al-Nashr"],
+      detail: "Al-Nashr describes the poem's implied inclined analysis and the opposite tanwin-replacement analysis; it reports that most authorities read fath for Abu Amr." }];
+    return { kind: "reading", options: input.connected ? [option({ alif: "elided" })] : [option({ alif: "present", quality: "fath" }), option({ alif: "present", quality: "imala", ra: "imala" })],
+      lines: [337, 338, 905, 906], disagreements };
+  }
   if (input.alifIsTanwinReplacement) return { kind: "not-covered", lines: [306, 307, 308] };
   // Al-Budūr al-Zāhirah, vol. 1 p. 33: a jussive-deleted alif is not restored or inclined.
   if (c === "jussive-ra-deleted-alif") return {
@@ -57,6 +67,17 @@ export function inclination(input: InclinationInput): InclinationResult {
   }
   if (c === "genitive-al-nas") return { kind: "reading", options: [option({ alif: "present", quality: t === "duri" ? "imala" : "fath" })], lines: [327, 328, 329, 330, 331, 332, 333], disagreements: [] };
   if (c === "tawrat") return { kind: "reading", options: [option({ alif: "present", quality: "imala", ra: "imala" })], lines: [546], disagreements: [] };
+  if (c === "kilta") {
+    const lines = [316, 317, 335, 336];
+    if (input.connected && input.following === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines };
+    const disagreements = [{
+      sources: ["al-Wafi on 316–317", "al-Budur al-Zahira on al-Kahf 18:33", "al-Nashr vol. 2 p. 79"],
+      detail: "Al-Wafi reports the majority view as fath. Al-Nashr accepts both fath and taqlil for Abu Amr at a stop, preferring fath; al-Budur reports the two analyses.",
+    }];
+    if (input.connected && input.following === "sakin") return { kind: "reading", options: [option({ alif: "elided" })], lines, disagreements };
+    if (input.connected) return { kind: "undecided", reason: "the cited kilta junction is before a sakin", lines };
+    return { kind: "reading", options: [option({ alif: "present", quality: "fath" }), option({ alif: "present", quality: "taqlil" })], lines, disagreements };
+  }
   if (c === "naa") return { kind: "reading", options: [option({ alif: "present", quality: "fath", hamza: "fath" })], lines: [312, 313], disagreements: t === "susi" ? [{
     sources: ["al-Shatibiyyah 312", "al-Wafi on 312–313"],
     detail: "The poem attributes an optional inclination to al-Susi; al-Wafi rejects it for the route it adopts.",
@@ -65,8 +86,9 @@ export function inclination(input: InclinationInput): InclinationResult {
     return { kind: "reading", options: [option({ alif: "present", quality: "imala", ra: c === "alif-before-final-kasra-ra" && input.alifAfterRa ? "imala" : "not-applicable" })], lines: [321, 322, 323, 324, 325, 326], disagreements: [] };
   const finalAfterRa = c === "eligible-final-alif-after-ra" || input.alifAfterRa;
   const lines = c === "eligible-final-alif-after-ra" ? [309, 310, 311] : c === "duri-four-words" ? [316, 317] : [306, 307, 308, 316, 317];
-  if (input.connected && input.following === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines };
-  if (input.connected && input.following === "sakin") {
+  const followingAlif = input.alifFollowedByAttachedPronoun ? "moving" : input.following;
+  if (input.connected && followingAlif === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines };
+  if (input.connected && followingAlif === "sakin") {
     const opts = [option({ alif: "elided", ra: finalAfterRa ? "fath" : "not-applicable", jalala: input.followingIsJalala ? "tafkhim" : "not-applicable" })];
     if (finalAfterRa && t === "susi") {
       opts.push(option({ alif: "elided", ra: "imala", jalala: input.followingIsJalala ? "tafkhim" : "not-applicable" }));

@@ -5,6 +5,13 @@ entries are a small subset, not the requested full table; there is no exhaustive
 ledger, whole-Qurʾān site census, or three-corpus reconciliation yet. These
 components cannot be used to claim exhaustive coverage.
 
+Part 2 will need the shared reading stream and cross-verse handling from
+`wt-q1/src/riwayat/common/`, and the KFGQPC tokenizer and alignment work from
+`wt-s1/src/riwayat/common/`. The current shared architecture explicitly
+marks cross-verse sounds and some original waṣl vowels unresolved. Those
+dependencies do not account for the still-untranscribed Abū ʿAmr source
+tables or the unfinished lexical and corpus reviews in this package.
+
 `FARSH_SOURCE_NOTES` preserves a transcription inconsistency in al-Wāfī on
 line 825: it assigns nūn to Abū ʿAmr and Ibn Kathīr, then also says nūn for
 the other readers. The poem and surrounding contrast identify the other
@@ -70,12 +77,22 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records fourteen source-explained Dūrī–Ḥafṣ pairs,
-with their Sūsī anchors and adjacent-word checks. Twelve account for every
-unmatched word on both sides of the current al-Isrāʾ skeletal ledger; two
-are in al-Anʿām. Removing these reviewed pairs from the raw ledger leaves 169
-Dūrī-only and 173 Ḥafṣ-only words, plus 118 weak matches, still to review.
-These counts do not include differences hidden by an exact skeletal match.
+`reviewed-alignments.ts` records thirty-six source-explained Dūrī–Ḥafṣ pairs,
+with their Sūsī anchors and adjacent-word checks. They account for every
+unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
+ledgers. The eleven repeated-interrogation passages account for sixteen more
+unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
+thirty-six. With the reviewed al-Siḥr weak pair, 131 Dūrī-only, 135 Ḥafṣ-only,
+and 110 weak pairs remain for review. The first
+al-ʿAnkabūt passage is a verified exact skeletal match despite being a
+question for Abū ʿAmr and a statement for Ḥafṣ. Other exact skeletal matches
+can likewise hide differences and are not covered by these residual counts.
+`remainingResiduals` checks that each reviewed pair exists in the raw ledger
+before removing it; it preserves the entire Dūrī–Sūsī residual and explicitly
+records the known exact-match sound difference. `reviewed-residuals.json`
+contains the reference-only remaining lists; regenerate it through
+`bin/heavy` by setting `ABU_AMR_WRITE_REVIEWED_RESIDUALS=1` for
+`test/abu-amr-residual-review.test.ts`.
 
 `haKinaya` handles the four general continuation contexts and the named
 exceptions on lines 160–167. It returns an unresolved result when a needed
@@ -87,11 +104,21 @@ cases. The former preserves al-Wāfī's reported differences over exceptional
 stops; the latter leaves following context unresolved when needed and records
 al-Wāfī's route-specific rejection of the poem's al-Sūsī alternatives in
 *raʾā* and *naʾā*. Neither function enumerates its sites.
+For *kiltā* at a stop, the inclination function records al-Nashr's fath and
+taqlīl options with fath first, alongside al-Wāfī's report that the majority
+of performers use fath. It also distinguishes an attached pronoun after a
+feminine-pattern alif from a following word that begins with a sākin.
+The count-sensitive verse-head phrases in al-Nashr vol. 2 pp. 79–80 are
+listed by counting tradition; a qualifying ending and an actual verse head
+are still required. For *tatrā* the differing stop analyses are retained,
+with the fath preferred by the cited authorities first.
 
 `stopPerformance` models the cited sukūn, rawm and ishmām choices after the
 caller has resolved the underlying vowel and morphology. It preserves the two
 schools for certain pronoun-hāʾ contexts instead of treating an option as
-unconditional.
+unconditional. `stopMaddBeforeFinal` pairs the three stop lengths with sukūn
+or ishmām and the already-resolved connected length with rawm; it requires
+the caller to supply any stronger existing madd cause.
 
 `mimJam` handles the cited plural-mīm contexts for both transmitters, including
 kasra before a following sākin when the preceding hāʾ follows kasra or sākin
@@ -129,3 +156,11 @@ and dhāl 3. All twelve reference anchors and the printed Sūsī merger signs
 were checked; the printing shows the merger at the optional site and does not
 rule out its separately transmitted iẓhār reading. This is not the census for
 the unrestricted near-letter families.
+
+`NAMED_IDENTICAL_SITES` records thirteen named junctions on 122–130: three
+two-way deleted-root cases, one obligatory iẓhār, and nine with merger. The
+first-letter counts are kāf 2, ghayn 1, lām 5, mīm 2 and wāw 3. All thirteen
+edition anchors were checked; the Sūsī printing shows iẓhār in *yaḥzunka*
+and merger in the other twelve. Printing one of the three optional mergers
+does not remove its separately transmitted iẓhār. Moving-hāʾ *huwa* and the
+other unrestricted identical-letter families remain to be enumerated.

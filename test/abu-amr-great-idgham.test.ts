@@ -32,6 +32,7 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
   });
   it("retains the source-named exceptions and their transmitter readings", () => {
     expect(NAMED_IDENTICAL_CASES.filter(site => site.lexicalCase === "deleted-root-letter").map(site => site.id)).toEqual(["yabtaghi-ghayra", "yaku-kadhiban", "yakhlu-lakum"]);
+    expect(NAMED_IDENTICAL_CASES.find(site => site.id === "huwa-sakin-ha-before-waw")?.surahs).toEqual([6, 16, 42]);
     for (const site of NAMED_IDENTICAL_CASES) {
       const decision = greatIdgham(input({ first: site.first, second: site.second, lexicalCase: site.lexicalCase }));
       if (site.id === "yahzunka-kufruhu") expect(decision.kind).toBe("none");

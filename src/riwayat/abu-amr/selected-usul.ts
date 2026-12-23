@@ -12,17 +12,51 @@ export interface UsulEntry {
  * still depends on the ending sound and its morphological analysis. */
 export const INCLINED_VERSE_END_SURAHS = [20, 53, 91, 87, 92, 93, 96, 79, 80, 75, 70] as const;
 
-/** The eleven repeated-interrogation passages named by al-Wāfī on 789–793.
- * Occurrence numbers distinguish passages in the same surah; these are
- * not yet edition-specific verse references. */
-export const REPEATED_INTERROGATION_PASSAGES = [
-  { surah: 13, occurrence: 1, crossVerse: false },
-  { surah: 17, occurrence: 1, crossVerse: false }, { surah: 17, occurrence: 2, crossVerse: false },
-  { surah: 23, occurrence: 1, crossVerse: false }, { surah: 27, occurrence: 1, crossVerse: false },
-  { surah: 29, occurrence: 1, crossVerse: true }, { surah: 32, occurrence: 1, crossVerse: false },
-  { surah: 37, occurrence: 1, crossVerse: false }, { surah: 37, occurrence: 2, crossVerse: false },
-  { surah: 56, occurrence: 1, crossVerse: false }, { surah: 79, occurrence: 1, crossVerse: true },
+/** Count-sensitive verse heads named in al-Nashr vol. 2 pp. 79–80. They
+ * identify phrases, not edition-specific verse numbers. A true verse head
+ * is only one precondition; the final sound must independently qualify. */
+export const VERSE_HEAD_COUNT_DIFFERENCES = [
+  { id: "minni-hudan", surah: 20, basri: true, kufi: false, madaniFirst: true, madaniLast: true, makki: true, shami: true },
+  { id: "zahrata-al-hayati-al-dunya", surah: 20, basri: true, kufi: false, madaniFirst: true, madaniLast: true, makki: true, shami: true },
+  { id: "lam-yurid-illa-al-hayata-al-dunya", surah: 53, basri: true, kufi: true, madaniFirst: true, madaniLast: true, makki: true, shami: false },
+  { id: "fa-amma-man-tagha", surah: 79, basri: true, kufi: true, madaniFirst: false, madaniLast: false, makki: false, shami: true },
+  { id: "araayta-alladhi-yanha", surah: 96, basri: true, kufi: true, madaniFirst: true, madaniLast: true, makki: true, shami: false },
+  { id: "wa-laqad-awhayna-ila-musa", surah: 20, basri: false, kufi: false, madaniFirst: false, madaniLast: false, makki: false, shami: true },
+  { id: "wa-ilaha-musa", surah: 20, basri: false, kufi: false, madaniFirst: true, madaniLast: false, makki: true, shami: false },
+  { id: "amman-tawalla", surah: 53, basri: false, kufi: false, madaniFirst: false, madaniLast: false, makki: false, shami: true },
 ] as const;
+
+type QuestionPair = readonly [readonly [number, number], readonly [number, number]];
+const repeatedPassage = (surah: number, occurrence: number, duri: QuestionPair, hafs: QuestionPair) => ({
+  surah, occurrence, lines: [196, 197, 198, 789, 790, 791, 792, 793] as const,
+  crossVerse: duri[0][0] !== duri[1][0], reference: { duri, susi: duri, hafs },
+  duri: ["interrogative", "interrogative"] as const, susi: ["interrogative", "interrogative"] as const,
+  hafs: [surah === 29 ? "statement" : "interrogative", "interrogative"] as const,
+});
+/** Eleven passages named by al-Wāfī on 789–793. Each pair gives
+ * [edition-specific ayah, zero-based word index] for the two questions. */
+export const REPEATED_INTERROGATION_PASSAGES = [
+  repeatedPassage(13, 1, [[5, 4], [5, 7]], [[5, 4], [5, 7]]),
+  repeatedPassage(17, 1, [[49, 1], [49, 5]], [[49, 1], [49, 5]]),
+  repeatedPassage(17, 2, [[98, 6], [98, 10]], [[98, 6], [98, 10]]),
+  repeatedPassage(23, 1, [[83, 1], [83, 6]], [[82, 1], [82, 6]]),
+  repeatedPassage(27, 1, [[69, 3], [69, 7]], [[67, 3], [67, 7]]),
+  repeatedPassage(29, 1, [[27, 4], [28, 0]], [[28, 4], [29, 0]]),
+  repeatedPassage(32, 1, [[9, 1], [9, 5]], [[10, 1], [10, 5]]),
+  repeatedPassage(37, 1, [[16, 0], [16, 5]], [[16, 0], [16, 5]]),
+  repeatedPassage(37, 2, [[53, 0], [53, 5]], [[53, 0], [53, 5]]),
+  repeatedPassage(56, 1, [[50, 2], [50, 7]], [[47, 2], [47, 7]]),
+  repeatedPassage(79, 1, [[10, 1], [11, 0]], [[10, 1], [11, 0]]),
+] as const;
+
+/** Al-Wāfī's word families for the three initial vowels of fuʿlā (316–317).
+ * These lexical examples still need occurrence-level corpus enumeration. */
+export const FEMININE_FULA_SOURCE_LIST = {
+  lines: [316, 317],
+  damma: ["musa", "untha", "al-dunya", "qurba", "al-wusta", "al-quswa", "al-uzza", "al-wuthqa", "al-husna", "al-ula", "al-sufla", "al-ulya", "al-ruya", "tuba", "al-muthla", "al-sua", "zulfa", "suqyaha", "al-rujaa", "uqba"],
+  fatha: ["al-salwa", "al-mawta", "al-taqwa", "al-najwa", "al-qatla", "marda", "dawa", "shatta", "saraa", "taghwa", "yahya"],
+  kasra: ["sima", "ihda", "diza", "isa"],
+} as const;
 
 export const SELECTED_USUL: readonly UsulEntry[] = [
   { id: "qila-and-named-passives", lines: [447, 448], duri: ["initial-kasra-without-ishmam"], susi: ["initial-kasra-without-ishmam"], scope: "the passive verbs qila, ghida, jia, hila, siqa and sia where they occur; the similar-looking nouns are outside this rule" },
@@ -33,6 +67,7 @@ export const SELECTED_USUL: readonly UsulEntry[] = [
   { id: "khutuwat", lines: [494], duri: ["ta-sukun"], susi: ["ta-sukun"], scope: "khutuwat wherever it occurs" },
   { id: "yahsib-present", lines: [538], duri: ["sin-kasra"], susi: ["sin-kasra"], scope: "present forms of hasiba throughout the Quran, including forms with suffixes or emphatic nun; past-tense forms are excluded" },
   { id: "niimma", lines: [536], duri: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], susi: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], scope: "fa-niimma hiya in al-Baqara and niimma yaizukum in al-Nisa; on the sakin-ayn option mim is shaddened with ghunna" },
+  { id: "tatra", lines: [337, 338, 905, 906], duri: ["tanwin-in-continuation"], susi: ["tanwin-in-continuation"], scope: "tatra in al-Muminun; stopping is disputed, with fath preferred over imala in al-Nashr vol. 2 p. 79" },
   { id: "nukaffiru-ankum", lines: [537], duri: ["initial-nun-ra-damma"], susi: ["initial-nun-ra-damma"], scope: "wa-nukaffiru ankum in al-Baqara" },
   { id: "tawrat", lines: [546], duri: ["imala"], susi: ["imala"], scope: "the alif in al-tawrat throughout the Quran, regardless of its grammatical case" },
   { id: "naa-bijanibihi", lines: [312, 313], duri: ["hamza-and-alif-fath"], susi: ["hamza-and-alif-fath"], scope: "naa bijanibihi in al-Isra and Fussilat; the poem's additional Susi inclination is rejected by al-Wafi on this route" },
@@ -41,6 +76,7 @@ export const SELECTED_USUL: readonly UsulEntry[] = [
   { id: "yabshuru-shura", lines: [555, 556], duri: ["ya-fatha-ba-sukun-shin-damma-unshaddened"], susi: ["ya-fatha-ba-sukun-shin-damma-unshaddened"], scope: "the specific dhalika alladhi yabshuru Allahu ibadahu occurrence in al-Shura" },
   { id: "ha-antum", lines: [559, 560, 561, 562], duri: ["ha-alif-second-hamza-tashil"], susi: ["ha-alif-second-hamza-tashil"], scope: "ha antum throughout the Quran; al-Wafi discusses both a demonstrative-ha analysis and a replaced-interrogative-hamza analysis; on the demonstrative analysis use the transmitter's munfasil length" },
   { id: "repeated-interrogations", lines: [196, 197, 198, 789, 790, 791, 792, 793], duri: ["both-interrogative-second-hamza-tashil-with-separating-alif"], susi: ["both-interrogative-second-hamza-tashil-with-separating-alif"], scope: "both questions in all eleven repeated-interrogation passages in nine surahs, including the two al-Isra passages and adjacent-verse passages" },
+  { id: "interrogative-before-article-wasl", lines: [192, 193, 194], duri: ["wasl-ibdal-alif-six", "wasl-tashil-no-separator"], susi: ["wasl-ibdal-alif-six", "wasl-tashil-no-separator"], scope: "adh-dhakarayn, alan and allah in their six cited places, and the additional interrogative as-sihr in Yunus" },
   { id: "nara-allah-combinations", lines: [335, 336], duri: ["ra-fath-jalala-tafkhim"], susi: ["ra-fath-jalala-tafkhim", "ra-imala-jalala-tafkhim", "ra-imala-jalala-tarqiq"], scope: "nara Allah and sayara Allah in continuation; the following alif of nara is omitted" },
   { id: "inclined-alif-after-ra-before-sakin", lines: [335, 336], duri: ["ra-fath"], susi: ["ra-fath", "ra-imala"], scope: "in continuation before a following word's sakin, an otherwise inclined final alif after ra is dropped; the two Susi options concern ra, excluding a following tanwin; at a stop restore the alif and its original imala" },
   { id: "raa-before-moving", lines: [646, 647], duri: ["ra-fath-hamza-imala"], susi: ["ra-fath-hamza-imala"], scope: "raʾā before a moving sound and when stopped on; al-Wafi rejects the Susi ra-imala reading on this route" },
