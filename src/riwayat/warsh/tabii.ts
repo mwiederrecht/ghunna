@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, BEH, KAF, LAM, MEEM, TEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -10,6 +10,20 @@ import { tanwinSkeleton } from "../common/tanwin-key.js";
 export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[], externalWasl = false): Annotation[] {
   const out: Annotation[] = [], chars = [...verse.text];
   const nextText = opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }) : undefined;
+  // Allāhumma contains the same implicit long alif as Allāh, but its
+  // following hāʾ remains moving even when the final mīm is stopped on.
+  for (const word of verse.words) {
+    if (!/^(?:و|ف)?اللهم$/u.test(tanwinSkeleton(word))) continue;
+    const i = word.letters.findIndex((l, j) => l.base === LAM && l.shadda && word.letters[j + 1]?.base === HEH &&
+      word.letters[j + 2]?.base === MEEM && word.letters[j + 2]?.shadda);
+    const lam = word.letters[i];
+    if (!lam || existing.some(a => a.rule.startsWith("madd-") && a.range[0] <= lam.start && lam.start < a.range[1])) continue;
+    const meta = RULE_META["madd-tabii"];
+    out.push({ rule: "madd-tabii", name: meta.name, range: [lam.start, lam.end],
+      trigger: { letters: chars.slice(lam.start, lam.end).join(""), description: "unwritten alif of Allāhumma" },
+      derivation: "the divine name in Allāhumma contains a two-count alif after the doubled lām, followed by a moving hāʾ",
+      citation: { text: "shatibiyyah", lines: [168, 363, 364] }, waqfDependent: false, confidence: "certain", counts: 2 });
+  }
   for (const word of verse.words) for (let i = 0; i < word.letters.length; i++) {
     const madd = word.letters[i]!, previous = word.letters[i - 1], next = word.letters[i + 1];
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
@@ -87,6 +101,32 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
       waqfDependent: !!nextIsLast || !!pluralSeat || stopOnly, confidence: "certain", counts: 2,
       ...(stopOnly ? { appliesIn: "waqf" as const } : both && nextIsLast && !rawm ? { appliesIn: "wasl" as const } : {}) });
   }
+  out.push(...connectedMaddElisions(verse, opts, existing));
+  return out;
+}
+
+/** A written final madd letter drops when the next word begins with a
+ * confirmed connecting hamzah. Keep this within the verse: the package
+ * handling verse junctions owns the corresponding cross-verse case. */
+function connectedMaddElisions(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
+  if (opts.mode === "both") return [];
+  const out: Annotation[] = [], chars = [...verse.text], meta = RULE_META.silent;
+  for (const word of verse.words) {
+    const next = verse.words[word.index + 1];
+    if (!next || opts.stopAt === word.index) continue;
+    const initial = next.letters[0];
+    const wasl = initial && existing.find(a => a.rule === "hamzat-wasl" && a.range[0] === initial.start && a.confidence === "certain");
+    if (!wasl) continue;
+    let i = word.letters.length - 1;
+    const last = word.letters[i];
+    if (last?.base === ALEF && existing.some(a => a.rule === "silent" && a.range[0] === last.start && a.range[1] >= last.end)) i--;
+    const madd = word.letters[i];
+    if (!madd || !isMaddLetter(word.letters, i) || existing.some(a => a.rule === "silent" && a.range[0] === madd.start)) continue;
+    out.push({ rule: "silent", name: meta.name, range: [madd.start, madd.end],
+      trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: meta.name.english },
+      derivation: "this word-final long vowel is omitted before the following connecting hamzah; al-Budūr on qālū al-āna confirms omission even after naql",
+      citation: { text: "shatibiyyah", lines: [168, 226, 233] }, waqfDependent: true, confidence: "certain" });
+  }
   return out;
 }
 
@@ -96,4 +136,31 @@ function afterTanwinSeat(letters: readonly import("../../tokenizer.js").Letter[]
   return !!consonant && !!seat && index + 2 === letters.length - 1 && seat.base === ALEF &&
     (seat.tanwin === "fath" || seat.vowel === "fatha" && annotations.some(a => a.rule === "iqlab" && a.range[0] === seat.start ||
       a.rule === "madd-iwad" && a.range[0] === consonant.start && a.range[1] >= seat.end));
+}
+
+/** The aligned source distinguishes plural al-lātī from singular al-latī.
+ * Wāfī 387–388 names al-lātī; 965–966 enumerates the distinct al-lāʾī forms. */
+export function alignedPluralRelativeMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+  const out: Annotation[] = [], chars = [...verse.text];
+  const prefixes = [WAW, FEH, BEH, KAF, LAM];
+  for (const word of verse.words) {
+    const target = word.letters, source = opts.alignedSourceWords?.[word.index]?.letters;
+    if (!source) continue;
+    const i = target.findIndex((l, j) => l.base === ALEF && target[j + 1]?.base === LAM &&
+      target[j + 2]?.base === TEH && target[j + 3]?.base === YEH && j + 4 === target.length &&
+      target.slice(0, j).every(x => prefixes.includes(x.base)));
+    if (i < 0 || source.length !== i + 5 ||
+        !target.slice(0, i).every((x, j) => x.base === source[j]?.base) ||
+        source[i]?.base !== HAMZAT_WASL || source[i + 1]?.base !== LAM || !source[i + 1]?.shadda ||
+        source[i + 2]?.base !== DAGGER_ALIF || source[i + 3]?.base !== TEH ||
+        ![YEH, ALEF_MAKSURA].includes(source[i + 4]?.base ?? -1)) continue;
+    const lam = target[i + 1]!, meta = RULE_META["madd-tabii"];
+    out.push({ rule: "madd-tabii", name: meta.name, range: [lam.start, lam.end],
+      trigger: { letters: chars.slice(lam.start, lam.end).join(""), description: meta.name.english },
+      derivation: "the aligned plural relative al-lātī has a two-count alif after lām, although this spelling omits its written seat",
+      citation: { text: "shatibiyyah", lines: [168, 387, 965, 966] },
+      otherCitations: [{ text: "tuhfah", lines: [35, 36, 37] }],
+      waqfDependent: false, confidence: "certain", counts: 2 });
+  }
+  return out;
 }

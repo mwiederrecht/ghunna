@@ -25,7 +25,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
   });
 
 it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
-  "flags the unresolved aʿjamiyyun source interaction and exposes both choices",()=>{
+  "confirms both aʿjamiyyun readings from Gháyth al-Nafʿ",()=>{
     const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
     for(const doubleHamzaFath of ["ibdal","tashil"] as const){
       for(const mode of ["continue","stop","both"] as const){
@@ -33,12 +33,14 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
         const a=anns.find(x=>x.rule==="hamzatayn-kalima"&&x.range[0]===89);
         expect(a?.wajh).toEqual({selected:doubleHamzaFath,options:["ibdal","tashil"]});
         expect(a?.citation.lines).toEqual([183,184,185]);
-        expect(a?.confidence).toBe("flagged");
-        expect(anns.some(x=>x.rule==="ibdal-hamzah"&&x.range[0]===89&&x.confidence==="flagged")).toBe(doubleHamzaFath==="ibdal");
-        expect(anns.some(x=>x.rule==="madd-lazim-kalimi-mukhaffaf"&&x.range[0]===89&&x.confidence==="flagged")).toBe(doubleHamzaFath==="ibdal");
+        expect(a?.derivation).toContain("Gháyth");
+        expect(a?.confidence).toBe("certain");
+        expect(anns.some(x=>x.rule==="ibdal-hamzah"&&x.range[0]===89&&x.confidence==="certain")).toBe(doubleHamzaFath==="ibdal");
+        expect(anns.some(x=>x.rule==="madd-lazim-kalimi-mukhaffaf"&&x.range[0]===89&&x.confidence==="certain")).toBe(doubleHamzaFath==="ibdal");
       }
     }
     // An open pair before sākin in andhartahum retains the ibdāl alternative.
     const near=annotateVerse(2,5,{corpus,riwayah:WARSH_AZRAQ}).annotations.find(x=>x.rule==="hamzatayn-kalima");
     expect(near?.wajh?.options).toEqual(["ibdal","tashil"]);
+    expect(annotate("ءَآعْجَمِيّٞ",{riwayah:WARSH_AZRAQ}).find(x=>x.rule==="hamzatayn-kalima")?.confidence).toBe("flagged");
   });

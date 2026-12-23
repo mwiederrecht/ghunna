@@ -25,6 +25,9 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
     const rawm = opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah) !== null;
     const skeleton = letters.filter((l) => l.base !== DAGGER_ALIF && l.base !== SMALL_WAW && l.base !== SMALL_YEH)
       .map((l) => String.fromCodePoint(l.base)).join("");
+    // Both alifs of interrogative āl-āna have their own treatment; in
+    // particular the first is not an independent ordinary badal.
+    if (skeleton === "ءالن" && letters[1]?.base === ALEF && letters[2]?.base === LAM && letters[3]?.base === DAGGER_ALIF) continue;
     // Non-interrogative al-ān, whose long alif follows the transferred
     // hamzah; unlike interrogative āl-āna it has ordinary badal lengths.
     if (/^(?:و|ف|ب|ل)?الن$/u.test(skeleton)) {
@@ -97,7 +100,9 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
       }
     }
     // Yuʾākhidh and its inflections: the original open hamzah is written as
-    // a vowelled wāw after ḍammah, and its following alif is short only.
+    // a vowelled wāw after ḍammah. The selected reading is short; the
+    // poem and Ibn Barrī also record a contrary transmission, while al-Wāfī
+    // argues that the accepted performance is qaṣr by consensus.
     for (let i = 1; i + 3 < letters.length; i++) {
       const before = letters[i - 1]!;
       const waw = letters[i]!;
@@ -110,8 +115,8 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
       const name = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
       out.push({ rule: "madd-badal", name, range: [waw.start, madd.end],
         trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: name.english },
-        derivation: "the alif in the yuʾākhidh family is an exception restricted to qaṣr",
-        citation: { text: "shatibiyyah", lines: [174] }, waqfDependent: false, confidence: "certain", counts: 2 });
+        derivation: "the selected alif in the yuʾākhidh family is qaṣr (2 counts); the poem’s wording and Ibn Barrī 79 report disagreement; the poem’s ordinary badal lengths are 2, 4 or 6. Al-Wāfī on 171–175 disputes the longer transmission and reports consensus for qaṣr",
+        citation: { text: "shatibiyyah", lines: [171, 172, 174] }, waqfDependent: false, confidence: "certain", counts: 2 });
     }
     for (let i = 0; i + 3 < letters.length; i++) {
       const initial = letters[i]!;

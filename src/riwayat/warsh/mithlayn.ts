@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -55,6 +55,11 @@ export function identicalConsonants(verse: TokenizedVerse, opts: AnnotateOptions
       continue;
     }
     if (!isSakin(first) || isMaddLetter(word.letters, i)) continue;
+    // In bi-ayyikum/bi-ayyid, the first written yāʾ is either an extra
+    // spelling seat or the hamzah seat, not a sākin consonant (Nashr I:457).
+    if (first.base === YEH && i === 2 && word.letters[0]?.base === BEH &&
+        word.letters[1]?.base === ALEF_HAMZA_ABOVE && next?.base === YEH &&
+        ["باييكم", "باييد"].includes(tanwinSkeleton(word))) continue;
     const preceding = word.letters[i - 1];
     if ((first.base === WAW && preceding?.vowel === "damma") || (first.base === YEH && preceding?.vowel === "kasra")) continue;
     if (first.base === YEH && tanwinSkeleton(word).endsWith("الي")) continue; // al-lāʾī's apparent yāʾ is a changed hamzah.

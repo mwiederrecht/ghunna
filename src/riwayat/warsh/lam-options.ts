@@ -47,12 +47,12 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
           const options = head ? ["tarqiq"] : availableDhawat(choices).map((x) => x === "fath" ? "taghliz" : "tarqiq");
           const context = stopOnly && both ? "waqf" as const : undefined;
           emit(lam, selected, head ? "at this verse ending taqlīl of the alif requires a light lām" :
-            "fatḥ of this yāʾ-derived alif accompanies heavy lām; taqlīl accompanies light lām", stopOnly, options, context);
+            "fatḥ of this yāʾ-derived alif accompanies heavy lām; taqlīl accompanies light lām. Both readings are transmitted; the listed options reflect the current badal choice", stopOnly, options, context);
           if (!head) {
             const name = { arabic: "فتح وتقليل ذوات الياء", transliteration: "fatḥ wa-taqlīl dhawāt al-yāʾ", english: "fatḥ and taqlīl of yāʾ-derived alif" };
             out.push({ rule: "dhawat-al-ya", name, range: [lam.start, (dagger?.base === DAGGER_ALIF ? dagger : seat).end],
               trigger: { letters: chars.slice(lam.start, (dagger?.base === DAGGER_ALIF ? dagger : seat).end).join(""), description: name.english },
-              derivation: "the yāʾ-derived alif takes fatḥ with heavy lām or taqlīl with light lām, subject to the badal restrictions",
+              derivation: "both fatḥ with heavy lām and taqlīl with light lām are transmitted; the listed options reflect the current badal choice",
               citation: { text: "shatibiyyah", lines: [361, 362] }, waqfDependent: stopOnly, confidence: "certain",
               wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE,
               ...(context ? { appliesIn: context } : {}) });

@@ -1,9 +1,11 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, HAMZA, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, HAMZA, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
+import { NAQL_META } from "./naql.js";
+import { RECITATION_RULE_META } from "../../rules/meta.js";
 
 export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices): Annotation[] {
   const chars = [...verse.text], out: Annotation[] = [];
@@ -13,6 +15,38 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const l = word.letters;
     const skeleton = l.filter((x) => ![SMALL_WAW, SMALL_YEH].includes(x.base)).map((x) => String.fromCodePoint(x.base)).join("");
     const initial = l[0], secondLetter = l[1], thirdLetter = l[2];
+    // Wāfī 460–461: Nāfiʿ omits the medial hamzah of both al-ṣābīn
+    // and al-ṣābūn. Anchor the event on bāʾ: no hamzah is written here.
+    if (/^(?:و|ف)?الص(?:ا)?ب(?:ي|و)ن$/u.test(tanwinSkeleton(word))) {
+      const i = l.findIndex((letter, j) => letter.base === BEH &&
+        ((letter.vowel === "kasra" && [YEH, ALEF_MAKSURA].includes(l[j + 1]?.base ?? -1)) ||
+         (letter.vowel === "damma" && l[j + 1]?.base === WAW)) && l[j + 2]?.base === NOON);
+      const ba = l[i], original = opts.alignedSourceWords?.[word.index]?.letters;
+      const confirmed = !!ba && !!original && original.some((letter, j) => letter.base === BEH && letter.vowel === "kasra" &&
+        HAMZA_FAMILY.has(original[j + 1]?.base ?? -1) && original[j + 1]?.vowel === ba.vowel &&
+        (ba.vowel === "damma" ? original[j + 2]?.base === WAW : [YEH, ALEF_MAKSURA].includes(original[j + 2]?.base ?? -1)));
+      if (ba && (!original || confirmed)) {
+        const meta = RECITATION_RULE_META["hadhf-hamzah"];
+        out.push({ rule: "hadhf-hamzah", name: meta.name, range: [ba.start, ba.end],
+          trigger: { letters: chars.slice(ba.start, ba.end).join(""), description: "bāʾ before the deleted hamzah" },
+          derivation: `Nāfiʿ omits the original medial hamzah of al-ṣāb${ba.vowel === "damma" ? "ūn; its ḍammah replaces the bāʾ's kasrah" : "īn"}`,
+          citation: meta.citation, waqfDependent: false, confidence: confirmed ? "certain" : "flagged" });
+      }
+    }
+    // Nāfiʿ's al-ṣābūn is a lexical naql even though bāʾ was originally
+    // moving: Gháyth on al-Māʾidah states that its kasrah is replaced by
+    // the ḍammah of the omitted hamzah (Shāṭibiyyah 460).
+    if (/^(?:و|ف)?الص(?:ا)?بون$/u.test(tanwinSkeleton(word))) {
+      const i = l.findIndex((letter, j) => letter.base === BEH && letter.vowel === "damma" &&
+        l[j + 1]?.base === WAW && l[j + 2]?.base === NOON);
+      const ba = l[i], source = opts.alignedSourceWords?.[word.index]?.letters ?? [];
+      const confirmed = source.some((letter, j) => letter.base === BEH && letter.vowel === "kasra" &&
+        HAMZA_FAMILY.has(source[j + 1]?.base ?? -1) && source[j + 1]?.vowel === "damma" && source[j + 2]?.base === WAW);
+      if (ba) out.push({ rule: "naql", name: NAQL_META.name, range: [ba.start, ba.end],
+        trigger: { letters: chars.slice(ba.start, ba.end).join(""), description: NAQL_META.name.english },
+        derivation: "in al-ṣābūn, the original kasrah of bāʾ gives way to the ḍammah of the deleted hamzah (Ghayth al-Nafʿ on al-Māʾidah)",
+        citation: { text: "shatibiyyah", lines: [460] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged" });
+    }
     if (skeleton === "ليسءوا" && thirdLetter?.base === SEEN && thirdLetter.vowel === "damma" &&
         l[3]?.base === HAMZA && l[3].vowel === "damma" && l[4]?.base === WAW && l[5]?.base === ALEF) {
       const meta = { arabic: "المد المتصل", transliteration: "madd muttaṣil", english: "connected lengthening" };

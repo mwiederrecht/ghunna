@@ -12,6 +12,10 @@ export function medialIbdal(verse: TokenizedVerse): Annotation[] {
       (core[i - 1]?.base === BEH && [SEEN, REH].includes(core[i + 1]?.base ?? -1) ||
        core[i - 1]?.base === THAL && core[i + 1]?.base === BEH));
     const y = core[index]; if (!y || y.vowel || y.shadda || y.sukun) continue;
+    // The noun bīs at Aʿrāf 7:165 has a long yāʾ, not the substituted
+    // sākin hamzah of the verb biʾsa (Wāfī on 704–705).
+    const after = core[index + 1];
+    if (after?.base === SEEN && (after.vowel !== "fatha" || !!after.tanwin)) continue;
     const name = { arabic: "إبدال الهمز الساكن", transliteration: "ibdāl al-hamz al-sākin", english: "substitution of a sākin hamzah" };
     out.push({ rule: "ibdal-hamzah", name, range: [y.start, y.end],
       trigger: { letters: chars.slice(y.start, y.end).join(""), description: name.english },

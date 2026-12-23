@@ -1,14 +1,31 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, HAMZA_FAMILY, HEH, KAF, REH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, HAMZA_FAMILY, HEH, KAF, REH, TEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { tokenize, type TokenizedVerse } from "../../tokenizer.js";
-import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
+import { availableBadal, availableDhawat, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 import { originalStopVowel } from "./stop-vowel.js";
 
 /** Past raʾā before a moving sound, and at a stop before an original sākin. */
 export function raaa(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices, existing: readonly Annotation[]): Annotation[] {
   const chars = [...verse.text], out: Annotation[] = [];
   const nextVerse = opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }) : undefined;
+  // In tarāʾā al-jamʿān the second alif is elided in connection, but at a
+  // stop it returns as a yāʾ-origin alif. Neither source inclines its rāʾ.
+  for (const word of verse.words) {
+    const l = word.letters;
+    const i = l.findIndex((x, j) => x.base === TEH && l[j + 1]?.base === REH &&
+      l[j + 2]?.base === DAGGER_ALIF && !!l[j + 3] && HAMZA_FAMILY.has(l[j + 3]!.base) &&
+      l[j + 4]?.base === ALEF && j + 5 === l.length && l.slice(0, j).every(p => [WAW, FEH].includes(p.base)));
+    const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
+    if (i < 0 || !stopped) continue;
+    const hamza = l[i + 3]!, alif = l[i + 4]!;
+    const name = { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" };
+    out.push({ rule: "dhawat-al-ya", name, range: [hamza.start, alif.end],
+      trigger: { letters: chars.slice(hamza.start, alif.end).join(""), description: "fatḥ or taqlīl of the final alif" },
+      derivation: "at a stop on tarāʾā, the final yāʾ-derived alif has fatḥ or taqlīl; its rāʾ remains open. Al-Budūr and Gháyth give the badal–inclination pairs 2/fatḥ, 4/taqlīl, 6/fatḥ and 6/taqlīl",
+      citation: { text: "shatibiyyah", lines: [171, 172, 291, 292, 314] }, waqfDependent: true, confidence: "certain",
+      wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
+  }
   for (const word of verse.words) for (let i = 0; i + 2 < word.letters.length; i++) {
     const ra = word.letters[i]!, hamza = word.letters[i + 1]!, alif = word.letters[i + 2]!;
     const twoPartAlif = [ALEF_MAKSURA, YEH].includes(alif.base) && word.letters[i + 3]?.base === DAGGER_ALIF;

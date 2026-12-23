@@ -31,4 +31,23 @@ describe.skipIf(!corpus)("open lām after ṣād",()=>{
   // A kasrah on ṣād is outside the heavy-lām rule.
   expect(get(41,2,"فُصِّلَ").some(x=>x.rule==="lam-taghliz")).toBe(false);
  });
+ it("distinguishes five optional weights from the three fixed verse endings",()=>{
+  // Wāfī 361–362 and Ibn Barrī 151, 191 prescribe light lām at the heads.
+  for(const [s,a] of [[17,18],[84,12],[88,4],[92,15],[111,3]] as const){
+   for(const mode of ["continue","stop"] as const){
+    const ann=annotateVerse(s,a,{riwayah:WARSH_AZRAQ,corpus:corpus!,mode}).annotations
+      .find(x=>x.rule==="lam-tarqiq"&&x.citation.lines.includes(362));
+    expect(ann?.derivation,`${s}:${a} ${mode}`).toContain("Both readings are transmitted");
+   }
+  }
+  for(const [s,a] of [[75,30],[87,15],[96,10]] as const){
+   for(const mode of ["continue","stop"] as const){
+    const ann=annotateVerse(s,a,{riwayah:WARSH_AZRAQ,corpus:corpus!,mode}).annotations
+      .find(x=>x.rule==="lam-tarqiq"&&x.citation.lines.includes(362));
+    expect(ann?.wajh?.options,`${s}:${a} ${mode}`).toEqual(["tarqiq"]);
+    expect(ann?.derivation).toContain("verse ending");
+   }
+  }
+ });
+
 });
