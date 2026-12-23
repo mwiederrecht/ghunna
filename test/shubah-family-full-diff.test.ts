@@ -1,3 +1,4 @@
+import { families } from "./shubah-proof-cases.js";
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { HAMZA } from "../src/chars.js";
@@ -16,7 +17,7 @@ import { shubahAlMayyit } from "../src/riwayat/shubah/mayyit.js";
 import { shubahRaaStem, shubahAdraStem } from "../src/riwayat/shubah/inclination.js";
 
 const paths = ["vendor/riwayat/kfgqpc/shouba/ShoubaData08.json", "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"];
-const families = new Set(["buyut", "akhadh-ta", "rauf", "khutuwat", "uyun", "ghuyub", "shuyukh", "mut", "tadhakkarun", "makanat", "ridwan", "huzuwan", "kufuwan", "al-mayyit", "raa-inclination", "adra-inclination"]);
+
 // Remove only the source-described features from each side. The separate
 // family census tests establish direction, occurrence and source meaning.
 // Equality after removal verifies all remaining parsed lexical features.

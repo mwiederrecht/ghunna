@@ -1,3 +1,4 @@
+import { personOnly } from "./shubah-proof-cases.js";
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
@@ -8,16 +9,7 @@ const hPath = "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json";
 // These entries cite a change of person; the two passive forms also change
 // the prefix vowel. The complementary readings are checked separately.
 // Every other parsed letter feature must agree, including sukūn.
-const personOnly = new Set([
-  "liyunzira", "nahshuruhum", "naqulu", "takun-maytah", "yalamun", "tahsabanna",
-  "tazighu", "nufassilu", "najaalu", "yamalun-final-hud", "tuqidun", "nunbitu", "tajhadun",
-  "yastawi-zulumat", "taqulun", "yusabbihu", "yatihim", "tadun", "tuqad", "taraw",
-  "yafalun", "taghli", "tuminun", "yutaqabbalu", "yutajawazu",
-  "layabluwannakum", "yalama", "yabluwa", "yaqulu", "yamalun-munafiqun", "tumna",
-  "yamalun-after-bighafil", "am-yaqulun", "nuwaffihim", "tabghuna", "turjauna", "tafaalu",
-  "tukfaruhu", "tajmauna", "yakun", "nutihim", "yukhfun", "yulinun", "yurjaun",
-  "yaqilun",
-]);
+
 it.skipIf(!existsSync(sPath) || !existsSync(hPath))(
   "accounts for the entire lexical difference at source-cited person-only contrasts", () => {
     const s: Array<{ sura_no: number; aya_no: number; aya_text: string }> = JSON.parse(readFileSync(sPath, "utf8"));

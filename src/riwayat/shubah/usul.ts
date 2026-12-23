@@ -46,6 +46,17 @@ export const SHUBAH_IN_WORD_HAMZAS = {
   secondDamma: ["realize-both-without-separating-alif"],
 } as const;
 
+/** Al-Wāfī on lines 559–562 treats hāʾ in hā-antum as an attention
+ * particle for the Kufans. Its alif and the following realized hamzah form
+ * munfaṣil, even when printed together; ʿĀṣim reads four counts. */
+export const SHUBAH_HA_ANTUM = {
+  line: 560,
+  ha: "attention-particle",
+  hamza: "realized",
+  madd: "munfasil",
+  durations: [4],
+} as const;
+
 /** Al-Shāṭibiyyah 225: the second hamzah is sākin in the same word.
  * The caller supplies the resolved vowel of the first hamzah. A waṣl
  * hamzah is absent in connected speech, so it cannot cause replacement. */

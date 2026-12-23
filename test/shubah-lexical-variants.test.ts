@@ -1,10 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
-import { shubahMakanat, shubahTadhakkarun } from "../src/riwayat/shubah/lexical-variants.js";
+import { SHUBAH_TADHAKKARUN_GENDER, shubahMakanat, shubahTadhakkarun } from "../src/riwayat/shubah/lexical-variants.js";
 
 it("distinguishes the two cited lexical forms from near misses", () => {
   const word = (text: string) => tokenizeKfgqpcUthmani(text).words[0]!;
+  expect(SHUBAH_TADHAKKARUN_GENDER.line).toBe(681);
   expect(shubahTadhakkarun(word("تَذَّكَّرُونَ"))?.line).toBe(677);
   expect(shubahTadhakkarun(word("يَتَذَكَّرُونَ"))).toBeUndefined();
   expect(shubahTadhakkarun(word("وَيَتَذَكَّرُونَ"))).toBeUndefined();

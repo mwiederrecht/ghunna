@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
-import { SHUBAH_AL_IMRAN_OPENING, SHUBAH_INTERROGATIVE_ARTICLE, SHUBAH_IN_WORD_HAMZAS, shubahSecondSakinHamza } from "../src/riwayat/shubah/usul.js";
+import { SHUBAH_AL_IMRAN_OPENING, SHUBAH_HA_ANTUM, SHUBAH_INTERROGATIVE_ARTICLE, SHUBAH_IN_WORD_HAMZAS, shubahSecondSakinHamza } from "../src/riwayat/shubah/usul.js";
 
 it("retains both shared treatments, with the preferred replacement first", () => {
   expect(SHUBAH_INTERROGATIVE_ARTICLE.readings).toEqual(["replace-with-alif-six", "ease-without-separating-alif"]);
@@ -31,4 +31,8 @@ it.skipIf(paths.some((path) => !existsSync(path)))("locates all six cited articl
       expect([...text].slice(word.start, word.end).join("").startsWith("ءَآل"), `${site.surah}:${site.ayah}`).toBe(true);
     }
   }
+});
+
+it("treats hā-antum as munfaṣil with a realized hamzah", () => {
+  expect(SHUBAH_HA_ANTUM).toEqual({ line: 560, ha: "attention-particle", hamza: "realized", madd: "munfasil", durations: [4] });
 });

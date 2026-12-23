@@ -87,7 +87,11 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
     }
     else if (entry.word === "matau") pair(AIN, "vowel", "damma", "fatha");
     else if (entry.word === "yihiddi") pair(YEH, "vowel", "kasra", "fatha");
-    else if (entry.word === "nunajji") pair(JEEM, "shadda", true, false);
+    else if (entry.word === "nunajji") {
+      pair(JEEM, "shadda", true, false);
+      expect(a.letters.filter((l) => l.base === NOON)[1]?.vowel, ref).toBe("fatha");
+      expect(b.letters.filter((l) => l.base === NOON)[1]?.vowel, ref).toBeNull();
+    }
     else if (entry.word === "faamiyat") { pair(AIN, "vowel", "fatha", "damma"); pair(MEEM, "shadda", false, true); }
     else if (entry.word === "kulli-zawjayn") pair(LAM, "tanwin", null, "kasr");
     else if (entry.word === "mujraha") { pair(MEEM, "vowel", "damma", "fatha"); expect(letter(b, REH)?.hints, ref).toContain(0x06ea); }

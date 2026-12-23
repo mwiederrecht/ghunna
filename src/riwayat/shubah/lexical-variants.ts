@@ -1,4 +1,4 @@
-import { ALEF, DAGGER_ALIF, FEH, HEH, KAF, MEEM, NOON, REH, TEH, THAL, WAW, JEEM, AIN, HAMZAT_WASL, LAM, ALEF_HAMZA_ABOVE, HAH, SEEN, BEH, YEH, KHAH, SAD } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, FEH, HEH, KAF, MEEM, NOON, REH, TEH, THAL, WAW, JEEM, AIN, HAMZAT_WASL, LAM, ALEF_HAMZA_ABOVE, HAH, SEEN, BEH, YEH, KHAH, SAD, QAF } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 
 /** Al-Shāṭibiyyah 677 and 681: second-person plural tadhakkarūn. */
@@ -62,3 +62,24 @@ export function shubahAlMukhlasin(word: Word):
   if (bases.length !== i + stem.length || !stem.every((base, index) => bases[i + index] === base)) return undefined;
   return { line: 778, lamIndex: i + 4, shubah: "fatha", hafs: "fatha" };
 }
+
+
+/** Al-Shāṭibiyyah 447 and al-Wāfī: the passive verb qīla wherever it
+ * occurs is pure kasra for Shuʿbah and Ḥafṣ, without an ishmām gesture.
+ * Longer noun forms such as qīlan and qīlihi are excluded by the stem. */
+export function shubahQila(word: Word):
+  { readonly line: 447; readonly qafIndex: number; readonly shubah: "pure-kasra"; readonly hafs: "pure-kasra" } | undefined {
+  const bases = word.letters.map((letter) => letter.base);
+  const i = bases[0] === WAW || bases[0] === FEH ? 1 : 0;
+  const stem = [QAF, YEH, LAM];
+  if (bases.length !== i + stem.length || !stem.every((base, index) => bases[i + index] === base)) return undefined;
+  return { line: 447, qafIndex: i, shubah: "pure-kasra", hafs: "pure-kasra" };
+}
+
+/** Line 681 restates the family: both transmitters use tāʾ of address;
+ * Shuʿbah doubles the dhāl, while Ḥafṣ leaves it light. */
+export const SHUBAH_TADHAKKARUN_GENDER = {
+  line: 681,
+  shubah: "second-person tāʾ with geminated dhāl",
+  hafs: "second-person tāʾ with ungeminated dhāl",
+} as const;
