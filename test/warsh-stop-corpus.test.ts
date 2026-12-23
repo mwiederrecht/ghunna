@@ -26,6 +26,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   const freshFailures: string[] = [];
   const unoffered: Record<string, { count: number; examples: string[] }> = {};
   const unofferedHaWords: Record<string, { count: number; example: string }> = {};
+  const unofferedGlides: Record<string, number> = {};
   const shortenedYuhyi: Record<string, { count: number; examples: string[] }> = {};
   const shortenedHayyOthers: Record<string, { count: number; examples: string[] }> = {};
   const missedRestoredAlif: string[] = [];
@@ -98,8 +99,8 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         if (group.examples.length < 5) group.examples.push(ref);
       }
       const stem = tanwinSkeleton(stopWord);
-      if (["نحي", "تحي", "احي", "واحي"].includes(stem) &&
-          (stopWord.letters[0]?.vowel === "damma" || stem === "واحي" && stopWord.letters[1]?.vowel === "damma") &&
+      if (["نحي", "تحي", "احي", "واحي", "ويحي", "لمحي"].includes(stem) &&
+          (stopWord.letters[0]?.vowel === "damma" || ["واحي", "ويحي", "لمحي"].includes(stem) && stopWord.letters[1]?.vowel === "damma") &&
           stopWord.letters.at(-1)?.base === YEH && stopWord.letters.at(-1)?.vowel === "kasra") {
         const restored = stopped.annotations.some(a => a.rule === "madd-tabii" && a.range[0] === stopWord.letters.at(-1)!.start);
         const group = shortenedHayyOthers[`${stem}:${restored ? "restored" : "not-restored"}`] ??= { count: 0, examples: [] };
@@ -119,12 +120,12 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         const key = `${String.fromCodePoint(last.base)}:${kind}`;
         const item = unoffered[key] ??= { count: 0, examples: [] };
         item.count++;
-        if (item.examples.length < 10) item.examples.push(ref);
+        if (item.examples.length < (last.base === HEH ? 10 : 40)) item.examples.push(last.base === HEH ? ref : `${ref} ${stem}`);
         if (last.base === HEH) {
           const wordKey = tanwinSkeleton(stopWord);
           const entry = unofferedHaWords[wordKey] ??= { count: 0, example: ref };
           entry.count++;
-        }
+        } else unofferedGlides[`${String.fromCodePoint(last.base)}:${stem}`] = (unofferedGlides[`${String.fromCodePoint(last.base)}:${stem}`] ?? 0) + 1;
       }
       const incoming = (items: Annotation[]) => items.filter(a => a.range[0] < stopWord.start &&
         a.range[1] > stopWord.start && a.range[1] <= stopWord.end).map(a => JSON.stringify(a)).sort();
@@ -160,6 +161,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   }
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, examples: freshFailures });
   console.log("Moving final letters without a stop-vowel label:", unoffered);
+  console.log("Unclassified glide forms:", unofferedGlides);
   console.log("Most frequent unclassified hāʾ words:", Object.entries(unofferedHaWords).sort((a,b) => b[1].count - a[1].count).slice(0,50));
   console.log("Shortened yuḥyī shapes:", shortenedYuhyi);
   console.log("Other shortened ḥayā forms:", shortenedHayyOthers);

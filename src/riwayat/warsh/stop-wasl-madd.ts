@@ -35,16 +35,18 @@ export function restoredWaslMadd(verse: TokenizedVerse, opts: AnnotateOptions, e
     const yuhyi = stem === "يحي" && word.letters[0]?.vowel === "damma" && (before === "كذلك" && after === "الله" || before === "وانه" && after === "الموتي" ||
       before === "كيف" && after === "الارض" || before === "وهو" && after === "الموتي" ||
       before === "الله" && after === "الارض" || before === "من" && !!prior && tanwinSkeleton(prior) === "قال" && after === "العظم");
+    const waYuhyi = stem === "ويحي" && word.letters[1]?.vowel === "damma" && before === "الحي" && after === "الارض";
     const tuhyī = stem === "تحي" && word.letters[0]?.vowel === "damma" && before === "كيف" && after === "الموتي";
     const nuhyī = stem === "نحي" && word.letters[0]?.vowel === "damma" && before === "نحن" && after === "الموتي";
     const uhyī = (stem === "احي" && word.letters[0]?.vowel === "damma" ||
       stem === "واحي" && word.letters[1]?.vowel === "damma") && after === "الموتي";
-    if (!last || last.base !== YEH || last.vowel !== "kasra" || last.shadda || !(yuhyi || tuhyī || nuhyī || uhyī) || !waslFollows ||
+    const muhyī = stem === "لمحي" && word.letters[1]?.vowel === "damma" && after === "الموتي";
+    if (!last || last.base !== YEH || last.vowel !== "kasra" || last.shadda || !(yuhyi || waYuhyi || tuhyī || nuhyī || uhyī || muhyī) || !waslFollows ||
         existing.some(a => a.rule.startsWith("madd-") && a.range[0] <= last.start && last.start < a.range[1])) continue;
     const meta = RULE_META["madd-tabii"];
     out.push({ rule: "madd-tabii", name: meta.name, range: [last.start, last.end],
       trigger: { letters: chars.slice(last.start, last.end).join(""), description: meta.name.english },
-      derivation: "at a stop the final long yāʾ of this indicative form of aḥyā returns; al-Nashr 1:415, 446 describes its suppression at the following waṣl and its abbreviated spelling",
+      derivation: "at a stop the final long yāʾ of this form of aḥyā returns; al-Nashr 1:415, 446 describes its suppression at the following waṣl and its abbreviated spelling",
       citation: { text: "shatibiyyah", lines: [168] }, waqfDependent: true, confidence: "certain", counts: 2 });
   }
   return out;

@@ -2,8 +2,8 @@ import type { Annotation } from "../../annotation.js";
 import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, HEH, REH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
-import { isMaddLetter, type TokenizedVerse } from "../../tokenizer.js";
-import { originalStopVowel } from "./stop-vowel.js";
+import { isMaddLetter, tokenize, type TokenizedVerse } from "../../tokenizer.js";
+import { originalStopVowel, unrestrictedHaBeforeSound } from "./stop-vowel.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
 /** Confirm a stop-induced madd already emitted for an aligned naql-badal
@@ -71,8 +71,11 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
       madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra" || nabiHamzaMadd);
     const validMadd = !!madd && (![SMALL_WAW, SMALL_YEH].includes(madd.base) || !!lexicalSmall) &&
       (isMaddLetter(word.letters, index) || !!inclinedAlif || !!inclinedAfterHamza || implicitAlif);
-    if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah, deletedYa)) {
-      if (deletedYa && last && madd && validMadd && !existing.some(a => a.rule.startsWith("madd-") &&
+    const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
+      tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
+    const contextualHa = unrestrictedHaBeforeSound(word, nextWord);
+    if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah, deletedYa, nextWord)) {
+      if ((deletedYa || contextualHa) && last && madd && validMadd && !existing.some(a => a.rule.startsWith("madd-") &&
         a.range[0] <= madd.start && madd.start < a.range[1])) {
         const meta = RULE_META["madd-tabii"];
         out.push({ rule: "madd-tabii", name: meta.name, range: [madd.start, madd.end],

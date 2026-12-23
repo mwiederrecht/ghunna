@@ -22,7 +22,7 @@ const knownHaWithPrefix = (key: string) => KNOWN_HA.has(key) ||
 const consonantalFinalWaw = (word: Word) => word.letters.length > 1 && !/^(?:و|ف)?(?:او|لو)$/u.test(tanwinSkeleton(word));
 // These declinable nouns end in a consonantal yāʾ; it is not the
 // shortened long yāʾ in yuḥyī before a following waṣl.
-const lexicalFinalYa = (key: string) => /^(?:و|ف)?(?:(?:ال|بال|لل)هدي|(?:ال|بال|لل)?خزي|(?:ال|بال|لل)راي)$/u.test(key);
+const lexicalFinalYa = (key: string) => /^(?:و|ف)?(?:(?:ال|بال|لل)هدي|(?:ال|بال|لل)?خزي|(?:ال|بال|لل)راي|(?:ال|بال|لل)(?:بغي|وحي|عمي)|كغلي)$/u.test(key);
 const hasSourceArticle = (word: Word) => word.letters.some((letter, i) =>
   (letter.base === HAMZAT_WASL && word.letters[i + 1]?.base === LAM &&
     word.letters.slice(0, i).every(prefix => [WAW, FEH, BEH, KAF, LAM].includes(prefix.base))) ||
@@ -76,6 +76,23 @@ export function originalStopLetter(word: Word, dropAddedYa = false): Letter | un
     (dropAddedYa && last.base === SMALL_YEH)) ? before : last;
 }
 
+/** After fatḥ, long alif or a non-glide sākin, both opinions on hāʾ
+ * permit rawm. A sounded following onset proves its written vowel was not
+ * introduced by naql or by a two-sukūn junction (Wāfī on 373–375). */
+export function unrestrictedHaBeforeSound(word: Word, next?: Word): boolean {
+  const last = originalStopLetter(word);
+  if (!last || last.base !== HEH || (last.vowel !== "damma" && last.vowel !== "kasra") || !soundedFollowingOnset(next)) return false;
+  const before = word.letters[word.letters.indexOf(last) - 1];
+  if (!before) return false;
+  if (before.vowel === "fatha") return true;
+  if (before.vowel || before.tanwin || before.shadda) return false;
+  // An alif-shaped, omitted hamzah can follow a transferred kasrah or
+  // ḍammah. Do not mistake that preceding sound for an unrestricted alif.
+  const earlier = word.letters[word.letters.indexOf(before) - 1];
+  if (before.base === ALEF && (earlier?.vowel === "kasra" || earlier?.vowel === "damma")) return false;
+  return ![WAW, YEH, ALEF_MAKSURA, SMALL_WAW, SMALL_YEH].includes(before.base);
+}
+
 export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" | "kasra"; restricted: boolean } | null {
   const letter = originalStopLetter(word);
   if (lexicalHa(word)) return null;
@@ -115,7 +132,7 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
 }
 
 /** Conservative identification of an original final ḍammah/kasrah. */
-export function originalStopVowel(word: Word, haApproach: HaStopApproach = "restricted", dropAddedYa = false): "damma" | "kasra" | null {
+export function originalStopVowel(word: Word, haApproach: HaStopApproach = "restricted", dropAddedYa = false, next?: Word): "damma" | "kasra" | null {
   const h = pronominalHaStop(word);
   if (h) return h.restricted && haApproach === "restricted" ? null : h.vowel;
   const last = originalStopLetter(word, dropAddedYa);
@@ -123,7 +140,7 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
   if (!last || [ALEF, ALEF_MAKSURA, DAGGER_ALIF, SMALL_WAW, SMALL_YEH, TEH_MARBUTA].includes(last.base) ||
       // Tanwīn cannot be attached to the pronominal suffix; an explicitly
       // tanwīn-bearing hāʾ is therefore a lexical consonant.
-      (last.base === HEH && !last.tanwin && !lexicalHa(word)) ||
+      (last.base === HEH && !last.tanwin && !lexicalHa(word) && !unrestrictedHaBeforeSound(word, next)) ||
       (last.base === YEH && !last.shadda && !last.tanwin && !lexicalFinalYa(skeleton)) ||
       (last.base === WAW && !last.shadda && !last.tanwin && !consonantalFinalWaw(word))) return null;
   if (/^(?:و|ف)?(?:قل|من|عن|بل|قد|هل|اذ|ان|يكن)$/u.test(skeleton) || /(?:يوماذ|حيناذ)$/u.test(skeleton)) return null;

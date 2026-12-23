@@ -60,6 +60,8 @@ it("excludes the passing kasrah in the imperative falyanẓur", () => {
   const result = annotate("فَلْيَنْظُرِ الْإِنسَانُ", { riwayah: WARSH_AZRAQ, stopAt: 0 });
   expect(result.some(a => a.rule === "waqf-vowel")).toBe(false);
   expect(() => annotate("فَلْيَنْظُرِ الْإِنسَانُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
+  expect(() => annotate("يَنْتَهِ الْقَوْمُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
+  expect(() => annotate("لِاهُ بَيْتٌ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
 });
 
 it("excludes al-Wāfī's other imperative junction vowels", () => {
@@ -103,6 +105,25 @@ it.skipIf(!corpus)("offers rawm on the original final yāʾ of al-hady, al-khizy
       .toContain("rawm");
   }
   expect(annotate("يُحْيِ الْمَوْتَى", { riwayah: WARSH_AZRAQ, stopAt: 0 }).some(a => a.rule === "waqf-vowel")).toBe(false);
+});
+
+it.skipIf(!corpus)("distinguishes original case vowels in baghy, waḥy, ʿumy and ghaly from dual junction vowels", () => {
+  for (const [s,a,key] of [[16,90,"والبغي"],[42,36,"البغي"],[21,45,"بالوحي"],[27,83,"العمي"],[44,43,"كغلي"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    const stopped = annotateVerse(s,a,{ ...base, stopAt: word.index });
+    const options = stopped.annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)?.wajh?.options;
+    expect.soft(options, `${s}:${a}`).toContain("rawm");
+    if (s === 42) expect.soft(options, `${s}:${a}`).toContain("ishmam");
+  }
+  for (const [s,a,key] of [[11,114,"طرفي"],[12,39,"يصحبي"],[34,16,"ذواتي"],[49,1,"يدي"],[73,18,"ثلثي"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    const stopped = annotateVerse(s,a,{ ...base, stopAt: word.index });
+    expect.soft(stopped.annotations.some(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end), `${s}:${a}`).toBe(false);
+  }
 });
 
 it.skipIf(!corpus)("does not offer rawm for the transferred vowel on inḥar", () => {
@@ -248,6 +269,29 @@ it.skipIf(!corpus)("recognizes sourced hāʾ pronouns in internal stops", () => 
   }
 });
 
+it.skipIf(!corpus)("offers the two hāʾ opinions on additional possessive and object suffixes", () => {
+  for (const [s,a,key] of [[2,234,"قدره"],[4,165,"بعلمه"],[3,7,"تاويله"],[11,39,"يخزيه"],[12,18,"قميصه"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! };
+    const verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text, { profile: "kfgqpc" }).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    const stopped = annotateVerse(s,a,{ ...base, stopAt: word.index });
+    const options = stopped.annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)?.wajh?.options;
+    expect.soft(options, `${s}:${a} ${key}`).toContain("rawm (allow-all)");
+  }
+});
+
+it.skipIf(!corpus)("treats the hāʾ of fawākih as lexical in its shortened spelling", () => {
+  const base = { riwayah: WARSH_AZRAQ, corpus: corpus! };
+  const verse = annotateVerse(23,19,base);
+  const word = tokenize(verse.text, { profile: "kfgqpc" }).words.find(w => tanwinSkeleton(w) === "فوكه")!;
+  expect(word).toBeDefined();
+  expect(pronominalHaStop(word)).toBeNull();
+  const stopped = annotateVerse(23,19,{ ...base, stopAt: word.index });
+  const vowel = stopped.annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end);
+  expect(vowel?.wajh?.options).toContain("rawm");
+});
+
 it.skipIf(!corpus)("recognizes the pronominal hāʾ of anzalnāhu in its Warsh spelling", () => {
   const base = { riwayah: WARSH_AZRAQ, corpus: corpus! };
   const verse = annotateVerse(97,1,base);
@@ -270,13 +314,20 @@ it.skipIf(!corpus)("recognizes faʿalūhu from the independently occurring plura
 
 it.skipIf(!corpus)("offers the original vowel after a moving consonant even without deciding hāʾ's morphology", () => {
   const base = { riwayah: WARSH_AZRAQ, corpus: corpus! };
-  for (const [s,a,key] of [[2,90,"ورااه"],[3,58,"خلقه"]] as const) {
+  for (const [s,a,key] of [[2,90,"ورااه"],[3,58,"خلقه"],[2,245,"اصطفيه"]] as const) {
     const verse = annotateVerse(s,a,base);
     const word = tokenize(verse.text,{ profile: "kfgqpc" }).words.find(w => tanwinSkeleton(w) === key)!;
     expect(word, key).toBeDefined();
     const stopped = annotateVerse(s,a,{ ...base, stopAt: word.index });
     const vowel = stopped.annotations.find(a => a.rule === "waqf-vowel" && a.range[0] >= word.start && a.range[1] <= word.end);
-    expect(vowel?.confidence, key).toBe("certain");
-    expect(vowel?.wajh?.options, key).toEqual(["sukun", "rawm", "ishmam"]);
+    expect.soft(vowel?.confidence, key).toBe("certain");
+    expect.soft(vowel?.wajh?.options, key).toEqual(["sukun", "rawm", "ishmam"]);
+    if (!vowel) continue;
+    const rawm = annotateVerse(s,a,{ ...base, riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: word.index });
+    expect(rawm.annotations.some(x => x.rule === "rawm" && x.range[0] >= word.start && x.range[1] <= word.end), key).toBe(true);
+    if (key === "اصطفيه") {
+      expect(rawm.annotations.some(x => x.rule === "madd-arid-lissukun" && x.range[0] >= word.start && x.range[1] <= word.end)).toBe(false);
+      expect(rawm.annotations.some(x => x.rule === "madd-tabii" && x.counts === 2 && x.range[0] >= word.start && x.range[1] <= word.end)).toBe(true);
+    }
   }
 });
