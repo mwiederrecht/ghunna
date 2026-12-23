@@ -2,7 +2,7 @@
 import type { Annotation, HafsRuleId, RuleId } from "../../annotation.js";
 import { mergeWarshModes } from "./both.js";
 import { openingMimAllahWeight, openingMimBeforeAllah } from "./opening-mim-wasl.js";
-import { verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
+import { verseFinalConsonantBeforeWasl, verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
 import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -1197,6 +1197,12 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (a.rule === "qalqalah-sughra" && a.range[0] === moved.range[0]) out.splice(i, 1);
   }
   out.push(...finalNaql);
+  const finalWasl = verseFinalConsonantBeforeWasl(verse, opts, out);
+  for (const moved of finalWasl.filter(a => a.rule === "hamzat-wasl")) for (let i = out.length - 1; i >= 0; i--) {
+    const a = out[i]!;
+    if (a.rule === "qalqalah-sughra" && a.range[0] === moved.range[0]) out.splice(i, 1);
+  }
+  out.push(...finalWasl);
   out.push(...verseFinalMim(verse, opts, out));
   out.push(...verseInitialJunction(verse, opts, out));
   // Sakt between sūrahs is a brief stop without a breath (Wāfī c73), so

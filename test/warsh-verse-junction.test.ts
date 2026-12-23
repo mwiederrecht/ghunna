@@ -29,6 +29,23 @@ describe.skipIf(!corpus)("Warsh verse and sūrah junctions", () => {
     const qat = annotateVerse(104, 9, { corpus: corpus!, riwayah });
     expect(qat.annotations.some(a => a.rule === "naql" && a.derivation.includes("following verse"))).toBe(true);
   });
+  it("handles source-confirmed changed initial hamzahs and Nāfiʿ's relative pronoun", () => {
+    const opts = { corpus: corpus!, riwayah: WARSH_AZRAQ };
+    for (const [surah, ayah, rule] of [
+      [2, 283, "naql"], [9, 107, "hamzat-wasl"], [18, 91, "naql"], [19, 77, "naql"],
+      [37, 15, "naql"], [38, 6, "naql"], [50, 2, "naql"], [51, 15, "naql"],
+      [54, 24, "naql"], [58, 12, "naql"], [106, 1, "naql"],
+    ] as const) {
+      const joined = annotateVerse(surah, ayah, opts), stopped = annotateVerse(surah, ayah, { ...opts, mode: "stop" });
+      const last = tokenize(joined.text, { profile: "kfgqpc" }).words.at(-1)!;
+      const tail = last.letters.at(-2)?.start ?? last.start;
+      expect(joined.annotations.some(a => a.rule === rule && a.range[0] >= tail), `${surah}:${ayah}`).toBe(true);
+      expect(stopped.annotations.some(a => a.rule === rule && a.range[0] >= tail && a.waqfDependent), `${surah}:${ayah} stop`).toBe(false);
+      const next = annotateVerse(surah, ayah + 1, opts);
+      const first = tokenize(next.text, { profile: "kfgqpc" }).words[0]!.letters[0]!;
+      expect(next.annotations.some(a => a.rule === rule && a.range[0] === first.start), `${surah}:${ayah + 1} first`).toBe(true);
+    }
+  });
   it("uses Warsh's ḍammah before a permanent third-letter ḍammah and kasrah otherwise", () => {
     for (const [surah, ayah, vowel] of [
       [4, 48, "ḍammah"], [12, 8, "ḍammah"], [15, 45, "ḍammah"], [17, 20, "ḍammah"],
@@ -83,6 +100,18 @@ describe.skipIf(!corpus)("Warsh verse and sūrah junctions", () => {
     const next = annotateVerse(97, 1, { corpus: corpus!, riwayah, previousSurahWasl: true });
     expect(next.annotations.some(a => a.rule === "naql" && a.range[0] === 0)).toBe(true);
     expect(next.annotations.some(a => a.rule === "silent" && a.range[0] === 0)).toBe(true);
+  });
+  it("drops the first hamzah of 94:1 after naql from 93:11", () => {
+    const riwayah = { ...WARSH_AZRAQ, surahBoundary: "wasl" as const };
+    const joined = annotateVerse(93, 11, { corpus: corpus!, riwayah });
+    const stopped = annotateVerse(93, 11, { corpus: corpus!, riwayah, mode: "stop" });
+    const last = tokenize(joined.text, { profile: "kfgqpc" }).words.at(-1)!.letters.at(-1)!;
+    expect(joined.annotations.some(a => a.rule === "naql" && a.range[0] === last.start)).toBe(true);
+    expect(stopped.annotations.some(a => a.rule === "naql" && a.range[0] === last.start && a.waqfDependent)).toBe(false);
+    const next = annotateVerse(94, 1, { corpus: corpus!, riwayah, previousSurahWasl: true });
+    const fresh = annotateVerse(94, 1, { corpus: corpus!, riwayah, startFresh: true });
+    expect(next.annotations.some(a => a.rule === "silent" && a.range[0] === 0)).toBe(true);
+    expect(fresh.annotations.some(a => a.rule === "silent" && a.range[0] === 0)).toBe(false);
   });
   it("distinguishes an article whose lām receives naql from an ordinary article", () => {
     const previous = "عَادًا";

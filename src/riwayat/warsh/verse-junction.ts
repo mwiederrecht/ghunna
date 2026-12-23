@@ -1,5 +1,5 @@
 import type { Annotation, HafsRuleId } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, HAMZAT_WASL, HAMZA_FAMILY, IKHFA_LETTERS, LAM, LAM_REH, MEEM, NOON, REH, SEEN, TEH, THROAT_LETTERS, WAW, YANMU, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA, HAMZAT_WASL, HAMZA_FAMILY, HEH, IKHFA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, REH, SEEN, SMALL_WAW, SMALL_YEH, TEH, THROAT_LETTERS, WAW, YANMU, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { tokenize, type Letter, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -36,8 +36,11 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
   const originalTanwin = originalLast?.tanwin ?? ([ALEF, ALEF_MAKSURA].includes(originalLast?.base ?? -1) ? originalPrior?.tanwin : null);
   const writtenTanwin = last.tanwin ?? ([ALEF, ALEF_MAKSURA].includes(last.base) ? prior?.tanwin : null);
   const tanwin = originalTanwin ?? writtenTanwin;
-  const originalNoon = originalLast?.base === NOON && sakin(originalLast);
-  const writtenNoon = last.base === NOON && sakin(last) && (!originalLast || originalNoon);
+  const minSource = original ?? word, minBefore = minSource.letters.at(-2);
+  const minParticle = /^(?:و|ف)?من$/u.test(tanwinSkeleton(minSource)) && minBefore?.base === MEEM && minBefore.vowel === "kasra";
+  const sourceWasl = opts.alignedNextWord?.letters[0]?.base === HAMZAT_WASL;
+  const originalNoon = originalLast?.base === NOON && (sakin(originalLast) || minParticle && sourceWasl);
+  const writtenNoon = last.base === NOON && (sakin(last) || minParticle && sourceWasl) && (!originalLast || originalNoon);
   if (!tanwin && !originalNoon && !writtenNoon) return [];
   const carrier = last.tanwin ? last : [ALEF, ALEF_MAKSURA].includes(last.base) && prior && (prior.tanwin || originalTanwin && originalLast?.base === ALEF && originalPrior?.tanwin) ? prior : last;
   const sourceNext = opts.alignedNextWord;
@@ -46,35 +49,52 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
   const sourceWithoutArticleHamza = sourceArticleHamza && sourceNext ?
     tanwinSkeleton({ ...sourceNext, letters: sourceNext.letters.filter((_, i) => i !== 2) }) : undefined;
   const sourceNextKey = sourceNext ? tanwinSkeleton(sourceNext) : "", targetNextKey = tanwinSkeleton(nextWord);
+  const sourceFirst = sourceNext?.letters[0], sourceSecond = sourceNext?.letters[1];
+  // An initial long hamzah, or the two interrogative hamzahs, can be
+  // written as one alif in Warsh. Compare the unchanged remainder.
+  const collapsibleSecond = !!sourceFirst && HAMZA_FAMILY.has(sourceFirst.base) && !!sourceSecond &&
+    (HAMZA_FAMILY.has(sourceSecond.base) || sourceFirst.base === HAMZA && sourceSecond.base === ALEF && nextWord.letters[1]?.base === DAGGER_ALIF);
+  const collapsedInitial = collapsibleSecond && sourceNext ? tanwinSkeleton({ ...sourceNext,
+    letters: sourceNext.letters.filter((_, i) => i !== 1) }) : undefined;
+  // Tanzil can write the long yāʾ of īlāfihim as a small yāʾ, whereas
+  // the supplied Warsh word writes a full yāʾ.
+  const expandedSmallYa = sourceNext && sourceFirst && HAMZA_FAMILY.has(sourceFirst.base) && sourceSecond?.base === SMALL_YEH ?
+    tanwinSkeleton({ ...sourceNext, letters: sourceNext.letters.map((l, i) => i === 1 ? { ...l, base: YEH } : l) }) : undefined;
   // Nāfiʿ retains the hamzah in al-nabīʾ where the aligned Ḥafṣ form
   // replaces it with yāʾ; the initial article is nevertheless the same.
   const prophetFarsh = sourceNextKey.startsWith("النبي") && targetNextKey.startsWith("النبيا") &&
     sourceNextKey.slice("النبي".length) === targetNextKey.slice("النبيا".length);
   const alignedNext = sourceNext && (sourceNextKey === targetNextKey || prophetFarsh ||
-    sourceWithoutArticleHamza === targetNextKey) ? sourceNext : undefined;
+    sourceWithoutArticleHamza === targetNextKey || collapsedInitial === targetNextKey || expandedSmallYa === targetNextKey) ? sourceNext : undefined;
   const nextSource = alignedNext?.letters[0];
   const opening = opts.nextSurah && openingWords(following, { verseRef: { surah: opts.nextSurah, ayah: 1 } }).length > 0;
   const openingAlif = !!opening && [ALEF, ALEF_HAMZA_ABOVE].includes(next.base);
   // In araʾayta the medial hamzah is replaced in Warsh, so a
   // letter-for-letter alignment can omit the initial qaṭʿ word (Wāfī 638).
-  const araayta = next.base === ALEF && nextWord.letters[1]?.base === REH && nextWord.letters[1]?.vowel === "fatha" &&
-    nextWord.letters[2]?.base === DAGGER_ALIF && nextWord.letters[3]?.base === YEH && nextWord.letters[4]?.base === TEH;
+  const raIndex = nextWord.letters[1]?.base === FEH ? 2 : 1;
+  const araayta = next.base === ALEF && nextWord.letters[raIndex]?.base === REH && nextWord.letters[raIndex]?.vowel === "fatha" &&
+    nextWord.letters[raIndex + 1]?.base === DAGGER_ALIF && nextWord.letters[raIndex + 2]?.base === YEH && nextWord.letters[raIndex + 3]?.base === TEH;
   const qat = HAMZA_FAMILY.has(next.base) || !!nextSource && HAMZA_FAMILY.has(nextSource.base) || openingAlif || araayta;
   const nextKey = tanwinSkeleton(nextWord);
   const nonArticle = /^(?:الق|القى|القي|القوا|القيا|الحقنا|الف|الفافا|الهىكم|الهيكم|الوان|الون)(?:ه|هم|ها|هما|هن|كم|ك|نا)?$/u.test(nextKey);
-  const waslArticle = nextSource?.base === HAMZAT_WASL && alignedNext?.letters[1]?.base === LAM && !nonArticle;
+  // In 9:107 Nāfiʿ omits the prefixed wāw before alladhīna (Wāfī 735).
+  const baraaRelative = opts.verseRef?.surah === 9 && targetNextKey === "الذين" &&
+    !!following.words[1] && tanwinSkeleton(following.words[1]!) === "اتخذوا" &&
+    !!following.words[2] && tanwinSkeleton(following.words[2]!).startsWith("مسجد");
+  const waslArticle = nextSource?.base === HAMZAT_WASL && alignedNext?.letters[1]?.base === LAM && !nonArticle || baraaRelative;
   const articleHamza = alignedNext?.letters[2];
   const articleNaql = waslArticle && !!articleHamza && HAMZA_FAMILY.has(articleHamza.base) && !!articleHamza.vowel;
   const articleIsm = waslArticle && articleHamza?.base === HAMZAT_WASL &&
     alignedNext?.letters[3]?.base === SEEN && alignedNext.letters[4]?.base === MEEM;
-  const wasl = nextSource?.base === HAMZAT_WASL && !opening;
+  const wasl = nextSource?.base === HAMZAT_WASL && !opening || baraaRelative;
   const nominal = /^(?:اسم|ابن|ابنت|امر|اثن)/u.test(targetNextKey);
   // Al-Wāfī on 495–498 names temporary third-letter ḍammah in these
   // weak-verb plurals; their connecting vowel is kasrah rather than ḍammah.
   const temporaryDamma = /^(?:امشوا|اقضوا|اتقوا|ابنوا|ااتوا|امضوا)/u.test(targetNextKey);
   const second = alignedNext?.letters[1];
   const thirdVowel = second?.shadda ? second.vowel : alignedNext?.letters[2]?.vowel;
-  const separatingVowel = !waslArticle && !nominal && !temporaryDamma && thirdVowel === "damma" ? "ḍammah" : "kasrah";
+  const separatingVowel = waslArticle && minParticle ? "fatḥah" :
+    !waslArticle && !nominal && !temporaryDamma && thirdVowel === "damma" ? "ḍammah" : "kasrah";
   let rule: HafsRuleId | "naql", line: number;
   if (qat) { rule = "naql"; line = 226; }
   else if (articleNaql || articleIsm) { rule = "idgham-bila-ghunnah"; line = 230; }
@@ -96,7 +116,7 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
       articleIsm ? `${tanwin ? "tanwīn" : "nūn sākinah"} merges into the moving article lām of al-ism` :
       rule === "hamzat-wasl" ? `the following connecting hamzah is omitted and the ${tanwin ? "tanwīn's nūn" : "sākin nūn"} takes ${separatingVowel} to separate the two sākin consonants` :
       `${tanwin ? "tanwīn" : "nūn sākinah"} meets ${nextSound} at the beginning of the following verse`,
-    citation: { text: "shatibiyyah", lines: araayta && rule === "naql" ? [line, 638] : prophetFarsh ? [line, 458, 459] : [line] }, waqfDependent: true, confidence: "certain" }];
+    citation: { text: "shatibiyyah", lines: araayta && rule === "naql" ? [line, 638] : prophetFarsh ? [line, 458, 459] : baraaRelative ? [line, 735] : [line] }, waqfDependent: true, confidence: "certain" }];
 }
 
 /** A source-confirmed final long vowel is dropped before a connecting
@@ -156,14 +176,20 @@ export function verseFinalTwoHamza(verse: TokenizedVerse, opts: WarshJunctionOpt
  * qaṭʿ hamzah of the following verse. Nūn and plural mīm have separate rules. */
 export function verseFinalConsonantNaql(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): Annotation[] {
   if (!opts.followingText || opts.mode === "stop") return [];
-  const word = verse.words.at(-1), last = word?.letters.at(-1);
-  const source = word && opts.alignedSourceWords?.[word.index];
-  const original = source?.letters.at(-1), before = source?.letters.at(-2);
+  const word = verse.words.at(-1), source = word && opts.alignedSourceWords?.[word.index];
+  let last = word?.letters.at(-1), original = source?.letters.at(-1), before = source?.letters.at(-2);
+  const sourceBeforeWaw = source?.letters.at(-3);
+  // A final written alif can be a separator after wāw al-līn, not the
+  // consonant receiving naql. Distinguish it from long ū by the prior fatḥah.
+  if (original?.base === ALEF && before?.base === WAW && sourceBeforeWaw?.vowel === "fatha" && sakin(before) &&
+      last?.base === ALEF && word?.letters.at(-2)?.base === WAW) {
+    original = before; before = sourceBeforeWaw; last = word.letters.at(-2);
+  }
   const following = tokenize(opts.followingText, { profile: "kfgqpc" }).words[0];
   const nextSource = opts.alignedNextWord, hamza = nextSource?.letters[0];
   if (!word || opts.stopAt === word.index || !last || !source || !original || !following || !nextSource ||
       tanwinSkeleton(word) !== tanwinSkeleton(source) || tanwinSkeleton(following) !== tanwinSkeleton(nextSource) ||
-      original.base !== last.base || [NOON, MEEM, ALEF, ALEF_MAKSURA].includes(original.base) ||
+      original.base !== last.base || [NOON, MEEM, ALEF, ALEF_MAKSURA, DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(original.base) ||
       !sakin(original) || !hamza || !HAMZA_FAMILY.has(hamza.base) || !hamza.vowel ||
       original.base === WAW && before?.vowel === "damma" || original.base === YEH && before?.vowel === "kasra" ||
       openingWords(verse, opts).some(w => w.index === word.index) ||
@@ -172,6 +198,45 @@ export function verseFinalConsonantNaql(verse: TokenizedVerse, opts: WarshJuncti
     trigger: { letters: [...verse.text].slice(last.start, last.end).join(""), description: NAQL_META.name.english },
     derivation: "the vowel of the following verse's initial qaṭʿ hamzah transfers to this source-confirmed sākin consonant",
     citation: { text: "shatibiyyah", lines: [226] }, waqfDependent: true, confidence: "certain" }];
+}
+
+/** An underlying final sākin must move before the next word's sākin after
+ * hamzat al-waṣl falls. Plural mīm takes ḍammah without a lengthened ṣilah. */
+export function verseFinalConsonantBeforeWasl(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): Annotation[] {
+  if (!opts.followingText || opts.mode === "stop") return [];
+  const word = verse.words.at(-1), source = word && opts.alignedSourceWords?.[word.index];
+  const next = tokenize(opts.followingText, { profile: "kfgqpc" }).words[0], nextSource = opts.alignedNextWord;
+  if (!word || opts.stopAt === word.index || !source || !next || !nextSource ||
+      tanwinSkeleton(word) !== tanwinSkeleton(source) || tanwinSkeleton(next) !== tanwinSkeleton(nextSource) ||
+      nextSource.letters[0]?.base !== HAMZAT_WASL || openingWords(verse, opts).some(w => w.index === word.index)) return [];
+  const original = source.letters.at(-1), before = source.letters.at(-2), carrier = word.letters.at(-1);
+  if (!original || !carrier || original.base !== carrier.base ||
+      [ALEF, ALEF_MAKSURA, DAGGER_ALIF, SMALL_WAW, SMALL_YEH, NOON].includes(original.base) ||
+      original.base === WAW && before?.vowel === "damma" || original.base === YEH && before?.vowel === "kasra") return [];
+  const pluralMim = original.base === MEEM && !!before &&
+    (before.base === HEH && (before.vowel === "kasra" || before.vowel === "damma") ||
+     [KAF, TEH].includes(before.base) && before.vowel === "damma");
+  if (!sakin(original) && !(pluralMim && original.vowel === "damma")) return [];
+  const followingLam = nextSource.letters[1], afterLam = nextSource.letters[2];
+  // Naql into the article lām, and al-ism, give a moving lām; no vowel is
+  // needed to separate two sukūns. A preceding mīm is pronounced clearly.
+  const movingLam = followingLam?.base === LAM && !!afterLam &&
+    (HAMZA_FAMILY.has(afterLam.base) && !!afterLam.vowel || afterLam.base === HAMZAT_WASL && nextSource.letters[3]?.base === SEEN && nextSource.letters[4]?.base === MEEM);
+  if (movingLam && original.base !== MEEM) return [];
+  const rule = movingLam ? "izhar-shafawi" : "hamzat-wasl";
+  if (existing.some(a => a.rule === rule && a.range[0] <= carrier.start && carrier.start < a.range[1])) return [];
+  const nextKey = tanwinSkeleton(nextSource), article = followingLam?.base === LAM;
+  const nominal = /^(?:اسم|ابن|ابنت|امر|اثن)/u.test(nextKey);
+  const temporaryDamma = /^(?:امشوا|اقضوا|اتقوا|ابنوا|ااتوا|امضوا)/u.test(nextKey);
+  const second = nextSource.letters[1], thirdVowel = second?.shadda ? second.vowel : nextSource.letters[2]?.vowel;
+  const vowel = pluralMim || !article && !nominal && !temporaryDamma && thirdVowel === "damma" ? "ḍammah" : "kasrah";
+  const meta = RULE_META[rule];
+  return [{ rule, name: meta.name, range: [carrier.start, carrier.end],
+    trigger: { letters: [...verse.text].slice(carrier.start, carrier.end).join(""), description: meta.name.english },
+    derivation: movingLam ? "the final mīm sākinah is clear before the moving article lām" :
+      `the following connecting hamzah is omitted and the final ${pluralMim ? "plural mīm" : "sākin consonant"} takes ${vowel} to separate the two sākin consonants${pluralMim ? ", without ṣilah" : ""}`,
+    citation: { text: "shatibiyyah", lines: movingLam ? [226, 1151] : pluralMim ? [113, 114, 115] : [373, 495] },
+    waqfDependent: true, confidence: "certain" }];
 }
 
 /** Mīm sākinah before an ordinary consonant at the next verse. */
@@ -213,7 +278,8 @@ export function verseInitialJunction(verse: TokenizedVerse, opts: WarshJunctionO
     verseRef: previousRef, followingText: verse.text,
     nextSurah: currentRef?.ayah === 1 ? currentRef.surah : undefined,
     alignedSourceWords: alignedPrevious, alignedNextWord: opts.alignedSourceWords?.[0] };
-  const rules = [...verseFinalNoon(previous, junctionOpts, []), ...verseFinalConsonantNaql(previous, junctionOpts, []), ...verseFinalMim(previous, junctionOpts, [])];
+  const rules = [...verseFinalNoon(previous, junctionOpts, []), ...verseFinalConsonantNaql(previous, junctionOpts, []),
+    ...verseFinalConsonantBeforeWasl(previous, junctionOpts, []), ...verseFinalMim(previous, junctionOpts, [])];
   const opening = openingWords(verse, opts).length > 0;
   const result: Annotation[] = [], letters = [...verse.text].slice(first.start, first.end).join("");
   for (const a of rules) {
