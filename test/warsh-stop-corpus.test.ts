@@ -28,6 +28,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   const qatVowelDifferences: string[] = [];
   const qatMisclassified: string[] = [];
   const firstWordQatUnwrittenExamples: string[] = [];
+  const freshAlignmentExamples: string[] = [];
   const unoffered: Record<string, { count: number; examples: string[] }> = {};
   const unofferedHaWords: Record<string, { count: number; example: string }> = {};
   const unofferedGlides: Record<string, number> = {};
@@ -43,6 +44,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   let freshMissing = 0, leakedNaql = 0, firstWordWaslChecked = 0, restoredQatChecked = 0;
   let qatVowelDifferenceCount = 0, recoveredQatEvidence = 0, visibleQatVariants = 0, unresolvedQatEvidence = 0;
   let firstWordQatChecked = 0, firstWordQatUnwritten = 0, firstWordQatRecovered = 0, firstWordQatUnresolved = 0;
+  let unalignedInitialWords = 0, variantInitialWords = 0;
   let stops = 0;
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
     // Let Vitest service its worker RPC while the corpus pass is running.
@@ -51,7 +53,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
     const words = tokenize(connected.text, { profile: "kfgqpc" }).words;
     const source = alignedTanzilWords(corpus, tanzil, surah, ayah);
     const first = words[0], firstSource = source?.[0], firstLetter = first?.letters[0], sourceFirst = firstSource?.letters[0];
-    if (first && firstSource && firstLetter?.base === ALEF && firstLetter.vowel && sourceFirst?.base === HAMZAT_WASL &&
+    if (first && firstSource && firstLetter?.base === ALEF && sourceFirst?.base === HAMZAT_WASL &&
         firstSource.letters[1]?.base === first.letters[1]?.base && tanwinSkeleton(firstSource) === tanwinSkeleton(first)) {
       firstWordWaslChecked++;
       const fresh = annotateVerse(surah, ayah, { ...opts, startFresh: true });
@@ -59,6 +61,13 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         freshMissing++;
         if (freshFailures.length < 20) freshFailures.push(`${surah}:${ayah}:0: verse-initial waṣl word has no fresh-start annotation`);
       }
+    }
+    if (first && firstLetter?.base === ALEF && !firstSource) {
+      unalignedInitialWords++;
+      if (freshAlignmentExamples.length < 20) freshAlignmentExamples.push(`${surah}:${ayah}:0 unaligned`);
+    } else if (first && firstLetter?.base === ALEF && firstSource && tanwinSkeleton(firstSource) !== tanwinSkeleton(first)) {
+      variantInitialWords++;
+      if (freshAlignmentExamples.length < 20) freshAlignmentExamples.push(`${surah}:${ayah}:0 variant`);
     }
     if (first && firstSource && firstLetter?.base === ALEF && sourceFirst && HAMZA_FAMILY.has(sourceFirst.base) &&
         tanwinSkeleton(firstSource) === tanwinSkeleton(first)) {
@@ -178,12 +187,19 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       }
       const freshWord = words[index + 1]!;
       const original = source?.[index + 1], first = freshWord.letters[0];
-      if (first?.base === ALEF && (first.vowel === "fatha" || first.vowel === "kasra" || first.vowel === "damma") &&
+      if (first?.base === ALEF &&
           original?.letters[0]?.base === HAMZAT_WASL && original.letters[1]?.base === freshWord.letters[1]?.base &&
           tanwinSkeleton(original) === tanwinSkeleton(freshWord) &&
           !stopped.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) {
         freshMissing++;
         if (freshFailures.length < 20) freshFailures.push(`${ref}: aligned waṣl word has no fresh-start annotation`);
+      }
+      if (first?.base === ALEF && !original) {
+        unalignedInitialWords++;
+        if (freshAlignmentExamples.length < 20) freshAlignmentExamples.push(`${ref} next unaligned`);
+      } else if (first?.base === ALEF && original && tanwinSkeleton(original) !== tanwinSkeleton(freshWord)) {
+        variantInitialWords++;
+        if (freshAlignmentExamples.length < 20) freshAlignmentExamples.push(`${ref} next variant`);
       }
       const naql = first && connected.annotations.find(a => a.rule === "naql" && a.range[0] < freshWord.start && a.range[1] === first.end);
       const connectedNaql = first && original?.letters[0] && HAMZA_FAMILY.has(original.letters[0].base) && naql;
@@ -216,7 +232,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   }
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, firstWordWaslChecked, restoredQatChecked, qatVowelDifferenceCount,
     recoveredQatEvidence, visibleQatVariants, unresolvedQatEvidence, firstWordQatChecked, firstWordQatUnwritten, firstWordQatRecovered, firstWordQatUnresolved,
-    firstWordQatUnwrittenExamples, qatVowelDifferences, qatMisclassified, examples: freshFailures });
+    unalignedInitialWords, variantInitialWords, freshAlignmentExamples, firstWordQatUnwrittenExamples, qatVowelDifferences, qatMisclassified, examples: freshFailures });
   console.log("Moving final letters without a stop-vowel label:", unoffered);
   console.log("Unclassified glide forms:", unofferedGlides);
   console.log("Most frequent unclassified hāʾ words:", Object.entries(unofferedHaWords).sort((a,b) => b[1].count - a[1].count).slice(0,50));

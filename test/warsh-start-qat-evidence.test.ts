@@ -34,3 +34,30 @@ it.skipIf(!existsSync(path))("recovers the unprinted qaṭʿ vowel from confirme
     expect(restoredInitialQatOnset(first,undefined)).toBeUndefined();
   }
 });
+
+it.skipIf(!existsSync(path))("restores the original badal when starting on āla after a stop", () => {
+  const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
+  // Al-Ghayth, al-Ḥijr, and al-Nashr I, 389: the two-hamzah treatment
+  // applies in connection; starting on āla restores its initial hamzah.
+  for (const [surah,ayah,index] of [[15,61,2],[54,41,2]] as const) {
+    const result=annotateVerse(surah,ayah,{corpus,riwayah:WARSH_AZRAQ,stopAt:index-1});
+    const word=tokenize(result.text,{profile:"kfgqpc"}).words[index]!;
+    const badal=result.annotations.find(a=>a.rule==="madd-badal" && a.range[0]>=word.start && a.range[1]<=word.end);
+    expect.soft(badal?.counts,`${surah}:${ayah}`).toBe(4);
+    expect.soft(badal?.confidence,`${surah}:${ayah}`).toBe("certain");
+    expect.soft(result.annotations.some(a=>(a.rule==="hamzatayn-kalimatayn" || a.rule==="madd-munfasil") &&
+      a.range[0]<word.start && a.range[1]>word.start),`${surah}:${ayah}`).toBe(false);
+  }
+});
+
+it.skipIf(!existsSync(path))("retains the appropriate length on the other unvowelled initial hamzah forms", () => {
+  const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
+  for (const [surah,ayah] of [[2,284],[18,92],[51,16]] as const) {
+    const result=annotateVerse(surah,ayah,{corpus,riwayah:WARSH_AZRAQ,startFresh:true});
+    const word=tokenize(result.text,{profile:"kfgqpc"}).words[0]!;
+    expect.soft(result.annotations.some(a=>a.rule==="madd-badal" && a.range[0]>=word.start && a.range[1]<=word.end),`${surah}:${ayah}`).toBe(true);
+  }
+  const interrogative=annotateVerse(58,13,{corpus,riwayah:WARSH_AZRAQ,startFresh:true});
+  const word=tokenize(interrogative.text,{profile:"kfgqpc"}).words[0]!;
+  expect(interrogative.annotations.some(a=>a.rule==="madd-lazim-kalimi-mukhaffaf" && a.counts===6 && a.range[0]>=word.start && a.range[1]<=word.end)).toBe(true);
+});

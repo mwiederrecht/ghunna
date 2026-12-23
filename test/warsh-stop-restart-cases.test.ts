@@ -26,6 +26,17 @@ function fresh(s: number, a: number, w: Word, riwayah = WARSH_AZRAQ) {
 }
 
 describe.skipIf(!corpus)("stop and fresh-start corrections", () => {
+  it("starts on the article at each stop whose independent word alignment is unavailable", () => {
+    for (const [s,a,index] of [[2,282,14],[3,145,19],[4,145,14],[4,161,17],[9,44,2],[9,61,3],
+      [9,73,2],[10,5,20],[21,87,7],[22,13,7],[24,12,4],[33,53,30],[33,58,2],[33,73,9],
+      [48,5,1],[57,12,2],[85,10,3]] as const) {
+      const verse=annotateVerse(s,a,base), word=tokenize(verse.text,{profile:"kfgqpc"}).words[index]!;
+      expect(word, `${s}:${a}:${index}`).toBeDefined();
+      const onset=fresh(s,a,word).find(x=>x.rule==="hamzat-wasl" && x.range[0]===word.start);
+      expect.soft(onset?.derivation, `${s}:${a}:${index}`).toMatch(/starting|fresh start/);
+      expect.soft(onset?.confidence, `${s}:${a}:${index}`).toBe("certain");
+    }
+  });
   it("restores the final long vowel of ilā before a connecting alif", () => {
     const w = wordAt(6,71,w => tanwinSkeleton(w) === "الي");
     expect(stop(6,71,w).some(a => a.rule === "madd-tabii" && a.counts === 2 && a.range[0] >= w.start && a.range[1] <= w.end)).toBe(true);
