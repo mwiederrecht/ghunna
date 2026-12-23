@@ -35,6 +35,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   let checkedAlignedIwad = 0;
   const flaggedIwad: Record<string, { count: number; examples: string[] }> = {};
   const flaggedInternalVowels: Record<string, { count: number; examples: string[] }> = {};
+  const flaggedVowelForms: Record<string, { count: number; example: string }> = {};
   let freshMissing = 0, leakedNaql = 0;
   let stops = 0;
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
@@ -76,6 +77,9 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         const group = flaggedInternalVowels[kind] ??= { count: 0, examples: [] };
         group.count++;
         if (group.examples.length < 20) group.examples.push(`${ref} ${tanwinSkeleton(stopWord)}`);
+        const stem = `${tanwinSkeleton(stopWord)}:${maq?.vowel ?? maq?.tanwin ?? "other"}`;
+        const form = flaggedVowelForms[stem] ??= { count: 0, example: ref };
+        form.count++;
       }
       const iwad = stopped.annotations.find(a => a.rule === "madd-iwad" && a.range[0] >= stopWord.start && a.range[1] <= stopWord.end);
       const originalFatḥ = !!originalWord && originalWord.letters.slice(-2).some(l => l.tanwin === "fath");
@@ -180,6 +184,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   console.log("Source-aligned ʿiwaḍ before bāʾ:", { checked: checkedAlignedIwad, missing: missingAlignedIwad });
   console.log("Flagged ʿiwaḍ at internal stops:", flaggedIwad);
   console.log("Flagged vowels at all stops:", flaggedInternalVowels);
+  if (process.env.WARSH_STOP_HA_INVENTORY === "1") console.log("Complete flagged vowel inventory:", JSON.stringify(flaggedVowelForms));
   console.log("Verse-end stop annotations:", endingCounts);
   console.log("Flagged verse-end vowel contexts:", flaggedEndings);
   expect(failures).toEqual([]);
