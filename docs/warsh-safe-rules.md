@@ -27,6 +27,12 @@ A label may be shown only when all of these hold:
    another one that `wajh` leaves out, or that has no label, it is under
    "Second readings the labels do not show" below and in `alsoAllowed`.
 
+**In `continue` mode the end of the verse is not fully labelled.** Where a verse
+is joined to the next one, only naql, iqlāb and some lengths are given there. A
+verse that ends in tanwīn or a sākin nūn gets no merging, hiding or clear-nūn
+label for its last letter (about 1,900 verses, for example 2:6 before 2:7). Do
+not tell a reader that such an ending has no rule.
+
 No label does not mean no rule. For example, 2,281 heavy letters carrying
 sukūn have no `tafkhim-istila` label.
 
@@ -71,7 +77,7 @@ What was checked is the rule name, its place and its length. The English
 | `lam-jalalah-tarqiq` | The judge has no heavy lām at these places. Poem 363–364 | |
 | `lam-taghliz` | Same comparison. Poem 359–362 | Two readings at 2:231, 4:127, 20:85, 21:44, 57:15 |
 | `tafkhim-istila` | Checked letter by letter: all 14,001 labels are on one of the seven letters | Letters with sukūn have no label |
-| `ra-tafkhim` | Judge 7646 / 146 / 9. Settled for the engine from poem 343–357 and Ibn Barrī 171, 176: heavy after attached *bi-* and *li-*, second rāʾ | 18 places have two readings (see `wajh`) |
+| `ra-tafkhim` | Judge 7646 / 146 / 9. Settled for the engine from poem 343–357 and Ibn Barrī 171, 176: heavy after attached *bi-* and *li-*, second rāʾ | 18 places have two readings (see `wajh`). Not 77:32 at a stop: the last rāʾ is given heavy, and Warsh reads it light (al-Budūr and Ghayth al-Nafʿ on the verse) |
 | `ra-tarqiq` | Judge 4569 / 33 / 97, same groups | Two readings at 26:63, and at 8:44 (heavy with the open vowel). Not 34:12, 54:16, 54:18, 54:21, 54:30, 54:37, 54:39, 89:4: scholars differ on the last rāʾ at a stop, and the engine gives only one reading |
 | `qalqalah-sughra` | Judge 3296 / 0 / 3; the three are opening letters | |
 | `qalqalah-kubra` | Judge 421 / 0 / 0 | Stops only |
@@ -198,6 +204,7 @@ numbers in brackets.)
     "madd-badal": ["2:223", "2:285", "5:91", "10:51", "10:91", "16:61", "18:57", "18:72", "35:46"],
     "madd-lazim-kalimi-mukhaffaf": ["24:33", "33:32", "33:50", "41:43"],
     "madd-lazim-harfi-mukhaffaf": ["3:1", "29:1"],
+    "ra-tafkhim": ["77:32"],
     "ra-tarqiq": ["34:12", "54:16", "54:18", "54:21", "54:30", "54:37", "54:39", "89:4"],
     "ibdal-hamzah": ["41:43", "70:1"],
     "hamzatayn-kalima": ["10:51", "10:91", "41:43"],
