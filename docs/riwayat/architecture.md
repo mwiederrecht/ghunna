@@ -1,63 +1,95 @@
-# Shared recitation core contract
+# Shared recitation core
 
-This describes the intended interface while the core is being built; an
-interface or rule is not supported merely because it is listed here.
+The shared reader is **experimental and incomplete**. It is not registered for
+Qālūn, and Ḥafṣ continues to use its existing engine. In particular, a reading
+can contain `unresolved` events; cross-verse sounds, some fresh-start vowels,
+merger realizations and many rule families are not yet established.
 
-Available foundations are `common/boundaries.ts`, `common/modes.ts`,
-`common/reading-input.ts`, `common/phonology.ts`, and `common/farsh.ts`.
-The source-position stream is not yet a resolved phonological reading, and
-the phonological types and pass composition do not yet implement most rule
-families below. `common/istila.ts` annotates resolved elevated consonants; no
-Qālūn annotation pass is registered yet.
+## Data flow
 
-## Input and reading
+`tokenize` retains original half-open codepoint ranges. `readingInput` makes a
+hint-free stream of positions and boundaries. `boundariesFor` adds stops and
+utterance starts; a stop makes the following word a start. `resolveReading`
+turns that stream into `Reading` events (`phonology.ts`): consonants, short and
+long vowels, hamzah, tanwīn, waṣl, omitted positions and explicit uncertainty.
+Each sound carries its word index, letter index and source range. Lexical
+exceptions are supplied through `ReadingExceptions`; printed outcome signs
+are not rule inputs. Opening-letter names are expanded separately.
 
-The input is a `TokenizedVerse` and a recitation parameter set. Every source
-range is a half-open **codepoint** range into the original verse, including
-when a letter is represented by a carrier and combining marks. A reading is an
-ordered stream of sounds and word/verse boundaries. Each sound records its
-origin (word and letter indices and source range); consonants, short and long
-vowels, hamzah and its treatment, gemination, tanwīn, waṣl and the article
-must remain distinguishable. The stream must represent uncertainty explicitly
-where spelling and supplied lexical information do not determine a reading.
-Printed outcome hints are evidence for tests, never rule inputs.
+`runModes` constructs concrete continuation and stop readings. For `both`, it
+merges those results and preserves different details as mode-specific contexts.
+Current rule modules cover ordinary nūn/tanwīn and mīm, ghunnah, common
+mergers, qalqalah, istiʿlāʾ, article and divine-name lām, waṣl, silence,
+basic rāʾ, opening letters and some madd and stop causes.
+They do not yet cover all exceptions or interactions. Madd annotations supply
+counts; the original Ḥafṣ engine generally omits them, so comparisons must
+show that difference explicitly rather than assume equal metadata.
 
-A reading is constructed for continuation or a stop, with an optional stop
-after any word and a fresh start at the first word. A stop also makes the next
-word an utterance start. Cross-verse context is explicit; missing context must
-not be inferred. `both` merges independent continuation and stop results,
-preserving differing explanations and choices, rather than running a third
-interpretation.
+The current Tanzil audit covers 6,236 verses and a stop after every word, with
+no explicitly unresolved positions and no change after outcome hints are
+removed. The continue/stop comparison classifies all observed span differences;
+its source-backed categories include dropped hāʾ ṣilah at a stop, two ṣād/sīn
+sites, divine-name lām after a linking kasrah, and alternative hāʾ stop
+approaches. These checks do not establish complete phonetic accuracy or prove
+that the unimplemented recitation-specific passes are present.
 
-`boundariesFor` constructs a concrete boundary set and rejects invalid word
-indices. `runModes` invokes the supplied pass once per concrete mode;
-`mergeReadings` keeps separate context details even when rule and range match.
-`readingInput` strips the tokenizer's hint fields before subsequent passes.
-`Sound` includes an `unresolved` variant so unknown readings are not silently
-promoted to certain pronunciations.
+`withHaKinayah` and `withMimJam` are optional reading transforms followed by
+their respective annotation passes. They require a recitation-supplied lexical
+classifier; neither guesses pronoun membership from a written linking sign.
+The transforms must run before nasal, madd and stop-performance passes. They
+preserve alternative names when supplied, but cross-verse context and complete
+lexical tables are not yet implemented.
 
-## Passes and data
+`withCrossHamzas`, `withInWordHamzas` and `withInclinations` accept cited
+tables. The Qālūn folder currently supplies partial policies for general
+hamzah patterns, al-tawrāh, hār and anā; exceptional words and the full farsh
+remain open. `qalunReading` deliberately marks words unresolved if its
+independent alignment cannot establish an ordinary reading. It is not yet a
+production Qālūn profile.
 
-Passes consume the reading and immutable recitation data and return ordinary
-`Annotation`s, retaining source ranges, citations and selected alternatives.
-Context-changing treatments precede rules that depend on their sounds;
-competing madd causes are resolved by strength before durations are assigned.
-The intended families are nūn/tanwīn, mīm and ghunnah; qalqalah, istiʿlāʾ,
-article and divine-name lām, rāʾ and small mergers; madd and stop treatments;
-waṣl, hāʾ al-kināyah, mīm al-jamʿ, hamzah, yāʾ, inclination and surah joins.
-Parameters and cited tables describe lengths, eligible patterns and
-recitation-specific alternatives. A farsh entry identifies its location,
-poem line, named alternatives (preferred first), and the parameter selecting
-each; it must not silently choose an undocumented reading.
+`farsh.ts` indexes entries either by `(surah, ayah, word)` in the selected
+recitation's own count or by a hint-free vocalized word key. Entries carry
+poem lines, named readings and a parameter choice; the first reading is the
+default. Recitation-specific orthographic variants require separate keys.
+`tools/riwayat/reading-audit.ts` checks source coverage and reports unresolved
+events; `tools/riwayat/compare-shared.ts` compares rule/range/count multisets
+with `annotateVerse` in continuation and stop modes. Neither report proves
+phonetic accuracy on its own.
 
 ## Adding a recitation
 
-Supply a parameter set, cited treatment and farsh tables, and a thin registered
-pass using the shared reading and passes. The caller supplies the corresponding
-corpus; alignment is evidence and lexical context, not an alternative source of
-printed outcome signs. Add focused positive, near-miss, stop and start tests,
-then run corpus invariants and compare against printed signs as external
-evidence. Compare a Ḥafṣ configuration rule by rule against the existing Ḥafṣ
-engine over its corpus, explaining every discrepancy; Ḥafṣ retains its own
-engine. Unimplemented rules and unresolved source disagreements must be
-reported explicitly rather than presented as verified readings.
+The following is a wiring sketch, not a complete recitation implementation.
+The caller must supply and validate the correct text, resolver tables, all
+needed passes, farsh and cross-verse context before registering the result.
+
+```ts
+import type { TokenizedVerse } from "../../tokenizer.js";
+import type { AnnotateOptions } from "../../engine.js";
+import { resolveReading } from "./resolve-reading.js";
+import { nasalAnalysis } from "./nasal.js";
+import { ghunnah } from "./ghunnah.js";
+import { istilaa } from "./istila.js";
+import { indexFarsh, type FarshEntry } from "./farsh.js";
+import type { ReadingExceptions } from "./reading-exceptions.js";
+import { annotateWithProfile } from "./core.js";
+
+// Replace these with sourced data for the selected recitation.
+declare const exceptions: ReadingExceptions;
+declare const entries: readonly FarshEntry[];
+const findFarsh = indexFarsh(entries);
+
+export function prototype(verse: TokenizedVerse, opts: AnnotateOptions) {
+  return annotateWithProfile(verse, opts, {
+    inputProfile: "tanzil", // Select the input profile actually supplied.
+    read: (text, input) => resolveReading(text, input, exceptions),
+    passes: [istilaa, (reading) => {
+      const nasal = nasalAnalysis(reading);
+      return [...nasal.annotations, ...ghunnah(reading, nasal.mergedTargets)];
+    }], // Add the other validated passes and findFarsh at each word.
+  });
+}
+```
+
+Add focused positive, near-miss, stop and start tests, then run corpus
+invariants and a rule-by-rule comparison. Treat printed signs as external
+evidence only. Report unsupported cases and source disagreements explicitly.

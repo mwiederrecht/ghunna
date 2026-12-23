@@ -1,0 +1,34 @@
+import type { Reading, ReadingItem } from "./phonology.js";
+import { FEH, MEEM, NOON, WAW } from "../../chars.js";
+
+/** Resolve the same vowel hiatus across a verse edge as inside a verse. */
+export function crossVerseJunction(reading: Reading): Reading {
+  const following = reading.following;
+  if (!following) return reading;
+  const first = following.items.find((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary" && item.kind !== "omitted");
+  if (first?.kind !== "wasl" || first.state !== "omitted") return reading;
+  const items: ReadingItem[] = [...reading.items];
+  for (let i = items.length - 1; i >= 0; i--) {
+    const item = items[i]!;
+    if (item.kind === "verse-boundary" || item.kind === "word-boundary" || item.kind === "omitted") continue;
+    if (item.kind === "tanwin") items[i] = { ...item, linkingVowel: "kasra" };
+    else if (item.kind === "vowel" && item.length === "long") items[i] = { kind: "omitted", origin: item.origin, reason: "madd-before-wasl" };
+    else if (item.kind === "consonant" && item.base === NOON && item.sakin && !item.opening) {
+      // The preposition min takes fatḥ before the article; other final
+      // sākin nūns take kasr to resolve the two sukūns. The preceding
+      // optional conjunction is immaterial to recognizing min.
+      const sameWord = items.slice(0, i).filter((x): x is Extract<ReadingItem, { kind: "consonant" }> =>
+        x.kind === "consonant" && x.origin.word === item.origin.word);
+      const previous = sameWord.at(-1);
+      const before = items[i - 1];
+      const article = following.items.some((x) => "origin" in x && x.origin.word === 0 &&
+        (x.kind === "consonant" && x.article || x.kind === "omitted" && x.reason === "sun-article-lam"));
+      const min = previous?.base === MEEM && (sameWord.length === 1 || sameWord.length === 2 && [WAW, FEH].includes(sameWord[0]!.base));
+      const vowel = min && before?.kind === "vowel" && before.vowel === "kasra" && article ? "fatha" : "kasra";
+      items[i] = { ...item, sakin: false, originalSakin: true };
+      items.splice(i + 1, 0, { kind: "vowel", origin: item.origin, vowel, length: "short", cause: "wasl-surface" });
+    }
+    break;
+  }
+  return { ...reading, items };
+}

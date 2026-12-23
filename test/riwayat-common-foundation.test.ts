@@ -4,7 +4,11 @@ import { tokenize } from "../src/tokenizer.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { mergeReadings, runModes } from "../src/riwayat/common/modes.js";
-import { selectFarshReading, type FarshEntry } from "../src/riwayat/common/farsh.js";
+import { indexFarsh, farshWordKey, selectFarshReading, type FarshEntry } from "../src/riwayat/common/farsh.js";
+import { annotateWithProfile } from "../src/riwayat/common/core.js";
+import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
+import { istilaa } from "../src/riwayat/common/istila.js";
+import { HAFS_SHATIBIYYAH } from "../src/riwayah.js";
 
 const verse = tokenize("بِسْمِ رَبِّكَ الَّذِي");
 const annotation = (range: [number, number], derivation: string): Annotation => ({
@@ -63,5 +67,24 @@ describe("shared recitation foundations", () => {
     expect(selectFarshReading(entry).name).toBe("first");
     expect(selectFarshReading(entry, "second").name).toBe("second");
     expect(() => selectFarshReading(entry, "other")).toThrow(RangeError);
+  });
+  it("matches farsh at recitation-specific positions or by word throughout the corpus", () => {
+    const word = tokenize("كِتَابٍ").words[0]!;
+    const key = farshWordKey(word);
+    const common = { poemLines: [500] as const, parameter: "choice", readings: [{ name: "a", option: "a" }] as const };
+    const bySite: FarshEntry = { ...common, surah: 2, ayah: 1, word: 0 };
+    const everywhere: FarshEntry = { ...common, everywhere: key };
+    const find = indexFarsh([bySite, everywhere]);
+    expect(find({ surah: 2, ayah: 1, word: 0, key })).toEqual([bySite, everywhere]);
+    expect(find({ surah: 2, ayah: 1, word: 1, key })).toEqual([everywhere]);
+    expect(find({ surah: 2, ayah: 1, word: 0, key: farshWordKey(tokenize("كَتَبَ").words[0]!) })).toEqual([bySite]);
+    const hinted = tokenize("كِتَابٍٓ").words[0]!;
+    expect(farshWordKey(hinted)).toBe(key);
+  });
+  it("accepts an explicitly configured recitation without changing the registry", () => {
+    const profile = { inputProfile: "tanzil" as const, read: (text: string, input: Parameters<typeof resolveReading>[1]) => resolveReading(text, input), passes: [istilaa] };
+    const params = { ...HAFS_SHATIBIYYAH, id: "example" };
+    expect(annotateWithProfile(tokenize("صَ"), { riwayah: params, mode: "both" }, profile)).toContainEqual(expect.objectContaining({ rule: "tafkhim-istila" }));
+    expect(() => annotateWithProfile(tokenize("صَ"), { riwayah: { ...params, inputProfile: "kfgqpc" } }, profile)).toThrow(RangeError);
   });
 });

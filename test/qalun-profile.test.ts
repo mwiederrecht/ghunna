@@ -2,6 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { annotate, DerivationError } from "../src/engine.js";
 import { QALUN } from "../src/riwayah.js";
+import { QALUN as fullExport } from "../src/index.js";
+import { QALUN as coreExport } from "../src/core.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { tokenize } from "../src/tokenizer.js";
 
@@ -9,6 +11,8 @@ const path = "vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json";
 
 describe("Qālūn descriptor and input profile", () => {
   it("exposes the chosen parameters without claiming an annotation pass exists", () => {
+    expect(fullExport).toBe(QALUN);
+    expect(coreExport).toBe(QALUN);
     expect(QALUN).toMatchObject({ inputProfile: "kfgqpc", maddMunfasil: 2, maddMuttasil: 4,
       maddLazim: 6, mimJam: "sukun", surahBoundary: "basmalah" });
     expect(() => annotate("بِسْمِ", { riwayah: QALUN })).toThrow(DerivationError);

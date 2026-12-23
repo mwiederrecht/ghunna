@@ -1,0 +1,46 @@
+import type { Annotation } from "../../annotation.js";
+import { AIN, ALEF, HAH, HEH, IKHFA_LETTERS, KAF, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TAH, WAW, YANMU, YEH } from "../../chars.js";
+import type { RiwayahParams } from "../../riwayah.js";
+import type { Reading, SoundOrigin } from "./phonology.js";
+import { emitRule, localEnd, nextConsonant } from "./reading-rules.js";
+
+const TWO = new Set([REH, HEH, YEH, TAH, HAH]);
+const SIX = new Set([LAM, MEEM, SAD, KAF, SEEN, QAF, NOON]);
+const FINAL = new Map([[LAM, MEEM], [MEEM, MEEM], [SAD, 0x062f], [KAF, 0x0641], [SEEN, NOON], [QAF, 0x0641], [NOON, NOON], [AIN, NOON]]);
+
+export function openingRules(reading: Reading, params: RiwayahParams): Annotation[] {
+  const out: Annotation[] = [], chars = [...reading.text];
+  const names: { origin: SoundOrigin; base: number; lastIndex: number }[] = [];
+  reading.items.forEach((item, i) => {
+    if (item.kind !== "consonant" || !item.opening) return;
+    const last = names.at(-1);
+    if (last && last.origin.word === item.origin.word && last.origin.letter === item.origin.letter) last.lastIndex = i;
+    else names.push({ origin: item.origin, base: chars[item.origin.range[0]]!.codePointAt(0)!, lastIndex: i });
+  });
+  names.forEach((name, i) => {
+    if (name.base === ALEF) return;
+    const nextName = names[i + 1]?.origin.word === name.origin.word ? names[i + 1] : undefined;
+    const final = FINAL.get(name.base);
+    const merged = !!nextName && (final === MEEM && nextName.base === MEEM || final === NOON && YANMU.has(nextName.base));
+    if (TWO.has(name.base) || SIX.has(name.base) || name.base === AIN) {
+      const rule = TWO.has(name.base) ? "madd-tabii" : merged ? "madd-lazim-harfi-muthaqqal" : "madd-lazim-harfi-mukhaffaf";
+      const annotation = emitRule(reading, rule, name.origin, name.origin.range[1]);
+      annotation.counts = TWO.has(name.base) ? 2 : name.base === AIN ? (params.fawatihAyn ?? 6) : params.maddLazim;
+      if (name.base === AIN) annotation.wajh = { selected: String(annotation.counts), options: ["6", "4"] };
+      out.push(annotation);
+    }
+    if (final !== NOON) return;
+    if (nextName && YANMU.has(nextName.base)) {
+      out.push(emitRule(reading, "idgham-bighunnah", name.origin, nextName.origin.range[1], nextName.base));
+    } else if (nextName && IKHFA_LETTERS.has(nextName.base)) {
+      out.push(emitRule(reading, "ikhfa-haqiqi", name.origin, nextName.origin.range[1], nextName.base));
+    } else if (!nextName) {
+      const next = nextConsonant(reading, name.lastIndex);
+      if (next?.sound.kind === "consonant" && next.sound.base === WAW && !next.crossedSakt)
+        out.push(emitRule(reading, "izhar-mutlaq", name.origin, name.origin.range[1], WAW));
+      else if (next?.sound.kind === "consonant" && IKHFA_LETTERS.has(next.sound.base) && !next.crossedSakt)
+        out.push(emitRule(reading, "ikhfa-haqiqi", name.origin, localEnd(name.origin, next), next.sound.base));
+    }
+  });
+  return out;
+}

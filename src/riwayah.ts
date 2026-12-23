@@ -29,6 +29,8 @@ export interface RiwayahParams {
   saktSites: readonly SaktSite[];
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
+  /** Qālūn's anā before a following hamzah with kasrah. */
+  anaKasra?: "madd" | "qasr";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
@@ -39,6 +41,8 @@ export interface RiwayahParams {
   maddBadal?: 2 | 4 | 6;
   /** Dhawāt al-yāʾ reading, subject to al-Azraq's taḥrīrāt. */
   dhawatAlYa?: "fath" | "taqlil";
+  /** Optional fatḥ or taqlīl in al-tawrāh. */
+  tawrah?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
@@ -47,6 +51,8 @@ export interface RiwayahParams {
   doubleHamzaFath?: "ibdal" | "tashil";
   /** Matching vowels in two words: omit to follow the written form. */
   doubleHamzaWords?: "ibdal" | "tashil";
+  /** Length before a changed cross-word hamzah, where both are transmitted. */
+  maddBeforeChangedHamza?: 2 | 4;
   /** Special third reading in hāʾulāʾi in at 2:30 (Madani count). */
   haulaiIn?: "ibdal" | "tashil" | "ibdal-ya";
   /** Special readings of al-bighāʾi in aradna (24:33). */
@@ -144,5 +150,5 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMuttasil: 4, maddLazim: 6,
-  saktSites: [], inputProfile: "kfgqpc", mimJam: "sukun", surahBoundary: "basmalah",
+  saktSites: [], inputProfile: "kfgqpc", mimJam: "sukun", anaKasra: "madd", maddBeforeChangedHamza: 2, tawrah: "fath", surahBoundary: "basmalah",
 };

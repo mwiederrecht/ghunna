@@ -1,0 +1,63 @@
+import type { Annotation, HafsRuleId } from "../../annotation.js";
+import { ISTILA_LETTERS, REH, YEH } from "../../chars.js";
+import type { Reading, ReadingItem } from "./phonology.js";
+import { emitRule, nextConsonant } from "./reading-rules.js";
+
+function sameOrigin(a: { word: number; letter: number }, b: { word: number; letter: number }): boolean {
+  return a.word === b.word && a.letter === b.letter;
+}
+function vowelAfter(reading: Reading, index: number): "fatha" | "damma" | "kasra" | undefined {
+  const item = reading.items[index];
+  if (!item || !("origin" in item)) return undefined;
+  for (let i = index + 1; i < reading.items.length; i++) {
+    const x = reading.items[i]!;
+    if (!("origin" in x) || !sameOrigin(item.origin, x.origin)) break;
+    if (x.kind === "vowel" && x.length === "short") return x.quality === "imala" ? "kasra" : x.vowel;
+    if (x.kind === "tanwin") return x.vowel === "fath" ? "fatha" : x.vowel === "damm" ? "damma" : "kasra";
+  }
+  return undefined;
+}
+function previousSound(reading: Reading, from: number, word: number): { item: ReadingItem; index: number } | undefined {
+  for (let i = from - 1; i >= 0; i--) {
+    const item = reading.items[i]!;
+    if (item.kind === "word-boundary" || item.kind === "verse-boundary") return undefined;
+    if ("origin" in item && item.origin.word !== word) return undefined;
+    if (item.kind !== "omitted") return { item, index: i };
+  }
+  return undefined;
+}
+
+/** Basic rāʾ weight; recitation-specific options can replace this pass. */
+export function raRules(reading: Reading): Annotation[] {
+  const out: Annotation[] = [];
+  reading.items.forEach((item, index) => {
+    if (item.kind !== "consonant" || item.base !== REH) return;
+    if (item.geminated) out.push(emitRule(reading, "ra-takrir", item.origin, item.origin.range[1]));
+    const ownVowel = vowelAfter(reading, index);
+    let rule: HafsRuleId = ownVowel === "kasra" ? "ra-tarqiq" : "ra-tafkhim";
+    let flagged = false;
+    if (!ownVowel) {
+      const previous = previousSound(reading, index, item.origin.word);
+      if (previous?.item.kind === "vowel" && (previous.item.vowel === "kasra" || previous.item.quality === "imala")) {
+        rule = "ra-tarqiq";
+        if (!item.stopTail) {
+          const next = nextConsonant(reading, index);
+          if (next && !next.external && next.sound.origin.word === item.origin.word && next.sound.kind === "consonant" && ISTILA_LETTERS.has(next.sound.base)) {
+            if (vowelAfter(reading, next.index) === "kasra") flagged = true;
+            else rule = "ra-tafkhim";
+          }
+        }
+      } else if (item.stopTail && previous?.item.kind === "consonant" && previous.item.sakin) {
+        const before = previousSound(reading, previous.index, item.origin.word);
+        if (previous.item.base === YEH || (before?.item.kind === "vowel" && before.item.vowel === "kasra")) {
+          rule = ISTILA_LETTERS.has(previous.item.base) ? "ra-tafkhim" : "ra-tarqiq";
+          flagged = ISTILA_LETTERS.has(previous.item.base);
+        }
+      } else if (!previous) flagged = true;
+    }
+    const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
+    if (flagged) annotation.confidence = "flagged";
+    out.push(annotation);
+  });
+  return out;
+}

@@ -14,6 +14,8 @@ export interface ReadingPosition {
   readonly shadda: boolean;
   readonly sukun: boolean;
   readonly silent: "always" | "wasl" | null;
+  /** Lexical identity supplied independently of printed outcome marks. */
+  readonly lexeme?: "ana";
 }
 
 export type ReadingInputItem =

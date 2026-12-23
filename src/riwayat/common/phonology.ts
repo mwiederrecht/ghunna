@@ -7,15 +7,18 @@ export interface SoundOrigin {
   readonly word: number;
   readonly letter: number;
   readonly range: readonly [number, number];
+  /** Offsets in the following verse, rather than this reading's text. */
+  readonly source?: "following";
 }
 
 /** A sound after the recitation-specific reading has resolved its spelling. */
 export type Sound =
-  | { readonly kind: "consonant"; readonly origin: SoundOrigin; readonly base: number; readonly geminated: boolean; readonly article: boolean }
-  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long" }
-  | { readonly kind: "hamzah"; readonly origin: SoundOrigin; readonly state: "realized" | "softened" | "replaced" | "omitted"; readonly vowel: Vowel | null }
-  | { readonly kind: "tanwin"; readonly origin: SoundOrigin; readonly vowel: Tanwin }
+  | { readonly kind: "consonant"; readonly origin: SoundOrigin; readonly base: number; readonly geminated: boolean; readonly article: boolean; readonly sakin?: boolean; readonly originalSakin?: boolean; readonly lin?: boolean; readonly opening?: boolean; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly lexeme?: "taamanna"; readonly performance?: "ishmam" | "ikhtilas"; readonly haKinayah?: "sila" | "qasr"; readonly haKinayahStop?: "allow" | "restricted"; readonly haKinayahStopDispute?: boolean; readonly haKinayahStopApproach?: "restricted" | "allow-all"; readonly haKinayahOptions?: readonly ("sila" | "qasr")[]; readonly haKinayahLines?: readonly number[]; readonly mimJam?: "sukun" | "sila" | "junction" | "stop"; readonly sourceBase?: number; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
+  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly quality?: "imala" | "taqlil"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
+  | { readonly kind: "hamzah"; readonly origin: SoundOrigin; readonly state: "realized" | "softened" | "replaced" | "omitted"; readonly vowel: Vowel | null; readonly base?: number; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
+  | { readonly kind: "tanwin"; readonly origin: SoundOrigin; readonly vowel: Tanwin; readonly linkingVowel?: Vowel }
   | { readonly kind: "wasl"; readonly origin: SoundOrigin; readonly state: "realized" | "omitted"; readonly vowel: Vowel | null }
+  | { readonly kind: "omitted"; readonly origin: SoundOrigin; readonly reason: string; readonly base?: number; readonly lexeme?: "ana" }
   | { readonly kind: "unresolved"; readonly origin: SoundOrigin; readonly reason: string };
 
 /** Boundaries remain in the stream even when neighboring sounds are omitted. */
@@ -26,6 +29,66 @@ export type ReadingItem = Sound
 export interface Reading {
   readonly text: string;
   readonly items: readonly ReadingItem[];
+  /** Optional continuation, kept separate so annotation ranges stay local. */
+  readonly following?: Reading;
+  /** The selected recitation's own verse numbering, when supplied. */
+  readonly verseRef?: { readonly surah: number; readonly ayah: number };
+  readonly nextSurah?: number;
+  readonly saktAfterWord?: ReadonlySet<number>;
+  readonly mergers?: readonly Merger[];
+  readonly crossHamzas?: readonly CrossHamzaPair[];
+  readonly inWordHamzas?: readonly InWordHamzaPair[];
+  readonly inclinations?: readonly Inclination[];
+  readonly anaReadings?: readonly AnaReading[];
+}
+
+export interface AnaReading {
+  readonly origin: SoundOrigin;
+  readonly followingHamza: SoundOrigin;
+  readonly selected: "madd" | "qasr";
+  readonly options: readonly ("madd" | "qasr")[];
+  readonly counts: number;
+}
+
+export interface Inclination {
+  readonly origin: SoundOrigin;
+  readonly rule: "imala-kubra" | "taqlil" | "dhawat-al-ya";
+  readonly selected: "fath" | "taqlil" | "imala";
+  readonly options: readonly ("fath" | "taqlil" | "imala")[];
+  readonly poemLines: readonly number[];
+}
+
+export interface InWordHamzaPair {
+  readonly first: SoundOrigin;
+  readonly second: SoundOrigin;
+  readonly selected: string;
+  readonly options: readonly string[];
+  readonly poemLines: readonly number[];
+  readonly action: string;
+  readonly insertedAlif: boolean;
+}
+
+export interface CrossHamzaPair {
+  readonly first: SoundOrigin;
+  readonly second: SoundOrigin;
+  readonly selected: string;
+  readonly options: readonly string[];
+  readonly poemLines: readonly number[];
+  readonly description: string;
+  readonly precedingMadd?: {
+    readonly origin: SoundOrigin;
+    readonly end: number;
+    readonly nextBase: number;
+    readonly rule: "madd-munfasil" | "madd-muttasil";
+    readonly selected: number;
+    readonly options: readonly number[];
+  };
+}
+
+export interface Merger {
+  readonly first: SoundOrigin;
+  readonly second: SoundOrigin;
+  readonly rule: "idgham-bighunnah" | "idgham-bila-ghunnah" | "idgham-shafawi" | "idgham-mithlayn" | "idgham-mutajanisayn" | "idgham-mutaqaribayn" | "lam-shamsiyyah";
 }
 
 /** Transformations run before annotation passes that depend on their output. */

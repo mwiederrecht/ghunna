@@ -1,0 +1,30 @@
+import type { Annotation, HafsRuleId } from "../../annotation.js";
+import { BEH, DAL, KAF, LAM, MEEM, NOON, QAF, REH, TAH, TEH, THAL, THEH, ZAH } from "../../chars.js";
+import type { Merger, Reading } from "./phonology.js";
+import { consonantBase, emitRule, localEnd, nextConsonant } from "./reading-rules.js";
+
+/** The first consonant is sākin. Other riwāyāt supply their own pair table. */
+export interface MergerPair { readonly first: number; readonly second: number; readonly rule: "idgham-mutajanisayn" | "idgham-mutaqaribayn" }
+export const HAFS_MERGER_PAIRS: readonly MergerPair[] = [
+  ...[[TEH, TAH], [TAH, TEH], [TEH, DAL], [DAL, TEH], [THAL, ZAH], [THEH, THAL], [BEH, MEEM]].map(([first, second]) => ({ first: first!, second: second!, rule: "idgham-mutajanisayn" as const })),
+  ...[[LAM, REH], [QAF, KAF]].map(([first, second]) => ({ first: first!, second: second!, rule: "idgham-mutaqaribayn" as const })),
+];
+
+export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { annotations: Annotation[]; consumed: ReadonlySet<string>; mergers: readonly Merger[] } {
+  const annotations: Annotation[] = [], consumed = new Set<string>();
+  const mergers: Merger[] = [];
+  reading.items.forEach((item, index) => {
+    if (item.kind !== "consonant" || item.opening || !item.sakin || item.geminated || item.article || item.base === NOON || item.base === MEEM) return;
+    const next = nextConsonant(reading, index);
+    if (!next || next.crossedSakt || next.crossedWasl) return;
+    if (item.lin && (next.external || next.sound.origin.word !== item.origin.word)) return;
+    const base = consonantBase(next.sound);
+    const rule: HafsRuleId | undefined = item.base === base ? "idgham-mithlayn" : pairs.find((pair) => pair.first === item.base && pair.second === base)?.rule;
+    if (!rule) return;
+    annotations.push(emitRule(reading, rule, item.origin, localEnd(item.origin, next), base));
+    consumed.add(`${item.origin.word}:${item.origin.letter}`);
+    if (rule === "idgham-mithlayn" || rule === "idgham-mutajanisayn" || rule === "idgham-mutaqaribayn")
+      mergers.push({ first: item.origin, second: next.sound.origin, rule });
+  });
+  return { annotations, consumed, mergers };
+}
