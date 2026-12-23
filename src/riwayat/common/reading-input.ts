@@ -14,6 +14,9 @@ export interface ReadingPosition {
   readonly shadda: boolean;
   readonly sukun: boolean;
   readonly silent: "always" | "wasl" | null;
+  /** A lexical classifier has identified a temporary junction vowel. */
+  readonly underlyingSakin?: boolean;
+  readonly linkingUnresolved?: boolean;
   /** Lexical identity supplied independently of printed outcome marks. */
   readonly lexeme?: "ana";
   /** A recitation-specific reader independently identifies the separator. */
@@ -35,7 +38,9 @@ export function readingInput(verse: TokenizedVerse, boundaries: Boundaries): Rea
     word.letters.forEach((letter, index) => out.push({ kind: "position", position: {
       word: word.index, letter: index, range: [letter.start, letter.end], base: letter.base,
       vowel: letter.vowel, tanwin: letter.tanwin, shadda: letter.shadda,
-      sukun: letter.sukun, silent: letter.silent,
+      // Printed zeros are outcome evidence. Only a recitation's lexical
+      // reader or carrier policy may populate this phonological field.
+      sukun: letter.sukun, silent: null,
     } }));
     out.push({ kind: "word-end", word: word.index, stop: boundaries.isStopAfter(word.index) });
   }

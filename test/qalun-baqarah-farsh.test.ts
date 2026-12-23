@@ -12,7 +12,7 @@ const corpus = loadRiwayahCorpus(rows);
 describe("Qālūn's first Baqarah farsh words", () => {
   it("resolves both named readings in connection, at a stop and at a fresh start", () => {
     for (const [ayah, word, line, name, initialVowel] of [[8, 5, 445, "yukhādiʿūn", "damma"], [9, 11, 446, "yukadhdhibūn", "damma"],
-      [80, 6, 463, "khaṭīʾātuhu", "fatha"], [97, 7, 473, "wa-mīkāʾila", "fatha"],
+      [80, 6, 463, "khaṭīʾātuhu", "fatha"], [84, 48, 462, "yaʿmalūn", "fatha"], [97, 7, 473, "wa-mīkāʾila", "fatha"],
       [118, 6, 479, "lā tasʾal", "fatha"], [124, 6, 484, "wa-ttakhadhū", "fatha"]] as const) {
       const text = corpus.get(2, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
@@ -39,6 +39,35 @@ describe("Qālūn's first Baqarah farsh words", () => {
             geminated: false, origin: expect.objectContaining({ word }), ...(boundary.stopAt === word ? { sakin: true } : {}) }));
         }
       }
+    }
+  });
+  it("resolves the three-word fidyatu phrase and al-salmi", () => {
+    for (const [ayah, word, name, lines] of [[183, 16, "fidyatu", [500, 501]], [183, 17, "ṭaʿāmi", [500, 501]],
+      [183, 18, "masākīna", [500, 501]], [206, 5, "al-salmi", [506]]] as const) {
+      const text = corpus.get(2, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
+        const read = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: 2, ayah } });
+        expect(read.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
+        expect(read.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word }),
+          selected: { name, option: "fixed" }, poemLines: [...lines] }));
+      }
+      const near = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { verseRef: { surah: 3, ayah } });
+      expect(near.farshReadings?.some((entry) => entry.origin.word === word) ?? false).toBe(false);
+    }
+  });
+  it("resolves wa-awṣā, yaqūlu and both qadruhu words", () => {
+    for (const [ayah, word, name, lines] of [[131, 0, "wa-awṣā", [485, 486]], [139, 1, "yaqūlūna", [487]], [212, 17, "yaqūlu", [506]],
+      [234, 16, "qadruhu", [513]], [234, 19, "qadruhu", [513]], [238, 5, "waṣiyyatun", [514, 515]],
+      [243, 7, "fa-yuḍāʿifuhu", [516, 517]], [244, 23, "ʿasītum", [516, 517]]] as const) {
+      const text = corpus.get(2, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      for (const boundary of [{}, { stopAt: word }, word ? { stopAt: word - 1 } : { startFresh: true }]) {
+        const read = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: 2, ayah } });
+        expect(read.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
+        expect(read.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word }),
+          selected: { name, option: "fixed" }, poemLines: [...lines] }));
+      }
+      const near = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { verseRef: { surah: 3, ayah } });
+      expect(near.farshReadings?.some((entry) => entry.origin.word === word) ?? false).toBe(false);
     }
   });
 });

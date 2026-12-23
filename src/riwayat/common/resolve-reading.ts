@@ -5,6 +5,7 @@ import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "./reading-input.js";
 import { isOpeningLetters, openingReading } from "./opening-reading.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "./reading-exceptions.js";
+import { isLinkingSakinParticle } from "./linking-sakin.js";
 
 interface SourceWord { positions: ReadingPosition[]; start: boolean; stop: boolean }
 
@@ -39,8 +40,8 @@ function waslStartVowel(positions: readonly ReadingPosition[], exceptions: Readi
   return a === LAM ? "fatha" : "kasra";
 }
 
-/** Resolve the ordinary Tanzil spelling. Cases requiring lexical information
- * remain explicit unresolved events; this is not yet a complete Ḥafṣ reader. */
+/** Resolve a spelling using the supplied recitation's lexical policies.
+ * Unestablished lexical cases remain explicit unresolved events. */
 export function resolveReading(text: string, input: readonly ReadingInputItem[], exceptions: ReadingExceptions = HAFS_READING_EXCEPTIONS,
   params?: Pick<RiwayahParams, "waslSakinVowel">): Reading {
   const words: SourceWord[] = [];
@@ -52,11 +53,20 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
   const items: ReadingItem[] = [{ kind: "verse-boundary", edge: "start" }];
   const sourceWords = words.map((word) => word.positions);
   words.forEach((word, wi) => {
-    // A recitation's own lexical policy can identify silent carriers without
-    // an outcome sign. The existing adapter fallback remains for cases the
-    // policy does not yet classify, and is reported by the corpus audit.
-    const positions = word.positions.map((p, i) => p.silent || !exceptions.silentCarrier ? p :
+    // A recitation's own lexical policy identifies silent carriers without
+    // looking at an outcome sign; explicit flags come from lexical readers.
+    let positions = word.positions.map((p, i) => p.silent || !exceptions.silentCarrier ? p :
       { ...p, silent: exceptions.silentCarrier(word.positions, i, { words: sourceWords, wordIndex: wi }) ?? null });
+    const nextPositions = words[wi + 1]?.positions;
+    if (nextPositions?.[0]?.base === HAMZAT_WASL && isLinkingSakinParticle(positions)) {
+      const i = positions.length - 1, original = positions[i]!;
+      const starts = waslStartVowel(nextPositions, exceptions);
+      const prefix = positions[0] && [WAW, FEH].includes(positions[0]!.base) && positions[0]!.vowel === "fatha" ? 1 : 0;
+      const minArticle = positions[prefix]?.base === MEEM && positions[prefix]?.vowel === "kasra" && nextPositions[1]?.base === LAM;
+      const vowel = word.stop ? null : minArticle ? "fatha" : params?.waslSakinVowel === "follow-start" && starts === "damma" ? "damma" : "kasra";
+      const linkingUnresolved = !word.stop && !minArticle && params?.waslSakinVowel === "follow-start" && !starts;
+      positions = positions.map((p, at) => at === i ? { ...original, vowel, underlyingSakin: true, ...(linkingUnresolved ? { linkingUnresolved } : {}) } : p);
+    }
     let initialWaslVowel: Vowel | undefined;
     let last = positions.length - 1;
     while (last >= 0 && positions[last]!.silent === "always") last--;
@@ -70,6 +80,7 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
     }
     positions.forEach((p, i) => {
       const origin: SoundOrigin = { word: p.word, letter: p.letter, range: p.range };
+      if (p.linkingUnresolved) items.push({ kind: "unresolved", origin, reason: "wasl-junction-vowel" });
       const nextIsTanwinSeat = i === last - 1 && p.tanwin === "fath" &&
         !!positions[last] && [ALEF, ALEF_MAKSURA].includes(positions[last]!.base) && bare(positions[last]!);
       const stopped = word.stop && (i === last || nextIsTanwinSeat);
@@ -146,9 +157,9 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       else items.push({ kind: "consonant", origin, base: substitution ?? (stopped && p.base === TEH_MARBUTA ? HEH : p.base === ALEF_MAKSURA ? YEH : p.base),
         geminated: p.shadda && !(i === 0 && word.start), article: !!article,
         ...(exceptions.taamanna?.(positions, i) ? { lexeme: "taamanna" as const } : {}),
-        sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !p.vowel && !inclined && !p.tanwin && !p.shadda,
+        sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !!p.underlyingSakin || !p.vowel && !inclined && !p.tanwin && !p.shadda,
         lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda && before?.vowel === "fatha" && after?.base !== DAGGER_ALIF,
-        stopTail: stopped && !iwadConsonant, sourceBase: p.base, sourceVowel: p.vowel, sourceTanwin: p.tanwin });
+        stopTail: stopped && !iwadConsonant, sourceBase: p.base, sourceVowel: p.underlyingSakin ? null : p.vowel, sourceTanwin: p.tanwin });
       if (!stopped && p.vowel) items.push({ kind: "vowel", origin, vowel: p.vowel, length: "short" });
       if (!stopped && inclined) items.push({ kind: "vowel", origin, vowel: "fatha", length: "short", quality: "imala" });
       if (iwadConsonant) items.push({ kind: "vowel", origin, vowel: "fatha", length: "short" });

@@ -14,10 +14,15 @@ turns that stream into `Reading` events (`phonology.ts`): consonants, short and
 long vowels, hamzah, tanwīn, waṣl, omitted positions and explicit uncertainty.
 Each sound carries its word index, letter index and source range. Lexical
 exceptions are supplied through `ReadingExceptions`. Ordinary outcome hints
-are not rule inputs. The Tanzil adapter still forwards the two printed zero
-signs as `silent`; replacing those with independently sourced spelling and
-lexical policies is outstanding. The Qālūn reader clears those flags and
-uses its own partial carrier policies. Opening-letter names are expanded separately.
+and printed zero signs are not rule inputs. `readingInput` clears the zeros;
+the Ḥafṣ carrier policy derives their effects from lexical forms and, for
+the two *qawārīrā* words, their neighboring words. The Qālūn reader uses its
+own partial carrier policies. Opening-letter names are expanded separately.
+The small wāw/yāʾ characters following hāʾ and mīm still enter the base
+reader as long-vowel positions. The lexical hāʾ/mīm transforms override them
+where their classifiers apply, but those classifiers are incomplete; a full
+audit with those link characters removed is still required. Until then the
+core is not established as independent of every printed recitation sign.
 `mergedInto` and `mergedFrom` preserve the source partners of a merger; an
 origin tagged `following` uses offsets in the following text, never offsets
 in the current verse. Long vowels identify their carrier where it is known;
@@ -35,26 +40,34 @@ show that difference explicitly rather than assume equal metadata.
 
 The current Tanzil audit covers 6,236 verses and a stop after every word, with
 no explicitly unresolved positions and no change after ordinary outcome hints
-are removed. The audit separately measures the remaining dependence on Tanzil
-zero signs. The continue/stop comparison classifies all observed span differences;
+or printed zero signs are removed. The external zero-evidence audit classifies
+all 4,054 printed silence marks independently, and records seven additional
+unmarked *anā* alifs before waṣl. The continue/stop comparison classifies observed span differences;
 its source-backed categories include dropped hāʾ ṣilah at a stop, two ṣād/sīn
 sites, divine-name lām after a linking kasrah, and alternative hāʾ stop
 approaches. These checks do not establish complete phonetic accuracy or prove
 that the unimplemented recitation-specific passes are present.
 
 `withFeminineOpenTaStop` applies the recitation's `feminineOpenTaStop` choice
-to the currently sourced open-tāʾ feminine lexemes. Its table presently covers
-*raḥmat*, *niʿmat* and *baqiyyat*, not every such word. Qālūn and the default
+to the sourced open-tāʾ feminine families, including *raḥmat*, *niʿmat*,
+*imraʾat*, *sunnat* and *baqiyyat*. Qālūn and the default
 Ḥafṣ profile retain tāʾ; a profile that transmits hāʾ can select it before stop
 performance is resolved. That hāʾ realization is present in `Reading`; the
 public rule catalog does not yet have a distinct label for it.
+`hafsSalasilStop` records the two Ḥafṣ stops on *salāsilā* in preferred order;
+Qālūn instead has tanwīn in connection and ʿiwaḍ at a stop at that word and
+both *qawārīrā* sites. `linking-sakin.ts` identifies several intrinsic sākin
+particles whose written connecting vowel is dropped when stopping. The
+classifier is not yet a complete morphological inventory.
 
 `withHaKinayah` and `withMimJam` are optional reading transforms followed by
 their respective annotation passes. They require a recitation-supplied lexical
 classifier; neither guesses pronoun membership from a written linking sign.
 The transforms must run before nasal, madd and stop-performance passes. They
 preserve alternative names when supplied, but complete lexical tables are
-not yet implemented. `PRONOMINAL_MIM` recognizes the common plural suffixes
+not yet implemented. `isFunctionWordPronominalHa` independently identifies
+common prepositional and particle suffixes, leaving root-final hāʾ outside
+that table untouched. `PRONOMINAL_MIM` recognizes the common plural suffixes
 from their sounds and excludes dual endings and moving root-final mīm.
 The caller may provide `followingText` and `precedingText` for connected
 verses. They are resolved separately and attached as neighboring readings:
@@ -123,24 +136,33 @@ needed passes, farsh and cross-verse context before registering the result.
 ```ts
 import type { TokenizedVerse } from "../../tokenizer.js";
 import type { AnnotateOptions } from "../../engine.js";
+import { annotateWithProfile, sharedRulePasses } from "./core.js";
 import { resolveReading } from "./resolve-reading.js";
-import { sharedRulePasses } from "./core.js";
 import type { MergerPair } from "./mergers.js";
-import { indexFarsh, type FarshEntry } from "./farsh.js";
+import { farshWordKey, indexFarsh, type FarshEntry } from "./farsh.js";
+import type { Reading } from "./phonology.js";
 import type { ReadingExceptions } from "./reading-exceptions.js";
-import { annotateWithProfile } from "./core.js";
 
-// Replace these with sourced data for the selected recitation.
+// Supply source-checked policies, entries, and a lexical sound transform.
 declare const exceptions: ReadingExceptions;
 declare const entries: readonly FarshEntry[];
 declare const pairs: readonly MergerPair[];
+declare function applyFarsh(reading: Reading,
+  sites: readonly { word: number; entry: FarshEntry }[],
+  options: AnnotateOptions): Reading;
 const findFarsh = indexFarsh(entries);
 
 export function prototype(verse: TokenizedVerse, opts: AnnotateOptions) {
+  if (!opts.verseRef) throw new Error("This profile needs its own verse reference");
+  const { surah, ayah } = opts.verseRef;
+  const sites = verse.words.flatMap((word) =>
+    findFarsh({ surah, ayah, word: word.index, key: farshWordKey(word) })
+      .map((entry) => ({ word: word.index, entry })));
   return annotateWithProfile(verse, opts, {
-    inputProfile: "tanzil", // Select the input profile actually supplied.
-    read: (text, input) => resolveReading(text, input, exceptions),
-    passes: sharedRulePasses(pairs), // Add the validated recitation passes.
+    inputProfile: "tanzil", // Select the supplied text's encoding.
+    read: (text, input, options) =>
+      applyFarsh(resolveReading(text, input, exceptions), sites, options),
+    passes: sharedRulePasses(pairs), // Add validated recitation-specific passes.
   });
 }
 ```

@@ -1,0 +1,21 @@
+import { ALEF, ALEF_HAMZA_BELOW, BEH, HEH, MEEM, NOON, REH, TEH, WAW } from "../../chars.js";
+import type { Vowel } from "../../tokenizer.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+
+interface WordForm { readonly bases: readonly number[]; readonly vowels: readonly (Vowel | null)[]; readonly doubled?: readonly number[] }
+
+/** Fully vocalized lexical forms whose pronunciation is unchanged but for
+ * which the independent verse alignment can lack a one-to-one word match. */
+const WORDS: readonly WordForm[] = [
+  { bases: [HEH, ALEF, REH, WAW, TEH], vowels: ["fatha", null, "damma", null, "fatha"] }, // Hārūta
+  { bases: [WAW, MEEM, ALEF, REH, WAW, TEH], vowels: ["fatha", "fatha", null, "damma", null, "fatha"] }, // wa-Mārūta
+  { bases: [WAW, MEEM, ALEF], vowels: ["fatha", "fatha", null] }, // wa-mā
+  { bases: [BEH, HEH, ALEF], vowels: ["kasra", "fatha", null] }, // bi-hā
+  { bases: [ALEF_HAMZA_BELOW, NOON], vowels: ["kasra", "fatha"], doubled: [1] }, // inna
+];
+
+export function qalunIndependentWord(word: readonly ReadingPosition[]): ReadingPosition[] | undefined {
+  const entry = WORDS.find((form) => form.bases.length === word.length && form.bases.every((base, i) =>
+    word[i]?.base === base && word[i]?.vowel === form.vowels[i] && !word[i]?.tanwin && !!word[i]?.shadda === !!form.doubled?.includes(i)));
+  return entry ? word.map((position) => ({ ...position, silent: null })) : undefined;
+}

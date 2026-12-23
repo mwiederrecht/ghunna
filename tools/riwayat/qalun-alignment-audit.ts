@@ -16,6 +16,8 @@ for (const row of CORPUS_LINES.split("\n")) {
   source.set(row.slice(0, j), row.slice(j + 1));
 }
 const counts = new Map<string, number>(), examples = new Map<string, string[]>();
+const exampleLimit = process.argv.includes("--expanded") ? 100 : 3;
+const filter = process.argv.find((arg) => arg.startsWith("--filter="))?.slice("--filter=".length);
 const hex = (n: number | undefined) => n === undefined ? "-" : n.toString(16);
 for (const row of rows) {
   const text = corpus.get(row.sura_no, row.aya_no)!, target = tokenize(text, { profile: "kfgqpc" });
@@ -40,9 +42,12 @@ for (const row of rows) {
     } else if (b) detail += `|length:${a.letters.length}/${b.letters.length}`;
     counts.set(detail, (counts.get(detail) ?? 0) + 1);
     const refs = examples.get(detail) ?? [];
-    if (refs.length < 3) refs.push(`${row.sura_no}:${row.aya_no}:${index}`);
+    if (refs.length < exampleLimit) {
+      const chars = [...text], next = target.words[index + 1];
+      refs.push(`${row.sura_no}:${row.aya_no}:${index}${process.argv.includes("--words") ? ` ${chars.slice(a.start, a.end).join("")} ${next ? chars.slice(next.start, next.end).join("") : ""}` : ""}`);
+    }
     examples.set(detail, refs);
   }
 }
-console.log(JSON.stringify([...counts].sort((a, b) => b[1] - a[1]).slice(0, 25)
+console.log(JSON.stringify([...counts].filter(([pattern]) => !filter || pattern.includes(filter)).sort((a, b) => b[1] - a[1]).slice(0, 25)
   .map(([pattern, count]) => ({ pattern, count, examples: examples.get(pattern) })), null, 2));

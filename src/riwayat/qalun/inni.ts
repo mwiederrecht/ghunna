@@ -1,4 +1,4 @@
-import { AIN, ALEF_HAMZA_BELOW, FEH, HAMZAT_WASL, HAMZA_FAMILY, LAM, MEEM, NOON, WAW, YEH, ALEF_MAKSURA } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, REH, SAD, TEH, WAW, YEH, ALEF_MAKSURA } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 
@@ -21,12 +21,35 @@ export function qalunInniYah(word: readonly ReadingPosition[], source: Word, nex
   const li = stem.length === 1 && stem[0]?.base === LAM && stem[0]?.vowel === "kasra";
   const laalli = stem.length === 3 && stem[0]?.base === LAM && stem[0]?.vowel === "fatha" &&
     stem[1]?.base === AIN && stem[1]?.vowel === "fatha" && stem[2]?.base === LAM && stem[2]?.vowel === "kasra" && stem[2]?.shadda;
+  const ansari = stem.length === 5 && [ALEF_HAMZA_ABOVE, NOON, SAD, ALEF, REH].every((base, i) => stem[i]?.base === base) && stem[4]?.vowel === "kasra";
+  const badi = stem.length === 3 && [BEH, AIN, DAL].every((base, i) => stem[i]?.base === base) &&
+    stem[0]?.vowel === "fatha" && !stem[1]?.vowel && stem[2]?.vowel === "kasra";
   const index = word.length - 1;
   if ((!inni && !(["fatha", "kasra"].includes(nextVowel ?? "") && (rabbi || nafsi || li)) &&
-      !(nextVowel === "kasra" && minni) && !(nextVowel === "fatha" && laalli)) || source.letters.length !== word.length ||
+      !(nextVowel === "kasra" && (minni || ansari)) && !(nextVowel === "fatha" && (laalli || badi))) || source.letters.length !== word.length ||
       ![YEH, ALEF_MAKSURA].includes(word[index]?.base ?? -1) ||
       ![YEH, ALEF_MAKSURA].includes(source.letters[index]?.base ?? -1) ||
       !next || !HAMZA_FAMILY.has(next.base) || nextSource?.letters[0]?.base === HAMZAT_WASL) return undefined;
   if (!nextVowel) return undefined;
   return index;
+}
+
+/** Nāfiʿ opens the yāʾ of wa-mamātiya li-llāh (413–419). */
+export function qalunMamatiYah(word: readonly ReadingPosition[], source: Word, nextSource: Word | undefined): number | undefined {
+  const offset = word[0]?.base === WAW && word[0].vowel === "fatha" ? 1 : 0;
+  const stem = word.slice(offset), aligned = source.letters.slice(offset);
+  if (stem.length !== 5 || aligned.length !== 5 || nextSource?.letters[0]?.base !== LAM || nextSource.letters[1]?.base !== LAM) return undefined;
+  if (![MEEM, MEEM, ALEF, TEH].every((base, i) => stem[i]?.base === base) || stem[3]?.vowel !== "kasra" ||
+      ![YEH, ALEF_MAKSURA].includes(stem[4]?.base ?? -1) || ![YEH, ALEF_MAKSURA].includes(aligned[4]?.base ?? -1) || aligned[4]?.vowel) return undefined;
+  return offset + 4;
+}
+
+/** ʿahdī before the article: Nāfiʿ opens the possessive yāʾ (407–410). */
+export function qalunAhdiYah(word: readonly ReadingPosition[], source: Word, nextSource: Word | undefined): number | undefined {
+  const offset = word[0] && [WAW, FEH].includes(word[0]!.base) ? 1 : 0;
+  const stem = word.slice(offset), aligned = source.letters.slice(offset);
+  if (stem.length !== 4 || aligned.length !== 4 || nextSource?.letters[0]?.base !== HAMZAT_WASL || nextSource.letters[1]?.base !== LAM) return undefined;
+  if (stem[0]?.base !== AIN || stem[0]?.vowel !== "fatha" || stem[1]?.base !== HEH || stem[2]?.base !== DAL || stem[2]?.vowel !== "kasra" ||
+      ![YEH, ALEF_MAKSURA].includes(stem[3]?.base ?? -1) || ![YEH, ALEF_MAKSURA].includes(aligned[3]?.base ?? -1) || aligned[3]?.vowel) return undefined;
+  return offset + 3;
 }
