@@ -91,8 +91,8 @@ export interface TransmittedReading {
 }
 
 export interface SourceRef {
-  /** Which classical text: citation targets in docs/sources/. */
-  text: "tuhfah" | "jazariyyah" | "shatibiyyah";
+  /** Which classical text; durār is Ibn Barrī's al-Durar al-Lawāmiʿ. */
+  text: "tuhfah" | "jazariyyah" | "shatibiyyah" | "durar";
   /** Line number(s) in the numbered source file. */
   lines: number[];
 }
@@ -130,10 +130,17 @@ export interface Annotation {
   tahrirat?: string;
   /** Articulatory family of a riwāyah-specific consonant merger. */
   idghamFamily?: "mithlayn" | "mutajanisayn" | "mutaqaribayn";
+  /** Performance of the basmalah between two sūrahs. Each pair describes
+   * the end of the first sūrah and then the end of the basmalah. */
+  boundaryWays?: {
+    allowed: readonly { afterSurah: "stop" | "join"; afterBasmalah: "stop" | "join" }[];
+    forbidden: readonly { afterSurah: "stop" | "join"; afterBasmalah: "stop" | "join" }[];
+  };
   /** In 'both' mode: which recitation mode this annotation belongs to.
    *  Absent = applies in both waṣl and waqf. */
   appliesIn?: "wasl" | "waqf";
   /** In Warsh 'both' mode, a single rule and span may have different
-   * explanations or selections in connection and at a stop. */
+   * explanations or selections in connection and at a stop. When present,
+   * each entry is the complete annotation for its respective mode. */
   contexts?: { wasl: Annotation; waqf: Annotation };
 }

@@ -1,5 +1,8 @@
 /** Experimental partial Warsh pass: see docs/riwayat/warsh.md for omissions. */
 import type { Annotation, HafsRuleId, RuleId } from "../../annotation.js";
+import { mergeWarshModes } from "./both.js";
+import { openingMimAllahWeight, openingMimBeforeAllah } from "./opening-mim-wasl.js";
+import { verseFinalConsonantBeforeWasl, verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
 import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -84,6 +87,12 @@ const haCitations=(word:Word,natural=false):number[]=>{
  * its annotations are flagged until the profile and full rule set are audited.
  */
 export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+  if (opts.mode === "both") {
+    return mergeWarshModes(
+      annotateWarshPartial(verse, { ...opts, mode: "continue" }),
+      annotateWarshPartial(verse, { ...opts, mode: "stop" }),
+    );
+  }
   // Aligned Tanzil words provide letters and vowels, not muṣḥaf outcome
   // signs. Strip its tokenizer's hint/orthography fields before any rule
   // reads the source, including source words supplied by direct callers.
@@ -137,7 +146,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   if (haApproach !== "restricted" && haApproach !== "allow-all") throw new RangeError("stopHaKinayah must be restricted or allow-all");
   const out: Annotation[] = [];
   const openingIndexes = new Set(openingWords(verse, opts).map((word) => word.index));
-  out.push(...fawatihMadd(verse, opts));
+  out.push(...openingMimBeforeAllah(verse, opts, fawatihMadd(verse, opts)));
   out.push(...fawatihConsonants(verse, opts));
   out.push(...dhawatAlYa(verse, opts, choices));
   out.push(...headAyahTaqlil(verse, opts));
@@ -145,7 +154,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...raAlifTaqlil(verse, opts));
   out.push(...optionalLamRules(verse, opts));
   out.push(...mimRules(verse, opts, out));
-  out.push(...jalalahLam(verse, opts));
+  out.push(...openingMimAllahWeight(verse, opts, jalalahLam(verse, opts)));
   out.push(...specialMadd(verse));
   out.push(...openHamzaIbdal(verse));
   out.push(...fathaIbdal(verse));
@@ -339,6 +348,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const lastWord = verse.words.at(-1)!;
     if (opts.stopAt !== lastWord.index) {
       const beforeBaraa = opts.nextSurah === 9;
+      const bright = [75, 83, 90, 104].includes(opts.nextSurah);
       const reverseOrRepeat = opts.nextSurah <= opts.verseRef.surah;
       const options = beforeBaraa ? ["waqf", "sakt", "wasl"] : reverseOrRepeat ? ["basmalah"] : ["sakt", "wasl", "basmalah"];
       const selected = beforeBaraa ? baraaBoundary : reverseOrRepeat ? "basmalah" : boundary;
@@ -348,9 +358,20 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         trigger: { letters: sounding(last.start, last.end), description: name.english },
         derivation: beforeBaraa ? "before Barāʾah the options are stopping, breathless pause, or joining, without basmalah" :
           reverseOrRepeat ? "repeating or reversing sūrahs requires basmalah at the following beginning" :
+          bright ?
+          "between the two sūrahs Warsh may use a breathless pause, joining, or basmalah; some teachers preferred basmalah here for those using sakt elsewhere, and sakt here for those using waṣl elsewhere, without a specific transmission; al-Wāfī reports the preferred general practice does not distinguish these sūrahs" :
           "between the two sūrahs Warsh may use a breathless pause, joining, or basmalah",
-        citation: { text: "shatibiyyah", lines: beforeBaraa ? [105, 107] : [100, 101, 102, 103, 107] },
+        citation: { text: "shatibiyyah", lines: beforeBaraa ? [105, 107] : [100, 101, 102, 103, 104, 107] },
+        otherCitations: [{ text: "durar", lines: beforeBaraa ? [42] : bright ? [36, 37, 38, 39, 40, 41, 45] : [36, 37, 38, 41, 45] }],
         waqfDependent: true, confidence: "certain", wajh: { selected, options },
+        ...(selected === "basmalah" ? { boundaryWays: {
+          allowed: [
+            { afterSurah: "stop" as const, afterBasmalah: "stop" as const },
+            { afterSurah: "stop" as const, afterBasmalah: "join" as const },
+            { afterSurah: "join" as const, afterBasmalah: "join" as const },
+          ],
+          forbidden: [{ afterSurah: "join" as const, afterBasmalah: "stop" as const }],
+        } } : {}),
         ...(opts.mode === "both" && selected !== "waqf" ? { appliesIn: "wasl" as const } : {}) });
     }
   }
@@ -1172,11 +1193,30 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       if ((a.rule === "naql" || a.rule === "silent") && a.range[0] <= first.start && first.start < a.range[1]) out.splice(i, 1);
     }
   }
+  out.push(...verseFinalLongBeforeWasl(verse, opts, out));
+  out.push(...verseFinalTwoHamza(verse, opts));
+  out.push(...verseFinalNoon(verse, opts, out));
+  const finalNaql = verseFinalConsonantNaql(verse, opts, out);
+  // The source-confirmed transfer makes this consonant moving in waṣl.
+  for (const moved of finalNaql) for (let i = out.length - 1; i >= 0; i--) {
+    const a = out[i]!;
+    if (a.rule === "qalqalah-sughra" && a.range[0] === moved.range[0]) out.splice(i, 1);
+  }
+  out.push(...finalNaql);
+  const finalWasl = verseFinalConsonantBeforeWasl(verse, opts, out);
+  for (const moved of finalWasl.filter(a => a.rule === "hamzat-wasl")) for (let i = out.length - 1; i >= 0; i--) {
+    const a = out[i]!;
+    if (a.rule === "qalqalah-sughra" && a.range[0] === moved.range[0]) out.splice(i, 1);
+  }
+  out.push(...finalWasl);
+  out.push(...verseFinalMim(verse, opts, out));
+  out.push(...verseInitialJunction(verse, opts, out));
   // Sakt between sūrahs is a brief stop without a breath (Wāfī c73), so
   // the preceding word takes its stop form even in continuation mode.
   // Keep the boundary annotation from the joining request itself.
   const forwardBoundary = opts.nextSurah !== undefined && opts.verseRef && opts.nextSurah > opts.verseRef.surah;
-  const boundaryPause = forwardBoundary && (opts.nextSurah === 9 ? baraaBoundary !== "wasl" : boundary === "sakt");
+  const boundaryPause = forwardBoundary && (opts.nextSurah === 9 ? baraaBoundary !== "wasl" :
+    boundary === "sakt" || boundary === "basmalah" && (opts as WarshJunctionOptions).basmalahAfterSurah !== "join");
   if (boundaryPause && opts.mode !== "stop" && opts.stopAt !== verse.words.length - 1) {
     const stopped = annotateWarshPartial(verse, { ...opts, mode: "stop" });
     const markers = out.filter(a => a.rule === "surah-boundary");
@@ -1184,35 +1224,5 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   }
   transmittedReadings(out, verse, opts);
   out.sort((a, b) => a.range[0] - b.range[0]);
-  return opts.mode === "both" ? combineContextualRules(out) : out;
-}
-
-/** One span can have the same rule but different connected and stopped
- * explanations or selections. Preserve both complete readings on a single
- * top-level annotation, rather than presenting duplicate rule/range pairs. */
-function combineContextualRules(annotations: Annotation[]): Annotation[] {
-  const result: Annotation[] = [], positions = new Map<string, number>();
-  for (const annotation of annotations) {
-    const key = `${annotation.rule}:${annotation.range[0]}:${annotation.range[1]}`;
-    const index = positions.get(key), previous = index === undefined ? undefined : result[index];
-    if (!previous || !previous.appliesIn || !annotation.appliesIn || previous.appliesIn === annotation.appliesIn) {
-      positions.set(key, result.length);
-      result.push(annotation);
-      continue;
-    }
-    const wasl = previous.appliesIn === "wasl" ? previous : annotation;
-    const waqf = previous.appliesIn === "waqf" ? previous : annotation;
-    const { appliesIn: _context, wajh: _wajh, counts: _counts, ...base } = wasl;
-    const sameWajh = JSON.stringify(wasl.wajh) === JSON.stringify(waqf.wajh);
-    result[index!] = {
-      ...base,
-      derivation: `In connection: ${wasl.derivation}; at a stop: ${waqf.derivation}`,
-      confidence: wasl.confidence === "certain" && waqf.confidence === "certain" ? "certain" : "flagged",
-      waqfDependent: true,
-      ...(sameWajh && wasl.wajh ? { wajh: wasl.wajh } : {}),
-      ...(wasl.counts !== undefined && wasl.counts === waqf.counts ? { counts: wasl.counts } : {}),
-      contexts: { wasl, waqf },
-    };
-  }
-  return result;
+  return out;
 }
