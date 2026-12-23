@@ -4,29 +4,29 @@ import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { availableBadal, availableDhawat, availableLin, warshChoices } from "../src/riwayat/warsh/tahrirat.js";
 
 describe("al-Azraq taḥrīrāt", () => {
-  it("accepts the independent readings by default and applies the supplied six-way table only on request", () => {
+  it("applies al-Qāḍī's six-way table by default and exposes individual readings when requested", () => {
     const valid = new Set(["2:fath:4", "4:taqlil:4", "6:fath:4", "6:fath:6", "6:taqlil:4", "6:taqlil:6"]);
     for (const badal of [2, 4, 6] as const) for (const dhawat of ["fath", "taqlil"] as const) for (const lin of [4, 6] as const) {
       const params = { ...WARSH_AZRAQ, maddBadal: badal, dhawatAlYa: dhawat, maddLinMahmuz: lin };
-      expect(() => warshChoices(params)).not.toThrow();
-      if (valid.has(`${badal}:${dhawat}:${lin}`)) expect(() => warshChoices({ ...params, stricterTahrirat: true })).not.toThrow();
-      else expect(() => warshChoices({ ...params, stricterTahrirat: true })).toThrow(/stricter practice/);
+      expect(() => warshChoices({ ...params, stricterTahrirat: false })).not.toThrow();
+      if (valid.has(`${badal}:${dhawat}:${lin}`)) expect(() => warshChoices(params)).not.toThrow();
+      else expect(() => warshChoices(params)).toThrow(/al-Qāḍī/);
     }
   });
   it("filters alternatives while holding the other choices fixed", () => {
     const c = warshChoices(WARSH_AZRAQ);
-    expect(c).toEqual({ badal: 4, lin: 4, dhawat: "taqlil", sawat: "qasr", stricter: false });
-    expect(availableBadal(c)).toEqual([2, 4, 6]);
-    expect(availableLin(c)).toEqual([4, 6]);
-    expect(availableDhawat(c)).toEqual(["fath", "taqlil"]);
-    const strict = warshChoices({ ...WARSH_AZRAQ, stricterTahrirat: true });
-    expect(availableBadal(strict)).toEqual([4, 6]);
-    expect(availableLin(strict)).toEqual([4]);
-    expect(availableDhawat(strict)).toEqual(["taqlil"]);
+    expect(c).toEqual({ badal: 4, lin: 4, dhawat: "taqlil", sawat: "qasr", stricter: true });
+    expect(availableBadal(c)).toEqual([4, 6]);
+    expect(availableLin(c)).toEqual([4]);
+    expect(availableDhawat(c)).toEqual(["taqlil"]);
+    const individual = warshChoices({ ...WARSH_AZRAQ, stricterTahrirat: false });
+    expect(availableBadal(individual)).toEqual([2, 4, 6]);
+    expect(availableLin(individual)).toEqual([4, 6]);
+    expect(availableDhawat(individual)).toEqual(["fath", "taqlil"]);
     const badal = annotate("ءَامَنَ", { riwayah: WARSH_AZRAQ }).find((a) => a.rule === "madd-badal")!;
     const lin = annotate("شَےْءٖ", { riwayah: WARSH_AZRAQ }).find((a) => a.rule === "madd-lin-mahmuz")!;
-    expect(badal.wajh).toEqual({ selected: "4 ḥarakāt", options: ["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"] });
-    expect(lin.wajh).toEqual({ selected: "4 ḥarakāt", options: ["4 ḥarakāt", "6 ḥarakāt"] });
+    expect(badal.wajh).toEqual({ selected: "4 ḥarakāt", options: ["4 ḥarakāt", "6 ḥarakāt"] });
+    expect(lin.wajh).toEqual({ selected: "4 ḥarakāt", options: ["4 ḥarakāt"] });
     expect(badal.tahrirat).toContain("al-Wāfī");
   });
   it("rejects an invalid stricter-practice setting", () => {
@@ -42,7 +42,7 @@ describe("al-Azraq taḥrīrāt", () => {
     // This checks the single global selection, not a claimed source prohibition
     // on choosing different lengths in one verse.
     for (const maddBadal of [2, 4, 6] as const) {
-      const readings = annotate("ءَامَنَ ءَاتَى رَجُلٞ", { riwayah: { ...WARSH_AZRAQ, maddBadal } })
+      const readings = annotate("ءَامَنَ ءَاتَى رَجُلٞ", { riwayah: { ...WARSH_AZRAQ, maddBadal, stricterTahrirat: false } })
         .filter(a => a.rule === "madd-badal" && a.citation.lines.includes(171));
       expect(readings).toHaveLength(2);
       expect(readings.map(a => a.counts)).toEqual([maddBadal, maddBadal]);

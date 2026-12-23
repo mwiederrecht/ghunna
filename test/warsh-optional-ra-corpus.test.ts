@@ -11,7 +11,7 @@ const tanwin = ["2:199@104", "18:69@94", "18:70@134", "18:82@82", "18:87@140", "
 
 type Row = { key: keyof RiwayahParams; value: string; refs: string[]; rules: string[]; selectedRule: string; source: number; expected: number; options: string[] };
 const cases: Row[] = [
-  { key: "raTanwinFath", value: "tarqiq", refs: tanwin.map(x => x.split("@")[0]!), rules: ["ra-tafkhim", "ra-tarqiq"], selectedRule: "ra-tarqiq", source: 346, expected: 17, options: ["tafkhim", "tarqiq"] },
+  { key: "raTanwinFath", value: "tarqiq", refs: tanwin.map(x => x.split("@")[0]!), rules: ["ra-tafkhim", "ra-tarqiq", "madd-badal"], selectedRule: "ra-tarqiq", source: 346, expected: 17, options: ["tafkhim", "tarqiq"] },
   { key: "raHayran", value: "tarqiq", refs: ["6:71"], rules: ["ra-tafkhim", "ra-tarqiq"], selectedRule: "ra-tarqiq", source: 347, expected: 1, options: ["tafkhim", "tarqiq"] },
   { key: "raFirq", value: "tafkhim", refs: ["26:63"], rules: ["ra-tafkhim", "ra-tarqiq"], selectedRule: "ra-tafkhim", source: 351, expected: 1, options: ["tafkhim", "tarqiq"] },
   { key: "jarJabbar", value: "fath", refs: ["4:36", "5:24", "26:130"], rules: ["taqlil", "fath-ra"], selectedRule: "fath-ra", source: 325, expected: 4, options: ["fath", "taqlil"] },
@@ -27,16 +27,16 @@ it.skipIf(!existsSync(path))("limits each sourced optional rāʾ choice to its l
   const found = new Map(cases.map(c => [c.key, new Set<string>()]));
   for (const [index, row] of rows.entries()) {
     const ref = `${row.sura_no}:${row.aya_no}`;
-    const baseline = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah: WARSH_AZRAQ, corpus }).annotations);
+    const baseline = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 }, corpus }).annotations);
     for (const c of cases) {
-      const riwayah = { ...WARSH_AZRAQ, [c.key]: c.value };
+      const riwayah = { ...WARSH_AZRAQ, maddBadal: 6 as const, [c.key]: c.value };
       const annotations = annotateVerse(row.sura_no, row.aya_no, { riwayah, corpus }).annotations;
       const next = keyed(annotations);
       for (const k of new Set([...baseline.keys(), ...next.keys()])) {
         if (baseline.get(k) === next.get(k)) continue;
         const [rule, start] = k.split(":");
         if (!c.refs.includes(ref) || !c.rules.includes(rule!)) issues.push(`${c.key}: unexpected ${ref}@${start} ${rule}`);
-        if (c.key === "raTanwinFath" && !tanwin.includes(`${ref}@${start}`)) issues.push(`${c.key}: unexpected location ${ref}@${start}`);
+        if (c.key === "raTanwinFath" && rule !== "madd-badal" && !tanwin.includes(`${ref}@${start}`)) issues.push(`${c.key}: unexpected location ${ref}@${start}`);
       }
       if (!c.refs.includes(ref)) continue;
       for (const a of annotations.filter(x => x.rule === c.selectedRule && x.citation.lines.includes(c.source) && x.wajh?.selected === c.value)) {

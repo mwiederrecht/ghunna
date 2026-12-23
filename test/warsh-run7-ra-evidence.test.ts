@@ -28,7 +28,7 @@ it.skipIf(!existsSync(path))("treats the cited rāʾ alternatives as certain cho
   const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
   for (const [s,a,offset] of [[2,199,104],[18,69,94],[18,70,134]] as const) {
     for (const selected of ["tafkhim","tarqiq"] as const) {
-      const riwayah={...WARSH_AZRAQ,raTanwinFath:selected};
+      const riwayah={...WARSH_AZRAQ,maddBadal:6 as const,raTanwinFath:selected};
       const v=annotateVerse(s,a,{riwayah,corpus});
       const ra=v.annotations.find(x=>x.rule===`ra-${selected}`&&x.range[0]===offset);
       expect(ra?.confidence,`${s}:${a} ${selected}`).toBe("certain");
@@ -56,7 +56,7 @@ it.skipIf(!existsSync(path))("checks the seventeen tanwīn rāʾ places and ḥa
     [33,41,62],[37,3,20],[37,168,24],[65,10,152],[77,5,21]];
   expect(sites).toHaveLength(17);
   for(const [s,a,offset] of sites)for(const selected of ["tafkhim","tarqiq"] as const){
-    const riwayah={...WARSH_AZRAQ,raTanwinFath:selected};
+    const riwayah={...WARSH_AZRAQ,maddBadal:6 as const,raTanwinFath:selected};
     const annotation=annotateVerse(s,a,{riwayah,corpus}).annotations.find(x=>x.range[0]===offset&&x.rule===`ra-${selected}`);
     expect(annotation?.citation.lines,`${s}:${a}`).toContain(346);
     expect(annotation?.wajh,`${s}:${a}`).toEqual({selected,options:["tafkhim","tarqiq"]});

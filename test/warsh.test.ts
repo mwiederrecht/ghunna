@@ -65,7 +65,7 @@ describe("experimental Warsh nūn pass", () => {
     for (const counts of [2, 4, 6] as const) {
       const ann = annotate(text, { riwayah: { ...WARSH_AZRAQ, maddBadal: counts, dhawatAlYa: counts === 4 ? "taqlil" : "fath" } }).find((a) => a.rule === "madd-badal")!;
       expect(ann.counts).toBe(counts);
-      expect(ann.wajh!.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
+      expect(ann.wajh!.options).toEqual(counts === 4 ? ["4 ḥarakāt", "6 ḥarakāt"] : ["2 ḥarakāt", "6 ḥarakāt"]);
     }
     expect(annotate("ءَآنذَرْتَهُمْ", opts).some((a) => a.rule === "madd-badal")).toBe(false); // the second hamzah is treated differently
     expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, maddBadal: 3 as 2 } })).toThrow(RangeError);

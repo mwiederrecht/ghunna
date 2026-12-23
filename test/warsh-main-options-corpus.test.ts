@@ -7,12 +7,12 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const tests: { key: keyof RiwayahParams; value: string | number | boolean; rules: string[]; counted: string; expected: number }[] = [
-  { key: "maddBadal", value: 2, rules: ["madd-badal", "madd-lin-mahmuz"], counted: "madd-badal", expected: 1775 },
-  { key: "maddBadal", value: 6, rules: ["madd-badal", "madd-lin-mahmuz"], counted: "madd-badal", expected: 1775 },
+  { key: "maddBadal", value: 2, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1777 },
+  { key: "maddBadal", value: 6, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1777 },
   { key: "maddLinMahmuz", value: 6, rules: ["madd-lin-mahmuz"], counted: "madd-lin-mahmuz", expected: 297 },
-  { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1104 },
+  { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1105 },
   { key: "sawatLin", value: "tawassut", rules: ["madd-lin-mahmuz", "madd-badal", "hamzatayn-kalimatayn"], counted: "madd-lin-mahmuz", expected: 5 },
-  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "hamzatayn-kalimatayn", "lam-tarqiq"], counted: "ranges", expected: 3183 },
+  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3188 },
 ];
 function keyed(annotations: readonly Annotation[]): Map<string, Annotation> {
   return new Map(annotations.map(a => [`${a.rule}:${a.range[0]}:${a.range[1]}`, a]));
@@ -23,9 +23,9 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
   const corpus = loadRiwayahCorpus(rows), issues: string[] = [], counts = tests.map(() => 0);
   for (const [index, row] of rows.entries()) {
     const ref = `${row.sura_no}:${row.aya_no}`;
-    const base = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah: WARSH_AZRAQ, corpus }).annotations);
+    const base = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah: { ...WARSH_AZRAQ, stricterTahrirat: false }, corpus }).annotations);
     for (const [i, spec] of tests.entries()) {
-      const riwayah = { ...WARSH_AZRAQ, [spec.key]: spec.value };
+      const riwayah = { ...WARSH_AZRAQ, stricterTahrirat: false, [spec.key]: spec.value };
       const next = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah, corpus }).annotations);
       const changedRanges = new Set<string>();
       for (const key of new Set([...base.keys(), ...next.keys()])) {

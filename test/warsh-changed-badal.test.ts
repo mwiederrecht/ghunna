@@ -25,12 +25,12 @@ describe("badal after a changed hamzah", () => {
     for (const [s, a] of [[15, 61], [54, 41]] as const) {
       const base = annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus });
       const choice = base.annotations.find((x) => x.rule === "hamzatayn-kalimatayn" && x.citation.lines.includes(206))!;
-      expect(choice.wajh).toEqual({ selected: "ibdal-2", options: ["tashil-2", "tashil-4", "tashil-6", "ibdal-2", "ibdal-6"] });
+      expect(choice.wajh).toEqual({ selected: "ibdal-2", options: ["tashil-4", "ibdal-2", "ibdal-6"] });
       expect(choice.confidence).toBe("certain");
       const softened = annotateVerse(s, a, { riwayah: { ...WARSH_AZRAQ, jaaAlHamza: "tashil" }, corpus });
       expect(softened.annotations.some((x) => x.rule === "madd-badal" && x.citation.lines.includes(206))).toBe(true);
       for (const maddBadal of [2, 4, 6] as const) {
-        const riwayah = { ...WARSH_AZRAQ, jaaAlHamza: "tashil" as const, maddBadal };
+        const riwayah = { ...WARSH_AZRAQ, jaaAlHamza: "tashil" as const, maddBadal, dhawatAlYa: maddBadal === 2 ? "fath" as const : "taqlil" as const };
         const selected = annotateVerse(s, a, { riwayah, corpus }).annotations;
         expect(selected.find(x => x.rule === "hamzatayn-kalimatayn" && x.citation.lines.includes(206))?.wajh?.selected).toBe(`tashil-${maddBadal}`);
         expect(selected.find(x => x.rule === "madd-badal" && x.citation.lines.includes(206))?.counts).toBe(maddBadal);

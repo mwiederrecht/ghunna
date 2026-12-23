@@ -48,6 +48,6 @@ it.skipIf(!existsSync(path))("lists the cited schools for both interrogative āl
     expect(ann?.confidence).toBe("certain");
     expect(ann?.citation.lines).toEqual([174,193,226]);
     expect(ann?.wajh?.options).toContain("qasr-only: 2 ḥarakāt");
-    expect(ann?.wajh?.options.some(x=>x.startsWith("three-lengths:"))).toBe(true);
+    expect(ann?.wajh?.options).toEqual(["qasr-only: 2 ḥarakāt"]);
   }
 });

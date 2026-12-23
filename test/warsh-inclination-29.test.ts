@@ -17,8 +17,8 @@ it.skipIf(!existsSync(path))("checks both readings and their source at the 29 di
   const yasla: [number, number][] = [[17, 18], [84, 12], [88, 4], [92, 15], [111, 3]];
   expect(heads.length + yasla.length).toBe(29);
   for (const [s, a] of [...heads, ...yasla]) {
-    const base = annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus });
-    const open = annotateVerse(s, a, { riwayah: { ...WARSH_AZRAQ, dhawatAlYa: "fath" }, corpus });
+    const base = annotateVerse(s, a, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 }, corpus });
+    const open = annotateVerse(s, a, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6, dhawatAlYa: "fath" }, corpus });
     const last = tokenize(base.text, { profile: "kfgqpc" }).words.at(-1)!;
     const head = s === 79 || s === 91;
     const reading = base.annotations.find(x => x.rule === "dhawat-al-ya" &&
@@ -42,7 +42,7 @@ it.skipIf(!existsSync(path))("checks both readings and their source at the 29 di
 it.skipIf(!existsSync(path))("keeps the other cited Nāziʿāt endings fixed, including dhikrāhā", () => {
   const corpus = loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8")));
   for (const a of [34, 35, 36, 37, 38, 39, 40, 42]) {
-    const result = annotateVerse(79, a, { riwayah: { ...WARSH_AZRAQ, dhawatAlYa: "fath" }, corpus });
+    const result = annotateVerse(79, a, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6, dhawatAlYa: "fath" }, corpus });
     const last = tokenize(result.text, { profile: "kfgqpc" }).words.at(-1)!;
     const reading = result.annotations.find(x => x.rule === "taqlil" && x.range[0] >= last.start && x.range[1] <= last.end && x.citation.lines.includes(315));
     expect(reading?.wajh, `79:${a}`).toEqual({ selected: "taqlil", options: ["taqlil"] });

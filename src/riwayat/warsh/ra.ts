@@ -7,6 +7,7 @@ import { TANWIN_IQLAB_FORMS } from "./tanwin-iqlab-lexicon.js";
 import { hasExplicitArticle, tanwinSkeleton } from "../common/tanwin-key.js";
 import { originalStopVowel } from "./stop-vowel.js";
 import { openingWords } from "./fawatih.js";
+import { applyQadiPassageChoices } from "./tahrirat.js";
 
 /** Al-Azraq's open/ḍamm rāʾ after kasrah or sākin yāʾ. */
 export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnotations: readonly Annotation[] = []): Annotation[] {
@@ -219,5 +220,5 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       ...(qitr || misr ? { wajh: { selected, options: qitr ? ["tarqiq", "tafkhim"] : ["tafkhim", "tarqiq"] } } : {}),
       ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
-  return result;
+  return [...result, ...applyQadiPassageChoices(verse, opts, priorAnnotations, result)];
 }

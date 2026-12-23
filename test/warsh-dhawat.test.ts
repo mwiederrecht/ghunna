@@ -14,7 +14,7 @@ describe("Warsh dhawāt al-yāʾ subset", () => {
   it("reports the selected wajh and only compatible alternatives", () => {
     const text = "مُوس۪ىٰ قَالَ";
     const base = annotate(text, { riwayah: WARSH_AZRAQ }).find((a) => a.rule === "dhawat-al-ya")!;
-    expect(base.wajh).toEqual({ selected: "taqlil", options: ["fath", "taqlil"] });
+    expect(base.wajh).toEqual({ selected: "taqlil", options: ["taqlil"] });
     const strict = annotate(text, { riwayah: { ...WARSH_AZRAQ, stricterTahrirat: true } }).find((a) => a.rule === "dhawat-al-ya")!;
     expect(strict.wajh).toEqual({ selected: "taqlil", options: ["taqlil"] });
     const params = { ...WARSH_AZRAQ, maddBadal: 6 as const, dhawatAlYa: "taqlil" as const };
