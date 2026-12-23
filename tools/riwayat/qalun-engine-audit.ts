@@ -5,6 +5,7 @@ import { tokenize } from "../../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
 import { annotateQalunPartial } from "../../src/riwayat/qalun/engine.js";
+import { HAMZA_FAMILY } from "../../src/chars.js";
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
 const corpus = loadRiwayahCorpus(rows), source = new Map<string, string>();
@@ -30,6 +31,8 @@ for (const row of rows) {
       const found = annotateQalunPartial(tokens, { ...opts, mode });
       const n = [...text].length;
       if (found.some((a) => a.range[0] < 0 || a.range[1] <= a.range[0] || a.range[1] > n)) throw new Error("invalid annotation range");
+      if (found.some((a) => a.rule === "silent" && tokens.words.some((word) => word.letters.some((letter) =>
+        letter.start === a.range[0] && HAMZA_FAMILY.has(letter.base))))) throw new Error("silent label on hamzah seat");
       annotations += found.length;
     } catch (error) {
       if (failures.length < 30) failures.push(`${surah}:${ayah}:${mode}: ${String(error)}`);

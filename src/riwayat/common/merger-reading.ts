@@ -2,11 +2,12 @@ import type { Merger, Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import { mergerRules, type MergerPair } from "./mergers.js";
 import { nasalAnalysis } from "./nasal.js";
 import { nextConsonant } from "./reading-rules.js";
-import { MEEM, NOON, YANMU } from "../../chars.js";
+import { MEEM, NOON, WAW, YANMU } from "../../chars.js";
+import type { RiwayahParams } from "../../riwayah.js";
 
 /** Record both origins of context-dependent mergers without discarding either
  * source position. Run after boundary and sakt context is established. */
-export function withMergerPartners(reading: Reading, pairs: readonly MergerPair[]): Reading {
+export function withMergerPartners(reading: Reading, pairs: readonly MergerPair[], params?: RiwayahParams): Reading {
   const articles: Merger[] = [];
   const opening: Merger[] = [];
   reading.items.forEach((item, index) => {
@@ -17,7 +18,14 @@ export function withMergerPartners(reading: Reading, pairs: readonly MergerPair[
     }
     if (item.kind === "consonant" && item.opening && item.sakin && (item.base === MEEM || item.base === NOON)) {
       const next = nextConsonant(reading, index);
-      if (!next || next.external || next.sound.kind !== "consonant" || !next.sound.opening || next.sound.origin.word !== item.origin.word || next.sound.origin.letter === item.origin.letter) return;
+      if (!next || next.crossedSakt || next.sound.kind !== "consonant") return;
+      if (item.base === NOON && !next.sound.opening && next.sound.base === WAW && !next.crossedWasl &&
+          (next.external || next.sound.origin.word !== item.origin.word)) {
+        const choice = (reading.verseRef?.surah === 68 ? params?.noonQalam : params?.noonYasin) ?? "izhar";
+        if (choice === "idgham") opening.push({ first: item.origin, second: next.sound.origin, rule: "idgham-bighunnah" });
+        return;
+      }
+      if (next.external || !next.sound.opening || next.sound.origin.word !== item.origin.word || next.sound.origin.letter === item.origin.letter) return;
       if (item.base === MEEM && next.sound.base === MEEM)
         opening.push({ first: item.origin, second: next.sound.origin, rule: "idgham-mithlayn" });
       else if (item.base === NOON && YANMU.has(next.sound.base))

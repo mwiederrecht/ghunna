@@ -4,7 +4,7 @@ import { annotateVerse } from "../../src/verse.js";
 import { isMaddLetter, tokenize, type TokenizedVerse } from "../../src/tokenizer.js";
 import { annotateShared } from "../../src/riwayat/common/core.js";
 import type { Annotation } from "../../src/annotation.js";
-import { ALEF, ALEF_MAKSURA, HAMZAT_WASL, HEH, SAD, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../src/chars.js";
+import { ALEF, ALEF_MAKSURA, AIN, HAMZAT_WASL, HAMZA_FAMILY, HEH, MEEM, NOON, REH, SAD, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../src/chars.js";
 import { HAFS_SAKT_SITES } from "../../src/riwayah.js";
 
 type Totals = { same: number; onlyCore: number; onlyEngine: number; countDifference: number; coreSpanExamples: string[]; engineSpanExamples: string[] };
@@ -12,9 +12,11 @@ const totals = new Map<string, Totals>();
 const started = Date.now();
 const explanations = new Map<string, number>();
 const unknown: string[] = [];
+const unknownByRule = new Map<string, number>();
 let unknownCount = 0;
+const allStops = process.argv.includes("--all-stops");
 const spanKey = (a: Annotation) => `${a.rule}:${a.range[0]}:${a.range[1]}`;
-function explain(core: readonly Annotation[], engine: readonly Annotation[], verse: TokenizedVerse, surah: number, ayah: number, mode: string): void {
+function explain(core: readonly Annotation[], engine: readonly Annotation[], verse: TokenizedVerse, surah: number, ayah: number, mode: string, stopAt?: number): void {
   const coreSpans = new Set(core.map(spanKey)), engineSpans = new Set(engine.map(spanKey));
   const at = (offset: number) => {
     for (const word of verse.words) {
@@ -25,7 +27,12 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
   };
   const record = (reason: string | undefined, side: string, a: Annotation) => {
     if (reason) explanations.set(reason, (explanations.get(reason) ?? 0) + 1);
-    else { unknownCount++; if (unknown.length < 40) unknown.push(`${surah}:${ayah}:${mode}:${side}:${spanKey(a)}`); }
+    else {
+      unknownCount++;
+      const family = `${side}:${a.rule}`;
+      unknownByRule.set(family, (unknownByRule.get(family) ?? 0) + 1);
+      if (unknown.length < 40) unknown.push(`${surah}:${ayah}:${mode}:${side}:${spanKey(a)}`);
+    }
   };
   const nameAfterElidedYa = (a: Annotation) => {
     const target = at(a.range[0]);
@@ -43,18 +50,31 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     const last = before.at(-1), previous = before.at(-2);
     return !!last && (last.tanwin !== null || ([ALEF, ALEF_MAKSURA].includes(last.base) && previous?.tanwin !== null && previous?.tanwin !== undefined));
   };
+  const freshNameAfterStop = (a: Annotation) => {
+    const target = at(a.range[0]);
+    return !!target && stopAt !== undefined && target.word.index === stopAt + 1 && target.word.letters[0]?.base === HAMZAT_WASL;
+  };
+  const falseNimatVerb = (a: Annotation) => {
+    const target = at(a.range[0]), letters = target?.word.letters;
+    if (!target || !letters || target.letter.base !== TEH || target.index < 3) return false;
+    const n = letters[target.index - 3], ain = letters[target.index - 2], mim = letters[target.index - 1];
+    return n?.base === NOON && !n.vowel && ain?.base === AIN && ain.vowel === "fatha" && mim?.base === MEEM && !mim.vowel;
+  };
   for (const a of engine) {
     if (coreSpans.has(spanKey(a))) continue;
     const source = at(a.range[0]);
     let why: string | undefined;
     if (a.rule === "lam-jalalah-tafkhim" && coreSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && nameAfterElidedYa(a)) why = "divine-name-after-elided-ya";
     else if (a.rule === "lam-jalalah-tafkhim" && coreSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && nameAfterLinkedTanwin(a)) why = "divine-name-after-tanwin-link";
+    else if (a.rule === "lam-jalalah-tarqiq" && coreSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && freshNameAfterStop(a)) why = "divine-name-fresh-start-after-stop";
+    else if (a.rule === "ra-takrir" && source?.letter.base === REH && source.index === 0 && source.letter.shadda && stopAt !== undefined && source.word.index === stopAt + 1) why = "initial-ra-doubling-ends-at-stop";
+    else if (a.rule === "waqf-ta-maftuha" && falseNimatVerb(a)) why = "engine-mislabels-verb-as-feminine-ta";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && source?.letter.base === TEH_MARBUTA) why = "stop-on-feminine-ta";
     else if (a.rule === "madd-tabii" && mode === "stop" && source && [SMALL_WAW, SMALL_YEH].includes(source.letter.base) && source.word.letters[source.index - 1]?.base === HEH) why = "ha-sila-dropped-at-stop";
     else if (a.rule === "ishmam" && core.some((b) => b.rule === "taamanna" && b.range[0] <= a.range[0] && b.range[1] >= a.range[1])) why = "taamanna-options";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && source?.letter.base === HEH && source.index > 0) {
       const previous = source.word.letters[source.index - 1]!;
-      if ([YEH, SMALL_YEH, WAW].includes(previous.base) && isMaddLetter(source.word.letters, source.index - 1))
+      if ([YEH, SMALL_YEH, WAW].includes(previous.base) && !previous.vowel && !previous.tanwin && !previous.shadda)
         why = "pronominal-ha-stop-approaches";
     }
     else if (a.rule === "tafkhim-istila" && source?.letter.base === SAD && ((surah === 2 && ayah === 245) || (surah === 7 && ayah === 69))) why = "sad-read-as-sin";
@@ -66,6 +86,12 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     let why: string | undefined;
     if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterElidedYa(a)) why = "divine-name-after-elided-ya";
     else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterLinkedTanwin(a)) why = "divine-name-after-tanwin-link";
+    else if (a.rule === "lam-jalalah-tafkhim" && engineSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && freshNameAfterStop(a)) why = "divine-name-fresh-start-after-stop";
+    else if (a.rule === "madd-badal" && source && stopAt !== undefined && source.word.index === stopAt + 1 && source.index === 1 &&
+      source.word.letters[0]?.base === HAMZAT_WASL && HAMZA_FAMILY.has(source.letter.base) && !source.letter.vowel) why = "restored-second-hamzah-on-fresh-start";
+    else if (a.rule === "madd-lin" && source && source.word.letters.slice(source.index + 1).some((letter) => letter.silent === "always")) why = "lin-across-silent-carrier-at-stop";
+    else if (a.rule === "ra-tafkhim" && source?.letter.base === REH && stopAt === source.word.index &&
+      source.word.letters.every((letter) => !letter.vowel && !letter.tanwin && !letter.shadda)) why = "opening-ra-name-at-stop";
     else if (a.rule === "waqf-ta-marbuta" && source?.letter.base === TEH_MARBUTA) why = "stop-on-feminine-ta";
     else if (a.rule === "taamanna" && engine.some((b) => b.rule === "ishmam" && a.range[0] <= b.range[0] && a.range[1] >= b.range[1])) why = "taamanna-options";
     else if (a.rule === "sakt" && source && HAFS_SAKT_SITES.some((site) => site.surah === surah && site.ayah === ayah && site.afterWord === source.word.index)) why = "explicit-sakt-site";
@@ -106,18 +132,25 @@ for (const line of CORPUS_LINES.split("\n")) {
   const first = line.indexOf("|"), second = line.indexOf("|", first + 1);
   const surah = Number(line.slice(0, first)), ayah = Number(line.slice(first + 1, second));
   const text = line.slice(second + 1), tokens = tokenize(text);
-  for (const mode of ["continue", "stop"] as const) {
-    const shared = annotateShared(tokens, { mode, verseRef: { surah, ayah } });
-    const legacy = annotateVerse(surah, ayah, { mode }).annotations;
-    tally(shared, legacy, `${surah}:${ayah}:${mode}`);
-    explain(shared, legacy, tokens, surah, ayah, mode);
+  const variants: { mode: "continue" | "stop"; stopAt?: number; startFresh?: boolean }[] = [{ mode: "continue" }, { mode: "stop" }];
+  if (allStops) {
+    variants.push({ mode: "continue", startFresh: true });
+    for (let word = 0; word + 1 < tokens.words.length; word++) variants.push({ mode: "continue", stopAt: word });
+  }
+  for (const options of variants) {
+    const shared = annotateShared(tokens, { ...options, verseRef: { surah, ayah } });
+    const legacy = annotateVerse(surah, ayah, options).annotations;
+    const label = `${options.mode}${options.startFresh ? ":start" : ""}${options.stopAt !== undefined ? `:stopAt=${options.stopAt}` : ""}`;
+    tally(shared, legacy, `${surah}:${ayah}:${label}`);
+    explain(shared, legacy, tokens, surah, ayah, options.mode === "stop" || options.stopAt !== undefined ? "stop" : "continue", options.stopAt);
     count++;
   }
 }
-if (count !== 12472) throw new Error(`Unexpected number of verse readings: ${count}`);
+if ((!allStops && count !== 12472) || (allStops && count !== 90353)) throw new Error(`Unexpected number of verse readings: ${count}`);
 console.log(`Readings: ${count}; elapsed: ${Date.now() - started} ms (shared core is partial)`);
 console.log("rule\tsame\tonly-core\tonly-engine\tpaired-count-difference\tcore span-only examples\tengine span-only examples");
 for (const [rule, row] of [...totals].sort(([a], [b]) => a.localeCompare(b)))
   console.log(`${rule}\t${row.same}\t${row.onlyCore}\t${row.onlyEngine}\t${row.countDifference}\t${row.coreSpanExamples.join(", ")}\t${row.engineSpanExamples.join(", ")}`);
-console.log(JSON.stringify({ explainedSpanDifferences: Object.fromEntries(explanations), unexplainedSpanDifferences: unknownCount, examples: unknown }, null, 2));
+console.log(JSON.stringify({ explainedSpanDifferences: Object.fromEntries(explanations), unexplainedSpanDifferences: unknownCount,
+  unexplainedByRule: Object.fromEntries(unknownByRule), examples: unknown }, null, 2));
 if (unknownCount) process.exitCode = 1;

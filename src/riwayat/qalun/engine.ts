@@ -10,7 +10,6 @@ import { withCrossHamzas, crossHamzaRules } from "../common/cross-hamza.js";
 import { withInclinations, inclinationRules } from "../common/inclination.js";
 import { withSpecialMergers } from "../common/special-mergers.js";
 import { withMergerPartners } from "../common/merger-reading.js";
-import { HAFS_MERGER_PAIRS } from "../common/mergers.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { lexicalRules } from "../common/lexical-readings.js";
 import { qalunReading } from "./reading.js";
@@ -21,6 +20,7 @@ import { qalunInclinationPolicy } from "./inclination.js";
 import { qalunHaPolicy } from "./ha-kinayah.js";
 import { QALUN_SPECIAL_MERGERS } from "./farsh.js";
 import { qalunSurahJoin } from "./surah-join.js";
+import { QALUN_MERGER_PAIRS } from "./mergers.js";
 
 /** Experimental composition for corpus evaluation. It is deliberately not
  * registered until the unresolved-word and neighbour-alignment audits pass. */
@@ -36,14 +36,16 @@ export const QALUN_PROFILE: SharedProfile = {
     qalunAnaReading,
     (reading, params) => withInclinations(reading, qalunInclinationPolicy(params)),
     (reading, params) => withSpecialMergers(reading, params, QALUN_SPECIAL_MERGERS),
-    (reading) => withMergerPartners(reading, HAFS_MERGER_PAIRS),
+    (reading, params) => withMergerPartners(reading, QALUN_MERGER_PAIRS, params),
   ],
-  passes: [...sharedRulePasses(HAFS_MERGER_PAIRS), mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
+  passes: [...sharedRulePasses(QALUN_MERGER_PAIRS), mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
     qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin],
 };
 
 export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] {
   const params = opts.riwayah ?? QALUN;
   if (params.id !== QALUN.id) throw new RangeError("Qālūn profile requires Qālūn parameters");
+  if ((params.noonYasin && params.noonYasin !== "izhar") || (params.noonQalam && params.noonQalam !== "izhar"))
+    throw new RangeError("Qālūn reads the opening nūn clearly in both sūrahs");
   return annotateWithProfile(verse, { ...opts, riwayah: params }, QALUN_PROFILE);
 }

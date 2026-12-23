@@ -1,8 +1,32 @@
 import type { Annotation } from "../../annotation.js";
-import { HEH, TEH_MARBUTA } from "../../chars.js";
-import type { Reading } from "./phonology.js";
+import { HEH, TEH_MARBUTA, THAL, WAW, YEH } from "../../chars.js";
+import type { Reading, ReadingItem } from "./phonology.js";
 import { emitRule } from "./reading-rules.js";
 import { isJalalahHeh } from "./article.js";
+import { isKnownFeminineOpenTa } from "./open-ta.js";
+
+/** The restricted approach to pronominal hāʾ excludes rawm/ishmām only
+ * after u/i and their wāw/yāʾ. In the other contexts it is available even
+ * before a complete pronominal lexicon is supplied. */
+export function haStopAvailable(reading: Reading, index: number): boolean {
+  const current = reading.items[index];
+  if (!current || !("origin" in current)) return false;
+  const earlier: ReadingItem[] = [];
+  for (let i = index - 1; i >= 0; i--) {
+    const item = reading.items[i]!;
+    if (item.kind === "word-boundary" || item.kind === "verse-boundary") break;
+    if (item.kind !== "omitted") earlier.push(item);
+  }
+  // Hādhihi is a demonstrative, not the pronominal hāʾ governed by the
+  // disputed restriction. Its final kasrah admits rawm.
+  const consonants = earlier.filter((item): item is Extract<ReadingItem, { kind: "consonant" }> => item.kind === "consonant");
+  if (consonants[0]?.base === THAL && consonants[1]?.base === HEH &&
+      earlier.some((item) => item.kind === "vowel" && item.length === "long" && item.vowel === "fatha")) return true;
+  const previous = earlier[0];
+  if (previous?.kind === "vowel") return previous.vowel === "fatha";
+  if (previous?.kind === "consonant" && previous.sakin) return previous.base !== WAW && previous.base !== YEH;
+  return false;
+}
 
 /** Stop alternatives on ordinary final consonants; special pronominal-hāʾ
  * policies require additional lexical data. */
@@ -13,6 +37,11 @@ export function stopRules(reading: Reading): Annotation[] {
     const item = reading.items[index]!;
     if ((item.kind !== "consonant" && item.kind !== "hamzah") || !item.stopTail) continue;
     const origin = item.origin;
+    if (item.kind === "consonant" && isKnownFeminineOpenTa(reading, origin.word, origin.letter)) {
+      const annotation = emitRule(reading, "waqf-ta-maftuha", origin, origin.range[1]);
+      annotation.citation = { text: "shatibiyyah", lines: [376, 378] };
+      out.push(annotation);
+    }
     if (item.kind === "consonant" && item.sourceBase === TEH_MARBUTA) {
       const name = { arabic: "الوقف على هاء التأنيث", transliteration: "waqf ʿalā hāʾ al-taʾnīth", english: "stop on feminine hāʾ" };
       out.push({ rule: "waqf-ta-marbuta", name, range: [origin.range[0], origin.range[1]],
@@ -22,7 +51,9 @@ export function stopRules(reading: Reading): Annotation[] {
     }
     // Shāṭibiyyah 373 excludes feminine hāʾ and plural mīm. Hāʾ al-kināyah
     // needs separate lexical restrictions; do not infer its alternatives.
-    if (item.kind === "consonant" && ((item.sourceBase === HEH && item.haKinayahStop !== "allow" && !isJalalahHeh(reading, index)) || item.sourceBase === TEH_MARBUTA || item.mimJam === "stop")) continue;
+    if (item.kind === "consonant" && ((item.sourceBase === HEH && item.haKinayahStop !== "allow" &&
+        (item.haKinayahStop === "restricted" || (!isJalalahHeh(reading, index) && !haStopAvailable(reading, index)))) ||
+        item.sourceBase === TEH_MARBUTA || item.mimJam === "stop")) continue;
     if (item.sourceVowel === "damma" || item.sourceTanwin === "damm") {
       const rawm = emitRule(reading, "rawm", origin, origin.range[1]), ishmam = emitRule(reading, "ishmam", origin, origin.range[1]);
       if (item.kind === "consonant" && item.haKinayahStop) {

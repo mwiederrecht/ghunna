@@ -46,4 +46,16 @@ describe("Qālūn's general two-word hamzah policy", () => {
       expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
     }
   });
+  it("recovers a softened first hamzah with matching kasrah or ḍammah", () => {
+    for (const [target, source] of [["هَٰؤُلَا إِنْ", "هَٰٓؤُلَآءِ إِنْ"], ["أَوْلِيَا إِنْ", "أَوْلِيَآءِ إِنْ"],
+      ["نَشَا أُرِيدُ", "نَشَآءُ أُرِيدُ"]] as const) {
+      const tokens = tokenize(target, { profile: "kfgqpc" }), alignedSourceWords = tokenize(source).words;
+      const readAt = (stop = false) => withCrossHamzas({ ...qalunReading(target, readingInput(tokens, boundariesFor(tokens, stop ? { stopAt: 0 } : {}, "continue")),
+        { alignedSourceWords, riwayah: QALUN }), verseRef: { surah: 2, ayah: 5 } }, QALUN, qalunCrossHamzaPolicy);
+      expect(readAt().items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
+      expect(readAt().items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word: 0 }) }));
+      expect(crossHamzaRules(readAt(true))).toEqual([]);
+      expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
+    }
+  });
 });

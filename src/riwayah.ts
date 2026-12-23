@@ -58,6 +58,8 @@ export interface RiwayahParams {
   tawrah?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
+  /** Treatment of the final nūn in yā-sīn before wa-l-qurʾān. */
+  noonYasin?: "idgham" | "izhar";
   /** Qālūn's two transmitted readings at yalhath dhālika. */
   yalhath?: "izhar" | "idgham";
   /** Qālūn's two transmitted readings at irkab maʿanā. */

@@ -1,10 +1,16 @@
 import type { Annotation, HafsRuleId } from "../../annotation.js";
 import { BEH, DAL, KAF, LAM, MEEM, NOON, QAF, REH, TAH, TEH, THAL, THEH, ZAH } from "../../chars.js";
-import type { Merger, Reading } from "./phonology.js";
+import type { Merger, Reading, SoundOrigin } from "./phonology.js";
 import { consonantBase, emitRule, localEnd, nextConsonant } from "./reading-rules.js";
 
 /** The first consonant is sākin. Other riwāyāt supply their own pair table. */
-export interface MergerPair { readonly first: number; readonly second: number; readonly rule: "idgham-mutajanisayn" | "idgham-mutaqaribayn" }
+export interface MergerPair {
+  readonly first: number;
+  readonly second: number;
+  readonly rule: "idgham-mutajanisayn" | "idgham-mutaqaribayn";
+  readonly applies?: (reading: Reading, first: SoundOrigin, second: SoundOrigin) => boolean;
+  readonly poemLines?: readonly number[];
+}
 export const HAFS_MERGER_PAIRS: readonly MergerPair[] = [
   ...[[TEH, TAH], [TAH, TEH], [TEH, DAL], [DAL, TEH], [THAL, ZAH], [THEH, THAL], [BEH, MEEM]].map(([first, second]) => ({ first: first!, second: second!, rule: "idgham-mutajanisayn" as const })),
   ...[[LAM, REH], [QAF, KAF]].map(([first, second]) => ({ first: first!, second: second!, rule: "idgham-mutaqaribayn" as const })),
@@ -19,7 +25,9 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
     if (!next || next.crossedSakt || next.crossedWasl) return;
     if (item.lin && (next.external || next.sound.origin.word !== item.origin.word)) return;
     const base = consonantBase(next.sound);
-    const rule: HafsRuleId | undefined = item.base === base ? "idgham-mithlayn" : pairs.find((pair) => pair.first === item.base && pair.second === base)?.rule;
+    const pair = pairs.find((candidate) => candidate.first === item.base && candidate.second === base &&
+      (!candidate.applies || candidate.applies(reading, item.origin, next.sound.origin)));
+    const rule: HafsRuleId | undefined = item.base === base ? "idgham-mithlayn" : pair?.rule;
     if (!rule) return;
     const choice = reading.mergerChoices?.find((c) => c.first.word === item.origin.word && c.first.letter === item.origin.letter);
     if (choice?.selected === "izhar") {
@@ -32,6 +40,7 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
       return;
     }
     const annotation = emitRule(reading, rule, item.origin, localEnd(item.origin, next), base);
+    if (pair?.poemLines?.length) annotation.citation = { text: "shatibiyyah", lines: [...pair.poemLines] };
     if (choice) { annotation.citation = { text: "shatibiyyah", lines: [...choice.poemLines] }; annotation.wajh = { selected: choice.selected, options: [...choice.options] }; }
     annotations.push(annotation);
     consumed.add(`${item.origin.word}:${item.origin.letter}`);

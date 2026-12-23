@@ -1,11 +1,13 @@
 import { AIN, ALEF, ALEF_MAKSURA, BEH, DAD, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, TEH_MARBUTA, THAL, THEH, WAW, WAW_HAMZA, YEH, YEH_HAMZA, ZAH, ZAIN } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
+import { hafsSilentCarrier } from "./hafs-silence.js";
 
 /** Recitation data, applied without consulting printed outcome marks. */
 export interface ReadingExceptions {
   softenedHamza(word: readonly ReadingPosition[], index: number): boolean;
   inclinedVowel(word: readonly ReadingPosition[], index: number): boolean;
   waslVerbVowel?(word: readonly ReadingPosition[]): "damma" | "kasra" | undefined;
+  silentCarrier?(word: readonly ReadingPosition[], index: number): "always" | "wasl" | undefined;
   consonantSubstitution?(word: readonly ReadingPosition[], index: number): number | undefined;
   taamanna?(word: readonly ReadingPosition[], index: number): boolean;
 }
@@ -32,6 +34,7 @@ const startsWithStem = (word: readonly ReadingPosition[], stem: readonly number[
  * the project's Tanzil specification. Match vocalized lexical identity, not
  * the mushaf's tashīl or imālah sign. */
 export const HAFS_READING_EXCEPTIONS: ReadingExceptions = {
+  silentCarrier: hafsSilentCarrier,
   softenedHamza: (word, index) => index === 1 && !!word[0] && HAMZA_FAMILY.has(word[0]!.base) &&
     word[1]?.base === ALEF && word[2]?.base === AIN && word[3]?.base === JEEM &&
     word[4]?.base === MEEM && [YEH, ALEF_MAKSURA].includes(word[5]?.base ?? -1) && word[5]?.tanwin === "damm",

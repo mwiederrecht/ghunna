@@ -1,4 +1,4 @@
-import { FEH, HEH, LAM, WAW, YEH } from "../../chars.js";
+import { ALEF_MAKSURA, FEH, HEH, LAM, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 
@@ -13,7 +13,8 @@ export function qalunHuwaHiya(target: readonly ReadingPosition[], source: Word, 
   const thumma = target.length === 2 && target[0]?.base === HEH && target[1]?.base === WAW &&
     target[0].word === 12 && ref?.surah === 28 && ref.ayah === 61;
   if (!prefixed && !thumma) return undefined;
-  if (target.some((p, i) => p.base !== source.letters[i]?.base)) return undefined;
+  if (target.some((p, i) => p.base !== source.letters[i]?.base &&
+      !([YEH, ALEF_MAKSURA].includes(p.base) && [YEH, ALEF_MAKSURA].includes(source.letters[i]?.base ?? -1)))) return undefined;
   const index = prefixed ? 1 : 0;
   if (source.letters[index]?.vowel !== (target[index + 1]?.base === WAW ? "damma" : "kasra")) return undefined;
   return { index, sukun: prefixed || !start };

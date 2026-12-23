@@ -1,5 +1,6 @@
 import type { Annotation, HafsRuleId } from "../../annotation.js";
-import { ISTILA_LETTERS, REH, YEH } from "../../chars.js";
+import { ISTILA_LETTERS, QAF, REH, YEH } from "../../chars.js";
+import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem } from "./phonology.js";
 import { emitRule, nextConsonant } from "./reading-rules.js";
 
@@ -28,7 +29,7 @@ function previousSound(reading: Reading, from: number, word: number): { item: Re
 }
 
 /** Basic rāʾ weight; recitation-specific options can replace this pass. */
-export function raRules(reading: Reading): Annotation[] {
+export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] {
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
     if (item.kind !== "consonant" || item.base !== REH) return;
@@ -36,6 +37,7 @@ export function raRules(reading: Reading): Annotation[] {
     const ownVowel = vowelAfter(reading, index);
     let rule: HafsRuleId = ownVowel === "kasra" ? "ra-tarqiq" : "ra-tafkhim";
     let flagged = false;
+    let firqChoice: "tarqiq" | "tafkhim" | undefined;
     if (!ownVowel) {
       const previous = previousSound(reading, index, item.origin.word);
       if (previous?.item.kind === "vowel" && (previous.item.vowel === "kasra" || previous.item.quality === "imala")) {
@@ -43,7 +45,12 @@ export function raRules(reading: Reading): Annotation[] {
         if (!item.stopTail) {
           const next = nextConsonant(reading, index);
           if (next && !next.external && next.sound.origin.word === item.origin.word && next.sound.kind === "consonant" && ISTILA_LETTERS.has(next.sound.base)) {
-            if (vowelAfter(reading, next.index) === "kasra") flagged = true;
+            const nextVowel = vowelAfter(reading, next.index) ?? next.sound.sourceVowel ??
+              (next.sound.sourceTanwin === "kasr" ? "kasra" : next.sound.sourceTanwin === "damm" ? "damma" : next.sound.sourceTanwin === "fath" ? "fatha" : undefined);
+            if (nextVowel === "kasra" && next.sound.base === QAF) {
+              firqChoice = params?.raFirq ?? "tarqiq";
+              rule = firqChoice === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim";
+            } else if (nextVowel === "kasra") flagged = true;
             else rule = "ra-tafkhim";
           }
         }
@@ -53,9 +60,17 @@ export function raRules(reading: Reading): Annotation[] {
           rule = ISTILA_LETTERS.has(previous.item.base) ? "ra-tafkhim" : "ra-tarqiq";
           flagged = ISTILA_LETTERS.has(previous.item.base);
         }
+      } else if (item.stopTail && previous?.item.kind === "hamzah" && previous.item.vowel === null &&
+          !previous.item.sourceVowel && !previous.item.sourceTanwin) {
+        const before = previousSound(reading, previous.index, item.origin.word);
+        if (before?.item.kind === "vowel" && before.item.vowel === "kasra") rule = "ra-tarqiq";
       } else if (!previous) flagged = true;
     }
     const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
+    if (firqChoice) {
+      annotation.wajh = { selected: firqChoice, options: ["tarqiq", "tafkhim"] };
+      annotation.citation = { text: "shatibiyyah", lines: [350, 351] };
+    }
     if (flagged) annotation.confidence = "flagged";
     out.push(annotation);
   });

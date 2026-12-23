@@ -20,6 +20,7 @@ for (const line of CORPUS_LINES.split("\n")) {
 }
 const started = Date.now(), reasons = new Map<string, number>(), examples = new Map<string, string[]>();
 const anaEvidence = new Map<string, number>();
+const allStops = process.argv.includes("--all-stops");
 let words = 0, resolvedWords = 0, readings = 0, zeroInvariantVerses = 0;
 for (const row of rows) {
   const ref = `${row.sura_no}:${row.aya_no}`, text = corpus.get(row.sura_no, row.aya_no)!;
@@ -27,7 +28,10 @@ for (const row of rows) {
   const aligned = alignedTanzilWords(corpus, source, row.sura_no, row.aya_no);
   const opts = aligned ? { alignedSourceWords: aligned, verseRef: { surah: row.sura_no, ayah: row.aya_no } } : { verseRef: { surah: row.sura_no, ayah: row.aya_no } };
   words += tokens.words.length;
-  for (const [mode, boundaries] of [["continue", {}], ["stop", {}], ["continue", { startFresh: true }]] as const) {
+  const variants: Array<readonly ["continue" | "stop", { startFresh?: boolean; stopAt?: number }]> =
+    [["continue", {}], ["stop", {}], ["continue", { startFresh: true }]];
+  if (allStops) for (let word = 0; word + 1 < tokens.words.length; word++) variants.push(["continue", { stopAt: word }]);
+  for (const [mode, boundaries] of variants) {
     const reading = qalunReading(text, readingInput(tokens, boundariesFor(tokens, boundaries, mode)), opts);
     const covered = new Set<string>(), unknownWords = new Map<number, string>();
     for (const item of reading.items) {

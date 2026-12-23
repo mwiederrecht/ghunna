@@ -22,12 +22,30 @@ describe("shared stop treatments", () => {
       expect(annotateShared(tokenize(text)).some((a) => a.rule === "waqf-ta-marbuta")).toBe(false);
     }
   });
+  it("identifies the sourced open-tāʾ feminine words without misclassifying a verb", () => {
+    for (const text of ["رَحْمَتَ", "نِعْمَتَ", "بَقِيَّتُ"]) {
+      expect(annotateShared(tokenize(text), { mode: "stop" })).toContainEqual(expect.objectContaining({ rule: "waqf-ta-maftuha",
+        citation: { text: "shatibiyyah", lines: [376, 378] } }));
+      expect(annotateShared(tokenize(text)).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false);
+    }
+    expect(annotateShared(tokenize("أَنْعَمْتَ"), { mode: "stop" }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false);
+  });
   it("retains the same stop options on a final hamzah", () => {
     for (const text of ["شَآءُ", "بَرِيٓءٌ", "ٱلسَّمَآءِ"]) {
       const result = annotateShared(tokenize(text), { mode: "stop" });
       expect(result.some((a) => a.rule === "rawm")).toBe(true);
     }
     expect(annotateShared(tokenize("شَآءَ"), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(false);
+  });
+  it("permits stop vowels on hāʾ where the restricted approach permits them", () => {
+    for (const text of ["أَنَّهُ", "مِنْهُ", "وَجْهُ"]) {
+      const result = annotateShared(tokenize(text), { mode: "stop" });
+      expect(result.some((a) => a.rule === "rawm")).toBe(true);
+      expect(result.some((a) => a.rule === "ishmam")).toBe(true);
+      expect(annotateShared(tokenize(text)).some((a) => a.rule === "rawm" || a.rule === "ishmam")).toBe(false);
+    }
+    expect(annotateShared(tokenize("هَٰذِهِ"), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(true);
+    expect(annotateShared(tokenize("فِيهِ"), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(false);
   });
   it("preserves a partial vowel on the selected rawm reading", () => {
     const rawm = { ...HAFS_SHATIBIYYAH, stopVowel: "rawm" as const };

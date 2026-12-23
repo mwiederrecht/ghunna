@@ -13,8 +13,11 @@ utterance starts; a stop makes the following word a start. `resolveReading`
 turns that stream into `Reading` events (`phonology.ts`): consonants, short and
 long vowels, hamzah, tanwīn, waṣl, omitted positions and explicit uncertainty.
 Each sound carries its word index, letter index and source range. Lexical
-exceptions are supplied through `ReadingExceptions`; printed outcome signs
-are not rule inputs. Opening-letter names are expanded separately.
+exceptions are supplied through `ReadingExceptions`. Ordinary outcome hints
+are not rule inputs. The Tanzil adapter still forwards the two printed zero
+signs as `silent`; replacing those with independently sourced spelling and
+lexical policies is outstanding. The Qālūn reader clears those flags and
+uses its own partial carrier policies. Opening-letter names are expanded separately.
 `mergedInto` and `mergedFrom` preserve the source partners of a merger; an
 origin tagged `following` uses offsets in the following text, never offsets
 in the current verse. Long vowels identify their carrier where it is known;
@@ -31,8 +34,9 @@ counts; the original Ḥafṣ engine generally omits them, so comparisons must
 show that difference explicitly rather than assume equal metadata.
 
 The current Tanzil audit covers 6,236 verses and a stop after every word, with
-no explicitly unresolved positions and no change after outcome hints are
-removed. The continue/stop comparison classifies all observed span differences;
+no explicitly unresolved positions and no change after ordinary outcome hints
+are removed. The audit separately measures the remaining dependence on Tanzil
+zero signs. The continue/stop comparison classifies all observed span differences;
 its source-backed categories include dropped hāʾ ṣilah at a stop, two ṣād/sīn
 sites, divine-name lām after a linking kasrah, and alternative hāʾ stop
 approaches. These checks do not establish complete phonetic accuracy or prove
@@ -74,7 +78,10 @@ and irkab maʿanā in its own verse and word count.
 `farsh.ts` indexes entries either by `(surah, ayah, word)` in the selected
 recitation's own count or by a hint-free vocalized word key. Entries carry
 poem lines, named readings and a parameter choice; the first reading is the
-default. Recitation-specific orthographic variants require separate keys.
+default. A resolver can retain selected and available named lexical readings
+in `Reading.farshReadings`, including a source range and poem lines, without
+inventing a tajwīd rule id for an ordinary word change. Recitation-specific
+orthographic variants require separate keys.
 `withYaat` changes the resolved sound from a cited policy, and
 `lexicalRules` renders its named choices; reduced-vowel choices remain in the
 reading where the public annotation catalog lacks a dedicated rule id.

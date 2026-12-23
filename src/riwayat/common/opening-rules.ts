@@ -43,8 +43,13 @@ export function openingRules(reading: Reading, params: RiwayahParams): Annotatio
       out.push(emitRule(reading, "ikhfa-haqiqi", name.origin, nextName.origin.range[1], nextName.base));
     } else if (!nextName) {
       const next = nextConsonant(reading, name.lastIndex);
-      if (next?.sound.kind === "consonant" && next.sound.base === WAW && !next.crossedSakt)
-        out.push(emitRule(reading, "izhar-mutlaq", name.origin, name.origin.range[1], WAW));
+      if (next?.sound.kind === "consonant" && next.sound.base === WAW && !next.crossedSakt) {
+        const treatment = (reading.verseRef?.surah === 68 ? params.noonQalam : params.noonYasin) ?? "izhar";
+        const annotation = emitRule(reading, treatment === "idgham" ? "idgham-bighunnah" : "izhar-mutlaq",
+          name.origin, treatment === "idgham" ? localEnd(name.origin, next) : name.origin.range[1], WAW);
+        annotation.citation = { text: "shatibiyyah", lines: [281] };
+        out.push(annotation);
+      }
       else if (next?.sound.kind === "consonant" && IKHFA_LETTERS.has(next.sound.base) && !next.crossedSakt)
         out.push(emitRule(reading, "ikhfa-haqiqi", name.origin, localEnd(name.origin, next), next.sound.base));
     }

@@ -8,6 +8,7 @@ import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { haKinayahRules, withHaKinayah } from "../src/riwayat/common/ha-kinayah.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
 import { QALUN_HA_WORDS, qalunHaPolicy } from "../src/riwayat/qalun/ha-kinayah.js";
+import { stopRules } from "../src/riwayat/common/stops.js";
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
 const corpus = loadRiwayahCorpus(rows);
@@ -43,5 +44,16 @@ describe("Qālūn's cited hāʾ exceptions", () => {
     const site = QALUN_HA_WORDS[0]!, text = corpus.get(site.surah, site.ayah)!, tokens = tokenize(text, { profile: "kfgqpc" });
     const reading = qalunReading(text, readingInput(tokens, boundariesFor(tokens, {}, "continue")), { verseRef: { surah: 5, ayah: site.ayah } });
     expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word)).toBe(true);
+  });
+  it("honors both sourced approaches to rawm on pronominal hāʾ", () => {
+    const site = QALUN_HA_WORDS.find((entry) => entry.parameter === "yatihiHa")!;
+    const text = corpus.get(site.surah, site.ayah)!, tokens = tokenize(text, { profile: "kfgqpc" });
+    const read = (stopHaKinayah: "restricted" | "allow-all") => {
+      const params = { ...QALUN, stopHaKinayah }, verseRef = { surah: site.surah, ayah: site.ayah };
+      const reading = qalunReading(text, readingInput(tokens, boundariesFor(tokens, { stopAt: site.word }, "continue")), { verseRef, riwayah: params });
+      return withHaKinayah({ ...reading, verseRef }, qalunHaPolicy(params));
+    };
+    expect(stopRules(read("restricted")).some((a) => a.rule === "rawm" && a.range[0] === tokens.words[site.word]!.letters.at(-1)!.start)).toBe(false);
+    expect(stopRules(read("allow-all")).some((a) => a.rule === "rawm" && a.range[0] === tokens.words[site.word]!.letters.at(-1)!.start)).toBe(true);
   });
 });

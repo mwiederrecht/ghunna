@@ -1,6 +1,7 @@
 import type { Annotation, RuleId } from "../../annotation.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Tanwin, Vowel } from "../../tokenizer.js";
+import type { FarshReading } from "./farsh.js";
 
 /** Source offsets are codepoints in the verse, never UTF-16 indices. */
 export interface SoundOrigin {
@@ -53,6 +54,17 @@ export interface Reading {
   readonly vowelChoices?: readonly VowelChoice[];
   readonly openingJunctions?: readonly OpeningJunction[];
   readonly maddOverrides?: readonly MaddOverride[];
+  readonly farshReadings?: readonly FarshOutcome[];
+}
+
+/** Lexical variation without forcing a non-tajwīd change into a rule id. */
+export interface FarshOutcome {
+  readonly origin: SoundOrigin;
+  readonly end: number;
+  readonly parameter: string;
+  readonly selected: FarshReading;
+  readonly readings: readonly FarshReading[];
+  readonly poemLines: readonly number[];
 }
 
 export interface MaddOverride {
@@ -73,8 +85,8 @@ export interface OpeningJunction {
 
 export interface VowelChoice {
   readonly origin: SoundOrigin;
-  readonly selected: "ikhtilas" | "sukun";
-  readonly options: readonly ("ikhtilas" | "sukun")[];
+  readonly selected: "ikhtilas" | "sukun" | "kasra";
+  readonly options: readonly ("ikhtilas" | "sukun" | "kasra")[];
   readonly poemLines: readonly number[];
 }
 

@@ -10,7 +10,8 @@ const examples = new Map<string, string[]>();
 const stems = new Map<string, number>();
 const started = Date.now();
 let verses = 0, words = 0, reads = 0;
-let hintInvariantVerses = 0;
+let hintInvariantVerses = 0, zeroInvariantVerses = 0;
+const zeroDependentExamples: string[] = [];
 const outcomeMarks = new Set([0x0653, 0x06e2, 0x06ed, 0x06ea, 0x06ec, 0x06eb, 0x06dc, 0x06e3]);
 function signature(reading: ReturnType<typeof resolveReading>): string {
   const origin = (o: { word: number; letter: number }) => ({ word: o.word, letter: o.letter });
@@ -32,6 +33,11 @@ for (const row of CORPUS_LINES.split("\n")) {
   const strippedReading = resolveReading(stripped, readingInput(strippedTokens, boundariesFor(strippedTokens, {}, "continue")));
   if (signature(originalReading) !== signature(strippedReading)) throw new Error(`Outcome hint changed the reading at ${ref}`);
   hintInvariantVerses++;
+  const withoutZeros = [...text].filter((ch) => ch.codePointAt(0) !== 0x06df && ch.codePointAt(0) !== 0x06e0).join("");
+  const zeroTokens = tokenize(withoutZeros);
+  const zeroReading = resolveReading(withoutZeros, readingInput(zeroTokens, boundariesFor(zeroTokens, {}, "continue")));
+  if (signature(originalReading) === signature(zeroReading)) zeroInvariantVerses++;
+  else if (zeroDependentExamples.length < 5) zeroDependentExamples.push(ref);
   const variants: Array<readonly ["continue" | "stop", { startFresh?: boolean; stopAt?: number }]> = [
     ["continue", {}], ["stop", {}], ["continue", { startFresh: true }],
     ...tokens.words.map((word) => ["continue", { stopAt: word.index }] as const),
@@ -61,5 +67,5 @@ for (const row of CORPUS_LINES.split("\n")) {
   }
 }
 if (verses !== 6236) throw new Error(`Unexpected verse count ${verses}`);
-console.log(JSON.stringify({ verses, words, reads, hintInvariantVerses, elapsedMs: Date.now() - started, unresolved: Object.fromEntries(reasons), examples: Object.fromEntries(examples), stems: Object.fromEntries([...stems].sort((a, b) => b[1] - a[1]).slice(0, 25)) }, null, 2));
+console.log(JSON.stringify({ verses, words, reads, hintInvariantVerses, zeroInvariantVerses, zeroDependentExamples, elapsedMs: Date.now() - started, unresolved: Object.fromEntries(reasons), examples: Object.fromEntries(examples), stems: Object.fromEntries([...stems].sort((a, b) => b[1] - a[1]).slice(0, 25)) }, null, 2));
 if (reasons.size) process.exitCode = 1;

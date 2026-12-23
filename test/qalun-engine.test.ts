@@ -23,10 +23,21 @@ describe("experimental Qālūn pass composition", () => {
     expect(run("أَنَا أَخُوكَ", "أَنَا۠ أَخُوكَ", { stopAt: 0 }).some((a) => a.name.english === "alif of anā")).toBe(false);
     expect(run("أَنَا نَذِيرٌ", "أَنَا۠ نَذِيرٌ").some((a) => a.name.english === "alif of anā")).toBe(false);
   });
+  it("uses the selected plural-mīm link and its munfaṣil length", () => {
+    const params = { ...QALUN, mimJam: "sila" as const, maddMunfasil: 4 };
+    const text = "عَلَيْهِمْ أَنْعَمْتَ";
+    const linked = run(text, text, { riwayah: params });
+    expect(linked).toContainEqual(expect.objectContaining({ rule: "sila-mim-jam" }));
+    expect(linked).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 4 }));
+    const stopped = run(text, text, { riwayah: params, stopAt: 0 });
+    expect(stopped.some((a) => a.rule === "sila-mim-jam" || a.rule === "madd-munfasil")).toBe(false);
+    expect(run("عَلَيْهِمْ رَحْمَةٌ", "عَلَيْهِمْ رَحْمَةٌ", { riwayah: params }).some((a) => a.rule === "madd-munfasil")).toBe(false);
+  });
   it("constructs both mode from concrete readings and checks the profile", () => {
     const target = "مِنْ قَبْلُ", source = "مِنْ قَبْلُ";
     expect(run(target, source, { mode: "both" })).toEqual(mergeReadings(run(target, source, { mode: "continue" }), run(target, source, { mode: "stop" })));
     expect(() => run(target, source, { riwayah: { ...QALUN, id: "other" } })).toThrow(RangeError);
+    expect(() => run(target, source, { riwayah: { ...QALUN, noonYasin: "idgham" } })).toThrow(RangeError);
   });
   it("uses the following verse's own alignment for a connected junction", () => {
     const opts = { followingText: "رَبِّهِمْ", alignedFollowingWords: tokenize("رَبِّهِمْ").words };
@@ -44,5 +55,15 @@ describe("experimental Qālūn pass composition", () => {
     }
     expect(run("طَسِٓ تِلْكَ", "طس تِلْكَ", { verseRef: { surah: 27, ayah: 1 } }))
       .toContainEqual(expect.objectContaining({ rule: "ikhfa-haqiqi" }));
+  });
+  it("merges the dhāl of akhadhta forms into tāʾ, only within that family", () => {
+    for (const [target, source] of [["أَخَذْتُّمْ", "أَخَذْتُمْ"], ["أَخَذْتَّ", "أَخَذْتَ"],
+      ["اَتَّخَذْتُّمُ", "ٱتَّخَذْتُمُ"]] as const) {
+      for (const opts of [{ startFresh: true }, { mode: "stop" as const }]) {
+        expect(run(target, source, opts)).toContainEqual(expect.objectContaining({ rule: "idgham-mutajanisayn",
+          citation: { text: "shatibiyyah", lines: [283] } }));
+      }
+    }
+    expect(run("إِذْ تَبَرَّأَ", "إِذْ تَبَرَّأَ").some((a) => a.rule === "idgham-mutajanisayn")).toBe(false);
   });
 });

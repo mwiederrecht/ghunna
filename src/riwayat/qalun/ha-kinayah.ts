@@ -40,6 +40,7 @@ export function qalunHaPolicy(params: RiwayahParams): HaKinayahPolicy {
   const locate = (origin: SoundOrigin, reading: Reading) => QALUN_HA_WORDS.find((site) => site.surah === reading.verseRef?.surah &&
     site.ayah === reading.verseRef.ayah && site.word === origin.word && site.bases.length - 1 === origin.letter);
   return {
+    stopApproach: params.stopHaKinayah ?? "restricted",
     isKinayah: (origin, reading) => !!locate(origin, reading),
     treatment: () => "qasr",
     choice: (origin, reading) => {
