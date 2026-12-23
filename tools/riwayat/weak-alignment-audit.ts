@@ -11,11 +11,13 @@ import { alignWords } from "../../src/riwayat/common/word-alignment.js";
 import { tanwinSkeleton } from "../../src/riwayat/common/tanwin-key.js";
 import { independentHafsMatches,normalizeHafsEvidenceText } from "./independent-ibdal.js";
 import { compareHafsSources } from "./alignment-ledger.js";
+import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_WEAK_NAMED_DIFFERENCES } from "./warsh-farsh-alignment.js";
 
 type Indexed={ayah:number;word:Word};
 type Status="exact"|"iqlab-sign"|"maddah-sign"|"both-signs"|"unavailable"|"different-verse"|"different-position"|"segmentation"|"source-difference"|"neighbor-difference";
 export interface WeakAlignmentAudit {
   counts:Record<Status,number>;
+  verified:Array<{ref:string;source:string;independent:string;status:Status;shatibiyyah?:string}>;
   issues:Array<{ref:string;source:string;independent?:string;status:Status}>;
 }
 
@@ -24,7 +26,7 @@ export interface WeakAlignmentAudit {
  * position; the two editions' source features and neighbors must agree.
  * Tanzil prefixes four basmalah words to most first verses; identify that
  * prefix against its own 1:1 and adjust positions only when lengths agree. */
-export function weakAlignmentAudit():WeakAlignmentAudit {
+export function weakAlignmentAudit(includeAdjacentWeak=false):WeakAlignmentAudit {
   const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
   const independent=independentHafsMatches(corpus),tanzil=new Map<string,string>(),hafs=new Map<string,string>();
   for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
@@ -35,7 +37,9 @@ export function weakAlignmentAudit():WeakAlignmentAudit {
   const basmala=tokenize(tanzil.get("1:1")!).words.map(tanwinSkeleton);
   const hafsBasmala=tokenize(hafs.get("1:1")!,{profile:"kfgqpc"}).words;
   const counts:Record<Status,number>={exact:0,"iqlab-sign":0,"maddah-sign":0,"both-signs":0,unavailable:0,"different-verse":0,"different-position":0,segmentation:0,"source-difference":0,"neighbor-difference":0};
-  const issues:WeakAlignmentAudit["issues"]=[];
+  const issues:WeakAlignmentAudit["issues"]=[],verified:WeakAlignmentAudit["verified"]=[];
+  const namedDifferences=new Map([...WARSH_FARSH_WORD_DIFFERENCES,...WARSH_WEAK_NAMED_DIFFERENCES]
+    .map(entry=>[entry.target,entry]));
   for(let surah=1;surah<=114;surah++){
     const target:Indexed[]=[],source:Indexed[]=[],verses=new Map<number,{tanzil:readonly Word[];hafs:readonly Word[];offset:number|undefined}>();
     for(let ayah=1;;ayah++){
@@ -70,9 +74,47 @@ export function weakAlignmentAudit():WeakAlignmentAudit {
     const pairs=alignWords(target.map(x=>x.word),source.map(x=>x.word));
     for(let i=0;i<target.length;i++){
       const pair=pairs[i],left=pairs[i-1],right=pairs[i+1];
-      if(pair?.strength!=="weak"||left?.strength!=="exact"||left.sourceIndex!==pair.sourceIndex-1||
-        right?.strength!=="exact"||right.sourceIndex!==pair.sourceIndex+1)continue;
-      const item=target[i]!,original=source[pair.sourceIndex]!,ind=independent.get(`${surah}:${item.ayah}`)?.[item.word.index];
+      if(pair?.strength!=="weak")continue;
+      const strictlyAnchored=left?.strength==="exact"&&left.sourceIndex===pair.sourceIndex-1&&
+        right?.strength==="exact"&&right.sourceIndex===pair.sourceIndex+1;
+      let boundedFirst=i,boundedLast=i;
+      if(!strictlyAnchored){
+        if(!includeAdjacentWeak)continue;
+        // Check an uninterrupted weak run only if exact neighbors bound it
+        // and every pair has the same source offset. This is diagnostic
+        // evidence about position, not proof that a reading is unchanged.
+        const offset=pair.sourceIndex-i;
+        let first=i,last=i;
+        while(first>0&&pairs[first-1]?.strength==="weak"&&pairs[first-1]!.sourceIndex-(first-1)===offset)first--;
+        while(last+1<pairs.length&&pairs[last+1]?.strength==="weak"&&pairs[last+1]!.sourceIndex-(last+1)===offset)last++;
+        if(last-first+1>3||pairs[first-1]?.strength!=="exact"||pairs[last+1]?.strength!=="exact"||
+          pairs[first-1]!.sourceIndex-(first-1)!==offset||pairs[last+1]!.sourceIndex-(last+1)!==offset)continue;
+        boundedFirst=first;boundedLast=last;
+      }
+      const item=target[i]!,original=source[pair.sourceIndex]!;
+      let ind=independent.get(`${surah}:${item.ayah}`)?.[item.word.index];
+      if(!ind&&includeAdjacentWeak&&!strictlyAnchored){
+        // The independent matcher deliberately declines adjacent weak
+        // words. Its two exact outside anchors must independently agree
+        // with the corresponding Kufan source positions before the word
+        // between them is checked against that edition at the same offset.
+        const corroboratesAnchor=(position:number):boolean=>{
+          const t=target[position],p=pairs[position];if(!t||!p)return false;
+          const s=source[p.sourceIndex],match=independent.get(`${surah}:${t.ayah}`)?.[t.word.index];
+          const verse=s&&verses.get(s.ayah);
+          if(!s||verse?.offset===undefined)return false;
+          const index=s.word.index-verse.offset,other=verse.hafs[index];
+          if(!other||tanwinSkeleton(t.word)!==tanwinSkeleton(other)||
+            compareHafsSources(s.word,other,followingIsBa(s.ayah,s.word.index,index))==="different")return false;
+          return !match||match.ayah===s.ayah&&match.word.index===index;
+        };
+        const verse=verses.get(original.ayah),index=verse?.offset===undefined?undefined:original.word.index-verse.offset;
+        const candidate=index===undefined?undefined:verse?.hafs[index];
+        const weak=(word:Word)=>tanwinSkeleton(word).replace(/[اوي]/gu,"");
+        if(candidate&&weak(item.word).length>1&&weak(item.word)===weak(candidate)&&
+          corroboratesAnchor(boundedFirst-1)&&corroboratesAnchor(boundedLast+1))
+          ind={ayah:original.ayah,word:candidate};
+      }
       const ref=`${surah}:${item.ayah}:${item.word.index}`,sourceRef=`${surah}:${original.ayah}:${original.word.index}`;
       const v=verses.get(original.ayah);let status:Status;
       if(!ind)status="unavailable";
@@ -94,12 +136,20 @@ export function weakAlignmentAudit():WeakAlignmentAudit {
         }
       }
       counts[status]++;
-      if(!["exact","iqlab-sign","maddah-sign","both-signs"].includes(status))issues.push({ref,source:sourceRef,...(ind?{independent:`${surah}:${ind.ayah}:${ind.word.index}`} : {}),status});
+      if(["exact","iqlab-sign","maddah-sign","both-signs"].includes(status)&&ind){
+        const named=namedDifferences.get(ref);
+        if(named&&named.hafs!==sourceRef)throw new Error(`Named difference has a different source position: ${ref}`);
+        verified.push({ref,source:sourceRef,independent:`${surah}:${ind.ayah}:${ind.word.index}`,status,
+          ...(named?{shatibiyyah:named.shatibiyyah}:{})});
+      }
+      else issues.push({ref,source:sourceRef,...(ind?{independent:`${surah}:${ind.ayah}:${ind.word.index}`} : {}),status});
     }
   }
-  return {counts,issues};
+  return {counts,verified,issues};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const result=weakAlignmentAudit();
-  console.log(JSON.stringify({counts:result.counts,issueCount:result.issues.length,...(process.argv.includes("--sites")?{issues:result.issues}:{})},null,2));
+  const result=weakAlignmentAudit(process.argv.includes("--adjacent"));
+  console.log(JSON.stringify({counts:result.counts,verified:result.verified.length,
+    namedDifferences:result.verified.filter(x=>x.shatibiyyah).length,issueCount:result.issues.length,
+    ...(process.argv.includes("--sites")?{verifiedSites:result.verified,issues:result.issues}:{})},null,2));
 }

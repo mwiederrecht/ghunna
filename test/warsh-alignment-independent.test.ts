@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { tokenize } from "../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords, alignmentTargetText } from "../src/riwayat/common/verse-alignment.js";
+import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
 
@@ -74,6 +75,32 @@ it.skipIf(!existsSync(warshPath)||!existsSync(hafsPath))(
     }
   });
 
+it.skipIf(!existsSync(warshPath)||!existsSync(hafsPath))(
+  "aligns adjacent orthographic changes at independently confirmed positions",()=>{
+    const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(warshPath,"utf8")));
+    const tanzil=new Map<string,string>();
+    for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
+      const [s,a,text]=line.split("|");if(s&&a&&text)tanzil.set(`${s}|${a}`,text);
+    }
+    const hafs=new Map<string,string>();
+    for(const row of JSON.parse(readFileSync(hafsPath,"utf8")) as Array<{sora:number;aya_no:number;aya_text:string}>)
+      hafs.set(`${row.sora}:${row.aya_no}`,row.aya_text.replace(/\s+[٠-٩]+$/u,""));
+    // The spellings differ, while both independent Ḥafṣ neighbors and the
+    // zero-based position agree with the Tanzil source in each case.
+    for(const [surah,ayah,sourceAyah,indices] of [
+      [2,101,102,[21,22]], [24,12,12,[4,5]], [55,49,50,[1,2]],
+    ] as const){
+      const source=tokenize(tanzil.get(`${surah}|${sourceAyah}`)!).words;
+      const independent=tokenize(alignmentTargetText(hafs.get(`${surah}:${sourceAyah}`)!),{profile:"kfgqpc"}).words;
+      expect(source.length).toBe(independent.length);
+      for(const index of indices){
+        for(const j of [index-1,index,index+1])
+          expect(compareHafsSources(source[j]!,independent[j]!,false),`${surah}:${sourceAyah}:${j}`).not.toBe("different");
+        expect(alignedTanzilWords(corpus,tanzil,surah,ayah,NAFI_ALIGNMENT_POLICY)?.[index],`${surah}:${ayah}:${index}`).toEqual(source[index]);
+      }
+    }
+  });
+
 it.skipIf(!existsSync(warshPath))("withholds source vowels for named differences in verb and initial forms",()=>{
   const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(warshPath,"utf8")));
   const source=new Map<string,string>();
@@ -88,4 +115,13 @@ it.skipIf(!existsSync(warshPath))("withholds source vowels for named differences
   // The first two target words are one source word; a whole source word
   // must not be supplied as the original of only the second target word.
   expect(alignedTanzilWords(corpus,source,37,17)?.[1]).toBeUndefined();
+  // Lines 220 and 1114: the source hamzah has a disputed origin and the
+  // readings differ, so it must not be borrowed as the target's original.
+  expect(alignedTanzilWords(corpus,source,104,8)?.[2]).toBeDefined();
+  expect(alignedTanzilWords(corpus,source,104,8,NAFI_ALIGNMENT_POLICY)?.[2]).toBeUndefined();
+  expect(alignedTanzilWords(corpus,source,104,8)?.[2]).toBeDefined();
+  // The adjacent-word recovery does not treat the named farsh differences
+  // at Shāṭibiyyah 458–459, 553 and 1071 as identical Ḥafṣ forms.
+  for(const [surah,ayah,index] of [[9,61,3],[21,88,0],[33,53,30],[39,66,7],[61,14,4],[61,14,5]])
+    expect(alignedTanzilWords(corpus,source,surah!,ayah!,NAFI_ALIGNMENT_POLICY)?.[index!],`${surah}:${ayah}:${index}`).toBeUndefined();
 });

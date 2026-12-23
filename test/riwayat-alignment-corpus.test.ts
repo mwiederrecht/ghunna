@@ -1,0 +1,68 @@
+import { existsSync, readFileSync } from "node:fs";
+import { expect, it } from "vitest";
+import { tokenize, type Word } from "../src/tokenizer.js";
+import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
+import { alignedTanzilWords, alignmentTargetText } from "../src/riwayat/common/verse-alignment.js";
+import { alignWords } from "../src/riwayat/common/word-alignment.js";
+import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
+import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
+
+const editions=[
+  ["warsh","vendor/riwayat/kfgqpc/warsh/warshData_v10.json"],
+  ["qaloon","vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json"],
+  ["shubah","vendor/riwayat/kfgqpc/shouba/ShoubaData08.json"],
+  ["duri","vendor/riwayat/kfgqpc/doori/DooriData_v09.json"],
+  ["susi","vendor/riwayat/kfgqpc/soosi/SoosiData09.json"],
+] as const;
+type Entry={ayah:number;word:Word};
+
+it.skipIf(!editions.every(([,path])=>existsSync(path)))(
+  "keeps supplied source words in order and checks their normalized letters across five editions",()=>{
+    const tanzil=new Map<string,string>();
+    for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
+      const [s,a,text]=line.split("|");if(s&&a&&text)tanzil.set(`${s}|${a}`,text);
+    }
+    const issues:string[]=[];
+    for(const [name,path] of editions){
+      const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
+      const policy=name==="warsh"||name==="qaloon"?NAFI_ALIGNMENT_POLICY:undefined;
+      for(let surah=1;surah<=114;surah++){
+        const target:Entry[]=[],source:Entry[]=[];
+        for(let ayah=1;;ayah++){
+          const text=corpus.get(surah,ayah);if(text===undefined)break;
+          for(const word of tokenize(alignmentTargetText(text),{profile:"kfgqpc"}).words)target.push({ayah,word});
+        }
+        for(let ayah=1;;ayah++){
+          const text=tanzil.get(`${surah}|${ayah}`);if(text===undefined)break;
+          for(const word of tokenize(text).words)source.push({ayah,word});
+        }
+        const raw=alignWords(target.map(x=>x.word),source.map(x=>x.word));
+        const sourcePositions=new Map<string,number[]>();
+        for(let i=0;i<source.length;i++){
+          const key=JSON.stringify(source[i]!.word),positions=sourcePositions.get(key)??[];
+          positions.push(i);sourcePositions.set(key,positions);
+        }
+        let previous=-1;
+        for(let i=0;i<target.length;i++){
+          const item=target[i]!,matched=alignedTanzilWords(corpus,tanzil,surah,item.ayah,policy)?.[item.word.index];
+          if(!matched)continue; // Gaps remain explicit; this test does not claim coverage.
+          const positions=sourcePositions.get(JSON.stringify(matched))??[];
+          const rawPosition=raw[i]?.sourceIndex;
+          const position=rawPosition!==undefined&&rawPosition>previous&&positions.includes(rawPosition)?rawPosition:
+            positions.find(index=>index>previous);
+          const ref=`${name}:${surah}:${item.ayah}:${item.word.index}`;
+          if(position===undefined){issues.push(`${ref}:source order`);continue;}
+          previous=position;
+          const a=tanwinSkeleton(item.word),b=tanwinSkeleton(source[position]!.word);
+          // For positional matching only: canonicalize hamzah seats, omit
+          // short signs, then ignore alif, wāw and yāʾ. This broad comparison
+          // does not establish that the two recitations pronounce a word alike.
+          const weak=(key:string)=>key.replace(/[اوي]/gu,"");
+          const citedException=(name==="warsh"||name==="qaloon")&&surah===6&&item.ayah===64&&item.word.index===11&&
+            source[position]!.ayah===63&&source[position]!.word.index===11; // Shāṭibiyyah 644.
+          if(a!==b&&(!weak(a)||weak(a)!==weak(b))&&!citedException)issues.push(`${ref}:different letters`);
+        }
+      }
+    }
+    expect(issues).toEqual([]);
+  },120_000);

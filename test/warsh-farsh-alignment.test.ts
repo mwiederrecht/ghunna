@@ -4,7 +4,7 @@ import { tokenize, type Word } from "../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { alignWords } from "../src/riwayat/common/word-alignment.js";
 import { alignedTanzilWords, alignmentTargetText } from "../src/riwayat/common/verse-alignment.js";
-import { nafiFollowingWordException } from "../src/riwayat/warsh/aligned-farsh.js";
+import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_ORTHOGRAPHIC_GAPS, WARSH_WORD_DIVISION_DIFFERENCES } from "../tools/riwayat/warsh-farsh-alignment.js";
 
 const warshPath="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
@@ -14,7 +14,7 @@ type Entry = {ref:string;word:Word};
 it("has unique cited farsh and explicit split/join groups",()=>{
   const targets=WARSH_FARSH_WORD_DIFFERENCES.map(x=>x.target);
   expect(new Set(targets).size).toBe(targets.length);
-  expect(targets).toHaveLength(105);
+  expect(targets).toHaveLength(106);
   for(const entry of WARSH_FARSH_WORD_DIFFERENCES){
     const [first,last=first]=entry.shatibiyyah.split("-").map(Number);
     expect(first).toBeGreaterThanOrEqual(445);expect(last).toBeLessThanOrEqual(1120);
@@ -55,7 +55,7 @@ it.skipIf(!existsSync(warshPath))("accounts for every still-unaligned raw Warsh 
     for(let i=0;i<target.length;i++){
       const ref=target[i]!.ref,listed=explanations.get(ref),pair=pairs[i];
       const ayah=Number(ref.split(":")[1]);
-      if(alignedTanzilWords(corpus,tanzil,surah,ayah,nafiFollowingWordException)?.[target[i]!.word.index])continue;
+      if(alignedTanzilWords(corpus,tanzil,surah,ayah,NAFI_ALIGNMENT_POLICY)?.[target[i]!.word.index])continue;
       if(pair){
         if(listed){expect(listed).toEqual([source[pair.sourceIndex]!.ref]);seen.add(ref);}
         continue;
@@ -75,6 +75,6 @@ it.skipIf(!existsSync(warshPath))("accounts for every still-unaligned raw Warsh 
     }
   }
   expect(missing).toEqual([]);
-  expect(seen.size).toBe(115);
+  expect(seen.size).toBe(116);
   for(const entry of WARSH_FARSH_WORD_DIFFERENCES)expect(seen.has(entry.target),entry.target).toBe(true);
 }, 60_000);

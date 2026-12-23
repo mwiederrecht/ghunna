@@ -11,7 +11,7 @@ import { annotate, annotateTokens, type AnnotateOptions } from "./engine.js";
 import { HAFS_SHATIBIYYAH, WARSH_AZRAQ, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
-import { nafiFollowingWordException } from "./riwayat/warsh/aligned-farsh.js";
+import { NAFI_ALIGNMENT_POLICY } from "./riwayat/warsh/aligned-farsh.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
 let corpus: Map<string, string> | null = null;
@@ -92,7 +92,7 @@ export function annotateVerse(
       lastWarshVerse.set(opts.corpus,prepared);
     }
   }
-  const alignmentException = riwayah.id === WARSH_AZRAQ.id ? nafiFollowingWordException : undefined;
+  const alignmentException = riwayah.id === WARSH_AZRAQ.id ? NAFI_ALIGNMENT_POLICY : undefined;
   const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah, alignmentException) : undefined;
   const previousAligned = aligned && opts.corpus && precedingText && ayah > 1 ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah - 1, alignmentException) : undefined;
   const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);

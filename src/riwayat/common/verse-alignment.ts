@@ -5,10 +5,17 @@ import { tanwinSkeleton } from "./tanwin-key.js";
 import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 
 type Indexed = { ayah: number; index: number; word: Word };
-/** A caller may identify a cited difference whose initial hamzah still
- * corresponds. The remaining letters are not thereby declared equivalent. */
-export type FollowingWordException = (surah:number,targetAyah:number,targetIndex:number,sourceAyah:number,sourceIndex:number)=>boolean;
-const cache = new WeakMap<RiwayahCorpus, WeakMap<ReadonlyMap<string, string>, Map<FollowingWordException | undefined, Map<number, Map<number, Array<Word | undefined>>>>>>();
+export type AlignmentReferenceCheck = (surah:number,targetAyah:number,targetIndex:number,sourceAyah:number,sourceIndex:number)=>boolean;
+/** A caller may permit a cited initial-hamzah correspondence or reject a
+ * source form whose letters or vowels are unsuitable for that reading. */
+export interface AlignmentPolicy {
+  readonly followingWordException?:AlignmentReferenceCheck;
+  readonly rejectSource?:AlignmentReferenceCheck;
+  /** Permit a short, gap-free run of weak spellings between exact anchors.
+   * The caller remains responsible for excluding named reading differences. */
+  readonly allowAdjacentWeak?:boolean;
+}
+const cache = new WeakMap<RiwayahCorpus, WeakMap<ReadonlyMap<string, string>, Map<AlignmentPolicy | undefined, Map<number, Map<number, Array<Word | undefined>>>>>>();
 
 /** Normalize edition-specific orthographic marks for word matching only. Returned
  * target offsets must not be used against the original text. */
@@ -94,13 +101,13 @@ function differentDoublingOrInitialVowel(target:Word,source:Word):boolean {
 /** Align complete caller-supplied KFGQPC sūrah streams to the already bundled
  * Tanzil stream. Return exact matches supported by one adjacent exact match, and weak
  * matches supported by two; leave isolated matches unclassified. */
-export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number, followingWordException?:FollowingWordException): readonly (Word | undefined)[] | undefined {
+export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number, policy?:AlignmentPolicy): readonly (Word | undefined)[] | undefined {
   // Reject obviously partial input; callers must still supply a complete
   // corpus. KFGQPC editions have differing verse counts.
   if (corpus.size < 6000) return undefined;
   let bySource = cache.get(corpus); if (!bySource) { bySource = new WeakMap(); cache.set(corpus, bySource); }
   let byException = bySource.get(tanzil); if (!byException) { byException = new Map(); bySource.set(tanzil, byException); }
-  let bySurah = byException.get(followingWordException); if (!bySurah) { bySurah = new Map(); byException.set(followingWordException, bySurah); }
+  let bySurah = byException.get(policy); if (!bySurah) { bySurah = new Map(); byException.set(policy, bySurah); }
   let byAyah = bySurah.get(surah);
   if (!byAyah) {
     const targetWords: Indexed[] = [], source: Indexed[] = [];
@@ -119,6 +126,20 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
     // insertion or deletion cannot be bridged. Weak and unmatched words
     // themselves remain subject to the stricter rule.
     const boundedExact = new Uint8Array(pairs.length);
+    const boundedWeak = new Uint8Array(pairs.length);
+    if(policy?.allowAdjacentWeak){
+      for(let start=0;start<pairs.length;){
+        if(pairs[start]?.strength!=="weak"){start++;continue;}
+        const offset=pairs[start]!.sourceIndex-start;
+        let end=start+1;
+        while(end<pairs.length&&pairs[end]?.strength==="weak"&&pairs[end]!.sourceIndex-end===offset)end++;
+        const before=pairs[start-1],after=pairs[end];
+        if(end-start<=3&&before?.strength==="exact"&&after?.strength==="exact"&&
+          before.sourceIndex-(start-1)===offset&&after.sourceIndex-end===offset)
+          for(let j=start;j<end;j++)boundedWeak[j]=1;
+        start=end;
+      }
+    }
     for (let start = 0; start < pairs.length;) {
       if (!pairs[start]) { start++; continue; }
       const offset = pairs[start]!.sourceIndex - start;
@@ -163,7 +184,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         (!nextForQa||nextForQa.sourceIndex===left.sourceIndex+2)&&
         targetWords[i-1]&&source[left.sourceIndex]&&source[left.sourceIndex+1]&&
         naqlPredecessorMatches(targetWords[i-1]!.word,source[left.sourceIndex]!.word,target.word,source[left.sourceIndex+1]!.word,
-          followingWordException?.(surah,target.ayah,target.index,source[left.sourceIndex+1]!.ayah,source[left.sourceIndex+1]!.index)??false)){
+          policy?.followingWordException?.(surah,target.ayah,target.index,source[left.sourceIndex+1]!.ayah,source[left.sourceIndex+1]!.index)??false)){
         match={sourceIndex:left.sourceIndex+1,strength:"weak"};
         naqlQaAnchored=true;
       }
@@ -179,12 +200,13 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         target.word.letters[0]?.vowel===candidateSource.letters[0]?.vowel&&
         tanwinSeatPredecessorMatches(previousTarget,previousSource))naqlQaAnchored=true;
       if (!match) continue;
-      const candidate=source[match.sourceIndex]?.word;
+      const candidate=source[match.sourceIndex];
+      if(candidate&&policy?.rejectSource?.(surah,target.ayah,target.index,candidate.ayah,candidate.index))continue;
       if(match.strength==="weak"&&candidate&&
-        (differentHamzaAndDoubling(target.word,candidate)||differentDoublingOrInitialVowel(target.word,candidate)))continue;
+        (differentHamzaAndDoubling(target.word,candidate.word)||differentDoublingOrInitialVowel(target.word,candidate.word)))continue;
       const leftExact = left?.strength === "exact" && left.sourceIndex === match.sourceIndex - 1;
       const rightExact = right?.strength === "exact" && right.sourceIndex === match.sourceIndex + 1;
-      let anchored = naqlQaAnchored || (match.strength === "exact" ? leftExact || rightExact || boundedExact[i] === 1 : leftExact && rightExact);
+      let anchored = naqlQaAnchored || (match.strength === "exact" ? leftExact || rightExact || boundedExact[i] === 1 : leftExact && rightExact || boundedWeak[i] === 1);
       // At the beginning of a sūrah there is no preceding word to serve as
       // a left anchor. Two consecutive exact words on the right establish the
       // position of an otherwise weak first-word match.
@@ -218,7 +240,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         right2.sourceIndex===match.sourceIndex+2&&(!next||next.sourceIndex===match.sourceIndex+1)&&
         targetNext&&sourceNext&&source[match.sourceIndex]&&
         naqlPredecessorMatches(target.word,source[match.sourceIndex]!.word,targetNext,sourceNext,
-          followingWordException?.(surah,targetWords[i+1]!.ayah,targetWords[i+1]!.index,source[match.sourceIndex+1]!.ayah,source[match.sourceIndex+1]!.index)??false))anchored=true;
+          policy?.followingWordException?.(surah,targetWords[i+1]!.ayah,targetWords[i+1]!.index,source[match.sourceIndex+1]!.ayah,source[match.sourceIndex+1]!.index)??false))anchored=true;
       if (anchored) row[target.index] = source[match.sourceIndex]?.word;
     }
     bySurah.set(surah, byAyah);

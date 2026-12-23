@@ -5,7 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, KAF, LAM, MEEM, SMALL_WAW, SMALL_YEH, TEH, WAW, YEH } from "../../src/chars.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
-import { nafiFollowingWordException } from "../../src/riwayat/warsh/aligned-farsh.js";
+import { NAFI_ALIGNMENT_POLICY } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { isSakin, tokenize, type Word } from "../../src/tokenizer.js";
 import { annotateVerse } from "../../src/verse.js";
 import { WARSH_AZRAQ } from "../../src/riwayah.js";
@@ -68,13 +68,13 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
       if(naqlRanges.has(range))duplicateNaql.push(`${row.sura_no}:${row.aya_no}@${range}`);
       else naqlRanges.add(range);
     }
-    const aligned=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no,nafiFollowingWordException);
+    const aligned=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no,NAFI_ALIGNMENT_POLICY);
     // A verse-start carrier is checked against the previous verse's final
     // aligned word. This is the connected reading within one sūrah.
     const first=words[0]?.letters[0],previousText=row.aya_no>1?corpus.get(row.sura_no,row.aya_no-1):undefined;
     if(first?.base===ALEF&&previousText){
       const before=tokenize(previousText,{profile:"kfgqpc"}).words.at(-1)!;
-      const sourceBefore=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no-1,nafiFollowingWordException)?.[before.index];
+      const sourceBefore=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no-1,NAFI_ALIGNMENT_POLICY)?.[before.index];
       const sourceInitial=aligned?.[0]?.letters[0],ref=`${row.sura_no}:${row.aya_no}@${first.start}`;
       if(!sourceBefore||!sourceInitial||!(HAMZA_FAMILY.has(sourceInitial.base)||sourceInitial.base===HAMZAT_WASL)){
         const reason=!sourceBefore||!sourceInitial?"one or both boundary words lack an anchored source":"source begins with neither qaṭʿ nor waṣl alif";
@@ -379,7 +379,12 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
               return "the source writes the softened second hamzah of aʾaʿjamī on alif; Warsh's selected ibdāl and tashīl are the same-word pair (183–184; al-Wāfī c119)";
             return explanation("ibdal-hamzah");
           });
-        } else if(starts("ibdal-hamzah")) families["aligned-ibdal"].skipped++;
+        } else if(starts("ibdal-hamzah")) {
+          const annotation=annotations.find(a=>a.rule==="ibdal-hamzah"&&a.range[0]===letter.start)!;
+          families["aligned-ibdal"].skipped++;
+          families["aligned-ibdal"].skippedSites.push({ref,reason:
+            `no positionally comparable aligned source; annotation cites ${annotation.citation.text} ${annotation.citation.lines.join(", ")}; independent adjudication remains open`});
+        }
       }
       const first=word.letters[0]; if(first?.base!==ALEF) continue;
       const signs=first.hints.filter(x=>[0x06ea,0x06ec,0x06df].includes(x));

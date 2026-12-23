@@ -41,17 +41,19 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.families["contracted-article-naql"].cells).toEqual({"yes/yes":22,"yes/no":0,"no/yes":0,"no/no":535});
     expect(result.families["contracted-article-naql"].skippedSites).toHaveLength(7);
     expect(result.families["contracted-article-naql"].notes).toHaveLength(0);
-    expect(result.families["cross-word-naql"].cells).toEqual({"yes/yes":1868,"yes/no":2,"no/yes":2,"no/no":10634});
+    expect(result.families["cross-word-naql"].cells).toEqual({"yes/yes":1868,"yes/no":2,"no/yes":2,"no/no":10637});
     expect(result.families["cross-word-naql"].mixed.map(x=>x.ref)).toEqual(["20:76@44","26:52@36","43:23@8","65:3@121"]);
     expect(result.families["cross-word-naql"].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
     expect(result.families["cross-word-naql"].notes).toHaveLength(13);
-    expect(result.families["cross-word-naql"].skippedSites).toHaveLength(31);
+    expect(result.families["cross-word-naql"].skippedSites).toHaveLength(28);
     expect(result.families["cross-verse-naql"].cells).toEqual({"yes/yes":329,"yes/no":0,"no/yes":0,"no/no":215});
     expect(result.families["cross-verse-naql"].skippedSites).toHaveLength(3);
     expect(result.families["cross-verse-naql"].notes).toHaveLength(0);
     // A seated hamzah and a standalone hamzah are the same phoneme; they
     // must not be reported as a missing substitution solely due to spelling.
-    expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":901,"yes/no":52,"no/yes":0,"no/no":330686});
+    expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":901,"yes/no":52,"no/yes":0,"no/no":330704});
+    expect(result.families["aligned-ibdal"].skippedSites).toHaveLength(result.families["aligned-ibdal"].skipped);
+    expect(result.families["aligned-ibdal"].skippedSites.every(x=>x.reason.includes("annotation cites"))).toBe(true);
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.cell==="no/yes").every(x=>x.reason.includes("starting on hamzat al-waṣl"))).toBe(true);
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.cell==="yes/no"&&x.reason.includes("moving hamzah"))).toHaveLength(50);
     if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){

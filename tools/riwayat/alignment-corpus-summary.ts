@@ -4,7 +4,7 @@ import { tokenize, type Word } from "../../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignWords } from "../../src/riwayat/common/word-alignment.js";
 import { alignedTanzilWords, alignmentTargetText } from "../../src/riwayat/common/verse-alignment.js";
-import { nafiFollowingWordException } from "../../src/riwayat/warsh/aligned-farsh.js";
+import { NAFI_ALIGNMENT_POLICY } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { tanwinSkeleton } from "../../src/riwayat/common/tanwin-key.js";
 import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_ORTHOGRAPHIC_GAPS, WARSH_WORD_DIVISION_DIFFERENCES } from "./warsh-farsh-alignment.js";
 
@@ -59,7 +59,7 @@ for (const [name,path] of Object.entries(files)) {
     for(let i=0;i<target.length;i++) {
       const pair=pairs[i],word=target[i]!,ref=`${surah}:${word.ayah}:${word.index}`;
       const apiWord=alignedTanzilWords(corpus,tanzil,surah,word.ayah,
-        name==="warsh"||name==="qaloon"?nafiFollowingWordException:undefined)?.[word.index];
+        name==="warsh"||name==="qaloon"?NAFI_ALIGNMENT_POLICY:undefined)?.[word.index];
       const f=name==="warsh"?farsh.get(ref):undefined;
       const d=name==="warsh"?divisions.get(ref):undefined;
       const o=name==="warsh"?orthography.get(ref):undefined;

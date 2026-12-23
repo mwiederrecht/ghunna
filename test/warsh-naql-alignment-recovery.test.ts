@@ -4,7 +4,7 @@ import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { alignedTanzilWords,naqlPredecessorMatches } from "../src/riwayat/common/verse-alignment.js";
-import { nafiFollowingWordException } from "../src/riwayat/warsh/aligned-farsh.js";
+import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 
 it("recovers only a matching sākin predecessor before the source qaṭʿ hamzah",()=>{
@@ -47,6 +47,6 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       const [s,a,text]=line.split("|");if(s&&a&&text)source.set(`${s}|${a}`,text);
     }
     expect(alignedTanzilWords(corpus,source,6,64)?.[11]).toBeUndefined();
-    expect(alignedTanzilWords(corpus,source,6,64,nafiFollowingWordException)?.[11]).toBeDefined();
+    expect(alignedTanzilWords(corpus,source,6,64,NAFI_ALIGNMENT_POLICY)?.[11]).toBeDefined();
     expect(alignedTanzilWords(corpus,source,6,64)?.[11]).toBeUndefined();
   });
