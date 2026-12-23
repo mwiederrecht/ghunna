@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reducedVowel } from "../src/riwayat/abu-amr/reduced-vowels.js";
+import { reducedVowel, yahiddiReading } from "../src/riwayat/abu-amr/reduced-vowels.js";
 describe("Abu Amr: named reduced internal vowels", () => {
   it("retains the hamza in barikum and distinguishes the two transmitters", () => {
     expect(reducedVowel({ lexicalCase: "barikum", transmitter: "susi" })).toMatchObject({ readings: [{ consonant: "hamza", underlyingVowel: "i", performance: "sukun", hamza: "retain" }], lines: [221, 454, 455] });
@@ -14,5 +14,8 @@ describe("Abu Amr: named reduced internal vowels", () => {
   it("gives arina and arini their different transmitter readings", () => {
     expect(reducedVowel({ lexicalCase: "arina-arini", transmitter: "duri" })).toMatchObject({ readings: [{ consonant: "ra", underlyingVowel: "i", performance: "ikhtilas", retainedVowel: "about-two-thirds" }], lines: [485, 486] });
     expect(reducedVowel({ lexicalCase: "arina-arini", transmitter: "susi" })).toMatchObject({ readings: [{ consonant: "ra", performance: "sukun" }] });
+  });
+  it("keeps the reduced fatha in the named Yunus yahiddi", () => {
+    expect(yahiddiReading()).toEqual({ duri: "ha-fatha-ikhtilas", susi: "ha-fatha-ikhtilas", hafs: "ha-kasra", dal: "shaddah", lines: [748] });
   });
 });

@@ -7,11 +7,25 @@ import type { Transmitter } from "./great-idgham.js";
 export type SakinHamzaClass = "ordinary" | "jussive-final-sukun" | "imperative-final-sukun" | "tuwi" | "riyan" | "musada" | "barikum";
 export interface SakinHamzaInput {
   transmitter: Transmitter;
+  /** The resolved hamza before applying a stop, not a sukūn introduced
+   * only by stopping. See al-Budūr on Sabaʾ in al-Naml. */
   hamzaIsSakin: boolean;
   precedingVowel: "a" | "i" | "u";
   classification: SakinHamzaClass;
   /** The second of two hamzas in a single word is a separate general rule. */
   secondOfTwoHamzasInOneWord: boolean;
+}
+
+/** Apply the original-sukūn rule before the stop makes a moving hamza
+ * silent. Al-Budūr al-Zāhirah vol. 1 p. 235 explicitly retains al-Sūsī's
+ * hamza in Sabaʾ at a stop because its sukūn is not original. */
+export function sakinHamzaAtStop(input: Omit<SakinHamzaInput, "hamzaIsSakin"> & {
+  hamzaBeforeStop: "sukun" | "a" | "i" | "u";
+}): SakinHamzaResult {
+  if (input.hamzaBeforeStop !== "sukun") return { treatment: "retain", lines: [216, 217] };
+  const result = sakinHamza({ transmitter: input.transmitter, hamzaIsSakin: true, precedingVowel: input.precedingVowel,
+    classification: input.classification, secondOfTwoHamzasInOneWord: input.secondOfTwoHamzasInOneWord });
+  return result.treatment === "not-applicable" ? { treatment: "retain", lines: result.lines } : result;
 }
 export type SakinHamzaResult =
   | { treatment: "not-applicable"; lines: readonly number[] }

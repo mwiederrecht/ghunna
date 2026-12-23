@@ -16,6 +16,14 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
     expect(greatIdgham(input({ connected: false })).kind).toBe("none");
     expect(greatIdgham(input({ firstVowel: "sukun" })).kind).toBe("none");
   });
+  it("gives both transmitters the named bayyata taifatun junction", () => {
+    const site = input({ transmitter: "duri", first: "ت", second: "ط", firstVowel: "a", secondVowel: "a", lexicalCase: "bayyata-taifatun" });
+    expect(greatIdgham(site)).toMatchObject({ kind: "reading", readings: ["idgham"], lines: [146, 147, 148, 602] });
+    expect(greatIdghamCombinations(site)).toMatchObject({ kind: "reading", options: [{ outcome: "idgham", ishmam: false }], lines: [602] });
+    expect(greatIdgham({ ...site, connected: false }).kind).toBe("none");
+    expect(greatIdgham({ ...site, lexicalCase: "ordinary" }).kind).toBe("none");
+    expect(greatIdgham({ ...site, transmitter: "susi" })).toMatchObject({ kind: "reading", readings: ["idgham"] });
+  });
   it("respects the preventers and the explicitly cited exceptions", () => {
     for (const overrides of [{ firstHasTanwin: true }, { firstHasShaddah: true }, { firstIsPersonalTa: true }, { lexicalCase: "yahzunka-kufruhu" as const }])
       expect(greatIdgham(input(overrides)).kind).toBe("none");

@@ -7,7 +7,7 @@ const paths = { duri: "vendor/riwayat/kfgqpc/doori/DooriData_v09.json", susi: "v
 type Edition = keyof typeof paths;
 type Row = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
 type Letter = { base: string; marks: string };
-type Spec = { id: string; index: number | Record<Edition, number>; key: RegExp; letter?: string; first?: boolean; duriVowel?: string; hafsVowel?: string; daggerContrast?: boolean };
+type Spec = { id: string; index: number | Record<Edition, number>; key: RegExp; letter?: string; first?: boolean; duriVowel?: string; hafsVowel?: string; daggerContrast?: boolean; shaddaContrast?: "duri" | "hafs" };
 const specs: Spec[] = [
   ...["yudkhaluna-nisa", "yudkhaluna-maryam", "yudkhaluna-ghafir", "yudkhalunaha-fatir"].map((id, i) => ({ id, index: [11, 7, 17, 2][i]!, key: /^يدخلون/u, letter: "ي", duriVowel: "u", hafsVowel: "a" })),
   { id: "yassalaha-nisa", index: 12, key: /^يصلحا$/u, letter: "ي", duriVowel: "a", hafsVowel: "u" },
@@ -29,7 +29,7 @@ const specs: Spec[] = [
   { id: "laqad-taqattaa-baynukum", index: 23, key: /^بينكم$/u, letter: "ن", duriVowel: "u", hafsVowel: "a" },
   { id: "fa-mustaqirrun", index: 6, key: /^فمستقر$/u, letter: "ق", duriVowel: "i", hafsVowel: "a" },
   { id: "wa-tammat-kalimatu-rabbika", index: 1, key: /^كلمت$/u, letter: "م", duriVowel: "a", hafsVowel: "a", daggerContrast: true },
-  { id: "munzalun-anam", index: 15, key: /^منزل$/u, letter: "ن", duriVowel: "sukun", hafsVowel: "a" },
+  { id: "munzalun-anam", index: 15, key: /^منزل$/u, letter: "ز", duriVowel: "a", hafsVowel: "a", shaddaContrast: "hafs" },
   { id: "hurrima-alaykum", index: 13, key: /^حرم$/u, letter: "ح", duriVowel: "u", hafsVowel: "a" },
   { id: "wa-qad-fussila", index: 10, key: /^فصل$/u, letter: "ف", duriVowel: "u", hafsVowel: "a" },
   { id: "layadilluna-anam", index: 21, key: /^ليضلون$/u, letter: "ي", duriVowel: "a", hafsVowel: "u" },
@@ -42,7 +42,7 @@ const specs: Spec[] = [
   { id: "ublighukum-nasih", index: 0, key: /^ابلغكم$/u, letter: "ب", duriVowel: "sukun", hafsVowel: "a" },
   { id: "id-yaghshakumu", index: 1, key: /^يغشيكم$/u, letter: "ي", first: true, duriVowel: "a", hafsVowel: "u" },
   { id: "al-nuasu-anfal", index: 2, key: /^النعاس$/u, letter: "س", duriVowel: "u", hafsVowel: "a" },
-  { id: "muwahhinun-kayda", index: 3, key: /^موهن$/u, letter: "و", duriVowel: "a", hafsVowel: "sukun" },
+  { id: "muwahhinun-kayda", index: 3, key: /^موهن$/u, letter: "ه", duriVowel: "i", hafsVowel: "i", shaddaContrast: "duri" },
   { id: "idwati-dunya", index: 2, key: /^بالعدوة$/u, letter: "ع", duriVowel: "i", hafsVowel: "u" },
   { id: "idwati-quswa", index: 5, key: /^بالعدوة$/u, letter: "ع", duriVowel: "i", hafsVowel: "u" },
   { id: "la-tahsabanna-sabaqu", index: 1, key: /^[يت]حسبن$/u, letter: "س", duriVowel: "i", hafsVowel: "a" },
@@ -58,7 +58,7 @@ function letters(word: string): Letter[] {
 }
 const vowel = (l: Letter) => l.marks.includes("\u064b") ? "an" : l.marks.includes("\u064c") ? "un" : l.marks.includes("\u064d") ? "in" : l.marks.includes("\u064e") ? "a" : l.marks.includes("\u0650") ? "i" : l.marks.includes("\u064f") ? "u" : /[\u0652\u06e1]/u.test(l.marks) ? "sukun" : "not-printed";
 
-it.skipIf(Object.values(paths).some(path => !existsSync(path)))("checks source-named farsh anchors in lines 606–637", () => {
+it.skipIf(Object.values(paths).some(path => !existsSync(path)))("checks source-named farsh anchors in lines 606–720", () => {
   const editions = Object.fromEntries(Object.entries(paths).map(([id, path]) => [id, JSON.parse(readFileSync(path, "utf8")) as Row[]])) as Record<Edition, Row[]>;
   const audit: { id: string; references: Record<Edition, { surah: number; ayah: number; index: number }>; printedVowels: Partial<Record<Edition, string>> }[] = [];
   for (const spec of specs) {
@@ -75,21 +75,22 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("checks source-n
       const word = words[index]!;
       expect(word, `${spec.id}/${edition}`).toBeDefined();
       const key = word.map(letter => letter.base).join("").replace(/ٱ/gu, "ا").replace(/ى/gu, "ي");
-      expect(key, `${spec.id}/${edition}`).toMatch(spec.key);
+      expect.soft(key, `${spec.id}/${edition}`).toMatch(spec.key);
       if (spec.letter) {
         const target = (spec.first ? word : [...word].reverse()).find(letter => letter.base === spec.letter);
         expect(target, `${spec.id}/${edition}`).toBeDefined();
         const observed = vowel(target!);
         printedVowels[edition] = observed;
-        if (edition !== "susi") expect(observed, `${spec.id}/${edition}`).toBe(edition === "duri" ? spec.duriVowel : spec.hafsVowel);
-        if (spec.daggerContrast && edition !== "susi") expect(target!.marks.includes("\u0670"), `${spec.id}/${edition} long alif`).toBe(edition === "duri");
+        if (edition !== "susi") expect.soft(observed, `${spec.id}/${edition}`).toBe(edition === "duri" ? spec.duriVowel : spec.hafsVowel);
+        if (spec.daggerContrast && edition !== "susi") expect.soft(target!.marks.includes("\u0670"), `${spec.id}/${edition} long alif`).toBe(edition === "duri");
+        if (spec.shaddaContrast && edition !== "susi") expect.soft(target!.marks.includes("\u0651"), `${spec.id}/${edition} shadda`).toBe(edition === spec.shaddaContrast);
       }
       references[edition] = { surah, ayah, index };
     }
     audit.push({ id: spec.id, references, printedVowels });
   }
-  if (process.env.ABU_AMR_WRITE_FARSH_606_AUDIT === "1") writeFileSync("src/riwayat/abu-amr/farsh-606-637-audit.json", JSON.stringify({
+  if (process.env.ABU_AMR_WRITE_FARSH_606_AUDIT === "1") writeFileSync("src/riwayat/abu-amr/farsh-606-720-audit.json", JSON.stringify({
     status: "Source-selected named examples only; Susi's observed vowels can be absent because the print marks a merger. Equal skeletons do not prove other words.",
-    source: "al-Shatibiyyah 606–637 with al-Wafi", observations: audit,
+    source: "al-Shatibiyyah 606–720 with al-Wafi", observations: audit,
   }) + "\n");
 });

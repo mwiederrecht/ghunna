@@ -20,7 +20,7 @@ export type LexicalCase =
   | "arsh-sabilan" | "bad-shanihim" | "nufus-zuwwijat" | "ras-shayban"
   | "harth-dhalika" | "hadith-dayf" | "ittakhadha-sabilahu"
   | "ittakhadha-sahibatan" | "qala-ra" | "nahnu-lam"
-  | "yuadhdhibu-man-yasha";
+  | "yuadhdhibu-man-yasha" | "bayyata-taifatun";
 
 export interface GreatIdghamInput {
   transmitter: Transmitter;
@@ -52,9 +52,13 @@ const isOneOf = (value: string, values: string): boolean => [...values].includes
 /** Determine the cited, underlying-sound rule. This does not enumerate sites. */
 export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
   const { first: a, second: b, lexicalCase: c, before } = input;
-  if (input.transmitter !== "susi") return none("al-Duri reads izhar on this route", 116);
+  // Al-Wāfī 602 explicitly extends this one moving-tāʾ junction to Dūrī.
+  if (input.transmitter !== "susi" && !(c === "bayyata-taifatun" && input.boundary === "between-words" && a === "ت" && b === "ط"))
+    return none("al-Duri reads izhar except in the named farsh case", 116);
   if (input.boundary === "between-words" && !input.connected) return none("a stop separates the sounds", 118);
   if (input.firstVowel === "sukun" || input.secondVowel === "sukun") return none("both underlying sounds must be moving", 116, 118);
+  if (c === "bayyata-taifatun" && (input.firstVowel !== "a" || input.secondVowel !== "a"))
+    return none("the named form has fatha on both letters", 602);
 
   let lines: number[];
   let optional = false;
@@ -83,7 +87,8 @@ export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
       if (input.firstVowel === "a" && (before === "consonant-sukun" || before === "long-vowel" || before === "lin") && b !== "ت") return none("open dal after a sakin", 144, 145);
       lines = [144, 145];
     } else if (a === "ت" && isOneOf(b, "سذشضثزصظجط")) {
-      lines = [146, 147, 148];
+      if (c === "bayyata-taifatun" && before !== "moving") return none("the named form requires its actual preceding moving sound", 602);
+      lines = c === "bayyata-taifatun" ? [146, 147, 148, 602] : [146, 147, 148];
       optional = ["after-tawrat-thumma", "zakat-thumma", "ati-dha", "tati-taifatun", "jiti-shayan"].includes(c);
     } else if (a === "ث" && (isOneOf(b, "تسش") || (b === "ذ" && c === "harth-dhalika") || (b === "ض" && c === "hadith-dayf"))) lines = [149];
     else if (a === "ذ" && ((b === "س" && c === "ittakhadha-sabilahu") || (b === "ص" && c === "ittakhadha-sahibatan"))) lines = [149];
@@ -128,6 +133,9 @@ export type GreatIdghamCombinations =
 export function greatIdghamCombinations(input: GreatIdghamInput): GreatIdghamCombinations {
   const decision = greatIdgham(input);
   if (decision.kind === "none") return { kind: "none", lines: decision.lines };
+  if (input.transmitter === "duri" && input.lexicalCase === "bayyata-taifatun") return {
+    kind: "reading", options: [{ outcome: "idgham", ishmam: false, precedingLength: null }], lines: [602], disagreements: [],
+  };
   const options: GreatIdghamCombination[] = [];
   const disagreements: GreatIdghamDisagreement[] = [];
   const { first: a, second: b, before, firstVowel: vowel } = input;

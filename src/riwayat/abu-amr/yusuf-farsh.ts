@@ -28,3 +28,13 @@ export function yaBushraya(connected: boolean): {
     finalYa: connected ? "fatha" : "sukun", stopLengths: connected ? null : [6, 4, 2],
     hafs: "no-possessive-ya-fath", lines: [176, 775, 776] };
 }
+
+/** Both ḥāshā lillāh occurrences: the final alif is sounded by Abū ʿAmr
+ * only in continuation. This is a lexical stop rule from al-Wāfī on 779. */
+export function hashaLillah(connected: boolean): {
+  duri: "final-alif" | "no-final-alif"; susi: "final-alif" | "no-final-alif";
+  hafs: "no-final-alif"; lines: readonly number[];
+} {
+  const reading = connected ? "final-alif" : "no-final-alif";
+  return { duri: reading, susi: reading, hafs: "no-final-alif", lines: [779] };
+}

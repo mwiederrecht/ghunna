@@ -26,3 +26,13 @@ export function reducedVowel(input: { transmitter: Transmitter; lexicalCase: Red
   if (arina) return { readings: [input.transmitter === "susi" ? sakin : ikhtilas], lines: [485, 486] };
   return { readings: input.transmitter === "susi" ? [sakin] : [sakin, ikhtilas], lines: hamza ? [221, 454, 455] : [454, 455] };
 }
+
+/** The named Yunus form has a reduced fatḥa on hāʾ for both transmitters;
+ * its dāl remains shaddened. Al-Wāfī on 748 distinguishes this from both
+ * a completely silent hāʾ and Ḥafṣ's full kasra. */
+export function yahiddiReading(): {
+  duri: "ha-fatha-ikhtilas"; susi: "ha-fatha-ikhtilas";
+  hafs: "ha-kasra"; dal: "shaddah"; lines: readonly number[];
+} {
+  return { duri: "ha-fatha-ikhtilas", susi: "ha-fatha-ikhtilas", hafs: "ha-kasra", dal: "shaddah", lines: [748] };
+}

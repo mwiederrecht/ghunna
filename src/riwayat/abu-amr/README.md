@@ -28,6 +28,10 @@ repetition and its exception at the start of Barāʾah need reconciliation.
 line 825: it assigns nūn to Abū ʿAmr and Ibn Kathīr, then also says nūn for
 the other readers. The poem and surrounding contrast identify the other
 reading as yāʾ; the supplied Ḥafṣ text supports that resolution.
+On *khalqu al-awwalīn* (927–928), the al-Wāfī transcription places Ibn
+ʿĀmir in both reader groups. Al-Budūr on al-Shuʿarāʾ identifies the group
+with fatḥa and sukūn as Ibn Kathīr, Abū ʿAmr and al-Kisāʾī; Abū ʿAmr's
+reading is the same in both descriptions.
 
 `greatIdgham` consumes sounds after earlier sound-changing treatments. Its
 caller must provide the real word boundary, connection, vocalization,
@@ -38,6 +42,11 @@ particular `deleted-root-letter` means the three specific forms in al-Wāfī on
 has not yet been checked against a whole-Qurʾān reading stream. Its basic output lists articulation and preceding lengths separately; callers
 must not multiply those lists. `greatIdghamCombinations` instead enumerates
 length–articulation combinations and marks the cited source disagreements.
+The named *bayyata ṭāʾifatun* junction is also assimilated by al-Dūrī, as
+explicitly stated in al-Wāfī on 602; it is an exception to the general
+transmitter assignment and requires its own source-verified word identity.
+`bayyata-print-audit.json` records the matching merger in both Abū ʿAmr
+editions and distinct letters in Ḥafṣ.
 
 On line 155 al-Wāfī describes al-Shāṭibī's exclusion of rawm and ishmām for
 four labial pairs and then gives a seven-way example for nuṣību bi-raḥmatinā
@@ -59,6 +68,9 @@ uses printed outcome hints to decide rules.
 `waslInitialSakinHamza` distinguishes a fresh start from continuation, in
 which the waṣl is elided and the actual preceding vowel selects al-Sūsī's
 replacement. Its caller must resolve the boundary and that vowel first.
+`ordinaryMaddPairs` and `changedHamzaMaddPairs` preserve the stated
+munfaṣil/muttaṣil combinations and the line-208 restriction for changed
+hamza; the latter orders short first for deletion and long first for tashīl.
 
 `alignmentLedger` is a lossless record of one pairwise alignment from the
 existing shared matcher. It aligns whole sūrahs so that verse boundaries can
@@ -162,6 +174,8 @@ cases. The former preserves al-Wāfī's reported differences over exceptional
 stops; the latter leaves following context unresolved when needed and records
 al-Wāfī's route-specific rejection of the poem's al-Sūsī alternatives in
 *raʾā* and *naʾā*. Neither function enumerates its sites.
+`openingInclination` adds the named opening-letter vowels on lines 738–741,
+and flags the poem/commentary disagreement about al-Sūsī's Maryam yāʾ.
 For *kiltā* at a stop, the inclination function records al-Nashr's fath and
 taqlīl options with fath first, alongside al-Wāfī's report that the majority
 of performers use fath. It also distinguishes an attached pronoun after a
@@ -270,7 +284,8 @@ reader must give this named exception precedence over the generic final-alif
 after-rāʾ inclination rule. `laTamanna` preserves the two cited nūn
 performances and the transmitter-specific silent-hamza treatment.
 `yusuf-farsh-audit.json` checks the edition anchors for *lā taʾmannā*,
-*yā bushrāya* and *nartaʿ*; it does not prove the remaining Yūsuf farsh.
+*yā bushrāya*, *nartaʿ* and both *ḥāshā* forms; it does not prove the
+remaining Yūsuf farsh.
 `nisa-patterns-audit.json` checks the four source-named patterns on 587, 589,
 595 and 597 in all three editions. `baqara-patterns-audit.json` checks the
 named forms on 503–518 and records generic lexical matches for *buyūt* and
@@ -280,8 +295,8 @@ feminine-suffix *ukul* matches, 68 *anā* matches, 30 plural-suffix *rusul*
 matches, two *subulanā* matches and three *suḥt* matches in each edition.
 The generic recognizers still need independent exhaustiveness review; the
 stop/continuation rule for *anā* is a sound rule from line 521.
-`farsh-606-637-audit.json` checks 20 source-named al-Nisāʾ, al-Māʾidah,
-al-Anʿām and Yūsuf anchors in all three editions. Sūsī's printed final vowel
+`farsh-606-720-audit.json` checks 41 source-named al-Nisāʾ, al-Māʾidah,
+al-Anʿām, al-Aʿrāf, al-Anfāl, al-Kahf and Yūsuf anchors in all three editions. Sūsī's printed final vowel
 is absent at *wa-lā nukadhdhibu*, where the print marks a merger; it is
 recorded separately from the underlying reading. The other named readings
 and the remaining source lines still need occurrence-level review.

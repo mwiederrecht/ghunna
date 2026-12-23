@@ -4,14 +4,16 @@ import { ALEF, ALEF_HAMZA_ABOVE, BASE_LETTERS, YEH_HAMZA } from "../src/chars.js
 import type { Letter as TokenLetter, Word } from "../src/tokenizer.js";
 import { inclination } from "../src/riwayat/abu-amr/inclination.js";
 import { INCLINED_VERSE_END_SURAHS } from "../src/riwayat/abu-amr/selected-usul.js";
+import { REVIEWED_IWAD_VERSE_HEADS, REVIEWED_PLURAL_WAW_HEAD } from "../src/riwayat/abu-amr/verse-head-morphology.js";
 import { alignmentLedger, type ReferencedWord } from "../src/riwayat/abu-amr/alignment-ledger.js";
 
 const path = "vendor/riwayat/kfgqpc/doori/DooriData_v09.json";
 const hafsPath = "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json";
+const susiPath = "vendor/riwayat/kfgqpc/soosi/SoosiData09.json";
 type Row = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
 type Letter = { base: string; marks: string };
 type Ref = { surah: number; ayah: number; index: number };
-type Head = Ref & { classification: string; hafsSupport?: Ref; sourceLines?: number[]; sources?: string[] };
+type Head = Ref & { classification: string; hafsSupport?: Ref; susiSupport?: Ref; sourceLines?: number[]; sources?: string[]; grammar?: string; sourceId?: string };
 const tanwin = /[\u064b\u064c\u064d\u0656\u0657\u065e]/u;
 function letters(word: string): Letter[] {
   const out: Letter[] = [];
@@ -46,9 +48,10 @@ function referenced(rows: Row[], surah: number): ReferencedWord[] {
 }
 
 describe("eleven-surah verse heads: provisional lexical candidates", () => {
-  it.skipIf(!existsSync(path) || !existsSync(hafsPath))("keeps ambiguous written endings for morphological review", () => {
+  it.skipIf(!existsSync(path) || !existsSync(hafsPath) || !existsSync(susiPath))("keeps ambiguous written endings for morphological review", () => {
     const rows = JSON.parse(readFileSync(path, "utf8")) as Row[];
     const hafsRows = JSON.parse(readFileSync(hafsPath, "utf8")) as Row[];
+    const susiRows = JSON.parse(readFileSync(susiPath, "utf8")) as Row[];
     const hafsWords = new Map<string, Letter[]>();
     for (const row of hafsRows) {
       const surah = row.sura_no ?? row.sora!;
@@ -57,11 +60,18 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
         hafsWords.set(refKey({ surah, ayah: row.aya_no, index }), word));
     }
     const exactHafs = new Map<string, Ref>();
+    const exactSusi = new Map<string, Ref>();
     for (const surah of INCLINED_VERSE_END_SURAHS)
       for (const aligned of alignmentLedger(referenced(rows, surah), referenced(hafsRows, surah)))
         if (aligned.kind === "match" && aligned.strength === "exact")
           exactHafs.set(refKey(aligned.target), { surah, ayah: aligned.source.ayah, index: aligned.source.index });
+    for (const surah of INCLINED_VERSE_END_SURAHS)
+      for (const aligned of alignmentLedger(referenced(rows, surah), referenced(susiRows, surah)))
+        if (aligned.kind === "match" && aligned.strength === "exact")
+          exactSusi.set(refKey(aligned.target), { surah, ayah: aligned.source.ayah, index: aligned.source.index });
     const heads: Head[] = [];
+    const iwadByRef = new Map(REVIEWED_IWAD_VERSE_HEADS.map(item => [refKey({ surah: item.ref[0], ayah: item.ref[1], index: item.ref[2] }), item]));
+    const pluralWawRef = refKey({ surah: REVIEWED_PLURAL_WAW_HEAD.ref[0], ayah: REVIEWED_PLURAL_WAW_HEAD.ref[1], index: REVIEWED_PLURAL_WAW_HEAD.ref[2] });
     for (const row of rows) {
       const surah = row.sura_no ?? row.sora!;
       if (!(INCLINED_VERSE_END_SURAHS as readonly number[]).includes(surah)) continue;
@@ -85,6 +95,29 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
       if (classification) {
         const ref = { surah, ayah: row.aya_no, index: words.length - 1 };
         const stem = lastWord.map(letter => letter.base).join("").replace(/ى/gu, "ي");
+        const reviewedIwad = iwadByRef.get(refKey(ref));
+        if (reviewedIwad) {
+          // The fixed grammatical identity and verse reference select the
+          // source rule. Printed tanwin is checked only afterward as evidence.
+          expect(last.base).toBe("ا");
+          expect(tanwin.test(last.marks) || !!previous && tanwin.test(previous.marks)).toBe(true);
+          expect(inclination({ transmitter: "duri", lexicalCase: "eleven-surah-verse-end", connected: false,
+            following: "unknown", alifAfterRa: false, alifIsTanwinReplacement: true, followingIsJalala: false }).kind).toBe("not-covered");
+          const susiSupport = exactSusi.get(refKey(ref));
+          expect(susiSupport, reviewedIwad.id).toBeDefined();
+          heads.push({ ...ref, classification: "context-reviewed-tanwin-replacement-excluded", sourceId: reviewedIwad.id, grammar: reviewedIwad.grammar, ...(susiSupport ? { susiSupport } : {}),
+            sourceLines: [306, 307, 308], sources: ["al-Wafi on 306–308", "al-Budur al-Zahira on the inclined verse heads of Ta Ha, al-Maarij, al-Naziat and Abasa"] });
+          continue;
+        }
+        if (refKey(ref) === pluralWawRef) {
+          expect(last.base).toBe("ا");
+          expect(previous?.base).toBe("و");
+          const susiSupport = exactSusi.get(refKey(ref));
+          expect(susiSupport).toBeDefined();
+          heads.push({ ...ref, classification: REVIEWED_PLURAL_WAW_HEAD.classification, sourceId: REVIEWED_PLURAL_WAW_HEAD.id, ...(susiSupport ? { susiSupport } : {}),
+            sourceLines: [168, 169, 170], sources: [REVIEWED_PLURAL_WAW_HEAD.source] });
+          continue;
+        }
         // Al-Wafi explicitly identifies these Abu Amr readings, resolving
         // the morphology that prevented a simple Hafs correspondence.
         if (classification === "unclassified-final-small-alif" &&
@@ -143,6 +176,8 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
     }
     expect(heads.some(head => head.classification === "candidate-taqlil")).toBe(true);
     expect(heads.some(head => head.classification.startsWith("source-named-original-alif-"))).toBe(true);
+    expect(heads.filter(head => head.classification === "context-reviewed-tanwin-replacement-excluded")).toHaveLength(REVIEWED_IWAD_VERSE_HEADS.length);
+    expect(heads.filter(head => head.classification === "silent-plural-alif")).toHaveLength(1);
     const counts: Record<string, number> = {};
     for (const head of heads) counts[head.classification] = (counts[head.classification] ?? 0) + 1;
     if (process.env.ABU_AMR_WRITE_HEAD_CANDIDATES === "1") writeFileSync("src/riwayat/abu-amr/verse-head-candidates.json", JSON.stringify({

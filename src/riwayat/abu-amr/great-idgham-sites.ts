@@ -17,6 +17,13 @@ export const WITHIN_WORD_IDENTICAL_SITES: readonly WithinWordIdenticalSite[] = [
   { id: "salakakum", line: 117, reference: { duri: [74, 42], susi: [74, 42], hafs: [74, 42] }, wordIndex: { duri: 1, susi: 1, hafs: 1 }, first: "ك", second: "ك", kafOccurrence: 1, reading: { duri: "izhar", susi: "idgham" } },
 ];
 
+/** Al-Wāfī on 602 explicitly assigns this moving-tāʾ merger to all of
+ * Abū ʿAmr, including al-Dūrī. Al-Ḥafṣ reads the two letters distinctly. */
+export const BAYYATA_TAIFATUN = {
+  lines: [602], reference: { duri: [4, 80], susi: [4, 80], hafs: [4, 81] },
+  first: "ت", second: "ط", duri: ["idgham"], susi: ["idgham"], hafs: ["izhar"],
+} as const;
+
 /** Named cross-word cases on 122–130. These are source identities and
  * surah scopes, not yet a complete edition-specific occurrence inventory. */
 export const NAMED_IDENTICAL_CASES = [

@@ -10,6 +10,9 @@ export interface FarshEntry {
   reading: { duri: readonly string[]; susi: readonly string[]; hafs: readonly string[] };
 }
 export const SELECTED_FARSH: readonly FarshEntry[] = [
+  { id: "hasha-lillah-yusuf-first", lines: [779], reference: { duri: [12,31], susi: [12,31], hafs: [12,31] }, occurrence: 1, reading: { duri: ["alif-in-continuation-no-alif-at-stop"], susi: ["alif-in-continuation-no-alif-at-stop"], hafs: ["no-final-alif"] } },
+  { id: "hasha-lillah-yusuf-second", lines: [779], reference: { duri: [12,51], susi: [12,51], hafs: [12,51] }, occurrence: 1, reading: { duri: ["alif-in-continuation-no-alif-at-stop"], susi: ["alif-in-continuation-no-alif-at-stop"], hafs: ["no-final-alif"] } },
+  { id: "bayyata-taifatun", lines: [602], reference: { duri: [4,80], susi: [4,80], hafs: [4,81] }, occurrence: 1, reading: { duri: ["ta-idgham-into-ta-emphatic"], susi: ["ta-idgham-into-ta-emphatic"], hafs: ["ta-distinct"] } },
   { id: "laqad-taqattaa-baynukum", lines: [655], reference: { duri: [6,95], susi: [6,95], hafs: [6,94] }, occurrence: 1, reading: { duri: ["nun-damma"], susi: ["nun-damma"], hafs: ["nun-fatha"] } },
   { id: "fa-mustaqirrun", lines: [656], reference: { duri: [6,99], susi: [6,99], hafs: [6,98] }, occurrence: 1, reading: { duri: ["qaf-kasra"], susi: ["qaf-kasra"], hafs: ["qaf-fatha"] } },
   { id: "wa-tammat-kalimatu-rabbika", lines: [661], reference: { duri: [6,116], susi: [6,116], hafs: [6,115] }, occurrence: 1, reading: { duri: ["plural-alif"], susi: ["plural-alif"], hafs: ["singular"] } },

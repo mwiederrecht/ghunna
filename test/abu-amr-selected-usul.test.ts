@@ -7,6 +7,12 @@ import { ALLAI_YAISNA, FEMININE_FULA_SOURCE_LIST, INCLINED_VERSE_END_SURAHS, REP
 import { sakinHamza, SAKIN_HAMZA_EXCEPTION_FAMILIES } from "../src/riwayat/abu-amr/sakin-hamza.js";
 
 describe("selected Abu Amr usul", () => {
+  it("keeps source identifiers unique and each table entry attributed", () => {
+    for (const entries of [SELECTED_USUL, SELECTED_FARSH]) {
+      expect(new Set(entries.map(entry => entry.id)).size).toBe(entries.length);
+      expect(entries.every(entry => entry.lines.length > 0 && entry.lines.every(line => Number.isInteger(line) && line > 0))).toBe(true);
+    }
+  });
   it("retains transmitter-specific alternatives and citations", () => {
     expect(SELECTED_USUL.find(e => e.id === "munfasil")).toMatchObject({ duri: ["2", "4"], susi: ["2"], lines: [168, 169, 170] });
     expect(SELECTED_USUL.find(e => e.id === "yardahu")).toMatchObject({ duri: ["ha-sukun", "ha-damma-with-sila"], susi: ["ha-sukun"] });

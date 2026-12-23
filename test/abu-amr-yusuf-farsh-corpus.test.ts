@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { laTamanna, yaBushraya } from "../src/riwayat/abu-amr/yusuf-farsh.js";
+import { hashaLillah, laTamanna, yaBushraya } from "../src/riwayat/abu-amr/yusuf-farsh.js";
 
 const paths = { duri: "vendor/riwayat/kfgqpc/doori/DooriData_v09.json", susi: "vendor/riwayat/kfgqpc/soosi/SoosiData09.json", hafs: "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json" };
 type Edition = keyof typeof paths;
@@ -23,6 +23,8 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("anchors the sou
     const tamanna = find(edition, 11, (word, index, words) => key(word).includes("تامنا") && key(words[index - 1] ?? "") === "لا");
     const bushra = find(edition, 19, word => key(word).includes("بشر"));
     const nartaa = find(edition, 12, (word, index, words) => ["نرتع", "يرتع"].includes(key(word)) && ["ونلعب", "ويلعب"].includes(key(words[index + 1] ?? "")));
+    const hashaFirst = find(edition, 31, word => key(word).startsWith("حش"));
+    const hashaSecond = find(edition, 51, word => key(word).startsWith("حش"));
     if (edition === "susi") {
       expect(/[ء\u0654]/u.test(tamanna.spelling.normalize("NFD"))).toBe(false);
       expect(laTamanna("susi").hamza).toBe("replace-with-alif");
@@ -30,12 +32,16 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("anchors the sou
     expect(key(nartaa.spelling)).toBe(edition === "hafs" ? "يرتع" : "نرتع");
     expect(bushra.spelling, `${edition}: bushra ending`).toMatch(edition === "hafs" ? /ى\p{M}*$/u : /ي\p{M}*$/u);
     expect(yaBushraya(true).finalYa).toBe("fatha");
+    expect(hashaLillah(true).duri).toBe("final-alif");
+    expect(hashaLillah(false).susi).toBe("no-final-alif");
     (result.tamanna ??= {} as Record<Edition, Ref>)[edition] = tamanna.ref;
     (result.bushraya ??= {} as Record<Edition, Ref>)[edition] = bushra.ref;
     (result.nartaa ??= {} as Record<Edition, Ref>)[edition] = nartaa.ref;
+    (result.hashaFirst ??= {} as Record<Edition, Ref>)[edition] = hashaFirst.ref;
+    (result.hashaSecond ??= {} as Record<Edition, Ref>)[edition] = hashaSecond.ref;
   }
   if (process.env.ABU_AMR_WRITE_YUSUF_AUDIT === "1") writeFileSync("src/riwayat/abu-amr/yusuf-farsh-audit.json", JSON.stringify({
     status: "Source-named Yusuf readings with edition references; printed marks are comparison evidence only.",
-    source: "al-Shatibiyyah 216–217 and 773–776 with al-Wafi", readings: result,
+    source: "al-Shatibiyyah 216–217 and 773–779 with al-Wafi", readings: result,
   }) + "\n");
 });
