@@ -43,6 +43,10 @@ describe("cross-word kaf before qaf: provisional source-rule candidates", () => 
       // Al-Wāfī 139–140 names wa-tarakūka qāʾiman as a preceding-sākin exclusion.
       if (firstWord.ref.surah === 62 && key(firstWord).endsWith("تركوك") && key(secondWord).startsWith("قا")) sourceDecision = "prevented-preceding-sakin";
       else if (tanwin.test(first.marks) || first.marks.includes("\u0651")) sourceDecision = "prevented-by-tanwin-or-shadda";
+      // The private reader retains the explicit Duri sukun sign on the
+      // preceding sound. In yahzunka, nun is concealed before kaf; Ghayth
+      // al-Nafʿ vol. 1 pp. 299 and 495 identifies it as sakin.
+      else if (prev && (/[\u0652\u06e1]/u.test(prev.marks) || key(firstWord).endsWith("يحزنك"))) sourceDecision = "prevented-preceding-sakin";
       else if (!a || !b || !prev) sourceDecision = "unclassified-underlying-vowels";
       else if (vowel(prev)) {
         const result = greatIdgham({ transmitter: "susi", boundary: "between-words", connected: true, first: "ك", second: "ق", firstVowel: a, secondVowel: b,
@@ -53,24 +57,25 @@ describe("cross-word kaf before qaf: provisional source-rule candidates", () => 
       // Check the independently selected Duri word correspondence first.
       // Susi outcome signs are read only after that source decision.
       let susiPrint = "not-compared";
-      if (sourceDecision === "idgham") {
+      if (sourceDecision === "idgham" || sourceDecision === "prevented-preceding-sakin" || sourceDecision === "prevented-by-tanwin-or-shadda") {
         const aligned = susiByRef.get(refKey(firstWord.ref));
         const next = aligned && s[aligned.index + 1];
         if (!aligned || !next || refKey(next.ref) !== refKey(secondWord.ref) || key(aligned.word) !== key(firstWord) || key(next) !== key(secondWord)) susiPrint = "unresolved-word-alignment";
         else {
           const sf = aligned.word.letters.at(-1)!, sn = next.letters[0]!;
-          susiPrint = !vowel(sf) && sn.marks.includes("\u0651") ? "printed-merge" : "different-print";
+          susiPrint = !vowel(sf) && sn.marks.includes("\u0651") ? "printed-merge" : vowel(sf) && !sn.marks.includes("\u0651") ? "printed-no-merge" : "ambiguous-print";
         }
       }
       sites.push({ first: firstWord.ref, second: secondWord.ref, sourceDecision, susiPrint });
     }
     expect(sites.length).toBeGreaterThan(0);
     expect(sites.filter(site => site.sourceDecision === "idgham").length).toBeGreaterThan(0);
-    expect(sites.filter(site => site.sourceDecision === "prevented-preceding-sakin")).toHaveLength(1);
+    expect(sites.filter(site => site.sourceDecision === "prevented-preceding-sakin")).toHaveLength(7);
+    expect(sites.find(site => site.first.surah === 7 && site.first.ayah === 143)).toMatchObject({ sourceDecision: "prevented-preceding-sakin", susiPrint: "printed-merge" });
     const counts = Object.fromEntries([...new Set(sites.map(site => site.sourceDecision))].map(label => [label, sites.filter(site => site.sourceDecision === label).length]));
     if (process.env.ABU_AMR_WRITE_CROSS_KAF_AUDIT === "1") writeFileSync("src/riwayat/abu-amr/cross-kaf-qaf-candidates.json", JSON.stringify({
       status: "Partial candidates only, not a full site census: unclassified sounds and unresolved word alignments remain. Printed merger signs never select the source decision.",
-      source: "al-Shatibiyyah 138–140 and 177–178 with al-Wafi", counts, sites,
+      source: "al-Shatibiyyah 138–140 with al-Wafi; Ghayth al-Naf vol. 1 on al-Araf, Yunus and Ya-Sin, vol. 2 on al-Muzzammil", counts, sites,
     }) + "\n");
   });
 });

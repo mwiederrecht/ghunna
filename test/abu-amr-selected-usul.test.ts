@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
+import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND, yaIdafaReading } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
 import { DISPUTED_YA_ZAIDA, MUHTADI_SOURCE_DISAGREEMENT, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
 import { selectedFarshAt, SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
 import { ALLAI_YAISNA, FEMININE_FULA_SOURCE_LIST, INCLINED_VERSE_END_SURAHS, REPEATED_INTERROGATION_PASSAGES, SELECTED_USUL, VERSE_HEAD_COUNT_DIFFERENCES } from "../src/riwayat/abu-amr/selected-usul.js";
@@ -219,6 +219,12 @@ describe("selected possessive yas before kasra hamza", () => {
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.find(e => e.id === "yadi-ilayka")).toMatchObject({ surah: 5, lines: [402], continuation: "open" });
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.filter(e => e.id.startsWith("ajri-illa-shuara-")).map(e => e.occurrence)).toEqual([1, 2, 3, 4, 5]);
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.filter(e => e.id.startsWith("ajri-illa-hud-")).map(e => e.occurrence)).toEqual([1, 2]);
+  });
+  it("keeps a source-classified general reading distinct from a named exception", () => {
+    expect(yaIdafaReading({ kind: "general-kasra-hamza", connected: true })).toEqual({ reading: "open", lines: [400] });
+    expect(yaIdafaReading({ kind: "general-fatha-hamza", connected: false })).toEqual({ reading: "retained-sakin", lines: [390, 391] });
+    const entry = SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.find(e => e.id === "banati-in-kuntum")!;
+    expect(yaIdafaReading({ kind: "named", entry, connected: true })).toEqual({ reading: "sakin", lines: [401] });
   });
 });
 

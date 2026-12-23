@@ -13,6 +13,17 @@ export interface YaIdafaEntry {
 const entry = (id: string, surah: number, lines: readonly number[], continuation: YaIdafaEntry["continuation"]): YaIdafaEntry => ({
   id, surah, lines, transmitters: ["duri", "susi"], continuation, stop: "retained-sakin",
 });
+
+/** The caller must establish that a site belongs to the source's disputed
+ * general class and is not an exception, or supply its named entry. A hamza
+ * vowel alone cannot establish that a given yāʾ is one of those sites. */
+export function yaIdafaReading(input:
+  | { kind: "general-fatha-hamza" | "general-kasra-hamza"; connected: boolean }
+  | { kind: "named"; entry: YaIdafaEntry; connected: boolean }
+): { reading: YaIdafaEntry["continuation"] | "retained-sakin"; lines: readonly number[] } {
+  if (input.kind === "named") return { reading: input.connected ? input.entry.continuation : input.entry.stop, lines: input.entry.lines };
+  return { reading: input.connected ? "open" : "retained-sakin", lines: input.kind === "general-fatha-hamza" ? [390, 391] : [400] };
+}
 export const YA_IDAFA_BEFORE_ARTICLE: readonly YaIdafaEntry[] = [
   entry("qul-li-ibadi-alladhina", 14, [408, 409], "open"),
   entry("ya-ibadi-alladhina-amanu", 29, [408, 409], "sakin-elided-before-sakin"),

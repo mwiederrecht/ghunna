@@ -56,6 +56,9 @@ later-school ikhtilās after a consonantal sākin.
 caller. It treats the second sākin hamzah of a two-hamzah word separately,
 as the general rule of line 225 applies to both transmitters. Neither module
 uses printed outcome hints to decide rules.
+`waslInitialSakinHamza` distinguishes a fresh start from continuation, in
+which the waṣl is elided and the actual preceding vowel selects al-Sūsī's
+replacement. Its caller must resolve the boundary and that vowel first.
 
 `alignmentLedger` is a lossless record of one pairwise alignment from the
 existing shared matcher. It aligns whole sūrahs so that verse boundaries can
@@ -76,7 +79,12 @@ The possessive-yāʾ data cover the fourteen cases before the article, the
 seven before a bare waṣl hamza (lines 407–412), all twelve named cases
 before ḍamma hamza, the named sākin exceptions before fatḥa hamza, and selected
 contexts before kasra hamza (390–406), and the thirty named cases before
-other sounds (413–419). General-rule sites still need enumeration and checks.
+other sounds (413–419). The named open cases before fatḥa hamza now include
+the explicit exceptions on lines 393–399; the repeated *ajri* cases before
+kasra hamza have individual phrase ordinals. General-rule sites still need
+enumeration and checks.
+`yaIdafaReading` implements the two source general rules only when the caller
+has already established membership and excluded the named exceptions.
 
 `smallIdgham` covers the cited categories on lines 259–285 using explicit
 lexical and morphological analyses. It is a selected rule component, not a
@@ -118,12 +126,16 @@ the corresponding Ḥafṣ readings differ. These examples are not an exhaustive
 review of the exact matches.
 `remainingResiduals` checks that each reviewed pair exists in the raw ledger
 before removing it. It also removes sixteen source-verified Dūrī–Sūsī medial
-silent-hamza pairs; their individual references are in
-`reviewed-duri-susi.ts`. Their remaining Dūrī–Sūsī lists are 11 Dūrī-only,
-53 Sūsī-only and 648 weak pairs. `reviewed-residuals.json`
+silent-hamza pairs and five root-hamza pairs after waṣl; their individual
+references are in `reviewed-duri-susi.ts`. Their remaining Dūrī–Sūsī lists
+are 6 Dūrī-only, 48 Sūsī-only and 648 weak pairs. `reviewed-residuals.json`
 contains the reference-only remaining lists; regenerate it through
 `bin/heavy` by setting `ABU_AMR_WRITE_REVIEWED_RESIDUALS=1` for
 `test/abu-amr-residual-review.test.ts`.
+`weak-iman-hamza-audit.json` records 405 of the weak pairs for which the
+silent root hamza in the īmān family is source-identified and its omission
+is visible in the Sūsī print. Those pairs remain in the residual ledger:
+this accounts for the hamza only, not every sound in the word.
 
 `segmentation-candidates.json` records 44 unique local one-to-many spelling
 candidates in the Dūrī–Sūsī ledger, covering six of its 27 Dūrī-only and 48
@@ -131,7 +143,9 @@ of its 69 Sūsī-only references. These candidates preserve the original rows;
 their sound readings and lexical identities still require source review.
 `interrogative-segmentation-audit.json` identifies the moving *a-wa* prefix
 in 41 of those 44 candidates; it checks the split and prefix only, and does
-not certify the remainder of each word.
+not certify the remainder of each word. `named-segmentation.ts` identifies
+the remaining three candidates, *mā laka*, *law-mā* and *mā liya*, without
+turning their printing boundaries into permitted stops.
 For part 2, `wt-s1/src/riwayat/common/word-alignment.ts` currently returns a
 single `sourceIndex` per target word. The integration will need an aligned
 span representation and corresponding input handling in the shared core;
@@ -236,6 +250,13 @@ non-mergers. Two of those are source-identified: *fawqa kulli* has a
 preceding sākin, and the written qāf in the opening letters is pronounced as
 the letter name ending in fāʾ. The scan records its raw candidates and is not
 a proof that every spelling and underlying sound in that family was found.
+The reverse scan in `cross-kaf-qaf-candidates.json` finds 32 source-selected
+mergers, all printed as mergers, and eight non-mergers. Seven are excluded
+because of a preceding sākin. Six print as non-mergers; the al-Aʿrāf 7:143
+*ilayka qāla* junction prints a merger despite the source rule. The scan
+records the final tanwīn-or-shaddah exclusion as an ambiguous print
+comparison. It has the same completeness limitation as the
+qāf-before-kāf scan.
 
 `tanzilReading` captures the source pattern for the damma-initial imperfects
 of n-z-l, their al-Ḥijr and al-Anʿām exceptions, and the three separately
@@ -248,11 +269,19 @@ fatḥ first, and the possessive yāʾ's continuation and stop forms. A later
 reader must give this named exception precedence over the generic final-alif
 after-rāʾ inclination rule. `laTamanna` preserves the two cited nūn
 performances and the transmitter-specific silent-hamza treatment.
+`yusuf-farsh-audit.json` checks the edition anchors for *lā taʾmannā*,
+*yā bushrāya* and *nartaʿ*; it does not prove the remaining Yūsuf farsh.
 `nisa-patterns-audit.json` checks the four source-named patterns on 587, 589,
 595 and 597 in all three editions. `baqara-patterns-audit.json` checks the
 named forms on 503–518 and records generic lexical matches for *buyūt* and
 *turjaʿu al-umūr*; the generic matchers still need exhaustiveness review.
-`recurring-farsh-audit.json` locates the two *rabwah* examples, four
-feminine-suffix *ukul* matches, and 68 *anā* matches in each edition. The
-two generic recognizers still need independent exhaustiveness review;
-the stop/continuation rule for *anā* is a sound rule from line 521.
+`recurring-farsh-audit.json` locates two *rabwah* examples, four
+feminine-suffix *ukul* matches, 68 *anā* matches, 30 plural-suffix *rusul*
+matches, two *subulanā* matches and three *suḥt* matches in each edition.
+The generic recognizers still need independent exhaustiveness review; the
+stop/continuation rule for *anā* is a sound rule from line 521.
+`farsh-606-637-audit.json` checks 20 source-named al-Nisāʾ, al-Māʾidah,
+al-Anʿām and Yūsuf anchors in all three editions. Sūsī's printed final vowel
+is absent at *wa-lā nukadhdhibu*, where the print marks a merger; it is
+recorded separately from the underlying reading. The other named readings
+and the remaining source lines still need occurrence-level review.

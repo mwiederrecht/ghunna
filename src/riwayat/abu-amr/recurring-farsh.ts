@@ -15,3 +15,12 @@ export function ukulReading(feminineSuffix: boolean): { duri: readonly string[];
   const reading = feminineSuffix ? "kaf-sukun" : "kaf-damma";
   return { duri: [reading], susi: [reading], hafs: ["kaf-damma"], lines: [524] };
 }
+
+/** Al-Wāfī on line 616: the morphological suffix determines whether
+ * the second radical is silent. This applies to rusul, not its homographs. */
+export function rusulReading(suffix: "plural-pronoun" | "singular-pronoun" | "none"): {
+  duri: readonly string[]; susi: readonly string[]; hafs: readonly string[]; lines: readonly number[];
+} {
+  const reading = suffix === "plural-pronoun" ? "sin-sukun" : "sin-damma";
+  return { duri: [reading], susi: [reading], hafs: ["sin-damma"], lines: [616] };
+}
