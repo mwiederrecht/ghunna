@@ -11,7 +11,7 @@
  */
 import type { Annotation, HafsRuleId, RuleId } from "./annotation.js";
 import type { RiwayahParams } from "./riwayah.js";
-import { annotateWarshPartial } from "./riwayat/warsh/engine.js";
+import { riwayahPass } from "./riwayat/registry.js";
 import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZA_FAMILY,
@@ -158,9 +158,10 @@ const sliceText = (verse: TokenizedVerse, start: number, end: number) =>
 // ---------- the annotator ----------
 
 export function annotateTokens(verse: TokenizedVerse, opts: AnnotateOptions = {}): Annotation[] {
-  if (opts.riwayah?.id === "warsh-azraq-shatibiyyah") {
-    if (opts.riwayah.inputProfile !== "kfgqpc" || verse.profile !== "kfgqpc") throw new DerivationError("Warsh requires the KFGQPC text profile");
-    return annotateWarshPartial(verse, opts);
+  const pass = riwayahPass(opts.riwayah?.id);
+  if (pass) {
+    if (opts.riwayah?.inputProfile !== "kfgqpc" || verse.profile !== "kfgqpc") throw new DerivationError("This riwayah requires the KFGQPC text profile");
+    return pass(verse, opts);
   }
   if (verse.profile === "kfgqpc" || opts.riwayah?.inputProfile === "kfgqpc") throw new DerivationError("Unsupported KFGQPC riwayah");
   const mode = opts.mode ?? "continue";
