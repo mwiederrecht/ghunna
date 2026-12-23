@@ -1,7 +1,7 @@
 /** KFGQPC's eastern Uthmani encoding. All offsets are source codepoints. */
 import {
-  ALEF, ALEF_HAMZA_ABOVE, BASE_LETTERS, DAGGER_ALIF, DAMMA, DAMMATAN,
-  FATHA, FATHATAN, HAMZA, HAMZA_ABOVE, KASRA, KASRATAN, NOON, SHADDA,
+  ALEF, ALEF_HAMZA_ABOVE, BASE_LETTERS, DAGGER_ALIF, DAL, DAMMA, DAMMATAN,
+  FATHA, FATHATAN, FEH, HAMZA, HAMZA_ABOVE, HAMZAT_WASL, KASRA, KASRATAN, NOON, REH, SHADDA,
   SMALL_WAW, SMALL_YEH, SUKUN, TATWEEL, WAW, YEH, YEH_HAMZA,
 } from "../../chars.js";
 import { TokenizeError, type Letter, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -48,6 +48,18 @@ export function tokenizeKfgqpcUthmani(text: string): TokenizedVerse {
       // Else a single precomposed glyph represents hamzah and its alif.
       add(ALEF_HAMZA_ABOVE, i).vowel = "fatha";
       add(ALEF, i);
+      continue;
+    }
+    // In 2:72 the small alif after rāʾ is a hamzah seat, followed by a
+    // standalone hamzah in this encoding. It is not an additional vowel.
+    // The context is lexical spelling, independent of any outcome hint.
+    const seatWord = letters.length === 6 && letters[0]?.base === FEH &&
+      letters[1]?.base === HAMZAT_WASL && letters[2]?.base === DAL && letters[2]?.shadda &&
+      letters[3]?.base === DAGGER_ALIF && letters[4]?.base === REH && letters[4]?.vowel === "fatha";
+    if (cp === HAMZA && seatWord && cur && (cur as Letter).base === DAGGER_ALIF) {
+      const seat = cur as Letter;
+      seat.base = HAMZA;
+      seat.end = i + 1;
       continue;
     }
     if (BASE_LETTERS.has(cp) || cp === 0x066e) { add(cp === 0x066e ? YEH_HAMZA : cp, i); continue; }

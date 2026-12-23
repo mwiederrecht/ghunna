@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { shubahInclination } from "../src/riwayat/shubah/inclination.js";
+import { shubahInclination, shubahRaaStem } from "../src/riwayat/shubah/inclination.js";
+import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 
 describe("Shuʿbah source-specific inclination decisions", () => {
   it("distinguishes continuation before a sākin from stopping on raʾā", () => {
@@ -23,5 +24,15 @@ describe("Shuʿbah source-specific inclination decisions", () => {
     expect(shubahInclination("isra-naa", { stop: false, nextIsSakin: false })).toEqual({
       line: 312, alif: "inclined", hamza: ["inclined"],
     });
+  });
+  it("identifies raʾā from the letters rather than the inclination dots", () => {
+    const marked = tokenizeKfgqpcUthmani("رٜءٜا").words[0]!;
+    const unmarked = tokenizeKfgqpcUthmani("رَءَا").words[0]!;
+    expect(shubahRaaStem(marked)).toEqual({ line: 646, raIndex: 0, hamzaIndex: 1, alifIndex: 2 });
+    expect(shubahRaaStem(unmarked)).toEqual(shubahRaaStem(marked));
+    expect(shubahRaaStem(tokenizeKfgqpcUthmani("رَأَيۡتَ").words[0]!)).toBeUndefined();
+    expect(shubahRaaStem(tokenizeKfgqpcUthmani("رَأَتۡ").words[0]!)).toBeUndefined();
+    expect(shubahRaaStem(tokenizeKfgqpcUthmani("ٱلۡقُرۡءَانِ").words[0]!)).toBeUndefined();
+    expect(shubahRaaStem(tokenizeKfgqpcUthmani("رِئَآءَ").words[0]!)).toBeUndefined();
   });
 });

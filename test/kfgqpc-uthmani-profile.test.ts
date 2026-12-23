@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
-import { ALEF_HAMZA_ABOVE, BEH } from "../src/chars.js";
+import { ALEF_HAMZA_ABOVE, BEH, HAMZA } from "../src/chars.js";
 import { tokenize } from "../src/tokenizer.js";
 import { getVerseText } from "../src/verse.js";
 
@@ -30,6 +30,11 @@ describe("KFGQPC Uthmani profile", () => {
     expect(t.words[0]!.letters[0]!.vowel).toBe("fatha");
     expect(tokenizeKfgqpcUthmani("ءَآ").words[0]!.letters.map((l) => l.base)).toEqual([0x0621, 0x0627]);
   });
+  it("recognizes the dagger-alif hamzah seat in the spelling of 2:72", () => {
+    const word = tokenizeKfgqpcUthmani("فَٱدَّٰرَٰءۡتُمۡ").words[0]!;
+    expect(word.letters[5]).toMatchObject({ base: HAMZA, start: 9, end: 12, sukun: true });
+    expect(word.letters).toHaveLength(8);
+  });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"))(
     "agrees with Tanzil on letters and vowels in the first five verses", () => {
       const rows: Array<{ aya_text: string }> = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", "utf8"));
@@ -56,4 +61,23 @@ describe("KFGQPC Uthmani profile", () => {
       expect(invalidRanges).toBe(0);
     }, 120_000);
   }
+  it.skipIf(corpora.some(([path]) => !existsSync(`vendor/riwayat/kfgqpc/${path}`)))("keeps rule-readable token identity independent of outcome marks across all six files", () => {
+    const hints = new Set([0x0653, 0x065c, 0x06dc, 0x06df, 0x06e0, 0x06e2, 0x06e4, 0x06ea, 0x06ec, 0x06ed]);
+    const signature = (text: string) => tokenizeKfgqpcUthmani(text).words.map((word) => word.letters.map(
+      (l) => [l.base, l.vowel, l.tanwin, l.shadda, l.sukun, l.silent, l.ortho]));
+    const mismatches: string[] = [];
+    for (const [path] of corpora) {
+      const filename = `vendor/riwayat/kfgqpc/${path}`;
+      const rows: Array<{ aya_text: string; aya_no: number; sura_no?: number; sora?: number }> =
+        JSON.parse(readFileSync(filename, "utf8"));
+      for (const row of rows) {
+        const text = row.aya_text.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
+        const stripped = [...text].filter((ch) => !hints.has(ch.codePointAt(0)!)).join("");
+        if (JSON.stringify(signature(text)) !== JSON.stringify(signature(stripped))) {
+          mismatches.push(`${path}:${row.sura_no ?? row.sora}:${row.aya_no}`);
+        }
+      }
+    }
+    expect(mismatches).toEqual([]);
+  }, 120_000);
 });

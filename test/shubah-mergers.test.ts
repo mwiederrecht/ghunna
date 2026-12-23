@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { shubahMerger } from "../src/riwayat/shubah/mergers.js";
+import { shubahAkhadhMerger, shubahMerger, shubahSmallMerger, shubahUniversalMerger } from "../src/riwayat/shubah/mergers.js";
+import { DAL, HEH, JEEM, LAM, REH, SEEN, TEH, THAL, THEH, ZAH } from "../src/chars.js";
+import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 
 describe("Shuʿbah cited merger decisions", () => {
   it("separates the two transmitters at the openings and in akhadhtum", () => {
@@ -11,5 +13,42 @@ describe("Shuʿbah cited merger decisions", () => {
     expect(shubahMerger("labithtu")).toEqual({ line: 282, readings: ["clear"] });
     expect(shubahMerger("irkab-maana")).toEqual({ line: 284, readings: ["merge"] });
     expect(shubahMerger("maliyah-halak")).toEqual({ line: 276, readings: ["merge", "clear-with-sakt"] });
+  });
+  it("keeps the explicitly named non-mergers clear", () => {
+    expect(shubahMerger("jazm-ba-before-fa")).toEqual({ line: 277, readings: ["clear"] });
+    expect(shubahMerger("nakhsif-bihim")).toEqual({ line: 278, readings: ["clear"] });
+    expect(shubahMerger("udhtu")).toEqual({ line: 279, readings: ["clear"] });
+    expect(shubahMerger("jazm-ra-before-lam")).toEqual({ line: 280, readings: ["clear"] });
+  });
+  it("handles shared small mergers only in the cited lexical families", () => {
+    const context = { firstIsSakin: true, stopAfterFirst: false };
+    expect(THAL).toBe(0x0630);
+    expect(shubahUniversalMerger({ ...context, family: "idh", first: THAL, second: ZAH })).toEqual({ line: 274, readings: ["merge"] });
+    expect(shubahUniversalMerger({ ...context, family: "qad", first: DAL, second: TEH })).toEqual({ line: 274, readings: ["merge"] });
+    expect(shubahUniversalMerger({ ...context, family: "qul-bal-hal", first: LAM, second: REH })).toEqual({ line: 275, readings: ["merge"] });
+    expect(shubahUniversalMerger({ ...context, family: "idh", first: THAL, second: REH })).toBeUndefined();
+    expect(shubahUniversalMerger({ ...context, stopAfterFirst: true, family: "qad", first: DAL, second: TEH })).toBeUndefined();
+  });
+  it("excludes long vowels from identical-letter merger and retains the sakt alternative", () => {
+    const context = { firstIsSakin: true, stopAfterFirst: false, family: "identical" as const, first: LAM, second: LAM };
+    expect(shubahUniversalMerger(context)).toEqual({ line: 276, readings: ["merge"] });
+    expect(shubahUniversalMerger({ ...context, firstIsMadd: true })).toBeUndefined();
+    expect(shubahUniversalMerger({ ...context, first: HEH, second: HEH, firstIsHaSakt: true })).toEqual({ line: 276, readings: ["merge", "clear-with-sakt"] });
+    expect(shubahUniversalMerger({ ...context, firstIsSakin: false })).toBeUndefined();
+  });
+  it("distinguishes Shuʿbah’s clear cases from the shared mergers in the four chapters", () => {
+    const base = { firstIsSakin: true, stopAfterFirst: false };
+    expect(shubahSmallMerger({ ...base, family: "idh", first: THAL, second: JEEM })).toEqual({ line: 260, readings: ["clear"] });
+    expect(shubahSmallMerger({ ...base, family: "qad", first: DAL, second: SEEN })).toEqual({ line: 263, readings: ["clear"] });
+    expect(shubahSmallMerger({ ...base, family: "feminine-ta", first: TEH, second: THEH })).toEqual({ line: 267, readings: ["clear"] });
+    expect(shubahSmallMerger({ ...base, family: "bal-hal", first: LAM, second: TEH })).toEqual({ line: 273, readings: ["clear"] });
+    expect(shubahSmallMerger({ ...base, family: "qad", first: DAL, second: TEH })).toEqual({ line: 274, readings: ["merge"] });
+    expect(shubahSmallMerger({ ...base, family: "qul-bal-hal", first: LAM, second: SEEN })).toBeUndefined();
+    expect(shubahSmallMerger({ ...base, family: "bal-hal", first: LAM, second: TEH, stopAfterFirst: true })).toBeUndefined();
+  });
+  it("recognizes the akhadhtu family without merging a moving dhāl", () => {
+    const merged = tokenizeKfgqpcUthmani("أَخَذتُّم").words[0]!;
+    expect(shubahAkhadhMerger(merged)).toEqual({ line: 283, thalIndex: 2, readings: ["merge"], hafs: "clear" });
+    expect(shubahAkhadhMerger(tokenizeKfgqpcUthmani("أَخَذَتۡ").words[0]!)).toBeUndefined();
   });
 });

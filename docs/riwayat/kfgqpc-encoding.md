@@ -164,6 +164,33 @@ annotation engine; its tokens are intended for the forthcoming shared core.
 This inventory describes the supplied files, not an
 authoritative KFGQPC encoding manual.
 
+### Ḥafṣ comparison conventions
+
+The KFGQPC and Tanzil Ḥafṣ files use different shapes for many written yāʾs:
+KFGQPC commonly uses U+064A where Tanzil uses U+0649. Hamzah seats also
+differ while denoting the same hamzah. In a further spelling, KFGQPC writes
+an alif with hamzah above and maddah where Tanzil writes hamzah followed by
+an alif. These comparisons concern word identity, not permission to use a
+printed maddah as a rule predicate.
+In 2:72 a small alif before standalone hamzah is its written seat, rather
+than another long-vowel position; the eastern tokenizer retains the complete
+seat-and-hamzah source range as one letter, matching the Tanzil convention.
+
+KFGQPC sometimes writes a single vowel plus a small mīm for tanwīn at iqlāb,
+where Tanzil writes the corresponding tanwīn explicitly. A comparison may
+inspect the mīm as external evidence, but the tokenizer does not promote it
+to rule-readable tanwīn. This is a substantive limitation of the current
+token representation until lexical information is supplied.
+
+The KFGQPC Ḥafṣ text joins the two words that Tanzil separates at 15:7,
+27:20 and 36:22. The first verse of most sūrahs also has a basmalah in the
+bundled Tanzil text that is absent from the corresponding KFGQPC verse record.
+The comparison removes that extra basmalah and joins the three named pairs
+only for matching; it does not change source offsets or token boundaries.
+At 17:7, Tanzil supplies a small wāw in the word beginning *li-yasūʾū* that
+the KFGQPC spelling omits. The comparison records this omission as an
+explicit exception; the tokenizer does not invent the absent position.
+
 - hafs: 6236 records
 - shouba: 6236 records
 - doori: 6217 records

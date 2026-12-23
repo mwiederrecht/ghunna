@@ -15,3 +15,12 @@ export const HAFS_SAKT_WITHOUT_SHUBAH = [
   { surah: 75, ayah: 27, line: 831 },
   { surah: 83, ayah: 14, line: 831 },
 ] as const;
+
+/** Adjacent qaṭʿ hamzahs in two words, as opposed to hamzat al-waṣl.
+ * Al-Shāṭibiyyah 202–207 (same vowels), 209–212 (different vowels), and
+ * al-Wāfī on those lines assign the changes to readers other than ʿĀṣim. */
+export const SHUBAH_CROSS_WORD_HAMZAS = {
+  equalVowels: { line: 202, readings: ["realize-both"] },
+  unequalVowels: { line: 209, readings: ["realize-both"] },
+  stopBetween: { line: 202, readings: ["realize-both"] },
+} as const;

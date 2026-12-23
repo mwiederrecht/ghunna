@@ -1,8 +1,26 @@
 /**
  * Source-specific decisions for the explicitly enumerated cases below.
- * Lexical identification is the caller's responsibility; this is not a
- * complete classifier for Shuʿbah's imālah.
+ * Apart from the raʾā helper, lexical identification is the caller's
+ * responsibility; this is not a complete classifier for Shuʿbah's imālah.
  */
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, HAMZA_FAMILY, REH, WAW } from "../../chars.js";
+import type { Word } from "../../tokenizer.js";
+
+/** Identify the past-tense raʾā stem, excluding raʾaytu and raʾat.
+ * Only lexical letters are inspected; the imālah dots are not inputs. */
+export function shubahRaaStem(word: Word):
+  { readonly line: 646; readonly raIndex: number; readonly hamzaIndex: number; readonly alifIndex: number } | undefined {
+  for (let i = 0; i + 2 < word.letters.length; i++) {
+    const ra = word.letters[i]!;
+    if (!word.letters.slice(0, i).every((letter) => letter.base === WAW || letter.base === FEH)) continue;
+    if (ra.base === REH && (ra.vowel === null || ra.vowel === "fatha") && HAMZA_FAMILY.has(word.letters[i + 1]!.base) &&
+        [ALEF, ALEF_MAKSURA, DAGGER_ALIF].includes(word.letters[i + 2]!.base)) {
+      return { line: 646, raIndex: i, hamzaIndex: i + 1, alifIndex: i + 2 };
+    }
+  }
+  return undefined;
+}
+
 export type InclinationCase = "raa" | "rama" | "isra-first-ama" | "isra-second-ama" |
   "isra-naa" | "suwa" | "suda" | "har" | "ran" | "adra" |
   "opening-ra" | "opening-ta" | "opening-ya-maryam" | "opening-ha-maryam" |
