@@ -10,7 +10,8 @@ const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 it.skipIf(!existsSync(path))("confirms the stop-induced madd in the three aligned final forms",()=>{
   const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
   for(const [s,a,offset] of [[37,182,36],[39,72,170],[81,29,69]] as const){
-    const v=annotateVerse(s,a,{riwayah:WARSH_AZRAQ,corpus,mode:"stop"});
+    // Check the individual ʿāriḍ readings; passage pairings are tested separately.
+    const v=annotateVerse(s,a,{riwayah:{...WARSH_AZRAQ,stricterTahrirat:false},corpus,mode:"stop"});
     const ann=v.annotations.find(x=>x.rule==="madd-arid-lissukun"&&x.range[0]===offset);
     expect(ann?.confidence,`${s}:${a}`).toBe("certain");
     expect(ann?.citation.lines).toContain(176);

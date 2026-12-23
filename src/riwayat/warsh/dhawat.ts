@@ -4,6 +4,7 @@ import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { availableBadal, availableDhawat, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 import { inclinationContext } from "../common/inclination-context.js";
+import { tanwinSkeleton } from "../common/tanwin-key.js";
 
 export const RHYME_SURAHS: ReadonlySet<number> = new Set([20, 53, 70, 75, 79, 80, 87, 91, 92, 93, 96]);
 // Forms exemplified by al-Wāfī on 291–297, 298–303 and 314–315. Rāʾ-final
@@ -11,7 +12,9 @@ export const RHYME_SURAHS: ReadonlySet<number> = new Set([20, 53, 70, 75, 79, 80
 const WORDS = ["موسى", "عيسى", "الدنيا", "العليا", "الهدى", "السلوى", "التقوى", "النجوى", "الفتوى", "القربى", "القصوى", "الحسنى", "الموتى", "اليتامى", "اليتمى", "الانثى", "انثى", "الاعمى", "الاولى", "الاعلى", "الحوايا", "الايامى", "الايمى", "الهوى", "الماوى", "المولى", "الوثقى", "الوسطى", "السفلى", "السواى", "المرضى", "الادنى", "العمى", "شتى", "طوبى", "مرضى", "اسرى", "سكارى", "كسالى", "فرادى", "فردى", "قربى", "مثنى", "زلفى", "بلى", "متى", "انى", "عسى", "هدى", "سعى", "قضى", "رمى", "كفى", "تتلى", "يتلى", "تولى", "استوى", "نادى", "يوحى", "يسعى", "تعالى", "تعلى", "اعتدى", "اتقى", "اهتدى", "اصطفى", "ادنى", "اغنى", "ازكى", "اعمى", "اولى", "احيا", "ابى", "اتى", "سقى", "اهدى", "يخفى", "اوفى", "يرضى", "يجزى", "القى", "اوحى", "ارتضى", "يلقى", "تلقى", "ولى", "توفى", "يتوفى", "يتولى", "يوتى", "يغشى", "يحيى", "يهدى", "تسقى", "اعطى", "يقضى", "ابتغى", "ابقى", "ابتلى", "اوصى", "انتهى", "افتدى", "افضى", "تسوى", "نخشى", "نوى", "يبقى", "يزكى", "يتزكى", "تنهى", "تخفى", "تسمى", "تمنى", "تترا"];
 WORDS.push("تهوى", "استسقى", "ترضى", "النوى", "تصغى", "نوتى", "اسى", "ااسى", "ااوى", "تجلى", "تابى", "يحمى", "تكوى", "تقوى", "ادلى", "يسقى", "تغشى", "ينهى", "اربى", "الزنى", "الاذى", "ترقى", "احصى", "ساوى", "تجزى", "عصى", "تملى", "تجبى", "بغى", "تتجافى", "تزكى", "اخزى", "تدعى", "املى", "تعاطى", "ادهى", "يدعى", "صرعى", "مضى", "مولى", "نجوى", "نحيا", "وصى", "طغى", "ويلتى", "حسرتى", "اسفى", "رايا", "الرايا");
 const SUFFIX_STEMS = new Set(["هدي", "ااتي", "اتي", "مولي", "ماوي", "احيي", "تولي", "عصي", "اوصي", "وصي", "ولي", "اولي", "احدي", "هوي", "دعوي", "نجوي", "تقوي", "فتي", "مثوي", "رضي", "ترضي", "اصطفي", "اصفي", "اذي", "اني", "القي", "يلقي", "تلقي", "توفي", "يتوفي", "تتوفي", "نجي", "انجي", "ينهي", "تنهي", "نهي", "اتنهي", "انهي", "ابتلي", "سوي", "قضي", "وقي", "نسي", "ننسي", "انسي", "اغني", "اجتبي", "خشي", "تخشي", "غشي", "تغشي", "يغشي", "لقي", "جزي", "يجزي", "سقي", "استسقي", "نادي", "مرسي", "اوي", "ااوي", "سيما", "سيمي", "ضحي", "بني", "دحي", "مرعي", "ارسي", "منتهي", "يخشي", "تلي", "جلي", "طحي", "زكي", "دسي", "طغوي", "اشقي", "خطي", "تتلقي", "ادلي", "دلي", "احصي", "سمي", "وفي", "اردي", "اتقي", "الهي", "راي"]);
-const ALIF_SUFFIX_STEMS = new Set(["هدا", "مثوا", "محيا", "احيا", "رايا", "سيما", "تولا", "عصا", "اوصا"]);
+// Suqyāhā is explicitly included among the optional hāʾ-suffixed endings
+// by al-Qāḍī, al-Budūr, sūrat al-Shams; its written yāʾ is consonantal.
+const ALIF_SUFFIX_STEMS = new Set(["هدا", "مثوا", "محيا", "احيا", "رايا", "سيما", "تولا", "عصا", "اوصا", "سقيا"]);
 const DAGGER_SUFFIX_STEMS = new Set(["اجتب", "اوص", "سيم", "عقب"]);
 const normalize = (base: number) => HAMZA_FAMILY.has(base) ? ALEF : base;
 
@@ -39,7 +42,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
         const name = { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" };
         const common = { range: [hamza.start, alif.end] as [number, number], trigger: { letters: chars.slice(hamza.start, alif.end).join(""), description: name.english },
           citation: { text: "shatibiyyah" as const, lines: [171, 172, 291, 292, 314] }, waqfDependent: false, confidence: "certain" as const, tahrirat: TAHRIRAT_SOURCE };
-        out.push({ rule: "dhawat-al-ya", name, derivation: "the yāʾ-derived alif of naʾā has fatḥ and taqlīl subject to the selected badal", ...common,
+        out.push({ rule: "dhawat-al-ya", name, derivation: choices.stricter ? "the yāʾ-derived alif of naʾā has fatḥ and taqlīl, paired with badal according to al-Qāḍī" : "the yāʾ-derived alif of naʾā has fatḥ and taqlīl", ...common,
           wajh: { selected: choices.dhawat, options: availableDhawat(choices) } });
         out.push({ rule: "madd-badal", name: { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" },
           derivation: "the alif of naʾā follows an original hamzah", ...common, counts: choices.badal,
@@ -56,7 +59,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const before = letters[i - 1]!;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [before.start, alif.end], trigger: { letters: chars.slice(before.start, alif.end).join(""), description: "stem-final alif before a suffix" },
-        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
+        derivation: choices.stricter ? "this alif has fatḥ and taqlīl before the suffix, paired with badal according to al-Qāḍī" : "this alif has fatḥ and taqlīl before the suffix",
         citation: { text: "shatibiyyah", lines: [291, 292, 300, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }
@@ -70,7 +73,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const before = letters[i - 1]!;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [before.start, alif.end], trigger: { letters: chars.slice(before.start, alif.end).join(""), description: "fatḥ or taqlīl of a stem-final alif before a suffix" },
-        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
+        derivation: choices.stricter ? "this alif has fatḥ and taqlīl before the suffix, paired with badal according to al-Qāḍī" : "this alif has fatḥ and taqlīl before the suffix",
         citation: { text: "shatibiyyah", lines: [291, 292, 298, 299, 300, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }
@@ -87,7 +90,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const start = letters[i - 1]!.start;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [start, alif.end], trigger: { letters: chars.slice(start, alif.end).join(""), description: "fatḥ or taqlīl of an alif of yāʾ origin" },
-        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
+        derivation: choices.stricter ? "this alif has fatḥ and taqlīl before the suffix, paired with badal according to al-Qāḍī" : "this alif has fatḥ and taqlīl before the suffix",
         citation: { text: "shatibiyyah", lines: [291, 292, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }
@@ -119,16 +122,32 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
     const before = letters.at(-3);
     const start = before?.start ?? seat.start;
     const trigger = chars.slice(start, alif.end).join("");
+    const previous = verse.words[word.index - 1], beforePrevious = verse.words[word.index - 2];
+    const countDisagreement = opts.verseRef?.surah === 20 && root === "موسى" && previous &&
+      tanwinSkeleton(previous).endsWith("اله") ?
+      "al-Dānī, al-Bayān, Ṭā-Hā pp. 182–183 (earlier Madinan count); al-Qāḍī, al-Budūr, Ṭā-Hā p. 207 and al-Ṣafāqusī, Ghayth al-nafʿ pp. 389–390 (later Madinan preferred)" :
+      opts.verseRef?.surah === 53 && root === "تولى" && previous && beforePrevious &&
+      tanwinSkeleton(previous) === "من" && tanwinSkeleton(beforePrevious).endsWith("عن") ?
+      "al-Dānī, al-Bayān, al-Najm p. 233 and al-Qāḍī, al-Budūr, al-Najm p. 309; al-Ṣafāqusī, Ghayth al-nafʿ p. 389 (the available transcription reverses the counting attribution)" : undefined;
     out.push({
       rule: "dhawat-al-ya",
       name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
       range: [start, alif.end], trigger: { letters: trigger, description: "fatḥ or taqlīl of an alif of yāʾ origin" },
-      derivation: forced ? "this verse-ending alif in the specified sūrah is read with taqlīl" : `this alif of yāʾ origin is read with the selected ${selected} wajh`,
+      derivation: (forced ? "this verse-ending alif in the specified sūrah is read with taqlīl" : `this alif of yāʾ origin is read with the selected ${selected} wajh`) +
+        (countDisagreement ? "; the preferred later Madinan count treats this word as a non-ending, while the cited count sources differ" : ""),
       citation: { text: "shatibiyyah", lines: context === "waqf" ? [291, 292, 314, 335, 336] : [291, 292, 314] },
-      waqfDependent: context === "waqf", confidence: "certain",
-      wajh: { selected, options }, tahrirat: TAHRIRAT_SOURCE,
+      waqfDependent: context === "waqf", confidence: countDisagreement && selected === "fath" ? "flagged" : "certain",
+      wajh: { selected, options }, tahrirat: countDisagreement ? `${TAHRIRAT_SOURCE}; ${countDisagreement}` : TAHRIRAT_SOURCE,
       ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}),
     });
   }
-  return out;
+  // The transmitted readings are wider than the options compatible with a
+  // caller's current choices. Keep the two concepts separate, as in the
+  // shared Warsh transmitted-readings metadata.
+  return out.map(annotation => annotation.rule !== "dhawat-al-ya" ? annotation : ({ ...annotation, transmittedReadings: [
+    { reading: "fath", source: { work: "shatibiyyah", lines: annotation.citation.lines },
+      conditions: "al-Qāḍī pairs fatḥ with badal 2 or 6; verse-count disagreements are noted where relevant" },
+    { reading: "taqlil", source: { work: "shatibiyyah", lines: annotation.citation.lines },
+      conditions: "al-Qāḍī pairs taqlīl with badal 4 or 6; verse-count disagreements are noted where relevant" },
+  ] }));
 }

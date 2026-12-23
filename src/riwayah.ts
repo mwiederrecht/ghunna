@@ -35,8 +35,11 @@ export interface RiwayahParams {
   maddLinStop?: "qasr" | 4 | 6;
   /** Experimental Warsh badal choice in ḥarakāt. */
   maddBadal?: 2 | 4 | 6;
-  /** Dhawāt al-yāʾ reading, subject to al-Azraq's taḥrīrāt. */
+  /** Dhawāt al-yāʾ reading. */
   dhawatAlYa?: "fath" | "taqlil";
+  /** Apply al-Qāḍī's pairing practice (default true). False exposes the
+   * individual readings without asserting that every pairing is transmitted. */
+  stricterTahrirat?: boolean;
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
@@ -68,8 +71,8 @@ export interface RiwayahParams {
   haantum?: "ibdal" | "tashil";
   /** Interrogative hamzah followed by the connecting hamzah of an article. */
   interrogativeWasl?: "ibdal" | "tashil";
-  /** Ibdāl length in the two interrogative āl-āna sites. */
-  alanIbdalLength?: 2 | 6;
+  /** Ibdāl length in interrogative āl-āna; four follows the obligatory-badal analysis. */
+  alanIbdalLength?: 2 | 4 | 6;
   /** The second alif of interrogative āl-āna: exception or ordinary badal. */
   alanBadal?: "qasr-only" | "three-lengths";
   /** The first madd of ʿādan al-ūlā: two transmitted badal policies. */

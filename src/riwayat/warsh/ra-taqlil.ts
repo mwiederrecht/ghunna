@@ -3,7 +3,7 @@ import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, HEH, KAF, LAM, MEEM, NOON, REH, S
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { TAQLIL_RA_META } from "./taqlil.js";
-import { availableDhawat, TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
+import { TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
 import { RHYME_SURAHS } from "./dhawat.js";
 import { inclinationContext } from "../common/inclination-context.js";
 
@@ -14,7 +14,6 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
   const choices = warshChoices(opts.riwayah);
   const arakahum = opts.riwayah?.arakahum ?? choices.dhawat;
   if (arakahum !== "fath" && arakahum !== "taqlil") throw new RangeError("arakahum must be fath or taqlil");
-  if (!availableDhawat(choices).includes(arakahum)) throw new RangeError("taḥrīrāt: arakahum conflicts with the selected badal length");
   const chars = [...verse.text];
   const out: Annotation[] = [];
   for (const word of verse.words) {
@@ -65,10 +64,16 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
       const name = choice === "taqlil" ? TAQLIL_RA_META.name : { arabic: "الفتح بعد الراء", transliteration: "fatḥ after rāʾ", english: "full opening after rāʾ" };
       out.push({ rule: choice === "taqlil" ? "taqlil" : "fath-ra", name, range: [ra.start, alif.end],
         trigger: { letters: chars.slice(ra.start, alif.end).join(""), description: name.english },
-        derivation: exception ? "arākahum has fatḥ and taqlīl, subject to the badal restriction" :
+        derivation: exception ? "arākahum has fatḥ and taqlīl" :
           "the stem-final alif immediately after rāʾ is read with taqlīl in Warsh, including before a pronoun suffix",
         citation: { text: "shatibiyyah", lines: context === "waqf" ? [314, 315, 335, 336] : [314, 315] }, waqfDependent: context === "waqf", confidence: "certain",
-        wajh: { selected: choice, options: exception ? availableDhawat(choices) : ["taqlil"] }, ...(exception ? { tahrirat: TAHRIRAT_SOURCE } : {}),
+        wajh: { selected: choice, options: exception ? ["fath", "taqlil"] : ["taqlil"] }, ...(exception ? {
+          tahrirat: TAHRIRAT_SOURCE,
+          transmittedReadings: [
+            { reading: "fath", source: { work: "shatibiyyah", lines: [314, 315] }, conditions: "the passages inspected do not state a separate badal-pairing table for arākahum" },
+            { reading: "taqlil", source: { work: "shatibiyyah", lines: [314, 315] }, conditions: "the passages inspected do not state a separate badal-pairing table for arākahum" },
+          ],
+        } : {}),
         ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) });
     }
     // These rāʾs are originally followed by a deleted yāʾ, not final rāʾ.

@@ -15,10 +15,12 @@ describe("Warsh dhawāt al-yāʾ subset", () => {
     const text = "مُوس۪ىٰ قَالَ";
     const base = annotate(text, { riwayah: WARSH_AZRAQ }).find((a) => a.rule === "dhawat-al-ya")!;
     expect(base.wajh).toEqual({ selected: "taqlil", options: ["taqlil"] });
+    const strict = annotate(text, { riwayah: { ...WARSH_AZRAQ, stricterTahrirat: true } }).find((a) => a.rule === "dhawat-al-ya")!;
+    expect(strict.wajh).toEqual({ selected: "taqlil", options: ["taqlil"] });
     const params = { ...WARSH_AZRAQ, maddBadal: 6 as const, dhawatAlYa: "taqlil" as const };
     const inclined = annotate(text, { riwayah: params }).find((a) => a.rule === "dhawat-al-ya")!;
     expect(inclined.wajh).toEqual({ selected: "taqlil", options: ["fath", "taqlil"] });
-    expect(inclined.tahrirat).toContain("al-Rawḍ al-Naḍīr");
+    expect(inclined.tahrirat).toContain("al-Wāfī");
   });
   it("uses fixed taqlīl for the covered verse-ending cases", () => {
     const a = annotate("مُوس۪ىٰ", { riwayah: WARSH_AZRAQ, verseRef: { surah: 20, ayah: 8 } }).find((x) => x.rule === "taqlil" && x.citation.lines.includes(315))!;

@@ -7,6 +7,7 @@ import { TANWIN_IQLAB_FORMS } from "./tanwin-iqlab-lexicon.js";
 import { hasExplicitArticle, tanwinSkeleton } from "../common/tanwin-key.js";
 import { originalStopVowel } from "./stop-vowel.js";
 import { openingWords } from "./fawatih.js";
+import { applyQadiPassageChoices } from "./tahrirat.js";
 
 /** Al-Azraq's open/ḍamm rāʾ after kasrah or sākin yāʾ. */
 export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnotations: readonly Annotation[] = []): Annotation[] {
@@ -202,18 +203,22 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
     const between = prev && before?.vowel === "kasra" && isSakin(prev) && ![ALEF, WAW, YEH, DAGGER_ALIF].includes(prev.base);
     const qitr = /قطر$/u.test(l.map((x) => String.fromCodePoint(x.base)).join("")) && !!between;
     const misr = /مصر$/u.test(l.map((x) => String.fromCodePoint(x.base)).join("")) && !!between;
+    // Al-Wāfī on 347 explicitly preserves the lightness of both rāʾs of
+    // bi-shararin at a stop, even though the first bears fatḥah.
+    const bishararin = /بشرر$/u.test(l.map((x) => String.fromCodePoint(x.base)).join("")) &&
+      prev?.base === REH && (ra.vowel === "kasra" || ra.tanwin === "kasr");
     const inclined = prev && [ALEF, DAGGER_ALIF].includes(prev.base) && priorAnnotations.some((a) => a.rule === "taqlil" && a.range[0] <= prev.start && a.range[1] >= ra.end);
-    const light = !!prev && ((prev.base === YEH && isSakin(prev)) || prev.vowel === "kasra" ||
+    const light = bishararin || !!prev && ((prev.base === YEH && isSakin(prev)) || prev.vowel === "kasra" ||
       (!!between && !ISTILA_LETTERS.has(prev.base)) || inclined);
     const selected = qitr ? qitrChoice : misr ? misrChoice : light ? "tarqiq" : "tafkhim";
     const rule = selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", meta = RULE_META[rule];
     result.push({ rule, name: meta.name, range: [ra.start, ra.end],
       trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
-      derivation: qitr || misr ? `at a stop on ${qitr ? "qiṭr" : "Miṣr"}, either rāʾ weight is transmitted` :
+      derivation: qitr || misr ? `at a stop on ${qitr ? "qiṭr" : "Miṣr"}, either rāʾ weight is transmitted` : bishararin ? "the second rāʾ of bi-shararin remains light at a stop" :
         light ? "the final rāʾ becomes sākin at the stop and is light after the preceding sound" : "the final rāʾ becomes sākin at the stop and is heavy after the preceding sound",
-      citation: { text: "shatibiyyah", lines: [355, 356, 357] }, waqfDependent: true, confidence: "certain",
+      citation: { text: "shatibiyyah", lines: bishararin ? [347, 355] : [355, 356, 357] }, waqfDependent: true, confidence: "certain",
       ...(qitr || misr ? { wajh: { selected, options: qitr ? ["tarqiq", "tafkhim"] : ["tafkhim", "tarqiq"] } } : {}),
       ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
-  return result;
+  return [...result, ...applyQadiPassageChoices(verse, opts, priorAnnotations, result)];
 }
