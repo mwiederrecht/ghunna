@@ -34,6 +34,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   const missingAlignedIwad: string[] = [];
   let checkedAlignedIwad = 0;
   const flaggedIwad: Record<string, { count: number; examples: string[] }> = {};
+  const flaggedInternalVowels: Record<string, { count: number; examples: string[] }> = {};
   let freshMissing = 0, leakedNaql = 0;
   let stops = 0;
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
@@ -67,6 +68,15 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       const ref = `${surah}:${ayah}:${index}`;
       const stopWord = words[index]!;
       const maq = stopWord.letters.at(-1), nextWord = words[index + 1], originalWord = source?.[index];
+      const flaggedVowel = stopped.annotations.find(a => a.rule === "waqf-vowel" && a.confidence === "flagged" &&
+        a.range[0] >= stopWord.start && a.range[1] <= stopWord.end);
+      if (flaggedVowel) {
+        const onset = nextWord?.letters[0];
+        const kind = !onset ? "verse-end" : onset.base === HAMZAT_WASL ? "wasl" : onset.base === ALEF ? "alif" : "other";
+        const group = flaggedInternalVowels[kind] ??= { count: 0, examples: [] };
+        group.count++;
+        if (group.examples.length < 20) group.examples.push(`${ref} ${tanwinSkeleton(stopWord)}`);
+      }
       const iwad = stopped.annotations.find(a => a.rule === "madd-iwad" && a.range[0] >= stopWord.start && a.range[1] <= stopWord.end);
       const originalFatḥ = !!originalWord && originalWord.letters.slice(-2).some(l => l.tanwin === "fath");
       if (iwad?.confidence === "flagged") {
@@ -163,11 +173,13 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   console.log("Moving final letters without a stop-vowel label:", unoffered);
   console.log("Unclassified glide forms:", unofferedGlides);
   console.log("Most frequent unclassified hāʾ words:", Object.entries(unofferedHaWords).sort((a,b) => b[1].count - a[1].count).slice(0,50));
+  if (process.env.WARSH_STOP_HA_INVENTORY === "1") console.log("Complete hāʾ inventory:", JSON.stringify(unofferedHaWords));
   console.log("Shortened yuḥyī shapes:", shortenedYuhyi);
   console.log("Other shortened ḥayā forms:", shortenedHayyOthers);
   console.log("Source-aligned restored alifs:", { checked: checkedRestoredAlif, missing: missedRestoredAlif });
   console.log("Source-aligned ʿiwaḍ before bāʾ:", { checked: checkedAlignedIwad, missing: missingAlignedIwad });
   console.log("Flagged ʿiwaḍ at internal stops:", flaggedIwad);
+  console.log("Flagged vowels at all stops:", flaggedInternalVowels);
   console.log("Verse-end stop annotations:", endingCounts);
   console.log("Flagged verse-end vowel contexts:", flaggedEndings);
   expect(failures).toEqual([]);

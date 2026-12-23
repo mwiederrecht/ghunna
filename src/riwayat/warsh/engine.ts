@@ -39,7 +39,7 @@ import { pluralWawNaql } from "./naql-plural.js";
 import { naqlBadal } from "./naql-badal.js";
 import { naqlArticleIman } from "./naql-iman.js";
 import { naqlIi } from "./naql-ii.js";
-import { originalStopLetter, originalStopVowel, pronominalHaStop, soundedFollowingOnset, stopVowelConfidence, stopVowelReadingEvidence, unrestrictedHaBeforeSound } from "./stop-vowel.js";
+import { originalStopLetter, originalStopVowel, pronominalHaStop, repeatedOriginalVowelEvidence, soundedFollowingOnset, stopVowelConfidence, stopVowelReadingEvidence, unrestrictedHaBeforeSound } from "./stop-vowel.js";
 import { riwayahConsonants } from "./consonants.js";
 import { raaa } from "./raaa.js";
 import { crossHamza } from "./cross-hamza.js";
@@ -474,10 +474,11 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (!choices.includes(stopVowel)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
     const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord, dropAddedYa);
     const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa);
+    const repeatedEvidence = repeatedOriginalVowelEvidence(word, opts.alignedSourceWords?.[word.index]);
     const name = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", english: "stop-vowel options" };
     out.push({ rule: "waqf-vowel", name, range: [last.start, last.end],
       trigger: { letters: trigger, description: name.english },
-      derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
+      derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : repeatedEvidence ? `; the independently vocalized form also occurs before a sounded onset (${repeatedEvidence}, independent text numbering)` : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
       citation: { text: "shatibiyyah", lines: h || unrestrictedHa ? [367, 368, 369, 370, 372, 374, 375] :
         [...(/^(?:و|ف)?النسي$/u.test(tanwinSkeleton(word)) ? [224] : []), 367, 368, 369, 370, 372, 373, ...(readingEvidence?.lines ?? [])] }, waqfDependent: true, confidence: stopConfidence,
       wajh: { selected: stopVowel, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });

@@ -4,6 +4,9 @@ import { tanwinSkeleton } from "../common/tanwin-key.js";
 import { waslFormKey } from "../common/wasl-key.js";
 import { WASL_PLURAL_FORMS } from "./wasl-plural-lexicon.js";
 import { PLURAL_OBJECT_STEMS } from "./plural-object-forms.js";
+import { STOP_HA_ALIGNED_FORMS, STOP_HA_FORMS } from "./stop-ha-forms.js";
+import { STOP_VOWEL_EVIDENCE } from "./stop-vowel-evidence.js";
+import { stopVowelFormKey } from "./stop-vowel-key.js";
 
 // Unambiguous pronominal examples and related forms named in al-Wāfī on
 // Shāṭibiyyah 374–375. Other hāʾ words require morphological review.
@@ -12,7 +15,7 @@ const KNOWN_HA = new Set(["له", "به", "ربه", "قلبه", "زوجه", "ق�
   "خطيته", "خطياته", "اضربوه", "يتمنوه", "تجدوه", "اوتوه", "ملقوه", "ملاقوه", "احذروه", "اكتبوه", "تكتبوه", "تخفوه", "تبدوه", "عهده", "نزله", "نبذه", "اشتريه", "يتلونه", "شطره", "يعرفونه", "بنيه", "لبنيه", "عقبيه", "باخذيه", "بااخذيه", "نوحيه", "يوتيه", "لابويه", "نصليه", "نوتيه", "رااه", "راه",
   "يعيده", "افتريه", "ماله", "يده", "موزينه", "وحده", "ملايه", "هويه", "مسه", "عبده", "ملاكته", "عمله", "نعمته", "امه", "باايته", "ذريته", "ياتيه", "اخاه", "حمده", "الونه", "يمينه", "ولديه", "رزقه", "اجره", "راسه", "ملكه", "كتبه", "حملته", "نصره", "نوته", "ماويه", "اوليااه", "مواضعه", "انزله", "عبادته", "يجعله"]);
 // These final hāʾs are part of the word, not feminine hāʾ or hāʾ al-sakt.
-const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "وجوه", "الوجوه", "بالوجوه", "هذه", "وجه", "بوجه"]);
+const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "فوكه", "وجوه", "الوجوه", "بالوجوه", "هذه", "وجه", "بوجه", "لوجه"]);
 const lexicalLaghw = (key: string) => /^(?:و|ف)?(?:اللغو|باللغو|للغو)$/u.test(key);
 const knownHaWithPrefix = (key: string) => KNOWN_HA.has(key) ||
   ["و", "ف", "ب", "ك", "ل", "وب", "وك", "ول", "فب", "فك", "فل"]
@@ -38,6 +41,7 @@ const lexicalHa = (word: Word) => {
     l[haIndex - 2]?.base === LAM && l[haIndex - 2]?.vowel === "fatha" &&
     !!l[haIndex - 3] && [ALEF, ...HAMZA_FAMILY].includes(l[haIndex - 3]!.base) && l[haIndex - 3]?.vowel === "kasra";
   return LEXICAL_HA.has(key) || (/^[وف]/u.test(key) && LEXICAL_HA.has(key.slice(1))) ||
+    (key === "تكره" && l[0]?.vowel === "damma" && l[2]?.vowel === "kasra") ||
     (/^(?:و|ف|ب|ل)?(?:ال)?اله$/u.test(key) && ilah) ||
     (key === "نفقه" && l.length === 4 && l[0]?.vowel === "fatha" &&
     !!l[1] && !l[1].vowel && !l[1].tanwin && !l[1].shadda && l[2]?.vowel === "fatha");
@@ -123,7 +127,7 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   // hāʾ, as in anzalnāhu (al-Ghayth, Sūrat al-Qadr).
   const naSuffix = !!before && [ALEF, DAGGER_ALIF].includes(before.base) &&
     !before.vowel && !before.tanwin && beforeWaw?.base === NOON && beforeWaw.vowel === "fatha";
-  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || knownHaWithPrefix(key);
+  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || STOP_HA_FORMS.has(key) || STOP_HA_ALIGNED_FORMS.has(key) || knownHaWithPrefix(key);
   if (!letter || letter.base !== HEH || !known || (letter.vowel !== "damma" && letter.vowel !== "kasra")) return null;
   if (!before) return null;
   const restricted = before.vowel === "damma" || before.vowel === "kasra" ||
@@ -143,7 +147,13 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
       (last.base === HEH && !last.tanwin && !lexicalHa(word) && !unrestrictedHaBeforeSound(word, next)) ||
       (last.base === YEH && !last.shadda && !last.tanwin && !lexicalFinalYa(skeleton)) ||
       (last.base === WAW && !last.shadda && !last.tanwin && !consonantalFinalWaw(word))) return null;
-  if (/^(?:و|ف)?(?:قل|من|عن|بل|قد|هل|اذ|ان|يكن)$/u.test(skeleton) || /(?:يوماذ|حيناذ)$/u.test(skeleton)) return null;
+  if (/^(?:و|ف)?(?:قل|(?:ل|م|ب|ك)?من|عن|بل|ل?قد|هل|اذ|ان|يكن)$/u.test(skeleton) ||
+      (/^(?:و|ف)?ام$/u.test(skeleton) && !last.shadda) || /(?:يوماذ|حيناذ)$/u.test(skeleton)) return null;
+  // Imperative bashshir, the feminine past qālat, and the imperative
+  // falyatawakkal end in sukūn; their kasrah here joins two sākin letters
+  // (al-Wāfī on 373). Shaddah distinguishes bashshir from bashar.
+  if (last.vowel === "kasra" && (/^(?:و|ف)?قالت$/u.test(skeleton) || /^(?:و|ف)?ليتوكل$/u.test(skeleton) ||
+      /^(?:و|ف)?بشر$/u.test(skeleton) && word.letters[word.letters.indexOf(last) - 1]?.shadda)) return null;
   // Wāfī on 355–357 and 373 explicitly names these imperatives: their
   // final kasrah before waṣl is introduced only to resolve the junction.
   if (last.vowel === "kasra" && /^(?:و|ف)?(?:انذر|اذكر|انحر|اقترب|ليحذر|لينظر)$/u.test(skeleton)) return null;
@@ -179,6 +189,7 @@ export function stopVowelConfidence(word: Word, source?: Word, next?: Word, drop
   // The two readings are explicitly distinguished in al-Taysīr, Sūrat
   // Hūd (Yaʿqūb nominative) and Sūrat al-Ḥijr (tubashshirūni with kasrah).
   if (stopVowelReadingEvidence(word, dropAddedYa)) return "certain";
+  if (repeatedOriginalVowelEvidence(word, source)) return "certain";
   // A written ḍamm/kasr tanwīn is itself a grammatical final vowel. Known
   // exceptional endings (including yawm-iʾidh) were excluded above.
   if (last?.tanwin === "damm" || last?.tanwin === "kasr") return "certain";
@@ -212,4 +223,13 @@ export function stopVowelConfidence(word: Word, source?: Word, next?: Word, drop
       (last.vowel === "damma" || last.vowel === "kasra") && last.vowel === original.vowel &&
       tanwinSkeleton(source!) === tanwinSkeleton(word)) return "certain";
   return "flagged";
+}
+
+/** The same independent vocalized form occurs where the next onset cannot
+ * introduce a junction vowel. Its final letter and vowel must also match. */
+export function repeatedOriginalVowelEvidence(word: Word, source?: Word): string | undefined {
+  const last = originalStopLetter(word), original = source && originalStopLetter(source);
+  if (!source || !last || !original || last.base !== original.base || last.vowel !== original.vowel ||
+      tanwinSkeleton(source) !== tanwinSkeleton(word) || stopVowelFormKey(source) !== stopVowelFormKey(word)) return undefined;
+  return STOP_VOWEL_EVIDENCE.get(stopVowelFormKey(source));
 }

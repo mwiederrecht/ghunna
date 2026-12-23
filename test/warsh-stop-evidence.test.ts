@@ -62,6 +62,26 @@ it("excludes the passing kasrah in the imperative falyanẓur", () => {
   expect(() => annotate("فَلْيَنْظُرِ الْإِنسَانُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
   expect(() => annotate("يَنْتَهِ الْقَوْمُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
   expect(() => annotate("لِاهُ بَيْتٌ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
+  for (const text of ["وَبَشِّرِ الَّذِينَ", "أَمِ الْقَوْمُ", "لَمَنِ اشْتَرَاهُ", "وَقَالَتِ الْيَهُودُ", "فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ", "وَلَقَدِ اسْتُهْزِئَ"]) {
+    expect(annotate(text, { riwayah: WARSH_AZRAQ, stopAt: 0 }).some(a => a.rule === "waqf-vowel"), text).toBe(false);
+  }
+});
+
+it.skipIf(!corpus)("separates imperative and particle junction vowels from original noun vowels", () => {
+  for (const [s,a,key] of [[2,24,"وبشر"],[2,101,"لمن"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    const stopped = annotateVerse(s,a,{...base, stopAt:word.index});
+    expect.soft(stopped.annotations.some(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end),key).toBe(false);
+  }
+  for (const [s,a,key] of [[1,3,"يوم"],[1,7,"غير"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    const stopped = annotateVerse(s,a,{...base, stopAt:word.index});
+    expect.soft(stopped.annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)?.confidence,key).toBe("certain");
+  }
 });
 
 it("excludes al-Wāfī's other imperative junction vowels", () => {
@@ -290,6 +310,43 @@ it.skipIf(!corpus)("treats the hāʾ of fawākih as lexical in its shortened spe
   const stopped = annotateVerse(23,19,{ ...base, stopAt: word.index });
   const vowel = stopped.annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end);
   expect(vowel?.wajh?.options).toContain("rawm");
+});
+
+it.skipIf(!corpus)("distinguishes lexical hāʾ in tukrihu and wajhi from the passing vowel in yantahi", () => {
+  for (const [s,a,key] of [[10,99,"تكره"],[76,9,"لوجه"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text, { profile: "kfgqpc" }).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    expect(pronominalHaStop(word), key).toBeNull();
+    const stopped = annotateVerse(s,a,{ ...base, stopAt: word.index });
+    expect.soft(stopped.annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)?.wajh?.options, key).toContain("rawm");
+  }
+  const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(33,60,base);
+  const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === "ينته")!;
+  expect(word).toBeDefined();
+  expect(annotateVerse(33,60,{...base, stopAt:word.index}).annotations.some(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)).toBe(false);
+});
+
+it.skipIf(!corpus)("uses sukūn alone on arjih for Warsh", () => {
+  // Al-Taysīr, al-Aʿrāf: the hāʾ is silent at a stop except in the
+  // readings that connect it with ḍammah.
+  const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(7,110,base);
+  const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === "ارجه")!;
+  expect(word).toBeDefined();
+  const stopped = annotateVerse(7,110,{...base, stopAt:word.index});
+  expect(stopped.annotations.some(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)).toBe(false);
+});
+
+it.skipIf(!corpus)("recognizes additional independently aligned object and possessive hāʾ forms", () => {
+  for (const [s,a,key] of [[2,95,"بمزحزحه"],[12,47,"سنبله"],[20,38,"فليلقه"],[68,16,"سنسمه"],
+    [2,257,"اتيه"],[3,115,"تكفروه"],[12,62,"لفتيته"]] as const) {
+    const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
+    const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
+    expect(word, key).toBeDefined();
+    expect(pronominalHaStop(word), key).not.toBeNull();
+    const stopped = annotateVerse(s,a,{...base, stopAt:word.index});
+    expect.soft(stopped.annotations.some(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end),key).toBe(true);
+  }
 });
 
 it.skipIf(!corpus)("recognizes the pronominal hāʾ of anzalnāhu in its Warsh spelling", () => {
