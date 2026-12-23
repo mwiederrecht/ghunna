@@ -49,6 +49,7 @@ describe("Ibn Kathir provisional alignment inventory", () => {
     ];
     const totals = [];
     const residuals: Record<string, unknown[]> = {};
+    const bazziQunbulPrintDifferences: unknown[] = [];
     const names = ["bazzi-qunbul", "bazzi-hafs", "qunbul-hafs"];
     for (const [a, b] of [[0, 1], [0, 2], [1, 2]] as const) {
       const all: ReturnType<typeof alignmentLedger> = [];
@@ -64,8 +65,13 @@ describe("Ibn Kathir provisional alignment inventory", () => {
         expect(rows.flatMap(x => x.source ? [x.source] : [])).toEqual(source);
         all.push(...rows);
         const ref = (value: WordRef | undefined) => value && ({ ayah: value.ayah, word: value.index });
-        for (const row of rows) if (row.strength !== "exact-skeleton") {
-          pending.push({ surah, strength: row.strength, target: ref(row.target), source: ref(row.source) });
+        for (const row of rows) {
+          if (row.strength !== "exact-skeleton") {
+            pending.push({ surah, strength: row.strength, target: ref(row.target), source: ref(row.source) });
+          }
+          if (name === "bazzi-qunbul" && row.printDiffers) {
+            bazziQunbulPrintDifferences.push({ surah, strength: row.strength, target: ref(row.target), source: ref(row.source) });
+          }
         }
       }
       totals.push(count(all));
@@ -73,6 +79,7 @@ describe("Ibn Kathir provisional alignment inventory", () => {
     }
     if (process.env.IBN_KATHIR_WRITE_RESIDUALS === "1") {
       writeFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", JSON.stringify(residuals, null, 2) + "\n");
+      writeFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", JSON.stringify(bazziQunbulPrintDifferences, null, 2) + "\n");
     }
     console.log("Alignment inventories (Bazzi–Qunbul, Bazzi–Hafs, Qunbul–Hafs):", totals);
   }, 180000);

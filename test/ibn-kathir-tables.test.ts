@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { REPEATED_INTERROGATIONS } from "../src/riwayat/ibn-kathir/repeated-interrogation.js";
+import { ALLAI, ALLAI_YAISNA } from "../src/riwayat/ibn-kathir/allai.js";
 import { SELECTED_FARSH } from "../src/riwayat/ibn-kathir/selected-farsh.js";
 import { BAZZI_DOUBLED_TA, BAZZI_DISPUTED_TA, BEFORE_DOUBLED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
 import { CROSS_HAMZAS, CROSS_HAMZA_SPECIALS, BAZZI_LENGTH_PAIRS } from "../src/riwayat/ibn-kathir/cross-hamzas.js";
@@ -42,6 +44,22 @@ describe("selected Ibn Kathir readings", () => {
     expect(entry("hayhat-stop").qunbul).toEqual(["ta"]);
     expect(entry("interrogative-ma-stop").bazzi).toEqual(["added-ha", "no-added-ha"]);
     expect(entry("interrogative-ma-stop").qunbul).toEqual(["no-added-ha"]);
+  });
+  it("records the repeated-interrogation exception in al-Ankabut", () => {
+    expect(REPEATED_INTERROGATIONS).toHaveLength(11);
+    expect(REPEATED_INTERROGATIONS.filter(x => x.first === "statement").map(x => x.surah)).toEqual([29]);
+    expect(REPEATED_INTERROGATIONS.every(x => x.second === "interrogative")).toBe(true);
+  });
+  it("keeps al-lai performance, lengths and the merger disagreement paired", () => {
+    expect(ALLAI.bazzi.connected).toEqual([
+      { hamza: "sakin-ya", precedingCounts: [6] },
+      { hamza: "tashil", precedingCounts: [4, 2] },
+    ]);
+    expect(ALLAI.bazzi.stopped[0]).toMatchObject({ hamza: "sakin-ya", performance: "sukun", precedingCounts: [6] });
+    expect(ALLAI.bazzi.stopped[1]).toMatchObject({ hamza: "tashil", performance: "rawm", precedingCounts: [4, 2] });
+    expect(ALLAI.qunbul.connected).toEqual([{ hamza: "realized", precedingCounts: [4] }]);
+    expect(ALLAI_YAISNA.status).toBe("route-disagreement-unresolved");
+    expect(ALLAI_YAISNA.disagreement).toHaveLength(2);
   });
   it("records the Quran naql and transmitter split in khutuwat", () => {
     const quran = SELECTED_FARSH.find(x => x.id === "quran")!;

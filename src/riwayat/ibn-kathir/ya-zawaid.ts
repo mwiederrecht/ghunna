@@ -16,6 +16,7 @@ const both = (surah: number, phrase: string, lines: readonly number[]): ZaidaSit
 const bazziOnly = (surah: number, phrase: string, lines: readonly number[]): ZaidaSite => ({ surah, phrase, lines: [421, ...lines], bazzi: retained, qunbul: omitted });
 
 export const YA_ZAWAID: readonly ZaidaSite[] = [
+  both(13, "al-kabir al-mutaali", [796]),
   both(89, "wa-l-layli idha yasri", [423]),
   both(54, "muhtiin ila al-dai", [423]),
   both(42, "wa-min ayatihi al-jawari", [423]),
