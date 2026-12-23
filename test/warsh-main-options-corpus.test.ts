@@ -12,7 +12,7 @@ const tests: { key: keyof RiwayahParams; value: string | number | boolean; rules
   { key: "maddLinMahmuz", value: 6, rules: ["madd-lin-mahmuz"], counted: "madd-lin-mahmuz", expected: 297 },
   { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1105 },
   { key: "sawatLin", value: "tawassut", rules: ["madd-lin-mahmuz", "madd-badal", "hamzatayn-kalimatayn"], counted: "madd-lin-mahmuz", expected: 5 },
-  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3188 },
+  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "madd-arid-lissukun", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3204 },
 ];
 function keyed(annotations: readonly Annotation[]): Map<string, Annotation> {
   return new Map(annotations.map(a => [`${a.rule}:${a.range[0]}:${a.range[1]}`, a]));
@@ -35,9 +35,9 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
         changedRanges.add(annotation.range.join(":"));
         if (!spec.rules.includes(annotation.rule)) issues.push(`${spec.key}: unexpected ${ref} ${key}`);
         if (annotation.rule === spec.counted) counts[i]!++;
-        // The optional project table changes compatibility metadata, not the selected reading.
-        if (spec.key === "stricterTahrirat" && old && current &&
-            (old.counts !== current.counts || old.wajh?.selected !== current.wajh?.selected))
+        // Switching al-Qāḍī's table changes compatibility metadata, not the selected reading.
+        if (spec.key === "stricterTahrirat" && (!old || !current ||
+            old.counts !== current.counts || old.wajh?.selected !== current.wajh?.selected))
           issues.push(`${spec.key}: selected reading changed ${ref} ${key}`);
         // Tawassuṭ of sawʾāt narrows badal options elsewhere without changing their selected length.
         if (spec.key === "sawatLin" && annotation.rule === "madd-badal" && old && current &&

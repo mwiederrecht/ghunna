@@ -85,7 +85,8 @@ it.skipIf(!existsSync(path))("keeps both rāʾs light at the single bi-shararin 
     const riwayah={...WARSH_AZRAQ,stopVowel};
     const result=annotateVerse(site.s,site.a,{riwayah,corpus,stopAt:site.index});
     for(const offset of site.ra){
-      expect(result.annotations.some(x=>x.rule==="ra-tarqiq"&&x.range[0]===offset)).toBe(true);
+      const light=result.annotations.find(x=>x.rule==="ra-tarqiq"&&x.range[0]===offset);
+      expect(light?.citation.lines).toContain(offset===site.ra[0]||stopVowel==="sukun"?347:355);
       expect(result.annotations.some(x=>x.rule==="ra-tafkhim"&&x.range[0]===offset)).toBe(false);
     }
   }

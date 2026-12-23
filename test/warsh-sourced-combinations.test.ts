@@ -13,6 +13,17 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
     expect(() => warshChoices({ ...WARSH_AZRAQ, maddBadal: 2, dhawatAlYa: "taqlil" })).toThrow(/al-Qāḍī|al-Budūr/);
     expect(() => warshChoices({ ...WARSH_AZRAQ, maddBadal: 4, dhawatAlYa: "taqlil", maddLinMahmuz: 6 })).toThrow(/al-Qāḍī|al-Budūr/);
   });
+  it.skipIf(!corpus)("uses the same four badal–yāʾ pairings in both orders",()=>{
+    // Al-Qāḍī, al-Budūr, al-Baqarah on li-Ādam … abā and fatalaqqā Ādam.
+    for(const [maddBadal,dhawatAlYa] of [[2,"fath"],[4,"taqlil"],[6,"fath"],[6,"taqlil"]] as const)
+      for(const [ayah,badalFirst] of [[33,true],[36,false]] as const){
+        const riwayah={...WARSH_AZRAQ,maddBadal,dhawatAlYa};
+        const result=annotateVerse(2,ayah,{riwayah,corpus:corpus!});
+        const badal=result.annotations.filter(x=>x.rule==="madd-badal"&&x.counts===maddBadal);
+        const ya=result.annotations.filter(x=>x.rule==="dhawat-al-ya"&&x.wajh?.selected===dhawatAlYa);
+        expect(badal.some(b=>ya.some(y=>badalFirst?b.range[0]<y.range[0]:y.range[0]<b.range[0])),`2:${ayah}`).toBe(true);
+      }
+  });
   it("gives five combinations for badal, sawʾāt and dhawāt",()=>{
     // Al-Qāḍī, al-Budūr, al-Aʿrāf on yā banī Ādam; al-Ṣafāqusī,
     // Ghayth al-nafʿ, al-Aʿrāf, lists these five explicitly.
@@ -26,7 +37,8 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
     // Al-Qāḍī, al-Budūr, al-Baqarah pp. 20–21, āmannā … al-ākhir.
     for(const maddBadal of [2,4,6] as const){
       const riwayah={...WARSH_AZRAQ,maddBadal,dhawatAlYa:maddBadal===2?"fath" as const:"taqlil" as const};
-      const result=annotateVerse(2,8,{riwayah,corpus:corpus!});
+      // The supplied Warsh corpus numbers this passage 2:7.
+      const result=annotateVerse(2,7,{riwayah,corpus:corpus!});
       const badals=result.annotations.filter(x=>x.rule==="madd-badal"&&!x.waqfDependent);
       expect(badals.length).toBeGreaterThanOrEqual(2);
       expect(badals.every(x=>x.counts===maddBadal)).toBe(true);
@@ -38,8 +50,8 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
     // al-Ṣafāqusī, Ghayth al-nafʿ, al-Nisāʾ p. 169.
     for(const [s,a] of [[4,36],[5,24]] as const)
       for(const dhawatAlYa of ["fath","taqlil"] as const)
-        for(const jarJabbar of ["fath","taqlil"] as const){
-          const riwayah={...WARSH_AZRAQ,maddBadal:6 as const,dhawatAlYa,jarJabbar};
+        for(const jarJabbar of ["fath","taqlil"] as const)for(const maddLinMahmuz of [4,6] as const){
+          const riwayah={...WARSH_AZRAQ,maddBadal:6 as const,dhawatAlYa,jarJabbar,maddLinMahmuz};
           const result=annotateVerse(s,a,{riwayah,corpus:corpus!});
           const readings=result.annotations.filter(x=>x.citation.lines.includes(325)&&x.wajh?.selected===jarJabbar);
           expect(readings.length,`${s}:${a} ${dhawatAlYa} ${jarJabbar}`).toBe(s===4?2:1);
@@ -47,7 +59,7 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
   });
   it.skipIf(!corpus)("rejects medium badal with light rāʾ where both occur in one joined passage", () => {
     const riwayah = { ...WARSH_AZRAQ, raTanwinFath: "tarqiq" as const };
-    for (const [s, a] of [[20,97],[21,48],[33,41]] as const)
+    for (const [s, a] of [[2,199],[20,97],[21,48],[33,41]] as const)
       expect(() => annotateVerse(s,a,{riwayah,corpus:corpus!}), `${s}:${a}`).toThrow(/al-Qāḍī|al-Budūr/);
   });
   it.skipIf(!corpus)("filters each side of the dhikran pairing without limiting an isolated word", () => {

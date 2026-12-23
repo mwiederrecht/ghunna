@@ -19,8 +19,8 @@ const configurations=combinations.flatMap(([badal,dhawat,lin])=>[false,true].map
   }};
 }));
 
-// All 6,214 verses and all six configurations, with and without the optional
-// project-supplied table, are checked. Chunks keep the
+// All 6,214 verses and all six configurations, with al-Qāḍī's table enabled
+// and disabled, are checked. Chunks keep the
 // worker responsive and bound each test's runtime without reducing coverage.
 for(let start=0;start<6214;start+=500) it.skipIf(!corpus)(
   `keeps coupled options compatible for verses ${start+1}–${Math.min(start+500,6214)}`,async()=>{

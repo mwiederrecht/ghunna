@@ -114,7 +114,7 @@ Al-Qāḍī gives the following pairings in *al-Budūr al-zāhirah*, al-Baqarah,
 | 4 | taqlīl | 4 |
 | 6 | fatḥ or taqlīl | 4 or 6 |
 
-Al-Qāḍī states the same four badal–yāʾ combinations whether badal precedes or follows the yāʾ word. In the specific sequence *yā banī Ādam … sawʾāt … al-taqwā*, al-Qāḍī and al-Ṣafāqusī list five readings: badal 2 with fatḥ and unextended wāw; badal 4 with taqlīl and either unextended or medium wāw; and badal 6 with unextended wāw and either fatḥ or taqlīl. Al-Wāfī c118 independently states the four internal *sawʾāt* pairings. The independently selectable *arākahum* exception is not restricted by the general table.
+Al-Qāḍī states the same four badal–yāʾ combinations whether badal precedes or follows the yāʾ word. In the specific sequence *yā banī Ādam … sawʾāt … al-taqwā*, al-Qāḍī and al-Ṣafāqusī list five readings: badal 2 with fatḥ and unextended wāw; badal 4 with taqlīl and either unextended or medium wāw; and badal 6 with unextended wāw and either fatḥ or taqlīl. Al-Wāfī c118 independently states the four internal *sawʾāt* pairings. Al-Wāfī c180 and al-Qāḍī in al-Anfāl give the two readings of *arākahum*, but the passages inspected do not state a separate badal-pairing table for it. The parameter is independent; that does not establish every pairing as transmitted.
 
 An order-dependent refinement that changes this set according to which word comes first is not stated in the poem or al-Wāfī passages on disk. Al-Qāḍī instead gives the same set in both orders. No different order-dependent table is enforced here.
 
