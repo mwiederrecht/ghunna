@@ -34,6 +34,20 @@ const lexical: Record<string, RegExp> = {
   arina: /رنا/, "interrogative-aajamiyy": /عجمي/, "an-kana": /أن/,
   yuaddihi: /يؤده/, nuwallihi: /نوله/, nuslihi: /نصله/,
   "nutihi-minha": /نؤته/, alqihi: /ألقه/, yattaqhi: /يتقه/,
+  "fihi-muhanan": /فيه/, yardahu: /يرضه/, yarahu: /يره/, arjih: /أرجه/,
+  liyunzira: /ينذر/, baynakum: /بينكم/, innaha: /أنها/, munzal: /منزل/, hurrima: /حرم/,
+  "risalatihi-anam": /رسٰل/, harajan: /حرج/, yassaadu: /يصٰعد/,
+  nahshuruhum: /نحشرهم/, naqulu: /نقول/, "takun-maytah": /تكن/,
+  yalamun: /يعلمون/, yughshi: /يغشي/, ainnakum: /أءنكم/, ainna: /أءن/,
+  talaqqaf: /تلقف/,
+  yarishun: /يعرشون/, "ibna-ummi": /[أؤ]م/, madhirah: /معذرة/, bais: /بيءس/,
+  yumsikun: /يمسكون/, shirkan: /شرك/, muhin: /موهن/, kayda: /كيد/,
+  "inna-after-muhin": /إن/, hayıya: /حۦي/, tahsabanna: /تحسبن/, silm: /سلم/, mutimm: /متم/, nurahu: /نوره/, aamantum: /ءأٰمنتم/, tamanna: /تأمنا/,
+  ashiratukum: /عشيرٰتكم/, yadillu: /يضل/, salawatika: /صلوٰت/, murjaun: /مرجءون/,
+  juruf: /جرف/, tuqattaa: /تقطع/, tazighu: /تزيغ/, nufassilu: /نفصل/,
+  matau: /متٰع/, yihiddi: /يهدي/, najaalu: /نجعل/, nunajji: /ننج/,
+  faamiyat: /فعميت/, "kulli-zawjayn": /كل/, mujraha: /مجرىٰها/, thamud: /ثمود/,
+  yaqubu: /يعقوب/, saidu: /سعدوا/, "in-kullan": /إن/, yarjiu: /يرجع/, "yamalun-final-hud": /يعملون/,
 };
 const path = "vendor/riwayat/kfgqpc/shouba/ShoubaData08.json";
 it.skipIf(!existsSync(path))("locates the cited farsh and hāʾ cases in Shuʿbah's text", () => {

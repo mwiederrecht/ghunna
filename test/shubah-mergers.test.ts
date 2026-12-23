@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shubahAkhadhMerger, shubahMerger, shubahSmallMerger, shubahUniversalMerger } from "../src/riwayat/shubah/mergers.js";
+import { decideShubahMerger, shubahAkhadhMerger, shubahMerger, shubahSmallMerger, shubahUniversalMerger } from "../src/riwayat/shubah/mergers.js";
 import { DAL, HEH, JEEM, LAM, REH, SEEN, TEH, THAL, THEH, ZAH } from "../src/chars.js";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 
@@ -13,6 +13,8 @@ describe("Shuʿbah cited merger decisions", () => {
     expect(shubahMerger("labithtu")).toEqual({ line: 282, readings: ["clear"] });
     expect(shubahMerger("irkab-maana")).toEqual({ line: 284, readings: ["merge"] });
     expect(shubahMerger("maliyah-halak")).toEqual({ line: 276, readings: ["merge", "clear-with-sakt"] });
+    expect(decideShubahMerger("maliyah-halak", { stopAfterFirst: false })).toEqual({ line: 276, readings: ["merge", "clear-with-sakt"] });
+    expect(decideShubahMerger("maliyah-halak", { stopAfterFirst: true })).toBeUndefined();
   });
   it("keeps the explicitly named non-mergers clear", () => {
     expect(shubahMerger("jazm-ba-before-fa")).toEqual({ line: 277, readings: ["clear"] });

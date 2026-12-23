@@ -86,3 +86,10 @@ export type ShubahMergerCase = keyof typeof SHUBAH_MERGERS;
 export function shubahMerger(kind: ShubahMergerCase): (typeof SHUBAH_MERGERS)[ShubahMergerCase] {
   return SHUBAH_MERGERS[kind];
 }
+
+/** Named meeting in connected recitation; a full stop prevents the meeting.
+ * Sakt, where listed, remains a distinct connected alternative. */
+export function decideShubahMerger(kind: ShubahMergerCase, context: { readonly stopAfterFirst: boolean }):
+  (typeof SHUBAH_MERGERS)[ShubahMergerCase] | undefined {
+  return context.stopAfterFirst ? undefined : shubahMerger(kind);
+}

@@ -77,8 +77,7 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
   expect(unresolved).toEqual([]);
   expect(segmented).toEqual(["36:22", "37:17", "41:51"]);
   expect(shiftedAnchors).toEqual([]);
-  // Riḍwān and alqihi are shared; suwā and sudā differ at a stop without a
-  // literal difference in the supplied continuation-oriented texts.
-  expect(entriesWithoutLiteralDifference).toEqual(["5:16:ridwan", "20:58:imala-suwa", "27:28:alqihi", "75:36:imala-suda"]);
+  // Shared readings are retained; suwā and sudā differ only at a stop.
+  expect(entriesWithoutLiteralDifference).toEqual(["3:157:mut", "3:158:mut", "5:16:ridwan", "6:109:innaha", "7:111:arjih", "12:11:tamanna", "20:58:imala-suwa", "26:36:arjih", "27:28:alqihi", "39:7:yardahu", "75:36:imala-suda", "99:7:yarahu", "99:8:yarahu"]);
   expect(differences).toBe(conventions + candidates + withoutCandidate);
 }, 120_000);

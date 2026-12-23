@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shubahInclination, shubahRaaStem } from "../src/riwayat/shubah/inclination.js";
+import { shubahAdraStem, shubahInclination, shubahRaaStem } from "../src/riwayat/shubah/inclination.js";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 
 describe("Shuʿbah source-specific inclination decisions", () => {
@@ -17,7 +17,7 @@ describe("Shuʿbah source-specific inclination decisions", () => {
     expect(shubahInclination("har", { stop: true, nextIsSakin: false })?.alif).toBe("inclined");
   });
   it("keeps medial alifs and separately cites the surah openings", () => {
-    expect(shubahInclination("ran", { stop: false, nextIsSakin: true })).toEqual({ line: 320, alif: "inclined" });
+    expect(shubahInclination("ran", { stop: false, nextIsSakin: true })).toEqual({ line: 320, alif: "inclined", ra: "inclined" });
     expect(shubahInclination("opening-ha-hamim", { stop: false, nextIsSakin: true })).toEqual({ line: 740, alif: "inclined" });
   });
   it("includes the hamzah with the inclined alif of naʾā in al-Isrāʾ", () => {
@@ -34,5 +34,10 @@ describe("Shuʿbah source-specific inclination decisions", () => {
     expect(shubahRaaStem(tokenizeKfgqpcUthmani("رَأَتۡ").words[0]!)).toBeUndefined();
     expect(shubahRaaStem(tokenizeKfgqpcUthmani("ٱلۡقُرۡءَانِ").words[0]!)).toBeUndefined();
     expect(shubahRaaStem(tokenizeKfgqpcUthmani("رِئَآءَ").words[0]!)).toBeUndefined();
+  });
+  it("identifies adra from its written letters and rejects the imperfect", () => {
+    const word = tokenizeKfgqpcUthmani("أَدۡرٜىٰكَ").words[0]!;
+    expect(shubahAdraStem(word)).toEqual({ line: 740, raIndex: 2, alifIndex: 4 });
+    expect(shubahAdraStem(tokenizeKfgqpcUthmani("يُدۡرِيكَ").words[0]!)).toBeUndefined();
   });
 });

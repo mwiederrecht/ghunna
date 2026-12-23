@@ -8,6 +8,17 @@ export const SHUBAH_MADD = {
   openingAyn: { line: 177, durations: [6, 4], note: "The poem prefers six." },
 } as const;
 
+/** Al-Wāfī on 177–178, and al-Budūr at the opening of Āl ʿImrān.
+ * The linking fatḥa belongs to the final mīm before the divine name. */
+export const SHUBAH_AL_IMRAN_OPENING = {
+  line: 177,
+  surah: 3,
+  ayah: 1,
+  nextAyah: 2,
+  continued: { mimFinalVowel: "fatha", mimMadd: [6, 2], divineNameLam: "heavy" },
+  stopped: { mimFinalVowel: null, mimMadd: [6] },
+} as const;
+
 /** Sakt is specified only for continuation; ordinary stopping is separate. */
 export const HAFS_SAKT_WITHOUT_SHUBAH = [
   { surah: 18, ayah: 1, line: 830 },
@@ -23,4 +34,26 @@ export const SHUBAH_CROSS_WORD_HAMZAS = {
   equalVowels: { line: 202, readings: ["realize-both"] },
   unequalVowels: { line: 209, readings: ["realize-both"] },
   stopBetween: { line: 202, readings: ["realize-both"] },
+} as const;
+
+/** General qaṭʿ hamzahs in one word. Interrogative hamzah with the
+ * article's waṣl and the three-hamzah amantum sites are separate below and
+ * in the farsh table. Al-Wāfī on 183–184 and 195–201. */
+export const SHUBAH_IN_WORD_HAMZAS = {
+  line: 183,
+  secondFatha: ["realize-both-without-separating-alif"],
+  secondKasra: ["realize-both-without-separating-alif"],
+  secondDamma: ["realize-both-without-separating-alif"],
+} as const;
+
+/** The six interrogative hamzah + article sites: line 192 and al-Wāfī.
+ * The extended replacement is preferred over easing the connecting hamzah. */
+export const SHUBAH_INTERROGATIVE_ARTICLE = {
+  line: 192,
+  readings: ["replace-with-alif-six", "ease-without-separating-alif"],
+  locations: [
+    { surah: 6, ayah: 143, wordIndex: 9 }, { surah: 6, ayah: 144, wordIndex: 7 },
+    { surah: 10, ayah: 51, wordIndex: 6 }, { surah: 10, ayah: 59, wordIndex: 13 },
+    { surah: 10, ayah: 91, wordIndex: 0 }, { surah: 27, ayah: 59, wordIndex: 8 },
+  ],
 } as const;

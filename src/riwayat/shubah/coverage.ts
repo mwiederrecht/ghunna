@@ -8,9 +8,11 @@ import { shubahHuzuwan } from "./huzuwan.js";
 import { shubahKhutuwat } from "./khutuwat.js";
 import { shubahBuyut } from "./buyut.js";
 import { shubahAlMayyit } from "./mayyit.js";
-import { shubahRaaStem } from "./inclination.js";
+import { shubahAdraStem, shubahRaaStem } from "./inclination.js";
 import { shubahPluralVowel } from "./plural-vowels.js";
 import { SHUBAH_OPENING_INCLINATIONS } from "./openings.js";
+import { shubahMut } from "./mut.js";
+import { shubahMakanatikum, shubahTadhakkarun } from "./lexical-variants.js";
 
 export interface WordGroup {
   /** Zero-based positions in each source verse; a group can join two words. */
@@ -64,9 +66,15 @@ export function inspectShubahVerse(surah: number, ayah: number, shubah: Tokenize
   for (const word of shubah.words) if (shubahBuyut(word)) add(word.index, "buyut");
   for (const word of shubah.words) if (shubahAlMayyit(word)) add(word.index, "al-mayyit");
   for (const word of shubah.words) if (shubahRaaStem(word)) add(word.index, "raa-inclination");
+  for (const word of shubah.words) if (shubahAdraStem(word)) add(word.index, "adra-inclination");
   for (const word of shubah.words) {
     const reading = shubahPluralVowel(word, surah, ayah);
     if (reading) add(word.index, reading.lexical);
+  }
+  for (const word of shubah.words) if (shubahMut(word, surah)) add(word.index, "mut");
+  for (const word of shubah.words) {
+    if (shubahTadhakkarun(word)) add(word.index, "tadhakkarun");
+    if (shubahMakanatikum(word)) add(word.index, "makanatikum");
   }
   const unresolved = (): VerseCoverage => ({ alignment: "unresolved", shubahIndices: shubah.words.map((word) => word.index),
     hafsIndices: hafs.words.map((word) => word.index),

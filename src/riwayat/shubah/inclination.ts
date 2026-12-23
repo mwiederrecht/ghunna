@@ -3,7 +3,7 @@
  * Apart from the raʾā helper, lexical identification is the caller's
  * responsibility; this is not a complete classifier for Shuʿbah's imālah.
  */
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, HAMZA_FAMILY, REH, WAW } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, DAGGER_ALIF, DAL, FEH, HAMZA_FAMILY, REH, WAW } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 
 /** Identify the past-tense raʾā stem, excluding raʾaytu and raʾat.
@@ -16,6 +16,20 @@ export function shubahRaaStem(word: Word):
     if (ra.base === REH && (ra.vowel === null || ra.vowel === "fatha") && HAMZA_FAMILY.has(word.letters[i + 1]!.base) &&
         [ALEF, ALEF_MAKSURA, DAGGER_ALIF].includes(word.letters[i + 2]!.base)) {
       return { line: 646, raIndex: i, hamzaIndex: i + 1, alifIndex: i + 2 };
+    }
+  }
+  return undefined;
+}
+
+/** Identify adra wherever it occurs, by letters rather than printed dots. */
+export function shubahAdraStem(word: Word):
+  { readonly line: 740; readonly raIndex: number; readonly alifIndex: number } | undefined {
+  const letters = word.letters;
+  for (let i = 0; i + 3 < letters.length; i++) {
+    if (letters[i]?.base !== ALEF_HAMZA_ABOVE || letters[i + 1]?.base !== DAL || letters[i + 2]?.base !== REH) continue;
+    if (letters[i + 3]?.base === ALEF) return { line: 740, raIndex: i + 2, alifIndex: i + 3 };
+    if (letters[i + 3]?.base === ALEF_MAKSURA && letters[i + 4]?.base === DAGGER_ALIF) {
+      return { line: 740, raIndex: i + 2, alifIndex: i + 4 };
     }
   }
   return undefined;
@@ -54,5 +68,6 @@ export function shubahInclination(kind: InclinationCase, context: InclinationCon
     : kind === "adra" ? 740 : kind === "isra-first-ama" ? 310 : 309;
   const alif = kind !== "har" && kind !== "ran" && !context.stop && context.nextIsSakin ? "elided" : "inclined";
   if (kind === "isra-naa" && alif === "inclined") return { line, alif, hamza: ["inclined"] };
+  if ((kind === "adra" || kind === "ran") && alif === "inclined") return { line, alif, ra: "inclined" };
   return { line, alif };
 }

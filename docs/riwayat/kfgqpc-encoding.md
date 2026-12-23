@@ -34,6 +34,11 @@ non-phonological.
 - U+06D2 is treated as yāʾ (e.g. 2:9). U+06E5/U+06E6 are small wāw/yāʾ;
   U+06E7 can be a small yāʾ and U+06E8 a small nūn. Their functions depend on
   the surrounding word and riwāyah, not merely their Unicode names.
+  For example, Shuʿbah's 8:42 writes the first, consonantal yāʾ of *ḥayiya*
+  with U+06E7 and kasra; al-Wāfī on line 719 explicitly reads two distinct
+  yāʾs. The profile currently normalizes U+06E7 to `SMALL_YEH` as the older
+  tokenizer does. A phonological consumer must resolve this lexical case:
+  treating every `SMALL_YEH` as a long ṣilah vowel would give a wrong reading.
 - U+06DF, the rounded zero, often identifies a written carrier omitted in
   connected recitation, including after naql. It is also found on the wāw
   carrier in *a-unabbiʾukum* (3:15), so its base is not always initial alif.
