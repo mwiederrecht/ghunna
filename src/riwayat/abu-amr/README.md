@@ -70,6 +70,13 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
+`reviewed-alignments.ts` records fourteen source-explained Dūrī–Ḥafṣ pairs,
+with their Sūsī anchors and adjacent-word checks. Twelve account for every
+unmatched word on both sides of the current al-Isrāʾ skeletal ledger; two
+are in al-Anʿām. Removing these reviewed pairs from the raw ledger leaves 169
+Dūrī-only and 173 Ḥafṣ-only words, plus 118 weak matches, still to review.
+These counts do not include differences hidden by an exact skeletal match.
+
 `haKinaya` handles the four general continuation contexts and the named
 exceptions on lines 160–167. It returns an unresolved result when a needed
 adjacent sound is unavailable; lexical recognition and cross-verse context
@@ -79,7 +86,7 @@ still have to be supplied by the eventual reading layer.
 cases. The former preserves al-Wāfī's reported differences over exceptional
 stops; the latter leaves following context unresolved when needed and records
 al-Wāfī's route-specific rejection of the poem's al-Sūsī alternatives in
-*raʾā*. Neither function enumerates its sites.
+*raʾā* and *naʾā*. Neither function enumerates its sites.
 
 `stopPerformance` models the cited sukūn, rawm and ishmām choices after the
 caller has resolved the underlying vowel and morphology. It preserves the two

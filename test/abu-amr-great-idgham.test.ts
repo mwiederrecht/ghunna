@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { greatIdgham, greatIdghamCombinations, type GreatIdghamInput } from "../src/riwayat/abu-amr/great-idgham.js";
+import { NAMED_IDENTICAL_CASES } from "../src/riwayat/abu-amr/great-idgham-sites.js";
 
 const input = (overrides: Partial<GreatIdghamInput> = {}): GreatIdghamInput => ({
   transmitter: "susi", boundary: "between-words", connected: true,
@@ -28,6 +29,15 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
     for (const [first, second] of [["غ", "غ"], ["ك", "ك"], ["ل", "ل"]] as const)
       expect(greatIdgham(input({ first, second, lexicalCase: "deleted-root-letter" }))).toMatchObject({ readings: ["idgham", "izhar"] });
     expect(greatIdgham(input({ first: "س", second: "ش", lexicalCase: "ras-shayban" }))).toMatchObject({ readings: ["idgham", "izhar"] });
+  });
+  it("retains the source-named exceptions and their transmitter readings", () => {
+    expect(NAMED_IDENTICAL_CASES.filter(site => site.lexicalCase === "deleted-root-letter").map(site => site.id)).toEqual(["yabtaghi-ghayra", "yaku-kadhiban", "yakhlu-lakum"]);
+    for (const site of NAMED_IDENTICAL_CASES) {
+      const decision = greatIdgham(input({ first: site.first, second: site.second, lexicalCase: site.lexicalCase }));
+      if (site.id === "yahzunka-kufruhu") expect(decision.kind).toBe("none");
+      else expect(decision).toMatchObject({ kind: "reading", readings: site.susi });
+      expect(site.duri).toEqual(["izhar"]);
+    }
   });
   it("limits same-word cases and checks the preceding sound for qaf-kaf", () => {
     const same = { boundary: "within-word" as const, first: "ك", second: "ك" };

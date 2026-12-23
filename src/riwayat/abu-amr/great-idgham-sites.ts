@@ -17,6 +17,19 @@ export const WITHIN_WORD_IDENTICAL_SITES: readonly WithinWordIdenticalSite[] = [
   { id: "salakakum", line: 117, reference: { duri: [74, 42], susi: [74, 42], hafs: [74, 42] }, wordIndex: { duri: 1, susi: 1, hafs: 1 }, first: "ك", second: "ك", kafOccurrence: 1, reading: { duri: "izhar", susi: "idgham" } },
 ];
 
+/** Named cross-word cases on 122–130. These are source identities and
+ * surah scopes, not yet a complete edition-specific occurrence inventory. */
+export const NAMED_IDENTICAL_CASES = [
+  { id: "yahzunka-kufruhu", surahs: [31], lines: [122], first: "ك", second: "ك", lexicalCase: "yahzunka-kufruhu", duri: ["izhar"], susi: ["izhar"] },
+  { id: "yabtaghi-ghayra", surahs: [3], lines: [123, 124], first: "غ", second: "غ", lexicalCase: "deleted-root-letter", duri: ["izhar"], susi: ["idgham", "izhar"] },
+  { id: "yaku-kadhiban", surahs: [40], lines: [123, 124], first: "ك", second: "ك", lexicalCase: "deleted-root-letter", duri: ["izhar"], susi: ["idgham", "izhar"] },
+  { id: "yakhlu-lakum", surahs: [12], lines: [123, 124], first: "ل", second: "ل", lexicalCase: "deleted-root-letter", duri: ["izhar"], susi: ["idgham", "izhar"] },
+  { id: "ya-qawmi-mali", surahs: [40], lines: [125], first: "م", second: "م", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
+  { id: "ya-qawmi-man", surahs: [11], lines: [125], first: "م", second: "م", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
+  { id: "al-lut", surahs: [15, 27, 54], lines: [126, 127], first: "ل", second: "ل", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
+  { id: "huwa-before-waw", surahs: [], lines: [129, 130], first: "و", second: "و", lexicalCase: "ordinary", duri: ["izhar"], susi: ["idgham"] },
+] as const;
+
 /** Source-limited near-letter cases for which al-Wāfī explicitly gives a
  * unique occurrence or the two occurrences of ittakhadha sabilahu. The list
  * is not an inventory of the unrestricted near-letter rules. */

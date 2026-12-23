@@ -5,6 +5,12 @@ const input = (changes: Partial<InclinationInput> = {}): InclinationInput => ({
   following: "moving", alifAfterRa: false, alifIsTanwinReplacement: false, followingIsJalala: false, ...changes,
 });
 describe("Abu Amr: selected inclination contexts", () => {
+  it("flags the poem and al-Wafi's disagreement about Susi naa", () => {
+    const susi = inclination(input({ lexicalCase: "naa" }));
+    expect(susi).toMatchObject({ kind: "reading", options: [{ quality: "fath", hamza: "fath" }] });
+    expect(susi.kind === "reading" && susi.disagreements[0]?.sources).toEqual(["al-Shatibiyyah 312", "al-Wafi on 312–313"]);
+    expect(inclination(input({ lexicalCase: "naa", transmitter: "duri" }))).toMatchObject({ options: [{ quality: "fath", hamza: "fath" }], disagreements: [] });
+  });
   it("inclines the alif of al-tawrat in both transmissions", () => {
     for (const transmitter of ["duri", "susi"] as const)
       expect(inclination(input({ transmitter, lexicalCase: "tawrat" }))).toMatchObject({ kind: "reading", lines: [546], options: [{ alif: "present", quality: "imala", ra: "imala" }] });

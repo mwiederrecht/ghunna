@@ -12,6 +12,18 @@ export interface UsulEntry {
  * still depends on the ending sound and its morphological analysis. */
 export const INCLINED_VERSE_END_SURAHS = [20, 53, 91, 87, 92, 93, 96, 79, 80, 75, 70] as const;
 
+/** The eleven repeated-interrogation passages named by al-Wāfī on 789–793.
+ * Occurrence numbers distinguish passages in the same surah; these are
+ * not yet edition-specific verse references. */
+export const REPEATED_INTERROGATION_PASSAGES = [
+  { surah: 13, occurrence: 1, crossVerse: false },
+  { surah: 17, occurrence: 1, crossVerse: false }, { surah: 17, occurrence: 2, crossVerse: false },
+  { surah: 23, occurrence: 1, crossVerse: false }, { surah: 27, occurrence: 1, crossVerse: false },
+  { surah: 29, occurrence: 1, crossVerse: true }, { surah: 32, occurrence: 1, crossVerse: false },
+  { surah: 37, occurrence: 1, crossVerse: false }, { surah: 37, occurrence: 2, crossVerse: false },
+  { surah: 56, occurrence: 1, crossVerse: false }, { surah: 79, occurrence: 1, crossVerse: true },
+] as const;
+
 export const SELECTED_USUL: readonly UsulEntry[] = [
   { id: "qila-and-named-passives", lines: [447, 448], duri: ["initial-kasra-without-ishmam"], susi: ["initial-kasra-without-ishmam"], scope: "the passive verbs qila, ghida, jia, hila, siqa and sia where they occur; the similar-looking nouns are outside this rule" },
   { id: "huwa-hiya-after-conjunction-or-lam", lines: [449, 450], duri: ["ha-sukun"], susi: ["ha-sukun"], scope: "huwa and hiya attached to wa, fa or lam; thumma huwa in al-Qasas and yumilla huwa in al-Baqara retain ha-damma" },
@@ -23,9 +35,13 @@ export const SELECTED_USUL: readonly UsulEntry[] = [
   { id: "niimma", lines: [536], duri: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], susi: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], scope: "fa-niimma hiya in al-Baqara and niimma yaizukum in al-Nisa; on the sakin-ayn option mim is shaddened with ghunna" },
   { id: "nukaffiru-ankum", lines: [537], duri: ["initial-nun-ra-damma"], susi: ["initial-nun-ra-damma"], scope: "wa-nukaffiru ankum in al-Baqara" },
   { id: "tawrat", lines: [546], duri: ["imala"], susi: ["imala"], scope: "the alif in al-tawrat throughout the Quran, regardless of its grammatical case" },
+  { id: "naa-bijanibihi", lines: [312, 313], duri: ["hamza-and-alif-fath"], susi: ["hamza-and-alif-fath"], scope: "naa bijanibihi in al-Isra and Fussilat; the poem's additional Susi inclination is rejected by al-Wafi on this route" },
   { id: "mayt-named-forms", lines: [550, 551], duri: ["ya-sukun-unshaddened"], susi: ["ya-sukun-unshaddened"], scope: "definite masculine al-mayt wherever it occurs and the two indefinite balad mayt forms in al-Araf and Fatir; forms referring to one not yet dead are shaddened for all" },
   { id: "zakariyya", lines: [553], duri: ["final-hamza-after-alif"], susi: ["final-hamza-after-alif"], scope: "Zakariyya wherever it occurs; the preceding madd and hamza are in one word, and the hamza has the case vowel appropriate to the occurrence" },
-  { id: "nara-allah-combinations", lines: [335, 336], duri: ["ra-fath-jalala-tafkhim"], susi: ["ra-imala-jalala-tafkhim", "ra-imala-jalala-tarqiq", "ra-fath-jalala-tafkhim"], scope: "nara Allah and sayara Allah in continuation; the following alif of nara is omitted" },
+  { id: "yabshuru-shura", lines: [555, 556], duri: ["ya-fatha-ba-sukun-shin-damma-unshaddened"], susi: ["ya-fatha-ba-sukun-shin-damma-unshaddened"], scope: "the specific dhalika alladhi yabshuru Allahu ibadahu occurrence in al-Shura" },
+  { id: "ha-antum", lines: [559, 560, 561, 562], duri: ["ha-alif-second-hamza-tashil"], susi: ["ha-alif-second-hamza-tashil"], scope: "ha antum throughout the Quran; al-Wafi discusses both a demonstrative-ha analysis and a replaced-interrogative-hamza analysis; on the demonstrative analysis use the transmitter's munfasil length" },
+  { id: "repeated-interrogations", lines: [196, 197, 198, 789, 790, 791, 792, 793], duri: ["both-interrogative-second-hamza-tashil-with-separating-alif"], susi: ["both-interrogative-second-hamza-tashil-with-separating-alif"], scope: "both questions in all eleven repeated-interrogation passages in nine surahs, including the two al-Isra passages and adjacent-verse passages" },
+  { id: "nara-allah-combinations", lines: [335, 336], duri: ["ra-fath-jalala-tafkhim"], susi: ["ra-fath-jalala-tafkhim", "ra-imala-jalala-tafkhim", "ra-imala-jalala-tarqiq"], scope: "nara Allah and sayara Allah in continuation; the following alif of nara is omitted" },
   { id: "inclined-alif-after-ra-before-sakin", lines: [335, 336], duri: ["ra-fath"], susi: ["ra-fath", "ra-imala"], scope: "in continuation before a following word's sakin, an otherwise inclined final alif after ra is dropped; the two Susi options concern ra, excluding a following tanwin; at a stop restore the alif and its original imala" },
   { id: "raa-before-moving", lines: [646, 647], duri: ["ra-fath-hamza-imala"], susi: ["ra-fath-hamza-imala"], scope: "raʾā before a moving sound and when stopped on; al-Wafi rejects the Susi ra-imala reading on this route" },
   { id: "raa-before-sakin", lines: [648, 649], duri: ["ra-fath-hamza-fath"], susi: ["ra-fath-hamza-fath"], scope: "raʾā before a sakin in continuation; al-Wafi rejects the alternative inclinations attributed by the poem on this route; at a stop apply raa-before-moving" },

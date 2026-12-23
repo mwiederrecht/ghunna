@@ -6,7 +6,7 @@ import type { Transmitter } from "./great-idgham.js";
 export type InclinationCase =
   | "eligible-final-alif-after-ra" | "feminine-fula" | "eleven-surah-verse-end"
   | "alif-before-final-kasra-ra" | "kafirina" | "harin" | "genitive-al-nas"
-  | "duri-four-words" | "tawrat" | "raa" | "jussive-ra-deleted-alif";
+  | "duri-four-words" | "tawrat" | "naa" | "raa" | "jussive-ra-deleted-alif";
 export interface InclinationInput {
   transmitter: Transmitter;
   lexicalCase: InclinationCase;
@@ -57,6 +57,10 @@ export function inclination(input: InclinationInput): InclinationResult {
   }
   if (c === "genitive-al-nas") return { kind: "reading", options: [option({ alif: "present", quality: t === "duri" ? "imala" : "fath" })], lines: [327, 328, 329, 330, 331, 332, 333], disagreements: [] };
   if (c === "tawrat") return { kind: "reading", options: [option({ alif: "present", quality: "imala", ra: "imala" })], lines: [546], disagreements: [] };
+  if (c === "naa") return { kind: "reading", options: [option({ alif: "present", quality: "fath", hamza: "fath" })], lines: [312, 313], disagreements: t === "susi" ? [{
+    sources: ["al-Shatibiyyah 312", "al-Wafi on 312–313"],
+    detail: "The poem attributes an optional inclination to al-Susi; al-Wafi rejects it for the route it adopts.",
+  }] : [] };
   if (c === "alif-before-final-kasra-ra" || c === "kafirina" || c === "harin")
     return { kind: "reading", options: [option({ alif: "present", quality: "imala", ra: c === "alif-before-final-kasra-ra" && input.alifAfterRa ? "imala" : "not-applicable" })], lines: [321, 322, 323, 324, 325, 326], disagreements: [] };
   const finalAfterRa = c === "eligible-final-alif-after-ra" || input.alifAfterRa;
