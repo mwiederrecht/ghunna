@@ -39,7 +39,7 @@ import { pluralWawNaql } from "./naql-plural.js";
 import { naqlBadal } from "./naql-badal.js";
 import { naqlArticleIman } from "./naql-iman.js";
 import { naqlIi } from "./naql-ii.js";
-import { alignedWaslDammaEvidence, originalStopLetter, originalStopVowel, pronominalHaStop, repeatedOriginalVowelEvidence, soundedFollowingOnset, stopVowelConfidence, stopVowelReadingEvidence, unrestrictedHaBeforeSound } from "./stop-vowel.js";
+import { alignedBiGenitiveEvidence, alignedWaslDammaEvidence, originalStopLetter, originalStopVowel, pronominalHaStop, repeatedOriginalVowelEvidence, soundedFollowingOnset, stopVowelConfidence, stopVowelReadingEvidence, unrestrictedHaBeforeSound } from "./stop-vowel.js";
 import { riwayahConsonants } from "./consonants.js";
 import { raaa } from "./raaa.js";
 import { crossHamza } from "./cross-hamza.js";
@@ -473,13 +473,14 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const trigger = chars.slice(last.start, last.end).join("");
     if (!choices.includes(stopVowel)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
     const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord, dropAddedYa, opts.alignedSourceWords?.[word.index + 1]);
-    const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa);
+    const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa, nextWord);
     const repeatedEvidence = repeatedOriginalVowelEvidence(word, opts.alignedSourceWords?.[word.index]);
-    const waslEvidence = alignedWaslDammaEvidence(word, opts.alignedSourceWords?.[word.index], nextWord, opts.alignedSourceWords?.[word.index + 1], dropAddedYa);
+    const waslEvidence = alignedWaslDammaEvidence(word, nextWord, opts.alignedSourceWords?.[word.index + 1], dropAddedYa);
+    const biEvidence = alignedBiGenitiveEvidence(word, opts.alignedSourceWords?.[word.index], nextWord, opts.alignedSourceWords?.[word.index + 1]);
     const name = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", english: "stop-vowel options" };
     out.push({ rule: "waqf-vowel", name, range: [last.start, last.end],
       trigger: { letters: trigger, description: name.english },
-      derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : repeatedEvidence ? `; the independently vocalized form also occurs before a sounded onset (${repeatedEvidence}, independent text numbering)` : waslEvidence ? "; the aligned connective onset rules out naql, and the matching ḍammah is not a two-sukūn kasrah" : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
+      derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : repeatedEvidence ? `; the independently vocalized form also occurs before a sounded onset (${repeatedEvidence}, independent text numbering)` : waslEvidence ? "; the aligned connective onset rules out naql, and the written ḍammah is not a two-sukūn kasrah" : biEvidence ? "; the independently aligned bi- form is a genitive noun before a connective onset" : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
       citation: { text: "shatibiyyah", lines: h || unrestrictedHa ? [367, 368, 369, 370, 372, 374, 375] :
         [...(/^(?:و|ف)?النسي$/u.test(tanwinSkeleton(word)) ? [224] : []), 367, 368, 369, 370, 372, 373, ...(readingEvidence?.lines ?? [])] }, waqfDependent: true, confidence: stopConfidence,
       wajh: { selected: stopVowel, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
