@@ -99,7 +99,7 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
       const long={...short,alanIbdalLength:6 as const,alanBadal:"three-lengths" as const};
       const accepted=annotateVerse(10,ayah,{riwayah:long,corpus:corpus!});
       const first=accepted.annotations.find(x=>x.rule==="hamzatayn-kalima"&&x.citation.lines.includes(193));
-      expect(first?.wajh?.options).toEqual(["ibdal-6","tashil"]);
+      expect(first?.wajh?.options).toEqual(["ibdal-4","ibdal-6","tashil"]);
       expect(accepted.annotations.find(x=>x.rule==="madd-badal"&&x.citation.lines.includes(193))?.wajh?.options)
         .toEqual(["qasr-only: 2 ḥarakāt","three-lengths: 4 ḥarakāt"]);
       const word=tokenize(v.text,{profile:"kfgqpc"}).words.find(w=>w.start<=second!.range[0]&&second!.range[0]<w.end)!;
@@ -107,6 +107,18 @@ describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
       const arid=stopped.annotations.find(x=>x.rule==="madd-arid-lissukun"&&word.start<=x.range[0]&&x.range[0]<word.end);
       expect(arid?.wajh?.options).toEqual(["2 ḥarakāt","4 ḥarakāt","6 ḥarakāt"]);
     }
+  });
+  it.skipIf(!corpus)("applies al-Ṣafāqusī's four-count first-alif combinations",()=>{
+    // Ghayth al-nafʿ, Yūnus pp. 293–296; al-Nashr I:357–358.
+    const medium={...WARSH_AZRAQ,alanIbdalLength:4 as const};
+    for (const alanBadal of ["qasr-only","three-lengths"] as const) {
+      const v=annotateVerse(10,51,{riwayah:{...medium,alanBadal},corpus:corpus!});
+      const first=v.annotations.find(x=>x.rule==="hamzatayn-kalima"&&x.citation.lines.includes(193));
+      expect(first?.wajh?.selected).toBe("ibdal-4");
+      expect(first?.counts).toBe(4);
+    }
+    expect(()=>annotateVerse(10,91,{riwayah:{...medium,maddBadal:6,alanBadal:"three-lengths"},corpus:corpus!})).toThrow(/Ghayth|Nashr/);
+    expect(()=>annotateVerse(10,51,{riwayah:{...medium,maddBadal:2,dhawatAlYa:"fath"},corpus:corpus!})).toThrow(/Ghayth/);
   });
   it.skipIf(!corpus)("lists jāʾa āli options with the selected global badal fixed",()=>{
     for(const [s,a] of [[15,61],[54,41]] as const){

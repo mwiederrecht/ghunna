@@ -4,6 +4,7 @@ import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { availableBadal, availableDhawat, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 import { inclinationContext } from "../common/inclination-context.js";
+import { tanwinSkeleton } from "../common/tanwin-key.js";
 
 export const RHYME_SURAHS: ReadonlySet<number> = new Set([20, 53, 70, 75, 79, 80, 87, 91, 92, 93, 96]);
 // Forms exemplified by al-Wāfī on 291–297, 298–303 and 314–315. Rāʾ-final
@@ -121,16 +122,32 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
     const before = letters.at(-3);
     const start = before?.start ?? seat.start;
     const trigger = chars.slice(start, alif.end).join("");
+    const previous = verse.words[word.index - 1], beforePrevious = verse.words[word.index - 2];
+    const countDisagreement = opts.verseRef?.surah === 20 && root === "موسى" && previous &&
+      tanwinSkeleton(previous).endsWith("اله") ?
+      "al-Dānī, al-Bayān, Ṭā-Hā pp. 182–183 (earlier Madinan count); al-Qāḍī, al-Budūr, Ṭā-Hā p. 207 and al-Ṣafāqusī, Ghayth al-nafʿ pp. 389–390 (later Madinan preferred)" :
+      opts.verseRef?.surah === 53 && root === "تولى" && previous && beforePrevious &&
+      tanwinSkeleton(previous) === "من" && tanwinSkeleton(beforePrevious).endsWith("عن") ?
+      "al-Dānī, al-Bayān, al-Najm p. 233 and al-Qāḍī, al-Budūr, al-Najm p. 309; al-Ṣafāqusī, Ghayth al-nafʿ p. 389 (the available transcription reverses the counting attribution)" : undefined;
     out.push({
       rule: "dhawat-al-ya",
       name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
       range: [start, alif.end], trigger: { letters: trigger, description: "fatḥ or taqlīl of an alif of yāʾ origin" },
-      derivation: forced ? "this verse-ending alif in the specified sūrah is read with taqlīl" : `this alif of yāʾ origin is read with the selected ${selected} wajh`,
+      derivation: (forced ? "this verse-ending alif in the specified sūrah is read with taqlīl" : `this alif of yāʾ origin is read with the selected ${selected} wajh`) +
+        (countDisagreement ? "; the preferred later Madinan count treats this word as a non-ending, while the cited count sources differ" : ""),
       citation: { text: "shatibiyyah", lines: context === "waqf" ? [291, 292, 314, 335, 336] : [291, 292, 314] },
-      waqfDependent: context === "waqf", confidence: "certain",
-      wajh: { selected, options }, tahrirat: TAHRIRAT_SOURCE,
+      waqfDependent: context === "waqf", confidence: countDisagreement && selected === "fath" ? "flagged" : "certain",
+      wajh: { selected, options }, tahrirat: countDisagreement ? `${TAHRIRAT_SOURCE}; ${countDisagreement}` : TAHRIRAT_SOURCE,
       ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}),
     });
   }
-  return out;
+  // The transmitted readings are wider than the options compatible with a
+  // caller's current choices. Keep the two concepts separate, as in the
+  // shared Warsh transmitted-readings metadata.
+  return out.map(annotation => annotation.rule !== "dhawat-al-ya" ? annotation : ({ ...annotation, transmittedReadings: [
+    { reading: "fath", source: { work: "shatibiyyah", lines: annotation.citation.lines },
+      conditions: "subject to the cited combination and verse-count practices" },
+    { reading: "taqlil", source: { work: "shatibiyyah", lines: annotation.citation.lines },
+      conditions: "subject to the cited combination and verse-count practices" },
+  ] }));
 }

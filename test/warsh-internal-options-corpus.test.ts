@@ -274,6 +274,7 @@ const expected = {
 it.skipIf(!existsSync(path))("audits options at every stop and recognized fresh article",async()=>{
 const rows:{sura_no:number;aya_no:number}[]=JSON.parse(readFileSync(path,'utf8'));
 const corpus=loadRiwayahCorpus(rows),base={...WARSH_AZRAQ,maddBadal:6 as const,stricterTahrirat:false};
+const finalAyahs=new Map<number,number>();for(const row of rows)finalAyahs.set(row.sura_no,row.aya_no);
 const variants={...base,maddArid:4 as const,maddLinStop:4 as const,lamStop:'tarqiq' as const,raMisrStop:'tarqiq' as const,raQitrStop:'tafkhim' as const,allaiStop:'rawm-tashil-2' as const,araaytaStop:'ibdal-dani' as const,stopHaKinayah:'allow-all' as const};
 const result:Record<string,{sites:number;examples:string[]}>={},failures:string[]=[],outsideWord:string[]=[];
 let words=0,freshCandidates=0,failureCount=0;
@@ -281,6 +282,7 @@ function add(key:string,ref:string){const d=result[key]??={sites:0,examples:[]};
 function map(a:readonly any[]){return new Map(a.map(x=>[`${x.rule}:${x.range[0]}:${x.range[1]}`,JSON.stringify(x)]));}
 for(const row of rows){
  const text=corpus.get(row.sura_no,row.aya_no)!, ws=tokenize(text,{profile:'kfgqpc'}).words;
+ const boundary=finalAyahs.get(row.sura_no)===row.aya_no?ws.at(-1):undefined;
  for(const w of ws){
   const ref=`${row.sura_no}:${row.aya_no}@${w.index}`;words++;
   if(words%100===0)await new Promise<void>(resolve=>setImmediate(resolve));
@@ -293,7 +295,9 @@ for(const row of rows){
    const changed=new Set<string>();
    for(const k of new Set([...old.keys(),...next.keys()]))if(old.get(k)!==next.get(k)){
     const [rule,start,end]=k.split(':');changed.add(rule!);
-    if((Number(start)<w.start||Number(end)>w.end)&&outsideWord.length<10)outsideWord.push(`${ref} ${k}`);
+    const inWord=(Number(start)>=w.start&&Number(end)<=w.end)||
+      (boundary!==undefined&&Number(start)>=boundary.start&&Number(end)<=boundary.end);
+    if(!inWord&&outsideWord.length<10)outsideWord.push(`${ref} ${k}`);
    }
    for(const k of changed)add(k,ref);
   }catch(e){failureCount++;if(failures.length<10)failures.push(`${ref} ${String(e)}`);}
@@ -305,7 +309,9 @@ for(const row of rows){
     const b=map(annotateVerse(row.sura_no,row.aya_no,{riwayah:{...base,startOnNaqlArticle:'lam'},corpus,...start}).annotations);
     const changed=new Set<string>();for(const k of new Set([...a.keys(),...b.keys()]))if(a.get(k)!==b.get(k)){
      const [rule,begin,end]=k.split(':');changed.add(rule!);
-     if((Number(begin)<w.start||Number(end)>w.end)&&outsideWord.length<10)outsideWord.push(`fresh ${ref} ${k}`);
+     const inWord=(Number(begin)>=w.start&&Number(end)<=w.end)||
+       (boundary!==undefined&&Number(begin)>=boundary.start&&Number(end)<=boundary.end);
+     if(!inWord&&outsideWord.length<10)outsideWord.push(`fresh ${ref} ${k}`);
     }
     for(const k of changed)add(`fresh:${k}`,ref);
    }catch(e){failureCount++;if(failures.length<10)failures.push(`fresh ${ref} ${String(e)}`);}

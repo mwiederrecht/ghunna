@@ -21,9 +21,22 @@ function keyed(annotations: readonly Annotation[]): Map<string, Annotation> {
 it.skipIf(!existsSync(path))("limits each main selection to its recognized corpus sites and coupled option lists", async () => {
   const rows: { sura_no: number; aya_no: number }[] = JSON.parse(readFileSync(path, "utf8"));
   const corpus = loadRiwayahCorpus(rows), issues: string[] = [], counts = tests.map(() => 0);
+  let sourcedInclinations = 0;
   for (const [index, row] of rows.entries()) {
     const ref = `${row.sura_no}:${row.aya_no}`;
     const base = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah: { ...WARSH_AZRAQ, stricterTahrirat: false }, corpus }).annotations);
+    for (const annotation of base.values()) {
+      if (annotation.rule === "madd-badal" &&
+          (annotation as Annotation & { transmittedReadings?: { reading: string }[] }).transmittedReadings?.some(x => x.reading === "fath"))
+        issues.push(`inclination metadata on badal: ${ref} ${annotation.range.join(":")}`);
+      if (annotation.rule !== "dhawat-al-ya" || !annotation.citation.lines.includes(314) || !annotation.wajh) continue;
+      sourcedInclinations++;
+      const transmitted = (annotation as Annotation & { transmittedReadings?: { reading: string }[] }).transmittedReadings;
+      if (JSON.stringify(transmitted?.map(x => x.reading)) !== JSON.stringify(["fath", "taqlil"]))
+        issues.push(`missing transmitted inclinations: ${ref} ${annotation.range.join(":")}`);
+      if (JSON.stringify(annotation.wajh.options) !== JSON.stringify(["fath", "taqlil"]))
+        issues.push(`incorrect unfiltered inclination options: ${ref} ${annotation.range.join(":")}`);
+    }
     for (const [i, spec] of tests.entries()) {
       const riwayah = { ...WARSH_AZRAQ, stricterTahrirat: false, [spec.key]: spec.value };
       const next = keyed(annotateVerse(row.sura_no, row.aya_no, { riwayah, corpus }).annotations);
@@ -39,6 +52,9 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
         if (spec.key === "stricterTahrirat" && (!old || !current ||
             old.counts !== current.counts || old.wajh?.selected !== current.wajh?.selected))
           issues.push(`${spec.key}: selected reading changed ${ref} ${key}`);
+        if (spec.key === "stricterTahrirat" && current?.rule === "dhawat-al-ya" && current.citation.lines.includes(314) &&
+            JSON.stringify(current.wajh?.options) !== JSON.stringify(["taqlil"]))
+          issues.push(`${spec.key}: incorrect filtered inclination options ${ref} ${key}`);
         // Tawassuṭ of sawʾāt narrows badal options elsewhere without changing their selected length.
         if (spec.key === "sawatLin" && annotation.rule === "madd-badal" && old && current &&
             (old.counts !== current.counts || old.wajh?.selected !== current.wajh?.selected))
@@ -49,5 +65,6 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
     if (index % 100 === 99) await new Promise<void>(resolve => setImmediate(resolve));
   }
   expect(issues).toEqual([]);
+  expect(sourcedInclinations).toBeGreaterThan(1000);
   for (const [i, spec] of tests.entries()) expect(counts[i], `${spec.key}=${spec.value}`).toBe(spec.expected);
 }, 180_000);

@@ -34,6 +34,7 @@ const cases: { key: string; value: string | number; mode: "continue" | "stop"; v
   {"key": "haantum","value": "tashil","mode": "continue","verses": 4,"ranges": 8,"rules": {"hamzatayn-kalima": 4,"madd-lazim-kalimi-mukhaffaf": 4},"errors": 0,"refs": ["3:65","3:119","4:108","47:39"]},
   {"key": "interrogativeWasl","value": "tashil","mode": "continue","verses": 6,"ranges": 10,"rules": {"hamzatayn-kalima": 6,"madd-lazim-kalimi-mukhaffaf": 4,"madd-badal": 3},"errors": 0},
   {"key": "alanIbdalLength","value": 6,"mode": "continue","verses": 2,"ranges": 2,"rules": {"hamzatayn-kalima": 2},"errors": 0,"refs": ["10:51","10:91"]},
+  {"key": "alanIbdalLength","value": 4,"mode": "continue","verses": 2,"ranges": 2,"rules": {"hamzatayn-kalima": 2},"errors": 0,"refs": ["10:51","10:91"]},
   {"key": "alanBadal","value": "three-lengths","mode": "continue","verses": 2,"ranges": 2,"rules": {"madd-badal": 2},"errors": 0,"refs": ["10:51","10:91"]},
   {"key": "ulaBadal","value": "three-lengths","mode": "continue","verses": 1,"ranges": 1,"rules": {"madd-badal": 1},"errors": 0,"refs": ["53:49"]},
   {"key": "fawatihAyn","value": 4,"mode": "continue","verses": 2,"ranges": 2,"rules": {"madd-lazim-harfi-mukhaffaf": 2},"errors": 0,"refs": ["19:1","42:1"]},
@@ -72,8 +73,11 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
   const base={...WARSH_AZRAQ,maddBadal:6 as const,stricterTahrirat:false};
   const found=cases.map(()=>({verses:0,ranges:0,rules:{} as Record<string,number>,errors:0,refs:[] as string[]}));
   const invalidOptions:string[]=[];
+  const defaultTotals={continue:0,stop:0,both:0};
   for(const [rowIndex,row] of rows.entries()){
     const ref=`${row.sura_no}:${row.aya_no}`;
+    for(const mode of ['continue','stop','both'] as const)
+      defaultTotals[mode]+=annotateVerse(row.sura_no,row.aya_no,{riwayah:WARSH_AZRAQ,corpus,mode}).annotations.length;
     const before={continue:keyed(annotateVerse(row.sura_no,row.aya_no,{riwayah:base,corpus,mode:"continue"}).annotations),
       stop:keyed(annotateVerse(row.sura_no,row.aya_no,{riwayah:base,corpus,mode:"stop"}).annotations)};
     for(const [i,spec] of cases.entries()){
@@ -94,10 +98,11 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
     if(rowIndex%100===99)await new Promise<void>(resolve=>setImmediate(resolve));
   }
   expect(invalidOptions).toEqual([]);
+  expect(defaultTotals).toEqual({continue:145526,stop:148555,both:153350});
   for(const [i,spec] of cases.entries()){
     const actual=found[i]!;const label=`${spec.key}=${spec.value} (${spec.mode})`;
     expect(actual.verses,label).toBe(spec.verses);expect(actual.ranges,label).toBe(spec.ranges);
     expect(actual.errors,label).toBe(spec.errors);expect(actual.rules,label).toEqual(spec.rules);
     if(spec.refs)expect(actual.refs,label).toEqual(spec.refs);
   }
-},420_000);
+},600_000);

@@ -67,7 +67,13 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
         derivation: exception ? "arākahum has fatḥ and taqlīl" :
           "the stem-final alif immediately after rāʾ is read with taqlīl in Warsh, including before a pronoun suffix",
         citation: { text: "shatibiyyah", lines: context === "waqf" ? [314, 315, 335, 336] : [314, 315] }, waqfDependent: context === "waqf", confidence: "certain",
-        wajh: { selected: choice, options: exception ? ["fath", "taqlil"] : ["taqlil"] }, ...(exception ? { tahrirat: TAHRIRAT_SOURCE } : {}),
+        wajh: { selected: choice, options: exception ? ["fath", "taqlil"] : ["taqlil"] }, ...(exception ? {
+          tahrirat: TAHRIRAT_SOURCE,
+          transmittedReadings: [
+            { reading: "fath", source: { work: "shatibiyyah", lines: [314, 315] } },
+            { reading: "taqlil", source: { work: "shatibiyyah", lines: [314, 315] } },
+          ],
+        } : {}),
         ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) });
     }
     // These rāʾs are originally followed by a deleted yāʾ, not final rāʾ.

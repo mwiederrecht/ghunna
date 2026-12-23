@@ -1,0 +1,36 @@
+import { existsSync, readFileSync } from "node:fs";
+import { expect, it } from "vitest";
+import { WARSH_AZRAQ } from "../src/riwayah.js";
+import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
+import { annotateVerse } from "../src/verse.js";
+import { tokenize } from "../src/tokenizer.js";
+
+const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
+const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8"))) : undefined;
+
+it.skipIf(!corpus)("filters the first alif against the second and a preceding badal", () => {
+  // Ghayth, Yūnus pp. 293–296; al-Nashr I:357–358.
+  for (const [maddBadal, expected] of [
+    [4, ["ibdal-4", "ibdal-6", "tashil"]],
+    [6, ["ibdal-6", "tashil"]],
+  ] as const) {
+    const riwayah = { ...WARSH_AZRAQ, maddBadal, alanBadal: "three-lengths" as const, alanIbdalLength: 6 as const };
+    const first = annotateVerse(10, 91, { riwayah, corpus: corpus! }).annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193));
+    expect(first?.wajh?.options).toEqual(expected);
+  }
+  const riwayah = { ...WARSH_AZRAQ, maddBadal: 2 as const, dhawatAlYa: "fath" as const };
+  const first = annotateVerse(10, 51, { riwayah, corpus: corpus! }).annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193));
+  expect(first?.wajh?.options).toEqual(["ibdal-2", "ibdal-6", "tashil"]);
+});
+
+it.skipIf(!corpus)("flags the unresolved stopped pair after a six-count preceding badal", () => {
+  // Ghayth p. 292 names two stopped readings, but not which two here.
+  const base = annotateVerse(10, 51, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6 }, corpus: corpus! });
+  const first = base.annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193))!;
+  const word = tokenize(base.text, { profile: "kfgqpc" }).words.find(w => w.start <= first.range[0] && first.range[0] < w.end)!;
+  const stopped = annotateVerse(10, 51, { riwayah: { ...WARSH_AZRAQ, maddBadal: 6, alanIbdalLength: 4 }, corpus: corpus!, stopAt: word.index });
+  const flagged = stopped.annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193));
+  expect(flagged?.wajh?.selected).toBe("ibdal-4");
+  expect(flagged?.confidence).toBe("flagged");
+  expect(flagged?.derivation).toContain("Ghayth");
+});

@@ -71,8 +71,8 @@ export interface RiwayahParams {
   haantum?: "ibdal" | "tashil";
   /** Interrogative hamzah followed by the connecting hamzah of an article. */
   interrogativeWasl?: "ibdal" | "tashil";
-  /** Ibdāl length in the two interrogative āl-āna sites. */
-  alanIbdalLength?: 2 | 6;
+  /** Ibdāl length in interrogative āl-āna; four follows the obligatory-badal analysis. */
+  alanIbdalLength?: 2 | 4 | 6;
   /** The second alif of interrogative āl-āna: exception or ordinary badal. */
   alanBadal?: "qasr-only" | "three-lengths";
   /** The first madd of ʿādan al-ūlā: two transmitted badal policies. */

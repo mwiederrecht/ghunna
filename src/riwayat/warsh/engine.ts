@@ -113,7 +113,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   const interrogativeWasl = opts.riwayah?.interrogativeWasl ?? "ibdal";
   if (interrogativeWasl !== "ibdal" && interrogativeWasl !== "tashil") throw new RangeError("interrogativeWasl must be ibdal or tashil");
   const alanLength = opts.riwayah?.alanIbdalLength ?? 2;
-  if (alanLength !== 2 && alanLength !== 6) throw new RangeError("alanIbdalLength must be 2 or 6");
+  if (alanLength !== 2 && alanLength !== 4 && alanLength !== 6) throw new RangeError("alanIbdalLength must be 2, 4 or 6");
   const alanBadal = opts.riwayah?.alanBadal ?? "qasr-only";
   if (alanBadal !== "qasr-only" && alanBadal !== "three-lengths") throw new RangeError("alanBadal must be qasr-only or three-lengths");
   const sawatLin = choices.sawat;

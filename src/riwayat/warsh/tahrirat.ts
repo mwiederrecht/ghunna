@@ -81,15 +81,32 @@ export function applyQadiPassageChoices(
     if (!second?.wajh || second.counts === undefined) continue;
     const stopped = opts.stopAt === word.index || (opts.stopAt === undefined && opts.mode === "stop" && word.index === verse.words.length - 1);
     const constrained = choices.stricter && !stopped;
+    const stop = opts.stopAt === undefined ? undefined : verse.words[opts.stopAt];
+    const earlierBadal = prior.some(a => a.rule === "madd-badal" && a.range[0] < word.start &&
+      a.counts === choices.badal && !(stop && a.range[0] < stop.end && stop.end <= word.start));
+    // Al-Ṣafāqusī, Ghayth al-nafʿ, Yūnus pp. 293–296: four counts on
+    // the first alif pair with 2 or 4 on the second in connection; when
+    // joined to the preceding āman-tum they require medium badal there.
+    // Ibn al-Jazarī, al-Nashr I:357–358, also gives the isolated pairing.
+    const fourAllowed = !constrained || (second.counts <= 4 && (!earlierBadal || choices.badal === 4));
+    if (first.wajh.selected === "ibdal-4" && !fourAllowed)
+      throw new RangeError("al-Ṣafāqusī, Ghayth al-nafʿ; al-Nashr: this four-count āl-āna combination is not transmitted");
+    first.derivation = "in interrogative āl-āna al-Budūr gives tashīl or ibdāl with two or six counts; al-Ṣafāqusī and al-Nashr additionally describe four-count ibdāl on the obligatory-badal analysis";
+    first.wajh = { ...first.wajh, options: ["ibdal-2", ...(fourAllowed ? ["ibdal-4"] : []), "ibdal-6", "tashil"] };
     if (constrained && first.wajh.selected === "ibdal-2" && second.counts > 2)
       throw new RangeError("al-Qāḍī, al-Budūr: connected āl-āna with short first replacement requires a short second alif");
     first.wajh = { ...first.wajh, options: first.wajh.options.filter(x => !(constrained && second.counts! > 2 && x === "ibdal-2")) };
     second.wajh = { ...second.wajh, options: [`qasr-only: 2 ḥarakāt`, `three-lengths: ${choices.badal} ḥarakāt`]
-      .filter(x => !(constrained && first.wajh!.selected === "ibdal-2" && choices.badal > 2 && x.startsWith("three-lengths:"))) };
+      .filter(x => !(constrained && x.startsWith("three-lengths:") &&
+        (first.wajh!.selected === "ibdal-2" && choices.badal > 2 || first.wajh!.selected === "ibdal-4" && choices.badal > 4))) };
     if (constrained) {
-      const source = "al-Qāḍī, al-Budūr al-zāhirah, Yūnus on āl-āna";
+      const source = "al-Qāḍī, al-Budūr al-zāhirah, Yūnus on āl-āna; al-Ṣafāqusī, Ghayth al-nafʿ, Yūnus pp. 293–296; al-Nashr I:357–358";
       first.tahrirat = source;
       second.tahrirat = source;
+    }
+    if (stopped && earlierBadal && choices.badal === 6 && first.wajh.selected === "ibdal-4") {
+      first.confidence = "flagged";
+      first.derivation += "; Ghayth p. 292 states that only two stopped lengths remain with preceding six and first-alif four, without identifying them in this passage";
     }
   }
   const passageIsJoined = (first: number, second: number) => {

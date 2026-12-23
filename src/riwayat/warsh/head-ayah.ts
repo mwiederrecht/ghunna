@@ -25,7 +25,10 @@ export function headAyahTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): An
   const stopped = opts.stopAt === word.index || opts.mode === "stop";
   const both = opts.mode === "both" && opts.stopAt !== word.index;
   if (!(seat || last.base === ALEF || restored) || (restored && !stopped && !both)) return [];
-  const context = restored ? both ? "waqf" : "all" : inclinationContext(verse, word, opts);
+  // A written bare seat represents an alif suppressed in connection. Its
+  // inclination exists only when the alif returns at a stop, including when
+  // the caller requests the stop directly rather than mode "both".
+  const context = restored ? "waqf" : inclinationContext(verse, word, opts);
   if (context === "none") return [];
   const start = seat ? before?.start ?? prev.start : prev.start;
   const chars = [...verse.text];
@@ -36,5 +39,5 @@ export function headAyahTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): An
     derivation: "this ending alif in one of the eleven sūrahs is read with taqlīl; it is not a tanwīn replacement or feminine hāʾ suffix",
     citation: { text: "shatibiyyah", lines: context === "waqf" ? [306, 307, 308, 315, 335, 336] : [306, 307, 308, 315] },
     waqfDependent: context === "waqf", confidence: "certain", wajh: { selected: "taqlil", options: ["taqlil"] },
-    ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) }];
+    ...(context === "waqf" && both ? { appliesIn: "waqf" as const } : {}) }];
 }
