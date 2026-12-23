@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { AIN, BEH, DAGGER_ALIF, DAD, HAH, HAMZA_FAMILY, HEH, KAF, MEEM, NOON, QAF, REH, SAD, SEEN, TEH, THAL, YEH, YEH_HAMZA, ZAIN } from "../src/chars.js";
+import { AIN, BEH, DAGGER_ALIF, DAD, HAH, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TEH, THAL, YEH, YEH_HAMZA, ZAIN } from "../src/chars.js";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { SHUBAH_SHARED_FARSH_FAMILIES, shubahAna } from "../src/riwayat/shubah/common-farsh.js";
 
@@ -29,6 +29,12 @@ it.skipIf(paths.some((p) => !existsSync(p)))("locates representative shared fami
     }
     expect(word("39:30", 1).letters.find((l) => l.base === YEH)?.shadda).toBe(true);
     expect(word("3:146", 0).letters.find((l) => l.base === YEH)?.shadda).toBe(true);
+    expect(word("4:87", 13).letters.find((l) => l.base === SAD)?.sukun).toBe(true);
+    expect(word("4:90", 29).letters.some((l) => l.base === DAGGER_ALIF)).toBe(false);
+    expect(word("35:33", 2).letters.find((l) => l.base === YEH)?.vowel).toBe("fatha");
+    expect(word("17:62", 1).letters.filter((l) => HAMZA_FAMILY.has(l.base))).toHaveLength(2);
+    expect(word("39:2", 7).letters.find((l) => l.base === LAM)?.vowel).toBe("kasra");
+    expect(word("18:77", 21).letters.find((l) => l.base === TEH)?.shadda).toBe(true);
     const nabi = word("2:61", 51);
     expect(nabi.letters.find((l) => l.base === YEH)?.shadda).toBe(true);
     expect(nabi.letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(false);
@@ -52,6 +58,8 @@ it.skipIf(paths.some((p) => !existsSync(p)))("locates representative shared fami
     expect(word("9:61", 6).letters.find((l) => l.base === THAL)?.vowel).toBe("damma");
     expect(word("2:211", 0).letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(false);
     expect(word("4:32", 17).letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(true);
+    expect(word("21:23", 1).letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(true);
+    expect(word("60:10", 44).letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(true);
 
     for (const [ref, index] of [["3:130", 7], ["4:40", 9], ["2:261", 18], ["25:69", 0]] as const) {
       const letters = word(ref, index).letters;

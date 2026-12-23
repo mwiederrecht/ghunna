@@ -7,6 +7,7 @@ import { AIN, ALEF_HAMZA_ABOVE, HAH, HAMZA, HEH, JEEM, KHAH, LAM, MEEM, NOON, QA
 
 // Lexical skeletons identify the cited words without using printed outcome signs.
 const lexical: Record<string, RegExp> = {
+  "maqam-karim": /ومقام/, "maqam-amin": /مقام/, "ukulin-khamt": /أكل/, "ghayru-fatir": /غير/,
   maliki: /مٰلك/, sirata: /صرٰط/,
   fasda: /ٱصدع/, araayta: /أرءيت/, "inni-shared": /إني/, "badi-shared": /بعدي/, "adhabi-shared": /عذابي/,
   lamastum: /لٰمستم/, fatabayyanu: /فتبينوا/, talwu: /تلو/, zaburan: /زبورا/, azzabur: /زبور/,
@@ -125,7 +126,17 @@ const lexical: Record<string, RegExp> = {
   uqban: /عقبا/, yajuj: /يأجوج/, majuj: /مأجوج/, tuwa: /طوى/, mahdan: /مهدا/,
   hadhirun: /حٰذرون/, bishihabin: /بشهاب/,
 
-  "fayaqtuluna-tawbah": /فيقتلون/, "wayuqtaluna-tawbah": /ويقتلون/,
+  sihrani: /سحران/, kazulumatin: /كظلمٰت/, "taduna-agreed": /تدعون/, "alkhamisatu-nur": /وٱلخٰمسة/, "arbaa-agreed": /أربع/, "anna-ghadab": /أن/, ghadaba: /غضب/, "allahi-ghadab": /ٱلله/, "tashhadu-nur": /تشهد/,
+  istatau: /ٱستطٰعوا/, "liahaba": /لأهب/, qawla: /قول/, wawaladuhu: /وولده/,
+  yafqahuna: /يفقهون/, liyadhdhakkaru: /ليذكروا/, yadhdhakkara: /يذكر/, "yadhkuru-maryam": /يذكر/, "yaquluna-isra": /يقولون/, "kisafan-shared": /كسفا/,
+  "yaraw-nahl": /يروا/, tattakhidhu: /تتخذوا/, yalqahu: /يلقىٰه/, yablughanna: /يبلغن/,
+  "sinwanin-agreed": /صنوان/, "ayatin-yusuf-agreed": /ءاية/, "nashau-yusuf-agreed": /نشاء/, "faamiyat-agreed": /فعميت/, lithamuda: /لثمود/, wathamuda: /وثمود/, "bunayya-hud": /يٰبني/,
+  "wala-uqsimu-agreed": /ولا/, "la-uqsimu-agreed": /لا/, "asgharu-saba": /أصغر/, "akbaru-saba": /أكبر/,
+  qurbah: /قربة/, "allaha-shared": /ٱلله/, "waanna-anfal": /وأن/, biludwati: /بٱلعدوة/, "yatawaffa-anfal": /يتوفى/,
+  "an-laanat-araf": /أن/, "anna-laanat-nur": /أن/, "laanata-nur": /لعنت/, washshamsa: /وٱلشمس/, "walqamara-araf": /وٱلقمر/, "wannujuma-araf": /وٱلنجوم/, "musakhkharat-araf": /مسخرٰت/, "ainna-shuara": /أئن/,
+  "nahshuru-agreed": /نحشرهم/, "naqulu-agreed": /نقول/, "takunu-aqibah": /تكون/, bizamihim: /بزعمهم/, "waanna-sirati": /وأن/, "farraqu-dinahum": /فرقوا/,
+  "yuminuna-anam": /يؤمنون/, "yasadu-fatir": /يصعد/, "yunjikum-anam": /ينجيكم/, anjana: /أنجىٰنا/, yunsiyannaka: /ينسينك/, alyasaa: /ٱليسع/,
+  "rabbina-anam": /ربنا/, juyubihinna: /جيوبهن/, "qalilun-nisa": /قليل/, "fayaqtuluna-tawbah": /فيقتلون/, "wayuqtaluna-tawbah": /ويقتلون/,
   "munzilun-shared": /منزلون/, "qatala-shared": /قٰتل/, "inna-din": /إن/, "albirra-shared": /ٱلبر/, "albirru-shared": /ٱلبر/, faqtuluhum: /فٱقتلوهم/, jidala: /جدال/,
   "tamalun-bighafil": /تعملون/, munazziluha: /منزلها/, yanzilu: /ينزل/,
   "yukhadiuna-first": /يخٰدعون/, "yukadhdhibun-inshiqaq": /يكذبون/, yakhdaun: /يخدعون/, yakdhibun: /يكذبون/, naghfir: /نغفر/,

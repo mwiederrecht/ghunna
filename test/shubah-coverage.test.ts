@@ -75,6 +75,7 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
       }
     }
     if (ref === "2:72") expect(result.differences.find((difference) => difference.shubahIndices[0] === 3)?.category).toBe("hamza-seat-spelling");
+    if (ref === "16:12") expect(result.differences.find((difference) => difference.shubahIndices[0] === 5)?.category).toBe("structural-sign-only");
     for (const difference of result.differences) {
       differences++;
       if (difference.category !== "unreviewed") conventions++;
@@ -95,7 +96,10 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
   expect(shiftedAnchors).toEqual([]);
   expect(unanchoredUnchanged).toEqual([]);
   // Shared readings are retained; suwā and sudā differ only at a stop.
-  const documentedShared = SHUBAH_FARSH.filter((entry) => "sharedText" in entry && entry.sharedText)
+  // The shared reading at 16:12:5 has a documented structural sign
+  // difference, so it is accounted for above instead of in this list.
+  const documentedShared = SHUBAH_FARSH.filter((entry) => "sharedText" in entry && entry.sharedText &&
+    !(entry.surah === 16 && entry.ayah === 12 && entry.wordIndex === 5 && entry.word === "walqamara-araf"))
     .map((entry) => `${entry.surah}:${entry.ayah}:${entry.word}`);
   const otherSoundOrShared = ["1:4:maliki", "1:6:sirata", "1:7:sirata", "3:157:mut", "3:158:mut", "5:16:ridwan", "6:109:innaha", "7:111:arjih", "12:11:tamanna", "20:58:imala-suwa", "26:36:arjih", "27:28:alqihi", "39:7:yardahu", "75:36:imala-suda", "99:7:yarahu", "99:8:yarahu"];
   expect([...entriesWithoutLiteralDifference].sort()).toEqual([...documentedShared, ...otherSoundOrShared].sort());

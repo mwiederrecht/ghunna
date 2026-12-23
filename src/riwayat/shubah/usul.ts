@@ -72,12 +72,15 @@ export function shubahRaaAlternative(surah: number, ayah: number, wordIndex: num
 }
 
 export const SHUBAH_MADD = {
+  natural: { line: 168, durations: [2] },
   muttasil: { line: 168, durations: [4] },
   munfasil: { line: 169, durations: [4] },
   badal: { line: 171, durations: [2] },
   lazim: { line: 176, durations: [6] },
   arid: { line: 176, durations: [6, 4, 2], note: "Al-Wāfī identifies six and four as the better-established choices and also permits two." },
   openingAyn: { line: 177, durations: [6, 4], note: "The poem prefers six." },
+  linAtStop: { line: 180, durations: [6, 4, 2], note: "The shortest choice is qaṣr, without prolongation; it applies whether the final consonant is hamzah or another letter." },
+  linBeforeHamzaConnected: { line: 179, readings: ["unextended"], note: "Al-Wāfī gives no extra madd in continuation to readers other than Warsh." },
 } as const;
 
 /** Al-Wāfī on 177–178, and al-Budūr at the opening of Āl ʿImrān.

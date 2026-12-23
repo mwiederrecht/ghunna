@@ -8,8 +8,20 @@ const path = "vendor/riwayat/kfgqpc/shouba/ShoubaData08.json";
 // Check the source-described feature at each shared word independently of
 // the separate literal equality and location checks.
 const checks: Record<string, Array<[string, "vowel" | "tanwin" | "sukun" | "shadda" | "present", unknown]>> = {
-  "fayaqtuluna-tawbah": [["ي", "vowel", "fatha"], ["ت", "vowel", "damma"]], "wayuqtaluna-tawbah": [["ي", "vowel", "damma"], ["ت", "vowel", "fatha"]],
-  "munzilun-shared": [["ن", "sukun", true], ["ز", "shadda", false], ["ز", "vowel", "kasra"]], "qatala-shared": [["ق", "vowel", "fatha"], ["ٰ", "present", true], ["ت", "vowel", "fatha"]],
+  "maqam-karim": [["م", "vowel", "fatha"]], "maqam-amin": [["م", "vowel", "fatha"]], "ukulin-khamt": [["ل", "tanwin", "kasr"]], "ghayru-fatir": [["ر", "vowel", "damma"]],
+  sihrani: [["س", "vowel", "kasra"], ["ح", "sukun", true]], kazulumatin: [["ت", "tanwin", "kasr"]], "taduna-agreed": [["ت", "present", true]], "alkhamisatu-nur": [["ة", "vowel", "damma"]], "arbaa-agreed": [["ع", "vowel", "fatha"]], "anna-ghadab": [["ن", "shadda", true]], ghadaba: [["ض", "vowel", "fatha"]], "allahi-ghadab": [["ه", "vowel", "kasra"]], "tashhadu-nur": [["ت", "present", true]],
+  istatau: [["ط", "shadda", false]], "liahaba": [["أ", "vowel", "fatha"]], qawla: [["ل", "vowel", "fatha"]], wawaladuhu: [["و", "vowel", "fatha"], ["ل", "vowel", "fatha"]],
+  yafqahuna: [["ي", "vowel", "fatha"], ["ق", "vowel", "fatha"]], liyadhdhakkaru: [["ذ", "shadda", true], ["ك", "shadda", true]], yadhdhakkara: [["ذ", "shadda", true], ["ك", "shadda", true]], "yadhkuru-maryam": [["ذ", "sukun", true], ["ك", "shadda", false], ["ك", "vowel", "damma"]], "yaquluna-isra": [["ي", "present", true]], "kisafan-shared": [["س", "vowel", "fatha"]],
+  "yaraw-nahl": [["ي", "present", true]], tattakhidhu: [["ت", "present", true]], yalqahu: [["ي", "vowel", "fatha"], ["ل", "sukun", true], ["ق", "shadda", false]], yablughanna: [["ن", "shadda", true], ["ن", "vowel", "fatha"]],
+  "sinwanin-agreed": [["ن", "tanwin", "kasr"]], "ayatin-yusuf-agreed": [["ة", "tanwin", "kasr"]], "nashau-yusuf-agreed": [["ن", "present", true]], "faamiyat-agreed": [["ع", "vowel", "fatha"], ["م", "shadda", false]], lithamuda: [["د", "vowel", "fatha"], ["د", "tanwin", null]], wathamuda: [["د", "tanwin", null]], "bunayya-hud": [["ي", "vowel", "fatha"], ["ي", "shadda", true]],
+  "wala-uqsimu-agreed": [["ا", "present", true]], "la-uqsimu-agreed": [["ا", "present", true]], "asgharu-saba": [["ر", "vowel", "damma"]], "akbaru-saba": [["ر", "vowel", "damma"]],
+  qurbah: [["ر", "sukun", true]], "allaha-shared": [["ه", "vowel", "fatha"]], "waanna-anfal": [["أ", "vowel", "fatha"]], biludwati: [["ع", "vowel", "damma"]], "yatawaffa-anfal": [["ي", "present", true]],
+  "an-laanat-araf": [["ن", "vowel", null], ["ن", "shadda", false]], "anna-laanat-nur": [["أ", "vowel", "fatha"], ["ن", "shadda", true]], "laanata-nur": [["ت", "vowel", "fatha"]], washshamsa: [["س", "vowel", "fatha"]], "walqamara-araf": [["ر", "vowel", "fatha"]], "wannujuma-araf": [["م", "vowel", "fatha"]], "musakhkharat-araf": [["ت", "vowel", "kasra"]], "ainna-shuara": [["أ", "vowel", "fatha"], ["ئ", "vowel", "kasra"]],
+  "nahshuru-agreed": [["ن", "vowel", "fatha"]], "naqulu-agreed": [["ن", "vowel", "fatha"]], "takunu-aqibah": [["ت", "present", true]], bizamihim: [["ز", "vowel", "fatha"]], "waanna-sirati": [["أ", "vowel", "fatha"], ["ن", "shadda", true]], "farraqu-dinahum": [["ر", "shadda", true]],
+  "yuminuna-anam": [["ي", "present", true]], "yasadu-fatir": [["ص", "sukun", true], ["ع", "shadda", false]],
+  "yunjikum-anam": [["ج", "shadda", true]], anjana: [["ن", "vowel", "fatha"]], yunsiyannaka: [["س", "shadda", false]], alyasaa: [["ل", "shadda", false], ["ي", "vowel", "fatha"]],
+  "rabbina-anam": [["ب", "vowel", "kasra"]], juyubihinna: [["ج", "vowel", "damma"]], "qalilun-nisa": [["ل", "tanwin", "damm"]], "fayaqtuluna-tawbah": [["ي", "vowel", "fatha"], ["ت", "vowel", "damma"]], "wayuqtaluna-tawbah": [["ي", "vowel", "damma"], ["ت", "vowel", "fatha"]],
+  "munzilun-shared": [["ن", "vowel", null], ["ز", "shadda", false], ["ز", "vowel", "kasra"]], "qatala-shared": [["ق", "vowel", "fatha"], ["ٰ", "present", true], ["ت", "vowel", "fatha"]],
   "inna-din": [["إ", "vowel", "kasra"]], "albirra-shared": [["ر", "vowel", "fatha"]], "albirru-shared": [["ر", "vowel", "damma"]], faqtuluhum: [["ق", "sukun", true]], jidala: [["ل", "vowel", "fatha"], ["ل", "tanwin", null]],
   "tamalun-bighafil": [["ت", "present", true]], munazziluha: [["ز", "shadda", true]], yanzilu: [["ي", "vowel", "fatha"], ["ز", "shadda", false]],
   "yukhadiuna-first": [["ي", "vowel", "damma"], ["خ", "vowel", "fatha"], ["ٰ", "present", true], ["د", "vowel", "kasra"]], "yukadhdhibun-inshiqaq": [["ي", "vowel", "damma"], ["ذ", "shadda", true]],
@@ -205,14 +217,14 @@ it.skipIf(!existsSync(path))("checks features in the additional source-cited sha
   const verses = new Map(rows.map((v) => [`${v.sura_no}:${v.aya_no}`, v.aya_text]));
   const failures: string[] = [];
   const selected = SHUBAH_FARSH.filter((e) => checks[e.word]);
-  expect(selected.length).toBe(993);
+  expect(selected.length).toBe(1084);
   for (const entry of selected) {
     const ref = `${entry.surah}:${entry.ayah}:${entry.word}`;
     const text = verses.get(`${entry.surah}:${entry.ayah}`)!.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
     const word = tokenizeKfgqpcUthmani(text).words[entry.wordIndex]!;
     for (const [base, key, expected] of checks[entry.word]!) {
       const matches = word.letters.filter((l) => l.base === base.codePointAt(0));
-      const letter = ((entry.word === "yayas-shared" && base === "ي") || (entry.word === "fayuhiya" && base === "ي") || (entry.word === "liahlihi" && base === "ه") || (entry.word === "anjaynakum" && base === "ن") || (entry.word === "wawaladan" && base === "و") || (entry.word === "bishihabin" && base === "ب") || (entry.word === "khilalun" && base === "ل") || (entry.word === "bukhl" && base === "ب") || (entry.word === "wathuluthahu" && base === "ث") || (entry.word === "aljibala" && base === "ل") || (entry.word === "ikhtartuka" && base === "ت") || (entry.word === "ataytukum" && base === "ت") || (entry.word === "allayla" && base === "ل") || (entry.word === "yusayyirukum" && base === "ي") || (entry.word === "bunyanahu-tawbah" && base === "ن")) ? matches.at(-1) : matches[0];
+      const letter = (((entry.word === "yayas-shared" || entry.word === "bunayya-hud") && base === "ي") || (entry.word === "fayuhiya" && base === "ي") || (entry.word === "liahlihi" && base === "ه") || ((entry.word === "anjaynakum" || entry.word === "anjana" || entry.word === "sinwanin-agreed") && base === "ن") || ((entry.word === "wawaladan" || entry.word === "wawaladuhu") && base === "و") || (entry.word === "bishihabin" && base === "ب") || ((entry.word === "khilalun" || entry.word === "qalilun-nisa") && base === "ل") || (entry.word === "bukhl" && base === "ب") || (entry.word === "wathuluthahu" && base === "ث") || (entry.word === "aljibala" && base === "ل") || (entry.word === "ikhtartuka" && base === "ت") || (entry.word === "ataytukum" && base === "ت") || (entry.word === "allayla" && base === "ل") || (entry.word === "yusayyirukum" && base === "ي") || (entry.word === "bunyanahu-tawbah" && base === "ن")) ? matches.at(-1) : matches[0];
       const value = key === "present" ? !!letter : letter?.[key];
       if (value !== expected) failures.push(`${ref}:${base}:${key}=${String(value)} expected ${String(expected)}`);
     }

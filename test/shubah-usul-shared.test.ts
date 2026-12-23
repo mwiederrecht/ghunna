@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { SHUBAH_BASMALA, SHUBAH_ISTIADHA, SHUBAH_RAA_ALTERNATIVES, SHUBAH_SHARED_PRINCIPLES, shubahMimJam } from "../src/riwayat/shubah/usul.js";
+import { SHUBAH_BASMALA, SHUBAH_ISTIADHA, SHUBAH_MADD, SHUBAH_RAA_ALTERNATIVES, SHUBAH_SHARED_PRINCIPLES, shubahMimJam } from "../src/riwayat/shubah/usul.js";
 import { SHUBAH_WRITTEN_STOPS, shubahStopMethods } from "../src/riwayat/shubah/stops.js";
 
 it("resolves plural mīm only when the following sound is known", () => {
@@ -22,6 +22,8 @@ it("records the basmalah boundaries and the Tawba exception", () => {
 });
 
 it("retains source-specific stop alternatives and their scope", () => {
+  expect(SHUBAH_MADD.linAtStop.durations).toEqual([6, 4, 2]);
+  expect(SHUBAH_MADD.linBeforeHamzaConnected.readings).toEqual(["unextended"]);
   expect(SHUBAH_WRITTEN_STOPS.maLi.locations).toHaveLength(4);
   expect(SHUBAH_WRITTEN_STOPS.maLi.shubah).toEqual(["on-lam", "on-ma"]);
   expect(SHUBAH_WRITTEN_STOPS.ayyanMa.shubah).toEqual(["on-ma", "on-ayyan"]);
