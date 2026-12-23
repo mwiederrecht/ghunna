@@ -2,7 +2,10 @@
  * these are not matching keys and still need edition-specific word anchors.
  * The doubled ta is connected only; a fresh start uses the single ta.
  * After a long vowel (including ha sila), that vowel is retained for 6 counts;
- * after an ordinary sakin, the junction requires separate sound processing. */
+ * after a consonantal sakin or tanwin, the two sakins are retained in the
+ * Shatibi route. Al-Nashr 2:232 cites al-Jabari as permitting kasra but
+ * rejects that permission and attributes retention to the poem, al-Dani,
+ * and the majority. Do not add a wasl hamza on a fresh start. */
 const siteLines = [
   526, 526, 527, 527, 528, 528, 528, 528, 529, 529, 529,
   529, 529, 529, 529, 530, 530, 530, 530, 530, 531, 531,
@@ -53,3 +56,15 @@ export const BAZZI_DISPUTED_TA = [
   { surah: 3, phrase: "wa-laqad kuntum tamannawna al-mawt", lines: [535], selected: "single", reportedOutsideRoute: "doubled-in-connection" },
   { surah: 56, phrase: "fazaltum tafakkahun", lines: [535], selected: "single", reportedOutsideRoute: "doubled-in-connection" },
 ] as const;
+
+/** Two reported analyses, with the route selected by al-Nashr first. */
+export const BEFORE_DOUBLED_TA = {
+  lines: [528, 529, 530, 531, 532, 533],
+  longVowel: { selected: "retain-and-lengthen-to-6", source: "al-Wafi on 526–535; al-Nashr 2:232" },
+  consonantalSakinOrTanwin: {
+    selected: "retain-sukun",
+    rejected: "give-first-sakin-kasra",
+    disagreement: "Al-Nashr 2:232 reports al-Jabari allowing kasra, but rejects it and says the poem, al-Dani and the majority retain the sukun.",
+  },
+  freshStart: "single-ta-without-wasl-hamza",
+} as const;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SELECTED_FARSH } from "../src/riwayat/ibn-kathir/selected-farsh.js";
-import { BAZZI_DOUBLED_TA, BAZZI_DISPUTED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
+import { BAZZI_DOUBLED_TA, BAZZI_DISPUTED_TA, BEFORE_DOUBLED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
 import { CROSS_HAMZAS, CROSS_HAMZA_SPECIALS, BAZZI_LENGTH_PAIRS } from "../src/riwayat/ibn-kathir/cross-hamzas.js";
 import { SELECTED_USUL } from "../src/riwayat/ibn-kathir/selected-usul.js";
 
@@ -57,6 +57,9 @@ describe("selected Ibn Kathir readings", () => {
     expect(new Set(BAZZI_DOUBLED_TA.map(x => `${x.surah}:${x.phrase}`)).size).toBe(31);
     expect(BAZZI_DOUBLED_TA.every(x => x.bazzi === "doubled-in-connection" && x.qunbul === "single")).toBe(true);
     expect(BAZZI_DISPUTED_TA.map(x => x.selected)).toEqual(["single", "single"]);
+    expect(BEFORE_DOUBLED_TA.longVowel.selected).toBe("retain-and-lengthen-to-6");
+    expect(BEFORE_DOUBLED_TA.consonantalSakinOrTanwin.selected).toBe("retain-sukun");
+    expect(BEFORE_DOUBLED_TA.consonantalSakinOrTanwin.disagreement).toContain("al-Jabari");
   });
   it("carries poem locations and nonempty transmitter readings", () => {
     expect(new Set(SELECTED_USUL.map(x => x.id)).size).toBe(SELECTED_USUL.length);
