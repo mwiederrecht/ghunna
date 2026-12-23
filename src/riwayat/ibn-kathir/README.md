@@ -49,16 +49,22 @@ The remaining one-to-two word split is the first oath in al-Qiyama. This
 overlay does not review the exact-skeleton population, decide which alternative
 a print encodes, or settle the pairings with Hafs.
 
-`reviewed-hafs-alignments.ts` links seven Qunbul–Hafs gap pairs in
-al-Baqara to the cited farsh entries, and reviews 18 weak pairs there: 15
-spellings of Ibrahim and three other source-identified words. The references
-use each edition's verse numbering. After subtracting these pairs the raw
-Qunbul–Hafs ledger still has 142 Qunbul-only references, 139 Hafs-only
-references and 114 weak pairs. Having no gap or weak pair left in al-Baqara
-does not review its exact-skeleton matches or establish its complete sound
+`reviewed-hafs-alignments.ts` links seven Qunbul–Hafs gap pairs and 18
+weak pairs in al-Baqara, plus 14 gap pairs and three Zakariyya weak pairs in
+Al Imran, to the cited farsh entries. The references use each edition's
+verse numbering. After subtracting these pairs the raw Qunbul–Hafs ledger
+still has 128 Qunbul-only references, 125 Hafs-only references and 111 weak
+pairs. Having no gap or weak pair left in these two surahs does not review
+their exact-skeleton matches or establish their complete sound
 differences. `unreviewed-qunbul-hafs.json` is the reference-only remainder;
 regenerate it with `IBN_KATHIR_WRITE_HAFS_RESIDUALS=1` and
 `test/ibn-kathir-reviewed-alignments.test.ts` through `bin/heavy`.
+The same cited pairs are checked independently against al-Bazzi's print, with
+an additional weak *haulai in* junction in al-Baqara. After those checks,
+`unreviewed-bazzi-hafs.json` retains 155 Bazzi-only references, 153 Hafs-only
+references and 124 weak pairs. These are provisional alignment categories;
+the exact-skeleton words still require sound-level reconciliation. The same
+environment switch regenerates both Hafs residual files.
 
 `bazzi-qunbul-print-differences.json` lists all 216 matched pairs with
 unequal print strings. The reviewed overlays identify the 20 weak-skeleton
@@ -75,7 +81,17 @@ restricts the Hirz route to clear pronunciation. The route conflict remains
 unresolved. `print-slips.ts` records the sourced zay-vowel discrepancy in the
 supplied Qunbul text at its al-Nisa 4:135; it is evidence only and does not
 select a reading.
-The same file separately lists six Qunbul small-yāʾ print observations on
+For Qunbul's stop on *al-lai*, al-Wafi likens the hamza to *al-sama*;
+al-Budur's rule for a stopped muttasil whose connected length is four gives
+four or six with sukun, and four with rawm. The hamza here is kasra, so
+ishmam does not apply.
+
+For *alladhaynni* and *hataynni*, al-Wafi on 177–178 gives six and four
+counts, with six preferred. Ghayth al-Naf 1:517 and al-Budur on Fussilat also
+give two for the former; al-Budur on al-Qasas gives two for the latter and
+calls it the majority view. `LIN_LENGTH_DISAGREEMENT` preserves this conflict;
+the selected table follows al-Wafi pending resolution.
+`print-slips.ts` separately lists six Qunbul small-yāʾ print observations on
 *hādin*, *wālin*, *wāqin*, and *bāqin*. The source gives yāʾ at a stop and
 tanwīn in connection; whether the printed small yāʾ encodes only a stop form
 is a mode-aware reader question, so these are not classified as print slips.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { REPEATED_INTERROGATIONS } from "../src/riwayat/ibn-kathir/repeated-interrogation.js";
 import { ALLAI, ALLAI_YAISNA } from "../src/riwayat/ibn-kathir/allai.js";
-import { SELECTED_FARSH } from "../src/riwayat/ibn-kathir/selected-farsh.js";
+import { SELECTED_FARSH, LIN_LENGTH_DISAGREEMENT } from "../src/riwayat/ibn-kathir/selected-farsh.js";
 import { BAZZI_DOUBLED_TA, BAZZI_DISPUTED_TA, BEFORE_DOUBLED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
 import { CROSS_HAMZAS, CROSS_HAMZA_SPECIALS, BAZZI_LENGTH_PAIRS } from "../src/riwayat/ibn-kathir/cross-hamzas.js";
 import { SELECTED_USUL } from "../src/riwayat/ibn-kathir/selected-usul.js";
@@ -74,8 +74,23 @@ describe("selected Ibn Kathir readings", () => {
     expect(ALLAI.bazzi.stopped[0]).toMatchObject({ hamza: "sakin-ya", performance: "sukun", precedingCounts: [6] });
     expect(ALLAI.bazzi.stopped[1]).toMatchObject({ hamza: "tashil", performance: "rawm", precedingCounts: [4, 2] });
     expect(ALLAI.qunbul.connected).toEqual([{ hamza: "realized", precedingCounts: [4] }]);
+    expect(ALLAI.qunbul.stopped).toEqual([
+      { hamza: "realized", performance: "sukun", precedingCounts: [4, 6] },
+      { hamza: "realized", performance: "rawm", precedingCounts: [4] },
+    ]);
     expect(ALLAI_YAISNA.status).toBe("route-disagreement-unresolved");
     expect(ALLAI_YAISNA.disagreement).toHaveLength(2);
+  });
+  it("keeps the documented lin-length disagreement visible", () => {
+    expect(LIN_LENGTH_DISAGREEMENT.selected.counts).toEqual([6, 4]);
+    expect(LIN_LENGTH_DISAGREEMENT.additional.counts).toEqual([2]);
+    for (const id of LIN_LENGTH_DISAGREEMENT.entries) {
+      const reading = SELECTED_FARSH.find(x => x.id === id)!;
+      expect(reading.bazzi).toEqual(["lin-6", "lin-4"]);
+      expect(reading.qunbul).toEqual(reading.bazzi);
+    }
+    expect(entry("fawatih-ayn").bazzi).toEqual(["6", "4"]);
+    expect(entry("fawatih-mim-allah").qunbul).toEqual(["6", "2"]);
   });
   it("records the Quran naql and transmitter split in khutuwat", () => {
     const quran = SELECTED_FARSH.find(x => x.id === "quran")!;

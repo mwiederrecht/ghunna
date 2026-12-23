@@ -29,7 +29,7 @@ export const REVIEWED_PRINT_SITES = [
   { surah: 58, bazzi: { ayah: 2, word: 11 }, qunbul: { ayah: 2, word: 11 }, entry: "allai", lines: [965, 966], detail: "Bazzi has substituted ya or tashil; Qunbul retains the hamza." },
   { surah: 65, bazzi: { ayah: 4, word: 0 }, qunbul: { ayah: 4, word: 0 }, entry: "allai", lines: [965, 966], detail: "Bazzi has substituted ya or tashil; Qunbul retains the hamza." },
   { surah: 65, bazzi: { ayah: 4, word: 11 }, qunbul: { ayah: 4, word: 11 }, entry: "allai", lines: [965, 966], detail: "Bazzi has substituted ya or tashil; Qunbul retains the hamza." },
-  { surah: 41, bazzi: { ayah: 28, word: 5 }, qunbul: { ayah: 28, word: 5 }, entry: "alladhaynni-lin", lines: [593], detail: "Both have a doubled nun and three cited lin lengths; the editions differ in the printed madd sign." },
+  { surah: 41, bazzi: { ayah: 28, word: 5 }, qunbul: { ayah: 28, word: 5 }, entry: "alladhaynni-lin", lines: [177, 593], detail: "Both have a doubled nun; the editions differ in the printed madd sign. Al-Wafi and Ghayth disagree over the available lengths." },
 ] as const;
 
 /** Differences in stop-sign notation, not distinct readings or tajwid

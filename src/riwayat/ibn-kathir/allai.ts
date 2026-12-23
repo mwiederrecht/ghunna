@@ -15,9 +15,14 @@ export const ALLAI = {
   },
   qunbul: {
     connected: [{ hamza: "realized", precedingCounts: [4] }],
-    // Al-Wafi equates the stop with a stop on al-sama; the stop lengths and
-    // performance combinations are intentionally not inferred in this table.
-    stopped: [{ hamza: "realized", source: "al-Wafi on 965–966: as a stop on al-sama" }],
+    // The hamza here is kasra, so there is no ish mam. Al-Wafi on 965–966
+    // sends this stop to al-sama; al-Budur, Surat al-Baqara at "bima unzila",
+    // specifies 4/6 with pure sukun and 4 with rawm when connected is 4.
+    stopped: [
+      { hamza: "realized", performance: "sukun", precedingCounts: [4, 6] },
+      { hamza: "realized", performance: "rawm", precedingCounts: [4] },
+    ],
+    stoppedSource: "al-Wafi on 965–966 and 370–371; al-Budur, Surat al-Baqara at bima unzila (muttasil stopped)",
   },
 } as const;
 
