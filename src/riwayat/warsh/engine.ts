@@ -17,7 +17,7 @@ import { optionalLamRules } from "./lam-options.js";
 import { azraqRa } from "./ra.js";
 import { naturalMadd } from "./tabii.js";
 import { orthographicSilence } from "./orthographic-silence.js";
-import { aridMadd } from "./arid.js";
+import { aridMadd, confirmNaqlArid } from "./arid.js";
 import { mimRules } from "./mim.js";
 import { jalalahLam } from "./jalalah.js";
 import { iwadMadd } from "./iwad.js";
@@ -461,7 +461,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       vowel === "damma" ? ["sukun", "rawm", "ishmam"] : ["sukun", "rawm"];
     const trigger = chars.slice(last.start, last.end).join("");
     if (!choices.includes(stopVowel)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
-    const stopConfidence = stopVowelConfidence(word,opts.alignedSourceWords?.[word.index]);
+    const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
+      tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
+    const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord);
     const name = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", english: "stop-vowel options" };
     out.push({ rule: "waqf-vowel", name, range: [last.start, last.end],
       trigger: { letters: trigger, description: name.english },
@@ -1144,6 +1146,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   }
   out.push(...raaa(verse, opts, choices, out));
   out.push(...azraqRa(verse, opts, out));
+  confirmNaqlArid(verse, opts, out);
   out.push(...aridMadd(verse, opts, out));
   out.push(...stopLinMadd(verse, opts));
   out.push(...iwadMadd(verse, opts));

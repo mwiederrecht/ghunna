@@ -28,15 +28,19 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
     const inferred = seat.vowel === "fatha" && next?.letters[0]?.base === BEH && !hasExplicitArticle(word) &&
       TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`);
     if (!(seat.tanwin === "fath" || prev.tanwin === "fath" || inferred)) continue;
+    const source = opts.alignedSourceWords?.[word.index];
+    const confirmedTanwin = !!source && tanwinSkeleton(source) === tanwinSkeleton(word) &&
+      source.letters.slice(-2).some(letter => letter.tanwin === "fath");
     const meta = RULE_META["madd-iwad"];
     out.push({ rule: "madd-iwad", name: meta.name, range: [prev.start, seat.end],
       trigger: { letters: chars.slice(prev.start, seat.end).join(""), description: meta.name.english },
-      derivation: inferred ? "at a stop, this independently indexed tanwīn candidate is replaced by a two-count alif" : "at a stop the explicit fatḥ-tanwīn is replaced by a two-count alif",
+      derivation: inferred ? confirmedTanwin ? "the aligned word confirms fatḥ-tanwīn, replaced at a stop by a two-count alif" :
+        "at a stop, this independently indexed tanwīn candidate is replaced by a two-count alif" : "at a stop the explicit fatḥ-tanwīn is replaced by a two-count alif",
       // Shāṭibiyyah 385 discusses one particular stop on ayyan-mā; it is
       // not a general statement of ʿiwaḍ. Keep the shared stop source as
       // the primary citation and the poem's example as an additional one.
       citation: { text: "jazariyyah", lines: [103] }, otherCitations: [{ text: "shatibiyyah", lines: [385] }],
-      waqfDependent: true, confidence: inferred ? "flagged" : "certain", counts: 2, ...(both ? { appliesIn: "waqf" as const } : {}) });
+      waqfDependent: true, confidence: inferred && !confirmedTanwin ? "flagged" : "certain", counts: 2, ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
   return out;
 }

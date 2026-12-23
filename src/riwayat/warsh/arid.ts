@@ -1,9 +1,29 @@
 import type { Annotation } from "../../annotation.js";
-import { HEH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, type TokenizedVerse } from "../../tokenizer.js";
 import { originalStopVowel } from "./stop-vowel.js";
+
+/** Confirm a stop-induced madd already emitted for an aligned naql-badal
+ * form. The two texts must independently agree on the final consonant and
+ * its vowel; the source also spells the hamzah and following long alif. */
+export function confirmNaqlArid(verse: TokenizedVerse, opts: AnnotateOptions, existing: Annotation[]): void {
+  for (const word of verse.words) {
+    const [initial, madd, last] = word.letters;
+    const source = opts.alignedSourceWords?.[word.index]?.letters;
+    if (word.letters.length !== 3 || source?.length !== 3 || initial?.base !== ALEF || madd?.base !== DAGGER_ALIF ||
+        !last || !source[0] || !HAMZA_FAMILY.has(source[0].base) || source[0].vowel !== "fatha" ||
+        source[1]?.base !== ALEF || !isMaddLetter(source, 1) || source[2]?.base !== last.base ||
+        source[2].vowel !== last.vowel || source[2].tanwin !== last.tanwin ||
+        !existing.some(a => a.rule === "silent" && a.confidence === "certain" && a.range[0] === initial.start)) continue;
+    for (const a of existing) if (a.rule === "madd-arid-lissukun" && a.confidence === "flagged" &&
+      a.range[0] === madd.start && a.range[1] === last.end) {
+      a.confidence = "certain";
+      a.derivation = "the aligned original confirms the long alif and the final vocalized consonant, which becomes sākin at a stop";
+    }
+  }
+}
 
 /** Stop-induced sukūn after a written madd letter. */
 export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
