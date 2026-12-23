@@ -132,6 +132,8 @@ At connected *āl-āna*, al-Qāḍī (Yūnus) permits only a short second alif w
 
 For a stop on *āl-āna* after a six-count *āmantum*, *Ghayth* p. 292 says that four counts on the first alif leaves two stopped readings, without identifying those two in that passage. The implementation flags this selected first-alif reading and does not claim the three displayed stop lengths are all established for that combination.
 
+For connected short *āmantum*, long first alif and short second alif, al-Ṣafāqusī permits a reading that he reports his teacher forbids (*Ghayth* p. 294). That selected combination is flagged with the disagreement.
+
 Two remaining implementation conflicts require the badal/hamzah package. In both *āl-āna* sites the ordinary badal pass also annotates the first interrogative alif as badal, although it has its own ibdāl or tashīl reading. When stopping on the word, the special hamzah pass also retains its second-alif badal annotation alongside the ʿāriḍ annotation, so their displayed counts can disagree. The source combination checks do not treat the former annotation as an independent earlier badal.
 
 For stopping, c115 gives ʿāriḍ 2/4/6 and c113 includes *maʾāb*, a badal word, among its examples. For non-hamzah līn at a stop, c117 gives unextended/4/6; when the final letter is hamzah, it retains Warsh's 4/6 līn-mahmūz readings. Al-Qāḍī on *āmanū … ṭūbā … maʾāb* gives the stop length as at least the preceding badal: 2 permits 2/4/6, 4 permits 4/6, and 6 permits 6. On *ʿallama Ādama … ṣādiqīn* (2:30), he applies the same relationship; al-Ṣafāqusī instead permits all three stop lengths with each badal length. The latter conflict is flagged if the broader choice is selected.

@@ -8,6 +8,11 @@ import { tokenize } from "../src/tokenizer.js";
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8"))) : undefined;
 
+it.skipIf(!corpus)("rejects an untransmitted first-alif count", () => {
+  expect(() => annotateVerse(10, 91, { riwayah: { ...WARSH_AZRAQ, alanIbdalLength: 3 as never }, corpus: corpus! }))
+    .toThrow(/alanIbdalLength must be 2, 4 or 6/);
+});
+
 it.skipIf(!corpus)("filters the first alif against the second and a preceding badal", () => {
   // Ghayth, Yūnus pp. 293–296; al-Nashr I:357–358.
   for (const [maddBadal, expected] of [
@@ -33,4 +38,13 @@ it.skipIf(!corpus)("flags the unresolved stopped pair after a six-count precedin
   expect(flagged?.wajh?.selected).toBe("ibdal-4");
   expect(flagged?.confidence).toBe("flagged");
   expect(flagged?.derivation).toContain("Ghayth");
+});
+
+it.skipIf(!corpus)("flags the connected combination disputed in Ghayth", () => {
+  // Ghayth p. 294: al-Ṣafāqusī permits short āman-tum, long first alif,
+  // short second alif; his teacher rejects it.
+  const riwayah = { ...WARSH_AZRAQ, maddBadal: 2 as const, dhawatAlYa: "fath" as const, alanIbdalLength: 6 as const };
+  const first = annotateVerse(10, 51, { riwayah, corpus: corpus! }).annotations.find(a => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193));
+  expect(first?.confidence).toBe("flagged");
+  expect(first?.derivation).toContain("teacher forbids");
 });

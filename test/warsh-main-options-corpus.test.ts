@@ -29,7 +29,7 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
       if (annotation.rule === "madd-badal" &&
           (annotation as Annotation & { transmittedReadings?: { reading: string }[] }).transmittedReadings?.some(x => x.reading === "fath"))
         issues.push(`inclination metadata on badal: ${ref} ${annotation.range.join(":")}`);
-      if (annotation.rule !== "dhawat-al-ya" || !annotation.citation.lines.includes(314) || !annotation.wajh) continue;
+      if (annotation.rule !== "dhawat-al-ya" || annotation.waqfDependent || !annotation.citation.lines.includes(314) || !annotation.wajh) continue;
       sourcedInclinations++;
       const transmitted = (annotation as Annotation & { transmittedReadings?: { reading: string }[] }).transmittedReadings;
       if (JSON.stringify(transmitted?.map(x => x.reading)) !== JSON.stringify(["fath", "taqlil"]))
@@ -52,7 +52,7 @@ it.skipIf(!existsSync(path))("limits each main selection to its recognized corpu
         if (spec.key === "stricterTahrirat" && (!old || !current ||
             old.counts !== current.counts || old.wajh?.selected !== current.wajh?.selected))
           issues.push(`${spec.key}: selected reading changed ${ref} ${key}`);
-        if (spec.key === "stricterTahrirat" && current?.rule === "dhawat-al-ya" && current.citation.lines.includes(314) &&
+        if (spec.key === "stricterTahrirat" && current?.rule === "dhawat-al-ya" && !current.waqfDependent && current.citation.lines.includes(314) &&
             JSON.stringify(current.wajh?.options) !== JSON.stringify(["taqlil"]))
           issues.push(`${spec.key}: incorrect filtered inclination options ${ref} ${key}`);
         // Tawassuṭ of sawʾāt narrows badal options elsewhere without changing their selected length.

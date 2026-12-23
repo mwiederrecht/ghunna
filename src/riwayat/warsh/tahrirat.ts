@@ -104,6 +104,10 @@ export function applyQadiPassageChoices(
       first.tahrirat = source;
       second.tahrirat = source;
     }
+    if (!stopped && earlierBadal && choices.badal === 2 && first.wajh.selected === "ibdal-6" && second.counts === 2) {
+      first.confidence = "flagged";
+      first.derivation += "; Ghayth p. 294 permits this preceding-short, first-long, second-short combination, while al-Ṣafāqusī's teacher forbids it";
+    }
     if (stopped && earlierBadal && choices.badal === 6 && first.wajh.selected === "ibdal-4") {
       first.confidence = "flagged";
       first.derivation += "; Ghayth p. 292 states that only two stopped lengths remain with preceding six and first-alif four, without identifying them in this passage";

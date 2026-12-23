@@ -146,8 +146,8 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
   // shared Warsh transmitted-readings metadata.
   return out.map(annotation => annotation.rule !== "dhawat-al-ya" ? annotation : ({ ...annotation, transmittedReadings: [
     { reading: "fath", source: { work: "shatibiyyah", lines: annotation.citation.lines },
-      conditions: "subject to the cited combination and verse-count practices" },
+      conditions: "al-Qāḍī pairs fatḥ with badal 2 or 6; verse-count disagreements are noted where relevant" },
     { reading: "taqlil", source: { work: "shatibiyyah", lines: annotation.citation.lines },
-      conditions: "subject to the cited combination and verse-count practices" },
+      conditions: "al-Qāḍī pairs taqlīl with badal 4 or 6; verse-count disagreements are noted where relevant" },
   ] }));
 }

@@ -70,8 +70,8 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
         wajh: { selected: choice, options: exception ? ["fath", "taqlil"] : ["taqlil"] }, ...(exception ? {
           tahrirat: TAHRIRAT_SOURCE,
           transmittedReadings: [
-            { reading: "fath", source: { work: "shatibiyyah", lines: [314, 315] } },
-            { reading: "taqlil", source: { work: "shatibiyyah", lines: [314, 315] } },
+            { reading: "fath", source: { work: "shatibiyyah", lines: [314, 315] }, conditions: "the passages inspected do not state a separate badal-pairing table for arākahum" },
+            { reading: "taqlil", source: { work: "shatibiyyah", lines: [314, 315] }, conditions: "the passages inspected do not state a separate badal-pairing table for arākahum" },
           ],
         } : {}),
         ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) });
