@@ -1,15 +1,22 @@
 import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA_FAMILY, HAMZAT_WASL, HEH, KAF, LAM, MEEM, NOON, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { Letter, Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
+import { waslFormKey } from "../common/wasl-key.js";
 import { WASL_PLURAL_FORMS } from "./wasl-plural-lexicon.js";
+import { PLURAL_OBJECT_STEMS } from "./plural-object-forms.js";
 
 // Unambiguous pronominal examples and related forms named in al-Wāfī on
 // Shāṭibiyyah 374–375. Other hāʾ words require morphological review.
 const KNOWN_HA = new Set(["له", "به", "ربه", "قلبه", "زوجه", "قتلوه", "صلبوه", "نسوه", "شروه", "تخشاه", "تخشيه", "يحرفونه", "عقلوه", "فيه", "اخيه", "عليه", "اليه", "لوالديه", "اجتباه", "اجتبه", "هداه", "منه", "عنه", "عنده", "لديه", "بعده", "قبله", "دونه", "معه", "بينه", "امامه", "فوقه", "تحته", "خلفه", "غيره", "كله", "بعضه", "وجهه", "يديه", "لدنه", "فليصمه", "ليصمه", "يعلمه", "يرضه", "محله", "تخلفه", "نفسه", "القيه", "القه", "اهلكته", "اهله", "اماته", "اقبره", "اسمه", "حوله", "مثله", "ميثاقه", "ميثقه",
-  "رسوله", "قومه", "لقومه", "فضله", "عباده", "ايته", "اايته", "رحمته", "سبحنه", "سبحانه", "سبيله", "رسله", "بامره", "امره", "لنفسه", "باذنه", "لابيه", "اياه", "كذبوه", "جنوده", "جااه", "وعده"]);
+  "رسوله", "قومه", "لقومه", "فضله", "عباده", "ايته", "اايته", "رحمته", "سبحنه", "سبحانه", "سبيله", "رسله", "بامره", "امره", "لنفسه", "باذنه", "لابيه", "اياه", "كذبوه", "جنوده", "جااه", "وعده",
+  "خطيته", "خطياته", "اضربوه", "يتمنوه", "تجدوه", "اوتوه", "ملقوه", "ملاقوه", "احذروه", "اكتبوه", "تكتبوه", "تخفوه", "تبدوه", "عهده", "نزله", "نبذه", "اشتريه", "يتلونه", "شطره", "يعرفونه", "بنيه", "لبنيه", "عقبيه", "باخذيه", "بااخذيه", "نوحيه", "يوتيه", "لابويه", "نصليه", "نوتيه", "رااه", "راه",
+  "يعيده", "افتريه", "ماله", "يده", "موزينه", "وحده", "ملايه", "هويه", "مسه", "عبده", "ملاكته", "عمله", "نعمته", "امه", "باايته", "ذريته", "ياتيه", "اخاه", "حمده", "الونه", "يمينه", "ولديه", "رزقه", "اجره", "راسه", "ملكه", "كتبه", "حملته", "نصره", "نوته", "ماويه", "اوليااه", "مواضعه", "انزله", "عبادته", "يجعله"]);
 // These final hāʾs are part of the word, not feminine hāʾ or hāʾ al-sakt.
 const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "وجوه", "الوجوه", "بالوجوه", "هذه", "وجه", "بوجه"]);
 const lexicalLaghw = (key: string) => /^(?:و|ف)?(?:اللغو|باللغو|للغو)$/u.test(key);
+const knownHaWithPrefix = (key: string) => KNOWN_HA.has(key) ||
+  ["و", "ف", "ب", "ك", "ل", "وب", "وك", "ول", "فب", "فك", "فل"]
+    .some(prefix => key.startsWith(prefix) && KNOWN_HA.has(key.slice(prefix.length)));
 // A final wāw with an ordinary case vowel is consonantal, except in the
 // particles aw/law where a junction can introduce that vowel (Wāfī 373).
 const consonantalFinalWaw = (word: Word) => word.letters.length > 1 && !/^(?:و|ف)?(?:او|لو)$/u.test(tanwinSkeleton(word));
@@ -44,13 +51,21 @@ export function soundedFollowingOnset(next?: Word): boolean {
     !!first.vowel;
 }
 
-/** Textual evidence for the two readings whose vowel differs from Ḥafṣ. */
-export function stopVowelReadingEvidence(word: Word): { description: string; lines: number[] } | undefined {
-  const key = tanwinSkeleton(word), last = originalStopLetter(word);
+/** Textual and grammatical evidence for independently identified endings. */
+export function stopVowelReadingEvidence(word: Word, dropAddedYa = false): { description: string; lines: number[] } | undefined {
+  const key = tanwinSkeleton(word), last = originalStopLetter(word, dropAddedYa);
   if (key === "يعقوب" && last?.vowel === "damma")
     return { description: "al-Wāfī on 762–763 and al-Taysīr, Sūrat Hūd, transmit nominative Yaʿqūbu for Nāfiʿ", lines: [762, 763] };
   if (key === "تبشرون" && last?.vowel === "kasra")
     return { description: "al-Wāfī on 804 and al-Taysīr, Sūrat al-Ḥijr, transmit the light nūn with kasrah for Nāfiʿ", lines: [804] };
+  if (["العظيم", "العليم", "الحكيم", "الاكرم"].includes(key) && last?.vowel === "damma")
+    return { description: "this definite noun has the written nominative vowel; al-Wāfī on 372 includes grammatical case vowels", lines: [372] };
+  if (key === "عباد" && last?.vowel === "kasra")
+    return { description: "the genitive in fa-bashshir ʿibādi is the noun's original vowel; al-Wāfī discusses this word on 439", lines: [372, 439] };
+  if (key === "وعيد" && last?.vowel === "kasra")
+    return { description: "the original kasrah of waʿīdi remains available for rawm when the additional yāʾ is omitted; al-Wāfī on 437–438", lines: [372, 437, 438] };
+  if (key === "دين" && last?.vowel === "kasra")
+    return { description: "the written genitive of dīni is a grammatical case vowel, as described by al-Wāfī on 372", lines: [372] };
   return undefined;
 }
 
@@ -63,6 +78,7 @@ export function originalStopLetter(word: Word, dropAddedYa = false): Letter | un
 
 export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" | "kasra"; restricted: boolean } | null {
   const letter = originalStopLetter(word);
+  if (lexicalHa(word)) return null;
   const key = tanwinSkeleton(word);
   const at = letter ? word.letters.indexOf(letter) : -1;
   const before = at >= 0 ? word.letters[at - 1] : undefined;
@@ -75,9 +91,12 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   // -ū + separator-alif form. On attachment of hāʾ the separator is absent.
   // This identifies the object suffix without consulting ṣilah marks.
   const stem = key.endsWith("وه") ? `${key.slice(0, -1)}ا` : "";
+  const stemWord = { ...word, letters: word.letters.slice(0, at) };
+  const sourcedStem = at > 0 && PLURAL_OBJECT_STEMS.has(waslFormKey(stemWord));
   const pluralVerb = before?.base === WAW && !before.vowel && !before.tanwin && !before.shadda &&
-    beforeWaw?.vowel === "damma" && (WASL_PLURAL_FORMS.has(stem) ||
-      (/^[وف]/u.test(stem) && WASL_PLURAL_FORMS.has(stem.slice(1))));
+    (["damma", "fatha"].includes(beforeWaw?.vowel ?? "") && sourcedStem ||
+      beforeWaw?.vowel === "damma" && (WASL_PLURAL_FORMS.has(stem) ||
+        (/^[وف]/u.test(stem) && WASL_PLURAL_FORMS.has(stem.slice(1)))));
   // In -tumūhu / -kumūhu the plural addressee suffix is followed by the
   // singular object hāʾ; al-Ghayth discusses dakhaltumūhu at its hāʾ chapter.
   const compoundSuffix = /(?:تموه|كموه)$/u.test(key) && before?.base === WAW &&
@@ -87,7 +106,7 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   // hāʾ, as in anzalnāhu (al-Ghayth, Sūrat al-Qadr).
   const naSuffix = !!before && [ALEF, DAGGER_ALIF].includes(before.base) &&
     !before.vowel && !before.tanwin && beforeWaw?.base === NOON && beforeWaw.vowel === "fatha";
-  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || KNOWN_HA.has(key) || (/^[وف]/u.test(key) && KNOWN_HA.has(key.slice(1)));
+  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || knownHaWithPrefix(key);
   if (!letter || letter.base !== HEH || !known || (letter.vowel !== "damma" && letter.vowel !== "kasra")) return null;
   if (!before) return null;
   const restricted = before.vowel === "damma" || before.vowel === "kasra" ||
@@ -142,7 +161,7 @@ export function stopVowelConfidence(word: Word, source?: Word, next?: Word, drop
       /^(?:و|ف)?(?:الحي|النسي)$/u.test(tanwinSkeleton(word))) return "certain";
   // The two readings are explicitly distinguished in al-Taysīr, Sūrat
   // Hūd (Yaʿqūb nominative) and Sūrat al-Ḥijr (tubashshirūni with kasrah).
-  if (stopVowelReadingEvidence(word)) return "certain";
+  if (stopVowelReadingEvidence(word, dropAddedYa)) return "certain";
   // A written ḍamm/kasr tanwīn is itself a grammatical final vowel. Known
   // exceptional endings (including yawm-iʾidh) were excluded above.
   if (last?.tanwin === "damm" || last?.tanwin === "kasr") return "certain";

@@ -29,7 +29,7 @@ import { WASL_VOCALIZED_FORMS } from "./wasl-vocalized-lexicon.js";
 import { WASL_FINAL_VOWEL_FORMS } from "./wasl-final-vowel-lexicon.js";
 import { WASL_SKELETON_FORMS } from "./wasl-skeleton-lexicon.js";
 import { WASL_SHAPE_FORMS } from "./wasl-shape-lexicon.js";
-import { additionalWaslForm, weakPluralWasl } from "./wasl-forms.js";
+import { additionalWaslForm, passiveWaslDamma, weakPluralWasl } from "./wasl-forms.js";
 import { contextWaslClass } from "./wasl-context.js";
 import { waslFormKey, waslShapeKey } from "../common/wasl-key.js";
 import { lexicalNaql } from "./naql-lexical.js";
@@ -277,14 +277,14 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const certainWasl = sourceWasl || farshIttaba || !!extraWasl?.includes(765);
     const nominal = /^(?:ابن|ابنه|امر|اثن|اسم)/u.test(bases);
     const incidentalDamm = weakPluralWasl(word);
-    const vowel = !nominal && !incidentalDamm && word.letters[2]?.vowel === "damma" ? "ḍammah" : "kasrah";
+    const vowel = !nominal && !incidentalDamm && (passiveWaslDamma(word) || word.letters[2]?.vowel === "damma") ? "ḍammah" : "kasrah";
     if (out.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) continue;
     const meta = RULE_META["hamzat-wasl"];
     out.push({ rule: "hamzat-wasl", name: meta.name, range: [first.start, first.end],
       trigger: { letters: sounding(first.start, first.end), description: meta.name.english },
       derivation: fresh ? `starting at this connecting hamzah: pronounce it with ${vowel}${certainWasl ? "" : "; the lexical match remains under review"}` :
         `this sourced word form has a connecting hamzah, omitted when the preceding word is joined${certainWasl ? "" : "; the lexical match remains under review"}`,
-      citation: { text: "shatibiyyah", lines: [174, ...(incidentalDamm ? [495, 496] : []), ...(extraWasl ?? []), ...(farshIttaba ? [849] : [])] }, otherCitations: [{ text: "jazariyyah", lines: [100, 101] }],
+      citation: { text: "shatibiyyah", lines: [174, ...(incidentalDamm || passiveWaslDamma(word) ? [495, 496] : []), ...(extraWasl ?? []), ...(farshIttaba ? [849] : [])] }, otherCitations: [{ text: "jazariyyah", lines: [100, 101] }],
       waqfDependent: true, confidence: certainWasl ? "certain" : "flagged" });
   }
   out.push(...alignedPrefixedWasl(verse, opts, out));
@@ -472,7 +472,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
       tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord, dropAddedYa);
-    const readingEvidence = stopVowelReadingEvidence(word);
+    const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa);
     const name = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", english: "stop-vowel options" };
     out.push({ rule: "waqf-vowel", name, range: [last.start, last.end],
       trigger: { letters: trigger, description: name.english },

@@ -12,6 +12,13 @@ export function weakPluralWasl(word: Word): boolean {
     third.vowel === "damma" && plural?.base === WAW;
 }
 
+/** In a passive form such as uttubiʿū, the doubled second written
+ * consonant represents the second and third sounds; its ḍammah is original. */
+export function passiveWaslDamma(word: Word): boolean {
+  const second = word.letters[1];
+  return !!second && second.shadda && second.vowel === "damma";
+}
+
 /** Narrow verbal/noun patterns excluded by the collision-free general
  * lexicons. Contextual inference is flagged by the caller. */
 export function additionalWaslForm(word: Word, previous?: Word, next?: Word): number[] | null {

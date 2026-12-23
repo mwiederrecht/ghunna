@@ -26,6 +26,69 @@ function fresh(s: number, a: number, w: Word, riwayah = WARSH_AZRAQ) {
 }
 
 describe.skipIf(!corpus)("stop and fresh-start corrections", () => {
+  it("restores the final long vowel of ilā before a connecting alif", () => {
+    const w = wordAt(6,71,w => tanwinSkeleton(w) === "الي");
+    expect(stop(6,71,w).some(a => a.rule === "madd-tabii" && a.counts === 2 && a.range[0] >= w.start && a.range[1] <= w.end)).toBe(true);
+  });
+  it("restores the length and inclination of mūsā and narā before waṣl", () => {
+    for (const [s,a,key] of [[40,53,"موسي"],[2,54,"نري"]] as const) {
+      const w = wordAt(s,a,w => tanwinSkeleton(w) === key), result = stop(s,a,w);
+      expect(result.some(x => x.rule === "madd-tabii" && x.counts === 2 && x.range[0] >= w.start && x.range[1] <= w.end), `${s}:${a} length`).toBe(true);
+      expect(result.some(x => ["taqlil", "dhawat-al-ya"].includes(x.rule) && x.range[0] >= w.start && x.range[1] <= w.end), `${s}:${a} inclination`).toBe(true);
+    }
+  });
+  it("offers stop-induced length after the inclined alif of hudāya", () => {
+    const w = wordAt(2,37,w => tanwinSkeleton(w) === "هداي");
+    const a = stop(2,37,w).find(a => a.rule === "madd-arid-lissukun" && a.range[0] >= w.start && a.range[1] <= w.end);
+    expect(a?.wajh?.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
+  });
+  it("restores inclination before tanwīn in adhā and ghuzzā", () => {
+    for (const [s,a,key] of [[2,195,"اذي"],[3,156,"غزي"]] as const) {
+      const w = wordAt(s,a,w => tanwinSkeleton(w) === key);
+      expect(stop(s,a,w).some(x => ["taqlil", "dhawat-al-ya"].includes(x.rule) && x.range[0] >= w.start && x.range[1] <= w.end), `${s}:${a}`).toBe(true);
+    }
+  });
+  it("retains the transmitted madd at stops on an-nabiyyīn, raʾāhu and la-ātin", () => {
+    for (const [s,a,p,rule] of [
+      [2,60,(w:Word) => tanwinSkeleton(w).startsWith("النبي") && w.letters.at(-1)?.base === 0x0646,"madd-muttasil"],
+      [27,41,(w:Word) => tanwinSkeleton(w) === "رااه","madd-arid-lissukun"],
+      [6,135,(w:Word) => tanwinSkeleton(w) === "لات","madd-arid-lissukun"],
+    ] as const) {
+      const w = wordAt(s,a,p);
+      expect(stop(s,a,w).some(x => x.rule === rule && x.range[0] >= w.start && x.range[1] <= w.end), `${s}:${a}`).toBe(true);
+    }
+    const nabiyyin = wordAt(2,60,w => tanwinSkeleton(w).startsWith("النبي") && w.letters.at(-1)?.base === 0x0646);
+    const finalYa = nabiyyin.letters.at(-2)!;
+    expect(stop(2,60,nabiyyin).some(x => x.rule === "madd-arid-lissukun" && x.range[0] <= finalYa.start && x.range[1] >= finalYa.end)).toBe(true);
+    const rahu = wordAt(27,41,w => tanwinSkeleton(w) === "رااه");
+    const rawm = stop(27,41,rahu,{ ...WARSH_AZRAQ, stopVowel: "rawm" });
+    expect(rawm.some(x => x.rule === "madd-badal" && x.range[0] >= rahu.start && x.range[1] <= rahu.end)).toBe(true);
+    expect(rawm.some(x => x.rule === "madd-arid-lissukun" && x.range[0] >= rahu.start && x.range[1] <= rahu.end)).toBe(false);
+  });
+  it("uses kasrah for ittaqū and iqḍū, but ḍammah for passive uttubiʿū", () => {
+    for (const [s,a,key] of [[2,277,"اتقوا"],[3,102,"اتقوا"],[4,1,"اتقوا"],[10,71,"اقضوا"]] as const) {
+      const w = wordAt(s,a,w => tanwinSkeleton(w) === key);
+      expect(fresh(s,a,w).find(x => x.rule === "hamzat-wasl" && x.range[0] === w.start)?.derivation, `${s}:${a}`).toContain("kasrah");
+    }
+    const passive = wordAt(2,165,w => tanwinSkeleton(w) === "اتبعوا" && w.letters[1]?.vowel === "damma");
+    expect(fresh(2,165,passive).find(x => x.rule === "hamzat-wasl" && x.range[0] === passive.start)?.derivation).toContain("ḍammah");
+  });
+  it("keeps a two-count replacement on fresh iʾti and uʾtumina", () => {
+    for (const [s,a,index] of [[10,15,10],[2,282,15]] as const) {
+      const initial = annotateVerse(s,a,base), w = tokenize(initial.text,{profile:"kfgqpc"}).words[index]!;
+      const replacement = w.letters[1]!;
+      expect(fresh(s,a,w).some(x => x.rule === "madd-badal" && x.range[0] === replacement.start && x.counts === 2), `${s}:${a}`).toBe(true);
+    }
+  });
+  it("does not create madd on al-akhi and keeps the stop rāʾ in shakūr heavy", () => {
+    const akhi = wordAt(4,23,w => tanwinSkeleton(w) === "الاخ");
+    expect(stop(4,23,akhi).some(a => a.rule === "madd-arid-lissukun" && a.range[0] >= akhi.start && a.range[1] <= akhi.end)).toBe(false);
+    const alan = wordAt(2,70,w => tanwinSkeleton(w) === "الن");
+    expect(stop(2,70,alan).some(a => a.rule === "madd-arid-lissukun" && a.range[0] >= alan.start && a.range[1] <= alan.end)).toBe(true);
+    const shakur = wordAt(42,30,w => tanwinSkeleton(w) === "شكور");
+    const ra = shakur.letters.at(-1)!;
+    expect(stop(42,30,shakur).find(a => (a.rule === "ra-tarqiq" || a.rule === "ra-tafkhim") && a.range[0] === ra.start)?.rule).toBe("ra-tafkhim");
+  });
   it("distinguishes the incidental plural ḍammah from an original one", () => {
     const word = (text: string) => tokenize(text, { profile: "kfgqpc" }).words[0]!;
     for (const text of ["اِمْشُوا", "اِقْضُوا", "اِبْنُوا", "اِمْضُوا", "اِتَّقُوا", "اِيتُونِي"]) {

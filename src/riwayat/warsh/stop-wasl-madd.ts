@@ -1,13 +1,12 @@
 import type { Annotation } from "../../annotation.js";
-import { YEH } from "../../chars.js";
+import { ALEF_MAKSURA, DAGGER_ALIF, SMALL_WAW, SMALL_YEH, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
-/** In these independently identifiable indicative forms of aḥyā,
- * the final long yāʾ is suppressed at the following waṣl. Al-Nashr 1:415
- * and 1:446 describe the junction and the single written yāʾ. */
+/** Restore long vowels suppressed before a connecting alif. Al-Nashr 1:415
+ * and 1:446 describe the junction and the abbreviated spelling. */
 export function restoredWaslMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
   const chars = [...verse.text], out: Annotation[] = [];
   for (const word of verse.words) {
@@ -16,6 +15,23 @@ export function restoredWaslMadd(verse: TokenizedVerse, opts: AnnotateOptions, e
     const prior = verse.words[word.index - 2];
     const before = previous && tanwinSkeleton(previous), after = next && tanwinSkeleton(next);
     const stem = tanwinSkeleton(word);
+    const waslFollows = !!next && existing.some(a => a.rule === "hamzat-wasl" && a.range[0] === next.letters[0]?.start);
+    const source = opts.alignedSourceWords?.[word.index];
+    const sourceEnd = source?.letters.filter(l => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)).at(-1);
+    const sourceMaqsura = !!source && sourceEnd?.base === ALEF_MAKSURA && tanwinSkeleton(source) === stem;
+    const sourcedInclination = !!last && existing.some(a => ["taqlil", "fath-ra", "dhawat-al-ya"].includes(a.rule) &&
+      a.range[0] <= last.start && a.range[1] >= last.end);
+    const restoredAlif = last?.base === ALEF_MAKSURA && !last.vowel && !last.tanwin && !last.shadda && !last.sukun &&
+      (["الي", "علي", "حتي"].includes(stem) || sourceMaqsura || sourcedInclination);
+    if (last && restoredAlif && waslFollows && !existing.some(a => a.rule.startsWith("madd-") &&
+        a.range[0] <= last.start && last.start < a.range[1])) {
+      const meta = RULE_META["madd-tabii"];
+      out.push({ rule: "madd-tabii", name: meta.name, range: [last.start, last.end],
+        trigger: { letters: chars.slice(last.start, last.end).join(""), description: meta.name.english },
+        derivation: "at the stop the final long vowel suppressed before the following connecting alif returns with two counts",
+        citation: { text: "shatibiyyah", lines: [168, 335, 336] }, waqfDependent: true, confidence: "certain", counts: 2 });
+      continue;
+    }
     const yuhyi = stem === "يحي" && word.letters[0]?.vowel === "damma" && (before === "كذلك" && after === "الله" || before === "وانه" && after === "الموتي" ||
       before === "كيف" && after === "الارض" || before === "وهو" && after === "الموتي" ||
       before === "الله" && after === "الارض" || before === "من" && !!prior && tanwinSkeleton(prior) === "قال" && after === "العظم");
@@ -23,8 +39,7 @@ export function restoredWaslMadd(verse: TokenizedVerse, opts: AnnotateOptions, e
     const nuhyī = stem === "نحي" && word.letters[0]?.vowel === "damma" && before === "نحن" && after === "الموتي";
     const uhyī = (stem === "احي" && word.letters[0]?.vowel === "damma" ||
       stem === "واحي" && word.letters[1]?.vowel === "damma") && after === "الموتي";
-    if (!last || last.base !== YEH || last.vowel !== "kasra" || last.shadda || !(yuhyi || tuhyī || nuhyī || uhyī) || !next ||
-        !existing.some(a => a.rule === "hamzat-wasl" && a.range[0] === next.letters[0]?.start) ||
+    if (!last || last.base !== YEH || last.vowel !== "kasra" || last.shadda || !(yuhyi || tuhyī || nuhyī || uhyī) || !waslFollows ||
         existing.some(a => a.rule.startsWith("madd-") && a.range[0] <= last.start && last.start < a.range[1])) continue;
     const meta = RULE_META["madd-tabii"];
     out.push({ rule: "madd-tabii", name: meta.name, range: [last.start, last.end],

@@ -6,7 +6,7 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { tokenize } from "../src/tokenizer.js";
 import type { Annotation } from "../src/annotation.js";
 import { CORPUS_LINES } from "../src/corpus-data.js";
-import { ALEF, HAMZA_FAMILY, HAMZAT_WASL, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../src/chars.js";
+import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, HAMZA_FAMILY, HAMZAT_WASL, HEH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../src/chars.js";
 import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
 
@@ -28,6 +28,11 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   const unofferedHaWords: Record<string, { count: number; example: string }> = {};
   const shortenedYuhyi: Record<string, { count: number; examples: string[] }> = {};
   const shortenedHayyOthers: Record<string, { count: number; examples: string[] }> = {};
+  const missedRestoredAlif: string[] = [];
+  let checkedRestoredAlif = 0;
+  const missingAlignedIwad: string[] = [];
+  let checkedAlignedIwad = 0;
+  const flaggedIwad: Record<string, { count: number; examples: string[] }> = {};
   let freshMissing = 0, leakedNaql = 0;
   let stops = 0;
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
@@ -60,6 +65,30 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       stops++;
       const ref = `${surah}:${ayah}:${index}`;
       const stopWord = words[index]!;
+      const maq = stopWord.letters.at(-1), nextWord = words[index + 1], originalWord = source?.[index];
+      const iwad = stopped.annotations.find(a => a.rule === "madd-iwad" && a.range[0] >= stopWord.start && a.range[1] <= stopWord.end);
+      const originalFatḥ = !!originalWord && originalWord.letters.slice(-2).some(l => l.tanwin === "fath");
+      if (iwad?.confidence === "flagged") {
+        const kind = originalFatḥ ? "source-tanwin" : originalWord ? "source-other" : "unaligned";
+        const group = flaggedIwad[kind] ??= { count: 0, examples: [] };
+        group.count++;
+        if (group.examples.length < 12) group.examples.push(ref);
+      }
+      if (originalFatḥ && originalWord && tanwinSkeleton(originalWord) === tanwinSkeleton(stopWord) &&
+          nextWord?.letters[0]?.base === BEH && maq &&
+          ([ALEF, ALEF_MAKSURA].includes(maq.base) || HAMZA_FAMILY.has(maq.base)) &&
+          stopWord.letters.at(-2)?.base !== TEH_MARBUTA) {
+        checkedAlignedIwad++;
+        if (!iwad && missingAlignedIwad.length < 30) missingAlignedIwad.push(ref);
+      }
+      const originalEnd = originalWord?.letters.filter(l => ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)).at(-1);
+      if (maq?.base === ALEF_MAKSURA && !maq.vowel && !maq.tanwin && !maq.shadda && !maq.sukun &&
+          nextWord?.letters[0] && originalEnd?.base === ALEF_MAKSURA && tanwinSkeleton(originalWord!) === tanwinSkeleton(stopWord) &&
+          stopped.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === nextWord.letters[0]!.start)) {
+        checkedRestoredAlif++;
+        if (!stopped.annotations.some(a => a.rule.startsWith("madd-") && a.range[0] <= maq.start && a.range[1] >= maq.end) &&
+            missedRestoredAlif.length < 30) missedRestoredAlif.push(ref);
+      }
       if (tanwinSkeleton(stopWord) === "يحي" && stopWord.letters[0]?.vowel === "damma" &&
           stopWord.letters.at(-1)?.base === YEH && stopWord.letters.at(-1)?.vowel === "kasra") {
         const restored = stopped.annotations.some(a => a.rule === "madd-tabii" && a.range[0] === stopWord.letters.at(-1)!.start);
@@ -84,6 +113,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
           !stopped.annotations.some(a => a.rule === "waqf-vowel" && a.range[0] === last.start)) {
         const before = stopWord.letters[stopWord.letters.indexOf(last) - 1];
         const kind = last.base !== HEH ? (last.shadda ? "doubled" : "single") :
+          before && [ALEF, DAGGER_ALIF].includes(before.base) && !before.vowel ? "after-alif" :
           before?.base === WAW && !before.vowel ? "after-sakin-waw" : before?.base === YEH && !before.vowel ? "after-sakin-ya" :
           before?.vowel === "damma" || before?.vowel === "kasra" ? "after-damm-kasr" : "other";
         const key = `${String.fromCodePoint(last.base)}:${kind}`;
@@ -130,13 +160,22 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   }
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, examples: freshFailures });
   console.log("Moving final letters without a stop-vowel label:", unoffered);
-  console.log("Most frequent unclassified hāʾ words:", Object.entries(unofferedHaWords).sort((a,b) => b[1].count - a[1].count).slice(0,25));
+  console.log("Most frequent unclassified hāʾ words:", Object.entries(unofferedHaWords).sort((a,b) => b[1].count - a[1].count).slice(0,50));
   console.log("Shortened yuḥyī shapes:", shortenedYuhyi);
   console.log("Other shortened ḥayā forms:", shortenedHayyOthers);
+  console.log("Source-aligned restored alifs:", { checked: checkedRestoredAlif, missing: missedRestoredAlif });
+  console.log("Source-aligned ʿiwaḍ before bāʾ:", { checked: checkedAlignedIwad, missing: missingAlignedIwad });
+  console.log("Flagged ʿiwaḍ at internal stops:", flaggedIwad);
   console.log("Verse-end stop annotations:", endingCounts);
   console.log("Flagged verse-end vowel contexts:", flaggedEndings);
   expect(failures).toEqual([]);
   expect(stops).toBe(77427);
   expect(freshFailures).toEqual([]);
+  expect(missedRestoredAlif).toEqual([]);
+  expect(checkedRestoredAlif).toBeGreaterThan(0);
+  expect(missingAlignedIwad).toEqual([]);
+  expect(checkedAlignedIwad).toBeGreaterThan(0);
+  expect(flaggedEndings).toEqual({});
   expect(shortenedYuhyi["not-restored"]?.count ?? 0).toBe(0);
+  expect(Object.entries(shortenedHayyOthers).filter(([key]) => key.endsWith(":not-restored"))).toEqual([]);
 }, 600_000);

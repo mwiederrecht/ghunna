@@ -1,9 +1,10 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, HEH, REH, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, type TokenizedVerse } from "../../tokenizer.js";
 import { originalStopVowel } from "./stop-vowel.js";
+import { tanwinSkeleton } from "../common/tanwin-key.js";
 
 /** Confirm a stop-induced madd already emitted for an aligned naql-badal
  * form. The two texts must independently agree on the final consonant and
@@ -39,14 +40,37 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
     const lastIndex = word.letters.length - (suffix ? 2 : 1);
     const last = word.letters[lastIndex], madd = word.letters[lastIndex - 1];
     const index = lastIndex - 1;
+    const beforeMadd = word.letters[index - 1];
     const inclinedAlif = madd && existing.some((a) =>
       (a.rule === "taqlil" || a.rule === "fath-ra" || a.rule === "dhawat-al-ya") &&
       a.range[0] <= madd.start && a.range[1] >= madd.end);
-    const beforeMadd = word.letters[index - 1];
+    // In raʾāhu the inclination annotation covers the hamzah just before
+    // the alif, rather than the alif itself. Its written kasrah expresses
+    // the inclined sound, not a different vowel before the alif.
+    const inclinedAfterHamza = madd?.base === ALEF && !!beforeMadd && HAMZA_FAMILY.has(beforeMadd.base) &&
+      word.letters[index - 2]?.base === REH && existing.some(a => a.rule === "taqlil" &&
+        a.range[0] <= beforeMadd.start && a.range[1] >= beforeMadd.end);
+    // In la-ātin the written hamzah carries an implicit alif. Confirm it
+    // against the independent spelling, or the named Qurʾānic context.
+    const source = opts.alignedSourceWords?.[word.index]?.letters;
+    const sourceAlif = !!last && !!madd && !!source && source.length === word.letters.length + 1 &&
+      HAMZA_FAMILY.has(madd.base) && !!source[index] && HAMZA_FAMILY.has(source[index]!.base) &&
+      source[index]?.vowel === "fatha" && source[index + 1]?.base === ALEF && source[index + 2]?.base === last.base &&
+      source.slice(0, index).every((letter, i) => letter.base === word.letters[i]?.base);
+    const previous = verse.words[word.index - 1];
+    const namedLat = !!madd && HAMZA_FAMILY.has(madd.base) && tanwinSkeleton(word) === "لات" &&
+      !!previous && tanwinSkeleton(previous) === "توعدون";
+    const implicitAlif = sourceAlif || namedLat;
+    // Nāfiʿ's plural nabīʾīn/nabīʾūn has a long vowel after its hamzah;
+    // in this spelling that vowel can be a small yāʾ or wāw. Wāfī on
+    // 458–459 identifies the hamzah in this word independently of signs.
+    const nabiPlural = /^(?:و|ف|ب|ل)?(?:ال)?نبيان$/u.test(tanwinSkeleton(word));
+    const nabiHamzaMadd = nabiPlural && !!beforeMadd && HAMZA_FAMILY.has(beforeMadd.base) &&
+      (madd?.base === SMALL_YEH && beforeMadd.vowel === "kasra" || madd?.base === SMALL_WAW && beforeMadd.vowel === "damma");
     const lexicalSmall = madd && (madd.base === SMALL_WAW && beforeMadd?.base === WAW && beforeMadd.vowel === "damma" ||
-      madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra");
+      madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra" || nabiHamzaMadd);
     const validMadd = !!madd && (![SMALL_WAW, SMALL_YEH].includes(madd.base) || !!lexicalSmall) &&
-      (isMaddLetter(word.letters, index) || !!inclinedAlif);
+      (isMaddLetter(word.letters, index) || !!inclinedAlif || !!inclinedAfterHamza || implicitAlif);
     if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah, deletedYa)) {
       if (deletedYa && last && madd && validMadd && !existing.some(a => a.rule.startsWith("madd-") &&
         a.range[0] <= madd.start && madd.start < a.range[1])) {
@@ -59,15 +83,27 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
       }
       continue;
     }
-    if (!last || !madd || !validMadd ||
+    // A naql annotation covering this seat establishes that it is the
+    // omitted hamzah itself, not a madd alif (e.g. al-akhi, Wāfī on 226).
+    const originalLongAfterNaql = !!last && !!madd &&
+      (madd.base === DAGGER_ALIF && tanwinSkeleton(word) === "الن" ||
+       !!source && [ALEF, DAGGER_ALIF].includes(madd.base) && !!source[index] && HAMZA_FAMILY.has(source[index]!.base) &&
+       !!source[index + 1] && [ALEF, DAGGER_ALIF].includes(source[index + 1]!.base) && source[index + 2]?.base === last.base);
+    const sourceShortHamza = !!source && !!last && madd?.base === ALEF &&
+      !!source[index] && HAMZA_FAMILY.has(source[index]!.base) && source[index + 1]?.base === last.base &&
+      source[index]!.vowel === beforeMadd?.vowel;
+    const removedByNaql = !!madd && !originalLongAfterNaql && (sourceShortHamza || existing.some(a =>
+      a.rule === "naql" && a.confidence === "certain" && a.range[0] <= madd.start && a.range[1] >= madd.end));
+    if (!last || !madd || !validMadd || removedByNaql ||
         (!last.vowel && !last.tanwin) || (last.tanwin === "fath" && last.base !== TEH_MARBUTA) ||
         existing.some((a) => (a.rule === "madd-arid-lissukun" || a.rule === "madd-muttasil" ||
           a.rule.startsWith("madd-lazim-") || a.rule === "hamzatayn-kalima") && a.range[0] <= madd.start && madd.start < a.range[1])) continue;
     const meta = RULE_META["madd-arid-lissukun"];
     out.push({ rule: "madd-arid-lissukun", name: meta.name, range: [madd.start, last.end],
       trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: meta.name.english },
-      derivation: "the final vocalized consonant becomes sākin at a stop after a madd letter; two, four and six counts are transmitted",
-      citation: { text: "shatibiyyah", lines: [176] }, waqfDependent: true, confidence: "certain", counts: count,
+      derivation: implicitAlif ? "the original long alif after hamzah is implicit in this spelling, and the final consonant becomes sākin at the stop" :
+        "the final vocalized consonant becomes sākin at a stop after a madd letter; two, four and six counts are transmitted",
+      citation: { text: "shatibiyyah", lines: implicitAlif ? [171, 172, 176] : nabiHamzaMadd ? [171, 172, 176, 458, 459] : [176] }, waqfDependent: true, confidence: "certain", counts: count,
       wajh: { selected: `${count} ḥarakāt`, options: ["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"] },
       ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
