@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, HAMZA_FAMILY, WAW } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, LAM, WAW } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
@@ -34,7 +34,16 @@ export function restoredQatOnset(word: Word, original: Word | undefined, before:
 export function restoredInitialQatOnset(word: Word, original?: Word): RestoredQatOnset | undefined {
   const initial=word.letters[0], second=word.letters[1], source=original?.letters[0], key=tanwinSkeleton(word);
   if (!initial || initial.base !== ALEF || initial.vowel || !second || !source || !HAMZA_FAMILY.has(source.base) ||
-      !source.vowel || !original || tanwinSkeleton(original) !== key) return undefined;
+      !source.vowel || !original) return undefined;
+  const sourceKey=tanwinSkeleton(original), sourceSecond=original.letters[1];
+  const compressed=source.vowel === "fatha" && sourceKey === `ا${key}`;
+  const ordinaryLong=compressed && sourceSecond?.base === ALEF &&
+    (second.base === DAGGER_ALIF || key === "ال" && second.base === LAM && second.vowel === "fatha");
+  const interrogative=compressed && second.base === DAGGER_ALIF && !!sourceSecond &&
+    HAMZA_FAMILY.has(sourceSecond.base) && sourceSecond.vowel === "fatha";
+  if (ordinaryLong || interrogative) return { range: [initial.start, initial.end], vowel: "fatha", confidence: "certain",
+    lines: interrogative ? [183, 184] : [171, 172] };
+  if (sourceKey !== key) return undefined;
   const ulaika=key === "اولاك" && source.vowel === "damma" && second.base === WAW && !second.vowel && !second.shadda;
   const passive=(key === "احل" || key === "اذن") && source.vowel === "damma" && second.vowel === "kasra";
   const idh=key === "اذ" && source.vowel === "kasra" && !second.vowel && !second.shadda;

@@ -45,7 +45,10 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   let qatVowelDifferenceCount = 0, recoveredQatEvidence = 0, visibleQatVariants = 0, unresolvedQatEvidence = 0;
   let firstWordQatChecked = 0, firstWordQatUnwritten = 0, firstWordQatRecovered = 0, firstWordQatUnresolved = 0;
   let unalignedInitialWords = 0, variantInitialWords = 0;
+  let compressedQatChecked = 0;
   let stops = 0;
+  const crossJunctionRules = new Set(["naql", "iqlab", "madd-munfasil", "hamzatayn-kalimatayn", "tashil-hamzah", "ibdal-hamzah",
+    "ikhfa-haqiqi", "izhar-halqi", "ikhfa-shafawi", "izhar-shafawi", "sila-ha-kinayah", "sila-mim-jam", "qalqalah-sughra"]);
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
     // Let Vitest service its worker RPC while the corpus pass is running.
     if (rowIndex % 16 === 0) await new Promise<void>(resolve => setImmediate(resolve));
@@ -53,8 +56,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
     const words = tokenize(connected.text, { profile: "kfgqpc" }).words;
     const source = alignedTanzilWords(corpus, tanzil, surah, ayah);
     const first = words[0], firstSource = source?.[0], firstLetter = first?.letters[0], sourceFirst = firstSource?.letters[0];
-    if (first && firstSource && firstLetter?.base === ALEF && sourceFirst?.base === HAMZAT_WASL &&
-        firstSource.letters[1]?.base === first.letters[1]?.base && tanwinSkeleton(firstSource) === tanwinSkeleton(first)) {
+    if (first && firstSource && firstLetter?.base === ALEF && sourceFirst?.base === HAMZAT_WASL) {
       firstWordWaslChecked++;
       const fresh = annotateVerse(surah, ayah, { ...opts, startFresh: true });
       if (!fresh.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === firstLetter.start)) {
@@ -70,7 +72,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       if (freshAlignmentExamples.length < 20) freshAlignmentExamples.push(`${surah}:${ayah}:0 variant`);
     }
     if (first && firstSource && firstLetter?.base === ALEF && sourceFirst && HAMZA_FAMILY.has(sourceFirst.base) &&
-        tanwinSkeleton(firstSource) === tanwinSkeleton(first)) {
+        (tanwinSkeleton(firstSource) === tanwinSkeleton(first) || !!restoredInitialQatOnset(first, firstSource))) {
       firstWordQatChecked++;
       if (!firstLetter.vowel) {
         firstWordQatUnwritten++;
@@ -187,9 +189,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       }
       const freshWord = words[index + 1]!;
       const original = source?.[index + 1], first = freshWord.letters[0];
-      if (first?.base === ALEF &&
-          original?.letters[0]?.base === HAMZAT_WASL && original.letters[1]?.base === freshWord.letters[1]?.base &&
-          tanwinSkeleton(original) === tanwinSkeleton(freshWord) &&
+      if (first?.base === ALEF && original?.letters[0]?.base === HAMZAT_WASL &&
           !stopped.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) {
         freshMissing++;
         if (freshFailures.length < 20) freshFailures.push(`${ref}: aligned waṣl word has no fresh-start annotation`);
@@ -203,6 +203,13 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       }
       const naql = first && connected.annotations.find(a => a.rule === "naql" && a.range[0] < freshWord.start && a.range[1] === first.end);
       const connectedNaql = first && original?.letters[0] && HAMZA_FAMILY.has(original.letters[0].base) && naql;
+      if (first?.base === ALEF && !first.vowel && original && !naql && tanwinSkeleton(freshWord) === "ال" && tanwinSkeleton(original) === "اال") {
+        compressedQatChecked++;
+        const evidence=restoredInitialQatOnset(freshWord,original);
+        if (!evidence || !stopped.annotations.some(a => a.rule === "madd-badal" && a.range[0] >= freshWord.start && a.range[1] <= freshWord.end)) {
+          if (freshFailures.length < 20) freshFailures.push(`${ref}: compressed āla onset or badal was not recovered`);
+        }
+      }
       if (connectedNaql && first && original?.letters[0]) {
         restoredQatChecked++;
         if (first.vowel !== original.letters[0].vowel) {
@@ -226,12 +233,12 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         .map(a => JSON.stringify(a)).sort();
       if (JSON.stringify(remote(stopped.annotations)) !== JSON.stringify(remote(connected.annotations)) && failures.length < 20) failures.push(`${ref}: remote annotation changed`);
       const crosses = stopped.annotations.filter(a => a.range[0] < stopWord.end && a.range[1] > freshWord.start &&
-        (a.rule === "naql" || a.rule === "iqlab" || a.rule.startsWith("idgham-") || a.rule === "madd-munfasil"));
+        (crossJunctionRules.has(a.rule) || a.rule.startsWith("idgham-")));
       if (crosses.length && failures.length < 20) failures.push(`${ref}: ${crosses.map(a => a.rule).join(", ")} crosses the stop`);
     }
   }
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, firstWordWaslChecked, restoredQatChecked, qatVowelDifferenceCount,
-    recoveredQatEvidence, visibleQatVariants, unresolvedQatEvidence, firstWordQatChecked, firstWordQatUnwritten, firstWordQatRecovered, firstWordQatUnresolved,
+    recoveredQatEvidence, visibleQatVariants, unresolvedQatEvidence, firstWordQatChecked, firstWordQatUnwritten, firstWordQatRecovered, firstWordQatUnresolved, compressedQatChecked,
     unalignedInitialWords, variantInitialWords, freshAlignmentExamples, firstWordQatUnwrittenExamples, qatVowelDifferences, qatMisclassified, examples: freshFailures });
   console.log("Moving final letters without a stop-vowel label:", unoffered);
   console.log("Unclassified glide forms:", unofferedGlides);
@@ -251,6 +258,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   expect(freshFailures).toEqual([]);
   expect(firstWordWaslChecked).toBeGreaterThan(0);
   expect(restoredQatChecked).toBeGreaterThan(0);
+  expect(compressedQatChecked).toBe(2);
   expect(qatMisclassified).toEqual([]);
   expect(unresolvedQatEvidence).toBe(0);
   expect(firstWordQatUnresolved).toBe(0);

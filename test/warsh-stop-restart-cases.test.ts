@@ -28,7 +28,7 @@ function fresh(s: number, a: number, w: Word, riwayah = WARSH_AZRAQ) {
 describe.skipIf(!corpus)("stop and fresh-start corrections", () => {
   it("starts on the article at each stop whose independent word alignment is unavailable", () => {
     for (const [s,a,index] of [[2,282,14],[3,145,19],[4,145,14],[4,161,17],[9,44,2],[9,61,3],
-      [9,73,2],[10,5,20],[21,87,7],[22,13,7],[24,12,4],[33,53,30],[33,58,2],[33,73,9],
+      [9,73,2],[9,108,0],[10,5,20],[21,87,7],[22,13,7],[24,12,4],[33,53,30],[33,58,2],[33,73,9],
       [48,5,1],[57,12,2],[85,10,3]] as const) {
       const verse=annotateVerse(s,a,base), word=tokenize(verse.text,{profile:"kfgqpc"}).words[index]!;
       expect(word, `${s}:${a}:${index}`).toBeDefined();
