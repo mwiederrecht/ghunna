@@ -10,13 +10,6 @@ export interface TransmittedReading {
   conditions?: string;
 }
 
-declare module "../../annotation.js" {
-  interface Annotation {
-    /** Sourced alternatives, before the current taḥrīrāt choices filter wajh. */
-    transmittedReadings?: TransmittedReading[];
-  }
-}
-
 const poem = (reading: string, lines: number[], conditions?: string): TransmittedReading => ({
   reading, source: { work: "shatibiyyah", lines }, ...(conditions ? { conditions } : {}),
 });
@@ -72,9 +65,9 @@ export function transmittedReadings(annotations: Annotation[], verse: TokenizedV
       readings = [poem("fath", [291, 292, 314], "at a stop: with badal 2 or 6"), poem("taqlil", [291, 292, 314], "at a stop: with badal 4 or 6")];
     } else if (a.wajh && a.wajh.options.length > 1 &&
       ["hamzatayn-kalima", "hamzatayn-kalimatayn", "tashil-hamzah", "ibdal-hamzah", "taamanna", "madd-tabii", "madd-lazim-kalimi-mukhaffaf", "madd-lazim-kalimi-muthaqqal"].includes(a.rule) &&
-      lines.some(n => [183, 184, 206, 207, 208, 209, 210, 211, 212, 773, 774, 965, 966].includes(n))) {
+      lines.some(n => [183, 184, 192, 193, 194, 206, 207, 208, 209, 210, 211, 212, 559, 560, 561, 562, 773, 774, 965, 966].includes(n))) {
       readings = a.wajh.options.map(option => poem(option, lines));
     }
-    if (readings) a.transmittedReadings = readings;
+    if (readings) (a as Annotation & { transmittedReadings?: TransmittedReading[] }).transmittedReadings = readings;
   }
 }

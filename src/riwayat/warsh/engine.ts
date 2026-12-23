@@ -1067,7 +1067,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       const silent = RULE_META.silent;
       out.push({ rule: "silent", name: silent.name, range: [prev.start, prev.end],
         trigger: { letters: chars.slice(prev.start, prev.end).join(""), description: silent.name.english },
-        derivation: "the written alif before this līn yāʾ is an orthographic seat, not a pronounced long vowel",
+        derivation: "the written alif before this līn yāʾ is an orthographic seat, not a pronounced long vowel; Ibn al-Jazarī, al-Nashr vol. 1 p. 448, identifies these alifs as additional",
         citation: { text: "shatibiyyah", lines: [179, 180] }, waqfDependent: false, confidence: "certain" });
     }
     const skeleton = word.letters.filter((l) => l.base !== DAGGER_ALIF && l.base !== SMALL_WAW && l.base !== SMALL_YEH)

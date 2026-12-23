@@ -4,6 +4,7 @@ import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
+import { NAQL_META } from "./naql.js";
 
 export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices): Annotation[] {
   const chars = [...verse.text], out: Annotation[] = [];
@@ -13,6 +14,20 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
     const l = word.letters;
     const skeleton = l.filter((x) => ![SMALL_WAW, SMALL_YEH].includes(x.base)).map((x) => String.fromCodePoint(x.base)).join("");
     const initial = l[0], secondLetter = l[1], thirdLetter = l[2];
+    // Nāfiʿ's al-ṣābūn is a lexical naql even though bāʾ was originally
+    // moving: Gháyth on al-Māʾidah states that its kasrah is replaced by
+    // the ḍammah of the omitted hamzah (Shāṭibiyyah 460).
+    if (/^(?:و|ف)?الص(?:ا)?بون$/u.test(tanwinSkeleton(word))) {
+      const i = l.findIndex((letter, j) => letter.base === BEH && letter.vowel === "damma" &&
+        l[j + 1]?.base === WAW && l[j + 2]?.base === NOON);
+      const ba = l[i], source = opts.alignedSourceWords?.[word.index]?.letters ?? [];
+      const confirmed = source.some((letter, j) => letter.base === BEH && letter.vowel === "kasra" &&
+        HAMZA_FAMILY.has(source[j + 1]?.base ?? -1) && source[j + 1]?.vowel === "damma" && source[j + 2]?.base === WAW);
+      if (ba) out.push({ rule: "naql", name: NAQL_META.name, range: [ba.start, ba.end],
+        trigger: { letters: chars.slice(ba.start, ba.end).join(""), description: NAQL_META.name.english },
+        derivation: "in al-ṣābūn, the original kasrah of bāʾ gives way to the ḍammah of the deleted hamzah (Ghayth al-Nafʿ on al-Māʾidah)",
+        citation: { text: "shatibiyyah", lines: [460] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged" });
+    }
     if (skeleton === "ليسءوا" && thirdLetter?.base === SEEN && thirdLetter.vowel === "damma" &&
         l[3]?.base === HAMZA && l[3].vowel === "damma" && l[4]?.base === WAW && l[5]?.base === ALEF) {
       const meta = { arabic: "المد المتصل", transliteration: "madd muttaṣil", english: "connected lengthening" };

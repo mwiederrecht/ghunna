@@ -4,6 +4,7 @@ import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { existsSync, readFileSync } from "node:fs";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { annotateVerse } from "../src/verse.js";
+import { tokenize } from "../src/tokenizer.js";
 
 const params = { ...WARSH_AZRAQ, maddBadal: 6 as const };
 const badal = (text: string) => annotate(text, { riwayah: params }).filter((a) => a.rule === "madd-badal");
@@ -36,6 +37,20 @@ describe("Warsh fixed-hamzah badal subset", () => {
       expect(annotate(text, { riwayah: params }).some((x) => x.rule === "madd-badal" && x.citation.lines.includes(214))).toBe(false);
     }
     expect(annotate("أُوتُواْ", { riwayah: params, startFresh: true }).some((x) => x.rule === "madd-badal" && x.citation.lines.includes(214))).toBe(false); // Initial qaṭʿ, not hamzat al-waṣl.
+  });
+  it("does not lengthen the short hamzah vowel in saʾurīkum", () => {
+    // al-Budūr, al-Aʿrāf on saʾurīkum; al-Nashr vol. 1 p. 456.
+    const text = "سَأُوْرِيكُمْ";
+    const word = tokenize(text, { profile: "kfgqpc" }).words[0]!;
+    const waw = word.letters.find(x => x.base === 0x0648)!;
+    const annotations = annotate(text, { riwayah: params });
+    expect(annotations.some(a => a.rule === "madd-badal" && a.range[0] <= waw.start && waw.start < a.range[1])).toBe(false);
+    expect(annotations.some(a => a.rule === "madd-tabii" && a.range[0] <= waw.start && waw.start < a.range[1])).toBe(false);
+    const dispute = annotations.find(a => a.rule === "silent" && a.range[0] <= waw.start && waw.start < a.range[1]);
+    expect(dispute?.confidence).toBe("flagged");
+    expect(dispute?.derivation).toContain("al-Dānī");
+    expect(dispute?.derivation).toContain("al-Nashr");
+    expect(badal("سَأُوتِيكُمْ").some(a => a.counts === 6)).toBe(true);
   });
   it("does not treat a madd before hamzah as badal", () => {
     expect(badal("شَآءَ")).toEqual([]); // hamzah follows the madd, not vice versa

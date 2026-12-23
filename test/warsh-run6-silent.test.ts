@@ -14,12 +14,54 @@ function silentFirstWaw(text: string) {
 }
 describe("the orthographic wāw of ulū and related words", () => {
   it("marks the first wāw as silent in the transmitted forms", () => {
-    for (const text of ["أُوْلُواْ", "أُوْلِے", "أُوْلَٰتُ", "أُوْلَٰٓئِكَ"]) expect(silentFirstWaw(text)).toBe(true);
+    for (const text of ["أُوْلُواْ", "أُوْلِے", "أُوْلَٰتُ", "أُوْلَٰٓئِكَ", "أُوْلَآءِ", "يَٰٓأُوْلِے"]) expect(silentFirstWaw(text)).toBe(true);
   });
   it("keeps the original long wāw of al-ūlā", () => {
     expect(silentFirstWaw("اَ۬لُّاول۪ىٰ")).toBe(false); // al-ūlā is a different lexical form
     expect(silentFirstWaw("أَوْلِيَآئِكُم")).toBe(false); // awliyāʾ begins with pronounced līn wāw
   });
+});
+
+it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json") || !existsSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json"))("corroborates ulāʾi and vocative yā ulī in Qālūn", () => {
+  const warsh = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+  const qaloon = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")));
+  for (const [s, a, offset] of [[2,178,41],[2,196,253],[3,119,15],[5,102,114],[20,82,15],[59,2,387],[65,10,72]] as const) {
+    const v = annotateVerse(s, a, { riwayah: WARSH_AZRAQ, corpus: warsh });
+    const word = tokenize(v.text, { profile: "kfgqpc" }).words.find(w => w.start <= offset && offset < w.end)!;
+    const firstWaw = word.letters.find(l => l.start === offset)!;
+    const confidence = s === 3 || s === 20 ? "certain" : "flagged";
+    expect(v.annotations.find(x => x.rule === "silent" && x.range[0] === offset)?.confidence, `${s}:${a}`).toBe(confidence);
+    const parallel = tokenize(qaloon.get(s, a)!, { profile: "kfgqpc" }).words[word.index]!;
+    const qw = parallel.letters.findIndex(l => l.base === WAW && l.sukun);
+    expect(qw, `${s}:${a}`).toBeGreaterThan(0);
+    expect(parallel.letters[qw + 1]?.base).toBe(LAM);
+    expect(parallel.letters[qw - 1]?.vowel).toBe(word.letters[word.letters.indexOf(firstWaw) - 1]?.vowel);
+  }
+});
+
+it("keeps disputed alif and yāʾ seats explicitly flagged", () => {
+  // Ibn al-Jazarī, al-Nashr vol. 1 p. 457, records opposite rasm analyses.
+  for (const text of ["بِأَيَيْدٖ", "بِأَييِّكُمُ", "أَفَإِيْنْ"]) {
+    const annotations = annotate(text, opts);
+    const dispute = annotations.find(a => a.rule === "silent" && a.derivation.includes("al-Nashr"));
+    expect(dispute?.confidence, text).toBe("flagged");
+    expect(dispute?.derivation).toContain("alif");
+    expect(dispute?.derivation).toContain("yāʾ");
+    expect(annotations.some(a => a.rule.startsWith("madd-") && a.range[0] < dispute!.range[1] && dispute!.range[0] < a.range[1]), text).toBe(false);
+  }
+  expect(annotate("بِأَيْدِيهِمْ", opts).some(a => a.rule === "silent" && a.confidence === "flagged")).toBe(false);
+});
+
+it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("retains the disputed nabaʾi, malāʾihi and saʾurīkum seats as flagged", () => {
+  const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+  for (const [s, ayah, offset] of [[6,35,182],[7,102,81],[10,75,75],[10,83,97],[11,97,24],
+    [23,47,24],[28,32,177],[43,45,69],[7,145,160],[21,37,35]] as const) {
+    const annotations = annotateVerse(s, ayah, { riwayah: WARSH_AZRAQ, corpus }).annotations;
+    const a = annotations.find(x => x.rule === "silent" && x.range[0] === offset);
+    expect(a?.confidence, `${s}:${ayah}@${offset}`).toBe("flagged");
+    expect(a?.derivation).toContain("al-Nashr");
+    expect(annotations.some(x => x.rule.startsWith("madd-") && x.range[0] < a!.range[1] && a!.range[0] < x.range[1]), `${s}:${ayah}`).toBe(false);
+  }
 });
 
 it("recognizes the extra alif in standalone aḏbaḥ while retaining a normal hamzah",()=>{

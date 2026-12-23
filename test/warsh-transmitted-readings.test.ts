@@ -5,8 +5,9 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { annotate } from "../src/engine.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
 import type { Annotation } from "../src/annotation.js";
+import type { TransmittedReading } from "../src/riwayat/warsh/transmitted-readings.js";
 
-const allReadings = (a: Annotation | undefined) => a?.transmittedReadings;
+const allReadings = (a: Annotation | undefined) => (a as (Annotation & { transmittedReadings?: TransmittedReading[] }) | undefined)?.transmittedReadings;
 
 describe("transmitted readings alongside choices valid under current settings", () => {
   it("names all three ordinary badal lengths even when taḥrīrāt filters wajh", () => {
@@ -59,6 +60,20 @@ describe("transmitted readings alongside choices valid under current settings", 
     const tarā = annotateVerse(26, 61, { riwayah: WARSH_AZRAQ, corpus, stopAt: 1 }).annotations.find(x => x.rule === "dhawat-al-ya" && x.derivation.includes("tarāʾā"))!;
     expect(allReadings(tarā)?.map(x => x.reading)).toEqual(["fath", "taqlil"]);
     expect(allReadings(tarā)?.[0]?.conditions).toContain("2 or 6");
+  });
+
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("names both hā-antum treatments from the farsh source", () => {
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    const a = annotateVerse(3, 65, { riwayah: WARSH_AZRAQ, corpus }).annotations.find(x => x.rule === "hamzatayn-kalima" && x.citation.lines.includes(559))!;
+    expect(allReadings(a)?.map(x => x.reading)).toEqual(["ibdal", "tashil"]);
+    expect(a.transmittedReadings?.every(x => x.source.lines?.includes(559))).toBe(true);
+  });
+
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("names both readings of interrogative āl-dhakarayn", () => {
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    const a = annotateVerse(6, 144, { riwayah: WARSH_AZRAQ, corpus }).annotations.find(x => x.rule === "hamzatayn-kalima" && x.citation.lines.includes(192))!;
+    expect(allReadings(a)?.map(x => x.reading)).toEqual(["ibdal", "tashil"]);
+    expect(allReadings(a)?.every(x => x.source.lines?.includes(192))).toBe(true);
   });
 
 });
