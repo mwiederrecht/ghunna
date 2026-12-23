@@ -6,6 +6,14 @@ import { nextConsonant } from "../common/reading-rules.js";
  * dedicated lexical treatment and are conservatively left to that table. */
 export const qalunInWordHamzaPolicy: InWordHamzaPolicy = (first, second, reading) => {
   if (!reading.verseRef || first.vowel !== "fatha") return undefined;
+  const firstIndex = reading.items.findIndex((item) => item.kind === "hamzah" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter);
+  for (let i = firstIndex - 1; i >= 0; i--) {
+    const item = reading.items[i]!;
+    if (item.kind === "word-boundary" || item.kind === "verse-boundary") break;
+    if (item.kind === "hamzah" && item.origin.word === first.origin.word) return undefined;
+    if (item.kind === "vowel" && item.length === "long" && item.cause !== "hamza-fasl") break;
+    if (item.kind === "consonant" || item.kind === "tanwin" || item.kind === "unresolved" || item.kind === "wasl") break;
+  }
   const vowel = second.vowel ?? second.sourceVowel;
   if (vowel !== "fatha" && vowel !== "kasra" && vowel !== "damma") return undefined;
   const index = reading.items.findIndex((item) => item.kind === "hamzah" && item.origin.word === second.origin.word && item.origin.letter === second.origin.letter);

@@ -37,7 +37,8 @@ describe("lexical pronominal hāʾ in common function words", () => {
       for (const stop of [false, true]) expect(signature(marked, stop)).toEqual(signature(plain, stop));
   });
   it("identifies common possessed noun stems without consulting the printed link", () => {
-    for (const text of ["رَبِّهِ كِتَابٌ", "مِثْلِهِ كِتَابٌ", "قَوْمِهِ كِتَابٌ", "بَعْدِهِ كِتَابٌ", "حَوْلَهُ كِتَابٌ", "وَرَحْمَتُهُ كِتَابٌ"]) {
+    for (const text of ["رَبِّهِ كِتَابٌ", "مِثْلِهِ كِتَابٌ", "قَوْمِهِ كِتَابٌ", "بَعْدِهِ كِتَابٌ", "حَوْلَهُ كِتَابٌ", "وَرَحْمَتُهُ كِتَابٌ",
+      "فَضْلِهِ كِتَابٌ", "عِبَادِهِ كِتَابٌ", "زَوْجِهِ كِتَابٌ", "نَزَّلَهُ كِتَابٌ", "نَبَذَهُ كِتَابٌ"]) {
       expect(read(text).items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x0647, haKinayah: "sila" }));
       expect(read(text, true).items.some((item) => item.kind === "vowel" && item.cause === "sila-ha")).toBe(false);
     }

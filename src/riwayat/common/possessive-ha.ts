@@ -1,4 +1,4 @@
-import { AIN, BEH, DAL, FEH, HAH, HAMZA_FAMILY, HEH, LAM, MEEM, QAF, REH, TEH, THEH, WAW, YEH } from "../../chars.js";
+import { AIN, BEH, DAD, DAL, FEH, HAH, HAMZA_FAMILY, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, TAH, TEH, THEH, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 import type { Reading, Sound, SoundOrigin } from "./phonology.js";
 
 interface Stem { readonly bases: readonly number[]; readonly doubled?: readonly number[] }
@@ -14,6 +14,17 @@ const STEMS: readonly Stem[] = [
   { bases: [REH, HAH, MEEM, TEH] }, // raḥmat
   { bases: [-1, YEH, TEH] }, // āyāt
   { bases: [AIN, HEH, DAL] }, // ʿahd
+  { bases: [FEH, DAD, LAM] }, // faḍl
+  { bases: [AIN, BEH, DAL] }, // ʿibād
+  { bases: [WAW, REH, -1] }, // warāʾ
+  { bases: [ZAIN, WAW, JEEM] }, // zawj
+  { bases: [-1, MEEM, REH] }, // amr
+  { bases: [REH, SEEN, LAM] }, // rusul / rasūl
+  { bases: [MEEM, LAM, -1, KAF, TEH] }, // malāʾikat
+  { bases: [KHAH, TAH, -1, TEH] }, // khaṭīʾāt
+  { bases: [NOON, ZAIN, LAM], doubled: [1] }, // nazzala
+  { bases: [NOON, BEH, THAL] }, // nabadha
+  { bases: [YEH, HAH, REH, FEH, NOON], doubled: [2] }, // yuḥarrifūna
 ];
 
 export function isPossessiveHa(origin: SoundOrigin, reading: Reading): boolean {

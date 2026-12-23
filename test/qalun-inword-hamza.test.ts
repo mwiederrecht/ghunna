@@ -24,12 +24,14 @@ describe("Qālūn's one-word hamzah policy", () => {
     expect(result("أَئِمَّةً", { surah: 9, ayah: 12 })[0]?.counts).toBeUndefined();
   });
   it("leaves triple-hamzah verses and unrelated words to their own rules", () => {
-    expect(result("أَأَنذَرْتَ", { surah: 20, ayah: 71 })).toEqual([]);
+    expect(result("أَأَأَنذَرْتَ", { surah: 20, ayah: 71 })).toEqual([]);
+    expect(result("أَأَنذَرْتَ", { surah: 20, ayah: 71 })).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima" }));
     expect(result("أَمَرَ")).toEqual([]);
   });
   it("recovers a written separating alif and softened hamzah without a printed hint", () => {
-    for (const [target, source] of [["ءَٰا۬نذَرْتَ", "ءَأَنذَرْتَ"], ["ءَٰا۬سْلَمْتُمْ", "ءَأَسْلَمْتُمْ"], ["ءَٰا۬قْرَرْتُمْ", "ءَأَقْرَرْتُمْ"]] as const) {
-      for (const text of [target, target.replace("۬", "")]) {
+    for (const [target, source] of [["ءَٰا۬نذَرْتَ", "ءَأَنذَرْتَ"], ["ءَٰا۬سْلَمْتُمْ", "ءَأَسْلَمْتُمْ"], ["ءَٰا۬قْرَرْتُمْ", "ءَأَقْرَرْتُمْ"],
+      ["أَٰوْ۟نَبِّئُكُم", "أَؤُنَبِّئُكُمْ"]] as const) {
+      for (const text of [target, target.replace(/[۬۟]/gu, "")]) {
         const tokens = tokenize(text, { profile: "kfgqpc" });
         const resolved = qalunReading(text, readingInput(tokens, boundariesFor(tokens, { startFresh: true }, "continue")), { alignedSourceWords: tokenize(source).words });
         const reading = withInWordHamzas({ ...resolved, verseRef: { surah: 2, ayah: 5 } }, QALUN, qalunInWordHamzaPolicy);

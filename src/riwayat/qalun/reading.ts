@@ -33,6 +33,8 @@ import { qalunPlainAlan } from "./plain-alan.js";
 import { qalunPossessiveYah } from "./possessive-ya.js";
 import { qalunWaslYah } from "./wasl-ya.js";
 import { QALUN_ZIYADA, qalunZiyada } from "./ziyada.js";
+import { QALUN_ZAKARIYYA, qalunZakariyya } from "./zakariyya.js";
+import { QALUN_ATANI, qalunAtani } from "./atani.js";
 
 /** Qālūn does not inherit Ḥafṣ's lexical imālah or ṣād-to-sīn readings. */
 const EXCEPTIONS: ReadingExceptions = {
@@ -50,7 +52,13 @@ function alignWord(target: readonly ReadingPosition[], source: Word | undefined,
     for (let i = 1; i + 1 < target.length; i++) {
       const separator = target[i]!, second = target[i + 1]!, firstSource = source.letters[i - 1], secondSource = source.letters[i];
       if (separator.base !== DAGGER_ALIF || !firstSource || !HAMZA_FAMILY.has(firstSource.base) || firstSource.vowel !== "fatha" ||
-          !secondSource || !HAMZA_FAMILY.has(secondSource.base) || !secondSource.vowel || second.base !== ALEF || second.vowel || second.tanwin || second.shadda) continue;
+          !secondSource || !HAMZA_FAMILY.has(secondSource.base) || !secondSource.vowel || second.vowel || second.tanwin || second.shadda) continue;
+      // The vowel-specific seat can be a bare alif, wāw or yāʾ in this
+      // edition. The independently aligned second hamzah identifies it;
+      // its printed zero is never used for the decision.
+      const matchingSeat = second.base === ALEF || second.base === WAW && secondSource.vowel === "damma" ||
+        second.base === YEH && secondSource.vowel === "kasra";
+      if (!matchingSeat) continue;
       const expandedTarget = [...target.slice(0, i), { ...separator, role: "hamza-fasl" as const },
         { ...second, base: secondSource.base, vowel: secondSource.vowel }, ...target.slice(i + 2)];
       const placeholder = { ...firstSource, base: DAGGER_ALIF, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null };
@@ -263,6 +271,9 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   const nabiSite = QALUN_NABI_JUNCTIONS.find((site) => site.surah === opts.verseRef?.surah && site.ayah === opts.verseRef?.ayah);
   const nabi = nabiSite ? qalunNabiJunction(grouped.get(nabiSite.word) ?? [], fresh.has(nabiSite.word), stoppedWords.has(nabiSite.word)) : undefined;
   const farshWords = qalunFarshWords(opts.verseRef, grouped, fresh, stoppedWords);
+  const ataniStop = opts.riwayah?.ataniStop ?? "ithbat";
+  const atani = opts.verseRef?.surah === 27 && opts.verseRef.ayah === 37 ?
+    qalunAtani(grouped.get(7) ?? [], fresh.has(7), stoppedWords.has(7), ataniStop) : undefined;
   const plainAlanWords = new Map<number, ReadingItem[]>();
   for (const [word, positions] of grouped) {
     const sounds = qalunPlainAlan(positions, opts.alignedSourceWords?.[word], fresh.has(word), stoppedWords.has(word));
@@ -273,6 +284,11 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
     if (site.surah !== opts.verseRef?.surah || site.ayah !== opts.verseRef.ayah) continue;
     const result = qalunZiyada(site, grouped.get(site.word) ?? [], fresh.has(site.word), stoppedWords.has(site.word));
     if (result) ziyadaWords.set(site.word, result);
+  }
+  const zakariyyaWords = new Map<number, ReadingItem[]>();
+  for (const [word, positions] of grouped) {
+    const sounds = qalunZakariyya(positions, fresh.has(word), stoppedWords.has(word));
+    if (sounds) zakariyyaWords.set(word, sounds);
   }
   const nabiWords = new Map<number, ReadingItem[]>();
   for (const [word, positions] of grouped) {
@@ -309,6 +325,15 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   }
   const seen = new Set<string>(), items: ReadingItem[] = [];
   for (const item of base.items) {
+    if (atani && "origin" in item && item.origin.word === 7) {
+      if (!seen.has("atani")) { seen.add("atani"); items.push(...atani.items); }
+      continue;
+    }
+    if ("origin" in item && zakariyyaWords.has(item.origin.word)) {
+      const key = `zakariyya${item.origin.word}`;
+      if (!seen.has(key)) { seen.add(key); items.push(...zakariyyaWords.get(item.origin.word)!); }
+      continue;
+    }
     if ("origin" in item && ziyadaWords.has(item.origin.word)) {
       const key = `ziyada${item.origin.word}`;
       if (!seen.has(key)) { seen.add(key); items.push(...ziyadaWords.get(item.origin.word)!.items); }
@@ -394,7 +419,7 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
       items.push({ kind: "unresolved", origin: item.origin, reason: unresolved.get(item.origin.word)! });
     }
   }
-  const lexicalChoices = [...inniChoices, ...[...ziyadaWords.values()].map((result) => result.choice), ...(ula ? [ula.choice] : []), ...(mahyaya ? [mahyaya.choice] : []),
+  const lexicalChoices = [...inniChoices, ...[...ziyadaWords.values()].map((result) => result.choice), ...(atani ? [atani.choice] : []), ...(ula ? [ula.choice] : []), ...(mahyaya ? [mahyaya.choice] : []),
     ...[...allaiWords.values()].flatMap((result) => result ? [result.choice] : []), ...[...haAntumWords.values()].map((result) => result.choice),
     ...[...araaytaWords.values()].map((result) => result.choice), ...(riyan ? [riyan.choice] : []), ...(alan ? [alan.choice] : []), ...(nabi?.choice ? [nabi.choice] : [])];
   for (const { site } of farshWords.values()) if (site.parameter === "tripleHamza") {
@@ -404,8 +429,22 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
       selected: "tashil-no-fasl", options: ["tashil-no-fasl"], description: "the second hamzah is softened without a separating alif; the third is replaced by alif",
       poemLines: site.poemLines });
   }
+  for (const { site } of farshWords.values()) if (site.yaIdafah && !stoppedWords.has(site.word)) {
+    const next = grouped.get(site.word + 1), y = grouped.get(site.word)?.[site.yaIdafah.letter];
+    if (y && site.yaIdafah.nextBases.every((base, i) => next?.[i]?.base === base)) lexicalChoices.push({
+      origin: { word: site.word, letter: y.letter, range: y.range }, rule: "ya-idafah",
+      name: { arabic: "ياء الإضافة", transliteration: "yāʾ al-iḍāfah", english: "possessive yāʾ" },
+      selected: "fath", options: ["fath"], description: "Nāfiʿ opens this possessive yāʾ before the following moving qaṭʿ hamzah",
+      poemLines: site.yaIdafah.lines });
+  }
   const maddOverrides = [...[...haAntumWords.values()].map((result) => result.madd), ...(alan?.madd ? [alan.madd] : [])];
   const farshReadings: NonNullable<Reading["farshReadings"]>[number][] = [...lexicalFarsh];
+  if (atani) {
+    const positions = grouped.get(7)!;
+    farshReadings.push({ origin: { word: 7, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
+      parameter: QALUN_ATANI.parameter, selected: QALUN_ATANI.readings.find((entry) => entry.option === ataniStop)!,
+      readings: QALUN_ATANI.readings, poemLines: QALUN_ATANI.poemLines });
+  }
   for (const { site } of farshWords.values()) {
     const positions = grouped.get(site.word)!;
     farshReadings.push({ origin: { word: site.word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
@@ -415,6 +454,12 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
     const positions = grouped.get(word)!;
     farshReadings.push({ origin: { word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
       parameter: QALUN_NABI.parameter, selected: QALUN_NABI.readings[0], readings: QALUN_NABI.readings, poemLines: QALUN_NABI.poemLines });
+  }
+  for (const word of zakariyyaWords.keys()) {
+    const positions = grouped.get(word)!;
+    farshReadings.push({ origin: { word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
+      parameter: QALUN_ZAKARIYYA.parameter, selected: QALUN_ZAKARIYYA.readings[0], readings: QALUN_ZAKARIYYA.readings,
+      poemLines: QALUN_ZAKARIYYA.poemLines });
   }
   return { ...base, items, ...(sui?.pair ? { crossHamzas: [sui.pair] } : {}), ...(lexicalChoices.length ? { lexicalChoices } : {}),
     ...(maddOverrides.length ? { maddOverrides } : {}),

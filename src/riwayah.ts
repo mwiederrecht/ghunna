@@ -44,6 +44,8 @@ export interface RiwayahParams {
   yakhissimun?: "ikhtilas" | "sukun";
   /** Qālūn's two hāʾ readings in yaʾtihi muʾminan. */
   yatihiHa?: "qasr" | "sila";
+  /** Qālūn's two stop readings of ātāniya in al-Naml. */
+  ataniStop?: "ithbat" | "hadhf";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */

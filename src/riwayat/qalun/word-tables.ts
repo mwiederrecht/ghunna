@@ -8,8 +8,13 @@ import { QALUN_SABIIN, qalunSabiin } from "./sabiin.js";
 import { QALUN_TRIPLE_HAMZA, qalunTripleHamza } from "./triple-hamza.js";
 import { QALUN_SALASIL, qalunSalasil } from "./salasil.js";
 import { QALUN_DIFAA } from "./difaa.js";
+import { QALUN_CITED_FARSH } from "./cited-farsh.js";
+import { QALUN_TAIR } from "./tair.js";
+import { QALUN_VERB_FARSH } from "./verb-farsh.js";
 
-type Site = Extract<FarshEntry, { readonly surah: number }>;
+type Site = Extract<FarshEntry, { readonly surah: number }> & {
+  readonly yaIdafah?: { readonly letter: number; readonly nextBases: readonly number[]; readonly lines: readonly number[] };
+};
 export interface ResolvedFarshWord { readonly site: Site; readonly items: readonly ReadingItem[] }
 
 /** Resolve every table entry for a verse, including multiple entries in the
@@ -34,5 +39,8 @@ export function qalunFarshWords(ref: { readonly surah: number; readonly ayah: nu
   add(QALUN_TRIPLE_HAMZA, qalunTripleHamza);
   add(QALUN_SALASIL, qalunSalasil);
   add(QALUN_DIFAA, qalunBaqarahFarsh);
+  add(QALUN_CITED_FARSH, qalunBaqarahFarsh);
+  add(QALUN_TAIR, qalunBaqarahFarsh);
+  add(QALUN_VERB_FARSH, qalunBaqarahFarsh);
   return result;
 }

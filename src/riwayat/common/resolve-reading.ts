@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAMARI_LETTERS, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
@@ -6,6 +6,7 @@ import type { ReadingInputItem, ReadingPosition } from "./reading-input.js";
 import { isOpeningLetters, openingReading } from "./opening-reading.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "./reading-exceptions.js";
 import { isLinkingSakinParticle } from "./linking-sakin.js";
+import { isArticleLam, isSunArticleLam } from "./article-reading.js";
 
 interface SourceWord { positions: ReadingPosition[]; start: boolean; stop: boolean }
 
@@ -144,18 +145,18 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         items.push({ kind: "omitted", origin, reason: "madd-seat", base: p.base }); return;
       }
       if (p.base === ALEF && bare(p)) { items.push({ kind: "omitted", origin, reason: "bare-alif-seat" }); return; }
-      const article = p.base === LAM && !p.shadda && !!after &&
-        (before?.base === HAMZAT_WASL || (before?.base === LAM && (before.vowel === "kasra" || before.vowel === "fatha")) || (before?.base === ALEF && bare(before))) &&
-        ((p.sukun && (QAMARI_LETTERS.has(after.base) || HAMZA_FAMILY.has(after.base))) || (SHAMSI_LETTERS.has(after.base) && after.shadda));
-      if (article && after && SHAMSI_LETTERS.has(after.base) && after.shadda) {
-        items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM }); return;
+      const article = isArticleLam(positions, i);
+      if (article && after && isSunArticleLam(positions, i)) {
+        items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM,
+          mergedInto: { word: after.word, letter: after.letter, range: after.range } }); return;
       }
       const inclined = exceptions.inclinedVowel(positions, i);
       const substitution = exceptions.consonantSubstitution?.(positions, i);
       if (HAMZA_FAMILY.has(p.base)) items.push({ kind: "hamzah", origin, state: "realized", vowel: iwadConsonant ? "fatha" : stopped ? null : p.vowel,
         base: p.base, stopTail: stopped && !iwadConsonant, sourceVowel: p.vowel, sourceTanwin: p.tanwin });
       else items.push({ kind: "consonant", origin, base: substitution ?? (stopped && p.base === TEH_MARBUTA ? HEH : p.base === ALEF_MAKSURA ? YEH : p.base),
-        geminated: p.shadda && !(i === 0 && word.start), article: !!article,
+        geminated: p.shadda && !(i === 0 && word.start) || isSunArticleLam(positions, i - 1), article,
+        ...(before && isSunArticleLam(positions, i - 1) ? { mergedFrom: [{ word: before.word, letter: before.letter, range: before.range }] } : {}),
         ...(exceptions.taamanna?.(positions, i) ? { lexeme: "taamanna" as const } : {}),
         sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !!p.underlyingSakin || !p.vowel && !inclined && !p.tanwin && !p.shadda,
         lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda && before?.vowel === "fatha" && after?.base !== DAGGER_ALIF,

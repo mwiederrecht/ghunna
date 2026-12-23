@@ -18,6 +18,8 @@ function signature(reading: ReturnType<typeof resolveReading>): string {
   return JSON.stringify(reading.items.map((item) => {
     if (!("origin" in item)) return item;
     return { ...item, origin: origin(item.origin),
+      ...("mergedInto" in item && item.mergedInto ? { mergedInto: origin(item.mergedInto) } : {}),
+      ...("mergedFrom" in item && item.mergedFrom ? { mergedFrom: item.mergedFrom.map(origin) } : {}),
       ...(item.kind === "vowel" && item.governingOrigin ? { governingOrigin: origin(item.governingOrigin) } : {}) };
   }));
 }

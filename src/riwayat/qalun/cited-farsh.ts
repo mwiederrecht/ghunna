@@ -1,4 +1,4 @@
-import { ALEF, DAD, DAGGER_ALIF, DAL, FEH, HAH, HEH, JEEM, KAF, MEEM, NOON, QAF, REH, SAD, SEEN, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
+import { ALEF, DAD, DAGGER_ALIF, DAL, FEH, HAH, HEH, JEEM, KAF, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 
 /** Al-Wāfī on the cited lines; word indices use Qālūn's Madani count. */
 export const QALUN_CITED_FARSH = [
@@ -14,6 +14,8 @@ export const QALUN_CITED_FARSH = [
     bases: [HAH, ALEF, DAD, REH, TEH_MARBUTA], vowels: ["fatha", null, "kasra", "fatha", null], tanwins: [null, null, null, null, "damm"], doubled: [] },
   { surah: 3, ayah: 13, word: 14, parameter: "fixed", readings: [{ name: "tarawnahum", option: "fixed" }], poemLines: [547],
     bases: [TEH, REH, WAW, NOON, HEH, MEEM], vowels: ["fatha", "fatha", null, "fatha", "damma", null], doubled: [] },
+  { surah: 3, ayah: 37, word: 7, parameter: "fixed", readings: [{ name: "wa-kafalahā", option: "fixed" }], poemLines: [552],
+    bases: [WAW, KAF, FEH, LAM, HEH, ALEF], vowels: ["fatha", "fatha", "fatha", "fatha", "fatha", null], doubled: [] },
   { surah: 3, ayah: 56, word: 5, parameter: "fixed", readings: [{ name: "fa-nuwaffīhim", option: "fixed" }], poemLines: [558],
     bases: [FEH, NOON, WAW, FEH, YEH, HEH, MEEM], vowels: ["fatha", "damma", "fatha", "kasra", null, "kasra", null], doubled: [3] },
 ] as const;
