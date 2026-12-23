@@ -35,8 +35,11 @@ export interface RiwayahParams {
   maddLinStop?: "qasr" | 4 | 6;
   /** Experimental Warsh badal choice in ḥarakāt. */
   maddBadal?: 2 | 4 | 6;
-  /** Dhawāt al-yāʾ reading, subject to al-Azraq's taḥrīrāt. */
+  /** Dhawāt al-yāʾ reading. */
   dhawatAlYa?: "fath" | "taqlil";
+  /** Opt into the project's supplied, later pairwise taḥrīrāt table.
+   * This does not assert that the restrictions occur in al-Shāṭibiyyah. */
+  stricterTahrirat?: boolean;
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */

@@ -56,7 +56,7 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       const before = letters[i - 1]!;
       out.push({ rule: "dhawat-al-ya", name: { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" },
         range: [before.start, alif.end], trigger: { letters: chars.slice(before.start, alif.end).join(""), description: "stem-final alif before a suffix" },
-        derivation: "this alif has fatḥ and taqlīl before the suffix; the available reading is coupled to the selected badal length",
+        derivation: "this alif has fatḥ and taqlīl before the suffix; optional stricter practice limits combinations with badal",
         citation: { text: "shatibiyyah", lines: [291, 292, 300, 314] }, waqfDependent: false, confidence: "certain",
         wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
     }

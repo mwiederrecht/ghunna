@@ -21,13 +21,17 @@ describe.skipIf(!corpus)("restored verse-ending alif",()=>{
     expect(reading?.wajh?.options).toEqual(["ibdal-6","rawm-tashil-6","rawm-tashil-2"]);
     expect(v.annotations.some(x=>x.rule==="taqlil"&&x.range[0]===reading?.range[0])).toBe(false);
   });
-  it("retains the coupled fatḥ/taqlīl treatment before feminine hāʾ at heads of verses",()=>{
+  it("offers both fatḥ and taqlīl before feminine hāʾ at these verse endings",()=>{
     for(const [s,a] of [[79,27],[79,30],[79,31],[79,32],[79,43],[79,44],[91,2],[91,3],[91,5],[91,6],[91,9],[91,10],[91,11],[91,12]] as const){
       const v=annotateVerse(s,a,{riwayah:WARSH_AZRAQ,corpus:corpus!});
       const word=tokenize(v.text,{profile:"kfgqpc"}).words.at(-1)!;
       const reading=v.annotations.find(x=>x.rule==="dhawat-al-ya"&&x.range[0]>=word.start&&x.range[1]<=word.end);
       expect(reading?.wajh?.selected).toBe("taqlil");
+      expect(reading?.wajh?.options).toEqual(["fath", "taqlil"]);
       expect(reading?.tahrirat).toBeDefined();
+      const open=annotateVerse(s,a,{riwayah:{...WARSH_AZRAQ,dhawatAlYa:"fath"},corpus:corpus!});
+      const alternative=open.annotations.find(x=>x.rule==="dhawat-al-ya"&&x.range[0]===reading?.range[0]&&x.range[1]===reading?.range[1]);
+      expect(alternative?.wajh).toEqual({selected:"fath",options:["fath","taqlil"]});
     }
   });
 });
