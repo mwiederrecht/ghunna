@@ -62,8 +62,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("repeated-interrogation p
     }
     expect(newUnmatched).toBe(16);
     expect(newWeak).toBe(1);
-    expect(ledger.unresolved.duriHafs.duriOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched).toBe(120);
-    expect(ledger.unresolved.duriHafs.hafsOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - EXPLAINED_HAFS_ONLY.length).toBe(120);
+    expect(ledger.unresolved.duriHafs.duriOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched).toBe(119);
+    expect(ledger.unresolved.duriHafs.hafsOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - EXPLAINED_HAFS_ONLY.length).toBe(119);
     expect(ledger.unresolved.duriHafs.weak.length - REVIEWED_WEAK_ALIGNMENTS.length - newWeak).toBe(86);
 
     // Reproduce the ledger's private, hint-free skeletal reader for this

@@ -16,6 +16,13 @@ silent carrier letters, and recover underlying fatḥ tanwīn at a stop even
 when the edition prints a small mīm for the connected reading; the latter
 requires madd-iwaḍ rather than treating that print sign as the source sound.
 
+`surahJoin` enumerates the permitted paired basmala choices and the sakt and
+continuation options. For a join into Barāʾah from another surah, Ghayth
+al-Nafʿ vol. 1 p. 34 explicitly gives stop, sakt and continuation without
+basmala, including when the preceding surah is not al-Anfāl. Repetition of
+Barāʾah itself remains unresolved: al-Wāfī's general rule for repetition and
+its exception at the start of Barāʾah need to be reconciled for that case.
+
 `FARSH_SOURCE_NOTES` preserves a transcription inconsistency in al-Wāfī on
 line 825: it assigns nūn to Abū ʿAmr and Ibn Kathīr, then also says nūn for
 the other readers. The poem and surrounding contrast identify the other
@@ -73,6 +80,13 @@ other sounds (413–419). General-rule sites still need enumeration and checks.
 `smallIdgham` covers the cited categories on lines 259–285 using explicit
 lexical and morphological analyses. It is a selected rule component, not a
 complete substitute for the shared engine's general small-idghām rules.
+For *al-lāʾī yaʾisna* with the hamza replaced by yāʾ, al-Wāfī on 131
+reports both iẓhār and idghām for Abū ʿAmr. Al-Budūr al-Zāhirah vol. 1
+p. 322 limits the Shāṭibiyyah route to iẓhār and assigns idghām to routes in
+al-Nashr. Both claims are preserved in `ALLAI_YAISNA`; the route scope of
+the second alternative remains unresolved. `allaiReading` pairs the
+tas-hīl lengths with rawm at a stop and the six-count substituted yāʾ with
+sukūn, following al-Budūr vol. 1 p. 253.
 
 `alignment-residuals.json` records the provisional unmatched and weak pairs
 from the supplied three editions, with zero-based per-verse skeletal word
@@ -81,14 +95,14 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records forty-seven source-explained Dūrī–Ḥafṣ pairs,
+`reviewed-alignments.ts` records forty-eight source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
 unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
 ledgers. The eleven repeated-interrogation passages account for sixteen more
 unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
-forty-seven. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
+forty-eight. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
 verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
-recite it at the start. After these explanations, 120 Dūrī-only, 120 Ḥafṣ-only,
+recite it at the start. After these explanations, 119 Dūrī-only, 119 Ḥafṣ-only,
 and 86 weak pairs remain for review. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first
@@ -96,12 +110,22 @@ al-ʿAnkabūt passage is a verified exact skeletal match despite being a
 question for Abū ʿAmr and a statement for Ḥafṣ; *maliki* in al-Fātiḥa is
 another exact match despite the different alif length. Other exact skeletal
 matches can likewise hide differences and are not covered by these residual counts.
+`pattern-alignment-audit.json` adds 23 source-identified sound differences
+from the n-z-l, al-Nisāʾ, al-Baqarah, *ukul* and *rabwah* checks. All 23 are exact
+skeletal matches in both the Dūrī–Sūsī and Dūrī–Ḥafṣ alignments, even though
+the corresponding Ḥafṣ readings differ. These examples are not an exhaustive
+review of the exact matches.
 `remainingResiduals` checks that each reviewed pair exists in the raw ledger
 before removing it; it preserves the entire Dūrī–Sūsī residual and explicitly
 records the known exact-match sound difference. `reviewed-residuals.json`
 contains the reference-only remaining lists; regenerate it through
 `bin/heavy` by setting `ABU_AMR_WRITE_REVIEWED_RESIDUALS=1` for
 `test/abu-amr-residual-review.test.ts`.
+
+`segmentation-candidates.json` records 44 unique local one-to-many spelling
+candidates in the Dūrī–Sūsī ledger, covering six of its 27 Dūrī-only and 48
+of its 69 Sūsī-only references. These candidates preserve the original rows;
+their sound readings and lexical identities still require source review.
 
 `haKinaya` handles the four general continuation contexts and the named
 exceptions on lines 160–167. It returns an unresolved result when a needed
@@ -122,6 +146,14 @@ The count-sensitive verse-head phrases in al-Nashr vol. 2 pp. 79–80 are
 listed by counting tradition; a qualifying ending and an actual verse head
 are still required. For *tatrā* the differing stop analyses are retained,
 with the fath preferred by the cited authorities first.
+`verse-head-candidates.json` records a provisional scan of the eleven
+surahs: 37 written-alif candidates, 227 further candidates supported by an
+exact Ḥafṣ alignment and its vowel, eight source-named original alifs, and
+eight source-named tanwīn-replacement alifs excluded from inclination. Another
+36 endings need stop-morphology or preceding-vowel analysis. The Ḥafṣ-supported
+words still need Abū ʿAmr source and morphological review. The scan does not
+account for every possible unwritten or differently encoded alif and is not a
+complete verse-head list.
 
 `stopPerformance` models the cited sukūn, rawm and ishmām choices after the
 caller has resolved the underlying vowel and morphology. It preserves the two
@@ -172,15 +204,39 @@ two-way deleted-root cases, one obligatory iẓhār, and nine with merger. The
 first-letter counts are kāf 2, ghayn 1, lām 5, mīm 2 and wāw 3. All thirteen
 edition anchors were checked; the Sūsī printing shows iẓhār in *yaḥzunka*
 and merger in the other twelve. Printing one of the three optional mergers
-does not remove its separately transmitted iẓhār. Moving-hāʾ *huwa* and the
-other unrestricted identical-letter families remain to be enumerated.
+does not remove its separately transmitted iẓhār. A separate scan of the
+independent moving-hāʾ *huwa* spelling and its interrogative spelling found
+13 junctions, all showing the merger in the Sūsī print; their references are
+in `huwa-moving-print-audit.json`. The scan is not a proof that every possible
+orthographic form of this family is recognized. The other unrestricted
+identical-letter families remain to be enumerated.
 
 `yuadhdhib-print-audit.json` lists the five moving-bāʾ *yuʿadhdhibu man
 yashāʾ* sites counted by al-Wāfī on 153, with each edition's verse and word
 indices. All five show the expected Sūsī merger in the printed text; the
 al-Baqarah case is small idghām and is outside that five-site count.
 
+`optional-ta-print-audit.json` records all six source-named two-way tāʾ
+junctions on 146–148 with three-edition word references. The Sūsī text prints
+merger at each; the separately transmitted iẓhār remains available.
+`cross-qaf-kaf-candidates.json` is a provisional scan of cross-word qāf–kāf,
+with 11 source-selected mergers, all 11 printed as mergers in Sūsī, and 12
+non-mergers. Two of those are source-identified: *fawqa kulli* has a
+preceding sākin, and the written qāf in the opening letters is pronounced as
+the letter name ending in fāʾ. The scan records its raw candidates and is not
+a proof that every spelling and underlying sound in that family was found.
+
 `tanzilReading` captures the source pattern for the damma-initial imperfects
 of n-z-l, their al-Ḥijr and al-Anʿām exceptions, and the three separately
 named forms on 468–470. Its caller must supply the morphological and lexical
 classification; the occurrence-level census remains to be made.
+`tanzil-print-audit.json` verifies the eight source-named exception and example
+locations in all three editions; it is not a census of ordinary imperfects.
+`nisa-patterns-audit.json` checks the four source-named patterns on 587, 589,
+595 and 597 in all three editions. `baqara-patterns-audit.json` checks the
+named forms on 503–518 and records generic lexical matches for *buyūt* and
+*turjaʿu al-umūr*; the generic matchers still need exhaustiveness review.
+`recurring-farsh-audit.json` locates the two *rabwah* examples, four
+feminine-suffix *ukul* matches, and 68 *anā* matches in each edition. The
+two generic recognizers still need independent exhaustiveness review;
+the stop/continuation rule for *anā* is a sound rule from line 521.

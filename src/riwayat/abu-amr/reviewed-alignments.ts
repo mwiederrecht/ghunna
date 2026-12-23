@@ -27,6 +27,7 @@ const earlyVariant = (farshId: string, lines: readonly number[], duri: readonly 
 
 /** Source-named variants; each keeps its poem line and analysis. */
 export const REVIEWED_ALIGNMENTS: readonly ReviewedAlignment[] = [
+  earlyVariant("tumna-qiyama", [1092], [75,36,5], [75,37,5], "ta-vs-ya"),
   earlyVariant("jaa-ahad-nisa", [202,203,204,205,208], [4,43,26], [4,43,26], "two-hamzas-omission"),
   earlyVariant("lam-yakun-baynakum", [602], [4,72,8], [4,73,8], "ya-vs-ta"),
   earlyVariant("fasawfa-yutihi", [216,217,606,607], [4,113,23], [4,114,23], "ya-vs-nun"),

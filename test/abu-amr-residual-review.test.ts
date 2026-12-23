@@ -7,10 +7,10 @@ describe("source-reviewed residual references", () => {
     const raw = JSON.parse(readFileSync("src/riwayat/abu-amr/alignment-residuals.json", "utf8")) as RawResiduals;
     const result = remainingResiduals(raw);
     expect(result.counts).toEqual({ duriSusiDuriOnly: 27, susiOnly: 69, duriSusiWeak: 648,
-      duriHafsDuriOnly: 120, hafsOnly: 120, duriHafsWeak: 86 });
+      duriHafsDuriOnly: 119, hafsOnly: 119, duriHafsWeak: 86 });
     expect(result.examplesOfExactSoundDifferences).toHaveLength(2);
-    expect(result.unresolved.duriHafs.duriOnly).toHaveLength(120);
-    expect(result.unresolved.duriHafs.hafsOnly).toHaveLength(120);
+    expect(result.unresolved.duriHafs.duriOnly).toHaveLength(119);
+    expect(result.unresolved.duriHafs.hafsOnly).toHaveLength(119);
     if (process.env.ABU_AMR_WRITE_REVIEWED_RESIDUALS === "1")
       writeFileSync("src/riwayat/abu-amr/reviewed-residuals.json", JSON.stringify(result) + "\n");
   });

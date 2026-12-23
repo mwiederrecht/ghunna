@@ -31,7 +31,7 @@ function occurrences(rows: Row[], surah: number, next: string): Ref[] {
     const words = row.aya_text.split(/[\s\u00a0]+/u).map(letters).filter(word => word.length);
     const key = (i: number) => words[i]?.map(letter => letter.base).join("").replace(/ٱ/gu, "ا") ?? "";
     for (let i = 0; i + 1 < words.length; i++) {
-      if (!key(i).includes("نزل") || !key(i + 1).startsWith(next)) continue;
+      if (!key(i).includes("نزل") || !key(i + 1).replace(/^ء/u, "").startsWith(next)) continue;
       const zay = words[i]!.find(letter => letter.base === "ز")!;
       out.push({ surah, ayah: row.aya_no, index: i, zayShadda: zay.marks.includes("\u0651") });
     }

@@ -17,8 +17,8 @@ function letters(word: string): Letter[] {
 }
 const named = [
   { id: "tassa-aluna-bihi", surahs: [4], count: 1, letter: "س", test: (word: string, next: string) => word.replace(/[اأإء]/gu, "").endsWith("تسلون") && next.startsWith("به") },
-  { id: "yusi-baha-aw-dayn", surahs: [4], count: 2, letter: "ص", test: (word: string, next: string) => word.startsWith("يوص") && next.startsWith("بها") },
-  { id: "mubayyinatin-plural", surahs: [24, 65], count: 3, letter: "ي", test: (word: string) => word.startsWith("مبين") && word.replace(/ا/gu, "").endsWith("ت") },
+  { id: "yusi-baha-aw-dayn", surahs: [4], count: 2, letter: "ص", test: (word: string, next: string) => word.startsWith("يوص") && !word.endsWith("ن") && next.startsWith("بها") },
+  { id: "mubayyinatin-plural", surahs: [24, 65], count: 3, letter: "ي", test: (word: string, _next: string) => word.startsWith("مبين") && word.replace(/ا/gu, "").endsWith("ت") },
   { id: "wa-ahalla-lakum", surahs: [4], count: 1, letter: "ح", test: (word: string, next: string) => word.endsWith("احل") && next.startsWith("لكم") },
 ] as const;
 function find(rows: Row[], spec: typeof named[number]): Found[] {

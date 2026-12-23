@@ -10,6 +10,7 @@ export interface FarshEntry {
   reading: { duri: readonly string[]; susi: readonly string[]; hafs: readonly string[] };
 }
 export const SELECTED_FARSH: readonly FarshEntry[] = [
+  { id: "tumna-qiyama", lines: [1092], reference: { duri: [75,36], susi: [75,36], hafs: [75,37] }, occurrence: 1, reading: { duri: ["initial-ta-feminine"], susi: ["initial-ta-feminine"], hafs: ["initial-ya-masculine"] } },
   { id: "jaa-ahad-nisa", lines: [202,203,204,205,208], reference: { duri: [4,43], susi: [4,43], hafs: [4,43] }, occurrence: 1, reading: { duri: ["first-hamza-dropped-in-continuation"], susi: ["first-hamza-dropped-in-continuation"], hafs: ["both-hamzas-pronounced"] } },
   { id: "lam-yakun-baynakum", lines: [602], reference: { duri: [4,72], susi: [4,72], hafs: [4,73] }, occurrence: 1, reading: { duri: ["initial-ya"], susi: ["initial-ya"], hafs: ["initial-ta"] } },
   { id: "fasawfa-yutihi", lines: [216,217,606,607], reference: { duri: [4,113], susi: [4,113], hafs: [4,114] }, occurrence: 1, reading: { duri: ["initial-ya-sakin-hamza"], susi: ["initial-ya-sakin-hamza-replaced-by-waw"], hafs: ["initial-nun-sakin-hamza"] } },
