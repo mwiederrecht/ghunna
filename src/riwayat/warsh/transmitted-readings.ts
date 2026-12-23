@@ -1,14 +1,7 @@
-import type { Annotation } from "../../annotation.js";
+import type { Annotation, TransmittedReading } from "../../annotation.js";
+export type { TransmittedReading } from "../../annotation.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
-
-/** A reading attested independently of the current global selections. */
-export interface TransmittedReading {
-  reading: string;
-  source: { work: string; lines?: number[]; location?: string };
-  /** Conditions or source disagreement; these are not current-choice filters. */
-  conditions?: string;
-}
 
 const poem = (reading: string, lines: number[], conditions?: string): TransmittedReading => ({
   reading, source: { work: "shatibiyyah", lines }, ...(conditions ? { conditions } : {}),
@@ -68,6 +61,6 @@ export function transmittedReadings(annotations: Annotation[], verse: TokenizedV
       lines.some(n => [183, 184, 192, 193, 194, 206, 207, 208, 209, 210, 211, 212, 559, 560, 561, 562, 773, 774, 965, 966].includes(n))) {
       readings = a.wajh.options.map(option => poem(option, lines));
     }
-    if (readings) (a as Annotation & { transmittedReadings?: TransmittedReading[] }).transmittedReadings = readings;
+    if (readings) a.transmittedReadings = readings;
   }
 }

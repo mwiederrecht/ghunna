@@ -58,6 +58,7 @@ export type RuleId =
   | "lam-tarqiq"
   | "izhar-mutajanisayn"
   | "ibdal-hamzah"
+  | "hadhf-hamzah"
   | "tashil-hamzah"
   | "hamzatayn-kalima"
   | "hamzatayn-kalimatayn"
@@ -80,7 +81,14 @@ export type RuleId =
   | "sakt";
 
 /** Rule catalog used by the original Ḥafṣ engine and site. */
-export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "tashil-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "izhar-riwayah">;
+export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "hadhf-hamzah" | "tashil-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "izhar-riwayah">;
+
+/** A transmitted reading, independent of choices currently selected. */
+export interface TransmittedReading {
+  reading: string;
+  source: { work: string; lines?: number[]; location?: string };
+  conditions?: string;
+}
 
 export interface SourceRef {
   /** Which classical text: citation targets in docs/sources/. */
@@ -117,6 +125,7 @@ export interface Annotation {
   counts?: number;
   /** Explicit transmitted alternatives where a choice is applicable. */
   wajh?: { selected: string; options: string[] };
+  transmittedReadings?: TransmittedReading[];
   /** Source for any cross-rule restrictions applied to the listed options. */
   tahrirat?: string;
   /** Articulatory family of a riwāyah-specific consonant merger. */

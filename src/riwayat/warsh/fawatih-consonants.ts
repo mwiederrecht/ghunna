@@ -10,6 +10,23 @@ import { openingWords } from "./fawatih.js";
 export function fawatihConsonants(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
   const ref = opts.verseRef, words = openingWords(verse, opts), out: Annotation[] = [], chars = [...verse.text];
   if (!ref || !words.length) return out;
+  for (const word of words) for (const letter of word.letters) {
+    if (letter.base !== SAD) continue;
+    // The written ṣād names ṣād; its final pronounced consonant is dāl.
+    const final = word.index === verse.words.length - 1;
+    const stopped = opts.stopAt === word.index || (final && opts.mode === "stop");
+    const both = final && opts.mode === "both" && opts.stopAt !== word.index;
+    const add = (rule: "qalqalah-sughra" | "qalqalah-kubra", appliesIn?: "wasl" | "waqf") => {
+      const meta = RULE_META[rule];
+      out.push({ rule, name: meta.name, range: [letter.start, letter.end],
+        trigger: { letters: chars.slice(letter.start, letter.end).join(""), description: "the final dāl of the letter-name ṣād" },
+        derivation: `the spoken name ṣād ends in sākin dāl, with ${rule === "qalqalah-kubra" ? "stop" : "connected"} qalqalah`,
+        citation: meta.citation, otherCitations: [{ text: "shatibiyyah", lines: [1156, 1157, 1158, 1159] }],
+        waqfDependent: true, confidence: "certain", ...(appliesIn ? { appliesIn } : {}) });
+    };
+    if (both) { add("qalqalah-sughra", "wasl"); add("qalqalah-kubra", "waqf"); }
+    else add(stopped ? "qalqalah-kubra" : "qalqalah-sughra");
+  }
   const emit = (rule: RuleId, source: Letter, next: Letter | undefined, reason: string, lines: number[], external = false, both = false, junction = false) => {
     const meta = rule === "izhar-mutajanisayn" ? undefined : RULE_META[rule as keyof typeof RULE_META];
     const name = meta?.name ?? { arabic: "الإظهار", transliteration: "iẓhār", english: "clear consonant" };

@@ -10,7 +10,6 @@ import { CORPUS_LINES } from "./corpus-data.js";
 import { annotate, annotateTokens, type AnnotateOptions } from "./engine.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
-import type { TransmittedReading } from "./riwayat/warsh/transmitted-readings.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
@@ -39,7 +38,7 @@ export interface VerseAnnotationResult {
   ayah: number;
   /** The verse text the ranges index into (codepoints). */
   text: string;
-  annotations: Array<Annotation & { transmittedReadings?: TransmittedReading[] }>;
+  annotations: Annotation[];
   riwayah: string;
 }
 
