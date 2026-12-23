@@ -1,0 +1,3618 @@
+[
+  {
+    "surah": 3,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 37,
+      "word": 8
+    },
+    "source": {
+      "ayah": 37,
+      "word": 8
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 37,
+      "word": 12
+    },
+    "source": {
+      "ayah": 37,
+      "word": 12
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 38,
+      "word": 2
+    },
+    "source": {
+      "ayah": 38,
+      "word": 2
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 48,
+      "word": 0
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 48,
+      "word": 0
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 56,
+      "word": 5
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 57,
+      "word": 5
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 72,
+      "word": 11
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 73,
+      "word": 11
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 82,
+      "word": 3
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 83,
+      "word": 3
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 82,
+      "word": 13
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 83,
+      "word": 13
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 115,
+      "word": 1
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 115,
+      "word": 1
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 115,
+      "word": 5
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 115,
+      "word": 5
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 156,
+      "word": 34
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 156,
+      "word": 34
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 157,
+      "word": 13
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 157,
+      "word": 13
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 180,
+      "word": 28
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 180,
+      "word": 28
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 187,
+      "word": 7
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 187,
+      "word": 7
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 187,
+      "word": 10
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 187,
+      "word": 10
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 188,
+      "word": 1
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 188,
+      "word": 1
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "target-only",
+    "target": {
+      "ayah": 188,
+      "word": 13
+    }
+  },
+  {
+    "surah": 3,
+    "strength": "source-only",
+    "source": {
+      "ayah": 188,
+      "word": 13
+    }
+  },
+  {
+    "surah": 4,
+    "strength": "target-only",
+    "target": {
+      "ayah": 76,
+      "word": 46
+    }
+  },
+  {
+    "surah": 4,
+    "strength": "source-only",
+    "source": {
+      "ayah": 77,
+      "word": 46
+    }
+  },
+  {
+    "surah": 4,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 81,
+      "word": 2
+    },
+    "source": {
+      "ayah": 82,
+      "word": 2
+    }
+  },
+  {
+    "surah": 4,
+    "strength": "target-only",
+    "target": {
+      "ayah": 151,
+      "word": 11
+    }
+  },
+  {
+    "surah": 4,
+    "strength": "source-only",
+    "source": {
+      "ayah": 152,
+      "word": 11
+    }
+  },
+  {
+    "surah": 5,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 55,
+      "word": 0
+    },
+    "source": {
+      "ayah": 53,
+      "word": 0
+    }
+  },
+  {
+    "surah": 5,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 103,
+      "word": 16
+    },
+    "source": {
+      "ayah": 101,
+      "word": 16
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 20,
+      "word": 13
+    },
+    "source": {
+      "ayah": 19,
+      "word": 13
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 33,
+      "word": 12
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 32,
+      "word": 12
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 64,
+      "word": 11
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 63,
+      "word": 11
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 86,
+      "word": 0
+    },
+    "source": {
+      "ayah": 85,
+      "word": 0
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 92,
+      "word": 25
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 91,
+      "word": 25
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 92,
+      "word": 27
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 92,
+      "word": 28
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 91,
+      "word": 27
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 91,
+      "word": 28
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 129,
+      "word": 1
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 128,
+      "word": 1
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "target-only",
+    "target": {
+      "ayah": 146,
+      "word": 13
+    }
+  },
+  {
+    "surah": 6,
+    "strength": "source-only",
+    "source": {
+      "ayah": 145,
+      "word": 13
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "target-only",
+    "target": {
+      "ayah": 56,
+      "word": 4
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "source-only",
+    "source": {
+      "ayah": 57,
+      "word": 4
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "target-only",
+    "target": {
+      "ayah": 97,
+      "word": 0
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 97,
+      "word": 1
+    },
+    "source": {
+      "ayah": 98,
+      "word": 0
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 122,
+      "word": 2
+    },
+    "source": {
+      "ayah": 123,
+      "word": 2
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 144,
+      "word": 6
+    },
+    "source": {
+      "ayah": 144,
+      "word": 6
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "target-only",
+    "target": {
+      "ayah": 169,
+      "word": 39
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "source-only",
+    "source": {
+      "ayah": 169,
+      "word": 39
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "target-only",
+    "target": {
+      "ayah": 186,
+      "word": 6
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "source-only",
+    "source": {
+      "ayah": 186,
+      "word": 6
+    }
+  },
+  {
+    "surah": 7,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 204,
+      "word": 2
+    },
+    "source": {
+      "ayah": 204,
+      "word": 2
+    }
+  },
+  {
+    "surah": 8,
+    "strength": "target-only",
+    "target": {
+      "ayah": 60,
+      "word": 1
+    }
+  },
+  {
+    "surah": 8,
+    "strength": "source-only",
+    "source": {
+      "ayah": 59,
+      "word": 1
+    }
+  },
+  {
+    "surah": 8,
+    "strength": "target-only",
+    "target": {
+      "ayah": 66,
+      "word": 14
+    }
+  },
+  {
+    "surah": 8,
+    "strength": "source-only",
+    "source": {
+      "ayah": 65,
+      "word": 14
+    }
+  },
+  {
+    "surah": 8,
+    "strength": "target-only",
+    "target": {
+      "ayah": 67,
+      "word": 9
+    }
+  },
+  {
+    "surah": 8,
+    "strength": "source-only",
+    "source": {
+      "ayah": 66,
+      "word": 9
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "target-only",
+    "target": {
+      "ayah": 66,
+      "word": 7
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "source-only",
+    "source": {
+      "ayah": 66,
+      "word": 7
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "target-only",
+    "target": {
+      "ayah": 66,
+      "word": 11
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "source-only",
+    "source": {
+      "ayah": 66,
+      "word": 11
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "target-only",
+    "target": {
+      "ayah": 101,
+      "word": 17
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 112,
+      "word": 22
+    },
+    "source": {
+      "ayah": 111,
+      "word": 22
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "target-only",
+    "target": {
+      "ayah": 118,
+      "word": 16
+    }
+  },
+  {
+    "surah": 9,
+    "strength": "source-only",
+    "source": {
+      "ayah": 117,
+      "word": 16
+    }
+  },
+  {
+    "surah": 10,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 15,
+      "word": 11
+    },
+    "source": {
+      "ayah": 15,
+      "word": 11
+    }
+  },
+  {
+    "surah": 10,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 37,
+      "word": 3
+    },
+    "source": {
+      "ayah": 37,
+      "word": 3
+    }
+  },
+  {
+    "surah": 10,
+    "strength": "target-only",
+    "target": {
+      "ayah": 45,
+      "word": 1
+    }
+  },
+  {
+    "surah": 10,
+    "strength": "source-only",
+    "source": {
+      "ayah": 45,
+      "word": 1
+    }
+  },
+  {
+    "surah": 10,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 61,
+      "word": 8
+    },
+    "source": {
+      "ayah": 61,
+      "word": 8
+    }
+  },
+  {
+    "surah": 11,
+    "strength": "target-only",
+    "target": {
+      "ayah": 121,
+      "word": 15
+    }
+  },
+  {
+    "surah": 11,
+    "strength": "source-only",
+    "source": {
+      "ayah": 123,
+      "word": 15
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 2,
+      "word": 2
+    },
+    "source": {
+      "ayah": 2,
+      "word": 2
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 3,
+      "word": 9
+    },
+    "source": {
+      "ayah": 3,
+      "word": 9
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "target-only",
+    "target": {
+      "ayah": 12,
+      "word": 3
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "target-only",
+    "target": {
+      "ayah": 12,
+      "word": 4
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "source-only",
+    "source": {
+      "ayah": 12,
+      "word": 3
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "source-only",
+    "source": {
+      "ayah": 12,
+      "word": 4
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "target-only",
+    "target": {
+      "ayah": 56,
+      "word": 8
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "source-only",
+    "source": {
+      "ayah": 56,
+      "word": 8
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "target-only",
+    "target": {
+      "ayah": 62,
+      "word": 1
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "source-only",
+    "source": {
+      "ayah": 62,
+      "word": 1
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 90,
+      "word": 1
+    },
+    "source": {
+      "ayah": 90,
+      "word": 1
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "target-only",
+    "target": {
+      "ayah": 109,
+      "word": 6
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "source-only",
+    "source": {
+      "ayah": 109,
+      "word": 6
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "target-only",
+    "target": {
+      "ayah": 109,
+      "word": 28
+    }
+  },
+  {
+    "surah": 12,
+    "strength": "source-only",
+    "source": {
+      "ayah": 109,
+      "word": 28
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "target-only",
+    "target": {
+      "ayah": 4,
+      "word": 12
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "source-only",
+    "source": {
+      "ayah": 4,
+      "word": 12
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "target-only",
+    "target": {
+      "ayah": 5,
+      "word": 4
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "source-only",
+    "source": {
+      "ayah": 5,
+      "word": 4
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "target-only",
+    "target": {
+      "ayah": 5,
+      "word": 7
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "source-only",
+    "source": {
+      "ayah": 5,
+      "word": 7
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "target-only",
+    "target": {
+      "ayah": 19,
+      "word": 12
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "source-only",
+    "source": {
+      "ayah": 17,
+      "word": 12
+    }
+  },
+  {
+    "surah": 13,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 32,
+      "word": 2
+    },
+    "source": {
+      "ayah": 31,
+      "word": 2
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 4
+    },
+    "source": {
+      "ayah": 1,
+      "word": 4
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "target-only",
+    "target": {
+      "ayah": 8,
+      "word": 1
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "source-only",
+    "source": {
+      "ayah": 8,
+      "word": 1
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "target-only",
+    "target": {
+      "ayah": 61,
+      "word": 2
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "source-only",
+    "source": {
+      "ayah": 61,
+      "word": 2
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 87,
+      "word": 5
+    },
+    "source": {
+      "ayah": 87,
+      "word": 5
+    }
+  },
+  {
+    "surah": 15,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 91,
+      "word": 2
+    },
+    "source": {
+      "ayah": 91,
+      "word": 2
+    }
+  },
+  {
+    "surah": 16,
+    "strength": "target-only",
+    "target": {
+      "ayah": 20,
+      "word": 1
+    }
+  },
+  {
+    "surah": 16,
+    "strength": "source-only",
+    "source": {
+      "ayah": 20,
+      "word": 1
+    }
+  },
+  {
+    "surah": 16,
+    "strength": "target-only",
+    "target": {
+      "ayah": 43,
+      "word": 6
+    }
+  },
+  {
+    "surah": 16,
+    "strength": "source-only",
+    "source": {
+      "ayah": 43,
+      "word": 6
+    }
+  },
+  {
+    "surah": 16,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 98,
+      "word": 2
+    },
+    "source": {
+      "ayah": 98,
+      "word": 2
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 9,
+      "word": 2
+    },
+    "source": {
+      "ayah": 9,
+      "word": 2
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 31,
+      "word": 11
+    },
+    "source": {
+      "ayah": 31,
+      "word": 11
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 38,
+      "word": 3
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 38,
+      "word": 3
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 41,
+      "word": 4
+    },
+    "source": {
+      "ayah": 41,
+      "word": 4
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 44,
+      "word": 0
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 44,
+      "word": 0
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 45,
+      "word": 2
+    },
+    "source": {
+      "ayah": 45,
+      "word": 2
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 46,
+      "word": 13
+    },
+    "source": {
+      "ayah": 46,
+      "word": 13
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 49,
+      "word": 1
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 49,
+      "word": 1
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 49,
+      "word": 5
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 49,
+      "word": 5
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 60,
+      "word": 18
+    },
+    "source": {
+      "ayah": 60,
+      "word": 18
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 68,
+      "word": 2
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 68,
+      "word": 2
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 68,
+      "word": 7
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 68,
+      "word": 7
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 69,
+      "word": 3
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 69,
+      "word": 3
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 69,
+      "word": 7
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 69,
+      "word": 7
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 69,
+      "word": 12
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 69,
+      "word": 12
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 78,
+      "word": 7
+    },
+    "source": {
+      "ayah": 78,
+      "word": 7
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 78,
+      "word": 10
+    },
+    "source": {
+      "ayah": 78,
+      "word": 10
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 82,
+      "word": 2
+    },
+    "source": {
+      "ayah": 82,
+      "word": 2
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 88,
+      "word": 10
+    },
+    "source": {
+      "ayah": 88,
+      "word": 10
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 89,
+      "word": 5
+    },
+    "source": {
+      "ayah": 89,
+      "word": 5
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 93,
+      "word": 18
+    },
+    "source": {
+      "ayah": 93,
+      "word": 18
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 98,
+      "word": 6
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 98,
+      "word": 6
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "target-only",
+    "target": {
+      "ayah": 98,
+      "word": 10
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "source-only",
+    "source": {
+      "ayah": 98,
+      "word": 10
+    }
+  },
+  {
+    "surah": 17,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 106,
+      "word": 0
+    },
+    "source": {
+      "ayah": 106,
+      "word": 0
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "target-only",
+    "target": {
+      "ayah": 35,
+      "word": 10
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "source-only",
+    "source": {
+      "ayah": 36,
+      "word": 10
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "target-only",
+    "target": {
+      "ayah": 46,
+      "word": 1
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "source-only",
+    "source": {
+      "ayah": 47,
+      "word": 1
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 53,
+      "word": 4
+    },
+    "source": {
+      "ayah": 54,
+      "word": 4
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "target-only",
+    "target": {
+      "ayah": 91,
+      "word": 2
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "source-only",
+    "source": {
+      "ayah": 95,
+      "word": 2
+    }
+  },
+  {
+    "surah": 18,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 94,
+      "word": 10
+    },
+    "source": {
+      "ayah": 98,
+      "word": 10
+    }
+  },
+  {
+    "surah": 19,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 5
+    },
+    "source": {
+      "ayah": 2,
+      "word": 4
+    }
+  },
+  {
+    "surah": 19,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 6,
+      "word": 0
+    },
+    "source": {
+      "ayah": 7,
+      "word": 0
+    }
+  },
+  {
+    "surah": 19,
+    "strength": "target-only",
+    "target": {
+      "ayah": 66,
+      "word": 2
+    }
+  },
+  {
+    "surah": 19,
+    "strength": "source-only",
+    "source": {
+      "ayah": 66,
+      "word": 2
+    }
+  },
+  {
+    "surah": 20,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 4
+    },
+    "source": {
+      "ayah": 2,
+      "word": 3
+    }
+  },
+  {
+    "surah": 20,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 109,
+      "word": 7
+    },
+    "source": {
+      "ayah": 112,
+      "word": 7
+    }
+  },
+  {
+    "surah": 20,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 110,
+      "word": 2
+    },
+    "source": {
+      "ayah": 113,
+      "word": 2
+    }
+  },
+  {
+    "surah": 20,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 111,
+      "word": 6
+    },
+    "source": {
+      "ayah": 114,
+      "word": 6
+    }
+  },
+  {
+    "surah": 20,
+    "strength": "target-only",
+    "target": {
+      "ayah": 132,
+      "word": 7
+    }
+  },
+  {
+    "surah": 20,
+    "strength": "source-only",
+    "source": {
+      "ayah": 133,
+      "word": 7
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 4,
+      "word": 0
+    },
+    "source": {
+      "ayah": 4,
+      "word": 0
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "target-only",
+    "target": {
+      "ayah": 7,
+      "word": 5
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "source-only",
+    "source": {
+      "ayah": 7,
+      "word": 5
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "target-only",
+    "target": {
+      "ayah": 25,
+      "word": 7
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "source-only",
+    "source": {
+      "ayah": 25,
+      "word": 7
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 30,
+      "word": 0
+    },
+    "source": {
+      "ayah": 30,
+      "word": 0
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "target-only",
+    "target": {
+      "ayah": 79,
+      "word": 4
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "source-only",
+    "source": {
+      "ayah": 80,
+      "word": 4
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 88,
+      "word": 0
+    },
+    "source": {
+      "ayah": 89,
+      "word": 0
+    }
+  },
+  {
+    "surah": 21,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 98,
+      "word": 3
+    },
+    "source": {
+      "ayah": 99,
+      "word": 3
+    }
+  },
+  {
+    "surah": 22,
+    "strength": "target-only",
+    "target": {
+      "ayah": 45,
+      "word": 13
+    }
+  },
+  {
+    "surah": 22,
+    "strength": "source-only",
+    "source": {
+      "ayah": 47,
+      "word": 13
+    }
+  },
+  {
+    "surah": 22,
+    "strength": "target-only",
+    "target": {
+      "ayah": 60,
+      "word": 7
+    }
+  },
+  {
+    "surah": 22,
+    "strength": "source-only",
+    "source": {
+      "ayah": 62,
+      "word": 7
+    }
+  },
+  {
+    "surah": 23,
+    "strength": "target-only",
+    "target": {
+      "ayah": 83,
+      "word": 1
+    }
+  },
+  {
+    "surah": 23,
+    "strength": "source-only",
+    "source": {
+      "ayah": 82,
+      "word": 1
+    }
+  },
+  {
+    "surah": 23,
+    "strength": "target-only",
+    "target": {
+      "ayah": 83,
+      "word": 6
+    }
+  },
+  {
+    "surah": 23,
+    "strength": "source-only",
+    "source": {
+      "ayah": 82,
+      "word": 6
+    }
+  },
+  {
+    "surah": 24,
+    "strength": "target-only",
+    "target": {
+      "ayah": 35,
+      "word": 16
+    }
+  },
+  {
+    "surah": 24,
+    "strength": "source-only",
+    "source": {
+      "ayah": 35,
+      "word": 16
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "target-only",
+    "target": {
+      "ayah": 19,
+      "word": 5
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "source-only",
+    "source": {
+      "ayah": 19,
+      "word": 5
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "target-only",
+    "target": {
+      "ayah": 25,
+      "word": 4
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "source-only",
+    "source": {
+      "ayah": 25,
+      "word": 4
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 30,
+      "word": 7
+    },
+    "source": {
+      "ayah": 30,
+      "word": 7
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 32,
+      "word": 6
+    },
+    "source": {
+      "ayah": 32,
+      "word": 6
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "target-only",
+    "target": {
+      "ayah": 48,
+      "word": 4
+    }
+  },
+  {
+    "surah": 25,
+    "strength": "source-only",
+    "source": {
+      "ayah": 48,
+      "word": 4
+    }
+  },
+  {
+    "surah": 26,
+    "strength": "target-only",
+    "target": {
+      "ayah": 3,
+      "word": 6
+    }
+  },
+  {
+    "surah": 26,
+    "strength": "source-only",
+    "source": {
+      "ayah": 4,
+      "word": 6
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 3
+    },
+    "source": {
+      "ayah": 1,
+      "word": 3
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 6,
+      "word": 2
+    },
+    "source": {
+      "ayah": 6,
+      "word": 2
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 21,
+      "word": 6
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 21,
+      "word": 6
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 25,
+      "word": 11
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 25,
+      "word": 11
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 25,
+      "word": 13
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 25,
+      "word": 13
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 61,
+      "word": 11
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 59,
+      "word": 11
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 62,
+      "word": 20
+    },
+    "source": {
+      "ayah": 60,
+      "word": 20
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 63,
+      "word": 14
+    },
+    "source": {
+      "ayah": 61,
+      "word": 14
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 64,
+      "word": 10
+    },
+    "source": {
+      "ayah": 62,
+      "word": 10
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 65,
+      "word": 9
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 63,
+      "word": 9
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 65,
+      "word": 13
+    },
+    "source": {
+      "ayah": 63,
+      "word": 13
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 66,
+      "word": 10
+    },
+    "source": {
+      "ayah": 64,
+      "word": 10
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 69,
+      "word": 3
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 67,
+      "word": 3
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 78,
+      "word": 2
+    },
+    "source": {
+      "ayah": 76,
+      "word": 2
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 82,
+      "word": 5
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 80,
+      "word": 5
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 89,
+      "word": 16
+    },
+    "source": {
+      "ayah": 87,
+      "word": 16
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 90,
+      "word": 17
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 88,
+      "word": 17
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 94,
+      "word": 2
+    },
+    "source": {
+      "ayah": 92,
+      "word": 2
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "target-only",
+    "target": {
+      "ayah": 95,
+      "word": 10
+    }
+  },
+  {
+    "surah": 27,
+    "strength": "source-only",
+    "source": {
+      "ayah": 93,
+      "word": 10
+    }
+  },
+  {
+    "surah": 28,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 37,
+      "word": 0
+    },
+    "source": {
+      "ayah": 37,
+      "word": 0
+    }
+  },
+  {
+    "surah": 28,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 85,
+      "word": 4
+    },
+    "source": {
+      "ayah": 85,
+      "word": 4
+    }
+  },
+  {
+    "surah": 29,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 19,
+      "word": 11
+    },
+    "source": {
+      "ayah": 20,
+      "word": 11
+    }
+  },
+  {
+    "surah": 29,
+    "strength": "target-only",
+    "target": {
+      "ayah": 42,
+      "word": 4
+    }
+  },
+  {
+    "surah": 29,
+    "strength": "source-only",
+    "source": {
+      "ayah": 42,
+      "word": 4
+    }
+  },
+  {
+    "surah": 29,
+    "strength": "target-only",
+    "target": {
+      "ayah": 55,
+      "word": 8
+    }
+  },
+  {
+    "surah": 29,
+    "strength": "source-only",
+    "source": {
+      "ayah": 55,
+      "word": 8
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 38,
+      "word": 1
+    },
+    "source": {
+      "ayah": 39,
+      "word": 1
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "target-only",
+    "target": {
+      "ayah": 40,
+      "word": 9
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "source-only",
+    "source": {
+      "ayah": 41,
+      "word": 9
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 49,
+      "word": 2
+    },
+    "source": {
+      "ayah": 50,
+      "word": 2
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "target-only",
+    "target": {
+      "ayah": 51,
+      "word": 5
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "source-only",
+    "source": {
+      "ayah": 52,
+      "word": 5
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "target-only",
+    "target": {
+      "ayah": 56,
+      "word": 2
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "source-only",
+    "source": {
+      "ayah": 57,
+      "word": 2
+    }
+  },
+  {
+    "surah": 30,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 57,
+      "word": 5
+    },
+    "source": {
+      "ayah": 58,
+      "word": 5
+    }
+  },
+  {
+    "surah": 31,
+    "strength": "target-only",
+    "target": {
+      "ayah": 19,
+      "word": 14
+    }
+  },
+  {
+    "surah": 31,
+    "strength": "source-only",
+    "source": {
+      "ayah": 20,
+      "word": 14
+    }
+  },
+  {
+    "surah": 31,
+    "strength": "target-only",
+    "target": {
+      "ayah": 29,
+      "word": 7
+    }
+  },
+  {
+    "surah": 31,
+    "strength": "source-only",
+    "source": {
+      "ayah": 30,
+      "word": 7
+    }
+  },
+  {
+    "surah": 32,
+    "strength": "target-only",
+    "target": {
+      "ayah": 9,
+      "word": 1
+    }
+  },
+  {
+    "surah": 32,
+    "strength": "source-only",
+    "source": {
+      "ayah": 10,
+      "word": 1
+    }
+  },
+  {
+    "surah": 32,
+    "strength": "target-only",
+    "target": {
+      "ayah": 9,
+      "word": 5
+    }
+  },
+  {
+    "surah": 32,
+    "strength": "source-only",
+    "source": {
+      "ayah": 10,
+      "word": 5
+    }
+  },
+  {
+    "surah": 33,
+    "strength": "target-only",
+    "target": {
+      "ayah": 30,
+      "word": 7
+    }
+  },
+  {
+    "surah": 33,
+    "strength": "source-only",
+    "source": {
+      "ayah": 30,
+      "word": 7
+    }
+  },
+  {
+    "surah": 33,
+    "strength": "target-only",
+    "target": {
+      "ayah": 36,
+      "word": 11
+    }
+  },
+  {
+    "surah": 33,
+    "strength": "source-only",
+    "source": {
+      "ayah": 36,
+      "word": 11
+    }
+  },
+  {
+    "surah": 33,
+    "strength": "target-only",
+    "target": {
+      "ayah": 68,
+      "word": 7
+    }
+  },
+  {
+    "surah": 33,
+    "strength": "source-only",
+    "source": {
+      "ayah": 68,
+      "word": 7
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "target-only",
+    "target": {
+      "ayah": 17,
+      "word": 5
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "source-only",
+    "source": {
+      "ayah": 17,
+      "word": 5
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 31,
+      "word": 6
+    },
+    "source": {
+      "ayah": 31,
+      "word": 6
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "target-only",
+    "target": {
+      "ayah": 40,
+      "word": 1
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "source-only",
+    "source": {
+      "ayah": 40,
+      "word": 1
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "target-only",
+    "target": {
+      "ayah": 40,
+      "word": 4
+    }
+  },
+  {
+    "surah": 34,
+    "strength": "source-only",
+    "source": {
+      "ayah": 40,
+      "word": 4
+    }
+  },
+  {
+    "surah": 36,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 1
+    },
+    "source": {
+      "ayah": 2,
+      "word": 0
+    }
+  },
+  {
+    "surah": 36,
+    "strength": "target-only",
+    "target": {
+      "ayah": 21,
+      "word": 0
+    }
+  },
+  {
+    "surah": 36,
+    "strength": "target-only",
+    "target": {
+      "ayah": 21,
+      "word": 1
+    }
+  },
+  {
+    "surah": 36,
+    "strength": "source-only",
+    "source": {
+      "ayah": 22,
+      "word": 0
+    }
+  },
+  {
+    "surah": 36,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 68,
+      "word": 10
+    },
+    "source": {
+      "ayah": 69,
+      "word": 10
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "target-only",
+    "target": {
+      "ayah": 16,
+      "word": 0
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "source-only",
+    "source": {
+      "ayah": 16,
+      "word": 0
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "target-only",
+    "target": {
+      "ayah": 16,
+      "word": 5
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "source-only",
+    "source": {
+      "ayah": 16,
+      "word": 5
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "target-only",
+    "target": {
+      "ayah": 17,
+      "word": 0
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 17,
+      "word": 1
+    },
+    "source": {
+      "ayah": 17,
+      "word": 0
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 52,
+      "word": 1
+    },
+    "source": {
+      "ayah": 52,
+      "word": 1
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "target-only",
+    "target": {
+      "ayah": 53,
+      "word": 0
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "source-only",
+    "source": {
+      "ayah": 53,
+      "word": 0
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "target-only",
+    "target": {
+      "ayah": 53,
+      "word": 5
+    }
+  },
+  {
+    "surah": 37,
+    "strength": "source-only",
+    "source": {
+      "ayah": 53,
+      "word": 5
+    }
+  },
+  {
+    "surah": 38,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 1
+    },
+    "source": {
+      "ayah": 1,
+      "word": 1
+    }
+  },
+  {
+    "surah": 38,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 7,
+      "word": 0
+    },
+    "source": {
+      "ayah": 8,
+      "word": 0
+    }
+  },
+  {
+    "surah": 38,
+    "strength": "target-only",
+    "target": {
+      "ayah": 52,
+      "word": 2
+    }
+  },
+  {
+    "surah": 38,
+    "strength": "source-only",
+    "source": {
+      "ayah": 53,
+      "word": 2
+    }
+  },
+  {
+    "surah": 39,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 26,
+      "word": 5
+    },
+    "source": {
+      "ayah": 27,
+      "word": 5
+    }
+  },
+  {
+    "surah": 39,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 27,
+      "word": 0
+    },
+    "source": {
+      "ayah": 28,
+      "word": 0
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "target-only",
+    "target": {
+      "ayah": 26,
+      "word": 12
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "source-only",
+    "source": {
+      "ayah": 26,
+      "word": 12
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "source-only",
+    "source": {
+      "ayah": 26,
+      "word": 13
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "target-only",
+    "target": {
+      "ayah": 52,
+      "word": 2
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "source-only",
+    "source": {
+      "ayah": 52,
+      "word": 2
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "target-only",
+    "target": {
+      "ayah": 58,
+      "word": 12
+    }
+  },
+  {
+    "surah": 40,
+    "strength": "source-only",
+    "source": {
+      "ayah": 58,
+      "word": 12
+    }
+  },
+  {
+    "surah": 41,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 2,
+      "word": 3
+    },
+    "source": {
+      "ayah": 3,
+      "word": 3
+    }
+  },
+  {
+    "surah": 41,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 25,
+      "word": 6
+    },
+    "source": {
+      "ayah": 26,
+      "word": 6
+    }
+  },
+  {
+    "surah": 41,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 43,
+      "word": 2
+    },
+    "source": {
+      "ayah": 44,
+      "word": 2
+    }
+  },
+  {
+    "surah": 42,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 5,
+      "word": 3
+    },
+    "source": {
+      "ayah": 7,
+      "word": 3
+    }
+  },
+  {
+    "surah": 42,
+    "strength": "target-only",
+    "target": {
+      "ayah": 23,
+      "word": 11
+    }
+  },
+  {
+    "surah": 42,
+    "strength": "source-only",
+    "source": {
+      "ayah": 25,
+      "word": 11
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 2,
+      "word": 2
+    },
+    "source": {
+      "ayah": 3,
+      "word": 2
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "target-only",
+    "target": {
+      "ayah": 18,
+      "word": 4
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "source-only",
+    "source": {
+      "ayah": 19,
+      "word": 4
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 30,
+      "word": 4
+    },
+    "source": {
+      "ayah": 31,
+      "word": 4
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "target-only",
+    "target": {
+      "ayah": 71,
+      "word": 8
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "source-only",
+    "source": {
+      "ayah": 71,
+      "word": 8
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "target-only",
+    "target": {
+      "ayah": 85,
+      "word": 12
+    }
+  },
+  {
+    "surah": 43,
+    "strength": "source-only",
+    "source": {
+      "ayah": 85,
+      "word": 12
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 14,
+      "word": 3
+    },
+    "source": {
+      "ayah": 15,
+      "word": 3
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "target-only",
+    "target": {
+      "ayah": 15,
+      "word": 2
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "source-only",
+    "source": {
+      "ayah": 16,
+      "word": 2
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "target-only",
+    "target": {
+      "ayah": 15,
+      "word": 7
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "source-only",
+    "source": {
+      "ayah": 16,
+      "word": 7
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 19,
+      "word": 6
+    },
+    "source": {
+      "ayah": 20,
+      "word": 6
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "target-only",
+    "target": {
+      "ayah": 24,
+      "word": 7
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "source-only",
+    "source": {
+      "ayah": 25,
+      "word": 7
+    }
+  },
+  {
+    "surah": 46,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 28,
+      "word": 7
+    },
+    "source": {
+      "ayah": 29,
+      "word": 7
+    }
+  },
+  {
+    "surah": 47,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 16,
+      "word": 10
+    },
+    "source": {
+      "ayah": 15,
+      "word": 10
+    }
+  },
+  {
+    "surah": 47,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 25,
+      "word": 2
+    },
+    "source": {
+      "ayah": 24,
+      "word": 2
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "target-only",
+    "target": {
+      "ayah": 9,
+      "word": 0
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "source-only",
+    "source": {
+      "ayah": 9,
+      "word": 0
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "target-only",
+    "target": {
+      "ayah": 9,
+      "word": 3
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "target-only",
+    "target": {
+      "ayah": 9,
+      "word": 4
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "target-only",
+    "target": {
+      "ayah": 9,
+      "word": 5
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "source-only",
+    "source": {
+      "ayah": 9,
+      "word": 3
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "source-only",
+    "source": {
+      "ayah": 9,
+      "word": 4
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "source-only",
+    "source": {
+      "ayah": 9,
+      "word": 5
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "target-only",
+    "target": {
+      "ayah": 10,
+      "word": 22
+    }
+  },
+  {
+    "surah": 48,
+    "strength": "source-only",
+    "source": {
+      "ayah": 10,
+      "word": 22
+    }
+  },
+  {
+    "surah": 49,
+    "strength": "target-only",
+    "target": {
+      "ayah": 18,
+      "word": 9
+    }
+  },
+  {
+    "surah": 49,
+    "strength": "source-only",
+    "source": {
+      "ayah": 18,
+      "word": 9
+    }
+  },
+  {
+    "surah": 50,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 1
+    },
+    "source": {
+      "ayah": 1,
+      "word": 1
+    }
+  },
+  {
+    "surah": 50,
+    "strength": "target-only",
+    "target": {
+      "ayah": 3,
+      "word": 0
+    }
+  },
+  {
+    "surah": 50,
+    "strength": "source-only",
+    "source": {
+      "ayah": 3,
+      "word": 0
+    }
+  },
+  {
+    "surah": 50,
+    "strength": "target-only",
+    "target": {
+      "ayah": 32,
+      "word": 2
+    }
+  },
+  {
+    "surah": 50,
+    "strength": "source-only",
+    "source": {
+      "ayah": 32,
+      "word": 2
+    }
+  },
+  {
+    "surah": 50,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 45,
+      "word": 9
+    },
+    "source": {
+      "ayah": 45,
+      "word": 9
+    }
+  },
+  {
+    "surah": 53,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 20,
+      "word": 0
+    },
+    "source": {
+      "ayah": 20,
+      "word": 0
+    }
+  },
+  {
+    "surah": 53,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 46,
+      "word": 2
+    },
+    "source": {
+      "ayah": 47,
+      "word": 2
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 17,
+      "word": 2
+    },
+    "source": {
+      "ayah": 17,
+      "word": 2
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 22,
+      "word": 2
+    },
+    "source": {
+      "ayah": 22,
+      "word": 2
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 25,
+      "word": 0
+    },
+    "source": {
+      "ayah": 25,
+      "word": 0
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 32,
+      "word": 2
+    },
+    "source": {
+      "ayah": 32,
+      "word": 2
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 40,
+      "word": 2
+    },
+    "source": {
+      "ayah": 40,
+      "word": 2
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "target-only",
+    "target": {
+      "ayah": 41,
+      "word": 2
+    }
+  },
+  {
+    "surah": 54,
+    "strength": "source-only",
+    "source": {
+      "ayah": 41,
+      "word": 2
+    }
+  },
+  {
+    "surah": 55,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 2
+    },
+    "source": {
+      "ayah": 2,
+      "word": 1
+    }
+  },
+  {
+    "surah": 56,
+    "strength": "target-only",
+    "target": {
+      "ayah": 50,
+      "word": 5
+    }
+  },
+  {
+    "surah": 56,
+    "strength": "source-only",
+    "source": {
+      "ayah": 47,
+      "word": 7
+    }
+  },
+  {
+    "surah": 56,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 65,
+      "word": 2
+    },
+    "source": {
+      "ayah": 62,
+      "word": 2
+    }
+  },
+  {
+    "surah": 56,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 80,
+      "word": 1
+    },
+    "source": {
+      "ayah": 77,
+      "word": 1
+    }
+  },
+  {
+    "surah": 59,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 21,
+      "word": 3
+    },
+    "source": {
+      "ayah": 21,
+      "word": 3
+    }
+  },
+  {
+    "surah": 61,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 14,
+      "word": 4
+    },
+    "source": {
+      "ayah": 14,
+      "word": 4
+    }
+  },
+  {
+    "surah": 61,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 14,
+      "word": 5
+    },
+    "source": {
+      "ayah": 14,
+      "word": 5
+    }
+  },
+  {
+    "surah": 67,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 17,
+      "word": 0
+    },
+    "source": {
+      "ayah": 16,
+      "word": 0
+    }
+  },
+  {
+    "surah": 69,
+    "strength": "target-only",
+    "target": {
+      "ayah": 41,
+      "word": 6
+    }
+  },
+  {
+    "surah": 69,
+    "strength": "source-only",
+    "source": {
+      "ayah": 41,
+      "word": 6
+    }
+  },
+  {
+    "surah": 69,
+    "strength": "target-only",
+    "target": {
+      "ayah": 42,
+      "word": 5
+    }
+  },
+  {
+    "surah": 69,
+    "strength": "source-only",
+    "source": {
+      "ayah": 42,
+      "word": 5
+    }
+  },
+  {
+    "surah": 72,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 1,
+      "word": 11
+    },
+    "source": {
+      "ayah": 1,
+      "word": 11
+    }
+  },
+  {
+    "surah": 72,
+    "strength": "target-only",
+    "target": {
+      "ayah": 17,
+      "word": 7
+    }
+  },
+  {
+    "surah": 72,
+    "strength": "source-only",
+    "source": {
+      "ayah": 17,
+      "word": 7
+    }
+  },
+  {
+    "surah": 72,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 20,
+      "word": 0
+    },
+    "source": {
+      "ayah": 20,
+      "word": 0
+    }
+  },
+  {
+    "surah": 73,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 3,
+      "word": 4
+    },
+    "source": {
+      "ayah": 4,
+      "word": 4
+    }
+  },
+  {
+    "surah": 73,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 20,
+      "word": 29
+    },
+    "source": {
+      "ayah": 20,
+      "word": 29
+    }
+  },
+  {
+    "surah": 74,
+    "strength": "target-only",
+    "target": {
+      "ayah": 33,
+      "word": 1
+    }
+  },
+  {
+    "surah": 74,
+    "strength": "source-only",
+    "source": {
+      "ayah": 33,
+      "word": 1
+    }
+  },
+  {
+    "surah": 74,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 33,
+      "word": 2
+    },
+    "source": {
+      "ayah": 33,
+      "word": 2
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 16,
+      "word": 9
+    },
+    "source": {
+      "ayah": 17,
+      "word": 3
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 17,
+      "word": 3
+    },
+    "source": {
+      "ayah": 18,
+      "word": 3
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "target-only",
+    "target": {
+      "ayah": 19,
+      "word": 2
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "source-only",
+    "source": {
+      "ayah": 20,
+      "word": 2
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "target-only",
+    "target": {
+      "ayah": 20,
+      "word": 0
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "source-only",
+    "source": {
+      "ayah": 21,
+      "word": 0
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "target-only",
+    "target": {
+      "ayah": 36,
+      "word": 5
+    }
+  },
+  {
+    "surah": 75,
+    "strength": "source-only",
+    "source": {
+      "ayah": 37,
+      "word": 5
+    }
+  },
+  {
+    "surah": 76,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 23,
+      "word": 4
+    },
+    "source": {
+      "ayah": 23,
+      "word": 4
+    }
+  },
+  {
+    "surah": 76,
+    "strength": "target-only",
+    "target": {
+      "ayah": 30,
+      "word": 1
+    }
+  },
+  {
+    "surah": 76,
+    "strength": "source-only",
+    "source": {
+      "ayah": 30,
+      "word": 1
+    }
+  },
+  {
+    "surah": 79,
+    "strength": "target-only",
+    "target": {
+      "ayah": 10,
+      "word": 1
+    }
+  },
+  {
+    "surah": 79,
+    "strength": "source-only",
+    "source": {
+      "ayah": 10,
+      "word": 1
+    }
+  },
+  {
+    "surah": 79,
+    "strength": "target-only",
+    "target": {
+      "ayah": 11,
+      "word": 0
+    }
+  },
+  {
+    "surah": 79,
+    "strength": "source-only",
+    "source": {
+      "ayah": 11,
+      "word": 0
+    }
+  },
+  {
+    "surah": 81,
+    "strength": "target-only",
+    "target": {
+      "ayah": 24,
+      "word": 4
+    }
+  },
+  {
+    "surah": 81,
+    "strength": "source-only",
+    "source": {
+      "ayah": 24,
+      "word": 4
+    }
+  },
+  {
+    "surah": 84,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 21,
+      "word": 3
+    },
+    "source": {
+      "ayah": 21,
+      "word": 3
+    }
+  },
+  {
+    "surah": 85,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 21,
+      "word": 2
+    },
+    "source": {
+      "ayah": 21,
+      "word": 2
+    }
+  },
+  {
+    "surah": 88,
+    "strength": "target-only",
+    "target": {
+      "ayah": 11,
+      "word": 1
+    }
+  },
+  {
+    "surah": 88,
+    "strength": "source-only",
+    "source": {
+      "ayah": 11,
+      "word": 1
+    }
+  },
+  {
+    "surah": 96,
+    "strength": "weak-skeleton",
+    "target": {
+      "ayah": 7,
+      "word": 1
+    },
+    "source": {
+      "ayah": 7,
+      "word": 1
+    }
+  }
+]

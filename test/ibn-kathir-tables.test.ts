@@ -102,5 +102,11 @@ describe("selected Ibn Kathir readings", () => {
       expect(item.bazzi.length).toBeGreaterThan(0);
       expect(item.qunbul.length).toBeGreaterThan(0);
     }
+    expect(new Set(SELECTED_FARSH.map(x => x.id)).size).toBe(SELECTED_FARSH.length);
+    for (const item of SELECTED_FARSH) {
+      expect(item.lines.length).toBeGreaterThan(0);
+      expect(item.bazzi.length).toBeGreaterThan(0);
+      expect(item.qunbul.length).toBeGreaterThan(0);
+    }
   });
 });

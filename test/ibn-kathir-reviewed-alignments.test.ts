@@ -29,6 +29,30 @@ function word(path: string, surah: number, ayah: number, index: number): string 
 }
 
 describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
+  it("witnesses selected opening farsh in both transmitter prints", () => {
+    const sites = [
+      [9, 11, "bima-kanu-yukadhdhibun", "يُكَذِّبُونَ"],
+      [35, 0, "faazallahuma", "فَأَزَلَّهُمَا"],
+      [60, 51, "nabi-nubuwwa", "ٱلنَّبِيِّـۧنَ"],
+      [82, 17, "qulu-linnasi-husnan", "حُسۡنٗا"],
+      [84, 10, "tazzaharuna-tazzahara", "تَظَّٰهَرُونَ"],
+      [84, 17, "usara-tafduhum", "تَفۡدُوهُمُۥ"],
+      [97, 7, "mikail", "وَمِيكَٰٓـِٔيلَ"],
+      [101, 10, "walakinna-shayatina", "وَلَٰكِنَّ"],
+      [105, 1, "ma-nansakh", "نَنسَخۡ"],
+      [118, 6, "wa-la-tusalu", "تُسۡـَٔلُ"],
+      [125, 21, "faumattiuhu", "فَأُمَتِّعُهُۥ"],
+      [131, 0, "wa-wassa-biha", "وَوَصَّىٰ"],
+      [143, 33, "amma-yamalun-qibla", "يَعۡمَلُونَ"],
+      [176, 1, "laysa-albirru", "ٱلۡبِرُّ"],
+    ] as const;
+    for (const [ayah, index, id, printed] of sites) {
+      expect(SELECTED_FARSH.some(x => x.id === id)).toBe(true);
+      for (const path of ["vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", "vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json"]) {
+        expect(rawWord(path, 2, ayah, index)).toBe(printed);
+      }
+    }
+  });
   it("accounts for the seven gap pairs in each edition's own verse count", () => {
     const ledger = JSON.parse(readFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", "utf8")) as { "qunbul-hafs": ResidualReference[] };
     const remaining = remainingQunbulHafs(ledger["qunbul-hafs"]);
