@@ -28,7 +28,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
   names.add("ladunhi"); names.add("ladunni");
   names.add("maliki"); names.add("sirata");
   for (const name of ["yamalun-after-bighafil", "mikaal", "al-birr", "musin", "litukmilu", "yathurna", "qadruhu", "wasiyyatan", "yabsut", "juzan", "juzun", "niimma", "nukaffiru", "fadhanu", "nuwaffihim", "tabghuna", "turjauna", "hajj", "tafaalu", "tukfaruhu", "tajmauna", "yusa-biha", "al-awwalin", "yasrif", "fitnatahum", "nukadhdhibu", "nakunu", "yaqilun", "liyastabin", "khifyah", "bastatan", "liyasua", "sudfayn", "arina", "interrogative-aajamiyy", "an-kana"]) names.add(name);
-  for (const name of ["atuni-after-radman", "atuni-after-qala", "innaha", "tamanna"]) names.add(name);
+  for (const name of ["atuni-after-radman", "atuni-after-qala", "innaha", "tamanna", "risalatihi"]) names.add(name);
   for (const name of ["kitabihi", "nazzaah", "bishahadatihim", "nasb", "rabbil-mashriq", "ar-rijz", "idha", "dabara", "tumna", "nudhuran", "jimalatun", "suirat", "musadah", "umudin"]) names.add(name);
   for (const name of ["yakhdaun", "yakdhibun", "naghfir", "tazaharu", "tazahara", "tufaduhum", "fidyah", "taamu", "miskin", "fayudaifahu", "rabwah", "yuallimuhu", "tuallimun", "musawwimin", "tasaalun", "dafa"]) names.add(name);
   const failures: string[] = [];
@@ -49,7 +49,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
     } else if (entry.word === "baynakum") pair(NOON, "vowel", "damma", "fatha");
     else if (entry.word === "munzal") { pair(NOON, "vowel", null, "fatha"); pair(ZAIN, "shadda", false, true); }
     else if (entry.word === "hurrima") { pair(HAH, "vowel", "damma", "fatha"); pair(REH, "vowel", "kasra", "fatha"); }
-    else if (entry.word === "risalatihi-anam") pair(TEH, "vowel", "kasra", "fatha");
+    else if (entry.word === "risalatihi-anam" || entry.word === "risalatihi") pair(TEH, "vowel", "kasra", "fatha");
     else if (entry.word === "harajan") pair(REH, "vowel", "kasra", "fatha");
     else if (entry.word === "yassaadu") pair(AIN, "shadda", false, true);
     else if (entry.word === "yughshi") { pair(GHAIN, "vowel", "fatha", null); pair(SHEEN, "shadda", true, false); }
@@ -189,6 +189,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
       expect(hamza(a)?.tanwin, ref).toBe("damm"); expect(hamza(b)?.tanwin, ref).toBe("fath");
     }
     else if (entry.word === "liyuwaf") {
+      pair(LAM, "sukun", true, true);
       const secondWaw = (word: typeof a) => word.letters.filter((l) => l.base === WAW)[1];
       expect(secondWaw(a)?.vowel, ref).toBe("fatha"); expect(secondWaw(b)?.vowel, ref).toBeNull(); pair(FEH, "shadda", true, false);
     }

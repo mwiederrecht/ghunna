@@ -13,6 +13,36 @@ const checks: Record<string, Array<[string, "vowel" | "tanwin" | "sukun" | "shad
   litazula: [["ل", "vowel", "kasra"]], tubashshiruna: [["ن", "vowel", "fatha"], ["ن", "shadda", false]], yaqnatu: [["ن", "vowel", "fatha"]],
   tushaqquna: [["ن", "vowel", "fatha"]], tatawaffahum: [["ت", "present", true]], mufratun: [["ر", "vowel", "fatha"]], yatafayyau: [["ي", "present", true]],
   futinu: [["ف", "vowel", "damma"], ["ت", "vowel", "kasra"]], dayq: [["ض", "vowel", "fatha"]], khitan: [["خ", "vowel", "kasra"], ["ط", "sukun", true]],
+  "qul-isra": [["ق", "vowel", "damma"], ["ل", "sukun", true]], alimta: [["ت", "vowel", "fatha"]],
+  "miatin-sinin": [["ة", "tanwin", "kasr"]], yushriku: [["ي", "present", true], ["ك", "vowel", "damma"]], "takun-fiah": [["ت", "present", true]], alhaqqi: [["ق", "vowel", "kasra"]],
+  litughriqa: [["ت", "vowel", "damma"], ["ر", "vowel", "kasra"]], ahlaha: [["ل", "vowel", "fatha"]], kharjan: [["ر", "sukun", true]], fakharaju: [["ر", "vowel", "fatha"], ["ا", "present", true]],
+  istau: [["ط", "shadda", false]], tanfada: [["ت", "present", true]], "nunajji-shared": [["ج", "shadda", true]], maqaman: [["م", "vowel", "fatha"]], riyan: [["ء", "sukun", true]],
+  wawaladan: [["و", "vowel", "fatha"], ["ل", "vowel", "fatha"]], waladan: [["و", "vowel", "fatha"], ["ل", "vowel", "fatha"]],
+  liahlihi: [["ه", "vowel", "kasra"]], "inni-taha": [["إ", "vowel", "kasra"]], yukhayyalu: [["ي", "present", true]], sahirin: [["س", "vowel", "fatha"], ["ٰ", "present", true], ["ح", "vowel", "kasra"]],
+  anjaynakum: [["ن", "vowel", "fatha"]], waadnakum: [["ن", "vowel", "fatha"]], razaqnakum: [["ن", "vowel", "fatha"]], takhafu: [["ٰ", "present", true], ["ف", "vowel", "damma"]],
+  fayahilla: [["ح", "vowel", "kasra"]], yahlil: [["ل", "vowel", "kasra"]], yasmau: [["ي", "vowel", "fatha"], ["م", "vowel", "fatha"]], "as-summu": [["م", "vowel", "damma"]], mithqala: [["ل", "vowel", "fatha"]],
+  sukara: [["س", "vowel", "damma"], ["ك", "vowel", "fatha"], ["ٰ", "present", true]], liyaqta: [["ل", "sukun", true]], liyaqdu: [["ل", "sukun", true]], walyattawwafu: [["ل", "sukun", true]],
+  ahlaknaha: [["ن", "vowel", "fatha"]], "taduna-shared": [["ت", "present", true]], muajizin: [["ٰ", "present", true], ["ج", "shadda", false]],
+  lillahi: [["ل", "vowel", "kasra"], ["ه", "vowel", "kasra"]], sikhriyyan: [["س", "vowel", "kasra"]], annahum: [["أ", "vowel", "fatha"]], "turjauna-shared": [["ت", "vowel", "damma"], ["ج", "vowel", "fatha"]],
+  "qala-shared": [["ق", "vowel", "fatha"], ["ٰ", "present", true]], sahabun: [["ب", "tanwin", "damm"]], zulumatu: [["ت", "vowel", "damma"]], nuzzila: [["ز", "shadda", true], ["ز", "vowel", "kasra"], ["ل", "vowel", "fatha"]], "al-malaikatu": [["ة", "vowel", "damma"]],
+  "saba-naml": [["إ", "vowel", "kasra"]], "saba-saba": [["إ", "tanwin", "kasr"]], saqayha: [["ق", "vowel", "fatha"]], "bis-suqi": [["س", "vowel", "damma"]], suqihi: [["س", "vowel", "damma"]],
+  lanubayyitannahu: [["ن", "vowel", "damma"], ["ت", "vowel", "fatha"]], lanaqulanna: [["ن", "vowel", "fatha"]], "bihadi-naml": [["ب", "vowel", "kasra"], ["ه", "vowel", "fatha"], ["ي", "present", true]], "bihadi-rum": [["ب", "vowel", "kasra"], ["ه", "vowel", "fatha"], ["ي", "present", false]],
+  wanuriya: [["ن", "vowel", "damma"], ["ر", "vowel", "kasra"], ["ي", "vowel", "fatha"]], firauna: [["ن", "vowel", "fatha"]], wahamana: [["ن", "vowel", "fatha"]], wajunudahuma: [["د", "vowel", "fatha"]],
+  lanubawwiannahum: [["ب", "vowel", "fatha"], ["و", "vowel", "kasra"], ["و", "shadda", true]], "lamma-sabaru": [["ل", "vowel", "fatha"], ["م", "shadda", true]], "tamaluna-ahzab": [["ت", "present", true]], adhina: [["أ", "vowel", "fatha"]], fuzzia: [["ف", "vowel", "damma"], ["ز", "vowel", "kasra"], ["ز", "shadda", true]],
+  yakhsifa: [["ي", "present", true]], yursila: [["ي", "present", true]], yuidakum: [["ي", "present", true]], fayughriqakum: [["ي", "present", true]],
+  "najzi-kulla": [["ن", "vowel", "fatha"], ["ز", "vowel", "kasra"]], "kulla-najzi": [["ل", "vowel", "fatha"]], "tara-shared": [["ت", "vowel", "fatha"], ["ر", "vowel", "fatha"]], ilyasa: [["إ", "vowel", "kasra"]],
+  fawaqin: [["ف", "vowel", "fatha"]], bikhalisatin: [["ة", "tanwin", "kasr"]], ibadana: [["ع", "vowel", "kasra"], ["ب", "vowel", "fatha"], ["ٰ", "present", true]], "wa-akharu": [["ء", "vowel", "fatha"], ["ا", "present", true]], attakhadhnahum: [["أ", "vowel", "fatha"]],
+  amman: [["م", "shadda", true]], "salaman-zumar": [["س", "vowel", "fatha"], ["ل", "vowel", "fatha"]], abdahu: [["ع", "vowel", "fatha"], ["ب", "sukun", true]],
+  kashifatu: [["ت", "tanwin", null]], darrihi: [["ر", "vowel", "kasra"]], mumsikatu: [["ت", "tanwin", null]], rahmatihi: [["ت", "vowel", "kasra"]], fabima: [["ف", "present", true]], kabair: [["ب", "vowel", "fatha"], ["ٰ", "present", true], ["ئ", "vowel", "kasra"]],
+  "yursila-rasulan": [["ل", "vowel", "fatha"]], fayuhiya: [["ي", "vowel", "fatha"]], "an-kuntum": [["أ", "vowel", "fatha"]], ashahidu: [["ش", "vowel", "fatha"]], "ayatun-jathiyah": [["ت", "tanwin", "damm"]],
+  anifan: [["ا", "present", true]], "wa-amla": [["أ", "vowel", "fatha"], ["ل", "vowel", "fatha"]], darran: [["ض", "vowel", "fatha"]], kalama: [["ل", "vowel", "fatha"], ["ٰ", "present", true]], "tamalun-fath": [["ت", "present", true]],
+  shatahu: [["ط", "sukun", true]], faazarahu: [["ا", "present", true]], "assa-iqu": [["ٰ", "present", true], ["ع", "vowel", "kasra"]], waqawma: [["م", "vowel", "fatha"]],
+  afatumarunahu: [["ت", "vowel", "damma"], ["م", "vowel", "fatha"], ["ٰ", "present", true]], manata: [["ٰ", "present", true]], diza: [["ي", "present", true]], khushshaan: [["خ", "vowel", "damma"], ["ش", "vowel", "fatha"], ["ش", "shadda", true]], sayalamun: [["ي", "present", true]],
+  walhabbu: [["ب", "vowel", "damma"]], "dhu-alasf": [["و", "present", true]], warrayhanu: [["ن", "vowel", "damma"]], "dhi-aljalal": [["ي", "present", true]], bimawaqi: [["و", "vowel", "fatha"], ["ٰ", "present", true]], "akhadha-shared": [["أ", "vowel", "fatha"], ["خ", "vowel", "fatha"]], mithaqakum: [["ق", "vowel", "fatha"]], wakullan: [["ل", "tanwin", "fath"]], unzuruna: [["ٱ", "present", true], ["ظ", "vowel", "damma"]],
+  "atakum-hadid": [["ا", "present", true]], "huwa-hadid": [["ه", "present", true]], yukhribuna: [["خ", "sukun", true], ["ر", "shadda", false]], "yakunu-dawlah": [["ي", "present", true]], dawlatan: [["ة", "tanwin", "fath"]], "ansara-allah": [["ر", "vowel", "fatha"], ["ر", "tanwin", null]], tunjikum: [["ن", "vowel", null], ["ج", "shadda", false]], khushub: [["ش", "vowel", "damma"]],
+  "aamintum-mulk": [["ء", "vowel", "fatha"], ["أ", "vowel", "fatha"], ["م", "vowel", "kasra"]], fashuqan: [["ح", "sukun", true]], fasatalamun: [["ت", "present", true]], layuzliqunaka: [["ي", "vowel", "damma"]], qablahu: [["ق", "vowel", "fatha"], ["ب", "sukun", true]], takhfa: [["ت", "present", true]], maliyah: [["ه", "present", true]], sultaniyah: [["ه", "present", true]], hiyah: [["ه", "present", true]],
+  libadan: [["ل", "vowel", "kasra"]], labithina: [["ٰ", "present", true]], kidhdhaban: [["ذ", "shadda", true]], mahfuzin: [["ظ", "vowel", "kasra"]], almajidu: [["د", "vowel", "damma"]], qaddara: [["د", "shadda", true]], matlai: [["ل", "vowel", "fatha"]], "al-bariyya": [["ي", "shadda", true]], latarawunna: [["ت", "vowel", "fatha"]], jamaa: [["م", "shadda", false]],
+  "yayas-shared": [["ي", "sukun", true], ["ء", "vowel", "fatha"]], wayatanajawn: [["ت", "present", true], ["ن", "vowel", "fatha"], ["ٰ", "present", true], ["ج", "vowel", "fatha"]],
   "ya-abati": [["ت", "vowel", "kasra"]], "as-sihr-shared": [["ٱ", "present", true]], tattabiaanni: [["ن", "shadda", true]], "inni-hud": [["إ", "vowel", "kasra"]],
   amalun: [["م", "vowel", "fatha"], ["ل", "tanwin", "damm"]], "ghayru-amal": [["ر", "vowel", "damma"]],
   salaman: [["س", "vowel", "fatha"], ["ل", "vowel", "fatha"], ["ٰ", "present", true]],
@@ -141,17 +171,22 @@ it.skipIf(!existsSync(path))("checks features in the additional source-cited sha
   const verses = new Map(rows.map((v) => [`${v.sura_no}:${v.aya_no}`, v.aya_text]));
   const failures: string[] = [];
   const selected = SHUBAH_FARSH.filter((e) => checks[e.word]);
-  expect(selected.length).toBe(409);
+  expect(selected.length).toBe(573);
   for (const entry of selected) {
     const ref = `${entry.surah}:${entry.ayah}:${entry.word}`;
     const text = verses.get(`${entry.surah}:${entry.ayah}`)!.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
     const word = tokenizeKfgqpcUthmani(text).words[entry.wordIndex]!;
     for (const [base, key, expected] of checks[entry.word]!) {
       const matches = word.letters.filter((l) => l.base === base.codePointAt(0));
-      const letter = ((entry.word === "bishihabin" && base === "ب") || (entry.word === "khilalun" && base === "ل") || (entry.word === "bukhl" && base === "ب") || (entry.word === "wathuluthahu" && base === "ث")) ? matches.at(-1) : matches[0];
+      const letter = ((entry.word === "yayas-shared" && base === "ي") || (entry.word === "fayuhiya" && base === "ي") || (entry.word === "liahlihi" && base === "ه") || (entry.word === "anjaynakum" && base === "ن") || (entry.word === "wawaladan" && base === "و") || (entry.word === "bishihabin" && base === "ب") || (entry.word === "khilalun" && base === "ل") || (entry.word === "bukhl" && base === "ب") || (entry.word === "wathuluthahu" && base === "ث")) ? matches.at(-1) : matches[0];
       const value = key === "present" ? !!letter : letter?.[key];
       if (value !== expected) failures.push(`${ref}:${base}:${key}=${String(value)} expected ${String(expected)}`);
     }
+    if (["manata", "diza", "al-bariyya"].includes(entry.word) && word.letters.some((l) => HAMZA_FAMILY.has(l.base))) failures.push(`${ref}:unexpected hamzah`);
+    if (entry.word === "saba-naml" && !word.letters.some((l) => l.base === "إ".codePointAt(0) && l.hints.includes(0x06ed))) failures.push(`${ref}:missing printed low mīm for tanwīn`);
+    if (["saqayha", "bis-suqi", "suqihi"].includes(entry.word) && word.letters.some((l) => HAMZA_FAMILY.has(l.base))) failures.push(`${ref}:unexpected hamzah`);
+    if (entry.word === "lanaqulanna" && word.letters.filter((l) => l.base === "ل".codePointAt(0)).at(-1)?.vowel !== "fatha") failures.push(`${ref}:second lam vowel`);
+    if (entry.word === "nunajji-shared" && word.letters.filter((l) => l.base === "ن".codePointAt(0))[1]?.vowel !== "fatha") failures.push(`${ref}:second nun vowel`);
     if (entry.word === "litazula" && word.letters.filter((l) => l.base === "ل".codePointAt(0)).at(-1)?.vowel !== "fatha") failures.push(`${ref}:second lam vowel`);
     if (entry.word === "waladdaru" && word.letters.filter((l) => l.base === "ل".codePointAt(0)).length !== 2) failures.push(`${ref}:expected two lām letters`);
     if (entry.word === "as-sihr-shared" && word.letters[0]?.base !== "ٱ".codePointAt(0)) failures.push(`${ref}:unexpected interrogative hamzah`);

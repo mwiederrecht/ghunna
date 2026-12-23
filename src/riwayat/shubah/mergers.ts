@@ -82,6 +82,12 @@ export const SHUBAH_MERGERS = {
   "irkab-maana": { line: 284, readings: ["merge"] },
   "yalhath-dhalik": { line: 284, readings: ["merge"] },
   "maliyah-halak": { line: 276, readings: ["merge", "clear-with-sakt"] },
+  "saffat-saffan": { line: 993, readings: ["clear"], hafs: "clear" },
+  "zajirat-zajran": { line: 993, readings: ["clear"], hafs: "clear" },
+  "taliyat-dhikran": { line: 993, readings: ["clear"], hafs: "clear" },
+  "dhariyat-dharwan": { line: 993, readings: ["clear"], hafs: "clear" },
+  "mulqiyat-dhikran": { line: 994, readings: ["clear"], hafs: "clear" },
+  "mughirat-subhan": { line: 994, readings: ["clear"], hafs: "clear" },
 } as const;
 export type ShubahMergerCase = keyof typeof SHUBAH_MERGERS;
 export function shubahMerger(kind: ShubahMergerCase): (typeof SHUBAH_MERGERS)[ShubahMergerCase] {

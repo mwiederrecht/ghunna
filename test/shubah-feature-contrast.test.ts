@@ -57,6 +57,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))(
         : entry.word === "talaqqaf" ? [...at(LAM, [1, 4]), ...at(QAF, [3])]
         : entry.word === "ladunni" ? [...at(DAL, [1]), ...at(NOON, [3])]
         : entry.word === "udkhulu" ? [[0, 0], [0, 1], ...at(KHAH, [1])]
+        : entry.word === "amrahu" ? [...at(REH, [1]), ...at(HEH, [1]), [a.letters.length - 1, 0]]
         : entry.word === "atuni-after-radman" || entry.word === "atuni-after-qala" ? [[0, 0], [0, 1], [1, 0], [1, 4]]
         : entry.word === "tunazzalu" ? [...at(TEH, [0]), ...at(ZAIN, [1])]
         : entry.word === "liyuwaf" ? [[a.letters.flatMap((l, i) => l.base === WAW ? [i] : [])[1]!, 1], ...at(FEH, [3])]

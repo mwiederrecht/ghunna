@@ -21,6 +21,13 @@ describe("Shuʿbah cited merger decisions", () => {
     expect(shubahMerger("nakhsif-bihim")).toEqual({ line: 278, readings: ["clear"] });
     expect(shubahMerger("udhtu")).toEqual({ line: 279, readings: ["clear"] });
     expect(shubahMerger("jazm-ra-before-lam")).toEqual({ line: 280, readings: ["clear"] });
+    for (const name of ["saffat-saffan", "zajirat-zajran", "taliyat-dhikran", "dhariyat-dharwan"] as const) {
+      expect(decideShubahMerger(name, { stopAfterFirst: false })).toEqual({ line: 993, readings: ["clear"], hafs: "clear" });
+      expect(decideShubahMerger(name, { stopAfterFirst: true })).toBeUndefined();
+    }
+    for (const name of ["mulqiyat-dhikran", "mughirat-subhan"] as const) {
+      expect(decideShubahMerger(name, { stopAfterFirst: false })).toEqual({ line: 994, readings: ["clear"], hafs: "clear" });
+    }
   });
   it("handles shared small mergers only in the cited lexical families", () => {
     const context = { firstIsSakin: true, stopAfterFirst: false };

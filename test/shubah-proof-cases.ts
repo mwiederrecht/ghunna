@@ -11,7 +11,7 @@ export const personOnly = new Set([
 ]);
 
 export const contrasts: Record<string, "base" | "vowel" | "tanwin" | "shadda"> = {
-  talaqqaf: "shadda", ladunni: "shadda", udkhulu: "base", "atuni-after-radman": "base", "atuni-after-qala": "base",
+  talaqqaf: "shadda", ladunni: "shadda", udkhulu: "base", amrahu: "vowel", "atuni-after-radman": "base", "atuni-after-qala": "base",
   tunazzalu: "base", liyuwaf: "shadda", faamiyat: "vowel",
   sawaun: "tanwin", sinwanin: "tanwin", jibril: "base", musadah: "base", tanaush: "base",
   ustukhlifa: "vowel", nasb: "vowel", umudin: "vowel", daban: "vowel", mutimm: "tanwin",
@@ -65,6 +65,11 @@ export const insertedLetters: Record<string, { side: "shubah" | "hafs"; base: st
   amilat: { side: "hafs", base: "ه" }, tashtahi: { side: "hafs", base: "ه", last: true },
   jaana: { side: "shubah", base: "ٰ", last: true },
 };
+export const interrogativeNames = new Set(["ainna", "ainnakum", "ainnakum-ankabut", "ainna-lamughramun", "an-kana"]);
+export const alifAndVowelNames = new Set(["qatalu", "asawirah", "masakinihim", "kitabihi", "lilkitab", "azman", "al-azm", "hifzan", "hirm", "risalatihi"]);
+export const finalLongVowelNames = new Set(["yusa-biha", "yujaza"]);
+export const lexicalShapeNames = new Set(["yassaadu", "hayıya", "nujji", "qul-rabbi", "qul-awalaw", "idha", "dabara"]);
+export const complexShapeNames = new Set(["mikaal", "fadhanu", "al-awwalin", "risalatihi-anam", "aamantum", "bais", "murjaun", "lifityatihi", "liyasua", "ladunhi", "hamiyah", "durriun", "athari", "nimatan"]);
 
 /** The source-described added long alif and the letter it follows. */
 export const alifCases: Record<string, { side: "shubah" | "hafs"; after: string }> = {

@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { inspectShubahVerse } from "../src/riwayat/shubah/coverage.js";
-import { alifCases, contrasts, families, hamzaShapeNames, haNames, insertedLetters, personOnly, soundNames, specificNames, stopNames } from "./shubah-proof-cases.js";
+import { alifAndVowelNames, alifCases, complexShapeNames, contrasts, families, finalLongVowelNames, hamzaShapeNames, haNames, insertedLetters, interrogativeNames, lexicalShapeNames, personOnly, soundNames, specificNames, stopNames } from "./shubah-proof-cases.js";
 
 const paths = ["vendor/riwayat/kfgqpc/shouba/ShoubaData08.json", "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"];
 // Companion full-difference tests must pass for these manifests to represent
@@ -26,7 +26,7 @@ it.skipIf(paths.some((p) => !existsSync(p)))("lists both positions of difference
       if (d.category !== "unreviewed") { conventions++; continue; }
       const key = `${ref}:${d.shubahIndices[0]}`;
       const proven = multiLetter.has(key) || d.candidateEntries.some((id) =>
-        Object.hasOwn(alifCases, id) || Object.hasOwn(insertedLetters, id) || families.has(id) || hamzaShapeNames.has(id) || haNames.has(id) || stopNames.has(id) || soundNames.has(id) || id.startsWith("opening-inclination-") || personOnly.has(id) ||
+        Object.hasOwn(alifCases, id) || alifAndVowelNames.has(id) || complexShapeNames.has(id) || finalLongVowelNames.has(id) || Object.hasOwn(insertedLetters, id) || interrogativeNames.has(id) || lexicalShapeNames.has(id) || families.has(id) || hamzaShapeNames.has(id) || haNames.has(id) || stopNames.has(id) || soundNames.has(id) || id.startsWith("opening-inclination-") || personOnly.has(id) ||
         Object.hasOwn(contrasts, id) || specificNames.has(id) || (id.startsWith("yah-") && id !== "yah-ibadi"));
       if (proven) withCompanionChecks++;
       else remaining.push(`${ref}:s${d.shubahIndices.join(",")}:h${d.hafsIndices.join(",")}:${d.candidateEntries.join("+")}`);
