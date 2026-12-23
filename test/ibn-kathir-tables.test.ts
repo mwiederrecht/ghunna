@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { SELECTED_FARSH } from "../src/riwayat/ibn-kathir/selected-farsh.js";
+import { BAZZI_DOUBLED_TA, BAZZI_DISPUTED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
+import { CROSS_HAMZAS, CROSS_HAMZA_SPECIALS, BAZZI_LENGTH_PAIRS } from "../src/riwayat/ibn-kathir/cross-hamzas.js";
+import { SELECTED_USUL } from "../src/riwayat/ibn-kathir/selected-usul.js";
+
+const entry = (id: string) => {
+  const item = SELECTED_USUL.find(x => x.id === id);
+  if (!item) throw new Error(`missing ${id}`);
+  return item;
+};
+
+describe("selected Ibn Kathir readings", () => {
+  it("keeps mim sila in connection but not before a sakin or at a stop", () => {
+    for (const transmitter of ["bazzi", "qunbul"] as const) {
+      expect(entry("mim-jam-moving")[transmitter]).toEqual(["mim-damma-with-waw"]);
+      expect(entry("mim-jam-sakin")[transmitter]).toEqual(["mim-damma-without-waw"]);
+      expect(entry("mim-jam-stop")[transmitter]).toEqual(["mim-sukun"]);
+      expect(entry("ha-kinaya-before-sakin")[transmitter]).toEqual(["short-ha"]);
+      expect(entry("ha-kinaya-before-moving")[transmitter]).toEqual(["ha-with-sila"]);
+    }
+  });
+  it("retains transmitter-specific sirat and irkab alternatives", () => {
+    expect(entry("sirat").bazzi).toEqual(["sad"]);
+    expect(entry("sirat").qunbul).toEqual(["sin"]);
+    expect(entry("irkab-maana").bazzi).toEqual(["izhar", "idgham"]);
+    expect(entry("irkab-maana").qunbul).toEqual(["idgham"]);
+    expect(entry("yuadhdhib-man-baqara").bazzi).toEqual(["izhar"]);
+  });
+  it("keeps the two-word hamza cases and constrained lengths distinct", () => {
+    expect(new Set(CROSS_HAMZAS.map(x => `${x.first}-${x.second}`)).size).toBe(8);
+    const same = CROSS_HAMZAS.find(x => x.id === "same-fath")!;
+    expect(same.bazzi[0]).toMatchObject({ first: "dropped", second: "realized", precedingCounts: [2, 4] });
+    expect(same.qunbul.map(x => x.second)).toEqual(["softened", "alif", "alif"]);
+    expect(BAZZI_LENGTH_PAIRS.every(x => x.munfasil === 2)).toBe(true);
+    expect(CROSS_HAMZA_SPECIALS.find(x => x.id === "jaa-ala")!.ways).toHaveLength(3);
+  });
+  it("distinguishes the open-ta and hayhat stops and the optional ha", () => {
+    expect(entry("feminine-open-ta-stop").bazzi).toEqual(["ha"]);
+    expect(entry("feminine-open-ta-stop").qunbul).toEqual(["ha"]);
+    expect(entry("hayhat-stop").bazzi).toEqual(["ha"]);
+    expect(entry("hayhat-stop").qunbul).toEqual(["ta"]);
+    expect(entry("interrogative-ma-stop").bazzi).toEqual(["added-ha", "no-added-ha"]);
+    expect(entry("interrogative-ma-stop").qunbul).toEqual(["no-added-ha"]);
+  });
+  it("records the Quran naql and transmitter split in khutuwat", () => {
+    const quran = SELECTED_FARSH.find(x => x.id === "quran")!;
+    expect(quran.lines).toEqual([502]);
+    expect(quran.bazzi).toEqual(["ra-naql-no-hamza"]);
+    expect(quran.qunbul).toEqual(quran.bazzi);
+    const khutuwat = SELECTED_FARSH.find(x => x.id === "khutuwat")!;
+    expect(khutuwat.bazzi).toEqual(["ta-sukun"]);
+    expect(khutuwat.qunbul).toEqual(["ta-damma"]);
+  });
+  it("records the thirty-one doubled ta sites separately from disputed route exclusions", () => {
+    expect(BAZZI_DOUBLED_TA).toHaveLength(31);
+    expect(new Set(BAZZI_DOUBLED_TA.map(x => `${x.surah}:${x.phrase}`)).size).toBe(31);
+    expect(BAZZI_DOUBLED_TA.every(x => x.bazzi === "doubled-in-connection" && x.qunbul === "single")).toBe(true);
+    expect(BAZZI_DISPUTED_TA.map(x => x.selected)).toEqual(["single", "single"]);
+  });
+  it("carries poem locations and nonempty transmitter readings", () => {
+    expect(new Set(SELECTED_USUL.map(x => x.id)).size).toBe(SELECTED_USUL.length);
+    for (const item of SELECTED_USUL) {
+      expect(item.lines.length).toBeGreaterThan(0);
+      expect(item.bazzi.length).toBeGreaterThan(0);
+      expect(item.qunbul.length).toBeGreaterThan(0);
+    }
+  });
+});

@@ -1,0 +1,79 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { tokenizeKfgqpc } from "../src/riwayat/common/kfgqpc-tokenizer.js";
+import { alignmentLedger, type WordRef } from "../src/riwayat/ibn-kathir/alignment-ledger.js";
+
+type Row = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
+function corpus(path: string): Map<number, WordRef[]> {
+  const records = JSON.parse(readFileSync(path, "utf8")) as Row[];
+  const surahs = new Map<number, WordRef[]>();
+  for (const record of records) {
+    const surah = record.sura_no ?? record.sora;
+    if (!surah) throw new Error("Missing surah reference");
+    const text = record.aya_text.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
+    if (text === record.aya_text) throw new Error(`Missing verse suffix: ${surah}:${record.aya_no}`);
+    const row = surahs.get(surah) ?? [];
+    // This inventory uses only a coarse letter skeleton for matching. Keep
+    // each original whitespace-delimited print word separately and intact;
+    // the shared KFGQPC sound tokenizer does not yet support these editions.
+    const printedWords = text.split(/[ \u00a0]+/u).filter(Boolean);
+    let index = 0;
+    for (const print of printedWords) {
+      const letters = [...print.normalize("NFKD")].filter(ch => /\p{L}/u.test(ch)).join("").replace(/\u066e/gu, "ي");
+      if (!letters) {
+        if (/^[\u06d6-\u06ed]+$/u.test(print)) continue; // standalone section or stop sign
+        throw new Error(`No letter skeleton: ${surah}:${record.aya_no}:${index}`);
+      }
+      const word = tokenizeKfgqpc(letters).words[0]!;
+      row.push({ ayah: record.aya_no, index: index++, word, print });
+    }
+    surahs.set(surah, row);
+  }
+  return surahs;
+}
+
+function count(rows: ReturnType<typeof alignmentLedger>) {
+  return { exact: rows.filter(x => x.strength === "exact-skeleton").length,
+    weak: rows.filter(x => x.strength === "weak-skeleton").length,
+    targetOnly: rows.filter(x => x.strength === "target-only").length,
+    sourceOnly: rows.filter(x => x.strength === "source-only").length,
+    printDifferent: rows.filter(x => x.printDiffers).length };
+}
+
+describe("Ibn Kathir provisional alignment inventory", () => {
+  it("retains every word on both sides of each whole-surah pair", () => {
+    const corpora = [
+      corpus("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json"),
+      corpus("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json"),
+      corpus("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"),
+    ];
+    const totals = [];
+    const residuals: Record<string, unknown[]> = {};
+    const names = ["bazzi-qunbul", "bazzi-hafs", "qunbul-hafs"];
+    for (const [a, b] of [[0, 1], [0, 2], [1, 2]] as const) {
+      const all: ReturnType<typeof alignmentLedger> = [];
+      const name = names[totals.length]!;
+      const pending: unknown[] = [];
+      residuals[name] = pending;
+      for (let surah = 1; surah <= 114; surah++) {
+        const target = corpora[a]!.get(surah)!, source = corpora[b]!.get(surah)!;
+        expect(target?.length).toBeGreaterThan(0);
+        expect(source?.length).toBeGreaterThan(0);
+        const rows = alignmentLedger(target, source);
+        expect(rows.flatMap(x => x.target ? [x.target] : [])).toEqual(target);
+        expect(rows.flatMap(x => x.source ? [x.source] : [])).toEqual(source);
+        all.push(...rows);
+        const ref = (value: WordRef | undefined) => value && ({ ayah: value.ayah, word: value.index });
+        for (const row of rows) if (row.strength !== "exact-skeleton") {
+          pending.push({ surah, strength: row.strength, target: ref(row.target), source: ref(row.source) });
+        }
+      }
+      totals.push(count(all));
+
+    }
+    if (process.env.IBN_KATHIR_WRITE_RESIDUALS === "1") {
+      writeFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", JSON.stringify(residuals, null, 2) + "\n");
+    }
+    console.log("Alignment inventories (Bazzi–Qunbul, Bazzi–Hafs, Qunbul–Hafs):", totals);
+  }, 180000);
+});
