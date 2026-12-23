@@ -49,16 +49,24 @@ The remaining one-to-two word split is the first oath in al-Qiyama. This
 overlay does not review the exact-skeleton population, decide which alternative
 a print encodes, or settle the pairings with Hafs.
 
-`bazzi-qunbul-print-differences.json` lists references for all 216 matched
-pairs with unequal print strings. Twenty are weak-skeleton pairs represented
-in the reviewed overlay. Of the 196 identical-skeleton print differences,
-45 sirat pairs, all 31 source-named doubled-ta pairs, the 13 preceding
-long-vowel differences, the two al-Araf nun/lanata words, 43 following words
-of source-identified hamza junctions, and 11 khutuwat, ha antum, yabsut and
-bastatan pairs have been checked against the source rules. One Qunbul print
-slip is recorded. The other 50 still need sound-level review. Print inequality can be a sign or spelling difference,
-and print equality can still conceal a difference in the reading. The list
-therefore does not close the source-to-text proof.
+`reviewed-hafs-alignments.ts` links seven Qunbul–Hafs gap pairs in
+al-Baqara to the cited farsh entries, and reviews 18 weak pairs there: 15
+spellings of Ibrahim and three other source-identified words. The references
+use each edition's verse numbering. After subtracting these pairs the raw
+Qunbul–Hafs ledger still has 142 Qunbul-only references, 139 Hafs-only
+references and 114 weak pairs. Having no gap or weak pair left in al-Baqara
+does not review its exact-skeleton matches or establish its complete sound
+differences. `unreviewed-qunbul-hafs.json` is the reference-only remainder;
+regenerate it with `IBN_KATHIR_WRITE_HAFS_RESIDUALS=1` and
+`test/ibn-kathir-reviewed-alignments.test.ts` through `bin/heavy`.
+
+`bazzi-qunbul-print-differences.json` lists all 216 matched pairs with
+unequal print strings. The reviewed overlays identify the 20 weak-skeleton
+pairs and 189 of the 196 exact-skeleton pairs, including one documented
+Qunbul print slip and two stop-sign-only differences. The remaining seven
+pairs are the six mode-sensitive stop-yāʾ questions and the al-Inshiqaq
+final-yeh encoding question. A print match can still conceal a reading
+change; this inventory does not close the source-to-text proof.
 
 `allai.ts` couples al-Bazzi's vowel length and stop performance for *al-lai*
 and records the disagreement on its merger before *yaisna*: al-Wafi on 131
@@ -71,7 +79,7 @@ The same file separately lists six Qunbul small-yāʾ print observations on
 *hādin*, *wālin*, *wāqin*, and *bāqin*. The source gives yāʾ at a stop and
 tanwīn in connection; whether the printed small yāʾ encodes only a stop form
 is a mode-aware reader question, so these are not classified as print slips.
-`unreviewed-print-differences.json` is the 50-reference remainder after
+`unreviewed-print-differences.json` is the seven-reference remainder after
 those reviewed cases. Regenerate it with `IBN_KATHIR_WRITE_PRINT_REVIEW=1`
 and `test/ibn-kathir-reviewed-alignments.test.ts` through `bin/heavy`.
 The filter is an audit over the two supplied prints, not a rule selector.

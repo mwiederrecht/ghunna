@@ -13,6 +13,19 @@ const entry = (id: string) => {
 };
 
 describe("selected Ibn Kathir readings", () => {
+  it("records the unnamed remaining readers in the opening farsh", () => {
+    for (const [id, lines, reading] of [
+      ["bima-kanu-yukadhdhibun", [446], "ya-damma-kaf-fath-dhal-shadda"],
+      ["qila-and-related-pure-kasra", [447, 448], "pure-kasra"],
+      ["huwa-hiya-prefixed", [449, 450], "huwa-ha-damma-hiya-ha-kasra"],
+      ["faazallahuma", [451], "lam-shadda-no-preceding-alif"],
+    ] as const) {
+      const item = SELECTED_FARSH.find(x => x.id === id)!;
+      expect(item.lines).toEqual(lines);
+      expect(item.bazzi).toEqual([reading]);
+      expect(item.qunbul).toEqual([reading]);
+    }
+  });
   it("keeps mim sila in connection but not before a sakin or at a stop", () => {
     for (const transmitter of ["bazzi", "qunbul"] as const) {
       expect(entry("mim-jam-moving")[transmitter]).toEqual(["mim-damma-with-waw"]);

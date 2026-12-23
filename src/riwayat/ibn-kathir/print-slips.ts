@@ -23,3 +23,12 @@ export const QUNBUL_STOP_YA_PRINT_QUESTIONS = [
   { surah: 13, ayah: 38, word: 19 },
   { surah: 16, ayah: 96, word: 6 },
 ].map(ref => ({ ...ref, lines: [794], entry: "hadin-walin-waqin-baqin-stop", status: "stop-versus-connection-encoding-unresolved" }));
+
+/** The source gives the same final long alif for both transmitters here.
+ * The Bazzi JSON ends with U+064A without a superscript alif; the Qunbul
+ * JSON adds U+0670. Whether the unmarked final yeh itself represents the
+ * intended alif in this encoding is not yet established. */
+export const PRINT_ENCODING_QUESTIONS = [
+  { edition: "bazzi", surah: 84, ayah: 12, word: 0, entry: "wa-yusalla-saira", lines: [1106],
+    status: "final-yeh-alif-encoding-unresolved" },
+] as const;

@@ -1,19 +1,25 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { REVIEWED_BAZZI_QUNBUL, REVIEWED_SAME_FATH_FIRST_WORDS, REVIEWED_SAME_VOWEL_OTHER_FIRST_WORDS, REVIEWED_JAA_ALA_SECOND_WORDS, REVIEWED_BAZZI_QUNBUL_WEAK, REVIEWED_SAME_VOWEL_WEAK, remainingBazziQunbul, type ResidualReference, type GapReference } from "../src/riwayat/ibn-kathir/reviewed-alignments.js";
-import { REVIEWED_PRINT_SITES } from "../src/riwayat/ibn-kathir/reviewed-print-sites.js";
+import { REVIEWED_QUNBUL_HAFS, REVIEWED_QUNBUL_HAFS_IBRAHIM, REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, remainingQunbulHafs } from "../src/riwayat/ibn-kathir/reviewed-hafs-alignments.js";
+import { REVIEWED_ZAIDA_PRINT_SITES } from "../src/riwayat/ibn-kathir/ya-zawaid-sites.js";
+import { ALLAI } from "../src/riwayat/ibn-kathir/allai.js";
+import { YA_ZAWAID } from "../src/riwayat/ibn-kathir/ya-zawaid.js";
+import { REVIEWED_IDAFA_PRINT_SITES } from "../src/riwayat/ibn-kathir/ya-idafa-sites.js";
+import { IDAFA_SITES } from "../src/riwayat/ibn-kathir/ya-idafa.js";
+import { REVIEWED_PRINT_SITES, STRUCTURAL_PRINT_DIFFERENCES } from "../src/riwayat/ibn-kathir/reviewed-print-sites.js";
 import { BAZZI_TA_SITES } from "../src/riwayat/ibn-kathir/bazzi-ta-sites.js";
 import { BAZZI_DOUBLED_TA } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
-import { PRINT_SLIPS, QUNBUL_STOP_YA_PRINT_QUESTIONS } from "../src/riwayat/ibn-kathir/print-slips.js";
+import { PRINT_SLIPS, PRINT_ENCODING_QUESTIONS, QUNBUL_STOP_YA_PRINT_QUESTIONS } from "../src/riwayat/ibn-kathir/print-slips.js";
 import { SELECTED_FARSH } from "../src/riwayat/ibn-kathir/selected-farsh.js";
 import { SELECTED_USUL } from "../src/riwayat/ibn-kathir/selected-usul.js";
 
-interface Row { sura_no: number; aya_no: number; aya_text: string }
+interface Row { sura_no?: number; sora?: number; aya_no: number; aya_text: string }
 const cache = new Map<string, Row[]>();
 function rawWord(path: string, surah: number, ayah: number, index: number): string {
   let rows = cache.get(path);
   if (!rows) { rows = JSON.parse(readFileSync(path, "utf8")) as Row[]; cache.set(path, rows); }
-  const verse = rows.find(x => x.sura_no === surah && x.aya_no === ayah);
+  const verse = rows.find(x => (x.sura_no ?? x.sora) === surah && x.aya_no === ayah);
   if (!verse) throw new Error(`missing verse ${surah}:${ayah}`);
   const words = verse.aya_text.split(/[ \u00a0]+/u).slice(0, -1).filter(w => /\p{L}/u.test(w.normalize("NFKD")));
   return words[index]!;
@@ -21,6 +27,46 @@ function rawWord(path: string, surah: number, ayah: number, index: number): stri
 function word(path: string, surah: number, ayah: number, index: number): string {
   return [...rawWord(path, surah, ayah, index).normalize("NFKD")].filter(ch => /\p{L}/u.test(ch) && !/[\u06e5-\u06e8]/u.test(ch)).join("");
 }
+
+describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
+  it("accounts for the seven gap pairs in each edition's own verse count", () => {
+    const ledger = JSON.parse(readFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", "utf8")) as { "qunbul-hafs": ResidualReference[] };
+    const remaining = remainingQunbulHafs(ledger["qunbul-hafs"]);
+    expect(remaining.filter(x => x.surah === 2 && x.strength !== "weak-skeleton")).toHaveLength(0);
+    expect(remaining.filter(x => x.strength === "target-only")).toHaveLength(142);
+    expect(remaining.filter(x => x.strength === "source-only")).toHaveLength(139);
+    expect(remaining.filter(x => x.strength === "weak-skeleton")).toHaveLength(114);
+    expect(remaining.filter(x => x.surah === 2)).toHaveLength(0);
+    if (process.env.IBN_KATHIR_WRITE_HAFS_RESIDUALS === "1") {
+      writeFileSync("src/riwayat/ibn-kathir/unreviewed-qunbul-hafs.json", JSON.stringify(remaining, null, 2) + "\n");
+    }
+    expect(REVIEWED_QUNBUL_HAFS_IBRAHIM).toHaveLength(15);
+    for (const site of REVIEWED_QUNBUL_HAFS_IBRAHIM) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      const q = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      const h = rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word);
+      expect(q).toContain("ي");
+      expect(h).toContain("ـۧ");
+      const bare = (text: string) => [...text.replace("ـۧ", "ي").normalize("NFKD")].filter(ch => /\p{L}/u.test(ch) && !/[\u06e5-\u06e8]/u.test(ch)).join("");
+      expect(bare(q)).toBe(bare(h));
+    }
+    for (const site of REVIEWED_QUNBUL_HAFS_BAQARA_WEAK) {
+      const reading = SELECTED_FARSH.find(x => x.id === site.entry) ?? SELECTED_USUL.find(x => x.id === site.entry);
+      expect(reading?.lines).toEqual(site.lines);
+      const q = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      const h = rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word);
+      if (site.entry === "mim-jam-moving") { expect(q).toContain("ۥ"); expect(h).not.toContain("ۥ"); }
+      if (site.entry === "quran") { expect(q).not.toContain("ء"); expect(h).toContain("ء"); }
+      if (site.entry === "ataytum-no-alif") { expect(q).toContain("أَت"); expect(h).toContain("ءَات"); }
+    }
+    const expected = [["تقبل", "يقبل"], ["يعملون", "تعملون"], ["يعبدون", "تعبدون"], ["يعملون", "تعملون"], ["يقولون", "تقولون"], ["ننشرها", "ننشزها"], ["ونكفر", "ويكفر"]];
+    for (const [index, site] of REVIEWED_QUNBUL_HAFS.entries()) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      expect(word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).toBe(expected[index]![0]);
+      expect(word("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word)).toBe(expected[index]![1]);
+    }
+  });
+});
 
 describe("source-identified Bazzi–Qunbul differences", () => {
   it("subtracts only identified source-backed gaps from the lossless baseline", () => {
@@ -266,6 +312,88 @@ describe("source-identified Bazzi–Qunbul differences", () => {
       else { expect(b.replace("ۜ", "")).toBe(a); }
     }
   });
+  it("anchors nine named possessive-ya differences to their sourced readings", () => {
+    expect(REVIEWED_IDAFA_PRINT_SITES).toHaveLength(9);
+    const differences = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; target: GapReference; source: GapReference }>;
+    for (const ref of REVIEWED_IDAFA_PRINT_SITES) {
+      const source = IDAFA_SITES.find(x => x.surah === ref.surah && x.phrase === ref.phrase)!;
+      expect(source).toBeDefined();
+      expect(source.bazzi).not.toEqual(source.qunbul);
+      expect(differences.filter(x => x.surah === ref.surah && x.target.ayah === ref.ayah && x.target.word === ref.word && x.source.ayah === ref.ayah && x.source.word === ref.word)).toHaveLength(1);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", ref.surah, ref.ayah, ref.word);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", ref.surah, ref.ayah, ref.word);
+      const withFath = source.bazzi[0] === "fath" ? a : b;
+      const withSukun = source.bazzi[0] === "fath" ? b : a;
+      expect(withFath).toContain("يَ");
+      expect(withFath.replace("يَ", "ي")).toBe(withSukun);
+    }
+  });
+  it("checks la-anatakum, saqayha and the two suq print pairs", () => {
+    const sites = REVIEWED_PRINT_SITES.filter(x => ["la-anatakum", "saqayha", "suq"].includes(x.entry));
+    expect(sites).toHaveLength(4);
+    for (const site of sites) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      expect(a).not.toBe(b);
+      expect(b.normalize("NFD")).toContain("ٔ");
+    }
+  });
+  it("anchors the five added-ya transmitter differences", () => {
+    expect(REVIEWED_ZAIDA_PRINT_SITES).toHaveLength(5);
+    for (const ref of REVIEWED_ZAIDA_PRINT_SITES) {
+      const reading = YA_ZAWAID.find(x => x.surah === ref.surah && x.phrase === ref.phrase)!;
+      expect(reading[ref.retainedBy].connected).toEqual(["retained"]);
+      const other = ref.retainedBy === "bazzi" ? "qunbul" : "bazzi";
+      expect(reading[other].connected).toEqual(["omitted"]);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", ref.surah, ref.ayah, ref.word);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", ref.surah, ref.ayah, ref.word);
+      expect(ref.retainedBy === "bazzi" ? a : b).toContain("ۦ");
+      expect(ref.retainedBy === "bazzi" ? b : a).not.toContain("ۦ");
+    }
+  });
+  it("checks the named hayya, irkab, lam, sahab, bunayya and allai differences", () => {
+    const ids = ["yahya-man-hayya", "irkab-maana", "liyaqdu-tafathahum", "sahab-zulumat", "ya-bunayya-aqim", "allai"];
+    const sites = REVIEWED_PRINT_SITES.filter(x => ids.includes(x.entry));
+    expect(sites).toHaveLength(10);
+    const differences = JSON.parse(readFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", "utf8")) as Array<{ surah: number; target: GapReference; source: GapReference }>;
+    for (const site of sites) {
+      const sourceLines = site.entry === "allai" ? ALLAI.lines :
+        (SELECTED_FARSH.find(x => x.id === site.entry) ?? SELECTED_USUL.find(x => x.id === site.entry))?.lines;
+      expect(sourceLines).toEqual(site.lines);
+      expect(differences.filter(x => x.surah === site.surah && x.target.ayah === site.bazzi.ayah && x.target.word === site.bazzi.word && x.source.ayah === site.qunbul.ayah && x.source.word === site.qunbul.word)).toHaveLength(1);
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      expect(a).not.toBe(b);
+      if (site.entry === "allai") { expect(a).toContain("يۡ"); expect(b.normalize("NFD")).toContain("ٕ"); }
+      if (site.entry === "yahya-man-hayya") { expect(a).toContain("ۧ"); expect(b).toContain("يّ"); }
+      if (site.entry === "liyaqdu-tafathahum") { expect(a).toContain("لۡ"); expect(b).toContain("لِ"); }
+      if (site.entry === "sahab-zulumat") { expect(a).not.toMatch(/[\u064b-\u064d\u0656\u0657\u065e]/u); expect(b).toMatch(/[\u064b-\u064d\u0656\u0657\u065e]/u); }
+      if (site.entry === "ya-bunayya-aqim") { expect(a).toContain("يّ"); expect(b).toContain("يۡ"); }
+    }
+  });
+  it("checks lin-length notation and preserves the final-alif encoding question", () => {
+    const site = REVIEWED_PRINT_SITES.find(x => x.entry === "alladhaynni-lin")!;
+    const source = SELECTED_FARSH.find(x => x.id === site.entry)!;
+    expect(source.lines).toEqual(site.lines);
+    expect(source.bazzi).toEqual(["lin-6", "lin-4", "lin-2"]);
+    const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word);
+    const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+    expect(b.replace("ٓ", "")).toBe(a);
+    const question = PRINT_ENCODING_QUESTIONS[0]!;
+    const bazzi = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", question.surah, question.ayah, question.word);
+    const qunbul = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", question.surah, question.ayah, question.word);
+    expect(qunbul.replace("ٰ", "")).toBe(bazzi);
+    expect(question.status).toBe("final-yeh-alif-encoding-unresolved");
+  });
+  it("identifies the two stop-sign-only print differences", () => {
+    expect(STRUCTURAL_PRINT_DIFFERENCES).toHaveLength(2);
+    for (const ref of STRUCTURAL_PRINT_DIFFERENCES) {
+      const a = rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", ref.surah, ref.ayah, ref.word);
+      const b = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", ref.surah, ref.ayah, ref.word);
+      expect(ref.signEdition === "bazzi" ? a.replace(ref.sign, "") : b.replace(ref.sign, "")).toBe(ref.signEdition === "bazzi" ? b : a);
+    }
+  });
   it("documents the Qunbul print slip in the second verb of al-Nisa", () => {
     const slip = PRINT_SLIPS[0]!;
     expect(slip.lines).toEqual([610]);
@@ -284,6 +412,8 @@ describe("source-identified Bazzi–Qunbul differences", () => {
     for (const [surah, ayah, index] of [[2, 243, 13], [7, 68, 21]] as const) reviewed.add(key(surah, { ayah, word: index }));
     for (const ref of [...REVIEWED_BAZZI_QUNBUL_WEAK, ...REVIEWED_SAME_VOWEL_WEAK]) reviewed.add(key(ref.surah, ref.bazzi));
     for (const ref of REVIEWED_PRINT_SITES) reviewed.add(key(ref.surah, ref.bazzi));
+    for (const ref of STRUCTURAL_PRINT_DIFFERENCES) reviewed.add(key(ref.surah, { ayah: ref.ayah, word: ref.word }));
+    for (const ref of [...REVIEWED_IDAFA_PRINT_SITES, ...REVIEWED_ZAIDA_PRINT_SITES]) reviewed.add(key(ref.surah, { ayah: ref.ayah, word: ref.word }));
     for (const ref of BAZZI_TA_SITES) {
       reviewed.add(key(ref.surah, ref.bazzi));
       if (ref.bazzi.word === 0) continue;
@@ -298,7 +428,7 @@ describe("source-identified Bazzi–Qunbul differences", () => {
       if (w.includes("صرط") || w.includes("خطوت") || w === "هانتم") reviewed.add(key(row.surah, row.target));
     }
     const remaining = rows.filter(row => !reviewed.has(key(row.surah, row.target)));
-    expect(remaining).toHaveLength(38);
+    expect(remaining).toHaveLength(7);
     expect(remaining.every(row => row.strength === "exact-skeleton")).toBe(true);
     if (process.env.IBN_KATHIR_WRITE_PRINT_REVIEW === "1") {
       writeFileSync("src/riwayat/ibn-kathir/unreviewed-print-differences.json", JSON.stringify(remaining, null, 2) + "\n");
