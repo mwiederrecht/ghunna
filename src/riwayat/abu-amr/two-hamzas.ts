@@ -1,0 +1,52 @@
+import type { Transmitter } from "./great-idgham.js";
+
+type MovingVowel = "a" | "i" | "u";
+export type TwoHamzasBetweenWords =
+  | { kind: "separated"; first: "pronounced"; second: "pronounced"; lines: readonly number[] }
+  | { kind: "same-vowel"; first: "dropped"; second: "pronounced"; precedingMadd: readonly (2 | 4)[] | null; omissionAnalyses: readonly { omitted: "first" | "second"; lengths: readonly (2 | 4)[] | null }[]; lines: readonly number[] }
+  | { kind: "different-vowels"; first: "pronounced"; second: readonly ("between-hamza-and-ya" | "between-hamza-and-waw" | "ya" | "waw")[]; precedingMadd: readonly [4] | null; lines: readonly number[] }
+  | { kind: "not-attested"; lines: readonly number[] };
+
+/** Connected adjacent qaṭʿ hamzas from different words. The optional
+ * munfaṣil value is the selected length of another munfaṣil in the reading;
+ * it is not the length to assign to this junction. See al-Wāfī on 208.
+ * In the same-vowel case `first` gives the majority analysis; the alternative
+ * omission analysis and the lengths associated with it are also retained. */
+export function twoHamzasBetweenWords(input: {
+  transmitter: Transmitter;
+  connected: boolean;
+  firstVowel: MovingVowel;
+  secondVowel: MovingVowel;
+  /** An adjacent, already-resolved long vowel before the first hamza. */
+  firstHasPrecedingMadd: boolean;
+  otherMunfasil: 2 | 4 | null;
+}): TwoHamzasBetweenWords {
+  if (input.transmitter === "susi" && input.otherMunfasil === 4) throw new RangeError("Susi's munfasil is two vowel counts");
+  if (!input.connected) return { kind: "separated", first: "pronounced", second: "pronounced", lines: [202, 212] };
+  const { firstVowel: a, secondVowel: b } = input;
+  if (a === b) {
+    const lengths: (2 | 4)[] | null = !input.firstHasPrecedingMadd ? null : input.otherMunfasil === 4 ? [4] : [2, 4];
+    return { kind: "same-vowel", first: "dropped", second: "pronounced", precedingMadd: lengths,
+      omissionAnalyses: [{ omitted: "first", lengths }, { omitted: "second", lengths: lengths ? [4] : null }], lines: [202, 203, 204, 205, 208] };
+  }
+  let second: ("between-hamza-and-ya" | "between-hamza-and-waw" | "ya" | "waw")[];
+  if (a === "a" && b === "i") second = ["between-hamza-and-ya"];
+  else if (a === "a" && b === "u") second = ["between-hamza-and-waw"];
+  else if (a === "u" && b === "a") second = ["waw"];
+  else if (a === "i" && b === "a") second = ["ya"];
+  else if (a === "u" && b === "i") second = ["between-hamza-and-ya", "waw"];
+  else return { kind: "not-attested", lines: [209, 210, 211, 212] };
+  return { kind: "different-vowels", first: "pronounced", second, precedingMadd: input.firstHasPrecedingMadd ? [4] : null, lines: [209, 210, 211, 212] };
+}
+
+/** A second, moving qaṭʿ hamza in one word after an initial fatḥa hamza.
+ * This does not cover a second hamzat al-waṣl. The `aimma` exception
+ * is a lexical identity supplied by the caller, not inferred from a sign. */
+export function twoHamzasInWord(input: {
+  secondVowel: MovingVowel;
+  lexicalCase: "ordinary" | "aimma";
+}): { second: "tashil"; separatorLengths: readonly (0 | 2)[]; lines: readonly number[] } {
+  if (input.lexicalCase === "aimma") return { second: "tashil", separatorLengths: [0], lines: [199] };
+  if (input.secondVowel === "u") return { second: "tashil", separatorLengths: [2, 0], lines: [200, 201] };
+  return { second: "tashil", separatorLengths: [2], lines: [196, 197, 198] };
+}

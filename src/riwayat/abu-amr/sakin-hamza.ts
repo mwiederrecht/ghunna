@@ -1,0 +1,57 @@
+import type { Transmitter } from "./great-idgham.js";
+
+/** Morphological and lexical classification supplied by the reading layer.
+ * `ordinary` asserts that no listed exception applies. The two grammatical
+ * classes apply only where this hamza's sukun marks the jussive or imperative,
+ * not to every sakin hamza occurring in a verb of that mood. */
+export type SakinHamzaClass = "ordinary" | "jussive-final-sukun" | "imperative-final-sukun" | "tuwi" | "riyan" | "musada" | "barikum";
+export interface SakinHamzaInput {
+  transmitter: Transmitter;
+  hamzaIsSakin: boolean;
+  precedingVowel: "a" | "i" | "u";
+  classification: SakinHamzaClass;
+  /** The second of two hamzas in a single word is a separate general rule. */
+  secondOfTwoHamzasInOneWord: boolean;
+}
+export type SakinHamzaResult =
+  | { treatment: "not-applicable"; lines: readonly number[] }
+  | { treatment: "retain"; lines: readonly number[] }
+  | { treatment: "replace"; replacement: "alif" | "ya" | "waw"; lines: readonly number[] };
+
+/** Al-Wāfī on 216–221 and 225. Does not derive morphology from the script. */
+export function sakinHamza(input: SakinHamzaInput): SakinHamzaResult {
+  if (!input.hamzaIsSakin) return { treatment: "not-applicable", lines: [216] };
+  const replacement = input.precedingVowel === "a" ? "alif" : input.precedingVowel === "i" ? "ya" : "waw";
+  if (input.secondOfTwoHamzasInOneWord) return { treatment: "replace", replacement, lines: [225] };
+  if (input.transmitter !== "susi") return { treatment: "not-applicable", lines: [216] };
+  switch (input.classification) {
+    case "jussive-final-sukun": return { treatment: "retain", lines: [216, 217] };
+    case "imperative-final-sukun": return { treatment: "retain", lines: [218] };
+    case "tuwi": case "riyan": return { treatment: "retain", lines: [219] };
+    case "musada": return { treatment: "retain", lines: [220] };
+    case "barikum": return { treatment: "retain", lines: [221] };
+    case "ordinary": return { treatment: "replace", replacement, lines: [216] };
+  }
+}
+
+/** Exception families and their counts as explicitly enumerated in al-Wāfī.
+ * These are not a lookup by spelling: morphology still has to be resolved. */
+export const SAKIN_HAMZA_EXCEPTION_FAMILIES = [
+  { family: "tasu", classification: "jussive-final-sukun", occurrences: 3, lines: [216, 217] },
+  { family: "nasha", classification: "jussive-final-sukun", occurrences: 3, lines: [216, 217] },
+  { family: "yasha", classification: "jussive-final-sukun", occurrences: 10, lines: [216, 217] },
+  { family: "yuhayyi", classification: "jussive-final-sukun", occurrences: 1, lines: [216, 217] },
+  { family: "nansaha", classification: "jussive-final-sukun", occurrences: 1, lines: [216, 217] },
+  { family: "yunabba", classification: "jussive-final-sukun", occurrences: 1, lines: [216, 217] },
+  { family: "hayyi", classification: "imperative-final-sukun", occurrences: 1, lines: [218] },
+  { family: "anbihum", classification: "imperative-final-sukun", occurrences: 1, lines: [218] },
+  { family: "nabbina", classification: "imperative-final-sukun", occurrences: 1, lines: [218] },
+  { family: "nabbi-ibadi", classification: "imperative-final-sukun", occurrences: 1, lines: [218] },
+  { family: "nabbihum", classification: "imperative-final-sukun", occurrences: 2, lines: [218] },
+  { family: "arjih", classification: "imperative-final-sukun", occurrences: 2, lines: [218] },
+  { family: "iqra", classification: "imperative-final-sukun", occurrences: 3, lines: [218] },
+  { family: "tuwi", classification: "tuwi", occurrences: 2, lines: [219] },
+  { family: "riyan", classification: "riyan", occurrences: 1, lines: [219] },
+  { family: "musada", classification: "musada", occurrences: 2, lines: [220] },
+  { family: "barikum", classification: "barikum", occurrences: 2, lines: [221] },
+] as const satisfies readonly { family: string; classification: SakinHamzaClass; occurrences: number; lines: readonly number[] }[];
