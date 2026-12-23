@@ -17,7 +17,7 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
         !letters.slice(0,i-1).every(l=>[WAW,0x0641,BEH,LAM,0x0643].includes(l.base)))continue;
       out.push({rule:"silent",name:meta.name,range:[alif.start,alif.end],
         trigger:{letters:chars.slice(alif.start,alif.end).join(""),description:meta.name.english},
-        derivation:"the historical alif in miʾah and its inflections is an unpronounced spelling seat",
+        derivation:"the historical alif in miʾah and its inflections is an unpronounced spelling seat (Ibn al-Jazarī, al-Nashr, vol. 1 pp. 452, 457)",
         citation:{text:"shatibiyyah",lines:[837]},waqfDependent:false,confidence:"certain"});
     }
     // A spelling alif inside the first-person aḏbaḥ verb is absent from the
@@ -29,7 +29,7 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
         first.base!==THAL || !isSakin(first) || second.base!==BEH || third.base!==HAH)continue;
       out.push({rule:"silent",name:meta.name,range:[alif.start,alif.end],
         trigger:{letters:chars.slice(alif.start,alif.end).join(""),description:meta.name.english},
-        derivation:"the written alif is additional to the source-attested first-person aḏbaḥ stem and is not pronounced",
+        derivation:"the written alif is additional to the first-person aḏbaḥ stem and is not pronounced (Ibn al-Jazarī, al-Nashr, vol. 1 p. 456)",
         citation:{text:"shatibiyyah",lines:[1000]},waqfDependent:false,confidence:"certain"});
     }
     // In ūlū, ūlī, ūlāt and ulāʾika the first written wāw is a
@@ -43,7 +43,7 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
       if (!form) continue;
       out.push({ rule: "silent", name: meta.name, range: [waw.start, waw.end],
         trigger: { letters: chars.slice(waw.start,waw.end).join(""), description: meta.name.english },
-        derivation: "the first written wāw in this ulū/ulī/ulāt/ulāʾika form is an unpronounced orthographic letter",
+        derivation: "the first written wāw in this ulū/ulī/ulāt/ulāʾika form is an unpronounced orthographic letter (Ibn al-Jazarī, al-Nashr, vol. 1 p. 456)",
         citation: meta.citation, waqfDependent: false, confidence: "certain" });
     }
     const last = letters.at(-1), prev = letters.at(-2), before = letters.at(-3);
@@ -71,7 +71,7 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
     if (!separator && (!ana || stopped || retainedAna) && (!lakinna || stopped)) continue;
     out.push({ rule: "silent", name: meta.name, range: [last.start, last.end],
       trigger: { letters: chars.slice(last.start, last.end).join(""), description: meta.name.english },
-      derivation: separator ? "this final alif is an unpronounced orthographic separator" : lakinna ?
+      derivation: separator ? "this final alif is an unpronounced orthographic separator (Ibn al-Jazarī, al-Nashr, vol. 1 pp. 448, 452)" : lakinna ?
         "Warsh omits the final alif of lākinnā in connection and restores it at a stop" :
         "the alif of anā is omitted in connection except before an open or ḍamm qaṭʿ hamzah; it returns at a stop",
       citation: { text: "shatibiyyah", lines: [lakinna ? 839 : ana ? 521 : 174] }, waqfDependent: ana || lakinna, confidence: ana && !following ? "flagged" : "certain",

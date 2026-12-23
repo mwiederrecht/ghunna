@@ -87,6 +87,32 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
       waqfDependent: !!nextIsLast || !!pluralSeat || stopOnly, confidence: "certain", counts: 2,
       ...(stopOnly ? { appliesIn: "waqf" as const } : both && nextIsLast && !rawm ? { appliesIn: "wasl" as const } : {}) });
   }
+  out.push(...connectedMaddElisions(verse, opts, existing));
+  return out;
+}
+
+/** A written final madd letter drops when the next word begins with a
+ * confirmed connecting hamzah. Keep this within the verse: the package
+ * handling verse junctions owns the corresponding cross-verse case. */
+function connectedMaddElisions(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
+  if (opts.mode === "both") return [];
+  const out: Annotation[] = [], chars = [...verse.text], meta = RULE_META.silent;
+  for (const word of verse.words) {
+    const next = verse.words[word.index + 1];
+    if (!next || opts.stopAt === word.index) continue;
+    const initial = next.letters[0];
+    const wasl = initial && existing.find(a => a.rule === "hamzat-wasl" && a.range[0] === initial.start && a.confidence === "certain");
+    if (!wasl) continue;
+    let i = word.letters.length - 1;
+    const last = word.letters[i];
+    if (last?.base === ALEF && existing.some(a => a.rule === "silent" && a.range[0] === last.start && a.range[1] >= last.end)) i--;
+    const madd = word.letters[i];
+    if (!madd || !isMaddLetter(word.letters, i) || existing.some(a => a.rule === "silent" && a.range[0] === madd.start)) continue;
+    out.push({ rule: "silent", name: meta.name, range: [madd.start, madd.end],
+      trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: meta.name.english },
+      derivation: "this word-final long vowel is omitted before the following connecting hamzah; al-Budūr on qālū al-āna confirms omission even after naql",
+      citation: { text: "shatibiyyah", lines: [168, 226, 233] }, waqfDependent: true, confidence: "certain" });
+  }
   return out;
 }
 

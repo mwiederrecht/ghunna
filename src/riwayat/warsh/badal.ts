@@ -25,6 +25,9 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
     const rawm = opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah) !== null;
     const skeleton = letters.filter((l) => l.base !== DAGGER_ALIF && l.base !== SMALL_WAW && l.base !== SMALL_YEH)
       .map((l) => String.fromCodePoint(l.base)).join("");
+    // Both alifs of interrogative āl-āna have their own treatment; in
+    // particular the first is not an independent ordinary badal.
+    if (skeleton === "ءالن" && letters[1]?.base === ALEF && letters[2]?.base === LAM && letters[3]?.base === DAGGER_ALIF) continue;
     // Non-interrogative al-ān, whose long alif follows the transferred
     // hamzah; unlike interrogative āl-āna it has ordinary badal lengths.
     if (/^(?:و|ف|ب|ل)?الن$/u.test(skeleton)) {

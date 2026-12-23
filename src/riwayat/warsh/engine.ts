@@ -1,6 +1,6 @@
 /** Experimental partial Warsh pass: see docs/riwayat/warsh.md for omissions. */
 import type { Annotation, HafsRuleId, RuleId } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import type { AnnotateOptions } from "../../engine.js";
@@ -9,6 +9,7 @@ import { raAlifTaqlil } from "./ra-taqlil.js";
 import { LAM_TAGHLIZ_META } from "./lam.js";
 import { availableBadal, availableLin, TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
 import { fixedHamzaBadal } from "./badal.js";
+import { transmittedReadings } from "./transmitted-readings.js";
 import { alignedArticleBadal, alignedInitialBadal } from "./aligned-badal.js";
 import { dhawatAlYa } from "./dhawat.js";
 import { headAyahTaqlil } from "./head-ayah.js";
@@ -21,7 +22,7 @@ import { aridMadd } from "./arid.js";
 import { mimRules } from "./mim.js";
 import { jalalahLam } from "./jalalah.js";
 import { iwadMadd } from "./iwad.js";
-import { specialMadd } from "./special-madd.js";
+import { interrogativeAlanReadings, specialMadd } from "./special-madd.js";
 import { openHamzaIbdal } from "./open-hamza.js";
 import { specialHamza } from "./special-hamza.js";
 import { WASL_PLURAL_FORMS } from "./wasl-plural-lexicon.js";
@@ -620,6 +621,8 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const bases = letters.map((l) => String.fromCodePoint(l.base)).join("");
     if (bases === "ءالٰن" && letters[0]?.vowel === "fatha" && letters[2]?.vowel === "fatha") {
       const alif = letters[1]!, lam = letters[2]!, longAlif = letters[3]!;
+      const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
+      const readings = interrogativeAlanReadings(interrogativeWasl, alanLength, alanBadal, choices, stopped);
       const original = opts.alignedSourceWords?.[word.index]?.letters;
       const confirmed = !!original && original.length === letters.length + 1 && !!original[0] &&
         HAMZA_FAMILY.has(original[0].base) && original[0].vowel === "fatha" && original[1]?.base === ALEF &&
@@ -633,17 +636,16 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       const selected = interrogativeWasl === "tashil" ? "tashil" : `ibdal-${alanLength}`;
       out.push({ rule: "hamzatayn-kalima", name, range: [alif.start, alif.end],
         trigger: { letters: sounding(alif.start, alif.end), description: name.english },
-        derivation: "in interrogative āl-āna, the connecting hamzah permits tashīl or ibdāl with two or six counts because naql makes the lām move",
-        citation: { text: "shatibiyyah", lines: [174, 192, 193] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
+        derivation: "al-Budūr gives these connected pairs: ibdāl-2 with 2, ibdāl-6 with 2, 4 or 6, and tashīl with 2, 4 or 6 on the later vowel. At a stop, each of those three treatments combines with 2, 4 or 6. In isolation Gháyth also reports ibdāl-4 with 2 or 4 in a different badal analysis",
+        citation: { text: "shatibiyyah", lines: [174, 192, 193] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged",
         ...(interrogativeWasl === "ibdal" ? { counts: alanLength } : {}),
-        wajh: { selected, options: ["ibdal-2", "ibdal-6", "tashil"] } });
+        wajh: { selected, options: readings.firstOptions } });
       const badalName = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
-      const badalLength = alanBadal === "qasr-only" ? 2 : choices.badal;
-      out.push({ rule: "madd-badal", name: badalName, range: [lam.start, longAlif.end],
+      if (!stopped) out.push({ rule: "madd-badal", name: badalName, range: [lam.start, longAlif.end],
         trigger: { letters: sounding(longAlif.start, longAlif.end), description: badalName.english },
-        derivation: "the second alif in interrogative āl-āna is restricted to qaṣr by some authorities; others retain the ordinary badal lengths",
-        citation: { text: "shatibiyyah", lines: [174, 193, 226] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged", counts: badalLength,
-        wajh: { selected: `${alanBadal}: ${badalLength} ḥarakāt`, options: ["qasr-only: 2 ḥarakāt", ...availableBadal(choices).map((n) => `three-lengths: ${n} ḥarakāt`)] },
+        derivation: "the second alif has two counts with short ibdāl of the connecting hamzah; with long ibdāl or tashīl it permits two, four or six counts",
+        citation: { text: "shatibiyyah", lines: [174, 193, 226] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged", counts: readings.badalLength,
+        wajh: { selected: `${alanBadal}: ${readings.badalLength} ḥarakāt`, options: readings.secondOptions },
         tahrirat: TAHRIRAT_SOURCE });
       continue;
     }
@@ -750,10 +752,12 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       source[0].vowel === "fatha" && !!source[1] && HAMZA_FAMILY.has(source[1].base) && source[1].vowel === "fatha" &&
       !!source[2] && source[2].base === word.letters[2]?.base && isSakin(source[2]) &&
       (startsAfterStop || out.some(a => a.rule === "naql" && a.range[1] === word.letters[0]?.end && a.confidence === "certain"));
-    // Aʿjamiyyun is singled out by verse 185. Al-Wāfī's discussion there
-    // describes tashīl, while its general rule on 183–184 gives both; keep
-    // this interaction flagged until the apparent discrepancy is resolved.
+    // Gháyth al-Nafʿ on Fuṣṣilat explicitly transmits both treatments of
+    // aʿjamiyyun, with six counts before the sākin ʿayn on ibdāl.
     const ajami=bases==="ءاعجمي";
+    const ajamiAyn = word.letters[2];
+    const ajamiConfirmed = ajami && opts.verseRef?.surah === 41 && opts.verseRef.ayah === 43 &&
+      !!ajamiAyn && ajamiAyn.base === AIN && isSakin(ajamiAyn);
     const alif = word.letters[1]!;
     const trigger = chars.slice(alif.start, alif.end).join("");
     const stopSensitive = bases === "ءانت";
@@ -762,19 +766,19 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const emitHamzatayn = (selected: "ibdal" | "tashil", context?: "wasl" | "waqf") => { out.push({ rule: "hamzatayn-kalima",
       name: { arabic: "الهمزتان من كلمة", transliteration: "hamzatān min kalimah", english: "two hamzahs in one word" },
       range: [alif.start, alif.end], trigger: { letters: trigger, description: "second open hamzah" },
-      derivation: selected === "ibdal" ? "the second open hamzah is replaced by alif before a fixed sākin; the alif is prolonged six counts" : "the second open hamzah is softened between hamzah and alif, without idkhāl",
-      citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : naqlPairConfirmed ? [183, 184, 226] : [183, 184] }, waqfDependent: stopSensitive, confidence: !ajami && (sourcePairConfirmed || naqlPairConfirmed) ? "certain" : "flagged",
+      derivation: (selected === "ibdal" ? "the second open hamzah is replaced by alif before a fixed sākin; the alif is prolonged six counts" : "the second open hamzah is softened between hamzah and alif, without idkhāl") + (ajami ? "; Gháyth al-Nafʿ on Fuṣṣilat explicitly gives Warsh both treatments" : ""),
+      citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : naqlPairConfirmed ? [183, 184, 226] : [183, 184] }, waqfDependent: stopSensitive, confidence: sourcePairConfirmed || naqlPairConfirmed || ajamiConfirmed ? "certain" : "flagged",
       ...(selected === "ibdal" ? { counts: 6 } : {}),
       wajh: { selected, options: context === "waqf" || stopped ? ["tashil"] : ["ibdal", "tashil"] },
       ...(context ? { appliesIn: context } : {}) });
-      if (selected === "ibdal" && word.letters[2]) emitIbdalLazim(alif, word.letters[2]!, context, ajami);
+      if (selected === "ibdal" && word.letters[2]) emitIbdalLazim(alif, word.letters[2]!, context, ajami && !sourcePairConfirmed && !ajamiConfirmed);
       const treatmentRule = selected === "ibdal" ? "ibdal-hamzah" : "tashil-hamzah";
       const treatmentName = selected === "ibdal" ? { arabic: "إبدال الهمزة", transliteration: "ibdāl al-hamzah", english: "hamzah substitution" } :
         { arabic: "تسهيل الهمزة", transliteration: "tashīl al-hamzah", english: "hamzah softening" };
       out.push({ rule: treatmentRule, name: treatmentName, range: [alif.start, alif.end],
         trigger: { letters: trigger, description: treatmentName.english },
         derivation: selected === "ibdal" ? "the second open hamzah is replaced by alif" : "the second open hamzah is softened between hamzah and alif",
-        citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : [183, 184] }, waqfDependent: stopSensitive, confidence: ajami ? "flagged" : "certain",
+        citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : [183, 184] }, waqfDependent: stopSensitive, confidence: ajami && !sourcePairConfirmed && !ajamiConfirmed ? "flagged" : "certain",
         wajh: { selected, options: context === "waqf" || stopped ? ["tashil"] : ["ibdal", "tashil"] },
         ...(context ? { appliesIn: context } : {}) });
     };
@@ -1177,6 +1181,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const markers = out.filter(a => a.rule === "surah-boundary");
     return [...stopped, ...markers].sort((a,b)=>a.range[0]-b.range[0]);
   }
+  transmittedReadings(out, verse, opts);
   out.sort((a, b) => a.range[0] - b.range[0]);
   return opts.mode === "both" ? combineContextualRules(out) : out;
 }
