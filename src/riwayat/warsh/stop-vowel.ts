@@ -5,20 +5,54 @@ import { WASL_PLURAL_FORMS } from "./wasl-plural-lexicon.js";
 
 // Unambiguous pronominal examples and related forms named in al-Wāfī on
 // Shāṭibiyyah 374–375. Other hāʾ words require morphological review.
-const KNOWN_HA = new Set(["له", "به", "ربه", "قلبه", "زوجه", "قتلوه", "صلبوه", "نسوه", "شروه", "تخشاه", "تخشيه", "يحرفونه", "عقلوه", "فيه", "اخيه", "عليه", "اليه", "لوالديه", "اجتباه", "اجتبه", "هداه", "منه", "عنه", "عنده", "لديه", "بعده", "قبله", "دونه", "معه", "بينه", "امامه", "فوقه", "تحته", "خلفه", "غيره", "كله", "بعضه", "وجهه", "يديه", "لدنه", "فليصمه", "ليصمه", "يعلمه", "تخلفه", "نفسه", "القيه", "القه", "اهلكته", "اهله", "اماته", "اقبره", "اسمه", "حوله", "مثله", "ميثاقه", "ميثقه"]);
+const KNOWN_HA = new Set(["له", "به", "ربه", "قلبه", "زوجه", "قتلوه", "صلبوه", "نسوه", "شروه", "تخشاه", "تخشيه", "يحرفونه", "عقلوه", "فيه", "اخيه", "عليه", "اليه", "لوالديه", "اجتباه", "اجتبه", "هداه", "منه", "عنه", "عنده", "لديه", "بعده", "قبله", "دونه", "معه", "بينه", "امامه", "فوقه", "تحته", "خلفه", "غيره", "كله", "بعضه", "وجهه", "يديه", "لدنه", "فليصمه", "ليصمه", "يعلمه", "يرضه", "محله", "تخلفه", "نفسه", "القيه", "القه", "اهلكته", "اهله", "اماته", "اقبره", "اسمه", "حوله", "مثله", "ميثاقه", "ميثقه",
+  "رسوله", "قومه", "لقومه", "فضله", "عباده", "ايته", "اايته", "رحمته", "سبحنه", "سبحانه", "سبيله", "رسله", "بامره", "امره", "لنفسه", "باذنه", "لابيه", "اياه", "كذبوه", "جنوده", "جااه", "وعده"]);
 // These final hāʾs are part of the word, not feminine hāʾ or hāʾ al-sakt.
-const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "وجوه", "الوجوه", "بالوجوه"]);
+const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "وجوه", "الوجوه", "بالوجوه", "هذه", "وجه", "بوجه"]);
 const lexicalLaghw = (key: string) => /^(?:و|ف)?(?:اللغو|باللغو|للغو)$/u.test(key);
+// A final wāw with an ordinary case vowel is consonantal, except in the
+// particles aw/law where a junction can introduce that vowel (Wāfī 373).
+const consonantalFinalWaw = (word: Word) => word.letters.length > 1 && !/^(?:و|ف)?(?:او|لو)$/u.test(tanwinSkeleton(word));
+// These declinable nouns end in a consonantal yāʾ; it is not the
+// shortened long yāʾ in yuḥyī before a following waṣl.
+const lexicalFinalYa = (key: string) => /^(?:و|ف)?(?:(?:ال|بال|لل)هدي|(?:ال|بال|لل)?خزي|(?:ال|بال|لل)راي)$/u.test(key);
 const hasSourceArticle = (word: Word) => word.letters.some((letter, i) =>
-  letter.base === HAMZAT_WASL && word.letters[i + 1]?.base === LAM &&
-  word.letters.slice(0, i).every(prefix => [WAW, FEH, BEH, KAF, LAM].includes(prefix.base)));
+  (letter.base === HAMZAT_WASL && word.letters[i + 1]?.base === LAM &&
+    word.letters.slice(0, i).every(prefix => [WAW, FEH, BEH, KAF, LAM].includes(prefix.base))) ||
+  // After the preposition li- the article alif is omitted in writing.
+  (letter.base === LAM && (letter.vowel === "kasra" || letter.vowel === "fatha") &&
+    word.letters[i + 1]?.base === LAM &&
+    word.letters.slice(0, i).every(prefix => [WAW, FEH].includes(prefix.base))));
 const lexicalHa = (word: Word) => {
   const key = tanwinSkeleton(word), l = word.letters;
+  const last = originalStopLetter(word);
+  const haIndex = last?.base === HEH ? l.indexOf(last) : -1;
+  const ilah = haIndex >= 3 && l[haIndex - 1]?.base === DAGGER_ALIF &&
+    l[haIndex - 2]?.base === LAM && l[haIndex - 2]?.vowel === "fatha" &&
+    !!l[haIndex - 3] && [ALEF, ...HAMZA_FAMILY].includes(l[haIndex - 3]!.base) && l[haIndex - 3]?.vowel === "kasra";
   return LEXICAL_HA.has(key) || (/^[وف]/u.test(key) && LEXICAL_HA.has(key.slice(1))) ||
+    (/^(?:و|ف|ب|ل)?(?:ال)?اله$/u.test(key) && ilah) ||
     (key === "نفقه" && l.length === 4 && l[0]?.vowel === "fatha" &&
     !!l[1] && !l[1].vowel && !l[1].tanwin && !l[1].shadda && l[2]?.vowel === "fatha");
 };
 export type HaStopApproach = "restricted" | "allow-all";
+
+/** A following sounded consonant or qaṭʿ hamzah supplies no junction vowel. */
+export function soundedFollowingOnset(next?: Word): boolean {
+  const first = next?.letters[0];
+  return !!first && first.base !== ALEF && first.base !== HAMZAT_WASL &&
+    !!first.vowel;
+}
+
+/** Textual evidence for the two readings whose vowel differs from Ḥafṣ. */
+export function stopVowelReadingEvidence(word: Word): { description: string; lines: number[] } | undefined {
+  const key = tanwinSkeleton(word), last = originalStopLetter(word);
+  if (key === "يعقوب" && last?.vowel === "damma")
+    return { description: "al-Wāfī on 762–763 and al-Taysīr, Sūrat Hūd, transmit nominative Yaʿqūbu for Nāfiʿ", lines: [762, 763] };
+  if (key === "تبشرون" && last?.vowel === "kasra")
+    return { description: "al-Wāfī on 804 and al-Taysīr, Sūrat al-Ḥijr, transmit the light nūn with kasrah for Nāfiʿ", lines: [804] };
+  return undefined;
+}
 
 /** The written ṣilah letter after a hāʾ drops at the stop. */
 export function originalStopLetter(word: Word, dropAddedYa = false): Letter | undefined {
@@ -35,6 +69,8 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   const beforeWaw = at >= 0 ? word.letters[at - 2] : undefined;
   const beforeMim = at >= 0 ? word.letters[at - 3] : undefined;
   const inna = /^(?:و|ف)?انه$/u.test(key) && before?.base === NOON && !!before.shadda;
+  const questionLahu = key === "اله" && word.letters[0]?.vowel === "fatha" &&
+    word.letters[1]?.base === LAM && word.letters[1]?.vowel === "fatha" && at === 2;
   // The independently sourced plural-verb lexicon has the uninflected
   // -ū + separator-alif form. On attachment of hāʾ the separator is absent.
   // This identifies the object suffix without consulting ṣilah marks.
@@ -51,7 +87,7 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   // hāʾ, as in anzalnāhu (al-Ghayth, Sūrat al-Qadr).
   const naSuffix = !!before && [ALEF, DAGGER_ALIF].includes(before.base) &&
     !before.vowel && !before.tanwin && beforeWaw?.base === NOON && beforeWaw.vowel === "fatha";
-  const known = inna || pluralVerb || compoundSuffix || naSuffix || KNOWN_HA.has(key) || (/^[وف]/u.test(key) && KNOWN_HA.has(key.slice(1)));
+  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || KNOWN_HA.has(key) || (/^[وف]/u.test(key) && KNOWN_HA.has(key.slice(1)));
   if (!letter || letter.base !== HEH || !known || (letter.vowel !== "damma" && letter.vowel !== "kasra")) return null;
   if (!before) return null;
   const restricted = before.vowel === "damma" || before.vowel === "kasra" ||
@@ -66,16 +102,25 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
   const last = originalStopLetter(word, dropAddedYa);
   const skeleton = tanwinSkeleton(word);
   if (!last || [ALEF, ALEF_MAKSURA, DAGGER_ALIF, SMALL_WAW, SMALL_YEH, TEH_MARBUTA].includes(last.base) ||
-      (last.base === HEH && !lexicalHa(word)) ||
-      ([WAW, YEH].includes(last.base) && !last.shadda && !last.tanwin && !lexicalLaghw(skeleton))) return null;
+      // Tanwīn cannot be attached to the pronominal suffix; an explicitly
+      // tanwīn-bearing hāʾ is therefore a lexical consonant.
+      (last.base === HEH && !last.tanwin && !lexicalHa(word)) ||
+      (last.base === YEH && !last.shadda && !last.tanwin && !lexicalFinalYa(skeleton)) ||
+      (last.base === WAW && !last.shadda && !last.tanwin && !consonantalFinalWaw(word))) return null;
   if (/^(?:و|ف)?(?:قل|من|عن|بل|قد|هل|اذ|ان|يكن)$/u.test(skeleton) || /(?:يوماذ|حيناذ)$/u.test(skeleton)) return null;
   // Wāfī on 355–357 and 373 explicitly names these imperatives: their
   // final kasrah before waṣl is introduced only to resolve the junction.
-  if (last.vowel === "kasra" && /^(?:و|ف)?(?:انذر|اذكر|انحر|ليحذر|لينظر)$/u.test(skeleton)) return null;
+  if (last.vowel === "kasra" && /^(?:و|ف)?(?:انذر|اذكر|انحر|اقترب|ليحذر|لينظر)$/u.test(skeleton)) return null;
   // Al-Wāfī on 373 names falyanẓur before al-insān as a junction
   // vowel: the imperative's final rāʾ is intrinsically sākin.
   if (/^(?:و)?فلينظر$/u.test(skeleton)) return null;
-  if (last.base === MEEM && /(?:هم|كم|تم)$/u.test(skeleton)) return null;
+  // These are plural endings only with the characteristic vowel on the
+  // preceding hāʾ/kāf/tāʾ. A lexical mīm in aḥkami or ḥukmin is not
+  // mīm al-jamʿ (al-Wāfī on 373).
+  const beforeLast = last.base === MEEM ? word.letters[word.letters.indexOf(last) - 1] : undefined;
+  if (last.base === MEEM && !last.tanwin && beforeLast &&
+      (beforeLast.base === HEH && (beforeLast.vowel === "damma" || beforeLast.vowel === "kasra") ||
+       [KAF, TEH].includes(beforeLast.base) && beforeLast.vowel === "damma")) return null;
   if (last.vowel === "damma" || last.tanwin === "damm") return "damma";
   if (last.vowel === "kasra" || last.tanwin === "kasr") return "kasra";
   return null;
@@ -85,29 +130,46 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
  * a vowel that may have arisen at a junction remains flagged. */
 export function stopVowelConfidence(word: Word, source?: Word, next?: Word, dropAddedYa = false): "certain" | "flagged" {
   if (pronominalHaStop(word) || lexicalHa(word) || /^(?:و|ف|ب|ل)?(?:الحمد|رب|الرحيم)$/u.test(tanwinSkeleton(word))) return "certain";
+  // Once ineligible endings have been excluded, an ordinary sounded onset
+  // cannot supply a transferred vowel or force two sukūns to be resolved.
+  if (soundedFollowingOnset(next)) return "certain";
   const last=originalStopLetter(word, dropAddedYa), original=source?.letters.at(-1);
   if (last?.base === WAW && lexicalLaghw(tanwinSkeleton(word)) && (last.vowel === "damma" || last.vowel === "kasra")) return "certain";
+  if (last?.base === YEH && lexicalFinalYa(tanwinSkeleton(word)) && (last.vowel === "damma" || last.vowel === "kasra")) return "certain";
   // Both are declinable nouns. The latter is Nāfiʿ's specifically named
   // hamzah-to-yāʾ reading, not a junction vowel (Wāfī on 224, 370–373).
   if (last?.base === YEH && last.shadda && (last.vowel === "damma" || last.vowel === "kasra") &&
       /^(?:و|ف)?(?:الحي|النسي)$/u.test(tanwinSkeleton(word))) return "certain";
-  // An explicit ḍamm/kasr tanwīn is a grammatical ending, not a junction
-  // vowel. Require the same aligned word and tanwīn in the independent text.
-  if (last && original && (last.tanwin === "damm" || last.tanwin === "kasr") &&
-      last.tanwin === original.tanwin && tanwinSkeleton(source!) === tanwinSkeleton(word)) return "certain";
+  // The two readings are explicitly distinguished in al-Taysīr, Sūrat
+  // Hūd (Yaʿqūb nominative) and Sūrat al-Ḥijr (tubashshirūni with kasrah).
+  if (stopVowelReadingEvidence(word)) return "certain";
+  // A written ḍamm/kasr tanwīn is itself a grammatical final vowel. Known
+  // exceptional endings (including yawm-iʾidh) were excluded above.
+  if (last?.tanwin === "damm" || last?.tanwin === "kasr") return "certain";
+  // The two texts can write a pronounced tanwīn differently.  The vowel
+  // itself is still original when the independent aligned text writes the
+  // corresponding tanwīn on the same final consonant of the same word.
+  if (last && original && last.base === original.base && last.shadda === original.shadda &&
+      ((last.vowel === "damma" && original.tanwin === "damm") ||
+       (last.vowel === "kasra" && original.tanwin === "kasr")) &&
+      tanwinSkeleton(source!) === tanwinSkeleton(word)) return "certain";
   // A source-aligned ḍammah on an ordinary consonant is original: the
   // Ḥafṣ junction uses kasrah, with plural mīm and glide exceptions excluded.
   // Likewise, the matching kasrah of a source-confirmed definite noun is a
   // case/building vowel, including before waṣl (Wāfī on 372–373, 495–498).
   const sameFinal = !!last && !!original && last.base === original.base && last.shadda === original.shadda &&
     last.vowel === original.vowel && tanwinSkeleton(source!) === tanwinSkeleton(word);
-  if (sameFinal && last && source && (last.vowel === "damma" && ![MEEM, WAW, YEH].includes(last.base) ||
+  // A bare, unvowelled alif can be the seat of a transferred qaṭʿ hamzah.
+  // Do not use the matching source ḍamma alone to rule out a Warsh-specific
+  // junction vowel there; the word needs separate grammatical evidence.
+  const first = next?.letters[0];
+  const possibleNaql = first?.base === ALEF && !first.vowel;
+  if (sameFinal && last && source && (last.vowel === "damma" && !possibleNaql && ![MEEM, WAW, YEH].includes(last.base) ||
       last.vowel === "kasra" && hasSourceArticle(source))) return "certain";
   // Before a bare or connecting alif the vowel could be a junction vowel.
   // A written, vocalized qaṭʿ hamzah remains sounded after a moving final;
   // otherwise naql would delete it (Wāfī on 226). In that context the
   // matching last consonant and vowel also establish the original ending.
-  const first = next?.letters[0];
   if (last && original && first && first.base !== ALEF && first.base !== HAMZAT_WASL &&
       (!HAMZA_FAMILY.has(first.base) || !!first.vowel) &&
       last.base === original.base && last.shadda === original.shadda &&

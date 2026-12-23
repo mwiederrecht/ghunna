@@ -28,15 +28,17 @@ export function stopFeminineTa(verse: TokenizedVerse, opts: AnnotateOptions): An
       return true;
     });
     if (last.base !== TEH_MARBUTA && !open) continue;
+    const namedExample = open && /^(?:و|ف)?(?:رحمت|نعمت|بقيت)$/u.test(tanwinSkeleton(word)) &&
+      !!verse.words[word.index + 1] && tanwinSkeleton(verse.words[word.index + 1]!) === "الله";
     const name = open ? RULE_META["waqf-ta-maftuha"].name :
       { arabic: "الوقف على هاء التأنيث", transliteration: "waqf ʿalā hāʾ al-taʾnīth", english: "stop on feminine hāʾ" };
     out.push({ rule: open ? "waqf-ta-maftuha" : "waqf-ta-marbuta", name, range: [last.start, last.end],
       trigger: { letters: chars.slice(last.start, last.end).join(""), description: name.english },
-      derivation: open ? "this feminine ending is written with open tāʾ, which Nāfiʿ retains at the stop" :
+      derivation: open ? `this feminine ending is written with open tāʾ, which Nāfiʿ retains at the stop${namedExample ? "; al-Wāfī on 378 names this construction" : ""}` :
         "the feminine tāʾ marbūṭah is pronounced as hāʾ at the stop",
       citation: { text: "shatibiyyah", lines: [376, 378] },
       ...(open ? { otherCitations: [{ text: "jazariyyah" as const, lines: [93, 94, 95, 96, 97, 98, 99] }] } : {}),
-      waqfDependent: true, confidence: open ? "flagged" : "certain", ...(both ? { appliesIn: "waqf" as const } : {}) });
+      waqfDependent: true, confidence: open && !namedExample ? "flagged" : "certain", ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
   return out;
 }

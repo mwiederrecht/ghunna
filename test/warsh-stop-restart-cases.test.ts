@@ -124,6 +124,10 @@ describe.skipIf(!corpus)("stop and fresh-start corrections", () => {
       const connected = annotateVerse(s,a,base).annotations;
       expect(connected.some(x => x.rule === "madd-tabii" && x.range[0] === last.start), `${s}:${a}`).toBe(false);
     }
+    for (const [s,a,key] of [[2,259,"تحي"],[3,48,"واحي"],[36,11,"نحي"]] as const) {
+      const w = wordAt(s,a,w => tanwinSkeleton(w) === key), last = w.letters.at(-1)!;
+      expect(stop(s,a,w).some(x => x.rule === "madd-tabii" && x.range[0] === last.start && x.counts === 2), `${s}:${a}`).toBe(true);
+    }
     const jussive = annotate("لَمْ يُحْيِ اللَّهُ", { riwayah: WARSH_AZRAQ, stopAt: 1 });
     const jussiveWord = tokenize("لَمْ يُحْيِ اللَّهُ", { profile: "kfgqpc" }).words[1]!;
     expect(jussive.some(a => a.rule === "madd-tabii" && a.range[0] >= jussiveWord.start && a.range[1] <= jussiveWord.end)).toBe(false);

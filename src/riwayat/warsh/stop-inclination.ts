@@ -8,7 +8,10 @@ import { availableDhawat, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 
 /** Sourced forms where the stop restores an alif suppressed in connection.
  * This list is deliberately limited; other endings need separate derivation. */
-const ROOTS = ["الاعلي", "الكبري", "ينسي", "اهتدي", "طوي", "الاشقي", "هدي", "سوي", "ضحي", "مسمي", "قري", "مفتري"];
+// Al-Wāfī's examples on 335–338, including the examples from al-Taysīr,
+// establish these forms independently of the silent-alif printing signs.
+const ROOTS = ["الاعلي", "الكبري", "ينسي", "اهتدي", "طوي", "الاشقي", "هدي", "سوي", "ضحي", "مسمي", "قري", "مفتري",
+  "موسي", "عيسي", "ذكري", "مصفي", "مصلي", "مولي", "النصاري", "طغي", "جني"];
 export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices): Annotation[] {
   const out: Annotation[] = [], chars = [...verse.text];
   for (const word of verse.words) {

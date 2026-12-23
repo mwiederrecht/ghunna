@@ -25,6 +25,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   const flaggedEndings: Record<string, { count: number; examples: string[] }> = {};
   const freshFailures: string[] = [];
   const unoffered: Record<string, { count: number; examples: string[] }> = {};
+  const unofferedHaWords: Record<string, { count: number; example: string }> = {};
   const shortenedYuhyi: Record<string, { count: number; examples: string[] }> = {};
   const shortenedHayyOthers: Record<string, { count: number; examples: string[] }> = {};
   let freshMissing = 0, leakedNaql = 0;
@@ -49,7 +50,9 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
           nextSource && HAMZA_FAMILY.has(nextSource.base) ? "following-qat" : "other";
         const group = flaggedEndings[kind] ??= { count: 0, examples: [] };
         group.count++;
-        if (group.examples.length < 5) group.examples.push(`${surah}:${ayah}`);
+        // Keep the remaining verse-end references, so each can be checked
+        // against the transmitted reading without running another sweep.
+        if (group.examples.length < 100) group.examples.push(`${surah}:${ayah}`);
       }
     }
     for (let index = 0; index < words.length; index++) {
@@ -66,9 +69,11 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         if (group.examples.length < 5) group.examples.push(ref);
       }
       const stem = tanwinSkeleton(stopWord);
-      if (["نحي", "تحي", "احي"].includes(stem) && stopWord.letters[0]?.vowel === "damma" &&
+      if (["نحي", "تحي", "احي", "واحي"].includes(stem) &&
+          (stopWord.letters[0]?.vowel === "damma" || stem === "واحي" && stopWord.letters[1]?.vowel === "damma") &&
           stopWord.letters.at(-1)?.base === YEH && stopWord.letters.at(-1)?.vowel === "kasra") {
-        const group = shortenedHayyOthers[stem] ??= { count: 0, examples: [] };
+        const restored = stopped.annotations.some(a => a.rule === "madd-tabii" && a.range[0] === stopWord.letters.at(-1)!.start);
+        const group = shortenedHayyOthers[`${stem}:${restored ? "restored" : "not-restored"}`] ??= { count: 0, examples: [] };
         group.count++;
         if (group.examples.length < 5) group.examples.push(ref);
       }
@@ -85,6 +90,11 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         const item = unoffered[key] ??= { count: 0, examples: [] };
         item.count++;
         if (item.examples.length < 10) item.examples.push(ref);
+        if (last.base === HEH) {
+          const wordKey = tanwinSkeleton(stopWord);
+          const entry = unofferedHaWords[wordKey] ??= { count: 0, example: ref };
+          entry.count++;
+        }
       }
       const incoming = (items: Annotation[]) => items.filter(a => a.range[0] < stopWord.start &&
         a.range[1] > stopWord.start && a.range[1] <= stopWord.end).map(a => JSON.stringify(a)).sort();
@@ -97,7 +107,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       }
       const freshWord = words[index + 1]!;
       const original = source?.[index + 1], first = freshWord.letters[0];
-      if (first?.base === ALEF && (first.vowel === "kasra" || first.vowel === "damma") &&
+      if (first?.base === ALEF && (first.vowel === "fatha" || first.vowel === "kasra" || first.vowel === "damma") &&
           original?.letters[0]?.base === HAMZAT_WASL && original.letters[1]?.base === freshWord.letters[1]?.base &&
           tanwinSkeleton(original) === tanwinSkeleton(freshWord) &&
           !stopped.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) {
@@ -120,6 +130,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   }
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, examples: freshFailures });
   console.log("Moving final letters without a stop-vowel label:", unoffered);
+  console.log("Most frequent unclassified hāʾ words:", Object.entries(unofferedHaWords).sort((a,b) => b[1].count - a[1].count).slice(0,25));
   console.log("Shortened yuḥyī shapes:", shortenedYuhyi);
   console.log("Other shortened ḥayā forms:", shortenedHayyOthers);
   console.log("Verse-end stop annotations:", endingCounts);

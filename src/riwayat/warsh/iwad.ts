@@ -18,8 +18,8 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
       const meta = RULE_META["madd-iwad"];
       out.push({ rule: "madd-iwad", name: meta.name, range: [seat.start, seat.end],
         trigger: { letters: chars.slice(seat.start, seat.end).join(""), description: meta.name.english },
-        derivation: "at a stop the final hamzah's fatḥ-tanwīn is replaced by a two-count alif",
-        citation: { text: "jazariyyah", lines: [103] }, otherCitations: [{ text: "shatibiyyah", lines: [385] }],
+        derivation: "at a stop the final hamzah's fatḥ-tanwīn is replaced by a two-count alif; al-Ghayth on bināʾ (2:22) explicitly includes hamzah after alif, and excludes additional badal length for this substitute",
+        citation: { text: "shatibiyyah", lines: [385] },
         waqfDependent: true, confidence: "certain", counts: 2, ...(both ? { appliesIn: "waqf" as const } : {}) });
       continue;
     }
@@ -34,12 +34,12 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
     const meta = RULE_META["madd-iwad"];
     out.push({ rule: "madd-iwad", name: meta.name, range: [prev.start, seat.end],
       trigger: { letters: chars.slice(prev.start, seat.end).join(""), description: meta.name.english },
-      derivation: inferred ? confirmedTanwin ? "the aligned word confirms fatḥ-tanwīn, replaced at a stop by a two-count alif" :
-        "at a stop, this independently indexed tanwīn candidate is replaced by a two-count alif" : "at a stop the explicit fatḥ-tanwīn is replaced by a two-count alif",
-      // Shāṭibiyyah 385 discusses one particular stop on ayyan-mā; it is
-      // not a general statement of ʿiwaḍ. Keep the shared stop source as
-      // the primary citation and the poem's example as an additional one.
-      citation: { text: "jazariyyah", lines: [103] }, otherCitations: [{ text: "shatibiyyah", lines: [385] }],
+      derivation: (inferred ? confirmedTanwin ? "the aligned word confirms fatḥ-tanwīn, replaced at a stop by a two-count alif" :
+        "at a stop, this independently indexed tanwīn candidate is replaced by a two-count alif" : "at a stop the explicit fatḥ-tanwīn is replaced by a two-count alif") +
+        "; al-Taysīr, Sūrat Hūd, describes replacement of tanwīn by alif at the stop",
+      // Line 385 supplies the poem's example; the general source is stated
+      // in the derivation. Jazariyyah 103 is about rawm, not ʿiwaḍ.
+      citation: { text: "shatibiyyah", lines: [385] },
       waqfDependent: true, confidence: inferred && !confirmedTanwin ? "flagged" : "certain", counts: 2, ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
   return out;
