@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { inspectShubahVerse } from "../src/riwayat/shubah/coverage.js";
 import { alignWords } from "../src/riwayat/common/word-alignment.js";
+import { SHUBAH_FARSH } from "../src/riwayat/shubah/farsh.js";
 
 it("reports a candidate without claiming that it explains a literal difference", () => {
   const shubah = tokenizeKfgqpcUthmani("ءَأَن");
@@ -18,6 +19,11 @@ it("distinguishes a structural sign from a change in written letters", () => {
   const withoutSign = tokenizeKfgqpcUthmani("بَ");
   expect(inspectShubahVerse(1, 1, withSign, withoutSign)).toMatchObject({
     differences: [{ shubahIndices: [0], hafsIndices: [0], category: "structural-sign-only" }],
+  });
+});
+it("treats tatweel as typography only when the parsed letters agree", () => {
+  expect(inspectShubahVerse(19, 79, tokenizeKfgqpcUthmani("كـَلَّا"), tokenizeKfgqpcUthmani("كَلَّا"))).toMatchObject({
+    differences: [{ category: "structural-sign-only" }],
   });
 });
 it("lists both sides rather than inventing a match when word counts differ", () => {
@@ -68,7 +74,7 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
       else if (difference.candidateEntries.length) candidates++;
       else {
         withoutCandidate++;
-        if (firstUnmatched.length < 30) firstUnmatched.push(`${ref}:${difference.shubahIndices.join(",")}`);
+        if (firstUnmatched.length < 100) firstUnmatched.push(`${ref}:${difference.shubahIndices.join(",")}`);
       }
     }
     for (const id of result.entriesWithoutLiteralDifference) entriesWithoutLiteralDifference.push(`${ref}:${id}`);
@@ -78,6 +84,12 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
   expect(segmented).toEqual(["36:22", "37:17", "41:51"]);
   expect(shiftedAnchors).toEqual([]);
   // Shared readings are retained; suwā and sudā differ only at a stop.
-  expect(entriesWithoutLiteralDifference).toEqual(["3:157:mut", "3:158:mut", "5:16:ridwan", "6:109:innaha", "7:111:arjih", "12:11:tamanna", "20:58:imala-suwa", "26:36:arjih", "27:28:alqihi", "39:7:yardahu", "75:36:imala-suda", "99:7:yarahu", "99:8:yarahu"]);
+  const documentedShared = SHUBAH_FARSH.filter((entry) => "sharedText" in entry && entry.sharedText)
+    .map((entry) => `${entry.surah}:${entry.ayah}:${entry.word}`);
+  const otherSoundOrShared = ["1:4:maliki", "1:6:sirata", "1:7:sirata", "3:157:mut", "3:158:mut", "5:16:ridwan", "6:109:innaha", "7:111:arjih", "12:11:tamanna", "20:58:imala-suwa", "26:36:arjih", "27:28:alqihi", "39:7:yardahu", "75:36:imala-suda", "99:7:yarahu", "99:8:yarahu"];
+  expect([...entriesWithoutLiteralDifference].sort()).toEqual([...documentedShared, ...otherSoundOrShared].sort());
   expect(differences).toBe(conventions + candidates + withoutCandidate);
+  // A location is still only a candidate; the separate reading-evidence and
+  // lexical-family tests must establish what it actually explains.
+  expect(withoutCandidate).toBe(0);
 }, 120_000);

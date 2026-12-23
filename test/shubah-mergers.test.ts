@@ -27,6 +27,8 @@ describe("Shuʿbah cited merger decisions", () => {
     expect(THAL).toBe(0x0630);
     expect(shubahUniversalMerger({ ...context, family: "idh", first: THAL, second: ZAH })).toEqual({ line: 274, readings: ["merge"] });
     expect(shubahUniversalMerger({ ...context, family: "qad", first: DAL, second: TEH })).toEqual({ line: 274, readings: ["merge"] });
+    expect(shubahUniversalMerger({ ...context, family: "dal-ta", first: DAL, second: TEH })).toEqual({ line: 274, readings: ["merge"] });
+    expect(shubahUniversalMerger({ ...context, family: "dal-ta", first: DAL, second: JEEM })).toBeUndefined();
     expect(shubahUniversalMerger({ ...context, family: "qul-bal-hal", first: LAM, second: REH })).toEqual({ line: 275, readings: ["merge"] });
     expect(shubahUniversalMerger({ ...context, family: "idh", first: THAL, second: REH })).toBeUndefined();
     expect(shubahUniversalMerger({ ...context, stopAfterFirst: true, family: "qad", first: DAL, second: TEH })).toBeUndefined();

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
-import { ALEF_HAMZA_ABOVE, BEH, HAMZA } from "../src/chars.js";
+import { ALEF_HAMZA_ABOVE, BEH, HAMZA, SMALL_YEH, YEH } from "../src/chars.js";
 import { tokenize } from "../src/tokenizer.js";
 import { getVerseText } from "../src/verse.js";
 
@@ -34,6 +34,13 @@ describe("KFGQPC Uthmani profile", () => {
     const word = tokenizeKfgqpcUthmani("فَٱدَّٰرَٰءۡتُمۡ").words[0]!;
     expect(word.letters[5]).toMatchObject({ base: HAMZA, start: 9, end: 12, sukun: true });
     expect(word.letters).toHaveLength(8);
+  });
+  it("distinguishes vocalized small high yāʾ from a long small yāʾ", () => {
+    const alive = tokenizeKfgqpcUthmani("حَـِۧيَ").words[0]!.letters;
+    expect(alive[1]).toMatchObject({ base: YEH, vowel: "kasra", start: 2, end: 5 });
+    expect(alive[2]?.base).toBe(YEH);
+    expect(tokenizeKfgqpcUthmani("وَلِـِّۧيَ").words[0]!.letters[2]).toMatchObject({ base: YEH, shadda: true, vowel: "kasra" });
+    expect(tokenizeKfgqpcUthmani("إِبۡرَٰهِـۧمَ").words[0]!.letters.some((l) => l.base === SMALL_YEH)).toBe(true);
   });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"))(
     "agrees with Tanzil on letters and vowels in the first five verses", () => {

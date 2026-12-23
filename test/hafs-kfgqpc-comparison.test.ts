@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, HAMZA, SEEN, SMALL_WAW, WAW_HAMZA, YEH, YEH_HAMZA } from "../src/chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, HAMZA, SEEN, SMALL_WAW, SMALL_YEH, WAW_HAMZA, YEH, YEH_HAMZA } from "../src/chars.js";
 import { tokenize, type Letter, type Word } from "../src/tokenizer.js";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { getVerseText } from "../src/verse.js";
@@ -16,7 +16,8 @@ function atoms(letters: readonly Letter[], eastern: boolean): Atom[] {
       out.push([HAMZA, "fatha", null, l.shadda], [ALEF, null, null, false]);
       continue;
     }
-    const base = hamzaSeats.has(l.base) ? HAMZA : l.base === ALEF_MAKSURA ? YEH : l.base;
+    const base = hamzaSeats.has(l.base) ? HAMZA : l.base === ALEF_MAKSURA ||
+      (l.base === SMALL_YEH && (l.vowel !== null || l.shadda)) ? YEH : l.base;
     let vowel = l.vowel as string | null, tanwin = l.tanwin as string | null;
     if (eastern && vowel && !tanwin && l.hints.some((cp) => cp === 0x06e2 || cp === 0x06ed)) {
       tanwin = vowel === "fatha" ? "fath" : vowel === "damma" ? "damm" : "kasr";

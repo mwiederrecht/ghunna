@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
-import { SHUBAH_AL_IMRAN_OPENING, SHUBAH_INTERROGATIVE_ARTICLE, SHUBAH_IN_WORD_HAMZAS } from "../src/riwayat/shubah/usul.js";
+import { SHUBAH_AL_IMRAN_OPENING, SHUBAH_INTERROGATIVE_ARTICLE, SHUBAH_IN_WORD_HAMZAS, shubahSecondSakinHamza } from "../src/riwayat/shubah/usul.js";
 
 it("retains both shared treatments, with the preferred replacement first", () => {
   expect(SHUBAH_INTERROGATIVE_ARTICLE.readings).toEqual(["replace-with-alif-six", "ease-without-separating-alif"]);
@@ -12,6 +12,13 @@ it("retains both shared treatments, with the preferred replacement first", () =>
 it("keeps both lengths on mīm when Āl ʿImrān joins the divine name", () => {
   expect(SHUBAH_AL_IMRAN_OPENING.continued).toEqual({ mimFinalVowel: "fatha", mimMadd: [6, 2], divineNameLam: "heavy" });
   expect(SHUBAH_AL_IMRAN_OPENING.stopped).toEqual({ mimFinalVowel: null, mimMadd: [6] });
+});
+it("replaces a sākin second hamzah after the realized first hamzah", () => {
+  expect(shubahSecondSakinHamza({ first: "qat", startsFresh: false, firstVowel: "fatha" })).toEqual({ line: 225, reading: "replace-alif", length: 2 });
+  expect(shubahSecondSakinHamza({ first: "wasl", startsFresh: true, firstVowel: "kasra" })).toEqual({ line: 225, reading: "replace-ya", length: 2 });
+  expect(shubahSecondSakinHamza({ first: "wasl", startsFresh: true, firstVowel: "damma" })).toEqual({ line: 225, reading: "replace-waw", length: 2 });
+  expect(shubahSecondSakinHamza({ first: "wasl", startsFresh: false, firstVowel: "kasra" })).toEqual({ line: 225, reading: "keep-hamza" });
+  expect(shubahSecondSakinHamza({ first: "wasl", startsFresh: true, firstVowel: null })).toBeUndefined();
 });
 const paths = ["vendor/riwayat/kfgqpc/shouba/ShoubaData08.json", "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"];
 it.skipIf(paths.some((path) => !existsSync(path)))("locates all six cited article words in both texts", () => {

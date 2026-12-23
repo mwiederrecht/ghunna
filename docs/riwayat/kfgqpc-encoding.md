@@ -36,9 +36,10 @@ non-phonological.
   the surrounding word and riwāyah, not merely their Unicode names.
   For example, Shuʿbah's 8:42 writes the first, consonantal yāʾ of *ḥayiya*
   with U+06E7 and kasra; al-Wāfī on line 719 explicitly reads two distinct
-  yāʾs. The profile currently normalizes U+06E7 to `SMALL_YEH` as the older
-  tokenizer does. A phonological consumer must resolve this lexical case:
-  treating every `SMALL_YEH` as a long ṣilah vowel would give a wrong reading.
+  yāʾs. The eastern profile normalizes U+06E7 followed by a vowel or shaddah
+  to consonantal `YEH`, while unvocalized U+06E7 remains `SMALL_YEH`.
+  The older tokenizer keeps both as `SMALL_YEH`; the Ḥafṣ comparison
+  normalizes its vocalized form to the same consonant.
 - U+06DF, the rounded zero, often identifies a written carrier omitted in
   connected recitation, including after naql. It is also found on the wāw
   carrier in *a-unabbiʾukum* (3:15), so its base is not always initial alif.
@@ -159,6 +160,14 @@ U+06DF and U+06E0 are zero signs for silent letters, with different stop
 behavior. U+06E2 and U+06ED are small mīm signs associated with iqlāb.
 U+06EA and U+06EC are context-dependent outcome signs, as discussed above;
 their Unicode names alone do not establish the intended treatment.
+
+The six ordinary stop signs have distinct meanings in this project's
+[stop-sign specification](../SPEC.md): U+06D6 ۖ indicates continuation is
+preferred; U+06D7 ۗ indicates stopping is preferred; U+06D8 ۘ indicates a
+necessary stop; U+06D9 ۙ indicates that a stop is forbidden; U+06DA ۚ permits
+either; and U+06DB ۛ marks a paired stop, where one stops at one member of
+the pair rather than both. These are suggestions or instructions for choosing
+a stop, not evidence for rules in uninterrupted recitation.
 
 The outcome signs are recorded as hints, never used to choose a recitation
 rule. In particular, the profile does not yet reconstruct an unprinted

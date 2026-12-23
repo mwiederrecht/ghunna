@@ -46,6 +46,19 @@ export const SHUBAH_IN_WORD_HAMZAS = {
   secondDamma: ["realize-both-without-separating-alif"],
 } as const;
 
+/** Al-Shāṭibiyyah 225: the second hamzah is sākin in the same word.
+ * The caller supplies the resolved vowel of the first hamzah. A waṣl
+ * hamzah is absent in connected speech, so it cannot cause replacement. */
+export function shubahSecondSakinHamza(context: {
+  readonly first: "qat" | "wasl";
+  readonly startsFresh: boolean;
+  readonly firstVowel: "fatha" | "kasra" | "damma" | null;
+}): { readonly line: 225; readonly reading: "keep-hamza" | "replace-alif" | "replace-ya" | "replace-waw"; readonly length?: 2 } | undefined {
+  if (context.first === "wasl" && !context.startsFresh) return { line: 225, reading: "keep-hamza" };
+  if (!context.firstVowel) return undefined;
+  return { line: 225, reading: context.firstVowel === "fatha" ? "replace-alif" : context.firstVowel === "kasra" ? "replace-ya" : "replace-waw", length: 2 };
+}
+
 /** The six interrogative hamzah + article sites: line 192 and al-Wāfī.
  * The extended replacement is preferred over easing the connecting hamzah. */
 export const SHUBAH_INTERROGATIVE_ARTICLE = {

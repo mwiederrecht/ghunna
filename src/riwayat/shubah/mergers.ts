@@ -7,7 +7,7 @@ import { DAD, DAL, HEH, JEEM, KHAH, LAM, NOON, REH, SAD, SEEN, SHEEN, TAH, TEH, 
 import type { Word } from "../../tokenizer.js";
 
 export interface UniversalMergerContext {
-  readonly family: "idh" | "qad" | "feminine-ta" | "qul-bal-hal" | "bal-hal" | "identical";
+  readonly family: "idh" | "qad" | "dal-ta" | "feminine-ta" | "qul-bal-hal" | "bal-hal" | "identical";
   readonly first: number;
   readonly second: number;
   /** These are resolved sound and boundary facts, not printed outcome marks. */
@@ -30,6 +30,7 @@ export function shubahUniversalMerger(context: UniversalMergerContext):
   }
   if (family === "idh" && first === THAL && (second === THAL || second === ZAH)) return { line: 274, readings: ["merge"] };
   if (family === "qad" && first === DAL && (second === TEH || second === DAL)) return { line: 274, readings: ["merge"] };
+  if (family === "dal-ta" && first === DAL && second === TEH) return { line: 274, readings: ["merge"] };
   if (family === "feminine-ta" && first === TEH && (second === TEH || second === DAL || second === TAH)) return { line: 275, readings: ["merge"] };
   if ((family === "qul-bal-hal" || family === "bal-hal") && first === LAM && (second === LAM || second === REH)) return { line: 275, readings: ["merge"] };
   return undefined;

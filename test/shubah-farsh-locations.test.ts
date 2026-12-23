@@ -7,6 +7,21 @@ import { AIN, ALEF_HAMZA_ABOVE, HAH, HAMZA, HEH, JEEM, KHAH, LAM, MEEM, NOON, QA
 
 // Lexical skeletons identify the cited words without using printed outcome signs.
 const lexical: Record<string, RegExp> = {
+  maliki: /مٰلك/, sirata: /صرٰط/,
+  tusawwa: /تسوى/, "as-salam": /سلٰم/, ghayru: /غير/, yusliha: /يصلحا/,
+  "nazzala-shared": /نزل/, "anzala-shared": /أنزل/, "wa-yaqulu": /ويقول/,
+  kaffarah: /كفٰرة/, "taamu-kaffarah": /طعام/, darajatin: /درجٰت/, iqtidih: /ٱقتده/,
+  qubulan: /قبلا/, kalimatu: /كلمت/, qiyaman: /قيما/, tukhrajun: /تخرجون/,
+  laanatu: /لعنة/, dakkaa: /دكاء/, birisalati: /برسٰلٰتي/, yudahiun: /يضٰهءون/,
+  tasalni: /تسـ?ءلني/, kudhibu: /كذبوا/, yusqa: /يسقى/, yuthbitu: /يثبت/,
+  "al-kuffar": /كفٰر/, "yahdi-shared": /يهدي/, zan: /ظعن/, thamar: /ثمر/,
+  uqban: /عقبا/, yajuj: /يأجوج/, majuj: /مأجوج/, tuwa: /طوى/, mahdan: /مهدا/,
+  hadhirun: /حٰذرون/, bishihabin: /بشهاب/,
+
+  yakhdaun: /يخدعون/, yakdhibun: /يكذبون/, naghfir: /نغفر/,
+  tazaharu: /تظٰهرون/, tazahara: /تظٰهرا/, tufaduhum: /تفٰدوهم/,
+  fidyah: /فدية/, taamu: /طعام/, miskin: /مسكين/, fayudaifahu: /يضٰعفه/,
+  rabwah: /ربوة/, yuallimuhu: /يعلمه/, tuallimun: /تعلمون/, musawwimin: /مسومين/, tasaalun: /تساءلون/, dafa: /ضعف/,
   "yamalun-after-bighafil": /يعملون/, jibril: /جبرئل/, mikaal: /ميك/, musin: /موص/,
   litukmilu: /تكملوا/, yathurna: /يطهرن/, wasiyyatan: /وصية/,
   yabsut: /يبصط/, juzan: /جزء/, juzun: /جزء/, niimma: /نعما/,
@@ -42,12 +57,61 @@ const lexical: Record<string, RegExp> = {
   talaqqaf: /تلقف/,
   yarishun: /يعرشون/, "ibna-ummi": /[أؤ]م/, madhirah: /معذرة/, bais: /بيءس/,
   yumsikun: /يمسكون/, shirkan: /شرك/, muhin: /موهن/, kayda: /كيد/,
-  "inna-after-muhin": /إن/, hayıya: /حۦي/, tahsabanna: /تحسبن/, silm: /سلم/, mutimm: /متم/, nurahu: /نوره/, aamantum: /ءأٰمنتم/, tamanna: /تأمنا/,
+  "inna-after-muhin": /إن/, hayıya: /حيي/, tahsabanna: /تحسبن/, silm: /سلم/, mutimm: /متم/, nurahu: /نوره/, aamantum: /ءأٰمنتم/, tamanna: /تأمنا/,
   ashiratukum: /عشيرٰتكم/, yadillu: /يضل/, salawatika: /صلوٰت/, murjaun: /مرجءون/,
   juruf: /جرف/, tuqattaa: /تقطع/, tazighu: /تزيغ/, nufassilu: /نفصل/,
   matau: /متٰع/, yihiddi: /يهدي/, najaalu: /نجعل/, nunajji: /ننج/,
   faamiyat: /فعميت/, "kulli-zawjayn": /كل/, mujraha: /مجرىٰها/, thamud: /ثمود/,
-  yaqubu: /يعقوب/, saidu: /سعدوا/, "in-kullan": /إن/, yarjiu: /يرجع/, "yamalun-final-hud": /يعملون/,
+  yaqubu: /يعقوب/, saidu: /سعدوا/, "in-kullan": /إن/, yarjiu: /يرجع/, "yamalun-final-hud": /يعملون/, bunayya: /بني/,
+  daban: /دأب/, lifityatihi: /لفتيته/, hifzan: /حفظا/, "yuha-ilayhim": /يوحىٰ/,
+  zarin: /زرع/, nakhilin: /نخيل/, sinwanin: /صنوان/, ghayri: /غير/,
+  tuqidun: /توقدون/, tunazzalu: /تنزل/, malaikatu: /ملٰ[ءئ]كة/,
+  qadarna: /قدرن/, nunbitu: /ننبت/, nasqikum: /نسقيكم/, tajhadun: /تجحدون/,
+  uff: /أف/, qustas: /قسطاس/, khalfaka: /خلفك/, iwajan: /عوجا/,
+  marqadina: /مرقدنا/, "man-before-raq": /من/, raqin: /راق/, "bal-before-ran": /بل/,
+  wariqikum: /ورقكم/, mahlak: /مهلك/, ansanihi: /أنسىٰنيه/, saddayn: /سدين/, saddan: /سدا/,
+  hamiyah: /حٰمية/, jazau: /جزاء/, utiyyan: /عتيا/, jithiyyan: /جثيا/, siliyyan: /صليا/,
+  nisyan: /نسيا/, "man-tahtaha": /من/, tahtaha: /تحتها/, tassaqat: /تسٰقط/,
+  "yastawi-zulumat": /يستوي/, nujuma: /نجوم/, musakhkharat: /مسخرٰت/,
+  taqulun: /تقولون/, yusabbihu: /يسبح/, rajlik: /رجلك/, "lakum-after-uff": /لكم/,
+  yanfatirna: /ينفطرن/, fayashtakum: /فيسحتكم/, "inna-hadhani": /إن/, hamalna: /حملنا/,
+  innaka: /إنك/, turda: /ترضىٰ/, yatihim: /يأتهم/, "qul-rabbi": /قل/, "rabbi-after-qul": /رب/,
+  linuhsinakum: /لنحصنكم/, nujji: /نجي/, hirm: /حرم/, lilkitab: /للكتٰب/,
+  sawaun: /سواء/, liyuwaf: /ليوفوا/, yuqatilun: /يقٰتلون/, tadun: /تدعون/,
+  azman: /عظما/, "al-azm": /عظم/, manzilan: /منزلا/, alimu: /عٰلم/,
+  "arbaa-shahadat": /أربع/, "al-khamisah": /خٰمسة/, "ghayra-uli": /غير/,
+  durriun: /دريء/, tuqad: /توقد/, yusabbah: /يسبح/, ustukhlifa: /ستخلف/,
+  liyubdilannahum: /ليبدلنهم/, nukuran: /نكرا/,
+  "thalatha-awrat": /ثلٰث/, yajalu: /يجعل/, "laka-after-yajal": /لك/,
+  yastatiun: /يستطيعون/, yudaafu: /يضٰعف/, yakhludu: /يخلد/,
+  dhurriyyatina: /ذريتنا/, yalqawn: /يلقون/, kisfan: /كسفا/, nazzala: /نزل/,
+  "ar-ruh": /روح/, "al-amin": /أمين/, yukhfun: /يخفون/, yulinun: /يعلنون/,
+  "atani-naml": /ءاتىٰن/, atuhu: /ءاتوه/, ruhbi: /رهب/, lakhusifa: /خسف/,
+  taraw: /تروا/, mawaddatan: /مودة/, "baynakum-mawadda": /بينكم/,
+  "ainnakum-ankabut": /أءنكم/, munjuka: /منجوك/, "ayatun-singular": /ءايت/,
+  yurjaun: /يرجعون/, alamin: /عٰلمين/, athari: /أثر/, yattakhidhuha: /يتخذها/, nimatan: /نعمة/,
+  zununa: /ظنونا/, rasula: /رسولا/, sabila: /سبيلا/, maqam: /مقام/, alimin: /أليم/,
+  "ar-rihu": /ريح/, masakinihim: /مسٰكنهم/, yujaza: /يجٰزىٰ/, "al-kafur": /كفور/, amilat: /عملت/,
+  turjiu: /ترجء/, tanaush: /تناؤش/, bayyinat: /بينٰت/, tanzilu: /تنزيل/,
+  faazazna: /فعززنا/, "al-kawakib": /كواكب/, yasmaun: /يسمعون/,
+  "allahu-rabbukum": /ٱلله/, rabbukum: /ربكم/, rabb: /رب/, ghassaq: /غساق/,
+  mafazatihim: /مفازٰتهم/, yazhar: /يظهر/, "al-fasad": /فساد/, faattaliu: /فأطلع/,
+  udkhulu: /ٱدخلوا/, thamaratin: /ثمرت/, yafalun: /يفعلون/, yanshau: /ينشؤا/,
+  "qul-awalaw": /قل/, jaana: /جاءٰنا/, asawirah: /أسٰورة/, tashtahi: /تشتهي/,
+  taghli: /تغلي/, tuminun: /تؤمنون/, yutaqabbalu: /يتقبل/, ahsanu: /أحسن/,
+  yutajawazu: /يتجاوز/, qatalu: /قٰتلوا/, asrarahum: /أسرارهم/,
+  layabluwannakum: /ليبلونكم/, yalama: /يعلم/, yabluwa: /يبلوا/, alayhi: /عليه/,
+  yaqulu: /يقول/, mithlu: /مثل/, "al-musaytirun": /مصيطرون/, "al-munshiat": /منشـ?ءات/,
+  urban: /عربا/, "ainna-lamughramun": /أءنا/, "al-musaddiqin": /مصدقين/,
+  "al-musaddiqat": /مصدقٰت/, unshuzu: /ٱنشزوا/, fanshuzu: /ٱنشزوا/, "yah-badi": /بعدي/,
+  "yamalun-munafiqun": /يعملون/, balighun: /بٰلغ/, amrahu: /أمره/, nusuhan: /نصوحا/,
+  "wa-inna-jinn": /وإن/, salasila: /سلٰسلا/, "qawarir-first": /قواريرا/,
+  "qawarir-second": /قواريرا/, "min-after-qawarir": /من/, khudrin: /خضر/,
+  nakhirah: /نٰخرة/, fakihin: /فٰكهين/, tusla: /تصلىٰ/,
+  kitabihi: /كتٰبه/, nazzaah: /نزاعة/, bishahadatihim: /شهٰدتهم/, nasb: /نصب/,
+  "rabbil-mashriq": /رب/, "ar-rijz": /رجز/, idha: /إذا/, dabara: /دبر/,
+  tumna: /تمنىٰ/, nudhuran: /نذرا/, jimalatun: /جمٰلٰت/, suirat: /سعرت/,
+  musadah: /موصدة/, umudin: /عمد/,
 };
 const path = "vendor/riwayat/kfgqpc/shouba/ShoubaData08.json";
 it.skipIf(!existsSync(path))("locates the cited farsh and hāʾ cases in Shuʿbah's text", () => {
@@ -114,8 +178,9 @@ it.skipIf(!existsSync(path) || !existsSync(hafsPath))("checks written evidence f
         expect(hafsLast?.base, ref).not.toBe(YEH);
       } else {
         expect(hafsLast?.base, ref).toBe(YEH);
-        expect(shubahLast?.vowel, ref).toBe(entry.word === "yah-ahdi" ? "fatha" : null);
-        expect(hafsLast?.vowel, ref).toBe(entry.word === "yah-ahdi" ? null : "fatha");
+        const shubahOpen = entry.word === "yah-ahdi" || entry.word === "yah-badi";
+        expect(shubahLast?.vowel, ref).toBe(shubahOpen ? "fatha" : null);
+        expect(hafsLast?.vowel, ref).toBe(shubahOpen ? null : "fatha");
       }
     } else if (entry.word === "qarh" || entry.word === "mubayyinah") {
       const base = entry.word === "qarh" ? QAF : YEH;

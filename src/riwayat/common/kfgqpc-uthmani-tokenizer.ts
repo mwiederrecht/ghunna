@@ -67,10 +67,19 @@ export function tokenizeKfgqpcUthmani(text: string): TokenizedVerse {
     if (cp === TATWEEL) {
       const next = cps[i + 1]?.codePointAt(0);
       if (next === HAMZA_ABOVE || next === 0x0655) { add(HAMZA, i, i + 2); i++; continue; }
-      if (next === 0x06e7 || next === 0x06e8) { add(next === 0x06e7 ? SMALL_YEH : NOON, i, i + 2); i++; continue; }
+      if (next === 0x06e7 || next === 0x06e8) {
+        const after = cps[i + 2]?.codePointAt(0);
+        // A vocalized or geminated small high yāʾ is a consonant, not ṣilah.
+        const base = next === 0x06e8 ? NOON : [FATHA, DAMMA, KASRA, SHADDA].includes(after ?? -1) ? YEH : SMALL_YEH;
+        add(base, i, i + 2); i++; continue;
+      }
       continue;
     }
-    if (cp === 0x06e7 || cp === 0x06e8) { add(cp === 0x06e7 ? SMALL_YEH : NOON, i); continue; }
+    if (cp === 0x06e7 || cp === 0x06e8) {
+      const after = cps[i + 1]?.codePointAt(0);
+      add(cp === 0x06e8 ? NOON : [FATHA, DAMMA, KASRA, SHADDA].includes(after ?? -1) ? YEH : SMALL_YEH, i);
+      continue;
+    }
     if (!cur) throw new TokenizeError(`KFGQPC mark without base U+${cp.toString(16)}`, i);
     const l: Letter = cur;
     if (cp === FATHA || cp === DAMMA || cp === KASRA) {

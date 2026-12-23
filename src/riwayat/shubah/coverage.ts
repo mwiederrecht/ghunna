@@ -12,7 +12,7 @@ import { shubahAdraStem, shubahRaaStem } from "./inclination.js";
 import { shubahPluralVowel } from "./plural-vowels.js";
 import { SHUBAH_OPENING_INCLINATIONS } from "./openings.js";
 import { shubahMut } from "./mut.js";
-import { shubahMakanatikum, shubahTadhakkarun } from "./lexical-variants.js";
+import { shubahMakanat, shubahTadhakkarun } from "./lexical-variants.js";
 
 export interface WordGroup {
   /** Zero-based positions in each source verse; a group can join two words. */
@@ -36,7 +36,11 @@ function sourceWord(verse: TokenizedVerse, word: Word): string {
 const structural = new Set([0x06d6, 0x06d7, 0x06d8, 0x06d9, 0x06da, 0x06db, 0x06de, 0x06e9, 0x200d, 0x200f]);
 const withoutStructure = (value: string) => [...value].filter((ch) => !structural.has(ch.codePointAt(0)!)).join("");
 const lexicalSignature = (word: Word) => JSON.stringify(word.letters.map((letter) =>
-  [letter.base, letter.vowel, letter.tanwin, letter.shadda]));
+  [letter.base, letter.vowel, letter.tanwin, letter.shadda, letter.sukun, letter.silent]));
+// In 2:72 the two editions differ in whether the hamzah seat carries an
+// explicit sukūn; this comparison is only for that cited spelling exception.
+const hamzaSeatSignature = (word: Word) => JSON.stringify(word.letters.map((letter, index) =>
+  [letter.base, letter.vowel, letter.tanwin, letter.shadda, index === 5 ? null : letter.sukun, letter.silent]));
 
 /**
  * An evidence inventory, not a proof of coverage. Equal word counts are
@@ -74,7 +78,7 @@ export function inspectShubahVerse(surah: number, ayah: number, shubah: Tokenize
   for (const word of shubah.words) if (shubahMut(word, surah)) add(word.index, "mut");
   for (const word of shubah.words) {
     if (shubahTadhakkarun(word)) add(word.index, "tadhakkarun");
-    if (shubahMakanatikum(word)) add(word.index, "makanatikum");
+    if (shubahMakanat(word)) add(word.index, "makanat");
   }
   const unresolved = (): VerseCoverage => ({ alignment: "unresolved", shubahIndices: shubah.words.map((word) => word.index),
     hafsIndices: hafs.words.map((word) => word.index),
@@ -107,9 +111,11 @@ export function inspectShubahVerse(surah: number, ayah: number, shubah: Tokenize
     const shubahText = groupedText(shubah, group.shubahIndices), hafsText = groupedText(hafs, group.hafsIndices);
     if (shubahText !== hafsText) {
       const single = group.shubahIndices.length === 1 && group.hafsIndices.length === 1;
-      const category = withoutStructure(shubahText) === withoutStructure(hafsText) ? "structural-sign-only"
+      const sameTatweelSpelling = single && shubahText.replace(/\u0640/gu, "") === hafsText.replace(/\u0640/gu, "") &&
+        lexicalSignature(shubah.words[group.shubahIndices[0]!]!) === lexicalSignature(hafs.words[group.hafsIndices[0]!]!);
+      const category = withoutStructure(shubahText) === withoutStructure(hafsText) || sameTatweelSpelling ? "structural-sign-only"
         : ref === "2:72" && group.shubahIndices[0] === 3 && single &&
-          lexicalSignature(shubah.words[3]!) === lexicalSignature(hafs.words[group.hafsIndices[0]!]!)
+          hamzaSeatSignature(shubah.words[3]!) === hamzaSeatSignature(hafs.words[group.hafsIndices[0]!]!)
           ? "hamza-seat-spelling" : "unreviewed";
       differences.push({ ...group, candidateEntries, category });
     } else entriesWithoutLiteralDifference.push(...candidateEntries);

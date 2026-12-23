@@ -1,15 +1,16 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
-import { shubahMakanatikum, shubahTadhakkarun } from "../src/riwayat/shubah/lexical-variants.js";
+import { shubahMakanat, shubahTadhakkarun } from "../src/riwayat/shubah/lexical-variants.js";
 
 it("distinguishes the two cited lexical forms from near misses", () => {
   const word = (text: string) => tokenizeKfgqpcUthmani(text).words[0]!;
   expect(shubahTadhakkarun(word("تَذَّكَّرُونَ"))?.line).toBe(677);
   expect(shubahTadhakkarun(word("يَتَذَكَّرُونَ"))).toBeUndefined();
   expect(shubahTadhakkarun(word("وَيَتَذَكَّرُونَ"))).toBeUndefined();
-  expect(shubahMakanatikum(word("مَكَانَٰتِكُمۡ"))?.line).toBe(669);
-  expect(shubahMakanatikum(word("مَكَانَهُۥ"))).toBeUndefined();
+  expect(shubahMakanat(word("مَكَانَٰتِكُمۡ"))?.line).toBe(669);
+  expect(shubahMakanat(word("مَكَانَٰتِهِمۡ"))?.line).toBe(669);
+  expect(shubahMakanat(word("مَكَانَهُۥ"))).toBeUndefined();
 });
 
 const paths = ["vendor/riwayat/kfgqpc/shouba/ShoubaData08.json", "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"];
@@ -23,9 +24,9 @@ it.skipIf(paths.some((path) => !existsSync(path)))("checks each family against a
       const ref = `${"sura_no" in row ? row.sura_no : row.sora}:${row.aya_no}`;
       // Start at a word boundary: y-atadhakkarūn is a different verb form.
       raw[0]! += [...row.aya_text.matchAll(/(?:^|[ \u00a0])(?:[وف]َ)?تَذّ?َكَّرُونَ/gu)].length;
-      raw[1]! += [...row.aya_text.matchAll(/مَكَانَٰ?تِكُم/gu)].length;
+      raw[1]! += [...row.aya_text.matchAll(/مَكَانَٰ?تِ(?:كُم|هِم)/gu)].length;
       for (const word of tokenizeKfgqpcUthmani(row.aya_text.replace(/[ \u00a0][\u0660-\u0669]+$/u, "")).words) {
-        const t = shubahTadhakkarun(word), m = shubahMakanatikum(word);
+        const t = shubahTadhakkarun(word), m = shubahMakanat(word);
         if (t) { found[0]!++; if (word.letters[t.dhalIndex]?.shadda !== isShubah) mistakes.push(ref); }
         if (m) { found[1]!++; const source = [...row.aya_text].slice(word.start, word.end).join("");
           if (source.includes("نَٰ") !== isShubah) mistakes.push(ref); }
