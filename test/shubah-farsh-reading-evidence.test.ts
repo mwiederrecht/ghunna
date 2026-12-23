@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, AIN, BEH, DAGGER_ALIF, DAD, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY, HAMZAT_WASL, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, WAW_HAMZA, YEH, ZAH, ZAIN } from "../src/chars.js";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { SHUBAH_FARSH } from "../src/riwayat/shubah/farsh.js";
+import { contrasts, personOnly } from "./shubah-proof-cases.js";
 
 const sPath = "vendor/riwayat/kfgqpc/shouba/ShoubaData08.json";
 const hPath = "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json";
@@ -28,9 +29,10 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
   names.add("ladunhi"); names.add("ladunni");
   names.add("maliki"); names.add("sirata");
   for (const name of ["yamalun-after-bighafil", "mikaal", "al-birr", "musin", "litukmilu", "yathurna", "qadruhu", "wasiyyatan", "yabsut", "juzan", "juzun", "niimma", "nukaffiru", "fadhanu", "nuwaffihim", "tabghuna", "turjauna", "hajj", "tafaalu", "tukfaruhu", "tajmauna", "yusa-biha", "al-awwalin", "yasrif", "fitnatahum", "nukadhdhibu", "nakunu", "yaqilun", "liyastabin", "khifyah", "bastatan", "liyasua", "sudfayn", "arina", "interrogative-aajamiyy", "an-kana"]) names.add(name);
-  for (const name of ["atuni-after-radman", "atuni-after-qala", "innaha", "tamanna", "risalatihi"]) names.add(name);
+  for (const name of ["atuni-after-radman", "atuni-after-qala", "innaha", "tamanna", "risalatihi", "ahalla", "ahsanna", "aqadtum", "arjulikum", "jibril", "mayyit-indefinite", "qarh", "shanaan", "ustuhikka", "wadaatu", "yaslawna", "yudkhalun", "am-yaqulun", "liyubayyinunna", "yaktumunahu", "yakun", "nutihim"]) names.add(name);
   for (const name of ["kitabihi", "nazzaah", "bishahadatihim", "nasb", "rabbil-mashriq", "ar-rijz", "idha", "dabara", "tumna", "nudhuran", "jimalatun", "suirat", "musadah", "umudin"]) names.add(name);
   for (const name of ["yakhdaun", "yakdhibun", "naghfir", "tazaharu", "tazahara", "tufaduhum", "fidyah", "taamu", "miskin", "fayudaifahu", "rabwah", "yuallimuhu", "tuallimun", "musawwimin", "tasaalun", "dafa"]) names.add(name);
+  for (const name of [...Object.keys(contrasts), ...personOnly]) expect(names.has(name), `missing source direction check for ${name}`).toBe(true);
   const failures: string[] = [];
   for (const entry of SHUBAH_FARSH.filter((e) => names.has(e.word))) {
     const ref = `${entry.surah}:${entry.ayah}`;
@@ -46,7 +48,28 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
       const shubahBase = entry.word === "liyunzira" || entry.word === "yalamun" ? YEH : entry.word === "takun-maytah" || entry.word === "tahsabanna" ? TEH : NOON;
       expect(first(a), ref).toBe(shubahBase);
       expect(first(b), ref).toBe(shubahBase === YEH ? TEH : YEH);
-    } else if (entry.word === "baynakum") pair(NOON, "vowel", "damma", "fatha");
+    } else if (["am-yaqulun", "liyubayyinunna", "yaktumunahu", "yakun", "nutihim"].includes(entry.word)) {
+      const first = (word: typeof a) => word.letters.find((l) => l.base === YEH || l.base === TEH || l.base === NOON)?.base;
+      const shu = entry.word === "nutihim" ? NOON : YEH;
+      expect(first(a), ref).toBe(shu); expect(first(b), ref).toBe(shu === NOON ? YEH : TEH);
+    } else if (entry.word === "jibril") {
+      pair(JEEM, "vowel", "fatha", "kasra"); pair(REH, "vowel", "fatha", "kasra");
+      const index = a.letters.findIndex((l) => HAMZA_FAMILY.has(l.base));
+      expect(index, ref).toBeGreaterThanOrEqual(0); expect(a.letters[index]?.vowel, ref).toBe("kasra");
+      expect(a.letters[index + 1]?.base, ref).toBe(LAM); expect(b.letters[index]?.base, ref).toBe(YEH);
+    } else if (entry.word === "wadaatu") {
+      pair(AIN, "sukun", true, false); pair(AIN, "vowel", null, "fatha"); pair(TEH, "vowel", "damma", null);
+    } else if (entry.word === "qarh") pair(QAF, "vowel", "damma", "fatha");
+    else if (entry.word === "yaslawna") pair(YEH, "vowel", "damma", "fatha");
+    else if (entry.word === "ahalla") { pair(ALEF_HAMZA_ABOVE, "vowel", "fatha", "damma"); pair(HAH, "vowel", "fatha", "kasra"); }
+    else if (entry.word === "ahsanna") { pair(ALEF_HAMZA_ABOVE, "vowel", "fatha", "damma"); pair(SAD, "vowel", "fatha", "kasra"); }
+    else if (entry.word === "yudkhalun") { pair(YEH, "vowel", "damma", "fatha"); pair(KHAH, "vowel", "fatha", "damma"); }
+    else if (entry.word === "shanaan") { pair(NOON, "sukun", true, false); pair(NOON, "vowel", null, "fatha"); }
+    else if (entry.word === "arjulikum") pair(LAM, "vowel", "kasra", "fatha");
+    else if (entry.word === "aqadtum") pair(QAF, "shadda", false, true);
+    else if (entry.word === "ustuhikka") { pair(TEH, "vowel", "damma", "fatha"); pair(HAH, "vowel", "kasra", "fatha"); }
+    else if (entry.word === "mayyit-indefinite") { pair(YEH, "sukun", true, false); pair(YEH, "shadda", false, true); }
+    else if (entry.word === "baynakum") pair(NOON, "vowel", "damma", "fatha");
     else if (entry.word === "munzal") { pair(NOON, "vowel", null, "fatha"); pair(ZAIN, "shadda", false, true); }
     else if (entry.word === "hurrima") { pair(HAH, "vowel", "damma", "fatha"); pair(REH, "vowel", "kasra", "fatha"); }
     else if (entry.word === "risalatihi-anam" || entry.word === "risalatihi") pair(TEH, "vowel", "kasra", "fatha");
@@ -390,6 +413,7 @@ it.skipIf(!existsSync(sPath) || !existsSync(hPath))("checks source-described rea
       expect(a.letters.some((l) => l.base === YEH && l.sukun), ref).toBe(true);
       expect(b.letters.some((l) => HAMZA_FAMILY.has(l.base) && l.vowel === "kasra"), ref).toBe(true);
     }
+    else throw new Error(`missing direction check for ${entry.word}`);
     } catch (error) { failures.push(`${ref}:${entry.word}: ${String(error)}`); }
   }
   expect(failures).toEqual([]);

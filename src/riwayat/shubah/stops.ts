@@ -35,3 +35,28 @@ export function shubahStopMethods(context: {
   }
   return { line: 370, readings };
 }
+
+/** Stops on written forms, al-Shāṭibiyyah 376–386 and al-Wāfī. The two
+ * wider permissions attributed to Ibn al-Jazarī concern an examined or
+ * necessary interruption; they do not prescribe an ordinary stop. */
+export const SHUBAH_WRITTEN_STOPS = {
+  feminineOpenTa: { line: 378, shubah: ["ta"], hafs: ["ta"] },
+  feminineWrittenHa: { line: 378, shubah: ["ha"], hafs: ["ha"] },
+  yaAbati: { line: 380, shubah: ["ta"], hafs: ["ta"] },
+  kaayyin: { line: 380, shubah: ["nun"], hafs: ["nun"] },
+  maLi: {
+    line: 381, shubah: ["on-lam", "on-ma"], hafs: ["on-lam", "on-ma"],
+    locations: [{ surah: 4, ayah: 78 }, { surah: 18, ayah: 49 }, { surah: 25, ayah: 7 }, { surah: 70, ayah: 36 }],
+    note: "The poem assigns the lām stop to Shuʿbah; al-Nashr, as cited by al-Wāfī, also permits stopping on mā for all.",
+  },
+  ayyuh: {
+    line: 382, shubah: ["ha-without-alif"], hafs: ["ha-without-alif"],
+    locations: [{ surah: 24, ayah: 31 }, { surah: 43, ayah: 49 }, { surah: 55, ayah: 31 }],
+  },
+  waykaanna: { line: 384, shubah: ["whole-word"], hafs: ["whole-word"], surah: 28, ayah: 82 },
+  ayyanMa: {
+    line: 385, shubah: ["on-ma", "on-ayyan"], hafs: ["on-ma", "on-ayyan"], surah: 17, ayah: 110,
+    note: "The poem gives mā for Shuʿbah; al-Nashr, as cited by al-Wāfī, permits both stops for all.",
+  },
+  interrogativeMa: { line: 386, shubah: ["without-sakt-ha"], hafs: ["without-sakt-ha"] },
+} as const;

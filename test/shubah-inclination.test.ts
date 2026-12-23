@@ -11,7 +11,7 @@ describe("Shuʿbah source-specific inclination decisions", () => {
       line: 646, alif: "inclined", ra: "inclined", hamza: ["inclined"],
     });
   });
-  it("restricts suwā and sudā to a stop and preserves hār's kasrah at stop", () => {
+  it("restricts suwā and sudā to a stop and retains hār's inclination at a stop", () => {
     expect(shubahInclination("suwa", { stop: false, nextIsSakin: false })).toBeUndefined();
     expect(shubahInclination("suwa", { stop: true, nextIsSakin: false })?.alif).toBe("inclined");
     expect(shubahInclination("har", { stop: true, nextIsSakin: false })?.alif).toBe("inclined");

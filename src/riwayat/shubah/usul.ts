@@ -1,4 +1,22 @@
 /** Source-checked subset of Shuʿbah's uṣūl. Durations are in ḥarakāt. */
+/** Al-Shāṭibiyyah 95–99 and al-Wāfī. The ordinary formula is first; the
+ * commentary also permits expanded and shortened forms. */
+export const SHUBAH_ISTIADHA = {
+  line: 95, shubah: ["standard", "expanded-or-shortened"], hafs: ["standard", "expanded-or-shortened"],
+  note: "Al-Wāfī treats the ordinary formula as the poem's chosen wording while allowing alternatives.",
+} as const;
+
+/** Al-Shāṭibiyyah 100–107 and al-Wāfī. Connecting a preceding sūrah to
+ * the basmalah and then stopping on the basmalah is excluded. */
+export const SHUBAH_BASMALA = {
+  betweenSurahs: { line: 100, shubah: ["basmala"], hafs: ["basmala"], exception: "tawba-opening" },
+  boundaryMethods: { line: 107, shubah: ["stop-both", "stop-before-basmala", "connect-all"], hafs: ["stop-both", "stop-before-basmala", "connect-all"] },
+  anfalToTawba: { line: 105, shubah: ["stop", "sakt", "connect"], hafs: ["stop", "sakt", "connect"], basmala: false },
+  startOfTawba: { line: 105, shubah: ["without-basmala"], hafs: ["without-basmala"] },
+  otherSurahStart: { line: 106, shubah: ["basmala"], hafs: ["basmala"] },
+  withinSurah: { line: 106, shubah: ["include", "omit"], hafs: ["include", "omit"], note: "Al-Wāfī reports that some exclude the middle of Tawba from this choice." },
+} as const;
+
 /** Al-Shāṭibiyyah 111–113, al-Wāfī: the attached-pronoun case has a
  * following suffix, rather than a stop or an independent next word. */
 export const SHUBAH_MIM_JAM = {
@@ -28,7 +46,30 @@ export const SHUBAH_SHARED_PRINCIPLES = {
   nunBeforeThroat: { line: 289, shubah: "clear", hafs: "clear" },
   nunBeforeBa: { line: 290, shubah: "convert-to-mim", hafs: "convert-to-mim" },
   nunBeforeOther: { line: 290, shubah: "conceal-with-ghunna", hafs: "conceal-with-ghunna" },
+  feminineHaInclination: { line: 339, shubah: "no-kisai-feminine-ha-inclination", hafs: "no-kisai-feminine-ha-inclination" },
+  raSakinAfterIntrinsicKasra: { line: 349, shubah: "light-unless-followed-by-a-heavy-letter-in-the-word", hafs: "light-unless-followed-by-a-heavy-letter-in-the-word", note: "Firq has both options, separately cited at line 351." },
+  raAfterEpentheticOrSeparateKasra: { line: 352, shubah: "heavy", hafs: "heavy" },
+  raWithKasra: { line: 355, shubah: "light-in-continuation", hafs: "light-in-continuation" },
+  raAtStop: { line: 356, shubah: "consider-the-preceding-sound-and-cited-exceptions", hafs: "consider-the-preceding-sound-and-cited-exceptions" },
+  ordinaryLam: { line: 359, shubah: "no-warsh-tafkhim-rule", hafs: "no-warsh-tafkhim-rule" },
+  divineNameLam: { line: 363, shubah: "light-after-kasra-heavy-after-fatha-or-damma", hafs: "light-after-kasra-heavy-after-fatha-or-damma" },
 } as const;
+
+/** Shared rāʾ alternatives, al-Wāfī on 350–351 and 355–357. */
+export const SHUBAH_RAA_ALTERNATIVES = {
+  firq: { line: 351, surah: 26, ayah: 63, wordIndex: 10, readings: ["heavy", "light"], hafs: ["heavy", "light"], note: "Al-Wāfī accepts both without ranking them." },
+  qitrAtStop: { line: 356, surah: 34, ayah: 12, wordIndex: 9, readings: ["light", "heavy"], hafs: ["light", "heavy"], note: "Al-Wāfī prefers light." },
+  misrAtStop: { line: 356, locations: [{ surah: 10, ayah: 87, wordIndex: 7 }, { surah: 12, ayah: 21, wordIndex: 4 }, { surah: 12, ayah: 99, wordIndex: 9 }, { surah: 43, ayah: 51, wordIndex: 9 }], readings: ["heavy", "light"], hafs: ["heavy", "light"], note: "Al-Wāfī prefers heavy when stopping on the rāʾ." },
+} as const;
+
+export function shubahRaaAlternative(surah: number, ayah: number, wordIndex: number, stop: boolean):
+  { readonly line: number; readonly readings: readonly ("heavy" | "light")[] } | undefined {
+  const { firq, qitrAtStop, misrAtStop } = SHUBAH_RAA_ALTERNATIVES;
+  if (surah === firq.surah && ayah === firq.ayah && wordIndex === firq.wordIndex) return { line: firq.line, readings: firq.readings };
+  if (stop && surah === qitrAtStop.surah && ayah === qitrAtStop.ayah && wordIndex === qitrAtStop.wordIndex) return { line: qitrAtStop.line, readings: qitrAtStop.readings };
+  if (stop && misrAtStop.locations.some((location) => location.surah === surah && location.ayah === ayah && location.wordIndex === wordIndex)) return { line: misrAtStop.line, readings: misrAtStop.readings };
+  return undefined;
+}
 
 export const SHUBAH_MADD = {
   muttasil: { line: 168, durations: [4] },

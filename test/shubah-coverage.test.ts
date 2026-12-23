@@ -55,7 +55,7 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
   const shubah: Array<{ sura_no: number; aya_no: number; aya_text: string }> = JSON.parse(readFileSync(shubahPath, "utf8"));
   expect(hafs).toHaveLength(6236);
   expect(shubah).toHaveLength(6236);
-  const unresolved: string[] = [], segmented: string[] = [], shiftedAnchors: string[] = [], entriesWithoutLiteralDifference: string[] = [], firstUnmatched: string[] = [];
+  const unresolved: string[] = [], segmented: string[] = [], shiftedAnchors: string[] = [], unanchoredUnchanged: string[] = [], entriesWithoutLiteralDifference: string[] = [], firstUnmatched: string[] = [];
   const candidateCounts = new Map<string, number>();
   let differences = 0, withoutCandidate = 0, candidates = 0, conventions = 0;
   for (let i = 0; i < shubah.length; i++) {
@@ -67,7 +67,13 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
     const result = inspectShubahVerse(s.sura_no, s.aya_no, a, b);
     if (result.alignment === "unresolved") { unresolved.push(ref); continue; }
     if (result.alignment === "documented-segmentation") segmented.push(ref);
-    else if (alignWords(a.words, b.words).some((match, index) => match !== undefined && match.sourceIndex !== index)) shiftedAnchors.push(ref);
+    else {
+      const anchors = alignWords(a.words, b.words);
+      if (anchors.some((match, index) => match !== undefined && match.sourceIndex !== index)) shiftedAnchors.push(ref);
+      for (let index = 0; index < anchors.length; index++) {
+        if (!anchors[index] && !result.differences.some((difference) => difference.shubahIndices.includes(index))) unanchoredUnchanged.push(`${ref}:${index}`);
+      }
+    }
     if (ref === "2:72") expect(result.differences.find((difference) => difference.shubahIndices[0] === 3)?.category).toBe("hamza-seat-spelling");
     for (const difference of result.differences) {
       differences++;
@@ -83,10 +89,11 @@ it.skipIf(!existsSync(hafsPath) || !existsSync(shubahPath))("inventories all ver
     }
     for (const id of result.entriesWithoutLiteralDifference) entriesWithoutLiteralDifference.push(`${ref}:${id}`);
   }
-  console.log({ unresolved, segmented, shiftedAnchors, differences, conventions, candidates, withoutCandidate, entriesWithoutLiteralDifference, firstUnmatched, mostFrequentCandidates: [...candidateCounts].sort((a, b) => b[1] - a[1]).slice(0, 30) });
+  console.log({ unresolved, segmented, shiftedAnchors, unanchoredUnchanged, differences, conventions, candidates, withoutCandidate, entriesWithoutLiteralDifference, firstUnmatched, mostFrequentCandidates: [...candidateCounts].sort((a, b) => b[1] - a[1]).slice(0, 30) });
   expect(unresolved).toEqual([]);
   expect(segmented).toEqual(["36:22", "37:17", "41:51"]);
   expect(shiftedAnchors).toEqual([]);
+  expect(unanchoredUnchanged).toEqual([]);
   // Shared readings are retained; suwā and sudā differ only at a stop.
   const documentedShared = SHUBAH_FARSH.filter((entry) => "sharedText" in entry && entry.sharedText)
     .map((entry) => `${entry.surah}:${entry.ayah}:${entry.word}`);

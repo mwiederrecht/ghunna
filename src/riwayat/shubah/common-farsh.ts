@@ -10,6 +10,7 @@ export const SHUBAH_SHARED_FARSH_FAMILIES = {
   nabiFamily: { line: 458, shubah: "replace the cited hamzah and merge the yāʾs where applicable", hafs: "replace the cited hamzah and merge the yāʾs where applicable" },
   yunazzilImperfect: { line: 468, shubah: "geminated zāy in the cited ḍamma-initial forms", hafs: "geminated zāy in the cited ḍamma-initial forms" },
   ibrahim: { line: 480, shubah: "hāʾ with kasra followed by long yāʾ", hafs: "hāʾ with kasra followed by long yāʾ" },
+  quranFamily: { line: 502, shubah: "sākin rāʾ followed by realized hamzah in the Qurʾān lexical family", hafs: "sākin rāʾ followed by realized hamzah in the Qurʾān lexical family" },
   ana: { line: 521, shubah: "alif omitted in continuation, retained at a stop", hafs: "alif omitted in continuation, retained at a stop" },
   bazziTaForms: { line: 526, shubah: "the cited initial tāʾ is light", hafs: "the cited initial tāʾ is light" },
   tawrah: { line: 546, shubah: "open alif", hafs: "open alif" },

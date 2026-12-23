@@ -12,7 +12,7 @@ const multiLetter = new Set(["7:190:5", "17:76:10", "27:87:16"]);
 it.skipIf(paths.some((p) => !existsSync(p)))("lists both positions of differences without a complete lexical comparison", () => {
   const s: Array<{ sura_no: number; aya_no: number; aya_text: string }> = JSON.parse(readFileSync(paths[0]!, "utf8"));
   const h: Array<{ sora: number; aya_no: number; aya_text: string }> = JSON.parse(readFileSync(paths[1]!, "utf8"));
-  const remaining: string[] = [];
+  const remaining: string[] = [], conventionDetails: string[] = [];
   let conventions = 0, withCompanionChecks = 0, all = 0;
   const text = (v: string) => v.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
   for (let i = 0; i < s.length; i++) {
@@ -23,7 +23,11 @@ it.skipIf(paths.some((p) => !existsSync(p)))("lists both positions of difference
     if (inventory.alignment === "unresolved") continue;
     for (const d of inventory.differences) {
       all++;
-      if (d.category !== "unreviewed") { conventions++; continue; }
+      if (d.category !== "unreviewed") {
+        conventions++;
+        conventionDetails.push(`${ref}:s${d.shubahIndices.join(",")}:h${d.hafsIndices.join(",")}:${d.category}`);
+        continue;
+      }
       const key = `${ref}:${d.shubahIndices[0]}`;
       const proven = multiLetter.has(key) || d.candidateEntries.some((id) =>
         Object.hasOwn(alifCases, id) || alifAndVowelNames.has(id) || complexShapeNames.has(id) || finalLongVowelNames.has(id) || Object.hasOwn(insertedLetters, id) || interrogativeNames.has(id) || lexicalShapeNames.has(id) || families.has(id) || hamzaShapeNames.has(id) || haNames.has(id) || stopNames.has(id) || soundNames.has(id) || id.startsWith("opening-inclination-") || personOnly.has(id) ||
@@ -32,7 +36,7 @@ it.skipIf(paths.some((p) => !existsSync(p)))("lists both positions of difference
       else remaining.push(`${ref}:s${d.shubahIndices.join(",")}:h${d.hafsIndices.join(",")}:${d.candidateEntries.join("+")}`);
     }
   }
-  console.log(JSON.stringify({ all, conventions, withCompanionChecks, remainingCount: remaining.length, remaining }, null, 2));
+  console.log(JSON.stringify({ all, conventions, conventionDetails, withCompanionChecks, remainingCount: remaining.length, remaining }, null, 2));
   expect(all).toBe(conventions + withCompanionChecks + remaining.length);
   expect(remaining.every((entry) => !entry.endsWith(":"))).toBe(true);
 }, 120_000);
