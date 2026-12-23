@@ -8,11 +8,12 @@
 import type { Annotation } from "./annotation.js";
 import { CORPUS_LINES } from "./corpus-data.js";
 import { annotate, annotateTokens } from "./engine.js";
-import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
+import { HAFS_SHATIBIYYAH, WARSH_AZRAQ, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 import type { WarshJunctionOptions } from "./riwayat/warsh/verse-junction.js";
 import { annotateBasmalahJunction, validateBasmalahPerformance, type BasmalahPerformance, type BasmalahResult } from "./riwayat/warsh/basmalah.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
+import { NAFI_ALIGNMENT_POLICY } from "./riwayat/warsh/aligned-farsh.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
 let corpus: Map<string, string> | null = null;
@@ -121,15 +122,16 @@ export function annotateVerse(
       lastWarshVerse.set(opts.corpus,prepared);
     }
   }
-  const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah) : undefined;
+  const alignmentException = riwayah.id === WARSH_AZRAQ.id ? NAFI_ALIGNMENT_POLICY : undefined;
+  const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah, alignmentException) : undefined;
   const previousAligned = aligned && opts.corpus && precedingText ?
     alignedTanzilWords(opts.corpus, loadCorpus(), previousSurahLast ? surah - 1 : surah,
-      previousSurahLast || ayah - 1) : undefined;
+      previousSurahLast || ayah - 1, alignmentException) : undefined;
   if (opts.basmalah && opts.stopAt === prepared?.tokens.words.at(-1)?.index && opts.basmalah.afterSurah === "join") {
     throw new RangeError("cannot join the basmalah after an explicit stop on the final word");
   }
   const nextAligned = opts.corpus && followingText && opts.basmalah?.afterSurah !== "join" ? alignedTanzilWords(opts.corpus, loadCorpus(),
-    nextInSurah !== undefined ? surah : surah + 1, nextInSurah !== undefined ? ayah + 1 : 1) : undefined;
+    nextInSurah !== undefined ? surah : surah + 1, nextInSurah !== undefined ? ayah + 1 : 1, alignmentException) : undefined;
   const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);
   const alignedPrevious = previousAligned?.[previousIndex];
   const engineOpts: WarshJunctionOptions = {

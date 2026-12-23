@@ -3,7 +3,8 @@ import { expect,it } from "vitest";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
-import { naqlPredecessorMatches } from "../src/riwayat/common/verse-alignment.js";
+import { alignedTanzilWords,naqlPredecessorMatches } from "../src/riwayat/common/verse-alignment.js";
+import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 
 it("recovers only a matching sākin predecessor before the source qaṭʿ hamzah",()=>{
@@ -18,7 +19,8 @@ it("recovers only a matching sākin predecessor before the source qaṭʿ hamzah
   expect(naqlPredecessorMatches(warsh("قُلَ"),source("قُلْ"),warsh("اَبَدٞ"),originalAfter)).toBe(false); // different following word
   expect(naqlPredecessorMatches(warsh("خَلْقاً"),source("خَلْقًا"),warsh("اٰخَرَ"),source("ءَاخَرَ"))).toBe(true); // source writes hamzah and alif separately
   expect(naqlPredecessorMatches(warsh("اَوَ"),source("أَوْ"),warsh("اٰوِے"),source("ءَاوِى"))).toBe(true); // preceding word has itself undergone naql
-  expect(naqlPredecessorMatches(warsh("لَّئِنَ"),source("لَّئِنْ"),warsh("اَنجَيْتَنَا"),source("أَنجَىٰنَا"))).toBe(true); // named farsh, Wāfī f141
+  expect(naqlPredecessorMatches(warsh("لَّئِنَ"),source("لَّئِنْ"),warsh("اَنجَيْتَنَا"),source("أَنجَىٰنَا"))).toBe(false);
+  expect(naqlPredecessorMatches(warsh("لَّئِنَ"),source("لَّئِنْ"),warsh("اَنجَيْتَنَا"),source("أَنجَىٰنَا"),true)).toBe(true); // named farsh, Wāfī f141
   const altered=source("قُلْ");
   for(const letter of altered.letters){letter.silent="always";letter.ortho=[0x06ea,0x06ec];letter.hints=[0x06df];}
   expect(naqlPredecessorMatches(warsh("قُلَ"),altered,after,originalAfter)).toBe(true);
@@ -35,4 +37,16 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       const stopped=annotateVerse(s,a,{riwayah:WARSH_AZRAQ,corpus,stopAt:word.index});
       expect(stopped.annotations.some(x=>x.rule==="naql"&&x.range[0]===offset)).toBe(false);
     }
+  });
+
+it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
+  "keeps the cited Nāfiʿ exception outside the generic alignment and its cache",()=>{
+    const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
+    const source=new Map<string,string>();
+    for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
+      const [s,a,text]=line.split("|");if(s&&a&&text)source.set(`${s}|${a}`,text);
+    }
+    expect(alignedTanzilWords(corpus,source,6,64)?.[11]).toBeUndefined();
+    expect(alignedTanzilWords(corpus,source,6,64,NAFI_ALIGNMENT_POLICY)?.[11]).toBeDefined();
+    expect(alignedTanzilWords(corpus,source,6,64)?.[11]).toBeUndefined();
   });

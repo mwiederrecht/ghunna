@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { expect,it } from "vitest";
 import { tokenize } from "../src/tokenizer.js";
 import { alignmentLedger,compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
+import { weakAlignmentAudit } from "../tools/riwayat/weak-alignment-audit.js";
 
 it("uses source-only signs to explain Ḥafṣ spelling conventions",()=>{
   const t=(s:string)=>tokenize(s).words[0]!,k=(s:string)=>tokenize(s,{profile:"kfgqpc"}).words[0]!;
@@ -24,6 +25,10 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       // The additional conservatively anchored words agree in both source
       // editions; neither a changed spelling nor an unavailable source is hidden.
       expect(result.weakSource.counts).toEqual({exact:1293,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
+      const verified=new Set(weakAlignmentAudit(true).verified.map(x=>x.ref));
+      const weakRows=result.differences.filter(x=>x.evidence.startsWith("weak alignment"));
+      expect(weakRows).toHaveLength(1299);
+      expect(weakRows.map(x=>x.ref.replace(/:(?:continue|stop)$/u,"")).filter(ref=>!verified.has(ref))).toEqual([]);
       expect(result.weakSource.exceptions.map(x=>`${x.ref}:${x.kind}`)).toEqual([
         "3:48:25:continue:iqlab-sign","3:48:25:stop:iqlab-sign",
         "5:112:36:continue:iqlab-sign","5:112:36:stop:iqlab-sign",
