@@ -1,4 +1,4 @@
-import { ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, FEH, GHAIN, HAH, HAMZA_FAMILY, KAF, KHAH, LAM, REH, SEEN, TAH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, FEH, GHAIN, HAH, HAMZA_FAMILY, KAF, KHAH, LAM, MEEM, NOON, REH, SEEN, TAH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingPosition } from "../common/reading-input.js";
@@ -12,6 +12,7 @@ export const QALUN_VOWEL_FARSH: readonly FarshEntry<"kasra" | "sukun" | "damma" 
   { everywhere: "ukul", parameter: "fixed", readings: [{ name: "sukūn on kāf", option: "sukun" }], poemLines: [524] },
   { everywhere: "rubwa", parameter: "fixed", readings: [{ name: "ḍammah on rāʾ", option: "damma" }], poemLines: [525] },
   { everywhere: "gharfah", parameter: "fixed", readings: [{ name: "fatḥah on ghayn", option: "fatha" }], poemLines: [518] },
+  { everywhere: "mitta-family", parameter: "fixed", readings: [{ name: "kasrah on mīm", option: "kasra" }], poemLines: [574] },
 ];
 
 export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
@@ -25,6 +26,14 @@ export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
   const root = offset + 2;
   if (present && source.letters[root]?.base === SEEN && source.letters[root]?.vowel === "fatha" &&
       (!word[root]?.vowel || word[root]?.vowel === "kasra")) return { index: root, selected: "kasra", entry: QALUN_VOWEL_FARSH[0]! };
+  // Mittum, mittu and mitnā: identify the moving mīm and the rest of the
+  // independently aligned verb, including forms where Ḥafṣ also has kasrah.
+  const mim = word[offset], ta = word[offset + 1], suffix = word[offset + 2];
+  if (mim?.base === MEEM && mim.vowel === "kasra" && source.letters[offset]?.base === MEEM &&
+      ta?.base === TEH && source.letters[offset + 1]?.base === TEH &&
+      (source.letters[offset + 1]?.shadda && (word.length === offset + 2 || suffix?.base === MEEM && word.length === offset + 3) ||
+       suffix?.base === NOON && word[offset + 3]?.base === ALEF && word.length === offset + 4))
+    return { index: offset, selected: "kasra", entry: QALUN_VOWEL_FARSH[6]! };
   for (let i = 0; i + 3 < word.length; i++) {
     if (word[i]?.base === BEH && word[i + 1]?.base === YEH && word[i + 2]?.base === WAW && word[i + 3]?.base === TEH &&
         source.letters[i]?.base === BEH && source.letters[i]?.vowel === "damma" && (!word[i]?.vowel || word[i]?.vowel === "kasra"))

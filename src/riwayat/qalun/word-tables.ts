@@ -28,6 +28,12 @@ import { QALUN_IMRAN_FARSH } from "./imran-farsh.js";
 import { QALUN_NAHL_FARSH } from "./nahl-farsh.js";
 import { QALUN_ISRA_FARSH } from "./isra-farsh.js";
 import { QALUN_SPECIAL_HA_FARSH } from "./special-ha-farsh.js";
+import { QALUN_IMRAN_LATER_FARSH } from "./imran-later-farsh.js";
+import { QALUN_KAHF_FARSH } from "./kahf-farsh.js";
+import { QALUN_YAJUJ_FARSH } from "./yajuj-farsh.js";
+import { QALUN_MARYAM_ANBIYA_FARSH } from "./maryam-anbiya-farsh.js";
+import { QALUN_MUMINUN_FARSH } from "./muminun-farsh.js";
+import { QALUN_SHUARA_FARSH } from "./shuara-farsh.js";
 import { WordTableIndex } from "./word-index.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }> & {
@@ -63,6 +69,12 @@ tables.add(QALUN_IMRAN_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_NAHL_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_ISRA_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_SPECIAL_HA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_IMRAN_LATER_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_KAHF_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_YAJUJ_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_MARYAM_ANBIYA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_MUMINUN_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_SHUARA_FARSH, qalunBaqarahFarsh);
 
 /** Resolve every table entry for a verse, including multiple entries in the
  * same verse, using this recitation's own word indices. */

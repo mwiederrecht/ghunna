@@ -46,6 +46,8 @@ export interface RiwayahParams {
   yatihiHa?: "qasr" | "sila";
   /** Qālūn's two stop readings of ātāniya in al-Naml. */
   ataniStop?: "ithbat" | "hadhf";
+  /** Qālūn's two readings of li-ahaba in Maryam. */
+  liAhaba?: "ya" | "hamza";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */

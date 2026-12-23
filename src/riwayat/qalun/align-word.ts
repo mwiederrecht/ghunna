@@ -1,0 +1,164 @@
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH } from "../../chars.js";
+import type { Word } from "../../tokenizer.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { isLinkingSakinParticle } from "../common/linking-sakin.js";
+import { qalunHuwaHiya } from "./huwa-hiya.js";
+import { qalunVowelFarsh } from "./vowel-farsh.js";
+import { qalunHuzuwan } from "./huzuwan.js";
+import { qalunAimmahHamzah } from "./aimmah.js";
+import { qalunHamzaWaw } from "./hamza-waw.js";
+import { qalunSeparators } from "./separators.js";
+import { qalunHuzn } from "./huzn-farsh.js";
+
+export function alignWord(target: readonly ReadingPosition[], source: Word | undefined, ref: { surah: number; ayah: number } | undefined,
+  start: boolean, inniYah?: number, next?: ReadingPosition, nextSource?: Word, previousSource?: Word): { positions?: ReadingPosition[]; reason?: string } {
+  if (!source) return { reason: "no-aligned-source" };
+  if (target.length === source.letters.length + 1) {
+    // Qālūn writes the separating alif as a distinct source position. The
+    // independently aligned word supplies the second underlying hamzah.
+    for (let i = 1; i + 1 < target.length; i++) {
+      const separator = target[i]!, second = target[i + 1]!, firstSource = source.letters[i - 1], secondSource = source.letters[i];
+      if (separator.base !== DAGGER_ALIF || !firstSource || !HAMZA_FAMILY.has(firstSource.base) || firstSource.vowel !== "fatha" ||
+          !secondSource || !HAMZA_FAMILY.has(secondSource.base) || !secondSource.vowel || second.vowel || second.tanwin || second.shadda) continue;
+      // The vowel-specific seat can be a bare alif, wāw or yāʾ in this
+      // edition. The independently aligned second hamzah identifies it;
+      // its printed zero is never used for the decision.
+      const matchingSeat = second.base === ALEF || second.base === WAW && secondSource.vowel === "damma" ||
+        second.base === YEH && secondSource.vowel === "kasra";
+      if (!matchingSeat) continue;
+      const expandedTarget = [...target.slice(0, i), { ...separator, role: "hamza-fasl" as const },
+        { ...second, base: secondSource.base, vowel: secondSource.vowel }, ...target.slice(i + 2)];
+      const placeholder = { ...firstSource, base: DAGGER_ALIF, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null };
+      const expandedSource: Word = { ...source, letters: [...source.letters.slice(0, i), placeholder, ...source.letters.slice(i)] };
+      const match = alignWord(expandedTarget, expandedSource, ref, start, undefined, next, nextSource, previousSource);
+      if (match.positions) return match;
+    }
+  }
+  if (target.length + 1 === source.letters.length) {
+    const last = target.at(-1), writtenLong = source.letters.at(-2), omittedHamza = source.letters.at(-1);
+    const nextVowel = next?.vowel ?? nextSource?.letters[0]?.vowel;
+    if (last?.base === ALEF && writtenLong?.base === ALEF && omittedHamza && HAMZA_FAMILY.has(omittedHamza.base) &&
+        omittedHamza.vowel && next && HAMZA_FAMILY.has(next.base) && nextVowel === omittedHamza.vowel) {
+      const recovered = [...target, { ...last, base: omittedHamza.base, vowel: omittedHamza.vowel, tanwin: null, shadda: false, sukun: false, silent: null }];
+      const match = alignWord(recovered, source, ref, start, undefined, next, nextSource, previousSource);
+      if (match.positions) return match;
+    }
+    // These identified lexical families can combine qaṭʿ hamzah and its
+    // following long alif in one position. The independently aligned word
+    // supplies both sounds and the rest of the word must also match.
+    for (let i = 0; i < target.length - 1; i++) {
+      const p = target[i]!, first = source.letters[i], second = source.letters[i + 1];
+      const before = target[i - 1];
+      const family = target[i + 1]?.base === KHAH || target[i + 1]?.base === DAL && target[i + 2]?.base === MEEM ||
+        target[i + 1]?.base === YEH && target[i + 1]?.vowel === "fatha" && [DAGGER_ALIF, TEH_MARBUTA].includes(target[i + 2]?.base ?? -1) ||
+        before?.base === LAM && before.vowel === "fatha" && (
+          target[i + 1]?.base === TEH && target[i + 1]?.vowel === "fatha" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
+          target[i + 1]?.base === MEEM && target[i + 1]?.vowel === "damma" && target[i + 2]?.base === REH && target[i + 3]?.base === NOON);
+      if (p.base !== ALEF_HAMZA_ABOVE || p.vowel || p.tanwin || p.shadda || !family ||
+          !first || !HAMZA_FAMILY.has(first.base) || first.vowel !== "fatha" || second?.base !== ALEF || second.vowel || second.tanwin || second.shadda) continue;
+      const expanded = [...target.slice(0, i), { ...p, base: first.base, vowel: "fatha" as const },
+        { ...p, base: ALEF, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null }, ...target.slice(i + 1)];
+      const match = alignWord(expanded, source, ref, start, undefined, next, nextSource, previousSource);
+      if (match.positions) return match;
+    }
+  }
+  if (target.length !== source.letters.length) return { reason: "word-shape-differs" };
+  const positions: ReadingPosition[] = [];
+  const pronoun = qalunHuwaHiya(target, source, ref, start);
+  const vowelFarsh = qalunVowelFarsh(target, source);
+  const huzuwan = qalunHuzuwan(target, source);
+  const huzn = qalunHuzn(target, source);
+  // The North African spelling may place fatḥ tanwīn on its alif seat;
+  // the independently aligned word places it on the preceding consonant.
+  const n = target.length, final = target[n - 1], penultimate = target[n - 2];
+  const originalFinal = source.letters[n - 1], originalPrevious = source.letters[n - 2];
+  const shiftedTanwin = !!final && !!penultimate && !!originalFinal && !!originalPrevious &&
+    [ALEF, ALEF_MAKSURA].includes(final.base) && [ALEF, ALEF_MAKSURA].includes(originalFinal.base) &&
+    final.tanwin === "fath" && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
+  const shiftedBeforeBa = !!final && !!penultimate && !!originalFinal && !!originalPrevious && next?.base === BEH &&
+    [ALEF, ALEF_MAKSURA].includes(final.base) && [ALEF, ALEF_MAKSURA].includes(originalFinal.base) &&
+    final.vowel === "fatha" && !final.tanwin && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
+  for (let i = 0; i < target.length; i++) {
+    let p = target[i]!, original = source.letters[i]!;
+    if ((shiftedTanwin || shiftedBeforeBa) && i === n - 2) p = { ...p, tanwin: "fath" };
+    if (shiftedTanwin && i === n - 1) p = { ...p, tanwin: null };
+    if (shiftedBeforeBa && i === n - 1) p = { ...p, vowel: null };
+    // Before bāʾ this edition writes a single vowel where the independent
+    // aligned word has tanwīn. Restore its lexical vowel and nūn, without
+    // using the small mīm (an outcome sign) as input to the rule.
+    const tanwinVowel = original.tanwin === "damm" ? "damma" : original.tanwin === "kasr" ? "kasra" : original.tanwin === "fath" ? "fatha" : null;
+    if (i === n - 1 && next?.base === BEH && original.tanwin && p.vowel === tanwinVowel && !p.tanwin)
+      p = { ...p, vowel: null, tanwin: original.tanwin };
+    if (i === inniYah) p = { ...p, base: YEH, vowel: "fatha", sukun: false };
+    if (i === vowelFarsh?.index) p = { ...p, vowel: vowelFarsh.selected === "sukun" ? null : vowelFarsh.selected,
+      sukun: vowelFarsh.selected === "sukun" };
+    p = qalunAimmahHamzah(target, source, i) ?? p;
+    if (pronoun?.index === i) p = { ...p, vowel: pronoun.sukun ? null : original.vowel, sukun: pronoun.sukun };
+    const wasl = original.base === HAMZAT_WASL && p.base === ALEF;
+    // Qālūn's orthography can use a plain initial alif for an independently
+    // aligned qaṭʿ hamzah. Preserve the source hamzah and its vowel so a
+    // later connected-hamzah policy decides its treatment.
+    const previousFinal = previousSource?.letters.at(-1);
+    const omittedWrittenVowel = i === 0 && p.vowel === null && previousFinal && HAMZA_FAMILY.has(previousFinal.base) && previousFinal.vowel !== null;
+    const qaCarrier = p.base === ALEF && HAMZA_FAMILY.has(original.base) && original.vowel !== null && (p.vowel === original.vowel || omittedWrittenVowel) &&
+      (i === 0 || i === 1 && !!target[0] && [WAW, FEH].includes(target[0]!.base));
+    if (qaCarrier) p = { ...p, base: original.base, vowel: original.vowel };
+    const sameHamzah = HAMZA_FAMILY.has(original.base) && HAMZA_FAMILY.has(p.base);
+    const previous = source.letters[i - 1];
+    const ibrahimYa = original.base === SMALL_YEH && p.base === YEH && previous?.base === HEH && previous.vowel === "kasra" &&
+      source.letters[i - 2]?.base === DAGGER_ALIF && source.letters[i + 1]?.base === MEEM && i + 2 === n;
+    const sameYa = (ibrahimYa || [YEH, ALEF_MAKSURA].includes(original.base) && [YEH, ALEF_MAKSURA].includes(p.base)) &&
+      original.vowel === p.vowel && original.tanwin === p.tanwin && original.shadda === p.shadda;
+    // Full and superscript alif are alternative carriers of the same ā
+    // after fatḥah. Keep the target origin and infer the vowel from the
+    // independently aligned lexical form, never from a maddah sign.
+    const sameLongAlif = [ALEF, DAGGER_ALIF].includes(original.base) && [ALEF, DAGGER_ALIF].includes(p.base) &&
+      !original.vowel && !original.tanwin && !original.shadda && !p.vowel && !p.tanwin && !p.shadda &&
+      source.letters[i - 1]?.vowel === "fatha" && target[i - 1]?.vowel === "fatha";
+    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && i !== huzuwan?.index && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
+    // Initial shaddah in this encoding can record a preceding merger. The
+    // shared merger pass reconstructs it from the sounds on either side.
+    if (i === 0 && p.shadda && !original.shadda && p.vowel === original.vowel && p.tanwin === original.tanwin)
+      p = { ...p, shadda: false };
+    // The written tāʾ's doubling in akhadhta is produced by the merger
+    // policy after both consonants have been reconstructed.
+    if (p.base === TEH && !original.shadda && target[i - 1]?.base === THAL &&
+        target[i - 2]?.base === KHAH && source.letters[i - 1]?.base === THAL && source.letters[i - 2]?.base === KHAH)
+      p = { ...p, shadda: false };
+    // Ṭāʾ before tāʾ is an incomplete merger; the doubled target is an
+    // outcome sign. Preserve the separately aligned lexical consonants.
+    if (p.base === TEH && !original.shadda && target[i - 1]?.base === TAH && source.letters[i - 1]?.base === TAH)
+      p = { ...p, shadda: false };
+    const beforeLam = source.letters[i - 1];
+    // An initial doubled lām includes the article's merger in words such as
+    // alladhī, allatī and al-layl. The aligned lexical lām, not the printed
+    // treatment sign, establishes the missing vowel and doubling.
+    const relativeLam = (beforeLam?.base === HAMZAT_WASL || beforeLam?.base === LAM && (beforeLam.vowel === "kasra" || beforeLam.vowel === "fatha")) && original.base === LAM &&
+      original.shadda && original.vowel === "fatha" && !p.shadda && p.vowel === null;
+    const divineLam = original.base === LAM && original.shadda && original.vowel === "fatha" && !p.shadda && p.vowel === null &&
+      source.letters[i - 1]?.base === LAM && source.letters[i + 1]?.base === HEH && i + 2 === n;
+    if (relativeLam || divineLam) p = { ...p, shadda: true, vowel: "fatha" };
+    const linkingSakin = i === n - 1 && nextSource?.letters[0]?.base === HAMZAT_WASL &&
+      isLinkingSakinParticle(target) && (p.vowel === "kasra" || p.vowel === "damma" || p.vowel === "fatha") &&
+      (original.vowel === "kasra" || original.vowel === "damma" || original.vowel === "fatha");
+    if (!wasl && ((original.vowel !== p.vowel && pronoun?.index !== i && i !== inniYah && vowelFarsh?.index !== i &&
+        huzn?.head !== i && huzn?.zay !== i && !linkingSakin) || original.tanwin !== p.tanwin || original.shadda !== p.shadda))
+      return { reason: "word-vocalization-differs" };
+    // Resolve this carrier by the aligned lexical form rather than a zero
+    // or other printed outcome sign.
+    if (previous && HAMZA_FAMILY.has(previous.base) && previous.vowel === "damma") p = qalunHamzaWaw(target, i) ?? p;
+    // The alif in anā has connection- and recitation-specific behavior.
+    const prefix = source.letters[0] && [WAW, FEH].includes(source.letters[0]!.base) ? 1 : 0;
+    if (p.base === ALEF && i === prefix + 2 && target.length === prefix + 3 &&
+        !!source.letters[prefix] && HAMZA_FAMILY.has(source.letters[prefix]!.base) &&
+        source.letters[prefix + 1]?.base === NOON && source.letters[prefix + 1]?.vowel === "fatha") {
+      positions.push({ ...p, silent: "wasl", lexeme: "ana" });
+      continue;
+    }
+    if (sameYa && original.base === ALEF_MAKSURA && p.base === YEH && target[i + 1]?.base === DAGGER_ALIF)
+      p = { ...p, base: ALEF_MAKSURA };
+    positions.push(wasl ? { ...p, base: HAMZAT_WASL, vowel: null } : p);
+  }
+  return { positions: qalunSeparators(positions) };
+}
+

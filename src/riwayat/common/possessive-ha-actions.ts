@@ -1,0 +1,23 @@
+import { AIN, BEH, DAL, FEH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TEH, THAL, WAW, YEH, ZAIN } from "../../chars.js";
+
+/** Sounded possessed stems and verbal objects. -1 is a hamzah-family sound;
+ * optional preceding conjunctions and prepositions are handled separately. */
+export const POSSESSIVE_HA_ACTIONS: readonly { readonly bases: readonly number[]; readonly doubled?: readonly number[] }[] = [
+  { bases: [-1, NOON, ZAIN, LAM, NOON] }, // anzalnā-hu
+  { bases: [TEH, REH] }, // tarā-hu
+  { bases: [KAF, THAL, BEH], doubled: [1] }, // kadhdhaba-hu
+  { bases: [JEEM, -1] }, // jāʾa-hu
+  { bases: [JEEM, AIN, LAM, NOON] }, // jaʿalnā-hu
+  { bases: [YEH, AIN, DAL] }, // yaʿidu-hu
+  { bases: [KHAH, LAM, QAF] }, // khalqa-hu / khalaqa-hu
+  { bases: [FEH, AIN, LAM] }, // fiʿla-hu / faʿala-hu
+  { bases: [YEH, AIN, LAM, MEEM] }, // yaʿlamu-hu
+  { bases: [QAF, LAM, BEH] }, // qalb
+  { bases: [QAF, DAL, REH] }, // qadr
+  { bases: [TEH, -1, WAW, LAM] }, // taʾwīl
+  { bases: [YEH, JEEM, AIN, LAM] }, // yajʿalu-hu
+  { bases: [HEH, WAW] }, // hawā-hu
+  { bases: [MEEM, SEEN], doubled: [1] }, // massa-hu
+  { bases: [-1, SHEEN, DAL], doubled: [2] }, // ashudda-hu
+  { bases: [-1, MEEM], doubled: [1] }, // umm
+];

@@ -15,6 +15,7 @@ describe("Qālūn's cited hāʾ vowels", () => {
       const text = corpus.get(site.surah, site.ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: site.word }, { stopAt: site.word - 1 }]) {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: site.surah, ayah: site.ayah } });
+        expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word)).toBe(false);
         expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word: site.word }), poemLines: [844] }));
         expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x0647, sourceVowel: "kasra", origin: expect.objectContaining({ word: site.word }) }));
       }

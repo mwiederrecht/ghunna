@@ -32,6 +32,9 @@ select the recitation's helping vowel. In an incomplete ṭāʾ–tāʾ merger,
 record the retained iṭbāq (Ghayth al-Nafʿ, at *basaṭta* and *aḥaṭtu*).
 Article classification is lexical and does not require the printed sukūn or
 assimilation shaddah; it excludes the root lām of identified Form VIII verbs.
+`wasl-verb-vowel.ts` holds the shared, currently incomplete list of original
+and temporary ḍammah stems used to determine a verb's fresh-start vowel;
+recitations can supply their own policy for forms outside it.
 
 `runModes` constructs concrete continuation and stop readings. For `both`, it
 merges those results and preserves different details as mode-specific contexts.
@@ -97,6 +100,8 @@ independent alignment cannot establish an ordinary reading. It is not yet a
 production Qālūn profile. `qalun/engine.ts` composes the currently implemented
 transforms and `sharedRulePasses` for corpus evaluation, but remains outside
 the public registry while unresolved words and neighbor inputs remain open.
+Ordinary aligned-word reconstruction lives in `qalun/align-word.ts`; the
+reader composes it with separately indexed, source-cited word tables.
 `special-mergers.ts` applies sourced positional
 choices before the merger pass; Qālūn's initial table covers yalhath dhālika
 and irkab maʿanā in its own verse and word count.
