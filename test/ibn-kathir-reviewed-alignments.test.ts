@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { REVIEWED_BAZZI_QUNBUL, REVIEWED_SAME_FATH_FIRST_WORDS, REVIEWED_SAME_VOWEL_OTHER_FIRST_WORDS, REVIEWED_JAA_ALA_SECOND_WORDS, REVIEWED_BAZZI_QUNBUL_WEAK, REVIEWED_SAME_VOWEL_WEAK, remainingBazziQunbul, type ResidualReference, type GapReference } from "../src/riwayat/ibn-kathir/reviewed-alignments.js";
-import { REVIEWED_QUNBUL_HAFS, REVIEWED_QUNBUL_HAFS_AL_IMRAN, REVIEWED_QUNBUL_HAFS_NISA, REVIEWED_QUNBUL_HAFS_NISA_WEAK, REVIEWED_QUNBUL_HAFS_ZAKARIYYA, REVIEWED_QUNBUL_HAFS_IBRAHIM, REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, REVIEWED_BAZZI_HAFS_HAULAI, REVIEWED_BAZZI_HAFS_NISA_HAMZAS, remainingQunbulHafs, remainingBazziHafs } from "../src/riwayat/ibn-kathir/reviewed-hafs-alignments.js";
+import { REVIEWED_QUNBUL_HAFS, REVIEWED_QUNBUL_HAFS_AL_IMRAN, REVIEWED_QUNBUL_HAFS_NISA, REVIEWED_QUNBUL_HAFS_NISA_WEAK, REVIEWED_QUNBUL_HAFS_MAIDA_WEAK, REVIEWED_QUNBUL_HAFS_ANAM, REVIEWED_QUNBUL_HAFS_ANAM_WEAK, REVIEWED_QUNBUL_HAFS_ARAF, REVIEWED_QUNBUL_HAFS_ARAF_WEAK, REVIEWED_QUNBUL_HAFS_ARAF_HAMZA, REVIEWED_QUNBUL_HAFS_ANFAL, ARAF_SPLIT_QUESTION, REVIEWED_QUNBUL_HAFS_ZAKARIYYA, REVIEWED_QUNBUL_HAFS_IBRAHIM, REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, REVIEWED_BAZZI_HAFS_HAULAI, REVIEWED_BAZZI_HAFS_HAMZAS, remainingQunbulHafs, remainingBazziHafs } from "../src/riwayat/ibn-kathir/reviewed-hafs-alignments.js";
 import { CROSS_HAMZAS } from "../src/riwayat/ibn-kathir/cross-hamzas.js";
 import { REVIEWED_ZAIDA_PRINT_SITES } from "../src/riwayat/ibn-kathir/ya-zawaid-sites.js";
 import { ALLAI } from "../src/riwayat/ibn-kathir/allai.js";
@@ -33,12 +33,14 @@ describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
   it("checks the same source pairs and the additional haulai junction for Bazzi–Hafs", () => {
     const ledger = JSON.parse(readFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", "utf8")) as { "bazzi-hafs": ResidualReference[] };
     const remaining = remainingBazziHafs(ledger["bazzi-hafs"]);
-    expect(remaining.filter(x => x.strength === "target-only")).toHaveLength(152);
-    expect(remaining.filter(x => x.strength === "source-only")).toHaveLength(150);
-    expect(remaining.filter(x => x.strength === "weak-skeleton")).toHaveLength(120);
-    expect(remaining.filter(x => x.surah === 2 || x.surah === 3 || x.surah === 4)).toHaveLength(0);
+    expect(remaining.filter(x => x.strength === "target-only")).toHaveLength(136);
+    expect(remaining.filter(x => x.strength === "source-only")).toHaveLength(134);
+    expect(remaining.filter(x => x.strength === "weak-skeleton")).toHaveLength(113);
+    expect(remaining.filter(x => x.surah >= 2 && x.surah <= 6)).toHaveLength(0);
+    expect(remaining.filter(x => x.surah === 7)).toHaveLength(2);
+    expect(remaining.filter(x => x.surah === 8)).toHaveLength(0);
     expect(() => remainingBazziHafs(ledger["bazzi-hafs"].slice(1, 10))).toThrow();
-    for (const site of [...REVIEWED_QUNBUL_HAFS, ...REVIEWED_QUNBUL_HAFS_AL_IMRAN, ...REVIEWED_QUNBUL_HAFS_NISA, ...REVIEWED_QUNBUL_HAFS_IBRAHIM, ...REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, ...REVIEWED_QUNBUL_HAFS_ZAKARIYYA, ...REVIEWED_QUNBUL_HAFS_NISA_WEAK]) {
+    for (const site of [...REVIEWED_QUNBUL_HAFS, ...REVIEWED_QUNBUL_HAFS_AL_IMRAN, ...REVIEWED_QUNBUL_HAFS_NISA, ...REVIEWED_QUNBUL_HAFS_ANAM, ...REVIEWED_QUNBUL_HAFS_ARAF, ...REVIEWED_QUNBUL_HAFS_ANFAL, ...REVIEWED_QUNBUL_HAFS_IBRAHIM, ...REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, ...REVIEWED_QUNBUL_HAFS_ZAKARIYYA, ...REVIEWED_QUNBUL_HAFS_NISA_WEAK, ...REVIEWED_QUNBUL_HAFS_MAIDA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANAM_WEAK, ...REVIEWED_QUNBUL_HAFS_ARAF_WEAK]) {
       expect(word("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).toBe(
         word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word));
     }
@@ -46,9 +48,9 @@ describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
     expect(rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word)).toBe("هَٰؤُلَآ۟");
     expect(rawWord("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", site.surah, site.bazzi.ayah, site.bazzi.word + 1)).toBe("إِن");
     expect(rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word)).toBe("هَٰٓؤُلَآءِ");
-    const bazziFirst = ["ٱلسُّفَهَا", "ٱلنِّسَآ۟", "ٱلنِّسَآ۟", "جَا"];
-    const bazziNext = ["أَمۡوَٰلَكُمُ", "إِلَّا", "إِلَّا", "أَحَدٞ"];
-    for (const [index, join] of REVIEWED_BAZZI_HAFS_NISA_HAMZAS.entries()) {
+    const bazziFirst = ["ٱلسُّفَهَا", "ٱلنِّسَآ۟", "ٱلنِّسَآ۟", "جَا", "جَا", "جَا", "جَا", "تِلۡقَا"];
+    const bazziNext = ["أَمۡوَٰلَكُمُ", "إِلَّا", "إِلَّا", "أَحَدٞ", "أَحَدٞ", "أَحَدَكُمُ", "أَجَلُهُمُۥ", "أَصۡحَٰبِ"];
+    for (const [index, join] of REVIEWED_BAZZI_HAFS_HAMZAS.entries()) {
       const reading = CROSS_HAMZAS.find(x => x.id === join.entry)!;
       expect(reading.lines).toEqual(join.lines);
       expect(reading.bazzi[0]!.first).toBe(join.entry === "same-fath" ? "dropped" : "softened");
@@ -82,6 +84,25 @@ describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
     }
     expect(rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", 4, 32, 17)).toBe("وَسۡـَٔلُواْ");
   });
+  it("witnesses late source selections in both prints without inferring stop choices", () => {
+    const sites = [
+      [48, 9, 0, "liyuminu-wayuazziru", "لِّيُؤۡمِنُواْ"],
+      [48, 29, 33, "tamaluna-shatahu-azarahu", "شَطَـَٔهُۥ"],
+      [55, 33, 2, "shiwazin-nuhasin", "شِوَاظٞ"],
+      [55, 34, 0, "shiwazin-nuhasin", "وَنُحَاسٖ"],
+      [76, 4, 3, "salasila", "سَلَٰسِلَاْ"],
+      [76, 15, 7, "qawarira-first-second", "قَوَارِيرٗا"],
+      [76, 16, 0, "qawarira-first-second", "قَوَارِيرَاْ"],
+      [98, 6, 15, "matlai-bariyya", "ٱلۡبَرِيَّةِ"],
+      [98, 7, 8, "matlai-bariyya", "ٱلۡبَرِيَّةِ"],
+    ] as const;
+    for (const [surah, ayah, index, id, printed] of sites) {
+      expect(SELECTED_FARSH.some(x => x.id === id)).toBe(true);
+      for (const path of ["vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", "vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json"]) {
+        expect(rawWord(path, surah, ayah, index)).toBe(printed);
+      }
+    }
+  });
   it("witnesses selected opening farsh in both transmitter prints", () => {
     const sites = [
       [9, 11, "bima-kanu-yukadhdhibun", "يُكَذِّبُونَ"],
@@ -110,12 +131,16 @@ describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
     const ledger = JSON.parse(readFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", "utf8")) as { "qunbul-hafs": ResidualReference[] };
     const remaining = remainingQunbulHafs(ledger["qunbul-hafs"]);
     expect(remaining.filter(x => x.surah === 2 && x.strength !== "weak-skeleton")).toHaveLength(0);
-    expect(remaining.filter(x => x.strength === "target-only")).toHaveLength(126);
-    expect(remaining.filter(x => x.strength === "source-only")).toHaveLength(123);
-    expect(remaining.filter(x => x.strength === "weak-skeleton")).toHaveLength(110);
+    expect(remaining.filter(x => x.strength === "target-only")).toHaveLength(113);
+    expect(remaining.filter(x => x.strength === "source-only")).toHaveLength(110);
+    expect(remaining.filter(x => x.strength === "weak-skeleton")).toHaveLength(103);
     expect(remaining.filter(x => x.surah === 2)).toHaveLength(0);
     expect(remaining.filter(x => x.surah === 3)).toHaveLength(0);
     expect(remaining.filter(x => x.surah === 4)).toHaveLength(0);
+    expect(remaining.filter(x => x.surah === 5)).toHaveLength(0);
+    expect(remaining.filter(x => x.surah === 6)).toHaveLength(0);
+    expect(remaining.filter(x => x.surah === 7)).toHaveLength(2);
+    expect(remaining.filter(x => x.surah === 8)).toHaveLength(0);
     expect(REVIEWED_QUNBUL_HAFS_IBRAHIM).toHaveLength(15);
     for (const site of REVIEWED_QUNBUL_HAFS_IBRAHIM) {
       expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
@@ -173,6 +198,57 @@ describe("source-identified Qunbul–Hafs al-Baqara gaps", () => {
       expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
       expect(rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).toBe("ٱلۡقُرَانَۚ");
       expect(rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word)).toBe("ٱلۡقُرۡءَانَۚ");
+    }
+    for (const site of REVIEWED_QUNBUL_HAFS_MAIDA_WEAK) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      const q = word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      const h = word("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word);
+      expect([q, h]).toEqual(site.entry === "quran" ? ["ٱلقران", "ٱلقرءان"] : ["يقول", "ويقول"]);
+    }
+    const anamExpected = [
+      ["يعقلون", "تعقلون"], ["انجيتنا", "انجىنا"], ["يجعلونه", "تجعلونه"],
+      ["يبدونها", "تبدونها"], ["ويخفون", "وتخفون"], ["نحشرهم", "يحشرهم"], ["تكون", "يكون"],
+    ];
+    for (const [index, site] of REVIEWED_QUNBUL_HAFS_ANAM.entries()) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      expect(word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).toBe(anamExpected[index]![0]);
+      expect(word("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word)).toBe(anamExpected[index]![1]);
+    }
+    for (const site of REVIEWED_QUNBUL_HAFS_ANAM_WEAK) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      const q = rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word);
+      const h = rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word);
+      expect(q.includes("ء")).toBe(site.entry !== "quran");
+      expect(h.includes("ء")).toBe(site.entry === "quran");
+    }
+    const arafExpected = [["نشرا", "بشرا"], ["يعقلون", "تعقلون"], ["ونذرهم", "ويذرهم"]];
+    for (const [index, site] of REVIEWED_QUNBUL_HAFS_ARAF.entries()) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      expect(word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).toBe(arafExpected[index]![0]);
+      expect(word("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word)).toBe(arafExpected[index]![1]);
+    }
+    for (const site of REVIEWED_QUNBUL_HAFS_ARAF_WEAK) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      expect(word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).not.toBe(
+        word("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word));
+    }
+    const special = REVIEWED_QUNBUL_HAFS_ARAF_HAMZA;
+    expect(SELECTED_USUL.find(x => x.id === special.entry)?.lines).toEqual(special.lines);
+    expect(rawWord("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", special.surah, special.qunbul.ayah, special.qunbul.word)).toMatch(/^ۥ/u);
+    expect(rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", special.surah, special.hafs.ayah, special.hafs.word)).toMatch(/^ء/u);
+    expect(ARAF_SPLIT_QUESTION.target).toHaveLength(2);
+    expect(ARAF_SPLIT_QUESTION.hafs).toHaveLength(1);
+    expect(remaining.filter(x => x.surah === 7).map(x => x.strength).sort()).toEqual(["target-only", "weak-skeleton"]);
+    for (const path of ["vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", "vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json"]) {
+      expect(rawWord(path, 7, 97, 0)).toBe("أَوۡ");
+      expect(rawWord(path, 7, 97, 1)).toBe("أَمِنَ");
+    }
+    expect(rawWord("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", 7, 98, 0)).toBe("أَوَأَمِنَ");
+    const anfalExpected = [["تحسبن", "يحسبن"], ["تكن", "يكن"], ["تكن", "يكن"]];
+    for (const [index, site] of REVIEWED_QUNBUL_HAFS_ANFAL.entries()) {
+      expect(SELECTED_FARSH.find(x => x.id === site.entry)?.lines).toEqual(site.lines);
+      expect(word("vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json", site.surah, site.qunbul.ayah, site.qunbul.word)).toBe(anfalExpected[index]![0]);
+      expect(word("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", site.surah, site.hafs.ayah, site.hafs.word)).toBe(anfalExpected[index]![1]);
     }
     if (process.env.IBN_KATHIR_WRITE_HAFS_RESIDUALS === "1") {
       writeFileSync("src/riwayat/ibn-kathir/unreviewed-qunbul-hafs.json", JSON.stringify(remaining, null, 2) + "\n");

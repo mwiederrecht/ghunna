@@ -61,6 +61,15 @@ describe("selected Ibn Kathir readings", () => {
     expect(entry("interrogative-ma-stop").bazzi).toEqual(["added-ha", "no-added-ha"]);
     expect(entry("interrogative-ma-stop").qunbul).toEqual(["no-added-ha"]);
   });
+  it("keeps the differing stops on salasila and the two qawarir separate", () => {
+    const salasila = SELECTED_FARSH.find(x => x.id === "salasila")!;
+    expect(salasila.lines).toEqual([1093, 1094, 1095]);
+    expect(salasila.bazzi).toEqual(["connected-no-tanwin-stop-no-alif", "connected-no-tanwin-stop-alif"]);
+    expect(salasila.qunbul).toEqual(["connected-no-tanwin-stop-no-alif"]);
+    const qawarir = SELECTED_FARSH.find(x => x.id === "qawarira-first-second")!;
+    expect(qawarir.bazzi).toEqual(["first-tanwin-stop-alif-second-no-tanwin-stop-no-alif"]);
+    expect(qawarir.qunbul).toEqual(qawarir.bazzi);
+  });
   it("records the repeated-interrogation exception in al-Ankabut", () => {
     expect(REPEATED_INTERROGATIONS).toHaveLength(11);
     expect(REPEATED_INTERROGATIONS.filter(x => x.first === "statement").map(x => x.surah)).toEqual([29]);

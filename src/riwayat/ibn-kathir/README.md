@@ -51,18 +51,22 @@ a print encodes, or settle the pairings with Hafs.
 
 `reviewed-hafs-alignments.ts` links seven Qunbul–Hafs gap pairs and 18
 weak pairs in al-Baqara, plus 14 gap pairs and three Zakariyya weak pairs in
-Al Imran, to the cited farsh entries. The references use each edition's
+Al Imran, two gap pairs plus a Quran weak pair in al-Nisa, two weak pairs in
+al-Maida and seven gap pairs plus two weak pairs in al-Anam to the cited
+farsh entries. The references use each edition's
 verse numbering. After subtracting these pairs the raw Qunbul–Hafs ledger
-still has 128 Qunbul-only references, 125 Hafs-only references and 111 weak
-pairs. Having no gap or weak pair left in these two surahs does not review
+still has 119 Qunbul-only references, 116 Hafs-only references and 106 weak
+pairs. Having no gap or weak pair left in these five surahs does not review
 their exact-skeleton matches or establish their complete sound
 differences. `unreviewed-qunbul-hafs.json` is the reference-only remainder;
 regenerate it with `IBN_KATHIR_WRITE_HAFS_RESIDUALS=1` and
 `test/ibn-kathir-reviewed-alignments.test.ts` through `bin/heavy`.
 The same cited pairs are checked independently against al-Bazzi's print, with
-an additional weak *haulai in* junction in al-Baqara. After those checks,
-`unreviewed-bazzi-hafs.json` retains 155 Bazzi-only references, 153 Hafs-only
-references and 124 weak pairs. These are provisional alignment categories;
+an additional weak *haulai in* junction in al-Baqara, four al-Nisa two-hamza
+joins and one each in al-Maida and al-Anam. After those checks,
+`unreviewed-bazzi-hafs.json` retains 143 Bazzi-only references, 141 Hafs-only
+references and 116 weak pairs.
+These are provisional alignment categories;
 the exact-skeleton words still require sound-level reconciliation. The same
 environment switch regenerates both Hafs residual files.
 
