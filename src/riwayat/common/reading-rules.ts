@@ -13,7 +13,7 @@ export function nextConsonant(reading: Reading, index: number): { sound: SoundCo
       if (item.stop) return undefined;
       if (current.saktAfterWord?.has(item.afterWord)) crossedSakt = true;
     } else if (item.kind === "wasl") {
-      crossedWasl = true;
+      if (!item.naql) crossedWasl = true;
       if (item.state === "realized") return undefined;
     } else if (item.kind === "unresolved") return undefined;
     else if (item.kind === "consonant" || (item.kind === "hamzah" && item.state === "realized"))

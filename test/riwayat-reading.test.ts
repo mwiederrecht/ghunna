@@ -35,7 +35,7 @@ describe("reading resolver", () => {
     expect(read("بِسْمِ ٱللَّهِ", "continue", { stopAt: 0 }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "fatha" }));
   });
   it("distinguishes sourced original and temporary ḍammah at a fresh start", () => {
-    for (const text of ["ٱنظُرْ", "ٱخْرُجْ", "ٱعْبُدُوا۟", "ٱضْطُرَّ", "ٱقْتُلُوا۟", "ٱدْخُلُوا۟", "ٱسْجُدُوا۟", "ٱذْكُرُوا۟", "ٱجْتُثَّتْ", "ٱؤْتُمِنَ", "ٱسْتُجِيبَ", "ٱنشُزُوا۟", "ٱكْفُرْ", "ٱغْدُوا۟"])
+    for (const text of ["ٱنظُرْ", "ٱخْرُجْ", "ٱعْبُدُوا۟", "ٱضْطُرَّ", "ٱقْتُلُوا۟", "ٱدْخُلُوا۟", "ٱسْجُدُوا۟", "ٱذْكُرُوا۟", "ٱجْتُثَّتْ", "ٱؤْتُمِنَ", "ٱسْتُجِيبَ", "ٱنشُزُوا۟", "ٱكْفُرْ", "ٱغْدُوا۟", "ٱتُّبِعُوا۟"])
       expect(read(text, "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "damma" }));
     for (const text of ["ٱمْشُوا۟", "ٱقْضُوا۟", "ٱتَّقُوا۟", "ٱئْتُوا۟"])
       expect(read(text, "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "kasra" }));

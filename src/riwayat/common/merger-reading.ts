@@ -1,4 +1,4 @@
-import type { Merger, Reading } from "./phonology.js";
+import type { Merger, Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import { mergerRules, type MergerPair } from "./mergers.js";
 import { nasalAnalysis } from "./nasal.js";
 import { nextConsonant } from "./reading-rules.js";
@@ -24,5 +24,19 @@ export function withMergerPartners(reading: Reading, pairs: readonly MergerPair[
         opening.push({ first: item.origin, second: next.sound.origin, rule: "idgham-bighunnah" });
     }
   });
-  return { ...reading, mergers: [...nasalAnalysis(reading).mergers, ...mergerRules(reading, pairs).mergers, ...articles, ...opening] };
+  const mergers = [...nasalAnalysis(reading).mergers, ...mergerRules(reading, pairs).mergers, ...articles, ...opening];
+  const items: ReadingItem[] = [...reading.items];
+  const same = (a: SoundOrigin, b: SoundOrigin) => a.word === b.word && a.letter === b.letter;
+  for (const merger of mergers) {
+    const firstCandidates = items.map((item, i) => ({ item, i })).filter(({ item }) => "origin" in item && same(item.origin, merger.first));
+    // Tanwīn shares its written origin with the vowel-bearing consonant.
+    const first = firstCandidates.find(({ item }) => item.kind === "tanwin") ??
+      firstCandidates.filter(({ item }) => item.kind === "consonant" || item.kind === "omitted").at(-1);
+    if (first && "origin" in first.item) items[first.i] = { ...first.item, mergedInto: merger.second };
+    if (merger.second.source === "following") continue;
+    const targetIndex = items.findIndex((item) => (item.kind === "consonant" || item.kind === "hamzah") && same(item.origin, merger.second));
+    const target = items[targetIndex];
+    if (target && "origin" in target) items[targetIndex] = { ...target, mergedFrom: [...(target.mergedFrom ?? []), merger.first] };
+  }
+  return { ...reading, items, mergers };
 }

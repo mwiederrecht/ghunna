@@ -27,6 +27,13 @@ export function openingRules(reading: Reading, params: RiwayahParams): Annotatio
       const annotation = emitRule(reading, rule, name.origin, name.origin.range[1]);
       annotation.counts = TWO.has(name.base) ? 2 : name.base === AIN ? (params.fawatihAyn ?? 6) : params.maddLazim;
       if (name.base === AIN) annotation.wajh = { selected: String(annotation.counts), options: ["6", "4"] };
+      const junction = reading.openingJunctions?.find((choice) => choice.origin.word === name.origin.word && choice.origin.letter === name.origin.letter);
+      if (junction) {
+        annotation.counts = junction.selected;
+        annotation.wajh = { selected: String(junction.selected), options: junction.options.map(String) };
+        annotation.derivation = "the final mīm takes a helping fatḥah before the divine name; its preceding vowel may be lengthened or shortened";
+        annotation.citation = { text: "shatibiyyah", lines: [176, 177] };
+      }
       out.push(annotation);
     }
     if (final !== NOON) return;

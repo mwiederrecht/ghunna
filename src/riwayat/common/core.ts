@@ -28,11 +28,15 @@ import { saktRules } from "./sakt.js";
 import { taamannaReading, taamannaRules } from "./taamanna.js";
 import { boundariesFor } from "./boundaries.js";
 import { crossVerseJunction } from "./verse-junction.js";
+import { openingMimJunction } from "./opening-junction.js";
 
 /** A recitation supplies its own reader and ordered, validated rule passes. */
 export interface SharedProfile {
   readonly inputProfile: "tanzil" | "kfgqpc";
   readonly read: (text: string, input: readonly ReadingInputItem[], opts: AnnotateOptions) => Reading;
+  /** Allows a corpus caller to supply the following verse's own alignment. */
+  readonly readFollowing?: (text: string, input: readonly ReadingInputItem[], opts: AnnotateOptions) => Reading;
+  readonly readPreceding?: (text: string, input: readonly ReadingInputItem[], opts: AnnotateOptions) => Reading;
   readonly transforms?: readonly ReadingPass[];
   readonly passes: readonly RulePass[];
 }
@@ -43,20 +47,34 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: AnnotateOptions
     throw new RangeError("Tokenized input and recitation profile do not match");
   return runModes(verse, opts, (boundaries) => {
     const sakt = opts.saktAfterWord ?? (opts.verseRef ? params.saktSites.filter((site) => site.surah === opts.verseRef!.surah && site.ayah === opts.verseRef!.ayah).map((site) => site.afterWord) : []);
+    const acrossSurah = opts.nextSurah !== undefined && opts.nextSurah !== opts.verseRef?.surah;
+    const boundaryChoice = opts.nextSurah === 9 ? params.beforeBaraa : params.surahBoundary;
     const canFollow = opts.followingText && verse.words.length > 0 && !boundaries.isStopAfter(verse.words.length - 1) &&
-      (opts.nextSurah === undefined || opts.nextSurah === opts.verseRef?.surah);
+      (!acrossSurah || boundaryChoice === "wasl");
     const following = canFollow ? (() => {
       const nextVerse = tokenize(opts.followingText!, { profile: profile.inputProfile });
       const { alignedSourceWords: _aligned, followingText: _following, stopAt: _stop, verseRef: _ref, ...remaining } = opts;
       const nextOpts: AnnotateOptions = { ...remaining, startFresh: false,
-        ...(opts.verseRef ? { verseRef: { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah + 1 } } : {}) };
-      const nextReading = profile.read(nextVerse.text, readingInput(nextVerse, boundariesFor(nextVerse, {}, "continue")), nextOpts);
+        ...(opts.verseRef ? { verseRef: acrossSurah ? { surah: opts.nextSurah!, ayah: 1 } : { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah + 1 } } : {}) };
+      const nextReading = (profile.readFollowing ?? profile.read)(nextVerse.text, readingInput(nextVerse, boundariesFor(nextVerse, {}, "continue")), nextOpts);
       return applyReadingPasses(nextReading, params, profile.transforms ?? []);
     })() : undefined;
     const initial = { ...profile.read(verse.text, readingInput(verse, boundaries), opts),
       ...(opts.verseRef ? { verseRef: opts.verseRef } : {}), ...(opts.nextSurah !== undefined ? { nextSurah: opts.nextSurah } : {}),
       ...(following ? { following } : {}), saktAfterWord: new Set(sakt) };
-    const reading = applyReadingPasses(crossVerseJunction(initial), params, profile.transforms ?? []);
+    const preceding = opts.precedingText && !opts.startFresh && opts.verseRef?.ayah !== 1 ? (() => {
+      const previousVerse = tokenize(opts.precedingText!, { profile: profile.inputProfile });
+      const { alignedSourceWords: _aligned, followingText: _following, precedingText: _preceding, stopAt: _stop, verseRef: _ref, ...remaining } = opts;
+      const previousOpts: AnnotateOptions = { ...remaining, startFresh: false,
+        ...(opts.verseRef && opts.verseRef.ayah > 1 ? { verseRef: { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah - 1 } } : {}) };
+      const previous = (profile.readPreceding ?? profile.read)(previousVerse.text, readingInput(previousVerse, boundariesFor(previousVerse, {}, "continue")), previousOpts);
+      const previousSakt = previousOpts.verseRef ? params.saktSites.filter((site) => site.surah === previousOpts.verseRef!.surah && site.ayah === previousOpts.verseRef!.ayah).map((site) => site.afterWord) : [];
+      const connected = crossVerseJunction({ ...previous, following: initial, saktAfterWord: new Set(previousSakt),
+        ...(previousOpts.verseRef ? { verseRef: previousOpts.verseRef } : {}) });
+      return applyReadingPasses(openingMimJunction(connected, params), params, profile.transforms ?? []);
+    })() : undefined;
+    const connected = crossVerseJunction({ ...initial, ...(preceding ? { preceding } : {}) });
+    const reading = applyReadingPasses(openingMimJunction(connected, params), params, profile.transforms ?? []);
     return applyRulePasses(reading, params, profile.passes).sort((a, b) => a.range[0] - b.range[0] || a.range[1] - b.range[1]);
   });
 }

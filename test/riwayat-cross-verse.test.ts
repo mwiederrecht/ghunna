@@ -5,6 +5,7 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
 import { crossVerseJunction } from "../src/riwayat/common/verse-junction.js";
+import { HAFS_SHATIBIYYAH } from "../src/riwayah.js";
 
 describe("shared joins between verses", () => {
   it("derives nūn, tanwīn and mīm rules from the next verse", () => {
@@ -35,5 +36,30 @@ describe("shared joins between verses", () => {
     expect(join("عَلِيمٌ", "ٱلْبَيْتِ").items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "kasra" }));
     expect(join("مِنْ", "ٱلْبَيْتِ").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "fatha", cause: "wasl-surface" }));
     expect(join("إِنْ", "ٱلْبَيْتِ").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "kasra", cause: "wasl-surface" }));
+  });
+  it("uses connected preceding sounds for the divine name and honors a fresh start", () => {
+    const name = tokenize("ٱللَّهُ");
+    for (const precedingText of ["عَلِيمٌ", "فِى"]) {
+      expect(annotateShared(name, { precedingText }).some((a) => a.rule === "lam-jalalah-tarqiq")).toBe(true);
+      expect(annotateShared(name, { precedingText, startFresh: true }).some((a) => a.rule === "lam-jalalah-tafkhim")).toBe(true);
+    }
+    expect(annotateShared(name, { precedingText: "قَالَ" }).some((a) => a.rule === "lam-jalalah-tafkhim")).toBe(true);
+  });
+  it("joins sūrahs only when the selected boundary permits direct continuation", () => {
+    const verse = tokenize("مِنْ"), opts = { followingText: "هَادٍ", verseRef: { surah: 1, ayah: 7 }, nextSurah: 2 };
+    expect(annotateShared(verse, { ...opts, riwayah: { ...HAFS_SHATIBIYYAH, surahBoundary: "basmalah" } }).some((a) => a.rule === "izhar-halqi")).toBe(false);
+    expect(annotateShared(verse, { ...opts, riwayah: { ...HAFS_SHATIBIYYAH, surahBoundary: "wasl" } }).some((a) => a.rule === "izhar-halqi")).toBe(true);
+    expect(annotateShared(verse, { ...opts, nextSurah: 9, riwayah: { ...HAFS_SHATIBIYYAH, surahBoundary: "wasl", beforeBaraa: "waqf" } }).some((a) => a.rule === "izhar-halqi")).toBe(false);
+    expect(annotateShared(verse, { ...opts, nextSurah: 9, riwayah: { ...HAFS_SHATIBIYYAH, beforeBaraa: "wasl" } }).some((a) => a.rule === "izhar-halqi")).toBe(true);
+  });
+  it("gives both lengths for the opening mīm before the divine name", () => {
+    const text = "الٓمٓ", opts = { verseRef: { surah: 3, ayah: 1 }, followingText: "ٱللَّهُ" };
+    const result = annotateShared(tokenize(text), opts);
+    expect(result).toContainEqual(expect.objectContaining({ rule: "madd-lazim-harfi-mukhaffaf", counts: 6, wajh: { selected: "6", options: ["6", "2"] } }));
+    expect(annotateShared(tokenize(text), { ...opts, riwayah: { ...HAFS_SHATIBIYYAH, openingMimNaql: 2 } }))
+      .toContainEqual(expect.objectContaining({ rule: "madd-lazim-harfi-mukhaffaf", counts: 2, wajh: { selected: "2", options: ["6", "2"] } }));
+    expect(annotateShared(tokenize(text), { ...opts, mode: "stop" }).some((a) => a.wajh?.options.includes("2"))).toBe(false);
+    expect(annotateShared(tokenize("ٱللَّهُ"), { verseRef: { surah: 3, ayah: 2 }, precedingText: text }))
+      .toContainEqual(expect.objectContaining({ rule: "lam-jalalah-tafkhim" }));
   });
 });

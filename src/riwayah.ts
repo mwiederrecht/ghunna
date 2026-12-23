@@ -31,6 +31,13 @@ export interface RiwayahParams {
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
   anaKasra?: "madd" | "qasr";
+  /** Two Qālūn readings of bi-s-sūʾi illā. */
+  suiIlla?: "ibdal-idgham" | "tashil";
+  /** Qālūn's shortened vowel or sukūn in the named lexical families. */
+  nimma?: "ikhtilas" | "sukun";
+  taaddu?: "ikhtilas" | "sukun";
+  yahiddi?: "ikhtilas" | "sukun";
+  yakhissimun?: "ikhtilas" | "sukun";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
@@ -45,6 +52,10 @@ export interface RiwayahParams {
   tawrah?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
+  /** Qālūn's two transmitted readings at yalhath dhālika. */
+  yalhath?: "izhar" | "idgham";
+  /** Qālūn's two transmitted readings at irkab maʿanā. */
+  irkab?: "izhar" | "idgham";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
   nakhluqkum?: "complete" | "partial";
   /** Treatment of the second open hamzah in one word. */
@@ -82,6 +93,8 @@ export interface RiwayahParams {
   alanBadal?: "qasr-only" | "three-lengths";
   /** The first madd of ʿādan al-ūlā: two transmitted badal policies. */
   ulaBadal?: "qasr-only" | "three-lengths";
+  /** Qālūn's three fresh-start readings at ʿādan al-ūlā. */
+  ulaStart?: "original" | "wasl-naql" | "lam-naql";
   /** Starting an article whose lām has received naql. */
   startOnNaqlArticle?: "hamzat-wasl" | "lam";
   /** Special treatment of the wāw of sawʾāt. */
@@ -150,5 +163,5 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMuttasil: 4, maddLazim: 6,
-  saktSites: [], inputProfile: "kfgqpc", mimJam: "sukun", anaKasra: "madd", maddBeforeChangedHamza: 2, tawrah: "fath", surahBoundary: "basmalah",
+  saktSites: [], inputProfile: "kfgqpc", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar",
 };

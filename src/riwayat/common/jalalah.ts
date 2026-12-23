@@ -25,6 +25,16 @@ export function jalalahRules(reading: Reading): Annotation[] {
       if (prev.kind === "tanwin") { vowel = prev.linkingVowel ?? (prev.vowel === "kasr" ? "kasra" : prev.vowel === "damm" ? "damma" : "fatha"); break; }
       if (prev.kind === "consonant") break;
     }
+    if (!vowel && item.origin.word === 0 && reading.preceding) {
+      for (let i = reading.preceding.items.length - 1; i >= 0; i--) {
+        const prev = reading.preceding.items[i]!;
+        if (prev.kind === "word-boundary") { if (prev.stop || reading.preceding.saktAfterWord?.has(prev.afterWord)) break; continue; }
+        if (prev.kind === "verse-boundary" || prev.kind === "omitted") continue;
+        if (prev.kind === "vowel") { vowel = prev.vowel; break; }
+        if (prev.kind === "tanwin") { vowel = prev.linkingVowel ?? (prev.vowel === "kasr" ? "kasra" : prev.vowel === "damm" ? "damma" : "fatha"); break; }
+        if (prev.kind === "consonant" || prev.kind === "hamzah" || prev.kind === "unresolved") break;
+      }
+    }
     // The source span includes the preceding written lām even if it is silent.
     const origin = { ...item.origin, range: [start, heh.sound.origin.range[1]] as const };
     out.push(emitRule(reading, vowel === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim", origin, heh.sound.origin.range[1]));

@@ -25,11 +25,13 @@ export const qalunCrossHamzaPolicy: CrossHamzaPolicy = (first, second, reading, 
   const preceding = selected.precedingMaddCounts;
   // When the first open hamzah is omitted, the surviving hamzah is in the
   // following word, so its length follows the chosen munfaṣil policy.
-  const selectedCount = selected.first === "omitted" ? params.maddMunfasil : (params.maddBeforeChangedHamza ?? params.maddMunfasil);
+  const selectedCount = params.maddBeforeChangedHamza ?? (selected.first === "omitted" ? params.maddMunfasil : 4);
   if (preceding && !preceding.includes(selectedCount as 2 | 4)) throw new RangeError("Qālūn changed-hamzah madd must be 2 or 4 counts");
+  if (preceding && params.maddMunfasil === 4 && selectedCount === 2)
+    throw new RangeError("Qālūn's shortened changed-hamzah madd is unavailable with four-count munfaṣil");
   return { first: action(selected.first), second: action(selected.second),
     selected: isInterpretation ? "elision" : selected.name,
     options: isInterpretation ? ["elision"] : pattern.readings.map((reading) => reading.name), poemLines: pattern.poemLines,
     ...(preceding ? { precedingMadd: { rule: selected.first === "omitted" ? "madd-munfasil" as const : "madd-muttasil" as const,
-      selected: selectedCount, options: preceding, through: selected.first === "omitted" ? "second" as const : "first" as const } } : {}) };
+      selected: selectedCount, options: params.maddMunfasil === 4 ? [4] : preceding, through: selected.first === "omitted" ? "second" as const : "first" as const } } : {}) };
 };

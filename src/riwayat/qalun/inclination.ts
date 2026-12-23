@@ -1,6 +1,7 @@
 import { HEH, REH, TEH, TEH_MARBUTA, WAW } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { InclinationPolicy } from "../common/inclination.js";
+import type { ReadingItem } from "../common/phonology.js";
 
 /** Al-Wāfī on Shāṭibiyyah 323 and 546 gives full imālah in hār and fatḥ or
  * taqlīl in al-tawrāh. Match sounds and endings, not printed outcome signs. */
@@ -9,7 +10,7 @@ export function qalunInclinationPolicy(params: RiwayahParams): InclinationPolicy
   if (selected !== "fath" && selected !== "taqlil") throw new RangeError("tawrah must be fath or taqlil");
   return (vowel, reading) => {
     if (vowel.vowel !== "fatha" || vowel.length !== "long") return undefined;
-    const sounds = reading.items.filter((item) => item.kind === "consonant" && item.origin.word === vowel.origin.word);
+    const sounds = reading.items.filter((item): item is Extract<ReadingItem, { kind: "consonant" }> => item.kind === "consonant" && item.origin.word === vowel.origin.word);
     if (sounds.length === 2 && sounds[0]?.kind === "consonant" && sounds[0].base === HEH &&
         sounds[1]?.kind === "consonant" && sounds[1].base === REH && sounds[0].origin.letter < vowel.origin.letter &&
         vowel.origin.letter < sounds[1].origin.letter && (sounds[1].sourceVowel === "kasra" || sounds[1].sourceTanwin === "kasr"))

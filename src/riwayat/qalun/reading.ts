@@ -5,6 +5,12 @@ import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "../common/readi
 import { resolveReading } from "../common/resolve-reading.js";
 import type { Reading, ReadingItem } from "../common/phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
+import { QALUN } from "../../riwayah.js";
+import { qalunSuiReading } from "./sui.js";
+import { qalunUlaReading } from "./ula.js";
+import { QALUN_REDUCED_VOWELS, qalunReducedVowel } from "./reduced-vowels.js";
+import { qalunMahyaya } from "./yaat.js";
+import { qalunAlImranOpening } from "./opening.js";
 
 /** Qālūn does not inherit Ḥafṣ's lexical imālah or ṣād-to-sīn readings. */
 const EXCEPTIONS: ReadingExceptions = {
@@ -61,8 +67,46 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   const normalized = input.map((item): ReadingInputItem => item.kind === "position" ?
     { kind: "position", position: replacements.get(`${item.position.word}:${item.position.letter}`) ?? item.position } : item);
   const base = resolveReading(text, normalized, EXCEPTIONS);
+  const isSui = opts.verseRef?.surah === 12 && opts.verseRef.ayah === 53;
+  const stopAtSui = input.some((item) => item.kind === "word-end" && item.word === 6 && item.stop);
+  const sui = isSui ? qalunSuiReading(grouped.get(6) ?? [], grouped.get(7)?.[0], stopAtSui, opts.riwayah ?? QALUN) : undefined;
+  const isUla = opts.verseRef?.surah === 53 && opts.verseRef.ayah === 49;
+  const firstStop = input.some((item) => item.kind === "word-end" && item.word === 2 && item.stop);
+  const secondStart = input.some((item) => item.kind === "word-start" && item.word === 3 && item.utteranceStart);
+  const secondStop = input.some((item) => item.kind === "word-end" && item.word === 3 && item.stop);
+  const ula = isUla ? qalunUlaReading(grouped.get(2) ?? [], grouped.get(3) ?? [], firstStop, secondStart, secondStop, opts.riwayah ?? QALUN) : undefined;
+  const reducedSite = QALUN_REDUCED_VOWELS.find((site) => site.surah === opts.verseRef?.surah && site.ayah === opts.verseRef.ayah);
+  const reducedStart = reducedSite ? input.some((item) => item.kind === "word-start" && item.word === reducedSite.word && item.utteranceStart) : false;
+  const reducedStop = reducedSite ? input.some((item) => item.kind === "word-end" && item.word === reducedSite.word && item.stop) : false;
+  const reduced = reducedSite ? qalunReducedVowel(reducedSite, grouped.get(reducedSite.word) ?? [], reducedStart, reducedStop, opts.riwayah ?? QALUN) : undefined;
+  const isMahyaya = opts.verseRef?.surah === 6 && opts.verseRef.ayah === 164;
+  const mahyayaStart = input.some((item) => item.kind === "word-start" && item.word === 4 && item.utteranceStart);
+  const mahyayaStop = input.some((item) => item.kind === "word-end" && item.word === 4 && item.stop);
+  const mahyaya = isMahyaya ? qalunMahyaya(grouped.get(4) ?? [], mahyayaStart, mahyayaStop, opts.riwayah ?? QALUN) : undefined;
+  const opening = opts.verseRef?.surah === 3 && opts.verseRef.ayah === 1 ? qalunAlImranOpening(grouped.get(0) ?? []) : undefined;
   const seen = new Set<string>(), items: ReadingItem[] = [];
   for (const item of base.items) {
+    if (opening && "origin" in item && item.origin.word === 0) {
+      if (!seen.has("opening")) { seen.add("opening"); items.push(...opening); }
+      continue;
+    }
+    if (sui && "origin" in item && item.origin.word === 6) {
+      if (!seen.has("sui")) { seen.add("sui"); items.push(...sui.items); }
+      continue;
+    }
+    if (ula && "origin" in item && (item.origin.word === 2 || item.origin.word === 3)) {
+      const key = `ula${item.origin.word}`;
+      if (!seen.has(key)) { seen.add(key); items.push(...(item.origin.word === 2 ? ula.first : ula.second)); }
+      continue;
+    }
+    if (reduced && reducedSite && "origin" in item && item.origin.word === reducedSite.word) {
+      if (!seen.has("reduced")) { seen.add("reduced"); items.push(...reduced.items); }
+      continue;
+    }
+    if (mahyaya && "origin" in item && item.origin.word === 4) {
+      if (!seen.has("mahyaya")) { seen.add("mahyaya"); items.push(...mahyaya.items); }
+      continue;
+    }
     if (!("origin" in item) || !unresolved.has(item.origin.word)) { items.push(item); continue; }
     const key = `${item.origin.word}:${item.origin.letter}`;
     if (!seen.has(key)) {
@@ -70,5 +114,6 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
       items.push({ kind: "unresolved", origin: item.origin, reason: unresolved.get(item.origin.word)! });
     }
   }
-  return { ...base, items };
+  return { ...base, items, ...(sui?.pair ? { crossHamzas: [sui.pair] } : {}), ...((ula || mahyaya) ? { lexicalChoices: [...(ula ? [ula.choice] : []), ...(mahyaya ? [mahyaya.choice] : [])] } : {}),
+    ...(reduced ? { vowelChoices: [reduced.choice] } : {}) };
 }

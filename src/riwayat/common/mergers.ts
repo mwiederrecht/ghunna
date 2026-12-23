@@ -21,7 +21,19 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
     const base = consonantBase(next.sound);
     const rule: HafsRuleId | undefined = item.base === base ? "idgham-mithlayn" : pairs.find((pair) => pair.first === item.base && pair.second === base)?.rule;
     if (!rule) return;
-    annotations.push(emitRule(reading, rule, item.origin, localEnd(item.origin, next), base));
+    const choice = reading.mergerChoices?.find((c) => c.first.word === item.origin.word && c.first.letter === item.origin.letter);
+    if (choice?.selected === "izhar") {
+      const name = { arabic: "إظهار", transliteration: "iẓhār", english: "clear pronunciation" };
+      annotations.push({ rule: "izhar-riwayah", name, range: [item.origin.range[0], localEnd(item.origin, next)],
+        trigger: { letters: [...reading.text].slice(...item.origin.range).join(""), description: name.english },
+        derivation: "the first consonant remains distinct before the following consonant",
+        citation: { text: "shatibiyyah", lines: [...choice.poemLines] }, waqfDependent: true, confidence: "certain",
+        wajh: { selected: choice.selected, options: [...choice.options] } });
+      return;
+    }
+    const annotation = emitRule(reading, rule, item.origin, localEnd(item.origin, next), base);
+    if (choice) { annotation.citation = { text: "shatibiyyah", lines: [...choice.poemLines] }; annotation.wajh = { selected: choice.selected, options: [...choice.options] }; }
+    annotations.push(annotation);
     consumed.add(`${item.origin.word}:${item.origin.letter}`);
     if (rule === "idgham-mithlayn" || rule === "idgham-mutajanisayn" || rule === "idgham-mutaqaribayn")
       mergers.push({ first: item.origin, second: next.sound.origin, rule });

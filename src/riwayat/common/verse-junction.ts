@@ -5,8 +5,10 @@ import { FEH, MEEM, NOON, WAW } from "../../chars.js";
 export function crossVerseJunction(reading: Reading): Reading {
   const following = reading.following;
   if (!following) return reading;
+  const boundary = [...reading.items].reverse().find((item) => item.kind === "word-boundary");
+  if (boundary?.kind === "word-boundary" && (boundary.stop || reading.saktAfterWord?.has(boundary.afterWord))) return reading;
   const first = following.items.find((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary" && item.kind !== "omitted");
-  if (first?.kind !== "wasl" || first.state !== "omitted") return reading;
+  if (first?.kind !== "wasl" || first.state !== "omitted" || first.naql) return reading;
   const items: ReadingItem[] = [...reading.items];
   for (let i = items.length - 1; i >= 0; i--) {
     const item = items[i]!;

@@ -1,4 +1,4 @@
-import type { Annotation } from "../../annotation.js";
+import type { Annotation, RuleId } from "../../annotation.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Tanwin, Vowel } from "../../tokenizer.js";
 
@@ -8,18 +8,24 @@ export interface SoundOrigin {
   readonly letter: number;
   readonly range: readonly [number, number];
   /** Offsets in the following verse, rather than this reading's text. */
-  readonly source?: "following";
+  readonly source?: "following" | "preceding";
 }
 
 /** A sound after the recitation-specific reading has resolved its spelling. */
-export type Sound =
+export type Sound = (
   | { readonly kind: "consonant"; readonly origin: SoundOrigin; readonly base: number; readonly geminated: boolean; readonly article: boolean; readonly sakin?: boolean; readonly originalSakin?: boolean; readonly lin?: boolean; readonly opening?: boolean; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly lexeme?: "taamanna"; readonly performance?: "ishmam" | "ikhtilas"; readonly haKinayah?: "sila" | "qasr"; readonly haKinayahStop?: "allow" | "restricted"; readonly haKinayahStopDispute?: boolean; readonly haKinayahStopApproach?: "restricted" | "allow-all"; readonly haKinayahOptions?: readonly ("sila" | "qasr")[]; readonly haKinayahLines?: readonly number[]; readonly mimJam?: "sukun" | "sila" | "junction" | "stop"; readonly sourceBase?: number; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
-  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly quality?: "imala" | "taqlil"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
+  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly carrier?: "alif" | "ya" | "waw"; readonly quality?: "imala" | "taqlil"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
   | { readonly kind: "hamzah"; readonly origin: SoundOrigin; readonly state: "realized" | "softened" | "replaced" | "omitted"; readonly vowel: Vowel | null; readonly base?: number; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
   | { readonly kind: "tanwin"; readonly origin: SoundOrigin; readonly vowel: Tanwin; readonly linkingVowel?: Vowel }
-  | { readonly kind: "wasl"; readonly origin: SoundOrigin; readonly state: "realized" | "omitted"; readonly vowel: Vowel | null }
+  | { readonly kind: "wasl"; readonly origin: SoundOrigin; readonly state: "realized" | "omitted"; readonly vowel: Vowel | null; readonly naql?: boolean }
   | { readonly kind: "omitted"; readonly origin: SoundOrigin; readonly reason: string; readonly base?: number; readonly lexeme?: "ana" }
-  | { readonly kind: "unresolved"; readonly origin: SoundOrigin; readonly reason: string };
+  | { readonly kind: "unresolved"; readonly origin: SoundOrigin; readonly reason: string }
+) & {
+  /** The first sound is not independently articulated in this merger. */
+  readonly mergedInto?: SoundOrigin;
+  /** Source partners contributing to this realized sound. */
+  readonly mergedFrom?: readonly SoundOrigin[];
+};
 
 /** Boundaries remain in the stream even when neighboring sounds are omitted. */
 export type ReadingItem = Sound
@@ -31,15 +37,44 @@ export interface Reading {
   readonly items: readonly ReadingItem[];
   /** Optional continuation, kept separate so annotation ranges stay local. */
   readonly following?: Reading;
+  /** Optional connected predecessor, with offsets in its own text. */
+  readonly preceding?: Reading;
   /** The selected recitation's own verse numbering, when supplied. */
   readonly verseRef?: { readonly surah: number; readonly ayah: number };
   readonly nextSurah?: number;
   readonly saktAfterWord?: ReadonlySet<number>;
   readonly mergers?: readonly Merger[];
+  readonly mergerChoices?: readonly MergerChoice[];
   readonly crossHamzas?: readonly CrossHamzaPair[];
   readonly inWordHamzas?: readonly InWordHamzaPair[];
   readonly inclinations?: readonly Inclination[];
   readonly anaReadings?: readonly AnaReading[];
+  readonly lexicalChoices?: readonly LexicalChoice[];
+  readonly vowelChoices?: readonly VowelChoice[];
+  readonly openingJunctions?: readonly OpeningJunction[];
+}
+
+export interface OpeningJunction {
+  readonly origin: SoundOrigin;
+  readonly selected: 2 | 6;
+  readonly options: readonly (2 | 6)[];
+}
+
+export interface VowelChoice {
+  readonly origin: SoundOrigin;
+  readonly selected: "ikhtilas" | "sukun";
+  readonly options: readonly ("ikhtilas" | "sukun")[];
+  readonly poemLines: readonly number[];
+}
+
+export interface LexicalChoice {
+  readonly origin: SoundOrigin;
+  readonly rule: RuleId;
+  readonly name: { readonly arabic: string; readonly transliteration: string; readonly english: string };
+  readonly selected: string;
+  readonly options: readonly string[];
+  readonly description: string;
+  readonly poemLines: readonly number[];
 }
 
 export interface AnaReading {
@@ -89,6 +124,14 @@ export interface Merger {
   readonly first: SoundOrigin;
   readonly second: SoundOrigin;
   readonly rule: "idgham-bighunnah" | "idgham-bila-ghunnah" | "idgham-shafawi" | "idgham-mithlayn" | "idgham-mutajanisayn" | "idgham-mutaqaribayn" | "lam-shamsiyyah";
+}
+
+export interface MergerChoice {
+  readonly first: SoundOrigin;
+  readonly second: SoundOrigin;
+  readonly selected: "izhar" | "idgham";
+  readonly options: readonly ("izhar" | "idgham")[];
+  readonly poemLines: readonly number[];
 }
 
 /** Transformations run before annotation passes that depend on their output. */

@@ -31,4 +31,18 @@ describe("table-driven two-word hamzah treatments", () => {
     expect(crossHamzaRules(read("جَآءَ أَمْرُنَا", 0))).toEqual([]);
     expect(crossHamzaRules(read("شَآءَ ٱللَّهُ"))).toEqual([]);
   });
+  it("resolves a following verse without making its offsets local", () => {
+    const raw = (text: string, stop = false) => {
+      const tokens = tokenize(text);
+      return resolveReading(text, readingInput(tokens, boundariesFor(tokens, {}, stop ? "stop" : "continue")));
+    };
+    const current = "جَآءَ", next = "أَمْرُنَا";
+    const result = withCrossHamzas({ ...raw(current), following: raw(next) }, HAFS_SHATIBIYYAH, policy);
+    expect(result.crossHamzas).toContainEqual(expect.objectContaining({ second: expect.objectContaining({ source: "following" }) }));
+    expect(crossHamzaRules(result)).toContainEqual(expect.objectContaining({ range: [4, [...current].length] }));
+    expect(maddRules(result, HAFS_SHATIBIYYAH)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 2 }));
+    const replaced = withCrossHamzas({ ...raw("نَشَآءُ"), following: raw("أَصَبْنَا") }, HAFS_SHATIBIYYAH, policy);
+    expect(replaced.following?.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "replaced" }));
+    expect(withCrossHamzas({ ...raw(current, true), following: raw(next) }, HAFS_SHATIBIYYAH, policy).crossHamzas).toHaveLength(0);
+  });
 });

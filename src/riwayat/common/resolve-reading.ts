@@ -73,7 +73,12 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         else {
           const a = positions[1]?.base, b = positions[2]?.base;
           const noun = (a === BEH && b === NOON) || (a === MEEM && b === 0x0631) || (a === THEH && b === NOON) || (a === SEEN && b === MEEM);
-          if (a !== LAM && !noun && positions[2]?.vowel === "damma") {
+          if (a !== LAM && positions[1]?.shadda && positions[1]?.vowel === "damma") {
+            // Passive verbs with an assimilated initial tāʾ start with
+            // ḍammah even when the next written consonant has kasrah.
+            initialWaslVowel = "damma";
+            items.push({ kind: "wasl", origin, state: "realized", vowel: initialWaslVowel });
+          } else if (a !== LAM && !noun && positions[2]?.vowel === "damma") {
             const vowel = exceptions.waslVerbVowel?.(positions);
             if (vowel) { initialWaslVowel = vowel; items.push({ kind: "wasl", origin, state: "realized", vowel }); }
             else items.push({ kind: "unresolved", origin, reason: "wasl-verb-original-vowel" });
@@ -108,7 +113,8 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         else {
           const start = i === 1 ? 0 : i === 2 && positions[0]?.vowel === "fatha" && [WAW, FEH, ALEF_HAMZA_ABOVE].includes(positions[0]!.base) ? 1 : -1;
           const particleBoundary = p.base === DAGGER_ALIF && start >= 0 && [YEH, HEH].includes(positions[start]!.base) && !!after && HAMZA_FAMILY.has(after.base);
-          items.push({ kind: "vowel", origin, vowel: long, length: "long", ...(particleBoundary ? { particleBoundary: true } : {}) });
+          const carrier = [YEH, ALEF_MAKSURA, SMALL_YEH].includes(p.base) ? "ya" : [WAW, SMALL_WAW].includes(p.base) ? "waw" : "alif";
+          items.push({ kind: "vowel", origin, vowel: long, length: "long", carrier, ...(particleBoundary ? { particleBoundary: true } : {}) });
         }
         return;
       }

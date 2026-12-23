@@ -19,7 +19,10 @@ describe("Qālūn's general two-word hamzah policy", () => {
       expect(read(text).items).toContainEqual(expect.objectContaining({ kind: "hamzah", state }));
     const text = "جَآءَ أَمْرُنَا";
     const params = { ...QALUN, maddMunfasil: 4, maddBeforeChangedHamza: 4 as const };
-    expect(maddRules(read(text, params), params)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 4, wajh: { selected: "4", options: ["2", "4"] } }));
+    expect(maddRules(read(text, params), params)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 4, wajh: { selected: "4", options: ["4"] } }));
+    const softened = "مِنَ ٱلسَّمَآءِ إِنَّ";
+    expect(maddRules(read(softened), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4, wajh: { selected: "4", options: ["2", "4"] } }));
+    expect(() => read(softened, { ...QALUN, maddMunfasil: 4, maddBeforeChangedHamza: 2 })).toThrow(RangeError);
   });
   it("treats the two open-hamzah analyses as one surface reading", () => {
     expect(crossHamzaRules(read("جَآءَ أَمْرُنَا"))).toContainEqual(expect.objectContaining({ wajh: { selected: "elision", options: ["elision"] } }));
