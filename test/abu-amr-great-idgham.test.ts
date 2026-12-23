@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { greatIdgham, greatIdghamCombinations, type GreatIdghamInput } from "../src/riwayat/abu-amr/great-idgham.js";
-import { NAMED_IDENTICAL_CASES } from "../src/riwayat/abu-amr/great-idgham-sites.js";
+import { NAMED_IDENTICAL_CASES, OPTIONAL_TA_NEAR_SCOPES } from "../src/riwayat/abu-amr/great-idgham-sites.js";
 
 const input = (overrides: Partial<GreatIdghamInput> = {}): GreatIdghamInput => ({
   transmitter: "susi", boundary: "between-words", connected: true,
@@ -54,6 +54,13 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
     expect(greatIdgham(input({ first: "د", second: "ت", firstVowel: "a", before: "consonant-sukun" })).kind).toBe("reading");
     expect(greatIdgham(input({ first: "ن", second: "ل", before: "consonant-sukun", lexicalCase: "nahnu-lam" })).kind).toBe("reading");
     expect(greatIdgham(input({ first: "م", second: "ب" }))).toMatchObject({ readings: ["ikhfa"], lines: [152] });
+  });
+  it("keeps both transmitted outcomes for all six source-named ta junctions", () => {
+    expect(OPTIONAL_TA_NEAR_SCOPES.reduce((total, site) => total + site.count, 0)).toBe(6);
+    for (const site of OPTIONAL_TA_NEAR_SCOPES) expect(greatIdgham(input({
+      first: site.first, second: site.second, firstVowel: site.vowel, before: "long-vowel",
+      firstIsPersonalTa: site.lexicalCase === "jiti-shayan", lexicalCase: site.lexicalCase,
+    }))).toMatchObject({ kind: "reading", readings: ["idgham", "izhar"] });
   });
   it("records length and articulation possibilities without printed signs", () => {
     expect(greatIdgham(input({ first: "ل", second: "ل", before: "long-vowel" }))).toMatchObject({ precedingLength: [2, 4, 6], articulation: ["complete", "rawm", "ishmam"] });

@@ -5,6 +5,15 @@ const input = (changes: Partial<InclinationInput> = {}): InclinationInput => ({
   following: "moving", alifAfterRa: false, alifIsTanwinReplacement: false, followingIsJalala: false, ...changes,
 });
 describe("Abu Amr: selected inclination contexts", () => {
+  it("elides an original alif before tanwin in continuation and restores its quality at a stop", () => {
+    const hudan = input({ lexicalCase: "eleven-surah-verse-end", alifFollowedByTanwin: true, following: "moving" });
+    expect(inclination(hudan)).toMatchObject({ options: [{ alif: "elided", quality: "not-applicable" }] });
+    expect(inclination({ ...hudan, connected: false })).toMatchObject({ options: [{ alif: "present", quality: "taqlil" }] });
+    const afterRa = input({ lexicalCase: "eligible-final-alif-after-ra", alifFollowedByTanwin: true });
+    expect(inclination(afterRa)).toMatchObject({ options: [{ alif: "elided", ra: "fath" }] });
+    expect(inclination({ ...afterRa, connected: false })).toMatchObject({ options: [{ alif: "present", quality: "imala", ra: "imala" }] });
+    expect(inclination({ ...hudan, alifFollowedByAttachedPronoun: true }).kind).toBe("undecided");
+  });
   it("records the disputed stop on tatra with fath preferred", () => {
     const stop = inclination(input({ lexicalCase: "tatra", connected: false, alifIsTanwinReplacement: true }));
     expect(stop).toMatchObject({ kind: "reading", options: [{ alif: "present", quality: "fath" }, { alif: "present", quality: "imala", ra: "imala" }] });

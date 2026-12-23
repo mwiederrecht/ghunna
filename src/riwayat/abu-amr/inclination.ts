@@ -22,6 +22,9 @@ export interface InclinationInput {
    * the same word, as in suqyāhā. `following` then describes what comes
    * after the whole word, not the sound immediately after the alif. */
   alifFollowedByAttachedPronoun?: boolean;
+  /** An original eligible alif is followed by tanwīn within the same word.
+   * This is not an alif introduced only when stopping on fatḥ tanwīn. */
+  alifFollowedByTanwin?: boolean;
 }
 export type InclinationOption = {
   alif: "present" | "elided" | "not-modeled";
@@ -86,6 +89,12 @@ export function inclination(input: InclinationInput): InclinationResult {
     return { kind: "reading", options: [option({ alif: "present", quality: "imala", ra: c === "alif-before-final-kasra-ra" && input.alifAfterRa ? "imala" : "not-applicable" })], lines: [321, 322, 323, 324, 325, 326], disagreements: [] };
   const finalAfterRa = c === "eligible-final-alif-after-ra" || input.alifAfterRa;
   const lines = c === "eligible-final-alif-after-ra" ? [309, 310, 311] : c === "duri-four-words" ? [316, 317] : [306, 307, 308, 316, 317];
+  if (input.alifFollowedByTanwin && input.alifFollowedByAttachedPronoun)
+    return { kind: "undecided", reason: "tanwin and an attached pronoun require a resolved morphological analysis", lines: [...lines, 337, 338] };
+  if (input.connected && input.alifFollowedByTanwin) return {
+    kind: "reading", options: [option({ alif: "elided", ra: finalAfterRa ? "fath" : "not-applicable" })],
+    lines: [...lines, 337, 338], disagreements: [],
+  };
   const followingAlif = input.alifFollowedByAttachedPronoun ? "moving" : input.following;
   if (input.connected && followingAlif === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines };
   if (input.connected && followingAlif === "sakin") {

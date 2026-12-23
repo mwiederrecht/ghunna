@@ -1,4 +1,4 @@
-import { REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "./reviewed-alignments.js";
+import { EXPLAINED_HAFS_ONLY, REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "./reviewed-alignments.js";
 import { REPEATED_INTERROGATION_PASSAGES } from "./selected-usul.js";
 
 export interface ResidualRef { surah: number; ayah: number; index: number; }
@@ -33,6 +33,12 @@ export function remainingResiduals(raw: RawResiduals) {
   };
   for (const site of REVIEWED_ALIGNMENTS) addUnmatched(fromTuple(site.duri), fromTuple(site.hafs));
   for (const site of REVIEWED_WEAK_ALIGNMENTS) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
+  for (const site of EXPLAINED_HAFS_ONLY) {
+    const ref = fromTuple(site.hafs), hk = key(ref);
+    if (!raw.unresolved.duriHafs.hafsOnly.some(candidate => key(candidate) === hk) || h.has(hk))
+      throw new Error("explained Hafs-only word is absent or already accounted for");
+    h.add(hk);
+  }
   for (const site of REPEATED_INTERROGATION_PASSAGES) for (const i of [0, 1] as const) {
     if (site.surah === 17 || (site.surah === 29 && i === 0)) continue;
     const dr = { surah: site.surah, ayah: site.reference.duri[i][0], index: site.reference.duri[i][1] };
@@ -51,8 +57,12 @@ export function remainingResiduals(raw: RawResiduals) {
     counts: { duriSusiDuriOnly: raw.unresolved.duriSusi.duriOnly.length, susiOnly: raw.unresolved.duriSusi.susiOnly.length,
       duriSusiWeak: raw.unresolved.duriSusi.weak.length, duriHafsDuriOnly: duriHafs.duriOnly.length,
       hafsOnly: duriHafs.hafsOnly.length, duriHafsWeak: duriHafs.weak.length },
-    examplesOfExactSoundDifferences: [{ duri: { surah: 29, ayah: 27, index: 4 }, hafs: { surah: 29, ayah: 28, index: 4 },
-      source: "al-Shatibiyyah 789–793 with al-Wafi", difference: "Abu Amr interrogative; Hafs statement" }],
+    examplesOfExactSoundDifferences: [
+      { duri: { surah: 1, ayah: 3, index: 0 }, hafs: { surah: 1, ayah: 4, index: 0 },
+        source: "al-Shatibiyyah 108–109 with al-Wafi", difference: "Abu Amr maliki without a long alif; Hafs maliki with a long alif" },
+      { duri: { surah: 29, ayah: 27, index: 4 }, hafs: { surah: 29, ayah: 28, index: 4 },
+        source: "al-Shatibiyyah 789–793 with al-Wafi", difference: "Abu Amr interrogative; Hafs statement" },
+    ],
     unresolved: { duriSusi: raw.unresolved.duriSusi, duriHafs },
   };
 }

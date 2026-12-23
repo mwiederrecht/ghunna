@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "../src/riwayat/abu-amr/reviewed-alignments.js";
 import { SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
 import { interrogativeBeforeArticleWasl, twoHamzasBetweenWords, twoHamzasInWord } from "../src/riwayat/abu-amr/two-hamzas.js";
+import { sakinHamza } from "../src/riwayat/abu-amr/sakin-hamza.js";
 
 const paths = ["vendor/riwayat/kfgqpc/doori/DooriData_v09.json", "vendor/riwayat/kfgqpc/soosi/SoosiData09.json", "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json"];
 type Row = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
@@ -17,7 +18,7 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(row).toBeDefined();
       return row!.aya_text.trim().split(/\s+/u).filter(w => /[\u0621-\u064a]/u.test(w)).map(key);
     };
-    expect(REVIEWED_ALIGNMENTS).toHaveLength(36);
+    expect(REVIEWED_ALIGNMENTS).toHaveLength(47);
     for (const site of REVIEWED_ALIGNMENTS) {
       expect(SELECTED_FARSH.find(entry => entry.id === site.farshId)?.lines).toContain(site.lines[0]);
       const d = words(0, site.duri), s = words(1, site.susi), h = words(2, site.hafs);
@@ -39,14 +40,19 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       } else if (site.analysis === "anjaytana-vs-anjana") {
         expect(d[di]).toBe("انجيتنا");
         expect(h[hi]).toBe("انجينا");
+      } else if (site.analysis === "nun-vs-ba") {
+        expect([d[di], h[hi]]).toEqual(["نشرا", "بشرا"]);
+      } else if (site.analysis === "khataya-vs-khatiatikum") {
+        expect(d[di]).toBe("خطييكم");
+        expect(h[hi]).toContain("تكم");
       } else if (site.analysis === "feminine-vs-pronoun") {
         expect(d[di]!.slice(0, -1)).toBe(h[hi]!.slice(0, -1));
         expect(d[di]!.endsWith("ة")).toBe(true);
         expect(h[hi]!.endsWith("ه")).toBe(true);
       } else {
         const prefix = /^[فول]/u.test(d[di]!) ? 1 : 0;
-        expect(d[di]![prefix]).toBe(site.analysis === "nun-vs-ya" ? "ن" : site.analysis === "ya-vs-ta" ? "ي" : "ت");
-        expect(h[hi]![prefix]).toBe(site.analysis === "ya-vs-ta" ? "ت" : "ي");
+        expect(d[di]![prefix]).toBe(site.analysis === "nun-vs-ya" ? "ن" : site.analysis === "ya-vs-ta" || site.analysis === "ya-vs-nun" ? "ي" : "ت");
+        expect(h[hi]![prefix]).toBe(site.analysis === "ya-vs-ta" ? "ت" : site.analysis === "ya-vs-nun" ? "ن" : "ي");
         expect(d[di]!.slice(0, prefix)).toBe(h[hi]!.slice(0, prefix));
         expect(d[di]!.slice(prefix + 1)).toBe(h[hi]!.slice(prefix + 1));
       }
@@ -59,10 +65,14 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
         expect(d[di]).toBe(qaratis[site.farshId]![0]);
         expect(h[hi]).toBe(qaratis[site.farshId]![1]);
       }
+      if (site.farshId === "fasawfa-yutihi" || site.farshId === "sawfa-nutihim") {
+        expect(sakinHamza({ transmitter: "susi", hamzaIsSakin: true, precedingVowel: "u", classification: "ordinary", secondOfTwoHamzasInOneWord: false })).toMatchObject({ treatment: "replace", replacement: "waw" });
+        expect(sakinHamza({ transmitter: "duri", hamzaIsSakin: true, precedingVowel: "u", classification: "ordinary", secondOfTwoHamzasInOneWord: false })).toMatchObject({ treatment: "not-applicable" });
+      }
     }
   });
 
-  it("accounts for thirty-six pairs in the provisional unmatched ledger", () => {
+  it("accounts for source-reviewed pairs in the provisional unmatched ledger", () => {
     const ledger = JSON.parse(readFileSync("src/riwayat/abu-amr/alignment-residuals.json", "utf8")) as {
       unresolved: { duriHafs: { duriOnly: Ref[]; hafsOnly: Ref[]; weak: unknown[] } };
     };
@@ -72,15 +82,15 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(contains(duriOnly, site.duri)).toBe(true);
       expect(contains(hafsOnly, site.hafs)).toBe(true);
     }
-    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(147);
-    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(151);
-    for (const surah of [2, 3, 6, 17]) {
+    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(136);
+    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(140);
+    for (const surah of [2, 3, 4, 5, 6, 7, 17]) {
       expect(duriOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toBe(true);
       expect(hafsOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toBe(true);
     }
     expect(weak).toHaveLength(118);
   });
-  it("checks six weak pairs against the source readings and corpus anchors", () => {
+  it("checks weak pairs against the source readings and corpus anchors", () => {
     const editions = paths.map(path => JSON.parse(readFileSync(path, "utf8")) as Row[]);
     const words = (edition: number, [surah, ayah]: readonly [number, number, number]) => {
       const row = editions[edition]!.find(r => (r.sura_no ?? r.sora) === surah && r.aya_no === ayah);
@@ -91,18 +101,26 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       unresolved: { duriHafs: { weak: { duri: Ref; hafs: Ref }[] } };
     };
     const matches = (ref: Ref, [surah, ayah, index]: readonly [number, number, number]) => ref.surah === surah && ref.ayah === ayah && ref.index === index;
-    expect(REVIEWED_WEAK_ALIGNMENTS).toHaveLength(21);
+    expect(REVIEWED_WEAK_ALIGNMENTS).toHaveLength(31);
     for (const site of REVIEWED_WEAK_ALIGNMENTS) {
       expect(SELECTED_FARSH.find(entry => entry.id === site.farshId)?.lines).toContain(site.lines[0]);
       expect(ledger.unresolved.duriHafs.weak.some(row => matches(row.duri, site.duri) && matches(row.hafs, site.hafs))).toBe(true);
       const d = words(0, site.duri), s = words(1, site.susi), h = words(2, site.hafs);
       const di = site.duri[2], si = site.susi[2], hi = site.hafs[2];
-      expect(d[di]).toBe(s[si]);
+      if (site.analysis !== "sakin-hamza-ibdal") expect(d[di]).toBe(s[si]);
       if (di > 0 && hi > 0) expect(d[di - 1]).toBe(h[hi - 1]);
       expect(d[di + 1]).toBe(h[hi + 1]);
       switch (site.analysis) {
         case "wasl-encoding": expect(d[di]).toBe(h[hi]); break;
-        case "moving-hamza-retained": case "huzuwan-hamza": case "final-alif-wasl": expect(d[di]).toBe(h[hi]); break;
+        case "moving-hamza-retained": case "huzuwan-hamza": expect(d[di]).toBe(h[hi]); break;
+        case "tayf-vs-taif": expect(d[di]).toBe(h[hi]); break;
+        case "final-alif-wasl": expect(d[di]!.replace(/ا/gu, "")).toBe(h[hi]!.replace(/ا/gu, "")); break;
+        case "sakin-hamza-ibdal":
+          expect(d[di]).toBe("فادرتم");
+          expect(h[hi]).toBe("فادرءتم");
+          expect(s[si]!.startsWith("فادر") && s[si]!.endsWith("تم")).toBe(true);
+          expect(sakinHamza({ transmitter: "susi", hamzaIsSakin: true, precedingVowel: "a", classification: "ordinary", secondOfTwoHamzasInOneWord: false })).toMatchObject({ treatment: "replace", replacement: "alif" });
+          break;
         case "rauf-short": expect(d[di]!.replace(/ء/gu, "")).toBe(h[hi]!.replace(/ء/gu, "")); break;
         case "interrogative-damma":
           expect(d[di]).toBe(h[hi]);
@@ -124,12 +142,13 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
           break;
         case "two-hamzas-omission":
           expect(h[hi]).toBe(d[di]! + "ء");
-          expect(twoHamzasBetweenWords({ transmitter: "susi", connected: true, firstVowel: "i", secondVowel: "i", firstHasPrecedingMadd: true, otherMunfasil: 2 })).toMatchObject({ kind: "same-vowel", first: "dropped" });
+          { const vowel = ["sufahaa-amwalakum", "tilqaa-ashab"].includes(site.farshId) ? "a" : "i";
+            expect(twoHamzasBetweenWords({ transmitter: "susi", connected: true, firstVowel: vowel, secondVowel: vowel, firstHasPrecedingMadd: true, otherMunfasil: 2 })).toMatchObject({ kind: "same-vowel", first: "dropped" }); }
           break;
       }
     }
     const remaining = ledger.unresolved.duriHafs.weak.filter(row => !REVIEWED_WEAK_ALIGNMENTS.some(site => matches(row.duri, site.duri) && matches(row.hafs, site.hafs)));
-    expect(remaining).toHaveLength(97);
-    expect(remaining.filter(row => row.duri.surah === 6 || row.duri.surah === 17)).toHaveLength(0);
+    expect(remaining).toHaveLength(87);
+    expect(remaining.filter(row => [2, 3, 4, 5, 6, 7, 17].includes(row.duri.surah))).toHaveLength(0);
   });
 });

@@ -11,6 +11,10 @@ Part 2 will need the shared reading stream and cross-verse handling from
 marks cross-verse sounds and some original waṣl vowels unresolved. Those
 dependencies do not account for the still-untranscribed Abū ʿAmr source
 tables or the unfinished lexical and corpus reviews in this package.
+The eventual reading layer must preserve a sounded hamza when identifying
+silent carrier letters, and recover underlying fatḥ tanwīn at a stop even
+when the edition prints a small mīm for the connected reading; the latter
+requires madd-iwaḍ rather than treating that print sign as the source sound.
 
 `FARSH_SOURCE_NOTES` preserves a transcription inconsistency in al-Wāfī on
 line 825: it assigns nūn to Abū ʿAmr and Ibn Kathīr, then also says nūn for
@@ -77,16 +81,21 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records thirty-six source-explained Dūrī–Ḥafṣ pairs,
+`reviewed-alignments.ts` records forty-seven source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
 unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
 ledgers. The eleven repeated-interrogation passages account for sixteen more
 unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
-thirty-six. With the reviewed al-Siḥr weak pair, 131 Dūrī-only, 135 Ḥafṣ-only,
-and 110 weak pairs remain for review. The first
+forty-seven. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
+verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
+recite it at the start. After these explanations, 120 Dūrī-only, 120 Ḥafṣ-only,
+and 86 weak pairs remain for review. The raw unmatched and weak pairs in
+al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
+that does not review their exact skeletal matches. The first
 al-ʿAnkabūt passage is a verified exact skeletal match despite being a
-question for Abū ʿAmr and a statement for Ḥafṣ. Other exact skeletal matches
-can likewise hide differences and are not covered by these residual counts.
+question for Abū ʿAmr and a statement for Ḥafṣ; *maliki* in al-Fātiḥa is
+another exact match despite the different alif length. Other exact skeletal
+matches can likewise hide differences and are not covered by these residual counts.
 `remainingResiduals` checks that each reviewed pair exists in the raw ledger
 before removing it; it preserves the entire Dūrī–Sūsī residual and explicitly
 records the known exact-match sound difference. `reviewed-residuals.json`
@@ -107,7 +116,8 @@ al-Wāfī's route-specific rejection of the poem's al-Sūsī alternatives in
 For *kiltā* at a stop, the inclination function records al-Nashr's fath and
 taqlīl options with fath first, alongside al-Wāfī's report that the majority
 of performers use fath. It also distinguishes an attached pronoun after a
-feminine-pattern alif from a following word that begins with a sākin.
+feminine-pattern alif from a following word that begins with a sākin, and an
+original alif followed by tanwīn from an alif added only at a stop.
 The count-sensitive verse-head phrases in al-Nashr vol. 2 pp. 79–80 are
 listed by counting tradition; a qualifying ending and an actual verse head
 are still required. For *tatrā* the differing stop analyses are retained,
@@ -164,3 +174,13 @@ edition anchors were checked; the Sūsī printing shows iẓhār in *yaḥzunka*
 and merger in the other twelve. Printing one of the three optional mergers
 does not remove its separately transmitted iẓhār. Moving-hāʾ *huwa* and the
 other unrestricted identical-letter families remain to be enumerated.
+
+`yuadhdhib-print-audit.json` lists the five moving-bāʾ *yuʿadhdhibu man
+yashāʾ* sites counted by al-Wāfī on 153, with each edition's verse and word
+indices. All five show the expected Sūsī merger in the printed text; the
+al-Baqarah case is small idghām and is outside that five-site count.
+
+`tanzilReading` captures the source pattern for the damma-initial imperfects
+of n-z-l, their al-Ḥijr and al-Anʿām exceptions, and the three separately
+named forms on 468–470. Its caller must supply the morphological and lexical
+classification; the occurrence-level census remains to be made.

@@ -107,3 +107,33 @@ export const ISOLATED_NEAR_SITES: readonly IsolatedNearSite[] = [
   near("ittakhadha-sabilahu-second", 149, "ittakhadha-sabilahu", "ذ", "س", "a", "a", "moving", [[18,62,15],[18,62,16]], [[18,63,15],[18,63,16]]),
   near("ittakhadha-sahibatan", 149, "ittakhadha-sahibatan", "ذ", "ص", "a", "a", "moving", [[72,3,5],[72,3,6]], [[72,3,5],[72,3,6]]),
 ];
+
+/** Al-Wāfī on 153 states exactly five moving-bāʾ cases: one in Āl
+ * ʿImrān, two in al-Māʾidah, one each in al-ʿAnkabūt and al-Fatḥ.
+ * Al-Baqara is a separate small-idghām case for Abū ʿAmr. The actual
+ * edition-specific word references are established by the independent
+ * corpus audit, rather than inferred from the printed merger. */
+export const YUADHDHIBU_MAN_YASHA_SCOPES = [
+  { surah: 3, count: 1 }, { surah: 5, count: 2 },
+  { surah: 29, count: 1 }, { surah: 48, count: 1 },
+] as const;
+/** Edition-specific first-word references, in the source's surah order.
+ * The following word is the next zero-based index in the same verse. */
+export const YUADHDHIBU_MAN_YASHA_SITES = [
+  { duri: [3,129,10], susi: [3,129,10], hafs: [3,129,10] },
+  { duri: [5,20,19], susi: [5,20,19], hafs: [5,18,19] },
+  { duri: [5,42,8], susi: [5,42,8], hafs: [5,40,8] },
+  { duri: [29,20,0], susi: [29,20,0], hafs: [29,21,0] },
+  { duri: [48,14,7], susi: [48,14,7], hafs: [48,14,7] },
+] as const;
+
+/** The six source-named two-way tāʾ–near-letter occurrences on 146–148.
+ * These surah scopes and counts do not yet give edition-specific positions. */
+export const OPTIONAL_TA_NEAR_SCOPES = [
+  { lexicalCase: "after-tawrat-thumma", surah: 62, count: 1, first: "ت", second: "ث", vowel: "a" },
+  { lexicalCase: "zakat-thumma", surah: 2, count: 1, first: "ت", second: "ث", vowel: "a" },
+  { lexicalCase: "ati-dha", surah: 17, count: 1, first: "ت", second: "ذ", vowel: "i" },
+  { lexicalCase: "ati-dha", surah: 30, count: 1, first: "ت", second: "ذ", vowel: "i" },
+  { lexicalCase: "tati-taifatun", surah: 4, count: 1, first: "ت", second: "ط", vowel: "i" },
+  { lexicalCase: "jiti-shayan", surah: 19, count: 1, first: "ت", second: "ش", vowel: "i" },
+] as const;
