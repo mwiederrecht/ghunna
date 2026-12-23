@@ -19,6 +19,7 @@ export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
   if (word.length !== source.letters.length) return undefined;
   let offset = word[0] && [WAW, FEH].includes(word[0]!.base) ? 1 : 0;
   if (word[offset]?.base === ALEF_HAMZA_ABOVE) offset++;
+  if (word[offset]?.base === LAM && word[offset]?.vowel === "kasra" && [YEH, TEH].includes(word[offset + 1]?.base ?? -1)) offset++;
   const present = [YEH, TEH].includes(word[offset]?.base ?? -1) && word[offset + 1]?.base === HAH &&
     word[offset + 2]?.base === SEEN && word[offset + 3]?.base === BEH;
   const root = offset + 2;

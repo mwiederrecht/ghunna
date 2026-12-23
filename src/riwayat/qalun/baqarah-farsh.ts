@@ -5,12 +5,15 @@ import type { ReadingItem } from "../common/phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
 import { resolveReading } from "../common/resolve-reading.js";
 import { qalunSeparators } from "./separators.js";
+import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
 
 type Site = Extract<FarshEntry<"fixed">, { readonly surah: number }> & {
   readonly bases: readonly number[];
   readonly vowels: readonly (Vowel | null)[];
   readonly tanwins?: readonly (Tanwin | null)[];
   readonly doubled: readonly number[];
+  /** A lexical letter may use a special edition-specific written form. */
+  readonly soundBases?: readonly number[];
   readonly wasl?: readonly number[];
   readonly linkingFinal?: boolean;
 };
@@ -70,11 +73,11 @@ export const QALUN_BAQARAH_FARSH: readonly Site[] = [
 
 export function qalunBaqarahFarsh(site: Site, positions: readonly ReadingPosition[], start: boolean, stop: boolean): ReadingItem[] | undefined {
   if (positions.length !== site.bases.length || positions.some((p, i) => p.base !== site.bases[i])) return undefined;
-  const normalized = positions.map((p, i) => ({ ...p, base: site.wasl?.includes(i) ? HAMZAT_WASL : p.base,
+  const normalized = positions.map((p, i) => ({ ...p, base: site.wasl?.includes(i) ? HAMZAT_WASL : site.soundBases?.[i] ?? p.base,
     vowel: site.linkingFinal && stop && i === positions.length - 1 ? null : site.vowels[i]!, tanwin: site.tanwins?.[i] ?? null,
     shadda: site.doubled.includes(i), sukun: false, silent: null }));
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
     ...qalunSeparators(normalized).map((position): ReadingInputItem => ({ kind: "position", position })),
     { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
-  return resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  return resolveReading("", input, QALUN_READING_EXCEPTIONS).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
 }

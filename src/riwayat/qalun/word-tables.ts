@@ -11,11 +11,58 @@ import { QALUN_DIFAA } from "./difaa.js";
 import { QALUN_CITED_FARSH } from "./cited-farsh.js";
 import { QALUN_TAIR } from "./tair.js";
 import { QALUN_VERB_FARSH } from "./verb-farsh.js";
+import { QALUN_COVENANT_FARSH } from "./covenant-farsh.js";
+import { QALUN_NISA_FARSH } from "./nisa-farsh.js";
+import { QALUN_NISA_MAIDA_FARSH } from "./nisa-maida-farsh.js";
+import { QALUN_MAIDA_ANAM_FARSH } from "./maida-anam-farsh.js";
+import { QALUN_ANAM_FARSH } from "./anam-farsh.js";
+import { QALUN_ARAF_FARSH } from "./araf-farsh.js";
+import { QALUN_ANFAL_FARSH } from "./anfal-farsh.js";
+import { QALUN_TAWBA_FARSH } from "./tawba-farsh.js";
+import { QALUN_BUNAYYA_FARSH } from "./bunayya-farsh.js";
+import { QALUN_THAMUD_FARSH } from "./thamud-farsh.js";
+import { QALUN_YUSUF_FARSH } from "./yusuf-farsh.js";
+import { QALUN_RAD_FARSH } from "./rad-farsh.js";
+import { QALUN_IBRAHIM_FARSH } from "./ibrahim-farsh.js";
+import { QALUN_IMRAN_FARSH } from "./imran-farsh.js";
+import { QALUN_NAHL_FARSH } from "./nahl-farsh.js";
+import { QALUN_ISRA_FARSH } from "./isra-farsh.js";
+import { QALUN_SPECIAL_HA_FARSH } from "./special-ha-farsh.js";
+import { WordTableIndex } from "./word-index.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }> & {
   readonly yaIdafah?: { readonly letter: number; readonly nextBases: readonly number[]; readonly lines: readonly number[] };
 };
 export interface ResolvedFarshWord { readonly site: Site; readonly items: readonly ReadingItem[] }
+
+const tables = new WordTableIndex<Site, ReadingPosition, ReadingItem[]>();
+tables.add(QALUN_BAQARAH_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_TAZAHARA, qalunTazahara);
+tables.add(QALUN_GHUFR, qalunGhufr);
+tables.add(QALUN_SABIIN, qalunSabiin);
+tables.add(QALUN_TRIPLE_HAMZA, qalunTripleHamza);
+tables.add(QALUN_SALASIL, qalunSalasil);
+tables.add(QALUN_DIFAA, qalunBaqarahFarsh);
+tables.add(QALUN_CITED_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_TAIR, qalunBaqarahFarsh);
+tables.add(QALUN_VERB_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_COVENANT_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NISA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NISA_MAIDA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_MAIDA_ANAM_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_ANAM_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_ARAF_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_ANFAL_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_TAWBA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_BUNAYYA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_THAMUD_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_YUSUF_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_RAD_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_IBRAHIM_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_IMRAN_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NAHL_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_ISRA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_SPECIAL_HA_FARSH, qalunBaqarahFarsh);
 
 /** Resolve every table entry for a verse, including multiple entries in the
  * same verse, using this recitation's own word indices. */
@@ -23,24 +70,11 @@ export function qalunFarshWords(ref: { readonly surah: number; readonly ayah: nu
   words: ReadonlyMap<number, readonly ReadingPosition[]>, starts: ReadonlySet<number>, stops: ReadonlySet<number>): Map<number, ResolvedFarshWord> {
   const result = new Map<number, ResolvedFarshWord>();
   if (!ref) return result;
-  function add<S extends Site>(sites: readonly S[], resolve: (site: S, positions: readonly ReadingPosition[], start: boolean, stop: boolean) => ReadingItem[] | undefined): void {
-    for (const site of sites) {
-      if (site.surah !== ref!.surah || site.ayah !== ref!.ayah) continue;
-      const sounds = resolve(site, words.get(site.word) ?? [], starts.has(site.word), stops.has(site.word));
-      if (!sounds) continue;
-      if (result.has(site.word)) throw new RangeError("Overlapping Qālūn farsh entries for one word");
-      result.set(site.word, { site, items: sounds });
-    }
+  for (const { site, resolve } of tables.get(ref.surah, ref.ayah)) {
+    const sounds = resolve(words.get(site.word) ?? [], starts.has(site.word), stops.has(site.word));
+    if (!sounds) continue;
+    if (result.has(site.word)) throw new RangeError("Overlapping Qālūn farsh entries for one word");
+    result.set(site.word, { site, items: sounds });
   }
-  add(QALUN_BAQARAH_FARSH, qalunBaqarahFarsh);
-  add(QALUN_TAZAHARA, qalunTazahara);
-  add(QALUN_GHUFR, qalunGhufr);
-  add(QALUN_SABIIN, qalunSabiin);
-  add(QALUN_TRIPLE_HAMZA, qalunTripleHamza);
-  add(QALUN_SALASIL, qalunSalasil);
-  add(QALUN_DIFAA, qalunBaqarahFarsh);
-  add(QALUN_CITED_FARSH, qalunBaqarahFarsh);
-  add(QALUN_TAIR, qalunBaqarahFarsh);
-  add(QALUN_VERB_FARSH, qalunBaqarahFarsh);
   return result;
 }

@@ -1,5 +1,7 @@
 import { AIN, BEH, DAD, DAL, FEH, HAH, HAMZA_FAMILY, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, TAH, TEH, THEH, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 import type { Reading, Sound, SoundOrigin } from "./phonology.js";
+import { MORE_POSSESSIVE_HA_STEMS } from "./possessive-ha-stems.js";
+import { POSSESSIVE_HA_FAMILIES } from "./possessive-ha-families.js";
 
 interface Stem { readonly bases: readonly number[]; readonly doubled?: readonly number[] }
 /** Unambiguous common possessed nouns. Lexical identity comes from the
@@ -25,6 +27,8 @@ const STEMS: readonly Stem[] = [
   { bases: [NOON, ZAIN, LAM], doubled: [1] }, // nazzala
   { bases: [NOON, BEH, THAL] }, // nabadha
   { bases: [YEH, HAH, REH, FEH, NOON], doubled: [2] }, // yuḥarrifūna
+  ...MORE_POSSESSIVE_HA_STEMS,
+  ...POSSESSIVE_HA_FAMILIES,
 ];
 
 export function isPossessiveHa(origin: SoundOrigin, reading: Reading): boolean {

@@ -4,7 +4,7 @@ import { annotateVerse } from "../../src/verse.js";
 import { isMaddLetter, tokenize, type TokenizedVerse } from "../../src/tokenizer.js";
 import { annotateShared } from "../../src/riwayat/common/core.js";
 import type { Annotation } from "../../src/annotation.js";
-import { ALEF, ALEF_MAKSURA, AIN, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, REH, SAD, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../src/chars.js";
+import { ALEF, ALEF_MAKSURA, AIN, DAD, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, REH, SAD, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../src/chars.js";
 import { HAFS_SAKT_SITES } from "../../src/riwayah.js";
 import { isLinkingSakinParticle } from "../../src/riwayat/common/linking-sakin.js";
 import { boundariesFor } from "../../src/riwayat/common/boundaries.js";
@@ -53,7 +53,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       const where = `${surah}:${ayah}:${mode}${stopAt !== undefined ? `:stopAt=${stopAt}` : ""}:${side}:${spanKey(a)}`;
       if (unknown.length < 40) unknown.push(where);
       const examples = unknownExamplesByRule.get(family) ?? [];
-      if (examples.length < 8) examples.push(where);
+      if (examples.length < 80 && !examples.some((example) => example.split(":").slice(0, 2).join(":") === `${surah}:${ayah}`)) examples.push(where);
       unknownExamplesByRule.set(family, examples);
     }
   };
@@ -130,6 +130,10 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       (stopAt !== undefined && source.word.index === stopAt + 1 || startFresh && source.word.index === 0)) why = "initial-ra-doubling-ends-at-fresh-start";
     else if (a.rule === "waqf-ta-maftuha" && falseNimatVerb(a)) why = "engine-mislabels-verb-as-feminine-ta";
     else if (a.rule === "waqf-ta-maftuha" && falseOpenTaVerb(a)) why = "engine-mislabels-verb-as-feminine-ta";
+    else if (a.rule === "lam-qamariyyah" && source?.index === 3 &&
+      [YEH, DAD, LAM, LAM, HEH].every((base, index) => source.word.letters[index]?.base === base) &&
+      source.word.letters.length === 5 && source.word.letters[2]?.vowel === "kasra")
+      why = "engine-mislabels-root-lam-as-article";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && particleWithTemporaryVowel(a)) why = "engine-stops-on-junction-vowel";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && pluralMimStop(a)) why = "engine-offers-stop-vowels-on-plural-mim";
     else if ((a.rule === "ikhfa-haqiqi" || a.rule === "izhar-mutlaq") && source && stopAt === source.word.index &&

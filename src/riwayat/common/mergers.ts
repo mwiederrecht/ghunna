@@ -40,12 +40,16 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
       return;
     }
     const annotation = emitRule(reading, rule, item.origin, localEnd(item.origin, next), base);
+    // Ghayth al-Nafʿ, at basaṭta and aḥaṭtu: ṭāʾ retains iṭbāq
+    // when merging into tāʾ; this is an incomplete merger for all readers.
+    const retainedQuality = item.base === TAH && base === TEH ? "itbaq" as const : undefined;
+    if (retainedQuality) annotation.derivation += "; the ṭāʾ retains its iṭbāq in the merger";
     if (pair?.poemLines?.length) annotation.citation = { text: "shatibiyyah", lines: [...pair.poemLines] };
     if (choice) { annotation.citation = { text: "shatibiyyah", lines: [...choice.poemLines] }; annotation.wajh = { selected: choice.selected, options: [...choice.options] }; }
     annotations.push(annotation);
     consumed.add(`${item.origin.word}:${item.origin.letter}`);
     if (rule === "idgham-mithlayn" || rule === "idgham-mutajanisayn" || rule === "idgham-mutaqaribayn")
-      mergers.push({ first: item.origin, second: next.sound.origin, rule });
+      mergers.push({ first: item.origin, second: next.sound.origin, rule, ...(retainedQuality ? { retainedQuality } : {}) });
   });
   return { annotations, consumed, mergers };
 }

@@ -27,7 +27,11 @@ core is not established as independent of every printed recitation sign.
 origin tagged `following` uses offsets in the following text, never offsets
 in the current verse. Long vowels identify their carrier where it is known;
 an omitted waṣl records its possible fresh-start vowel so a junction can
-select the recitation's helping vowel.
+select the recitation's helping vowel. In an incomplete ṭāʾ–tāʾ merger,
+`Merger.retainedQuality` and the following consonant's `retainedQualities`
+record the retained iṭbāq (Ghayth al-Nafʿ, at *basaṭta* and *aḥaṭtu*).
+Article classification is lexical and does not require the printed sukūn or
+assimilation shaddah; it excludes the root lām of identified Form VIII verbs.
 
 `runModes` constructs concrete continuation and stop readings. For `both`, it
 merges those results and preserves different details as mode-specific contexts.
@@ -42,10 +46,12 @@ The current Tanzil audit covers 6,236 verses and a stop after every word, with
 no explicitly unresolved positions and no change after ordinary outcome hints
 or printed zero signs are removed. The external zero-evidence audit classifies
 all 4,054 printed silence marks independently, and records seven additional
-unmarked *anā* alifs before waṣl. The continue/stop comparison classifies observed span differences;
+unmarked *anā* alifs before waṣl. The continue/stop comparison checks 90,353
+readings including a stop after every word and classifies observed span differences;
 its source-backed categories include dropped hāʾ ṣilah at a stop, two ṣād/sīn
 sites, divine-name lām after a linking kasrah, and alternative hāʾ stop
-approaches. These checks do not establish complete phonetic accuracy or prove
+approaches. The legacy engine also labels the root lām of *yuḍlilhu* as an
+article; this is recorded separately. These checks do not establish complete phonetic accuracy or prove
 that the unimplemented recitation-specific passes are present.
 
 `withFeminineOpenTaStop` applies the recitation's `feminineOpenTaStop` choice
@@ -109,7 +115,11 @@ poem lines, named readings and a parameter choice; the first reading is the
 default. A resolver can retain selected and available named lexical readings
 in `Reading.farshReadings`, including a source range and poem lines, without
 inventing a tajwīd rule id for an ordinary word change. Recitation-specific
-orthographic variants require separate keys.
+orthographic variants require separate keys. Qālūn's positional tables are
+pre-indexed by its own `(surah, ayah)` in `qalun/word-index.ts`, including
+multiple entries for one verse. Its cited-word reader explicitly uses
+`QALUN_READING_EXCEPTIONS`, so it cannot inherit Ḥafṣ-only lexical imālah,
+hamzah or consonant substitutions from the default reader.
 `withYaat` changes the resolved sound from a cited policy, and
 `lexicalRules` renders its named choices; reduced-vowel choices remain in the
 reading where the public annotation catalog lacks a dedicated rule id.

@@ -22,11 +22,22 @@ describe("article sounds without printed outcome marks", () => {
         expect(annotateShared(verse, boundary).some((item) => item.rule === "lam-shamsiyyah")).toBe(true);
       }
     }
+    for (const text of ["وَٱلنَاسُ", "بِٱلشَمْسِ", "فَٱلرَحِيمُ", "وَبِٱلنَاسِ"])
+      expect(annotateShared(tokenize(text)).some((item) => item.rule === "lam-shamsiyyah")).toBe(true);
     expect(annotateShared(tokenize("شَمْسٌ")).some((item) => item.rule === "lam-shamsiyyah")).toBe(false);
+    expect(annotateShared(tokenize("وَظَلَّلْنَا")).some((item) => item.rule === "lam-shamsiyyah")).toBe(false);
+    for (const text of ["ٱلْتَقَى", "فَٱلْتَمِسُوا", "وَٱلْتَفَّتِ"])
+      expect(annotateShared(tokenize(text)).some((item) => item.rule === "lam-shamsiyyah")).toBe(false);
   });
   it("derives the lunar lām without the printed sukūn", () => {
     for (const text of ["ٱلقَمَرُ", "ٱلكِتَابُ", "ٱلفَجْرُ"])
       expect(annotateShared(tokenize(text), { startFresh: true }).some((item) => item.rule === "lam-qamariyyah")).toBe(true);
+    for (const text of ["أَفَبِٱلْبَاطِلِ", "لَبِٱلْمِرْصَادِ"])
+      expect(annotateShared(tokenize(text)).some((item) => item.rule === "lam-qamariyyah")).toBe(true);
     expect(annotateShared(tokenize("قَمَرٌ")).some((item) => item.rule === "lam-qamariyyah")).toBe(false);
+  });
+  it("treats the lām in the oath bi-llāh and ta-llāh as part of the divine name", () => {
+    for (const text of ["تَٱللَّهِ", "وَتَٱللَّهِ", "أَبِٱللَّهِ"])
+      expect(annotateShared(tokenize(text)).some((item) => item.rule === "idgham-mithlayn")).toBe(false);
   });
 });

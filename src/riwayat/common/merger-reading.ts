@@ -45,7 +45,8 @@ export function withMergerPartners(reading: Reading, pairs: readonly MergerPair[
     const targetIndex = items.findIndex((item) => (item.kind === "consonant" || item.kind === "hamzah") && same(item.origin, merger.second));
     const target = items[targetIndex];
     if (target?.kind === "consonant") items[targetIndex] = { ...target, geminated: true,
-      mergedFrom: target.mergedFrom?.some((origin) => same(origin, merger.first)) ? target.mergedFrom : [...(target.mergedFrom ?? []), merger.first] };
+      mergedFrom: target.mergedFrom?.some((origin) => same(origin, merger.first)) ? target.mergedFrom : [...(target.mergedFrom ?? []), merger.first],
+      ...(merger.retainedQuality ? { retainedQualities: [...new Set([...(target.retainedQualities ?? []), merger.retainedQuality])] } : {}) };
     else if (target?.kind === "hamzah") items[targetIndex] = { ...target,
       mergedFrom: target.mergedFrom?.some((origin) => same(origin, merger.first)) ? target.mergedFrom : [...(target.mergedFrom ?? []), merger.first] };
   }
