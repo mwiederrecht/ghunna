@@ -6,7 +6,7 @@ import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from 
 import type { AnnotateOptions } from "../../engine.js";
 import { ARTICLE_NAQL_EXCEPTIONS, NAQL_META } from "./naql.js";
 import { raAlifTaqlil } from "./ra-taqlil.js";
-import { LAM_TAGHLIZ_META } from "./lam.js";
+import { exceptionalArticleLam, LAM_TAGHLIZ_META } from "./lam.js";
 import { availableBadal, availableLin, TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
 import { fixedHamzaBadal } from "./badal.js";
 import { transmittedReadings } from "./transmitted-readings.js";
@@ -283,6 +283,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       citation: { text: "shatibiyyah", lines: [174, ...(extraWasl ?? []), ...(farshIttaba ? [849] : [])] }, otherCitations: [{ text: "jazariyyah", lines: [100, 101] }],
       waqfDependent: true, confidence: certainWasl ? "certain" : "flagged" });
   }
+  out.push(...exceptionalArticleLam(verse, out));
   out.push(...alignedPrefixedWasl(verse, opts, out));
   out.push(...alignedPluralRelativeMadd(verse, opts));
   // Naql makes the article lām moving in ʿādan al-ūlā, so the tanwīn of

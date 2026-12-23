@@ -53,6 +53,11 @@ describe("transmitted readings alongside choices valid under current settings", 
     expect(allReadings(a)?.map(x => x.reading)).toEqual(["qasr", "tawassut"]);
     expect(allReadings(a)?.[1]?.conditions).toContain("badal tawassuṭ");
   });
+  it("names the two al-lāʾī lengths on the madd annotation as well as the hamzah", () => {
+    const annotations = annotate("اُ۬ل۪ےْ", { riwayah: WARSH_AZRAQ });
+    const madd = annotations.find(x => x.rule === "madd-muttasil" && x.citation.lines.includes(965));
+    expect(allReadings(madd)?.map(x => x.reading)).toEqual(["tashil-6", "tashil-2"]);
+  });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("names the variable lām and tarāʾā inclinations without changing their current choices", () => {
     const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
     const lam = annotateVerse(17, 18, { riwayah: WARSH_AZRAQ, corpus }).annotations.find(x => x.rule === "lam-tarqiq" && x.citation.lines.includes(362))!;

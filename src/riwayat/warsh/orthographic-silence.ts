@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZA_FAMILY, KAF, LAM, MEEM, NOON, REH, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, WAW_HAMZA, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, DAGGER_ALIF, DAL, FEH, HAH, HEH, HAMZA_FAMILY, KAF, LAM, MEEM, NOON, REH, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, WAW_HAMZA, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";

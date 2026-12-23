@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, BEH, KAF, LAM, TEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, FEH, BEH, KAF, LAM, MEEM, TEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -10,6 +10,20 @@ import { tanwinSkeleton } from "../common/tanwin-key.js";
 export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[], externalWasl = false): Annotation[] {
   const out: Annotation[] = [], chars = [...verse.text];
   const nextText = opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }) : undefined;
+  // Allāhumma contains the same implicit long alif as Allāh, but its
+  // following hāʾ remains moving even when the final mīm is stopped on.
+  for (const word of verse.words) {
+    if (!/^(?:و|ف)?اللهم$/u.test(tanwinSkeleton(word))) continue;
+    const i = word.letters.findIndex((l, j) => l.base === LAM && l.shadda && word.letters[j + 1]?.base === HEH &&
+      word.letters[j + 2]?.base === MEEM && word.letters[j + 2]?.shadda);
+    const lam = word.letters[i];
+    if (!lam || existing.some(a => a.rule.startsWith("madd-") && a.range[0] <= lam.start && lam.start < a.range[1])) continue;
+    const meta = RULE_META["madd-tabii"];
+    out.push({ rule: "madd-tabii", name: meta.name, range: [lam.start, lam.end],
+      trigger: { letters: chars.slice(lam.start, lam.end).join(""), description: "unwritten alif of Allāhumma" },
+      derivation: "the divine name in Allāhumma contains a two-count alif after the doubled lām, followed by a moving hāʾ",
+      citation: { text: "shatibiyyah", lines: [168, 363, 364] }, waqfDependent: false, confidence: "certain", counts: 2 });
+  }
   for (const word of verse.words) for (let i = 0; i < word.letters.length; i++) {
     const madd = word.letters[i]!, previous = word.letters[i - 1], next = word.letters[i + 1];
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
