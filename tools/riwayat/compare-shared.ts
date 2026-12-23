@@ -7,6 +7,10 @@ import type { Annotation } from "../../src/annotation.js";
 import { ALEF, ALEF_MAKSURA, AIN, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, REH, SAD, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../src/chars.js";
 import { HAFS_SAKT_SITES } from "../../src/riwayah.js";
 import { isLinkingSakinParticle } from "../../src/riwayat/common/linking-sakin.js";
+import { boundariesFor } from "../../src/riwayat/common/boundaries.js";
+import { readingInput } from "../../src/riwayat/common/reading-input.js";
+import { resolveReading } from "../../src/riwayat/common/resolve-reading.js";
+import { PRONOMINAL_MIM } from "../../src/riwayat/common/plural-mim.js";
 
 type Totals = { same: number; onlyCore: number; onlyEngine: number; countDifference: number; coreSpanExamples: string[]; engineSpanExamples: string[] };
 const totals = new Map<string, Totals>();
@@ -109,6 +113,13 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       base: letter.base, vowel: letter.vowel, tanwin: letter.tanwin, shadda: letter.shadda, sukun: letter.sukun, silent: null }));
     return isLinkingSakinParticle(positions);
   };
+  const pluralMimStop = (a: Annotation) => {
+    const target = at(a.range[0]);
+    if (!target || target.letter.base !== MEEM || mode !== "stop") return false;
+    const options = stopAt === undefined ? {} : { stopAt };
+    const reading = resolveReading(verse.text, readingInput(verse, boundariesFor(verse, options, stopAt === undefined ? "stop" : "continue")));
+    return PRONOMINAL_MIM.isMimJam({ word: target.word.index, letter: target.index, range: [target.letter.start, target.letter.end] }, reading);
+  };
   for (const a of excess(engine, core)) {
     const source = at(a.range[0]);
     let why: string | undefined;
@@ -120,6 +131,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     else if (a.rule === "waqf-ta-maftuha" && falseNimatVerb(a)) why = "engine-mislabels-verb-as-feminine-ta";
     else if (a.rule === "waqf-ta-maftuha" && falseOpenTaVerb(a)) why = "engine-mislabels-verb-as-feminine-ta";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && particleWithTemporaryVowel(a)) why = "engine-stops-on-junction-vowel";
+    else if ((a.rule === "rawm" || a.rule === "ishmam") && pluralMimStop(a)) why = "engine-offers-stop-vowels-on-plural-mim";
     else if ((a.rule === "ikhfa-haqiqi" || a.rule === "izhar-mutlaq") && source && stopAt === source.word.index &&
       [SEEN, NOON].includes(source.letter.base) && source.word.letters.every((letter) => !letter.vowel && !letter.tanwin && !letter.shadda)) why = "opening-nun-junction-blocked-at-stop";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && source?.letter.base === TEH_MARBUTA) why = "stop-on-feminine-ta";

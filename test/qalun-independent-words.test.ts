@@ -24,7 +24,7 @@ describe("independently recognized ordinary Qālūn words", () => {
   it("also reads independent bi-hā and inna when an alignment is missing", () => {
     const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
     const corpus = loadRiwayahCorpus(rows);
-    for (const [ayah, word] of [[131, 1], [139, 2]] as const) {
+    for (const [ayah, word] of [[131, 1], [139, 2], [164, 17], [258, 51]] as const) {
       const text = corpus.get(2, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
         const read = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: 2, ayah } });

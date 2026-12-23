@@ -35,11 +35,14 @@ describe("Qālūn's ʿahdī before the article", () => {
       const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
     }));
     for (const [surah, ayah, word, lines] of [[3, 51, 7, [400]], [7, 150, 11, [390, 391]], [6, 164, 5, [413, 419]],
-      [7, 156, 12, [405, 406]], [11, 34, 2, [400]], [11, 51, 10, [393, 399]]] as const) {
+      [7, 156, 12, [405, 406]], [11, 34, 2, [400]], [11, 51, 10, [393, 399]],
+      [12, 59, 11, [405, 406]], [15, 49, 1, [390, 391]], [20, 13, 0, [390, 391]], [26, 52, 5, [400]], [71, 6, 2, [400]],
+      [20, 13, 10, [400]], [20, 39, 2, [400]], [20, 41, 1, [411, 412]], [20, 41, 9, [411, 412]],
+      [25, 30, 4, [411, 412]], [61, 6, 21, [411, 412]]] as const) {
       const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" }), aligned = alignedTanzilWords(corpus, source, surah, ayah)!;
-      for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
+      for (const boundary of [{}, { stopAt: word }, word ? { stopAt: word - 1 } : { startFresh: true }]) {
         const read = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { alignedSourceWords: aligned, verseRef: { surah, ayah } });
-        expect(read.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
+        expect(read.items.some((item) => item.kind === "unresolved" && item.origin.word === word), `${surah}:${ayah}:${word}`).toBe(false);
         if (boundary.stopAt === word) expect(read.items).toContainEqual(expect.objectContaining({ kind: "vowel", length: "long", vowel: "kasra", origin: expect.objectContaining({ word }) }));
         else expect(read.lexicalChoices).toContainEqual(expect.objectContaining({ rule: "ya-idafah", poemLines: [...lines], origin: expect.objectContaining({ word }) }));
       }

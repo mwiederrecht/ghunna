@@ -7,8 +7,10 @@ import type { ReadingPosition } from "../common/reading-input.js";
 export function qalunInniYah(word: readonly ReadingPosition[], source: Word, next: ReadingPosition | undefined, nextSource: Word | undefined): number | undefined {
   const offset = word[0] && [WAW, FEH].includes(word[0]!.base) ? 1 : 0;
   const stem = word.slice(offset, -1);
-  const inni = stem.length === 2 && stem[0]?.base === ALEF_HAMZA_BELOW &&
-    stem[1]?.base === NOON && stem[1]?.vowel === "kasra" && stem[1]?.shadda;
+  const inni = stem.length === 2 && [ALEF_HAMZA_BELOW, ALEF_HAMZA_ABOVE].includes(stem[0]?.base ?? -1) &&
+    stem[1]?.base === NOON && stem[1]?.vowel === "kasra" && stem[1]?.shadda ||
+    stem.length === 3 && stem[0]?.base === ALEF_HAMZA_BELOW && stem[1]?.base === NOON && stem[1]?.shadda &&
+      stem[2]?.base === NOON && stem[2]?.vowel === "kasra";
   // The commentary explicitly gives rabbī and nafsī before a kasra hamzah;
   // do not extend the productive rule to lookalike yāʾs that have exceptions.
   const nextVowel = next?.vowel ?? nextSource?.letters[0]?.vowel;
@@ -19,6 +21,7 @@ export function qalunInniYah(word: readonly ReadingPosition[], source: Word, nex
   const minni = stem.length === 2 && stem[0]?.base === MEEM && stem[0]?.vowel === "kasra" &&
     stem[1]?.base === NOON && stem[1]?.vowel === "kasra" && stem[1]?.shadda;
   const li = stem.length === 1 && stem[0]?.base === LAM && stem[0]?.vowel === "kasra";
+  const bi = stem.length === 1 && stem[0]?.base === BEH && stem[0]?.vowel === "kasra";
   const laalli = stem.length === 3 && stem[0]?.base === LAM && stem[0]?.vowel === "fatha" &&
     stem[1]?.base === AIN && stem[1]?.vowel === "fatha" && stem[2]?.base === LAM && stem[2]?.vowel === "kasra" && stem[2]?.shadda;
   const ansari = stem.length === 5 && [ALEF_HAMZA_ABOVE, NOON, SAD, ALEF, REH].every((base, i) => stem[i]?.base === base) && stem[4]?.vowel === "kasra";
@@ -26,7 +29,7 @@ export function qalunInniYah(word: readonly ReadingPosition[], source: Word, nex
     stem[0]?.vowel === "fatha" && !stem[1]?.vowel && stem[2]?.vowel === "kasra";
   const index = word.length - 1;
   if ((!inni && !(["fatha", "kasra"].includes(nextVowel ?? "") && (rabbi || nafsi || li)) &&
-      !(nextVowel === "kasra" && (minni || ansari)) && !(nextVowel === "fatha" && (laalli || badi))) || source.letters.length !== word.length ||
+      !(nextVowel === "kasra" && (minni || ansari || bi)) && !(nextVowel === "fatha" && (laalli || badi))) || source.letters.length !== word.length ||
       ![YEH, ALEF_MAKSURA].includes(word[index]?.base ?? -1) ||
       ![YEH, ALEF_MAKSURA].includes(source.letters[index]?.base ?? -1) ||
       !next || !HAMZA_FAMILY.has(next.base) || nextSource?.letters[0]?.base === HAMZAT_WASL) return undefined;

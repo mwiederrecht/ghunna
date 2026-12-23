@@ -33,4 +33,18 @@ describe("Qālūn's khutuwāt", () => {
     }
     expect(found).toBe(3);
   });
+  it("uses sukūn in ukul and ḍammah in rubwa from lexical families", () => {
+    for (const [surah, ayah, word, line, base, vowel] of [[2, 264, 16, 524, 0x0643, null], [6, 142, 10, 524, 0x0643, null],
+      [13, 36, 9, 524, 0x0643, null], [2, 264, 12, 525, 0x0631, "damma"], [2, 247, 22, 518, 0x063a, "fatha"]] as const) {
+      const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      const aligned = alignedTanzilWords(corpus, source, surah, ayah)!;
+      for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
+        const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { alignedSourceWords: aligned, verseRef: { surah, ayah } });
+        expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word), `${surah}:${ayah}:${word}`).toBe(false);
+        expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base, sourceVowel: vowel,
+          origin: expect.objectContaining({ word }) }));
+        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word }), poemLines: [line] }));
+      }
+    }
+  });
 });

@@ -31,6 +31,8 @@ import { isLinkingSakinParticle } from "../common/linking-sakin.js";
 import { qalunIndependentWord } from "./independent-words.js";
 import { qalunPlainAlan } from "./plain-alan.js";
 import { qalunPossessiveYah } from "./possessive-ya.js";
+import { qalunWaslYah } from "./wasl-ya.js";
+import { QALUN_ZIYADA, qalunZiyada } from "./ziyada.js";
 
 /** Qālūn does not inherit Ḥafṣ's lexical imālah or ṣād-to-sīn readings. */
 const EXCEPTIONS: ReadingExceptions = {
@@ -108,7 +110,7 @@ function alignWord(target: readonly ReadingPosition[], source: Word | undefined,
     if (i === n - 1 && next?.base === BEH && original.tanwin && p.vowel === tanwinVowel && !p.tanwin)
       p = { ...p, vowel: null, tanwin: original.tanwin };
     if (i === inniYah) p = { ...p, base: YEH, vowel: "fatha", sukun: false };
-    if (i === vowelFarsh?.index) p = { ...p, vowel: vowelFarsh.selected === "kasra" ? "kasra" : null,
+    if (i === vowelFarsh?.index) p = { ...p, vowel: vowelFarsh.selected === "sukun" ? null : vowelFarsh.selected,
       sukun: vowelFarsh.selected === "sukun" };
     p = qalunAimmahHamzah(target, source, i) ?? p;
     if (pronoun?.index === i) p = { ...p, vowel: pronoun.sukun ? null : original.vowel, sukun: pronoun.sukun };
@@ -197,7 +199,8 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
     const ahdiYah = source ? qalunAhdiYah(positions, source, opts.alignedSourceWords?.[word + 1]) : undefined;
     const mamatiYah = source ? qalunMamatiYah(positions, source, opts.alignedSourceWords?.[word + 1]) : undefined;
     const possessiveYah = source ? qalunPossessiveYah(positions, source, opts.alignedSourceWords?.[word + 1]) : undefined;
-    const inniYah = ahdiYah ?? mamatiYah ?? possessiveYah?.index ?? (source ? qalunInniYah(positions, source, grouped.get(word + 1)?.[0], opts.alignedSourceWords?.[word + 1]) : undefined);
+    const waslYah = source ? qalunWaslYah(positions, source, opts.alignedSourceWords?.[word + 1], opts.verseRef) : undefined;
+    const inniYah = ahdiYah ?? mamatiYah ?? possessiveYah?.index ?? waslYah?.index ?? (source ? qalunInniYah(positions, source, grouped.get(word + 1)?.[0], opts.alignedSourceWords?.[word + 1]) : undefined);
     const independent = !source ? qalunIndependentWord(positions) : undefined;
     const match = independent ? { positions: independent } :
       alignWord(positions, source, opts.verseRef, fresh.has(word), inniYah, grouped.get(word + 1)?.[0], opts.alignedSourceWords?.[word + 1], opts.alignedSourceWords?.[word - 1]);
@@ -218,8 +221,9 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
       inniChoices.push({ origin: { word: y.word, letter: y.letter, range: y.range }, rule: "ya-idafah",
         name: { arabic: "ياء الإضافة", transliteration: "yāʾ al-iḍāfah", english: "possessive yāʾ" },
         selected: "fath", options: ["fath"], description: ahdiYah !== undefined ? "Nāfiʿ opens this possessive yāʾ before the article" :
-          mamatiYah !== undefined ? "Nāfiʿ opens this possessive yāʾ before li-llāh" : "Nāfiʿ opens this possessive yāʾ before the following moving qaṭʿ hamzah",
-        poemLines: ahdiYah !== undefined ? [407, 408, 409, 410] : mamatiYah !== undefined ? [413, 419] : possessiveYah?.lines ?? (vowel === "kasra" ? [400] : vowel === "damma" ? [405, 406] :
+          mamatiYah !== undefined ? "Nāfiʿ opens this possessive yāʾ before li-llāh" : waslYah ? "Nāfiʿ opens this possessive yāʾ at the cited junction" :
+          "Nāfiʿ opens this possessive yāʾ before the following moving qaṭʿ hamzah",
+        poemLines: ahdiYah !== undefined ? [407, 408, 409, 410] : mamatiYah !== undefined ? [413, 419] : possessiveYah?.lines ?? waslYah?.lines ?? (vowel === "kasra" ? [400] : vowel === "damma" ? [405, 406] :
           positions.some((p, i) => p.base === LAM && positions[i + 1]?.base === 0x0639 && positions[i + 2]?.base === LAM) ? [398] : [390, 391]) });
     }
     for (const p of match.positions) {
@@ -264,6 +268,12 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
     const sounds = qalunPlainAlan(positions, opts.alignedSourceWords?.[word], fresh.has(word), stoppedWords.has(word));
     if (sounds) plainAlanWords.set(word, sounds);
   }
+  const ziyadaWords = new Map<number, NonNullable<ReturnType<typeof qalunZiyada>>>();
+  for (const site of QALUN_ZIYADA) {
+    if (site.surah !== opts.verseRef?.surah || site.ayah !== opts.verseRef.ayah) continue;
+    const result = qalunZiyada(site, grouped.get(site.word) ?? [], fresh.has(site.word), stoppedWords.has(site.word));
+    if (result) ziyadaWords.set(site.word, result);
+  }
   const nabiWords = new Map<number, ReadingItem[]>();
   for (const [word, positions] of grouped) {
     const sounds = qalunNabi(positions, fresh.has(word), stoppedWords.has(word));
@@ -299,6 +309,11 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   }
   const seen = new Set<string>(), items: ReadingItem[] = [];
   for (const item of base.items) {
+    if ("origin" in item && ziyadaWords.has(item.origin.word)) {
+      const key = `ziyada${item.origin.word}`;
+      if (!seen.has(key)) { seen.add(key); items.push(...ziyadaWords.get(item.origin.word)!.items); }
+      continue;
+    }
     if ("origin" in item && plainAlanWords.has(item.origin.word)) {
       const key = `plainAlan${item.origin.word}`;
       if (!seen.has(key)) { seen.add(key); items.push(...plainAlanWords.get(item.origin.word)!); }
@@ -379,7 +394,7 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
       items.push({ kind: "unresolved", origin: item.origin, reason: unresolved.get(item.origin.word)! });
     }
   }
-  const lexicalChoices = [...inniChoices, ...(ula ? [ula.choice] : []), ...(mahyaya ? [mahyaya.choice] : []),
+  const lexicalChoices = [...inniChoices, ...[...ziyadaWords.values()].map((result) => result.choice), ...(ula ? [ula.choice] : []), ...(mahyaya ? [mahyaya.choice] : []),
     ...[...allaiWords.values()].flatMap((result) => result ? [result.choice] : []), ...[...haAntumWords.values()].map((result) => result.choice),
     ...[...araaytaWords.values()].map((result) => result.choice), ...(riyan ? [riyan.choice] : []), ...(alan ? [alan.choice] : []), ...(nabi?.choice ? [nabi.choice] : [])];
   for (const { site } of farshWords.values()) if (site.parameter === "tripleHamza") {

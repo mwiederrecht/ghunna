@@ -1,4 +1,4 @@
-import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAD, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZAT_WASL, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SMALL_WAW, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH, YEH_HAMZA } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAD, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZAT_WASL, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, SMALL_WAW, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH, YEH_HAMZA } from "../../chars.js";
 import type { Tanwin, Vowel } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingItem } from "../common/phonology.js";
@@ -64,6 +64,8 @@ export const QALUN_BAQARAH_FARSH: readonly Site[] = [
     bases: [FEH, YEH, DAD, DAGGER_ALIF, AIN, FEH, HEH, SMALL_WAW], vowels: ["fatha", "damma", "fatha", null, "kasra", "damma", "damma", null], doubled: [] },
   { surah: 2, ayah: 244, word: 23, parameter: "fixed", readings: [{ name: "ʿasītum", option: "fixed" }], poemLines: [516, 517],
     bases: [AIN, SEEN, YEH, TEH, MEEM], vowels: ["fatha", "kasra", null, "damma", null], doubled: [] },
+  { surah: 2, ayah: 258, word: 52, parameter: "fixed", readings: [{ name: "nunshiruhā", option: "fixed" }], poemLines: [522],
+    bases: [NOON, NOON, SHEEN, REH, HEH, ALEF], vowels: ["damma", null, "kasra", "damma", "fatha", null], doubled: [] },
 ];
 
 export function qalunBaqarahFarsh(site: Site, positions: readonly ReadingPosition[], start: boolean, stop: boolean): ReadingItem[] | undefined {

@@ -7,6 +7,7 @@ import { QALUN_GHUFR, qalunGhufr } from "./ghufr.js";
 import { QALUN_SABIIN, qalunSabiin } from "./sabiin.js";
 import { QALUN_TRIPLE_HAMZA, qalunTripleHamza } from "./triple-hamza.js";
 import { QALUN_SALASIL, qalunSalasil } from "./salasil.js";
+import { QALUN_DIFAA } from "./difaa.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }>;
 export interface ResolvedFarshWord { readonly site: Site; readonly items: readonly ReadingItem[] }
@@ -32,5 +33,6 @@ export function qalunFarshWords(ref: { readonly surah: number; readonly ayah: nu
   add(QALUN_SABIIN, qalunSabiin);
   add(QALUN_TRIPLE_HAMZA, qalunTripleHamza);
   add(QALUN_SALASIL, qalunSalasil);
+  add(QALUN_DIFAA, qalunBaqarahFarsh);
   return result;
 }

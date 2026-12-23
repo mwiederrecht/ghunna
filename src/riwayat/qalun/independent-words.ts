@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_BELOW, BEH, HEH, MEEM, NOON, REH, TEH, WAW } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, FEH, HEH, KAF, MEEM, NOON, REH, TEH, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 
@@ -12,6 +12,8 @@ const WORDS: readonly WordForm[] = [
   { bases: [WAW, MEEM, ALEF], vowels: ["fatha", "fatha", null] }, // wa-mā
   { bases: [BEH, HEH, ALEF], vowels: ["kasra", "fatha", null] }, // bi-hā
   { bases: [ALEF_HAMZA_BELOW, NOON], vowels: ["kasra", "fatha"], doubled: [1] }, // inna
+  { bases: [TEH, REH, ALEF_MAKSURA], vowels: ["fatha", "fatha", null] }, // tarā
+  { bases: [KAF, YEH, FEH], vowels: ["fatha", null, "fatha"] }, // kayfa
 ];
 
 export function qalunIndependentWord(word: readonly ReadingPosition[]): ReadingPosition[] | undefined {

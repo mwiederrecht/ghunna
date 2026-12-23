@@ -62,7 +62,8 @@ export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Readin
       if (state === "qasr" && "origin" in original) replacements.set(existing, { kind: "omitted", origin: original.origin, reason: "kinayah-qasr" });
       else if (original.kind === "vowel") replacements.set(existing, { ...original, cause: "sila-ha" });
     } else if (state === "sila") {
-      insertions.set(nextIndex, { kind: "vowel", origin: item.origin, vowel: item.sourceVowel, length: "long", cause: "sila-ha" });
+      insertions.set(nextIndex, { kind: "vowel", origin: item.origin, vowel: item.sourceVowel, length: "long",
+        carrier: item.sourceVowel === "damma" ? "waw" : "ya", cause: "sila-ha" });
     }
   });
   const items: ReadingItem[] = [];

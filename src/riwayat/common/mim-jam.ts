@@ -43,11 +43,15 @@ export function withMimJam(reading: Reading, params: RiwayahParams, policy: MimJ
     if (existingLong >= 0) {
       const original = reading.items[existingLong]!;
       if (state !== "sila" && "origin" in original) replacements.set(existingLong, { kind: "omitted", origin: original.origin, reason: "mim-jam-sukun" });
-      else if (original.kind === "vowel") replacements.set(existingLong, { ...original, cause: "sila-mim" });
+      else if (original.kind === "vowel") suppressed.add(existingLong);
     }
     const added: ReadingItem[] = [];
     if (state !== "sukun") added.push({ kind: "vowel", origin: item.origin, vowel: "damma", length: "short" });
-    if (state === "sila" && existingLong < 0) added.push({ kind: "vowel", origin: item.origin, vowel: "damma", length: "long", cause: "sila-mim" });
+    if (state === "sila") {
+      const written = existingLong >= 0 ? reading.items[existingLong] : undefined;
+      added.push(written?.kind === "vowel" ? { ...written, cause: "sila-mim" } :
+        { kind: "vowel", origin: item.origin, vowel: "damma", length: "long", carrier: "waw", cause: "sila-mim" });
+    }
     if (added.length) insertions.set(cursor, added);
     if (state === "sila" && !next.external && next.sound.kind === "consonant" && next.sound.origin.letter === 0 && next.sound.geminated)
       replacements.set(next.index, { ...next.sound, geminated: false });

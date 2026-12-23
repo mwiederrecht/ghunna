@@ -14,7 +14,7 @@ describe("Qālūn's ordinary al-āna", () => {
     const corpus = loadRiwayahCorpus(rows), source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
       const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
     }));
-    for (const [surah, ayah, word] of [[2, 70, 17], [4, 18, 13], [8, 67, 0], [12, 51, 19]] as const) {
+    for (const [surah, ayah, word, offset] of [[2, 70, 17, 0], [2, 186, 23, 1], [4, 18, 13, 0], [8, 67, 0, 0], [12, 51, 19, 0]] as const) {
       const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       const aligned = alignedTanzilWords(corpus, source, surah, ayah)!;
       for (const boundary of [{}, { stopAt: word }, word ? { stopAt: word - 1 } : { startFresh: true }]) {
@@ -25,8 +25,8 @@ describe("Qālūn's ordinary al-āna", () => {
         const hamza = items.findIndex((item) => item.kind === "hamzah" && item.state === "realized");
         expect(lam).toBeGreaterThanOrEqual(0);
         expect(hamza).toBeGreaterThan(lam);
-        expect(items[lam]).toEqual(expect.objectContaining({ origin: expect.objectContaining({ letter: 2 }) }));
-        expect(items[hamza]).toEqual(expect.objectContaining({ origin: expect.objectContaining({ letter: 1 }) }));
+        expect(items[lam]).toEqual(expect.objectContaining({ origin: expect.objectContaining({ letter: offset + 2 }) }));
+        expect(items[hamza]).toEqual(expect.objectContaining({ origin: expect.objectContaining({ letter: offset + 1 }) }));
       }
     }
   });

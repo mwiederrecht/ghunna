@@ -85,8 +85,8 @@ export interface OpeningJunction {
 
 export interface VowelChoice {
   readonly origin: SoundOrigin;
-  readonly selected: "ikhtilas" | "sukun" | "kasra";
-  readonly options: readonly ("ikhtilas" | "sukun" | "kasra")[];
+  readonly selected: "ikhtilas" | "sukun" | "kasra" | "damma" | "fatha";
+  readonly options: readonly ("ikhtilas" | "sukun" | "kasra" | "damma" | "fatha")[];
   readonly poemLines: readonly number[];
 }
 
