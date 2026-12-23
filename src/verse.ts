@@ -50,6 +50,9 @@ export interface AnnotateVerseOptions {
   mode?: "continue" | "stop" | "both";
   /** Stop after this word index (recitation-tutor use). */
   stopAt?: number;
+  /** Join the preceding sūrah directly to this sūrah's first verse. Requires
+   * the applicable boundary parameter to be "wasl" and a Warsh corpus. */
+  previousSurahWasl?: boolean;
   /** Treat the verse start as an utterance start (fresh recitation). */
   startFresh?: boolean;
 }
@@ -80,7 +83,20 @@ export function annotateVerse(
   const nextSurahText = riwayah.inputProfile === "kfgqpc" && nextInSurah === undefined ? opts.corpus?.get(surah + 1, 1) : undefined;
   const boundaryChoice = surah + 1 === 9 ? (riwayah.beforeBaraa ?? "sakt") : (riwayah.surahBoundary ?? "sakt");
   const followingText = nextInSurah ?? (nextSurahText !== undefined && boundaryChoice === "wasl" ? nextSurahText : undefined);
-  const precedingText = riwayah.inputProfile === "kfgqpc" && ayah > 1 ? opts.corpus?.get(surah, ayah - 1) : undefined;
+  let previousSurahLast = 0;
+  if (opts.previousSurahWasl) {
+    if (riwayah.inputProfile !== "kfgqpc" || !opts.corpus || ayah !== 1 || surah <= 1 || opts.startFresh) {
+      throw new RangeError("previousSurahWasl requires a non-fresh first verse and a preceding Warsh sūrah");
+    }
+    if ((surah === 9 ? riwayah.beforeBaraa ?? "sakt" : riwayah.surahBoundary ?? "sakt") !== "wasl") {
+      throw new RangeError("previousSurahWasl requires the boundary choice wasl");
+    }
+    while (opts.corpus.get(surah - 1, previousSurahLast + 1) !== undefined) previousSurahLast++;
+    if (!previousSurahLast) throw new RangeError("previous sūrah is absent from the corpus");
+  }
+  const precedingText = riwayah.inputProfile === "kfgqpc" ?
+    ayah > 1 ? opts.corpus?.get(surah, ayah - 1) :
+      previousSurahLast ? opts.corpus?.get(surah - 1, previousSurahLast) : undefined : undefined;
   let prepared: { text: string; precedingText: string | undefined; previousIndex: number; tokens: TokenizedVerse } | undefined;
   if (riwayah.inputProfile === "kfgqpc" && opts.corpus) {
     prepared = lastWarshVerse.get(opts.corpus);
@@ -92,7 +108,9 @@ export function annotateVerse(
     }
   }
   const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah) : undefined;
-  const previousAligned = aligned && opts.corpus && precedingText && ayah > 1 ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah - 1) : undefined;
+  const previousAligned = aligned && opts.corpus && precedingText ?
+    alignedTanzilWords(opts.corpus, loadCorpus(), previousSurahLast ? surah - 1 : surah,
+      previousSurahLast || ayah - 1) : undefined;
   const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);
   const alignedPrevious = previousAligned?.[previousIndex];
   const engineOpts: AnnotateOptions = {
