@@ -24,33 +24,34 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     ]);
     expect(result.sourceExceptions.filter(x=>x.source==="qaṭʿ").every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
     expect(result.sourceExceptions.find(x=>x.ref==="9:108@1")?.reason).toContain("735");
-    expect(result.sourceExceptions.find(x=>x.ref==="2:282@126")?.reason).toContain("390–391");
+    for(const ref of ["2:282@126","4:145@148","4:161@174","9:44@19","22:13@59"])
+      expect(result.sourceExceptions.some(x=>x.ref===ref),ref).toBe(false);
     const unalignedArticles=result.sourceExceptions.filter(x=>x.source==="unaligned"&&x.reason.includes("390–391"));
-    expect(unalignedArticles).toHaveLength(17);
+    expect(unalignedArticles).toHaveLength(12);
     expect(unalignedArticles.every(x=>x.reason.includes("alignment remains unavailable"))).toBe(true);
     expect(result.families["source-silent-hamza-seat"].cells).toEqual({"yes/yes":1,"yes/no":0,"no/yes":0,"no/no":1093});
     expect(result.families["source-silent-hamza-seat"].skippedSites).toHaveLength(14);
     expect(result.families["source-silent-hamza-seat"].skippedSites.some(x=>x.ref==="27:21@45")).toBe(false);
-    expect(result.families["prefixed-wasl"].cells).toEqual({"yes/yes":2610,"yes/no":4,"no/yes":0,"no/no":1243});
+    expect(result.families["prefixed-wasl"].cells).toEqual({"yes/yes":2612,"yes/no":4,"no/yes":0,"no/no":1243});
     expect(result.families["prefixed-wasl"].mixed.map(x=>x.ref)).toEqual(["11:80@69","15:65@2","18:84@3","44:22@2"]);
     expect(result.families["prefixed-wasl"].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
-    expect(result.families["article-naql"].cells).toEqual({"yes/yes":1268,"yes/no":0,"no/yes":0,"no/no":10664});
-    expect(result.families["article-naql"].skipped).toBe(431);
-    expect(result.families["article-naql"].skippedSites).toHaveLength(431);
+    expect(result.families["article-naql"].cells).toEqual({"yes/yes":1268,"yes/no":0,"no/yes":0,"no/no":10671});
+    expect(result.families["article-naql"].skipped).toBe(424);
+    expect(result.families["article-naql"].skippedSites).toHaveLength(424);
     expect(result.families["contracted-article-naql"].cells).toEqual({"yes/yes":22,"yes/no":0,"no/yes":0,"no/no":535});
     expect(result.families["contracted-article-naql"].skippedSites).toHaveLength(7);
     expect(result.families["contracted-article-naql"].notes).toHaveLength(0);
-    expect(result.families["cross-word-naql"].cells).toEqual({"yes/yes":1868,"yes/no":2,"no/yes":2,"no/no":10621});
+    expect(result.families["cross-word-naql"].cells).toEqual({"yes/yes":1868,"yes/no":2,"no/yes":2,"no/no":10634});
     expect(result.families["cross-word-naql"].mixed.map(x=>x.ref)).toEqual(["20:76@44","26:52@36","43:23@8","65:3@121"]);
     expect(result.families["cross-word-naql"].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
     expect(result.families["cross-word-naql"].notes).toHaveLength(13);
-    expect(result.families["cross-word-naql"].skippedSites).toHaveLength(44);
+    expect(result.families["cross-word-naql"].skippedSites).toHaveLength(31);
     expect(result.families["cross-verse-naql"].cells).toEqual({"yes/yes":329,"yes/no":0,"no/yes":0,"no/no":215});
     expect(result.families["cross-verse-naql"].skippedSites).toHaveLength(3);
     expect(result.families["cross-verse-naql"].notes).toHaveLength(0);
     // A seated hamzah and a standalone hamzah are the same phoneme; they
     // must not be reported as a missing substitution solely due to spelling.
-    expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":901,"yes/no":52,"no/yes":0,"no/no":330516});
+    expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":901,"yes/no":52,"no/yes":0,"no/no":330686});
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.cell==="no/yes").every(x=>x.reason.includes("starting on hamzat al-waṣl"))).toBe(true);
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.cell==="yes/no"&&x.reason.includes("moving hamzah"))).toHaveLength(50);
     if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){

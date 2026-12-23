@@ -4,7 +4,9 @@ import { tokenize, type Word } from "../../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignWords } from "../../src/riwayat/common/word-alignment.js";
 import { alignedTanzilWords, alignmentTargetText } from "../../src/riwayat/common/verse-alignment.js";
+import { nafiFollowingWordException } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { tanwinSkeleton } from "../../src/riwayat/common/tanwin-key.js";
+import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_ORTHOGRAPHIC_GAPS, WARSH_WORD_DIVISION_DIFFERENCES } from "./warsh-farsh-alignment.js";
 
 type Indexed = { ayah:number; index:number; word:Word };
 const files = {
@@ -20,8 +22,12 @@ for (const line of readFileSync("vendor/quran-uthmani-current.txt", "utf8").spli
 }
 for (const [name,path] of Object.entries(files)) {
   const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
-  const counts={exact:0,weak:0,unmatched:0,splitJoinCandidates:0,unanchored:0,unanchoredExact:0,unanchoredWeak:0,apiUnaligned:0,differentVerseNumber:0};
+  const counts={exact:0,weak:0,unmatched:0,rawRecoveredByApi:0,unmatchedFarsh:0,unmatchedDivision:0,unmatchedOrthographic:0,unmatchedUnclassified:0,splitJoinCandidates:0,unanchored:0,unanchoredExact:0,unanchoredWeak:0,apiUnaligned:0,apiFarsh:0,apiDivision:0,apiOrthographic:0,apiUnclassified:0,differentVerseNumber:0};
   const unmatched:string[]=[], unanchored:string[]=[], apiUnaligned:string[]=[], splitJoinCandidates:string[]=[];
+  const gapDetails:Array<{ref:string;kind:string;hafs:readonly string[];shatibiyyah?:string}>=[];
+  const farsh=new Map(WARSH_FARSH_WORD_DIFFERENCES.map(x=>[x.target,x]));
+  const orthography=new Map<string,(typeof WARSH_ORTHOGRAPHIC_GAPS)[number]>(WARSH_ORTHOGRAPHIC_GAPS.map(x=>[x.target,x]));
+  const divisions=new Map(WARSH_WORD_DIVISION_DIFFERENCES.flatMap(x=>x.target.map(ref=>[ref,x] as const)));
   for(let surah=1;surah<=114;surah++) {
     const target:Indexed[]=[],source:Indexed[]=[];
     for(let ayah=1;;ayah++) { const text=corpus.get(surah,ayah); if(text===undefined)break;
@@ -52,8 +58,30 @@ for (const [name,path] of Object.entries(files)) {
     let last=-1;
     for(let i=0;i<target.length;i++) {
       const pair=pairs[i],word=target[i]!,ref=`${surah}:${word.ayah}:${word.index}`;
-      if(!alignedTanzilWords(corpus,tanzil,surah,word.ayah)?.[word.index]){counts.apiUnaligned++;apiUnaligned.push(ref);}
-      if(!pair){counts.unmatched++;unmatched.push(ref);continue;}
+      const apiWord=alignedTanzilWords(corpus,tanzil,surah,word.ayah,
+        name==="warsh"||name==="qaloon"?nafiFollowingWordException:undefined)?.[word.index];
+      const f=name==="warsh"?farsh.get(ref):undefined;
+      const d=name==="warsh"?divisions.get(ref):undefined;
+      const o=name==="warsh"?orthography.get(ref):undefined;
+      if(!apiWord){
+        counts.apiUnaligned++;apiUnaligned.push(ref);
+        if(f||d?.kind==="farsh-and-division")counts.apiFarsh++;
+        else if(d)counts.apiDivision++;
+        else if(o)counts.apiOrthographic++;
+        else counts.apiUnclassified++;
+      }
+      if(!pair){
+        counts.unmatched++;unmatched.push(ref);
+        if(apiWord){counts.rawRecoveredByApi++;continue;}
+        if(f){counts.unmatchedFarsh++;gapDetails.push({ref,kind:"farsh",hafs:[f.hafs],shatibiyyah:f.shatibiyyah});}
+        else if(d){
+          if(d.kind==="farsh-and-division")counts.unmatchedFarsh++;else counts.unmatchedDivision++;
+          gapDetails.push({ref,kind:d.kind,hafs:d.hafs,...(d.shatibiyyah?{shatibiyyah:d.shatibiyyah}:{})});
+        }
+        else if(o){counts.unmatchedOrthographic++;gapDetails.push({ref,kind:o.kind,hafs:[o.hafs],...("shatibiyyah" in o?{shatibiyyah:o.shatibiyyah}:{})});}
+        else counts.unmatchedUnclassified++;
+        continue;
+      }
       if(pair.sourceIndex<=last)throw new Error(`Non-monotonic alignment at ${ref}`);
       last=pair.sourceIndex; counts[pair.strength]++;
       if(source[pair.sourceIndex]!.ayah!==word.ayah)counts.differentVerseNumber++;
@@ -69,5 +97,5 @@ for (const [name,path] of Object.entries(files)) {
   }
   // --sites gives references for follow-up; it does not assert a cause.
   console.log(JSON.stringify({recitation:name,verses:corpus.size,counts,
-    ...(process.argv.includes("--sites")?{unmatched,unanchored,apiUnaligned,splitJoinCandidates}:{})}));
+    ...(process.argv.includes("--sites")?{unmatched,unanchored,apiUnaligned,splitJoinCandidates,gapDetails}:{})}));
 }

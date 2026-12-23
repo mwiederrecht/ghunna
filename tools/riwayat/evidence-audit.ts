@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, KAF, LAM, MEEM, SMALL_WAW, SMALL_YEH, TEH, WAW, YEH } from "../../src/chars.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
+import { nafiFollowingWordException } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { isSakin, tokenize, type Word } from "../../src/tokenizer.js";
 import { annotateVerse } from "../../src/verse.js";
 import { WARSH_AZRAQ } from "../../src/riwayah.js";
@@ -67,13 +68,13 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
       if(naqlRanges.has(range))duplicateNaql.push(`${row.sura_no}:${row.aya_no}@${range}`);
       else naqlRanges.add(range);
     }
-    const aligned=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no);
+    const aligned=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no,nafiFollowingWordException);
     // A verse-start carrier is checked against the previous verse's final
     // aligned word. This is the connected reading within one sūrah.
     const first=words[0]?.letters[0],previousText=row.aya_no>1?corpus.get(row.sura_no,row.aya_no-1):undefined;
     if(first?.base===ALEF&&previousText){
       const before=tokenize(previousText,{profile:"kfgqpc"}).words.at(-1)!;
-      const sourceBefore=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no-1)?.[before.index];
+      const sourceBefore=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no-1,nafiFollowingWordException)?.[before.index];
       const sourceInitial=aligned?.[0]?.letters[0],ref=`${row.sura_no}:${row.aya_no}@${first.start}`;
       if(!sourceBefore||!sourceInitial||!(HAMZA_FAMILY.has(sourceInitial.base)||sourceInitial.base===HAMZAT_WASL)){
         const reason=!sourceBefore||!sourceInitial?"one or both boundary words lack an anchored source":"source begins with neither qaṭʿ nor waṣl alif";

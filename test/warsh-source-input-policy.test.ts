@@ -4,6 +4,7 @@ import { annotate } from "../src/engine.js";
 import { IMALA,TASHIL } from "../src/chars.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
+import { nafiFollowingWordException } from "../src/riwayat/warsh/aligned-farsh.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 it.skipIf(!existsSync(path))("does not use orthographic hint fields from aligned source words",()=>{
@@ -12,7 +13,7 @@ it.skipIf(!existsSync(path))("does not use orthographic hint fields from aligned
     const [s,a,text]=line.split("|");if(s&&a&&text)tanzil.set(`${s}|${a}`,text);
   }
   for(const [surah,ayah] of [[2,5],[3,15],[3,167],[3,193],[4,18],[9,28],[12,24],[16,12],[27,21],[33,53],[37,14],[49,17]] as const){
-    const text=corpus.get(surah,ayah)!,source=alignedTanzilWords(corpus,tanzil,surah,ayah)!;
+    const text=corpus.get(surah,ayah)!,source=alignedTanzilWords(corpus,tanzil,surah,ayah,nafiFollowingWordException)!;
     const poisoned=source.map(word=>word&&({...word,letters:word.letters.map(letter=>({
       ...letter,silent:"always" as const,ortho:[IMALA,TASHIL],hints:[0x0653,0x06df,0x06e2],
     }))}));

@@ -6,6 +6,7 @@ import { alignWords } from "../../src/riwayat/common/word-alignment.js";
 import type { RiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 
 type Indexed = { ayah: number; word: Word };
+export type IndependentHafsMatch = { readonly ayah:number; readonly word:Word };
 const clean=(w:Word)=>w.letters.filter(l=>![SMALL_WAW,SMALL_YEH].includes(l.base));
 const canonical=(cp:number)=>cp===ALEF_MAKSURA?YEH:cp===DAGGER_ALIF||cp===HAMZAT_WASL||HAMZA_FAMILY.has(cp)?ALEF:cp;
 /** The only tolerated non-hamzah base difference is a yāʾ/nūn person prefix
@@ -23,16 +24,20 @@ function witnessedReplacement(target:Word,source:Word):boolean {
     HAMZA_FAMILY.has(s[i]!.base)&&s[i]!.sukun&&t[i-1]?.vowel===s[i-1]?.vowel&&
     independentIbdalCorresponds(target,source,i));
 }
+/** Normalize a Ḥafṣ edition for diagnostic comparison only. The two small
+ * mīm glyphs are represented by the same hint; they are never engine input. */
+export function normalizeHafsEvidenceText(text:string):string {
+  return text.replace(/\s+[٠-٩]+$/u,"").replace(/\u06e1/gu,"\u0652").replace(/\u06ed/gu,"\u06e2")
+    .replace(/[\u06d6-\u06e0\u06e3-\u06e4\u06e9-\u06ed]/gu,"");
+}
 /** Align whole sūrah streams because the supplied muṣḥafs use different
  * verse counts. No source words or text are written into the report. */
-export function independentHafsWords(corpus:RiwayahCorpus):Map<string,Array<Word|undefined>> {
+export function independentHafsMatches(corpus:RiwayahCorpus):Map<string,Array<IndependentHafsMatch|undefined>> {
   const rows=JSON.parse(readFileSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json","utf8")) as Array<{sora:number;aya_no:number;aya_text:string}>;
-  const result=new Map<string,Array<Word|undefined>>();
+  const result=new Map<string,Array<IndependentHafsMatch|undefined>>();
   // U+06E1 is the Ḥafṣ KFGQPC sukūn glyph; the other removed signs are
-  // pausing/orthographic marks. Small mīm is retained as source-side evidence
-  // for the alignment audit and never enters the public engine.
-  const normalize=(text:string)=>text.replace(/\s+[٠-٩]+$/u,"").replace(/\u06e1/gu,"\u0652")
-    .replace(/[\u06d6-\u06e0\u06e3-\u06e4\u06e9-\u06ed]/gu,"");
+  // pausing/orthographic marks. Both small-mīm glyphs are retained as the
+  // same source-only hint; neither enters the public engine.
   for(let surah=1;surah<=114;surah++){
     const target:Indexed[]=[],source:Indexed[]=[];
     for(let ayah=1;;ayah++){
@@ -40,7 +45,7 @@ export function independentHafsWords(corpus:RiwayahCorpus):Map<string,Array<Word
       for(const word of tokenize(text,{profile:"kfgqpc"}).words)target.push({ayah,word});
     }
     for(const row of rows.filter(x=>x.sora===surah))
-      for(const word of tokenize(normalize(row.aya_text),{profile:"kfgqpc"}).words)source.push({ayah:row.aya_no,word});
+      for(const word of tokenize(normalizeHafsEvidenceText(row.aya_text),{profile:"kfgqpc"}).words)source.push({ayah:row.aya_no,word});
     const pairs=alignWords(target.map(x=>x.word),source.map(x=>x.word));
     for(let i=0;i<target.length;i++){
       const entry=target[i]!,left=pairs[i-1],right=pairs[i+1];let pair=pairs[i];
@@ -64,8 +69,15 @@ export function independentHafsWords(corpus:RiwayahCorpus):Map<string,Array<Word
       }
       if(!anchored||!pair)continue;
       const key=`${surah}:${entry.ayah}`,row=result.get(key)??[];result.set(key,row);
-      row[entry.word.index]=source[pair.sourceIndex]?.word;
+      row[entry.word.index]=source[pair.sourceIndex];
     }
   }
+  return result;
+}
+
+/** Legacy word-only view for audits that do not need source coordinates. */
+export function independentHafsWords(corpus:RiwayahCorpus):Map<string,Array<Word|undefined>> {
+  const result=new Map<string,Array<Word|undefined>>();
+  for(const [ref,row] of independentHafsMatches(corpus))result.set(ref,row.map(match=>match?.word));
   return result;
 }

@@ -24,6 +24,30 @@ it("accepts the KFGQPC sukūn glyph when aligning another edition", () => {
   expect(alignedTanzilWords(corpus, source, 1, 1)?.filter(Boolean)).toHaveLength(3);
 });
 
+it("anchors an exact word across bounded contiguous weak neighbors", () => {
+  const corpus: RiwayahCorpus = { size: 6214, get: (s, a) => s === 1 && a === 1 ? "قوم بشر رحمان ملك كتابكم سماء فلك" : undefined };
+  const source = new Map([["1|1", "قوم بشر رحمن ملك كتبكم سماء فلك"]]);
+  const interrupted = new Map([["1|1", "قوم بشر رحمن ملك زائد كتبكم سماء فلك"]]);
+  expect(alignedTanzilWords(corpus, source, 1, 1)?.[3]).toBeDefined();
+  expect(alignedTanzilWords(corpus, interrupted, 1, 1)?.[3]).toBeUndefined();
+});
+
+it("anchors an exact word between bounded one-for-one lexical gaps", () => {
+  const corpus: RiwayahCorpus = { size: 6214, get: (s, a) => s === 1 && a === 1 ? "قوم بشر يسال ان رحمان سماء فلك" : undefined };
+  const source = new Map([["1|1", "قوم بشر نسال ان رحمن سماء فلك"]]);
+  const inserted = new Map([["1|1", "قوم بشر نسال ان رحمن زائد سماء فلك"]]);
+  expect(alignedTanzilWords(corpus,source,1,1)?.[3]).toBeDefined();
+  expect(alignedTanzilWords(corpus,inserted,1,1)?.[3]).toBeUndefined();
+});
+
+it("anchors an exact start of stream before a bounded weak word",()=>{
+  const corpus:RiwayahCorpus={size:6214,get:(s,a)=>s===1&&a===1?"يايها النبيء اتق الله":undefined};
+  const source=new Map([["1|1","كتاب فلك بشر قوم يايها النبي اتق الله"]]);
+  const inserted=new Map([["1|1","كتاب فلك بشر قوم يايها النبي زائد اتق الله"]]);
+  expect(alignedTanzilWords(corpus,source,1,1)?.[0]).toBeDefined();
+  expect(alignedTanzilWords(corpus,inserted,1,1)?.[0]).toBeUndefined();
+});
+
 const editions = [
   "vendor/riwayat/kfgqpc/warsh/warshData_v10.json",
   "vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json",
