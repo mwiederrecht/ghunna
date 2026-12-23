@@ -1,14 +1,28 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF_MAKSURA, REH, YEH } from "../../chars.js";
+import { ALEF_MAKSURA, DAGGER_ALIF, REH, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
-import type { TokenizedVerse } from "../../tokenizer.js";
+import { tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
-import { RHYME_SURAHS } from "./dhawat.js";
+import { dhawatAlYa, RHYME_SURAHS } from "./dhawat.js";
 import { availableDhawat, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 
 /** Sourced forms where the stop restores an alif suppressed in connection.
  * This list is deliberately limited; other endings need separate derivation. */
-const ROOTS = ["الاعلي", "الكبري", "ينسي", "اهتدي", "طوي", "الاشقي", "هدي", "سوي", "ضحي", "مسمي", "قري", "مفتري"];
+// Al-Wāfī's examples on 335–338, including the examples from al-Taysīr,
+// establish these forms independently of the silent-alif printing signs.
+const ROOTS = ["الاعلي", "الكبري", "ينسي", "اهتدي", "طوي", "الاشقي", "هدي", "سوي", "ضحي", "مسمي", "قري", "مفتري",
+  "موسي", "عيسي", "ذكري", "مصفي", "مصلي", "مولي", "النصاري", "طغي", "جني", "اذي", "مثوي", "غزي",
+  "نري", "تري", "يري", "سيري", "ستري", "سنري", "بشري"];
+
+/** Ask the existing sourced dhawāt rule whether this maqṣūrah belongs to
+ * its covered vocabulary, supplying the alif suppressed in connection. */
+function coveredDhawat(verse: TokenizedVerse, word: Word, choices: Choices): boolean {
+  const chars = [...verse.text];
+  const text = chars.slice(word.start, word.end).join("") + String.fromCodePoint(DAGGER_ALIF);
+  const synthetic = tokenize(text, { profile: "kfgqpc" });
+  return dhawatAlYa(synthetic, { mode: "stop", verseRef: { surah: 1, ayah: 1 } }, choices)
+    .some(a => a.rule === "dhawat-al-ya" && a.range[1] === [...text].length);
+}
 export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices): Annotation[] {
   const out: Annotation[] = [], chars = [...verse.text];
   for (const word of verse.words) {
@@ -22,7 +36,7 @@ export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions
     const unprefixed = (skeleton[0] === "و" || skeleton[0] === "ف") ? skeleton.slice(1) : skeleton;
     // The article does not change the underlying yāʾ-derived ending.
     const root = ROOTS.find(x => unprefixed === x || (!x.startsWith("ال") && unprefixed === `ال${x}`));
-    if (!root) continue;
+    if (!root && !(seat.base === ALEF_MAKSURA && coveredDhawat(verse, word, choices))) continue;
     const head = final && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah);
     const fixed = head || before.base === REH;
     const selected = fixed ? "taqlil" : choices.dhawat;

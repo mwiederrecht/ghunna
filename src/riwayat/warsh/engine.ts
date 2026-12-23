@@ -21,7 +21,7 @@ import { optionalLamRules } from "./lam-options.js";
 import { azraqRa } from "./ra.js";
 import { alignedPluralRelativeMadd, naturalMadd } from "./tabii.js";
 import { orthographicSilence } from "./orthographic-silence.js";
-import { aridMadd } from "./arid.js";
+import { aridMadd, confirmNaqlArid } from "./arid.js";
 import { mimRules } from "./mim.js";
 import { jalalahLam } from "./jalalah.js";
 import { iwadMadd } from "./iwad.js";
@@ -33,7 +33,7 @@ import { WASL_VOCALIZED_FORMS } from "./wasl-vocalized-lexicon.js";
 import { WASL_FINAL_VOWEL_FORMS } from "./wasl-final-vowel-lexicon.js";
 import { WASL_SKELETON_FORMS } from "./wasl-skeleton-lexicon.js";
 import { WASL_SHAPE_FORMS } from "./wasl-shape-lexicon.js";
-import { additionalWaslForm } from "./wasl-forms.js";
+import { additionalWaslForm, passiveWaslDamma, weakPluralWasl } from "./wasl-forms.js";
 import { contextWaslClass } from "./wasl-context.js";
 import { waslFormKey, waslShapeKey } from "../common/wasl-key.js";
 import { lexicalNaql } from "./naql-lexical.js";
@@ -43,7 +43,7 @@ import { pluralWawNaql } from "./naql-plural.js";
 import { naqlBadal } from "./naql-badal.js";
 import { naqlArticleIman } from "./naql-iman.js";
 import { naqlIi } from "./naql-ii.js";
-import { originalStopLetter, originalStopVowel, pronominalHaStop, stopVowelConfidence } from "./stop-vowel.js";
+import { alignedBiGenitiveEvidence, alignedWaslDammaEvidence, originalStopLetter, originalStopVowel, pronominalHaStop, repeatedOriginalVowelEvidence, soundedFollowingOnset, stopVowelConfidence, stopVowelReadingEvidence, unrestrictedHaBeforeSound } from "./stop-vowel.js";
 import { riwayahConsonants } from "./consonants.js";
 import { raaa } from "./raaa.js";
 import { crossHamza } from "./cross-hamza.js";
@@ -61,6 +61,9 @@ import { fawatihConsonants } from "./fawatih-consonants.js";
 import { identicalConsonants } from "./mithlayn.js";
 import { kitabiyahJunction } from "./ha-sakt.js";
 import { stopLinMadd } from "./stop-lin.js";
+import { stoppedAddedYaRa } from "./stop-ra.js";
+import { restrictDirectLamBadal } from "./start-naql.js";
+import { restoredWaslMadd } from "./stop-wasl-madd.js";
 import { ridaNaql } from "./rida.js";
 import { fathaIbdal } from "./fatha-ibdal.js";
 import { alignedSakinIbdal } from "./aligned-ibdal.js";
@@ -284,14 +287,15 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const sourceWasl = opts.alignedSourceWords?.[word.index]?.letters[0]?.base === HAMZAT_WASL;
     const certainWasl = sourceWasl || farshIttaba || !!extraWasl?.includes(765);
     const nominal = /^(?:ابن|ابنه|امر|اثن|اسم)/u.test(bases);
-    const vowel = !nominal && word.letters[2]?.vowel === "damma" ? "ḍammah" : "kasrah";
+    const incidentalDamm = weakPluralWasl(word);
+    const vowel = !nominal && !incidentalDamm && (passiveWaslDamma(word) || word.letters[2]?.vowel === "damma") ? "ḍammah" : "kasrah";
     if (out.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) continue;
     const meta = RULE_META["hamzat-wasl"];
     out.push({ rule: "hamzat-wasl", name: meta.name, range: [first.start, first.end],
       trigger: { letters: sounding(first.start, first.end), description: meta.name.english },
       derivation: fresh ? `starting at this connecting hamzah: pronounce it with ${vowel}${certainWasl ? "" : "; the lexical match remains under review"}` :
         `this sourced word form has a connecting hamzah, omitted when the preceding word is joined${certainWasl ? "" : "; the lexical match remains under review"}`,
-      citation: { text: "shatibiyyah", lines: [174, ...(extraWasl ?? []), ...(farshIttaba ? [849] : [])] }, otherCitations: [{ text: "jazariyyah", lines: [100, 101] }],
+      citation: { text: "shatibiyyah", lines: [174, ...(incidentalDamm || passiveWaslDamma(word) ? [495, 496] : []), ...(extraWasl ?? []), ...(farshIttaba ? [849] : [])] }, otherCitations: [{ text: "jazariyyah", lines: [100, 101] }],
       waqfDependent: true, confidence: certainWasl ? "certain" : "flagged" });
   }
   out.push(...exceptionalArticleLam(verse, out));
@@ -405,6 +409,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...pluralWawNaql(verse, opts));
   out.push(...naqlBadal(verse, opts, choices, out));
   out.push(...naqlArticleIman(verse, choices));
+  restrictDirectLamBadal(verse, opts, out);
   out.push(...naqlIi(verse, opts, choices));
   out.push(...ridaNaql(verse));
   out.push(...alignedNaql(verse, opts, out));
@@ -472,9 +477,15 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const bothFinal = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     if (!stopped && !bothFinal) continue;
-    const last = originalStopLetter(word)!;
+    const addedYa = word.letters.at(-1);
+    const dropAddedYa = addedYa?.base === SMALL_YEH && out.some(a => a.rule === "ya-zaidah" &&
+      a.range[0] === addedYa.start && a.wajh?.selected === "hadhf");
+    const last = originalStopLetter(word, dropAddedYa)!;
     const h = pronominalHaStop(word);
-    const vowel = originalStopVowel(word, haApproach) ?? (h && stopVowel === "sukun" ? h.vowel : null);
+    const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
+      tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
+    const unrestrictedHa = unrestrictedHaBeforeSound(word, nextWord);
+    const vowel = originalStopVowel(word, haApproach, dropAddedYa, nextWord) ?? (h && stopVowel === "sukun" ? h.vowel : null);
     if (!vowel) {
       if (stopVowel !== "sukun") throw new RangeError(`stopVowel ${stopVowel} is unavailable or not established for word ${word.index}`);
       continue;
@@ -484,12 +495,17 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       vowel === "damma" ? ["sukun", "rawm", "ishmam"] : ["sukun", "rawm"];
     const trigger = chars.slice(last.start, last.end).join("");
     if (!choices.includes(stopVowel)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
-    const stopConfidence = stopVowelConfidence(word,opts.alignedSourceWords?.[word.index]);
+    const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord, dropAddedYa, opts.alignedSourceWords?.[word.index + 1]);
+    const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa, nextWord);
+    const repeatedEvidence = repeatedOriginalVowelEvidence(word, opts.alignedSourceWords?.[word.index]);
+    const waslEvidence = alignedWaslDammaEvidence(word, nextWord, opts.alignedSourceWords?.[word.index + 1], dropAddedYa);
+    const biEvidence = alignedBiGenitiveEvidence(word, opts.alignedSourceWords?.[word.index], nextWord, opts.alignedSourceWords?.[word.index + 1]);
     const name = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", english: "stop-vowel options" };
     out.push({ rule: "waqf-vowel", name, range: [last.start, last.end],
       trigger: { letters: trigger, description: name.english },
-      derivation: "the original final vowel permits the listed stop methods",
-      citation: { text: "shatibiyyah", lines: h ? [367, 368, 369, 370, 374, 375] : [367, 368, 369, 370, 373] }, waqfDependent: true, confidence: stopConfidence,
+      derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : repeatedEvidence ? `; the independently vocalized form also occurs before a sounded onset (${repeatedEvidence}, independent text numbering)` : waslEvidence ? "; the aligned connective onset rules out naql, and the written ḍammah is not a two-sukūn kasrah" : biEvidence ? "; the independently aligned bi- form is a genitive noun before a connective onset" : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
+      citation: { text: "shatibiyyah", lines: h || unrestrictedHa ? [367, 368, 369, 370, 372, 374, 375] :
+        [...(/^(?:و|ف)?النسي$/u.test(tanwinSkeleton(word)) ? [224] : []), 367, 368, 369, 370, 372, 373, ...(readingEvidence?.lines ?? [])] }, waqfDependent: true, confidence: stopConfidence,
       wajh: { selected: stopVowel, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
     if (stopVowel !== "sukun") {
       const meta = RULE_META[stopVowel];
@@ -886,9 +902,11 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       for(const letter of [alif,next]) if(!out.some(a=>a.rule==="hamzat-wasl"&&a.range[0]===letter.start)) out.push({
         rule:"hamzat-wasl",name:wasl.name,range:[letter.start,letter.end],
         trigger:{letters:chars.slice(letter.start,letter.end).join(""),description:wasl.name.english},
-        derivation:letter===alif && fresh ? "at a fresh start the article's connecting hamzah is pronounced" :
+        derivation:letter===alif && fresh ? start === "lam" ? "begin on the moving article lām and omit its connecting hamzah; al-Budūr on 49:11 records both starts" :
+          "at a fresh start pronounce the article's connecting hamzah with fatḥah; al-Budūr on 49:11 records both starts" :
           letter===next ? "the noun ism has a connecting hamzah, omitted after the article lām" : "the article's connecting hamzah is omitted in connected recitation",
-        citation:{text:"shatibiyyah",lines:[174]},otherCitations:[{text:"jazariyyah",lines:[100,101,102]}],waqfDependent:true,confidence:"certain" });
+        citation:{text:"shatibiyyah",lines:[174]},otherCitations:[{text:"jazariyyah",lines:[100,101,102]}],waqfDependent:true,confidence:"certain",
+        ...(letter===alif && fresh ? { wajh: { selected: start, options: ["hamzat-wasl", "lam"] } } : {}) });
       continue;
     }
     if (!out.some(a => a.rule === "hamzat-wasl" && a.range[0] === alif.start && a.range[1] === alif.end)) {
@@ -1118,9 +1136,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (openingIndexes.has(word.index) || !QALQALAH_LETTERS.has(letter.base)) continue;
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const bothFinal = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
-    const audibleRawm = stopVowel === "rawm" && originalStopVowel(word, haApproach) !== null;
     const deletedZaidah = next?.base === SMALL_YEH && i + 1 === word.letters.length - 1 &&
       out.some(a => a.rule === "ya-zaidah" && a.range[0] === next.start && a.wajh?.selected === "hadhf");
+    const audibleRawm = stopVowel === "rawm" && originalStopVowel(word, haApproach, deletedZaidah) !== null;
     if ((!next || deletedZaidah) && (stopped || bothFinal) && letter.tanwin !== "fath" && !audibleRawm) {
       const meta = RULE_META["qalqalah-kubra"];
       out.push({ rule: "qalqalah-kubra", name: meta.name, range: [letter.start, letter.end],
@@ -1165,8 +1183,10 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   }
   out.push(...raaa(verse, opts, choices, out));
   out.push(...azraqRa(verse, opts, out));
+  stoppedAddedYaRa(verse, opts, out);
+  confirmNaqlArid(verse, opts, out);
   out.push(...aridMadd(verse, opts, out));
-  out.push(...stopLinMadd(verse, opts));
+  out.push(...stopLinMadd(verse, opts, out));
   out.push(...iwadMadd(verse, opts));
   out.push(...orthographic);
   // Classify the next verse from its letters, never from KFGQPC outcome marks.
@@ -1180,6 +1200,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       externalWasl = nextAnnotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start);
     }
   }
+  out.push(...restoredWaslMadd(verse, opts, out));
   out.push(...naturalMadd(verse, opts, out, externalWasl));
   // The sourced isri imperative has a connecting, not transferred, hamzah.
   for (const word of verse.words) if (tanwinSkeleton(word) === "اسر" && word.letters[0]?.vowel === "kasra") {

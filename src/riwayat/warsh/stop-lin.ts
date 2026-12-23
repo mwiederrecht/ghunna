@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { HAMZA_FAMILY } from "../../chars.js";
+import { HAMZA_FAMILY, SMALL_YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isLinLetter, type TokenizedVerse } from "../../tokenizer.js";
@@ -7,7 +7,7 @@ import { openingWords } from "./fawatih.js";
 import { originalStopLetter, originalStopVowel } from "./stop-vowel.js";
 
 /** Non-hamzah līn before a consonant made sākin at a stop. */
-export function stopLinMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+export function stopLinMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[] = []): Annotation[] {
   const selected = opts.riwayah?.maddLinStop ?? 6, chars = [...verse.text], out: Annotation[] = [];
   const opening = new Set(openingWords(verse, opts).map((w) => w.index));
   for (const word of verse.words) {
@@ -16,8 +16,11 @@ export function stopLinMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annot
     const stopped = opts.stopAt === word.index || (final && opts.mode === "stop");
     const both = final && opts.mode === "both" && opts.stopAt !== word.index;
     if (!stopped && !both) continue;
-    if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah)) continue;
-    const last = originalStopLetter(word), index = last ? word.letters.indexOf(last) - 1 : -1;
+    const added = word.letters.at(-1);
+    const dropped = added?.base === SMALL_YEH && existing.some(a => a.rule === "ya-zaidah" &&
+      a.range[0] === added.start && a.wajh?.selected === "hadhf");
+    if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah, dropped)) continue;
+    const last = originalStopLetter(word, dropped), index = last ? word.letters.indexOf(last) - 1 : -1;
     const lin = word.letters[index];
     if (!last || !lin || index < 1 || !isLinLetter(word.letters, index) || HAMZA_FAMILY.has(last.base) ||
         last.shadda || (!last.vowel && !last.tanwin) || last.tanwin === "fath") continue;

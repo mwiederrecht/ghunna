@@ -26,4 +26,11 @@ describe("Warsh stops on feminine endings", () => {
       expect(annotate(text, { riwayah: WARSH_AZRAQ, mode: "stop" }).some((a) => a.rule === "waqf-ta-maftuha")).toBe(false); // Regular plural -āt is not one of the listed singular spellings.
     }
   });
+  it("confirms the three constructions named by al-Wāfī on 378", () => {
+    for (const text of ["رَحْمَتُ اللَّهِ", "نِعْمَتُ اللَّهِ", "بَقِيَّتُ اللَّهِ"]) {
+      const ta = annotate(text, { riwayah: WARSH_AZRAQ, stopAt: 0 }).find(a => a.rule === "waqf-ta-maftuha");
+      expect(ta?.confidence, text).toBe("certain");
+      expect(ta?.derivation).toContain("378");
+    }
+  });
 });
