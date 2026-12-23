@@ -10,6 +10,7 @@ export interface FarshEntry {
   reading: { duri: readonly string[]; susi: readonly string[]; hafs: readonly string[] };
 }
 export const SELECTED_FARSH: readonly FarshEntry[] = [
+  { id: "min-warai-wa-kanat", lines: [415,870], reference: { duri: [19,4], susi: [19,4], hafs: [19,5] }, occurrence: 1, reading: { duri: ["possessive-ya-sakin"], susi: ["possessive-ya-sakin"], hafs: ["possessive-ya-sakin"] } },
   { id: "darasta-anam", lines: [657,658], reference: { duri: [6,106], susi: [6,106], hafs: [6,105] }, occurrence: 1, reading: { duri: ["alif-after-dal"], susi: ["alif-after-dal"], hafs: ["no-alif-after-dal"] } },
   { id: "innaha-anam", lines: [658], reference: { duri: [6,110], susi: [6,110], hafs: [6,109] }, occurrence: 1, reading: { duri: ["initial-hamza-kasra"], susi: ["initial-hamza-kasra"], hafs: ["initial-hamza-fatha"] } },
   { id: "qibalan-kahf", lines: [660], reference: { duri: [18,54], susi: [18,54], hafs: [18,55] }, occurrence: 1, reading: { duri: ["qaf-kasra-ba-fatha"], susi: ["qaf-kasra-ba-fatha"], hafs: ["qaf-damma-ba-damma"] } },

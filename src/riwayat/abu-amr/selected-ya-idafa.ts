@@ -166,7 +166,8 @@ export const YA_IDAFA_BEFORE_OTHER_SOUND: readonly YaIdafaEntry[] = [
   entry("bayti-baqara", 2, [414], "sakin"),
   entry("bayti-hajj", 22, [414], "sakin"),
   entry("shurakai-qalu", 41, [415], "sakin"),
-  entry("al-mawaliya-min-warai", 19, [415], "sakin"),
+  // The possessive yāʾ is in warāʾī, not in the preceding noun al-mawālī.
+  entry("min-warai-wa-kanat", 19, [415], "sakin"),
   entry("wa-liya-din", 109, [415], "sakin"),
   entry("mamati-lillah", 6, [416], "sakin"),
   entry("inna-ardi-wasia", 29, [416], "sakin"),

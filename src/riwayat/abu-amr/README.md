@@ -130,15 +130,27 @@ genitive reading of *wa-qawmi Nūḥ*. The poem's ḥāʾ code, al-Taysīr on
 al-Dhāriyāt, and Ghayth al-Nafl vol. 1 p. 556 all include him; the table
 uses kasra for both transmitters and retains this source discrepancy here.
 
+`source-phrase-idgham-audit.json` records 85 source-selected great-idghām
+sites in eleven phrase families named by al-Budūr: 55 first lām, 12 dāl,
+10 nūn, three mīm, two hāʾ, two kāf and one bāʾ. The source rules select the
+sites; the Sūsī print shows a merger at all 85. The four *naḥnu lahu* sites
+in the relevant al-Baqarah section agree with al-Budūr's explicit count.
+These are a subset, not a complete census.
+
 `farsh-1047-1083-audit.json` and `farsh-1088-1120-audit.json` check 34
 source-selected examples against edition-specific references and written
 letter contrasts. They are samples of those source ranges, not a claim that
 every entry or every word in the ranges has been reconciled.
 `tur-dhurriyya-audit.json` separately checks both plural descendant forms in
 al-Ṭūr and their singular Ḥafṣ counterparts, including the case vowels.
-`farsh-ya-inventories.ts` records the chapter-end possessive-yāʾ phrase lists
-from ten additional poem sections. It is a source inventory: it does not yet
-assign readings or edition-specific locations to those phrases.
+`farsh-ya-inventories.ts` records 42 chapter-end possessive-yāʾ phrase lists.
+`farsh-ya-readings.ts` connects their phrases to source readings; the expanded
+mapping and edition-specific word locations still need review. In the Maryam
+phrase *min warāʾī*, the possessive yāʾ belongs to
+*warāʾī*, not the preceding *al-mawālī*. The Yūsuf inventory treats
+al-Wāfī's two descriptions of *innahu rabbī aḥsana* as one occurrence,
+consistent with the poem's four *rabbī* positions; its corpus anchor remains
+to be checked.
 
 `alignment-residuals.json` records the provisional unmatched and weak pairs
 from the supplied three editions, with zero-based per-verse skeletal word
@@ -162,6 +174,8 @@ al-ʿAnkabūt passage is a verified exact skeletal match despite being a
 question for Abū ʿAmr and a statement for Ḥafṣ; *maliki* in al-Fātiḥa is
 another exact match despite the different alif length. Other exact skeletal
 matches can likewise hide differences and are not covered by these residual counts.
+The source and text checks also identify *dārasta*, *innahā* and *qibalan*
+as exact-skeleton matches with different sounds.
 `pattern-alignment-audit.json` adds 23 source-identified sound differences
 from the n-z-l, al-Nisāʾ, al-Baqarah, *ukul* and *rabwah* checks. All 23 are exact
 skeletal matches in both the Dūrī–Sūsī and Dūrī–Ḥafṣ alignments, even though
