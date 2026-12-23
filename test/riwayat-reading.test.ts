@@ -7,6 +7,7 @@ import { annotateShared } from "../src/riwayat/common/core.js";
 import { annotate } from "../src/engine.js";
 import { withMergerPartners } from "../src/riwayat/common/merger-reading.js";
 import { HAFS_MERGER_PAIRS } from "../src/riwayat/common/mergers.js";
+import { QALUN } from "../src/riwayah.js";
 
 function read(text: string, mode: "continue" | "stop" = "continue", opts: { stopAt?: number; startFresh?: boolean } = {}) {
   const verse = tokenize(text);
@@ -28,6 +29,11 @@ describe("reading resolver", () => {
     expect(read("رَحْمَةً", "stop").items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x0647 }));
     expect(read("خَيْرًا", "stop").items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x0631, sakin: false }));
     expect(read("خَيْرًا", "stop").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "fatha", length: "short", origin: expect.objectContaining({ letter: 2 }) }));
+  });
+  it("retains the long yāʾ after dropping a final fatḥah at a stop", () => {
+    for (const text of ["رَبِّيَ", "إِنِّيَ", "نَفْسِيَ"])
+      expect(read(text, "stop").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "kasra", length: "long", carrier: "ya" }));
+    expect(read("رَبِّيَ").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "fatha", length: "short" }));
   });
   it("resolves connecting hamzah at an utterance start and omits it in connection", () => {
     expect(read("ٱهْدِنَا", "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "kasra" }));
@@ -53,6 +59,11 @@ describe("reading resolver", () => {
     const text = "عَلِيمٌ ٱلْحَكِيمُ";
     expect(read(text).items).toContainEqual(expect.objectContaining({ kind: "tanwin", vowel: "damm", linkingVowel: "kasra" }));
     expect(read(text, "continue", { stopAt: 0 }).items.some((x) => x.kind === "tanwin" && x.linkingVowel !== undefined)).toBe(false);
+  });
+  it("parameterizes tanwīn before a ḍammah-starting waṣl word", () => {
+    const text = "عَلِيمٌ ٱدْعُوا۟", verse = tokenize(text), input = readingInput(verse, boundariesFor(verse, {}, "continue"));
+    expect(resolveReading(text, input).items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "kasra" }));
+    expect(resolveReading(text, input, undefined, QALUN).items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "damma" }));
   });
   // Al-Wāfī on Shāṭibiyyah 158–159 states that ṣilah is dropped at a stop.
   it("drops pronominal-hāʾ ṣilah and stops on the hāʾ itself", () => {

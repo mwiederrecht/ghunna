@@ -20,7 +20,7 @@ for (const line of CORPUS_LINES.split("\n")) {
 }
 const started = Date.now(), reasons = new Map<string, number>(), examples = new Map<string, string[]>();
 const anaEvidence = new Map<string, number>();
-let words = 0, resolvedWords = 0, readings = 0;
+let words = 0, resolvedWords = 0, readings = 0, zeroInvariantVerses = 0;
 for (const row of rows) {
   const ref = `${row.sura_no}:${row.aya_no}`, text = corpus.get(row.sura_no, row.aya_no)!;
   const tokens = tokenize(text, { profile: "kfgqpc" });
@@ -39,6 +39,10 @@ for (const row of rows) {
     }
     if (covered.size !== tokens.words.reduce((n, word) => n + word.letters.length, 0)) throw new Error(`Missing source origin at ${ref}`);
     if (mode === "continue" && !Object.keys(boundaries).length) {
+      const raw = readingInput(tokens, boundariesFor(tokens, {}, "continue"));
+      const altered = raw.map((item) => item.kind === "position" ? { ...item, position: { ...item.position, silent: "always" as const } } : item);
+      if (JSON.stringify(qalunReading(text, altered, opts)) !== JSON.stringify(reading)) throw new Error(`Printed zero affected the reading at ${ref}`);
+      zeroInvariantVerses++;
       resolvedWords += tokens.words.length - unknownWords.size;
       for (const [word, reason] of unknownWords) {
         reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
@@ -57,5 +61,5 @@ for (const row of rows) {
     readings++;
   }
 }
-console.log(JSON.stringify({ verses: corpus.size, words, resolvedWords, readings, elapsedMs: Date.now() - started,
+console.log(JSON.stringify({ verses: corpus.size, words, resolvedWords, readings, zeroInvariantVerses, elapsedMs: Date.now() - started,
   unresolvedWords: Object.fromEntries(reasons), examples: Object.fromEntries(examples), anaPrintedEvidence: Object.fromEntries(anaEvidence) }, null, 2));

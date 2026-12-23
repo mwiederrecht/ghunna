@@ -24,6 +24,7 @@ for (const line of CORPUS_LINES.split("\n")) {
   source.set(line.slice(0, j), line.slice(j + 1));
 }
 const counts = new Map<string, { marked: number; unmarked: number }>();
+const examples = new Map<string, string[]>();
 let unclassified = 0;
 for (const row of rows) {
   const text = corpus.get(row.sura_no, row.aya_no)!, tokens = tokenize(text, { profile: "kfgqpc" });
@@ -43,6 +44,9 @@ for (const row of rows) {
     const result = counts.get(annotation.rule) ?? { marked: 0, unmarked: 0 };
     result[marked ? "marked" : "unmarked"]++;
     counts.set(annotation.rule, result);
+    const key = `${annotation.rule}:${marked ? "marked" : "unmarked"}`, refs = examples.get(key) ?? [];
+    if (refs.length < 8) refs.push(`${row.sura_no}:${row.aya_no}:${item.origin.word}:${item.origin.letter}`);
+    examples.set(key, refs);
   }
 }
-console.log(JSON.stringify({ verses: rows.length, unclassified, byRule: Object.fromEntries(counts) }, null, 2));
+console.log(JSON.stringify({ verses: rows.length, unclassified, byRule: Object.fromEntries(counts), examples: Object.fromEntries(examples) }, null, 2));

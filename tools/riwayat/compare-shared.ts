@@ -120,3 +120,4 @@ console.log("rule\tsame\tonly-core\tonly-engine\tpaired-count-difference\tcore s
 for (const [rule, row] of [...totals].sort(([a], [b]) => a.localeCompare(b)))
   console.log(`${rule}\t${row.same}\t${row.onlyCore}\t${row.onlyEngine}\t${row.countDifference}\t${row.coreSpanExamples.join(", ")}\t${row.engineSpanExamples.join(", ")}`);
 console.log(JSON.stringify({ explainedSpanDifferences: Object.fromEntries(explanations), unexplainedSpanDifferences: unknownCount, examples: unknown }, null, 2));
+if (unknownCount) process.exitCode = 1;

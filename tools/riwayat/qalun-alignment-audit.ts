@@ -44,5 +44,5 @@ for (const row of rows) {
     examples.set(detail, refs);
   }
 }
-console.log(JSON.stringify([...counts].sort((a, b) => b[1] - a[1]).slice(0, 80)
+console.log(JSON.stringify([...counts].sort((a, b) => b[1] - a[1]).slice(0, 25)
   .map(([pattern, count]) => ({ pattern, count, examples: examples.get(pattern) })), null, 2));

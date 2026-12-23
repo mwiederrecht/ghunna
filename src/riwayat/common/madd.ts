@@ -10,6 +10,16 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
   reading.items.forEach((item, index) => {
     if (item.kind !== "vowel" || item.length !== "long" || item.opening || item.cause === "hamza-fasl") return;
     if (item.lexeme === "ana" && reading.anaReadings?.some((choice) => choice.origin.word === item.origin.word && choice.origin.letter === item.origin.letter)) return;
+    const override = reading.maddOverrides?.find((choice) => choice.origin.word === item.origin.word && choice.origin.letter === item.origin.letter);
+    if (override) {
+      const annotation = emitRule(reading, override.rule, item.origin, override.end);
+      annotation.counts = override.selected;
+      annotation.wajh = { selected: String(override.selected), options: override.options.map(String) };
+      annotation.citation = { text: "shatibiyyah", lines: [...override.poemLines] };
+      annotation.derivation = override.description;
+      out.push(annotation);
+      return;
+    }
     if (item.cause === "iwad") {
       const first = item.governingOrigin ?? item.origin;
       const origin = { ...first, range: [first.range[0], item.origin.range[1]] as const };
@@ -56,6 +66,10 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
     }
     const annotation = emitRule(reading, rule, item.origin, end, nextBase);
     annotation.counts = counts;
+    if (rule === "madd-munfasil" && params.maddMunfasilOptions) {
+      if (!params.maddMunfasilOptions.includes(counts)) throw new RangeError("Selected munfaṣil duration is not available");
+      annotation.wajh = { selected: String(counts), options: params.maddMunfasilOptions.map(String) };
+    }
     if (rule === "madd-arid-lissukun") annotation.wajh = { selected: String(counts), options: ["2", "4", "6"] };
     out.push(annotation);
   });

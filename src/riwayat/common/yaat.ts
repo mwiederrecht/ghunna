@@ -22,13 +22,13 @@ export function withYaat(reading: Reading, params: RiwayahParams, policy: YaPoli
     suppress = undefined;
     const isYa = item.kind === "consonant" && item.base === YEH || item.kind === "vowel" && item.length === "long" && item.carrier === "ya" ||
       item.kind === "omitted" && item.base === YEH;
-    if (!isYa || !("origin" in item) || item.kind === "hamzah" || item.kind === "tanwin" || item.kind === "wasl" || item.kind === "unresolved") { items.push(item); return; }
+    if (!isYa) { items.push(item); return; }
     const decision = policy(item, reading, params);
     if (!decision) { items.push(item); return; }
     if (!decision.options.includes(decision.selected) || !decision.poemLines.length) throw new RangeError("Invalid yāʾ reading");
     // A stop suppresses the final vowel. The policy may provide a different
     // stop choice, but an open yāʾ is not carried through a stop.
-    if (decision.action === "open" && item.kind === "consonant" && item.stopTail) { items.push(item); return; }
+    if (decision.action === "open" && (item.kind === "consonant" || item.kind === "vowel") && item.stopTail) { items.push(item); return; }
     let previous: ReadingItem | undefined;
     for (let i = index - 1; i >= 0; i--) {
       const candidate = reading.items[i]!;

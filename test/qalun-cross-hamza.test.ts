@@ -7,6 +7,7 @@ import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
 import { crossHamzaRules, withCrossHamzas } from "../src/riwayat/common/cross-hamza.js";
 import { maddRules } from "../src/riwayat/common/madd.js";
 import { qalunCrossHamzaPolicy } from "../src/riwayat/qalun/cross-hamza.js";
+import { qalunReading } from "../src/riwayat/qalun/reading.js";
 
 function read(text: string, params = QALUN, verseRef = { surah: 2, ayah: 1 }, stopAt?: number) {
   const tokens = tokenize(text), boundaries = boundariesFor(tokens, stopAt === undefined ? {} : { stopAt }, "continue");
@@ -31,5 +32,18 @@ describe("Qālūn's general two-word hamzah policy", () => {
     expect(crossHamzaRules(read("جَآءَ أَمْرُنَا", QALUN, { surah: 2, ayah: 1 }, 0))).toEqual([]);
     expect(crossHamzaRules(read("شَآءَ ٱللَّهُ"))).toEqual([]);
     expect(crossHamzaRules(read("بِالسُّوٓءِ إِلَّا", QALUN, { surah: 12, ayah: 53 }))).toEqual([]);
+  });
+  it("recovers an elided first hamzah from the independently aligned word", () => {
+    for (const [target, source] of [["جَا أَمْرُنَا", "جَآءَ أَمْرُنَا"], ["سَوَا أَمْرٌ", "سَوَآءَ أَمْرٌ"], ["شَا أَنْشَرَهُ", "شَآءَ أَنْشَرَهُ"]] as const) {
+      const tokens = tokenize(target, { profile: "kfgqpc" }), alignedSourceWords = tokenize(source).words;
+      const readAt = (stop = false) => withCrossHamzas({ ...qalunReading(target, readingInput(tokens, boundariesFor(tokens, stop ? { stopAt: 0 } : {}, "continue")),
+        { alignedSourceWords, riwayah: QALUN }), verseRef: { surah: 2, ayah: 5 } }, QALUN, qalunCrossHamzaPolicy);
+      const connected = readAt();
+      expect(connected.items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
+      expect(connected.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "omitted", origin: expect.objectContaining({ word: 0 }) }));
+      expect(maddRules(connected, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 2 }));
+      expect(crossHamzaRules(readAt(true))).toEqual([]);
+      expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
+    }
   });
 });

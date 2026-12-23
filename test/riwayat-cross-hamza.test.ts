@@ -30,6 +30,7 @@ describe("table-driven two-word hamzah treatments", () => {
   it("does not apply across a stop or to a connecting hamzah", () => {
     expect(crossHamzaRules(read("جَآءَ أَمْرُنَا", 0))).toEqual([]);
     expect(crossHamzaRules(read("شَآءَ ٱللَّهُ"))).toEqual([]);
+    expect(crossHamzaRules(read("ءَا أَمْرُنَا"))).toEqual([]);
   });
   it("resolves a following verse without making its offsets local", () => {
     const raw = (text: string, stop = false) => {

@@ -6,6 +6,7 @@ import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
 import { inWordHamzaRules, withInWordHamzas } from "../src/riwayat/common/inword-hamza.js";
 import { qalunInWordHamzaPolicy } from "../src/riwayat/qalun/inword-hamza.js";
+import { qalunReading } from "../src/riwayat/qalun/reading.js";
 
 function result(text: string, verseRef = { surah: 2, ayah: 5 }) {
   const tokens = tokenize(text);
@@ -25,5 +26,29 @@ describe("Qālūn's one-word hamzah policy", () => {
   it("leaves triple-hamzah verses and unrelated words to their own rules", () => {
     expect(result("أَأَنذَرْتَ", { surah: 20, ayah: 71 })).toEqual([]);
     expect(result("أَمَرَ")).toEqual([]);
+  });
+  it("recovers a written separating alif and softened hamzah without a printed hint", () => {
+    for (const [target, source] of [["ءَٰا۬نذَرْتَ", "ءَأَنذَرْتَ"], ["ءَٰا۬سْلَمْتُمْ", "ءَأَسْلَمْتُمْ"], ["ءَٰا۬قْرَرْتُمْ", "ءَأَقْرَرْتُمْ"]] as const) {
+      for (const text of [target, target.replace("۬", "")]) {
+        const tokens = tokenize(text, { profile: "kfgqpc" });
+        const resolved = qalunReading(text, readingInput(tokens, boundariesFor(tokens, { startFresh: true }, "continue")), { alignedSourceWords: tokenize(source).words });
+        const reading = withInWordHamzas({ ...resolved, verseRef: { surah: 2, ayah: 5 } }, QALUN, qalunInWordHamzaPolicy);
+        expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
+        expect(reading.items.filter((item) => item.kind === "vowel" && item.cause === "hamza-fasl")).toHaveLength(1);
+        expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ letter: 2 }) }));
+        expect(inWordHamzaRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", counts: 2 }));
+      }
+    }
+  });
+  it("recovers the softened aʾimmah hamzah without adding an alif", () => {
+    for (const target of ["أَي۪مَّةَ", "أَيمَّةَ"]) {
+      const tokens = tokenize(target, { profile: "kfgqpc" });
+      const resolved = qalunReading(target, readingInput(tokens, boundariesFor(tokens, {}, "continue")), { alignedSourceWords: tokenize("أَئِمَّةَ").words });
+      const reading = withInWordHamzas({ ...resolved, verseRef: { surah: 9, ayah: 12 } }, QALUN, qalunInWordHamzaPolicy);
+      expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
+      expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened" }));
+      expect(reading.items.some((item) => item.kind === "vowel" && item.cause === "hamza-fasl")).toBe(false);
+      expect(inWordHamzaRules(reading)).toContainEqual(expect.objectContaining({ wajh: { selected: "soften-without-alif", options: ["soften-without-alif"] } }));
+    }
   });
 });

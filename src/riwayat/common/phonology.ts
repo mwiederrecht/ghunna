@@ -14,10 +14,10 @@ export interface SoundOrigin {
 /** A sound after the recitation-specific reading has resolved its spelling. */
 export type Sound = (
   | { readonly kind: "consonant"; readonly origin: SoundOrigin; readonly base: number; readonly geminated: boolean; readonly article: boolean; readonly sakin?: boolean; readonly originalSakin?: boolean; readonly lin?: boolean; readonly opening?: boolean; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly lexeme?: "taamanna"; readonly performance?: "ishmam" | "ikhtilas"; readonly haKinayah?: "sila" | "qasr"; readonly haKinayahStop?: "allow" | "restricted"; readonly haKinayahStopDispute?: boolean; readonly haKinayahStopApproach?: "restricted" | "allow-all"; readonly haKinayahOptions?: readonly ("sila" | "qasr")[]; readonly haKinayahLines?: readonly number[]; readonly mimJam?: "sukun" | "sila" | "junction" | "stop"; readonly sourceBase?: number; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
-  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly carrier?: "alif" | "ya" | "waw"; readonly quality?: "imala" | "taqlil"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
+  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly carrier?: "alif" | "ya" | "waw"; readonly stopTail?: boolean; readonly quality?: "imala" | "taqlil"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
   | { readonly kind: "hamzah"; readonly origin: SoundOrigin; readonly state: "realized" | "softened" | "replaced" | "omitted"; readonly vowel: Vowel | null; readonly base?: number; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
   | { readonly kind: "tanwin"; readonly origin: SoundOrigin; readonly vowel: Tanwin; readonly linkingVowel?: Vowel }
-  | { readonly kind: "wasl"; readonly origin: SoundOrigin; readonly state: "realized" | "omitted"; readonly vowel: Vowel | null; readonly naql?: boolean }
+  | { readonly kind: "wasl"; readonly origin: SoundOrigin; readonly state: "realized" | "omitted"; readonly vowel: Vowel | null; readonly startVowel?: Vowel; readonly naql?: boolean }
   | { readonly kind: "omitted"; readonly origin: SoundOrigin; readonly reason: string; readonly base?: number; readonly lexeme?: "ana" }
   | { readonly kind: "unresolved"; readonly origin: SoundOrigin; readonly reason: string }
 ) & {
@@ -52,6 +52,17 @@ export interface Reading {
   readonly lexicalChoices?: readonly LexicalChoice[];
   readonly vowelChoices?: readonly VowelChoice[];
   readonly openingJunctions?: readonly OpeningJunction[];
+  readonly maddOverrides?: readonly MaddOverride[];
+}
+
+export interface MaddOverride {
+  readonly origin: SoundOrigin;
+  readonly end: number;
+  readonly rule: "madd-munfasil" | "madd-muttasil" | "madd-tabii" | "madd-lazim-kalimi-mukhaffaf";
+  readonly selected: number;
+  readonly options: readonly number[];
+  readonly poemLines: readonly number[];
+  readonly description: string;
 }
 
 export interface OpeningJunction {

@@ -24,9 +24,13 @@ export interface RiwayahParams {
   name: { arabic: string; english: string };
   /** madd lengths in counts (ḥarakāt) */
   maddMunfasil: number;
+  /** Allowed durations, in preferred order, when the road offers a choice. */
+  maddMunfasilOptions?: readonly number[];
   maddMuttasil: number;
   maddLazim: number;
   saktSites: readonly SaktSite[];
+  /** Vowel used by an ordinary sākin before a connecting hamzah. */
+  waslSakinVowel?: "kasra" | "follow-start";
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
@@ -38,6 +42,8 @@ export interface RiwayahParams {
   taaddu?: "ikhtilas" | "sukun";
   yahiddi?: "ikhtilas" | "sukun";
   yakhissimun?: "ikhtilas" | "sukun";
+  /** Qālūn's two hāʾ readings in yaʾtihi muʾminan. */
+  yatihiHa?: "qasr" | "sila";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
@@ -162,6 +168,6 @@ export const QALUN: RiwayahParams = {
   id: "qalun-abu-nashit-shatibiyyah",
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
-  maddMunfasil: 2, maddMuttasil: 4, maddLazim: 6,
-  saktSites: [], inputProfile: "kfgqpc", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar",
+  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddLazim: 6,
+  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar",
 };

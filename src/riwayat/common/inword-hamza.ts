@@ -21,19 +21,21 @@ export function withInWordHamzas(reading: Reading, params: RiwayahParams, policy
   const occupied = new Set<number>();
   reading.items.forEach((first, index) => {
     if (first.kind !== "hamzah" || first.state !== "realized" || first.vowel === null || occupied.has(index)) return;
-    let j = index + 1;
+    let j = index + 1, existingSeparator = false;
     while (j < reading.items.length) {
       const item = reading.items[j]!;
       if (item.kind === "vowel" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter && item.length === "short") { j++; continue; }
+      if (item.kind === "vowel" && item.origin.word === first.origin.word && item.cause === "hamza-fasl" && !existingSeparator) { existingSeparator = true; j++; continue; }
       break;
     }
     const second = reading.items[j];
     if (!second || second.kind !== "hamzah" || second.state !== "realized" ||
-        second.origin.word !== first.origin.word || second.origin.letter !== first.origin.letter + 1 || occupied.has(j)) return;
+        second.origin.word !== first.origin.word || second.origin.letter !== first.origin.letter + (existingSeparator ? 2 : 1) || occupied.has(j)) return;
     const decision = policy(first, second, reading, params);
     if (!decision) return;
+    if (existingSeparator && !decision.insertAlif) return;
     if (!decision.options.includes(decision.selected) || !decision.poemLines.length) throw new RangeError("Invalid one-word hamzah decision");
-    if (decision.insertAlif) insertions.set(j, [{ kind: "vowel", origin: first.origin, vowel: "fatha", length: "long", cause: "hamza-fasl" }]);
+    if (decision.insertAlif && !existingSeparator) insertions.set(j, [{ kind: "vowel", origin: first.origin, vowel: "fatha", length: "long", cause: "hamza-fasl" }]);
     if (decision.action !== "keep") {
       const state = decision.action === "omit" ? "omitted" : decision.action.startsWith("soften-") ? "softened" : "replaced";
       replacements.set(j, { ...second, state, ...(state === "omitted" ? { vowel: null } : {}) });

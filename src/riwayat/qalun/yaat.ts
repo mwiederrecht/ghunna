@@ -1,4 +1,4 @@
-import { ALEF, HEH, MEEM, WAW, YEH } from "../../chars.js";
+import { ALEF, HAH, MEEM, WAW, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { LexicalChoice, ReadingItem } from "../common/phonology.js";
@@ -12,7 +12,7 @@ export const QALUN_YAAT: readonly FarshEntry<"sukun">[] = [
 
 export function qalunMahyaya(positions: readonly ReadingPosition[], start: boolean, stop: boolean, params: RiwayahParams):
   { items: ReadingItem[]; choice: LexicalChoice } | undefined {
-  if (positions.length !== 6 || positions.some((p, i) => p.base !== [WAW, MEEM, HEH, YEH, ALEF, YEH][i])) return undefined;
+  if (positions.length !== 6 || positions.some((p, i) => p.base !== [WAW, MEEM, HAH, YEH, ALEF, YEH][i])) return undefined;
   if (params.mahyaya !== undefined && params.mahyaya !== "sukun") throw new RangeError("Qālūn reads maḥyāya with sukūn");
   const normalized = positions.map((p, i) => i === 5 ? { ...p, vowel: null, tanwin: null, shadda: false, sukun: true, silent: null } : p);
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },

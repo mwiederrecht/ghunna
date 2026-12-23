@@ -27,7 +27,7 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
     let j = index + 1;
     while (j < reading.items.length) {
       const item = reading.items[j]!;
-      if (item.kind === "vowel" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter) { j++; continue; }
+      if (item.kind === "vowel" && item.length === "short" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter) { j++; continue; }
       if (item.kind === "omitted" && item.origin.word === first.origin.word) { j++; continue; }
       break;
     }

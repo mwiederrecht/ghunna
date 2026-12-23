@@ -16,6 +16,8 @@ export interface ReadingPosition {
   readonly silent: "always" | "wasl" | null;
   /** Lexical identity supplied independently of printed outcome marks. */
   readonly lexeme?: "ana";
+  /** A recitation-specific reader independently identifies the separator. */
+  readonly role?: "hamza-fasl";
 }
 
 export type ReadingInputItem =

@@ -1,0 +1,49 @@
+import type { Annotation } from "../../annotation.js";
+import { QALUN } from "../../riwayah.js";
+import type { TokenizedVerse } from "../../tokenizer.js";
+import { annotateWithProfile, sharedRulePasses, type SharedAnnotateOptions, type SharedProfile } from "../common/core.js";
+import { withMimJam, mimJamRules } from "../common/mim-jam.js";
+import { PRONOMINAL_MIM } from "../common/plural-mim.js";
+import { withHaKinayah, haKinayahRules } from "../common/ha-kinayah.js";
+import { withInWordHamzas, inWordHamzaRules } from "../common/inword-hamza.js";
+import { withCrossHamzas, crossHamzaRules } from "../common/cross-hamza.js";
+import { withInclinations, inclinationRules } from "../common/inclination.js";
+import { withSpecialMergers } from "../common/special-mergers.js";
+import { withMergerPartners } from "../common/merger-reading.js";
+import { HAFS_MERGER_PAIRS } from "../common/mergers.js";
+import { stopPerformance } from "../common/stop-performance.js";
+import { lexicalRules } from "../common/lexical-readings.js";
+import { qalunReading } from "./reading.js";
+import { qalunAnaReading, qalunAnaRules } from "./ana.js";
+import { qalunInWordHamzaPolicy } from "./inword-hamza.js";
+import { qalunCrossHamzaPolicy } from "./cross-hamza.js";
+import { qalunInclinationPolicy } from "./inclination.js";
+import { qalunHaPolicy } from "./ha-kinayah.js";
+import { QALUN_SPECIAL_MERGERS } from "./farsh.js";
+import { qalunSurahJoin } from "./surah-join.js";
+
+/** Experimental composition for corpus evaluation. It is deliberately not
+ * registered until the unresolved-word and neighbour-alignment audits pass. */
+export const QALUN_PROFILE: SharedProfile = {
+  inputProfile: "kfgqpc",
+  read: qalunReading,
+  transforms: [
+    (reading, params) => withMimJam(reading, params, PRONOMINAL_MIM),
+    (reading, params) => withHaKinayah(reading, qalunHaPolicy(params)),
+    stopPerformance,
+    (reading, params) => withInWordHamzas(reading, params, qalunInWordHamzaPolicy),
+    (reading, params) => withCrossHamzas(reading, params, qalunCrossHamzaPolicy),
+    qalunAnaReading,
+    (reading, params) => withInclinations(reading, qalunInclinationPolicy(params)),
+    (reading, params) => withSpecialMergers(reading, params, QALUN_SPECIAL_MERGERS),
+    (reading) => withMergerPartners(reading, HAFS_MERGER_PAIRS),
+  ],
+  passes: [...sharedRulePasses(HAFS_MERGER_PAIRS), mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
+    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin],
+};
+
+export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] {
+  const params = opts.riwayah ?? QALUN;
+  if (params.id !== QALUN.id) throw new RangeError("Qālūn profile requires Qālūn parameters");
+  return annotateWithProfile(verse, { ...opts, riwayah: params }, QALUN_PROFILE);
+}

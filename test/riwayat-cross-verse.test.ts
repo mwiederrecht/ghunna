@@ -5,7 +5,7 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
 import { crossVerseJunction } from "../src/riwayat/common/verse-junction.js";
-import { HAFS_SHATIBIYYAH } from "../src/riwayah.js";
+import { HAFS_SHATIBIYYAH, QALUN } from "../src/riwayah.js";
 
 describe("shared joins between verses", () => {
   it("derives nūn, tanwīn and mīm rules from the next verse", () => {
@@ -36,6 +36,15 @@ describe("shared joins between verses", () => {
     expect(join("عَلِيمٌ", "ٱلْبَيْتِ").items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "kasra" }));
     expect(join("مِنْ", "ٱلْبَيْتِ").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "fatha", cause: "wasl-surface" }));
     expect(join("إِنْ", "ٱلْبَيْتِ").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "kasra", cause: "wasl-surface" }));
+  });
+  it("chooses the joining vowel from the recitation and following word", () => {
+    const read = (text: string) => { const tokens = tokenize(text); return resolveReading(text, readingInput(tokens, boundariesFor(tokens, {}, "continue"))); };
+    const join = (text: string, next: string, params = QALUN) => crossVerseJunction({ ...read(text), following: read(next) }, params);
+    expect(join("عَلِيمٌ", "ٱدْعُوا۟").items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "damma" }));
+    expect(join("عَلِيمٌ", "ٱمْشُوا۟").items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "kasra" }));
+    expect(join("عَلِيمٌ", "ٱدْعُوا۟", HAFS_SHATIBIYYAH).items).toContainEqual(expect.objectContaining({ kind: "tanwin", linkingVowel: "kasra" }));
+    expect(join("لَكُمْ", "ٱلْحَمْدُ").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "damma", cause: "wasl-surface" }));
+    expect(join("قَدْ", "ٱدْعُوا۟").items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "damma", cause: "wasl-surface" }));
   });
   it("uses connected preceding sounds for the divine name and honors a fresh start", () => {
     const name = tokenize("ٱللَّهُ");

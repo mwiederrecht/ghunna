@@ -5,6 +5,7 @@ import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingItem, VowelChoice } from "../common/phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
 import { resolveReading } from "../common/resolve-reading.js";
+import { qalunSeparators } from "./separators.js";
 
 type ReducedParameter = "nimma" | "taaddu" | "yahiddi" | "yakhissimun";
 type Site = Extract<FarshEntry<"ikhtilas" | "sukun">, { readonly surah: number }> & {
@@ -34,7 +35,7 @@ export function qalunReducedVowel(site: Site, positions: readonly ReadingPositio
     tanwin: null, sukun: selected === "sukun", shadda: false, silent: null } :
     i === site.vowelIndex + 1 ? { ...p, shadda: true } : p);
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
+    ...qalunSeparators(normalized).map((position): ReadingInputItem => ({ kind: "position", position })),
     { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
   const items = resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary")
     .map((item): ReadingItem => item.kind === "vowel" && item.origin.letter === site.vowelIndex && selected === "ikhtilas" ? { ...item, intensity: "ikhtilas" } : item);

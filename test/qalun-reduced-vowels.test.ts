@@ -6,6 +6,7 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
+import { maddRules } from "../src/riwayat/common/madd.js";
 import { QALUN_REDUCED_VOWELS } from "../src/riwayat/qalun/reduced-vowels.js";
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
@@ -25,6 +26,7 @@ describe("Qālūn's shortened vowels", () => {
       expect(sakin.items).toContainEqual(expect.objectContaining({ kind: "consonant", sakin: true, origin: expect.objectContaining({ word: site.word, letter: site.vowelIndex }) }));
       expect(sakin.items).toContainEqual(expect.objectContaining({ kind: "consonant", geminated: true, origin: expect.objectContaining({ word: site.word, letter: site.vowelIndex + 1 }) }));
       expect(shortened.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word)).toBe(false);
+      if (site.parameter === "taaddu") expect(maddRules(shortened, QALUN).some((a) => a.rule === "madd-lazim-kalimi-mukhaffaf" && a.range[0] >= shortened.vowelChoices![0]!.origin.range[0])).toBe(false);
     }
   });
   it("preserves the chosen internal vowel at a stop and a fresh start", () => {
