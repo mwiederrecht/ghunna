@@ -83,8 +83,8 @@ export type RuleId =
 export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "tashil-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "izhar-riwayah">;
 
 export interface SourceRef {
-  /** Which classical text: citation targets in docs/sources/. */
-  text: "tuhfah" | "jazariyyah" | "shatibiyyah";
+  /** Which classical text; durār is Ibn Barrī's al-Durar al-Lawāmiʿ. */
+  text: "tuhfah" | "jazariyyah" | "shatibiyyah" | "durar";
   /** Line number(s) in the numbered source file. */
   lines: number[];
 }

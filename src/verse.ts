@@ -153,9 +153,10 @@ export function annotateVerse(
   const annotations = prepared ? annotateTokens(prepared.tokens, engineOpts) : annotate(text, engineOpts);
   const result: VerseAnnotationResult = { surah, ayah, text, annotations, riwayah: riwayah.id };
   if (opts.basmalah && opts.corpus && nextSurahText && opts.mode !== "stop") {
+    const lastAligned = aligned?.at(-1);
     result.basmalah = annotateBasmalahJunction({ performance: opts.basmalah, corpus: opts.corpus, tanzil: loadCorpus(),
       riwayah, surah, precedingText: text, followingText: nextSurahText,
-      ...(aligned?.at(-1) ? { alignedPreviousWord: aligned.at(-1) } : {}) });
+      ...(lastAligned ? { alignedPreviousWord: lastAligned } : {}) });
   }
   return result;
 }

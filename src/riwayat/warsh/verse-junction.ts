@@ -162,9 +162,10 @@ export function verseFinalTwoHamza(verse: TokenizedVerse, opts: WarshJunctionOpt
   const following = tokenize(opts.followingText, { profile: "kfgqpc" });
   const first = following.words[0]?.letters[0];
   if (!first) return [];
-  const nextOpts: AnnotateOptions = { ...opts, mode: "continue", stopAt: undefined, startFresh: false,
-    precedingText: verse.text, followingText: undefined, nextSurah: undefined,
-    alignedSourceWords: opts.alignedNextWord ? [opts.alignedNextWord] : undefined };
+  const { stopAt: _stopAt, followingText: _followingText, nextSurah: _nextSurah,
+    alignedSourceWords: _alignedSourceWords, ...nextContext } = opts;
+  const nextOpts: AnnotateOptions = { ...nextContext, mode: "continue", startFresh: false,
+    precedingText: verse.text, ...(opts.alignedNextWord ? { alignedSourceWords: [opts.alignedNextWord] } : {}) };
   return crossHamza(following, nextOpts).filter(a => a.rule === "hamzatayn-kalimatayn" && a.range[0] === first.start).map(a => ({
     ...a, range: [hamza.start, hamza.end] as [number, number],
     trigger: { ...a.trigger, letters: [...verse.text].slice(hamza.start, hamza.end).join("") },
@@ -274,10 +275,12 @@ export function verseInitialJunction(verse: TokenizedVerse, opts: WarshJunctionO
     { surah: currentRef ? currentRef.surah - 1 : 0, ayah: 0 };
   const alignedPrevious: (Word | undefined)[] = [];
   alignedPrevious[previous.words.length - 1] = opts.alignedPreviousWord;
-  const junctionOpts: WarshJunctionOptions = { ...opts, mode: "continue", stopAt: undefined,
+  const { stopAt: _stopAt, nextSurah: _nextSurah, alignedNextWord: _alignedNextWord, ...junctionContext } = opts;
+  const nextAligned = opts.alignedSourceWords?.[0];
+  const junctionOpts: WarshJunctionOptions = { ...junctionContext, mode: "continue",
     verseRef: previousRef, followingText: verse.text,
-    nextSurah: currentRef?.ayah === 1 ? currentRef.surah : undefined,
-    alignedSourceWords: alignedPrevious, alignedNextWord: opts.alignedSourceWords?.[0] };
+    ...(currentRef?.ayah === 1 ? { nextSurah: currentRef.surah } : {}),
+    alignedSourceWords: alignedPrevious, ...(nextAligned ? { alignedNextWord: nextAligned } : {}) };
   const rules = [...verseFinalNoon(previous, junctionOpts, []), ...verseFinalConsonantNaql(previous, junctionOpts, []),
     ...verseFinalConsonantBeforeWasl(previous, junctionOpts, []), ...verseFinalMim(previous, junctionOpts, [])];
   const opening = openingWords(verse, opts).length > 0;

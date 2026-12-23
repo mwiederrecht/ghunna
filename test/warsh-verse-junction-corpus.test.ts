@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, HAMZAT_WASL, HAMZA_FAMILY, IKHFA_LETTERS, LAM_REH, MEEM, NOON, SEEN, SMALL_WAW, SMALL_YEH, THROAT_LETTERS, WAW, YANMU, YEH } from "../src/chars.js";
+import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, HAMZAT_WASL, HAMZA_FAMILY, HEH, IKHFA_LETTERS, KAF, LAM_REH, MEEM, NOON, SEEN, SMALL_WAW, SMALL_YEH, TEH, THROAT_LETTERS, WAW, YANMU, YEH } from "../src/chars.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { CORPUS_LINES } from "../src/corpus-data.js";
 import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
@@ -292,9 +292,12 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
           tanwinSkeleton(nextSource) !== tanwinSkeleton(nextWord) || nextSource.letters[0]?.base !== HAMZAT_WASL ||
           HAMZA_FAMILY.has(nextSource.letters[2]?.base ?? -1) || nextSource.letters[2]?.base === HAMZAT_WASL) continue;
       const original = source.letters.at(-1), before = source.letters.at(-2), carrier = word.letters.at(-1);
+      const pluralMim = original?.base === MEEM && !!before &&
+        (before.base === HEH && (before.vowel === "kasra" || before.vowel === "damma") ||
+         [KAF, TEH].includes(before.base) && before.vowel === "damma");
       if (!original || !carrier || original.base !== carrier.base ||
           [ALEF, ALEF_MAKSURA, DAGGER_ALIF, SMALL_WAW, SMALL_YEH, NOON].includes(original.base) ||
-          !(original.sukun || !original.vowel && !original.tanwin && !original.shadda) ||
+          !(original.sukun || !original.vowel && !original.tanwin && !original.shadda || pluralMim && original.vowel === "damma") ||
           original.base === WAW && before?.vowel === "damma" || original.base === YEH && before?.vowel === "kasra") continue;
       checked++;
       const joined = annotateVerse(surah, ayah, { corpus: corpus!, riwayah });

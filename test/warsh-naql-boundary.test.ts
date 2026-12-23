@@ -11,7 +11,8 @@ it("does not pronounce qalqalah on a consonant moved by cross-verse naql", () =>
   expect(joined.some(a => a.rule === "naql")).toBe(true);
   expect(joined.some(a => a.rule === "qalqalah-sughra")).toBe(false);
   expect(annotate("قَدْ", { ...opts, mode: "stop" }).some(a => a.rule === "qalqalah-kubra")).toBe(true);
-  const near = annotate("قَدْ", { ...opts, followingText: "وَقَعَ", alignedNextWord: tokenize("وَقَعَ").words[0]! });
+  const nearOptions = { ...opts, followingText: "وَقَعَ", alignedNextWord: tokenize("وَقَعَ").words[0]! };
+  const near = annotate("قَدْ", nearOptions);
   expect(near.some(a => a.rule === "naql")).toBe(false);
   expect(near.some(a => a.rule === "qalqalah-sughra")).toBe(true);
 });

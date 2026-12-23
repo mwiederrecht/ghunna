@@ -347,6 +347,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const lastWord = verse.words.at(-1)!;
     if (opts.stopAt !== lastWord.index) {
       const beforeBaraa = opts.nextSurah === 9;
+      const bright = [75, 83, 90, 104].includes(opts.nextSurah);
       const reverseOrRepeat = opts.nextSurah <= opts.verseRef.surah;
       const options = beforeBaraa ? ["waqf", "sakt", "wasl"] : reverseOrRepeat ? ["basmalah"] : ["sakt", "wasl", "basmalah"];
       const selected = beforeBaraa ? baraaBoundary : reverseOrRepeat ? "basmalah" : boundary;
@@ -356,10 +357,11 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         trigger: { letters: sounding(last.start, last.end), description: name.english },
         derivation: beforeBaraa ? "before Barāʾah the options are stopping, breathless pause, or joining, without basmalah" :
           reverseOrRepeat ? "repeating or reversing sūrahs requires basmalah at the following beginning" :
-          [75, 83, 90, 104].includes(opts.nextSurah) ?
+          bright ?
           "between the two sūrahs Warsh may use a breathless pause, joining, or basmalah; some teachers preferred basmalah here for those using sakt elsewhere, and sakt here for those using waṣl elsewhere, without a specific transmission; al-Wāfī reports the preferred general practice does not distinguish these sūrahs" :
           "between the two sūrahs Warsh may use a breathless pause, joining, or basmalah",
         citation: { text: "shatibiyyah", lines: beforeBaraa ? [105, 107] : [100, 101, 102, 103, 104, 107] },
+        otherCitations: [{ text: "durar", lines: beforeBaraa ? [42] : bright ? [36, 37, 38, 39, 40, 41, 45] : [36, 37, 38, 41, 45] }],
         waqfDependent: true, confidence: "certain", wajh: { selected, options },
         ...(selected === "basmalah" ? { boundaryWays: {
           allowed: [

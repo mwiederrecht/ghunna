@@ -16,6 +16,7 @@ describe("sūrah boundary context", () => {
       { afterSurah: "stop", afterBasmalah: "join" },
       { afterSurah: "join", afterBasmalah: "join" },
     ], forbidden: [{ afterSurah: "join", afterBasmalah: "stop" }] });
+    expect(marker?.otherCitations).toContainEqual({ text: "durar", lines: [36, 37, 38, 41, 45] });
   });
   it.skipIf(!corpus)("supplies the preceding sūrah only for an explicitly joined start", () => {
     const riwayah = { ...WARSH_AZRAQ, surahBoundary: "wasl" as const };
@@ -55,6 +56,7 @@ describe.skipIf(!corpus)("all consecutive boundaries", () => {
     for (const next of [74,75,76,82,83,84,89,90,91,103,104,105]) {
       const marker = annotate("عَلِيمٌ", { riwayah: WARSH_AZRAQ, verseRef: { surah: next - 1, ayah: 1 }, nextSurah: next }).find(a => a.rule === "surah-boundary")!;
       expect(marker.derivation.includes("some teachers preferred"), `${next}`).toBe([75,83,90,104].includes(next));
+      expect(marker.otherCitations?.find(c => c.text === "durar")?.lines.includes(39), `${next}`).toBe([75,83,90,104].includes(next));
     }
   });
 });
