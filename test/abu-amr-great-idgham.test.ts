@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { greatIdgham, type GreatIdghamInput } from "../src/riwayat/abu-amr/great-idgham.js";
+import { greatIdgham, greatIdghamCombinations, type GreatIdghamInput } from "../src/riwayat/abu-amr/great-idgham.js";
 
 const input = (overrides: Partial<GreatIdghamInput> = {}): GreatIdghamInput => ({
   transmitter: "susi", boundary: "between-words", connected: true,
@@ -48,5 +48,46 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
     expect(greatIdgham(input({ first: "ل", second: "ل", before: "long-vowel" }))).toMatchObject({ precedingLength: [2, 4, 6], articulation: ["complete", "rawm", "ishmam"] });
     expect(greatIdgham(input({ first: "م", second: "م" }))).toMatchObject({ articulation: ["complete"] });
     expect(greatIdgham(input({ first: "و", second: "و", before: "consonant-sukun", firstVowel: "a" }))).toMatchObject({ articulation: ["ikhtilas", "complete"] });
+  });
+});
+
+describe("great idgham: combined lengths and articulations", () => {
+  it("limits rawm to qasr while allowing all three lengths with complete idgham and ishmam", () => {
+    const result = greatIdghamCombinations(input({ first: "ل", second: "ل", before: "long-vowel", firstVowel: "u" }));
+    expect(result.kind).toBe("reading");
+    if (result.kind !== "reading") return;
+    expect(result.options).toEqual([
+      { outcome: "idgham", ishmam: false, precedingLength: 6 },
+      { outcome: "idgham", ishmam: false, precedingLength: 4 },
+      { outcome: "idgham", ishmam: false, precedingLength: 2 },
+      { outcome: "idgham", ishmam: true, precedingLength: 6 },
+      { outcome: "idgham", ishmam: true, precedingLength: 4 },
+      { outcome: "idgham", ishmam: true, precedingLength: 2 },
+      { outcome: "rawm", ishmam: false, precedingLength: 2 },
+    ]);
+  });
+  it("does not silently apply the contradictory labial example", () => {
+    const result = greatIdghamCombinations(input({ first: "ب", second: "ب", before: "long-vowel", firstVowel: "u" }));
+    expect(result.kind).toBe("reading");
+    if (result.kind !== "reading") return;
+    expect(result.options).toHaveLength(3);
+    expect(result.options.every(option => option.outcome === "idgham" && !option.ishmam)).toBe(true);
+    expect(result.disagreements.map(issue => issue.code)).toContain("labial-example");
+  });
+  it("keeps the unassimilated option at its ordinary length", () => {
+    const result = greatIdghamCombinations(input({ first: "س", second: "ش", firstVowel: "u", before: "long-vowel", lexicalCase: "ras-shayban" }));
+    expect(result.kind).toBe("reading");
+    if (result.kind !== "reading") return;
+    expect(result.options).toContainEqual({ outcome: "izhar", ishmam: false, precedingLength: 2 });
+    expect(result.options.filter(option => option.outcome === "idgham").map(option => option.precedingLength)).toEqual([6, 4, 2, 6, 4, 2]);
+  });
+  it("keeps older complete idgham and later ikhtilas distinct after a consonantal sakin", () => {
+    const result = greatIdghamCombinations(input({ first: "م", second: "م", before: "consonant-sukun", firstVowel: "i" }));
+    expect(result.kind).toBe("reading");
+    if (result.kind !== "reading") return;
+    expect(result.options.map(option => option.outcome)).toEqual(["ikhtilas", "idgham"]);
+    expect(result.disagreements.map(issue => issue.code)).toContain("labial-after-consonant");
+    const openVowel = greatIdghamCombinations(input({ first: "و", second: "و", before: "consonant-sukun", firstVowel: "a" }));
+    expect(openVowel.kind === "reading" && openVowel.disagreements.some(issue => issue.code === "fatha-after-consonant")).toBe(true);
   });
 });

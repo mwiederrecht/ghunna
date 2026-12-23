@@ -1,0 +1,28 @@
+import type { Transmitter } from "./great-idgham.js";
+
+/** The caller supplies a source-verified word identity, not a printed sign.
+ * `arina-arini` covers only arina manasikana, arina Allah, arini kayfa,
+ * arini anzur, and arina alladhayn (al-Wāfī 485–486). */
+export type ReducedVowelCase = "barikum" | "yamurukum" | "yamuruhum" | "tamuruhum" | "yansurukumu" | "yushirukum" | "arina-arini";
+export interface ReducedVowelReading {
+  consonant: "hamza" | "ra";
+  underlyingVowel: "i" | "u";
+  performance: "sukun" | "ikhtilas";
+  /** Al-Wāfī describes ikhtilās here as about two thirds of the vowel. */
+  retainedVowel: "none" | "about-two-thirds";
+  /** Sūsī's artificially stilled hamza in bāriʾikum is not replaced. */
+  hamza: "retain" | "not-applicable";
+}
+export interface ReducedVowelResult { readings: readonly ReducedVowelReading[]; lines: readonly number[]; }
+
+/** Applies to the cited lexical forms in both continuation and stop, because
+ * the reduced consonant is internal to the word. */
+export function reducedVowel(input: { transmitter: Transmitter; lexicalCase: ReducedVowelCase }): ReducedVowelResult {
+  const arina = input.lexicalCase === "arina-arini";
+  const hamza = input.lexicalCase === "barikum";
+  const base = { consonant: hamza ? "hamza" as const : "ra" as const, underlyingVowel: hamza || arina ? "i" as const : "u" as const, hamza: hamza ? "retain" as const : "not-applicable" as const };
+  const sakin: ReducedVowelReading = { ...base, performance: "sukun", retainedVowel: "none" };
+  const ikhtilas: ReducedVowelReading = { ...base, performance: "ikhtilas", retainedVowel: "about-two-thirds" };
+  if (arina) return { readings: [input.transmitter === "susi" ? sakin : ikhtilas], lines: [485, 486] };
+  return { readings: input.transmitter === "susi" ? [sakin] : [sakin, ikhtilas], lines: hamza ? [221, 454, 455] : [454, 455] };
+}

@@ -27,6 +27,7 @@ export const SELECTED_YA_ZAIDA: readonly YaZaidaEntry[] = [
   optionalInContinuation("rabbi-akramani"), optionalInContinuation("rabbi-ahanani"),
   { id: "fa-ma-ataniya-allah", surah: 27, line: 429, transmitters: ["duri", "susi"], continuation: ["retain-open"], stop: ["retain", "omit"] },
   normal("jifanin-kal-jawabi", 34, 430), normal("al-akifu-fihi-wal-badi", 22, 430),
+  normal("fahuwa-al-muhtadi-isra", 17, 430), normal("fahuwa-al-muhtadi-kahf", 18, 430),
   normal("wa-man-ittabaani", 3, 431), normal("thumma-kiduni", 7, 431),
   normal("hatta-tutuni-mawthiqan", 12, 432), normal("fa-la-tasalni", 11, 432),
   normal("wa-la-tukhzuni", 11, 433), normal("bima-ashraktumuni", 14, 433),
@@ -44,5 +45,17 @@ export const DISPUTED_YA_ZAIDA = {
   line: 439,
   transmitter: "susi",
   poem: { continuation: "retain-open", stop: "retain-sakin" },
+  taysir: { continuation: "retain-open", stop: "retain-sakin", place: "vol. 1, pp. 66 and 188" },
+  nashr: { continuation: ["retain-open", "omit"], stopAfterRetention: ["retain-sakin", "omit"], place: "vol. 2, pp. 188–189", routeNote: "Ibn al-Jazari attributes the retained reading to a route outside al-Taysir and calls both retention and omission sound transmissions." },
   wafi: { continuation: "omit", stop: "omit", basis: "route-specific correction citing al-Nashr" },
+} as const;
+
+/** The al-Wāfī transcription names al-Aʿrāf where the poem and other
+ * commentaries identify al-Isrāʾ. The al-Aʿrāf form has a written yāʾ. */
+export const MUHTADI_SOURCE_DISAGREEMENT = {
+  line: 430,
+  poem: { surahs: [17, 18], source: "al-Shatibiyyah 430" },
+  wafi: { surahs: [7, 18], source: "al-Wafi on 430–434" },
+  corroboration: ["Abu Shama vol. 1 pp. 309–310", "al-Nashr vol. 2 p. 183", "al-Taysir in al-Isra and al-Kahf"],
+  note: "Abu Shama says the al-Araf form has a written ya agreed by all; this flags the differing al-Wafi transcription rather than treating it as a third omitted-ya site.",
 } as const;

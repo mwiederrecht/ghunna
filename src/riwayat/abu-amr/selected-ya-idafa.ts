@@ -3,6 +3,8 @@
 export interface YaIdafaEntry {
   id: string;
   surah: number;
+  /** Ordinal for repeated instances of the same phrase in a sūrah. */
+  occurrence?: number;
   lines: readonly number[];
   transmitters: readonly ["duri", "susi"];
   continuation: "open" | "sakin" | "sakin-elided-before-sakin";
@@ -69,4 +71,77 @@ export const SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA: readonly YaIdafaEntry[] = [
   entry("abai-ibrahima", 12, [403], "open"),
   entry("huzni-ila-allah", 12, [404], "open"),
   entry("tawfiqi-illa-billah", 11, [404], "open"),
+];
+
+/** Named exceptions to the opening of possessive yāʾ before fatḥa hamzah.
+ * The four agreements in line 391 precede the individually differing cases. */
+export const YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN: readonly YaIdafaEntry[] = [
+  entry("arini-anzur", 7, [391], "sakin"),
+  entry("la-taftinni-ala", 9, [391], "sakin"),
+  entry("fattabiini-ahdika", 19, [391], "sakin"),
+  entry("tarhamni-akun", 11, [391], "sakin"),
+  entry("dharuni-aqtul", 40, [392], "sakin"),
+  entry("uduni-astajib", 40, [392], "sakin"),
+  entry("fadhkuruni-adhkurkum", 2, [392], "sakin"),
+  entry("awzini-an-ashkur-naml", 27, [392], "sakin"),
+  entry("awzini-an-ashkur-ahqaf", 46, [392], "sakin"),
+  entry("liyabluwani-aashkur", 27, [393], "sakin"),
+  entry("sabili-adu", 12, [393], "sakin"),
+  entry("fatarani-afala", 11, [396], "sakin"),
+  entry("layahzununi-an", 12, [397], "sakin"),
+  entry("ataidanini-an-ukhraja", 46, [397], "sakin"),
+  entry("hashartani-ama", 20, [397], "sakin"),
+  entry("tamurunni-abud", 39, [397], "sakin"),
+];
+
+/** All ten disputed yāʾs before ḍamma hamzah and the two agreed exceptions;
+ * both transmitters keep the yāʾ sākin in continuation and at a stop. */
+export const YA_IDAFA_BEFORE_DAMMA_HAMZA: readonly YaIdafaEntry[] = [
+  entry("inni-uidhuha", 3, [405, 406], "sakin"),
+  entry("inni-uridu-an-tabua", 5, [405, 406], "sakin"),
+  entry("fainni-uadhibuhu", 5, [405, 406], "sakin"),
+  entry("inni-umirtu-anam", 6, [405, 406], "sakin"),
+  entry("inni-umirtu-zumar", 39, [405, 406], "sakin"),
+  entry("adhabi-usibu", 7, [405, 406], "sakin"),
+  entry("inni-ushhidu", 11, [405, 406], "sakin"),
+  entry("anni-ufi-al-kayl", 12, [405, 406], "sakin"),
+  entry("inni-ulqiya", 27, [405, 406], "sakin"),
+  entry("inni-uridu-qasas", 28, [405, 406], "sakin"),
+  entry("bi-ahdi-ufi", 2, [406], "sakin"),
+  entry("atuni-ufrigh", 18, [406], "sakin"),
+];
+
+/** The thirty sites in the poem's chapter where possessive yāʾ is followed
+ * by neither qaṭʿ nor waṣl hamzah (lines 413–419). */
+export const YA_IDAFA_BEFORE_OTHER_SOUND: readonly YaIdafaEntry[] = [
+  entry("mahyaya-wa-mamati", 6, [413], "open"),
+  entry("aslamtu-wajhiya-lillah", 3, [414], "sakin"),
+  entry("wajjahtu-wajhiya-lilladhi", 6, [414], "sakin"),
+  entry("bayti-nuh", 71, [414], "sakin"),
+  entry("bayti-baqara", 2, [414], "sakin"),
+  entry("bayti-hajj", 22, [414], "sakin"),
+  entry("shurakai-qalu", 41, [415], "sakin"),
+  entry("al-mawaliya-min-warai", 19, [415], "sakin"),
+  entry("wa-liya-din", 109, [415], "sakin"),
+  entry("mamati-lillah", 6, [416], "sakin"),
+  entry("inna-ardi-wasia", 29, [416], "sakin"),
+  entry("hadha-sirati", 6, [416], "sakin"),
+  entry("maliya-la-ara", 27, [416], "sakin"),
+  entry("wa-liya-naja", 38, [417], "sakin"),
+  entry("ma-kana-li-alaykum", 14, [417], "sakin"),
+  entry("ma-kana-li-min-ilm", 38, [417], "sakin"),
+  entry("fa-arsil-maiya-bani-israil", 7, [417], "sakin"),
+  entry("lan-tuqatilu-maiya-aduwwan", 9, [417], "sakin"),
+  { ...entry("maiya-sabran-first", 18, [417], "sakin"), occurrence: 1 },
+  { ...entry("maiya-sabran-second", 18, [417], "sakin"), occurrence: 2 },
+  { ...entry("maiya-sabran-third", 18, [417], "sakin"), occurrence: 3 },
+  entry("dhikru-man-maiya", 21, [417], "sakin"),
+  entry("inna-maiya-rabbi", 26, [417], "sakin"),
+  entry("fa-arsilhu-maiya-ridan", 28, [417], "sakin"),
+  entry("najjini-wa-man-maiya", 26, [417], "sakin"),
+  entry("lam-tuminu-li-fatazilun", 44, [418], "sakin"),
+  entry("walyuminu-bi", 2, [418], "sakin"),
+  entry("ya-ibadi-la-khawf", 43, [418], "sakin"),
+  entry("wa-liya-fiha-maarib", 20, [419], "sakin"),
+  entry("maliya-la-abudu", 36, [419], "open"),
 ];

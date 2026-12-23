@@ -5,27 +5,33 @@ entries are a small subset, not the requested full table; there is no exhaustive
 ledger, whole-Qurʾān site census, or three-corpus reconciliation yet. These
 components cannot be used to claim exhaustive coverage.
 
+`FARSH_SOURCE_NOTES` preserves a transcription inconsistency in al-Wāfī on
+line 825: it assigns nūn to Abū ʿAmr and Ibn Kathīr, then also says nūn for
+the other readers. The poem and surrounding contrast identify the other
+reading as yāʾ; the supplied Ḥafṣ text supports that resolution.
+
 `greatIdgham` consumes sounds after earlier sound-changing treatments. Its
 caller must provide the real word boundary, connection, vocalization,
 morphology, and one of the named lexical analyses. `ordinary` means the caller
 has ruled out the named cases; it is not a fallback for an unknown word. In
 particular `deleted-root-letter` means the three specific forms in al-Wāfī on
 123–124, and `jiti-shayan` means the feminine address in Maryam. The function
-has not yet been checked against a whole-Qurʾān reading stream. Its output
-lists the kinds of articulation and preceding lengths, but does not encode the
-restrictions on their combinations; callers must not assume every combination
-is permissible.
+has not yet been checked against a whole-Qurʾān reading stream. Its basic output lists articulation and preceding lengths separately; callers
+must not multiply those lists. `greatIdghamCombinations` instead enumerates
+length–articulation combinations and marks the cited source disagreements.
 
 On line 155 al-Wāfī describes al-Shāṭibī's exclusion of rawm and ishmām for
 four labial pairs and then gives a seven-way example for nuṣību bi-raḥmatinā
-that includes ishmām; these statements need reconciliation before a complete
-combination model is exposed. The current function reports the stated general
-exclusion. Al-Wāfī on 156–157 attributes ikhtilās after a consonantal sākin to
+that includes ishmām; this apparent inconsistency must remain flagged until
+the statements are reconciled. The combinations function follows
+the stated exclusion while returning the disagreement explicitly. Al-Wāfī on 156–157 attributes ikhtilās after a consonantal sākin to
 the later school followed by the poem, and complete idghām to the earlier
 school; both are represented. Its example al-ʿilmi mā also creates a
 specific point to reconcile with the line-155 exclusion of rawm in mīm–mīm:
 the later-school ikhtilās is represented here as described on 156–157, not
-as a resolution of that tension.
+as a resolution of that tension. The same tension arises for the open vowel in
+al-ʿafwa waʾmur: line 155 excludes rawm of fatḥa, while line 156 includes the
+later-school ikhtilās after a consonantal sākin.
 
 `sakinHamza` requires a lexical and morphological classification from its
 caller. It treats the second sākin hamzah of a two-hamzah word separately,
@@ -38,15 +44,20 @@ differ, retains both source-only and target-only words, and labels weak
 matches. A match is not proof of a reading or an explanation of a difference.
 The three editions have not yet been reconciled with this ledger.
 
-The selected yāʾāt zawāʾid are keyed by both phrase and sūrah, and include
-continuation and stop forms where al-Wāfī identifies them. They are not the
-complete list of sixty-two. For *fa-bashshir ʿibād* (line 439), the poem's
-al-Sūsī form and al-Wāfī's route-specific correction are recorded separately
-as a source disagreement, not silently reduced to a single reading.
+The yāʾāt zawāʾid data identify the Abū ʿAmr forms named by al-Wāfī on
+423–439 by phrase and sūrah, with continuation and stop forms. They are not
+yet mapped and verified at every occurrence in the supplied corpora. For *fa-bashshir ʿibād* (line 439), the poem's
+al-Sūsī form and al-Wāfī's route-specific correction are recorded separately.
+Al-Taysīr (vol. 1, pp. 66 and 188) explicitly retains it; al-Nashr (vol. 2,
+pp. 188–189) attests both retention and omission and explains that the retained
+reading was transmitted through a route outside al-Taysīr's stated route. The
+route disagreement is not silently reduced to a single reading.
 
 The possessive-yāʾ data cover the fourteen cases before the article, the
-seven before a bare waṣl hamza (lines 407–412), and selected contexts before
-a kasra hamza (400–405). Other possessive-yāʾ cases need entries and checks.
+seven before a bare waṣl hamza (lines 407–412), all twelve named cases
+before ḍamma hamza, the named sākin exceptions before fatḥa hamza, and selected
+contexts before kasra hamza (390–406), and the thirty named cases before
+other sounds (413–419). General-rule sites still need enumeration and checks.
 
 `smallIdgham` covers the cited categories on lines 259–285 using explicit
 lexical and morphological analyses. It is a selected rule component, not a
@@ -58,3 +69,56 @@ indices. It contains references, not corpus text. Exact skeletal matches can
 still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
+
+`haKinaya` handles the four general continuation contexts and the named
+exceptions on lines 160–167. It returns an unresolved result when a needed
+adjacent sound is unavailable; lexical recognition and cross-verse context
+still have to be supplied by the eventual reading layer.
+
+`scriptStop` and `inclination` cover only the listed, explicitly identified
+cases. The former preserves al-Wāfī's reported differences over exceptional
+stops; the latter leaves following context unresolved when needed and records
+al-Wāfī's route-specific rejection of the poem's al-Sūsī alternatives in
+*raʾā*. Neither function enumerates its sites.
+
+`stopPerformance` models the cited sukūn, rawm and ishmām choices after the
+caller has resolved the underlying vowel and morphology. It preserves the two
+schools for certain pronoun-hāʾ contexts instead of treating an option as
+unconditional.
+
+`mimJam` handles the cited plural-mīm contexts for both transmitters, including
+kasra before a following sākin when the preceding hāʾ follows kasra or sākin
+yāʾ. Unknown neighboring context is returned as unresolved.
+
+`joinedSukuns` covers the general kasra and the *qul*/*aw* ḍamma exceptions
+before a ḍamma-start waṣl (lines 495–497). A caller must establish the actual
+junction, the start vowel, and the grammatical ownership of the first sound.
+
+The within-word identical-letter inventory in `great-idgham-sites.ts` is the
+complete two-site subsection of al-Wāfī on line 117: kāf occurs twice. The
+focused test compares those two locations with the Dūrī and Sūsī printings;
+printed outcomes are evidence in that test and are not inputs to the rule.
+
+The within-word qāf–kāf audit is in `qaf-kaf-audit.json`. It records 37
+obligatory plural-mīm cases, matching the count in al-Nashr, vol. 1 p. 285,
+and one separate two-way *ṭallaqkunna* case (al-Wāfī 135). All 56 examined
+qāf–kāf–mīm candidates agree with the Sūsī print evidence: 37 obligatory,
+16 excluded by a preceding sākin, one small-idghām case, and two noun cases
+excluded by the exhaustive lexical list in al-Nashr. The two noun entries
+retain that source-specific reason; no printed outcome sign selects a rule.
+All 56 have Ḥafṣ alignment candidates: 55 skeletal matches and one
+source-backed person change on line 825, checked against its neighboring words.
+The skeletal matches remain candidates, not proof of identical pronunciation.
+
+For *al-muhtad*, the al-Wāfī transcription names al-Aʿrāf and al-Kahf,
+while the poem names al-Isrāʾ and al-Kahf. Abū Shāmah (vol. 1 pp. 309–310)
+and al-Nashr (vol. 2 p. 183) support the poem and distinguish the al-Aʿrāf
+form as having a written yāʾ. The discrepancy remains recorded with the data.
+
+`ISOLATED_NEAR_SITES` records twelve source-counted near-letter occurrences,
+including the al-Maʿārij cross-verse junction and the optional *raʾs shayban*.
+Their first-letter totals are ḥāʾ 1, jīm 2, shīn 1, ḍād 1, sīn 2, thāʾ 2,
+and dhāl 3. All twelve reference anchors and the printed Sūsī merger signs
+were checked; the printing shows the merger at the optional site and does not
+rule out its separately transmitted iẓhār reading. This is not the census for
+the unrestricted near-letter families.

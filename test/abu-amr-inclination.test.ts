@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { inclination, type InclinationInput } from "../src/riwayat/abu-amr/inclination.js";
+const input = (changes: Partial<InclinationInput> = {}): InclinationInput => ({
+  transmitter: "susi", lexicalCase: "feminine-fula", connected: true,
+  following: "moving", alifAfterRa: false, alifIsTanwinReplacement: false, followingIsJalala: false, ...changes,
+});
+describe("Abu Amr: selected inclination contexts", () => {
+  it("inclines the alif of al-tawrat in both transmissions", () => {
+    for (const transmitter of ["duri", "susi"] as const)
+      expect(inclination(input({ transmitter, lexicalCase: "tawrat" }))).toMatchObject({ kind: "reading", lines: [546], options: [{ alif: "present", quality: "imala", ra: "imala" }] });
+  });
+  it("distinguishes taqlil, alif after ra, and the genitive al-nas", () => {
+    expect(inclination(input())).toMatchObject({ options: [{ alif: "present", quality: "taqlil" }] });
+    expect(inclination(input({ lexicalCase: "eligible-final-alif-after-ra" }))).toMatchObject({ options: [{ quality: "imala", ra: "imala" }] });
+    expect(inclination(input({ lexicalCase: "genitive-al-nas", transmitter: "duri" }))).toMatchObject({ options: [{ quality: "imala" }] });
+    expect(inclination(input({ lexicalCase: "genitive-al-nas" }))).toMatchObject({ options: [{ quality: "fath" }] });
+  });
+  it("deletes the alif before a sakin and restores its quality at a stop", () => {
+    const context = { lexicalCase: "eligible-final-alif-after-ra" as const, following: "sakin" as const };
+    expect(inclination(input(context))).toMatchObject({ options: [{ alif: "elided", ra: "fath" }, { alif: "elided", ra: "imala" }] });
+    expect(inclination(input({ ...context, connected: false }))).toMatchObject({ options: [{ alif: "present", quality: "imala" }] });
+    expect(inclination(input({ ...context, transmitter: "duri" }))).toMatchObject({ options: [{ alif: "elided", ra: "fath" }] });
+    expect(inclination(input({ ...context, followingIsJalala: true }))).toMatchObject({ options: [{ ra: "fath", jalala: "tafkhim" }, { ra: "imala", jalala: "tafkhim" }, { ra: "imala", jalala: "tarqiq" }] });
+  });
+  it("does not infer a following sound or incline tanwin replacement", () => {
+    expect(inclination(input({ following: "unknown" })).kind).toBe("undecided");
+    expect(inclination(input({ alifIsTanwinReplacement: true })).kind).toBe("not-covered");
+    expect(inclination(input({ lexicalCase: "alif-before-final-kasra-ra", alifAfterRa: true }))).toMatchObject({ options: [{ quality: "imala", ra: "imala" }] });
+  });
+  it("does not restore an alif that was removed by the jussive", () => {
+    expect(inclination(input({ lexicalCase: "jussive-ra-deleted-alif", following: "sakin" }))).toMatchObject({ options: [{ alif: "elided", ra: "fath" }] });
+    expect(inclination(input({ lexicalCase: "jussive-ra-deleted-alif", connected: false }))).toMatchObject({ options: [{ alif: "elided", ra: "sukun" }] });
+  });
+  it("keeps raa separate and exposes the poem-commentary disagreement", () => {
+    const moving = inclination(input({ lexicalCase: "raa" }));
+    expect(moving).toMatchObject({ options: [{ alif: "present", ra: "fath", hamza: "imala" }] });
+    expect(moving.kind === "reading" && moving.disagreements).toHaveLength(1);
+    expect(inclination(input({ lexicalCase: "raa", following: "sakin" }))).toMatchObject({ options: [{ alif: "elided", ra: "fath", hamza: "fath" }] });
+    expect(inclination(input({ lexicalCase: "raa", following: "sakin", connected: false }))).toMatchObject({ options: [{ alif: "present", hamza: "imala" }] });
+  });
+});

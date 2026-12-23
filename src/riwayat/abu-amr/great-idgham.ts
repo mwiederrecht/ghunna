@@ -109,3 +109,63 @@ export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
   return { kind: "reading", readings: a === "م" && b === "ب" ? ["ikhfa"] : optional ? ["idgham", "izhar"] : ["idgham"], lines,
     articulation, precedingLength: before === "long-vowel" || before === "lin" ? [2, 4, 6] : null };
 }
+
+export interface GreatIdghamCombination {
+  /** Rawm/ikhtilās retain some movement and are not complete idghām. */
+  outcome: "idgham" | "rawm" | "ikhtilas" | "ikhfa" | "izhar";
+  ishmam: boolean;
+  /** Null means no preceding madd/lin length is assigned by this function. */
+  precedingLength: 2 | 4 | 6 | null;
+}
+export interface GreatIdghamDisagreement { code: string; sources: readonly string[]; detail: string; }
+export type GreatIdghamCombinations =
+  | { kind: "none"; lines: readonly number[] }
+  | { kind: "reading"; options: readonly GreatIdghamCombination[]; lines: readonly number[]; disagreements: readonly GreatIdghamDisagreement[] };
+
+/** Enumerate combinations rather than multiplying independent option lists.
+ * The default labial treatment follows the poem's exclusion (155). Historical
+ * disagreements are returned separately, not silently added as readings. */
+export function greatIdghamCombinations(input: GreatIdghamInput): GreatIdghamCombinations {
+  const decision = greatIdgham(input);
+  if (decision.kind === "none") return { kind: "none", lines: decision.lines };
+  const options: GreatIdghamCombination[] = [];
+  const disagreements: GreatIdghamDisagreement[] = [];
+  const { first: a, second: b, before, firstVowel: vowel } = input;
+  const labial = (a === "ب" || a === "م") && (b === "ب" || b === "م");
+  const hasLength = before === "long-vowel" || before === "lin";
+  const lengths: readonly (2 | 4 | 6 | null)[] = hasLength ? [6, 4, 2] : [null];
+  if (decision.readings.includes("ikhfa")) {
+    options.push({ outcome: "ikhfa", ishmam: false, precedingLength: null });
+  } else if (before === "consonant-sukun") {
+    // Al-Wāfī 156–157: later school first, then the earlier school.
+    options.push({ outcome: "ikhtilas", ishmam: false, precedingLength: null });
+    options.push({ outcome: "idgham", ishmam: false, precedingLength: null });
+    if (!labial && vowel === "u") options.push({ outcome: "idgham", ishmam: true, precedingLength: null });
+    if (vowel === "a") disagreements.push({
+      code: "fatha-after-consonant",
+      sources: ["al-Wafi on 155", "al-Wafi on 156–157", "Abu Shama on 155–157"],
+      detail: "The general rule excludes rawm for fatha, but the later-school treatment also uses ikhtilas for examples with preceding consonantal sukun such as al-afwa wa-mur.",
+    });
+    if (labial) disagreements.push({
+      code: "labial-after-consonant",
+      sources: ["al-Wafi on 155", "al-Wafi on 156–157", "Abu Shama on 155–157", "al-Nashr vol. 1 pp. 297–298"],
+      detail: "The poem excludes indications for the four labial pairs, while its later-school example al-ilmi ma is realized by ikhtilas; the earlier complete form is also transmitted.",
+    });
+  } else {
+    for (const length of lengths) options.push({ outcome: "idgham", ishmam: false, precedingLength: length });
+    if (!labial && vowel === "u") for (const length of lengths) options.push({ outcome: "idgham", ishmam: true, precedingLength: length });
+    if (!labial && (vowel === "i" || vowel === "u")) options.push({ outcome: "rawm", ishmam: false, precedingLength: hasLength ? 2 : null });
+  }
+  if (a === "ب" && b === "ب" && vowel === "u" && hasLength) disagreements.push({
+    code: "labial-example",
+    sources: ["al-Wafi on 155", "al-Budur al-Zahirah vol. 1 p. 27", "Ghayth al-Naf vol. 1 pp. 63–64", "Abu Shama on 155"],
+    detail: "Al-Wafi's seven-way nusibu bi-rahmatina example includes ishmam despite its general exclusion; the poem and the other cited discussions exclude it.",
+  });
+  if (labial) disagreements.push({
+    code: "labial-rawm",
+    sources: ["al-Wafi on 155", "Abu Shama on 155", "al-Nashr vol. 1 pp. 296–297"],
+    detail: "The poem excludes rawm in these pairs; Abu Shama and al-Nashr also discuss performers who permit rawm despite the labial articulation.",
+  });
+  if (decision.readings.includes("izhar")) options.push({ outcome: "izhar", ishmam: false, precedingLength: hasLength ? 2 : null });
+  return { kind: "reading", options, lines: [...new Set([...decision.lines, 155, 156, 157])], disagreements };
+}

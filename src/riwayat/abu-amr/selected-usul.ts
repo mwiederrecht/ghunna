@@ -13,6 +13,18 @@ export interface UsulEntry {
 export const INCLINED_VERSE_END_SURAHS = [20, 53, 91, 87, 92, 93, 96, 79, 80, 75, 70] as const;
 
 export const SELECTED_USUL: readonly UsulEntry[] = [
+  { id: "qila-and-named-passives", lines: [447, 448], duri: ["initial-kasra-without-ishmam"], susi: ["initial-kasra-without-ishmam"], scope: "the passive verbs qila, ghida, jia, hila, siqa and sia where they occur; the similar-looking nouns are outside this rule" },
+  { id: "huwa-hiya-after-conjunction-or-lam", lines: [449, 450], duri: ["ha-sukun"], susi: ["ha-sukun"], scope: "huwa and hiya attached to wa, fa or lam; thumma huwa in al-Qasas and yumilla huwa in al-Baqara retain ha-damma" },
+  { id: "nabi-and-nubuwwa", lines: [458, 459], duri: ["prophet-root-hamza-replaced"], susi: ["prophet-root-hamza-replaced"], scope: "nabi in singular and plural forms, anbiya, and nubuwwa wherever they occur; the singular and sound plural have shaddah on ya, nubuwwa has shaddah on waw, and the final hamza of anbiya remains" },
+  { id: "sabiun-sabiin", lines: [460, 461], duri: ["moving-hamza-retained"], susi: ["moving-hamza-retained"], scope: "al-sabiin in al-Baqara and al-Hajj and al-sabiun in al-Maida" },
+  { id: "huzuan-kufuan", lines: [460, 461], duri: ["medial-damma-moving-hamza"], susi: ["medial-damma-moving-hamza"], scope: "huzuan wherever it occurs and kufuan in al-Ikhlas, in continuation and at a stop" },
+  { id: "khutuwat", lines: [494], duri: ["ta-sukun"], susi: ["ta-sukun"], scope: "khutuwat wherever it occurs" },
+  { id: "yahsib-present", lines: [538], duri: ["sin-kasra"], susi: ["sin-kasra"], scope: "present forms of hasiba throughout the Quran, including forms with suffixes or emphatic nun; past-tense forms are excluded" },
+  { id: "niimma", lines: [536], duri: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], susi: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], scope: "fa-niimma hiya in al-Baqara and niimma yaizukum in al-Nisa; on the sakin-ayn option mim is shaddened with ghunna" },
+  { id: "nukaffiru-ankum", lines: [537], duri: ["initial-nun-ra-damma"], susi: ["initial-nun-ra-damma"], scope: "wa-nukaffiru ankum in al-Baqara" },
+  { id: "tawrat", lines: [546], duri: ["imala"], susi: ["imala"], scope: "the alif in al-tawrat throughout the Quran, regardless of its grammatical case" },
+  { id: "mayt-named-forms", lines: [550, 551], duri: ["ya-sukun-unshaddened"], susi: ["ya-sukun-unshaddened"], scope: "definite masculine al-mayt wherever it occurs and the two indefinite balad mayt forms in al-Araf and Fatir; forms referring to one not yet dead are shaddened for all" },
+  { id: "zakariyya", lines: [553], duri: ["final-hamza-after-alif"], susi: ["final-hamza-after-alif"], scope: "Zakariyya wherever it occurs; the preceding madd and hamza are in one word, and the hamza has the case vowel appropriate to the occurrence" },
   { id: "nara-allah-combinations", lines: [335, 336], duri: ["ra-fath-jalala-tafkhim"], susi: ["ra-imala-jalala-tafkhim", "ra-imala-jalala-tarqiq", "ra-fath-jalala-tafkhim"], scope: "nara Allah and sayara Allah in continuation; the following alif of nara is omitted" },
   { id: "inclined-alif-after-ra-before-sakin", lines: [335, 336], duri: ["ra-fath"], susi: ["ra-fath", "ra-imala"], scope: "in continuation before a following word's sakin, an otherwise inclined final alif after ra is dropped; the two Susi options concern ra, excluding a following tanwin; at a stop restore the alif and its original imala" },
   { id: "raa-before-moving", lines: [646, 647], duri: ["ra-fath-hamza-imala"], susi: ["ra-fath-hamza-imala"], scope: "raʾā before a moving sound and when stopped on; al-Wafi rejects the Susi ra-imala reading on this route" },

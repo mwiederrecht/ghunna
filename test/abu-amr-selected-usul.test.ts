@@ -1,9 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
-import { DISPUTED_YA_ZAIDA, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
+import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
+import { DISPUTED_YA_ZAIDA, MUHTADI_SOURCE_DISAGREEMENT, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
 import { selectedFarshAt, SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
 import { ALLAI_YAISNA, INCLINED_VERSE_END_SURAHS, SELECTED_USUL } from "../src/riwayat/abu-amr/selected-usul.js";
+import { sakinHamza, SAKIN_HAMZA_EXCEPTION_FAMILIES } from "../src/riwayat/abu-amr/sakin-hamza.js";
 
 describe("selected Abu Amr usul", () => {
   it("retains transmitter-specific alternatives and citations", () => {
@@ -18,6 +19,9 @@ describe("selected Abu Amr usul", () => {
     expect(SELECTED_USUL.find(e => e.id === "barikum")).toMatchObject({ duri: ["hamza-sukun", "hamza-kasra-ikhtilas"], susi: ["hamza-sukun"] });
     expect(SELECTED_USUL.find(e => e.id === "arina-arini")).toMatchObject({ duri: ["ra-kasra-ikhtilas"], susi: ["ra-sukun"] });
     expect(SELECTED_USUL.find(e => e.id === "yatihi")).toMatchObject({ duri: ["ha-kasra-with-sila"], susi: ["ha-sukun"] });
+    expect(SELECTED_USUL.find(e => e.id === "huwa-hiya-after-conjunction-or-lam")).toMatchObject({ lines: [449, 450], duri: ["ha-sukun"], susi: ["ha-sukun"] });
+    expect(SELECTED_USUL.find(e => e.id === "sabiun-sabiin")).toMatchObject({ lines: [460, 461], duri: ["moving-hamza-retained"], susi: ["moving-hamza-retained"] });
+    expect(SELECTED_USUL.find(e => e.id === "niimma")).toMatchObject({ lines: [536], duri: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"], susi: ["nun-kasra-ayn-kasra-ikhtilas", "nun-kasra-ayn-sukun"] });
   });
   it("keeps both junction readings on the replaced-ya form of al-lai yaisna", () => {
     expect(ALLAI_YAISNA.transmitters).toEqual(["duri", "susi"]);
@@ -31,6 +35,10 @@ describe("selected Abu Amr usul", () => {
 
 describe("selected farsh", () => {
   it("retains edition-specific references for the same phrase", () => {
+    expect(SELECTED_FARSH.find(e => e.id === "yalitkum")).toMatchObject({ lines: [223], reference: { duri: [49, 14], susi: [49, 14], hafs: [49, 14] }, reading: { duri: ["insert-sakin-hamza"], susi: ["insert-hamza-then-replace-by-alif"], hafs: ["no-inserted-hamza"] } });
+    expect(SELECTED_FARSH.find(e => e.id === "aw-nansaha")).toMatchObject({ lines: [216, 217, 475], reference: { duri: [2, 105], susi: [2, 105], hafs: [2, 106] }, reading: { duri: ["nun-fatha-sin-fatha-sakin-hamza"], susi: ["nun-fatha-sin-fatha-sakin-hamza"], hafs: ["nun-damma-sin-kasra-no-hamza"] } });
+    expect(SAKIN_HAMZA_EXCEPTION_FAMILIES.find(e => e.family === "nansaha")?.classification).toBe("jussive-final-sukun");
+    expect(sakinHamza({ transmitter: "susi", hamzaIsSakin: true, precedingVowel: "a", classification: "jussive-final-sukun", secondOfTwoHamzasInOneWord: false }).treatment).toBe("retain");
     expect(SELECTED_FARSH.find(e => e.id === "qul-al-afw")).toMatchObject({ lines: [509], reference: { duri: [2, 218], susi: [2, 218], hafs: [2, 219] }, reading: { duri: ["waw-damma"], susi: ["waw-damma"], hafs: ["waw-fatha"] } });
     expect(SELECTED_FARSH.find(e => e.id === "tafdohum")).toMatchObject({ lines: [466], reference: { duri: [2, 84], susi: [2, 84], hafs: [2, 85] } });
     expect(selectedFarshAt(6, 64, "duri").map(e => e.id)).toContain("lainn-anjaytana");
@@ -52,11 +60,72 @@ describe("selected farsh against the supplied editions", () => {
       expect(words).toContain(expected[i]);
     }
   });
+  it.skipIf(paths.some(path => !existsSync(path)))("checks the five person changes on line 825 in each edition", () => {
+    const forms = [
+      { ayah: 68, abu: ["نخسف", "نرسل"], hafs: ["يخسف", "يرسل"] },
+      { ayah: 69, abu: ["نعيدكم", "فنرسل", "فنغرقكم"], hafs: ["يعيدكم", "فيرسل", "فيغرقكم"] },
+    ];
+    for (const [i, path] of paths.entries()) {
+      const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no?: number; sora?: number; aya_no: number; aya_text: string }[];
+      for (const { ayah, abu, hafs } of forms) {
+        const row = rows.find(r => (r.sura_no ?? r.sora) === 17 && r.aya_no === ayah);
+        expect(row).toBeDefined();
+        const words = row!.aya_text.split(/\s+/u).map(word => word.normalize("NFD").replace(/\p{M}/gu, "").replace(/ى/gu, "ي"));
+        for (const spelling of i === 2 ? hafs : abu) expect(words).toContain(spelling);
+      }
+    }
+    expect(SELECTED_FARSH.filter(e => e.lines.includes(825))).toHaveLength(5);
+  });
+  it.skipIf(paths.some(path => !existsSync(path)))("checks the retained jussive hamza of nansaha in both Abu Amr texts", () => {
+    for (const [i, path] of paths.entries()) {
+      const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no?: number; sora?: number; aya_no: number; aya_text: string }[];
+      const row = rows.find(r => (r.sura_no ?? r.sora) === 2 && r.aya_no === (i === 2 ? 106 : 105));
+      expect(row).toBeDefined();
+      expect(row!.aya_text).toContain(i === 2 ? "نُنسِهَا" : "نَنسَـٔۡهَا");
+    }
+  });
+  it.skipIf(paths.some(path => !existsSync(path)))("checks the three line-540–541 readings in the supplied texts", () => {
+    for (const [i, path] of paths.entries()) {
+      const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no?: number; sora?: number; aya_no: number; aya_text: string }[];
+      const wordAt = (hafsAyah: number, skeleton: string) => {
+        const row = rows.find(r => (r.sura_no ?? r.sora) === 2 && r.aya_no === hafsAyah - (i === 2 ? 0 : 1));
+        expect(row).toBeDefined();
+        const word = row!.aya_text.split(/\s+/u).find(w => w.normalize("NFD").replace(/\p{M}/gu, "").replace(/ى/gu, "ي") === skeleton);
+        expect(word).toBeDefined();
+        return word!;
+      };
+      const tasaddaqu = wordAt(280, "تصدقوا");
+      expect(/ص[\p{M}]*\u0651/u.test(tasaddaqu)).toBe(i !== 2);
+      const turjauna = wordAt(281, "ترجعون");
+      expect(turjauna).toContain(i === 2 ? "تُ" : "تَ");
+      expect(turjauna).toContain(i === 2 ? "جَ" : "جِ");
+      const fatudhakkira = wordAt(282, "فتذكر");
+      expect(/ك[\p{M}]*\u0651/u.test(fatudhakkira)).toBe(i === 2);
+    }
+  });
+  it.skipIf(paths.some(path => !existsSync(path)))("checks the ruhan reading and its verse reference", () => {
+    for (const [i, path] of paths.entries()) {
+      const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no?: number; sora?: number; aya_no: number; aya_text: string }[];
+      const row = rows.find(r => (r.sura_no ?? r.sora) === 2 && r.aya_no === (i === 2 ? 283 : 282));
+      expect(row).toBeDefined();
+      const word = row!.aya_text.split(/\s+/u).find(w => w.normalize("NFD").replace(/\p{M}/gu, "").replace(/ى/gu, "ي") === "فرهن");
+      expect(word).toBeDefined();
+      expect(word).toContain(i === 2 ? "رِ" : "رُ");
+      expect(word).toContain(i === 2 ? "هَ" : "هُ");
+      const next = rows.find(r => (r.sura_no ?? r.sora) === 2 && r.aya_no === (i === 2 ? 284 : 283));
+      expect(next).toBeDefined();
+      const keys = next!.aya_text.split(/\s+/u).map(w => w.normalize("NFD").replace(/\p{M}/gu, "").replace(/ى/gu, "ي"));
+      expect(keys).toContain("فيغفر");
+      expect(keys).toContain("ويعذب");
+    }
+  });
 });
 
 describe("selected added yas", () => {
   it("distinguishes the general stop rule from the cited exceptions", () => {
-    expect(DISPUTED_YA_ZAIDA).toMatchObject({ line: 439, poem: { continuation: "retain-open" }, wafi: { continuation: "omit" } });
+    expect(SELECTED_YA_ZAIDA).toHaveLength(36);
+    expect(MUHTADI_SOURCE_DISAGREEMENT).toMatchObject({ line: 430, poem: { surahs: [17, 18] }, wafi: { surahs: [7, 18] } });
+    expect(DISPUTED_YA_ZAIDA).toMatchObject({ line: 439, poem: { continuation: "retain-open" }, taysir: { continuation: "retain-open" }, nashr: { continuation: ["retain-open", "omit"] }, wafi: { continuation: "omit" } });
     expect(SELECTED_YA_ZAIDA.find(e => e.id === "idha-yasri")).toMatchObject({ line: 423, transmitters: ["duri", "susi"], continuation: ["retain"], stop: ["omit"] });
     expect(SELECTED_YA_ZAIDA.find(e => e.id === "rabbi-akramani")).toMatchObject({ line: 428, continuation: ["omit", "retain"], stop: ["omit"] });
     expect(SELECTED_YA_ZAIDA.find(e => e.id === "fa-ma-ataniya-allah")).toMatchObject({ line: 429, continuation: ["retain-open"], stop: ["retain", "omit"] });
@@ -76,5 +145,22 @@ describe("selected possessive yas before kasra hamza", () => {
   it("keeps the source's open and sakin contexts distinct", () => {
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.find(e => e.id === "banati-in-kuntum")).toMatchObject({ surah: 15, lines: [401], continuation: "sakin" });
     expect(SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA.find(e => e.id === "yadi-ilayka")).toMatchObject({ surah: 5, lines: [402], continuation: "open" });
+  });
+});
+
+describe("possessive yas before other hamzas", () => {
+  it("retains the named sakin exceptions and all twelve damma-hamza cases", () => {
+    expect(YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN).toHaveLength(16);
+    expect(YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN.find(e => e.id === "arini-anzur")).toMatchObject({ surah: 7, lines: [391], continuation: "sakin" });
+    expect(YA_IDAFA_BEFORE_DAMMA_HAMZA).toHaveLength(12);
+    expect(YA_IDAFA_BEFORE_DAMMA_HAMZA.every(e => e.continuation === "sakin" && e.stop === "retained-sakin")).toBe(true);
+  });
+});
+
+describe("possessive yas before sounds other than hamza", () => {
+  it("lists the thirty cited cases and retains both open readings", () => {
+    expect(YA_IDAFA_BEFORE_OTHER_SOUND).toHaveLength(30);
+    expect(YA_IDAFA_BEFORE_OTHER_SOUND.filter(e => e.continuation === "open").map(e => e.id)).toEqual(["mahyaya-wa-mamati", "maliya-la-abudu"]);
+    expect(YA_IDAFA_BEFORE_OTHER_SOUND.filter(e => e.surah === 18 && e.id.startsWith("maiya-sabran")).map(e => e.occurrence)).toEqual([1, 2, 3]);
   });
 });
