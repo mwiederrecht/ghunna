@@ -1,0 +1,75 @@
+import { DAGGER_ALIF, SMALL_WAW, SMALL_YEH } from "../../chars.js";
+import type { Word } from "../../tokenizer.js";
+import { tanwinSkeleton } from "./tanwin-key.js";
+import type { WordMatch } from "./word-alignment.js";
+
+/** A word reference belongs to its own edition and verse; offsets in one
+ * word must never be used against the other edition's text. */
+export interface AlignmentGroupWord { readonly ayah: number; readonly index: number; readonly word: Word; }
+export interface AlignmentWordGroup {
+  readonly target: readonly AlignmentGroupWord[];
+  readonly source: readonly AlignmentGroupWord[];
+  /** A cited reading difference can change letters or vowels within a group. */
+  readonly kind: "division" | "reading-and-division" | "orthographic";
+}
+export interface AlignmentGroupSpec {
+  readonly target: readonly { ayah: number; index: number }[];
+  readonly source: readonly { ayah: number; index: number }[];
+  readonly kind: AlignmentWordGroup["kind"];
+  /** The caller has separately established the altered written letters. */
+  readonly allowDifferentLetters?: boolean;
+}
+
+/** Discover a division only between exact outer anchors, with identical
+ * concatenated skeletons and compatible explicit vowel and shaddah features.
+ * A policy may additionally name a cited reading-and-division difference;
+ * its surrounding exact anchors and word positions are still required. */
+export function findAlignmentGroups(target: readonly AlignmentGroupWord[], source: readonly AlignmentGroupWord[],
+  pairs: readonly (WordMatch | undefined)[], supplied: readonly AlignmentGroupSpec[] = []): AlignmentWordGroup[] {
+  const groups: AlignmentWordGroup[] = [];
+  const occupied = new Set<number>();
+  const indexOf = (words: readonly AlignmentGroupWord[], ref: {ayah:number;index:number}) =>
+    words.findIndex(w => w.ayah === ref.ayah && w.index === ref.index);
+  const add = (ti: number, tn: number, si: number, sn: number, kind: AlignmentWordGroup["kind"], named: boolean) => {
+    if (ti < 1 || si < 1 || ti + tn >= target.length || si + sn >= source.length ||
+        [...Array(tn)].some((_, j) => occupied.has(ti + j))) return;
+    let left = ti - 1, right = ti + tn;
+    while (left >= 0 && ti - left <= 4 && pairs[left]?.strength !== "exact") {
+      if (pairs[left] && pairs[left]!.sourceIndex !== si - (ti - left)) return;
+      left--;
+    }
+    while (right < target.length && right - ti - tn < 4 && pairs[right]?.strength !== "exact") {
+      if (pairs[right] && pairs[right]!.sourceIndex !== si + sn + right - ti - tn) return;
+      right++;
+    }
+    if (ti - left > 4 || right - ti - tn >= 4 || pairs[left]?.strength !== "exact" ||
+        pairs[left]!.sourceIndex !== si - (ti - left) || pairs[right]?.strength !== "exact" ||
+        pairs[right]!.sourceIndex !== si + sn + right - ti - tn) return;
+    if (!named && (left !== ti - 1 || right !== ti + tn)) return;
+    const tw = target.slice(ti, ti + tn), sw = source.slice(si, si + sn);
+    if (!named) {
+      if (tw.map(x => tanwinSkeleton(x.word)).join("") !== sw.map(x => tanwinSkeleton(x.word)).join("")) return;
+      const clean = (words: readonly AlignmentGroupWord[]) => words.flatMap(x => x.word.letters.filter(l =>
+        ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)));
+      const a = clean(tw), b = clean(sw);
+      if (a.length !== b.length || a.some((l, i) => l.shadda !== b[i]!.shadda ||
+        !!l.vowel && !!b[i]!.vowel && l.vowel !== b[i]!.vowel ||
+        !!l.vowel && b[i]!.sukun || l.sukun && !!b[i]!.vowel)) return;
+    }
+    const group = { target: tw, source: sw, kind };
+    groups.push(group); for (let j = 0; j < tn; j++) occupied.add(ti + j);
+  };
+  for (const spec of supplied) {
+    if (!spec.target.length || !spec.source.length || spec.target.length === spec.source.length && spec.kind !== "orthographic") continue;
+    const ti = indexOf(target, spec.target[0]!), si = indexOf(source, spec.source[0]!);
+    if (ti < 0 || si < 0 || spec.target.some((r,j) => indexOf(target,r) !== ti+j) ||
+        spec.source.some((r,j) => indexOf(source,r) !== si+j)) continue;
+    add(ti, spec.target.length, si, spec.source.length, spec.kind,
+      spec.kind === "reading-and-division" || spec.allowDifferentLetters === true);
+  }
+  for (let i = 1; i + 1 < target.length; i++) {
+    const left = pairs[i - 1]; if (left?.strength !== "exact") continue;
+    for (const [tn, sn] of [[1, 2], [2, 1]] as const) add(i, tn, left.sourceIndex + 1, sn, "division", false);
+  }
+  return groups;
+}

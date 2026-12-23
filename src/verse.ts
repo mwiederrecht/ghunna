@@ -12,7 +12,7 @@ import { HAFS_SHATIBIYYAH, WARSH_AZRAQ, type RiwayahParams } from "./riwayah.js"
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 import type { WarshJunctionOptions } from "./riwayat/warsh/verse-junction.js";
 import { annotateBasmalahJunction, validateBasmalahPerformance, type BasmalahPerformance, type BasmalahResult } from "./riwayat/warsh/basmalah.js";
-import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
+import { alignedTanzilGroups, alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
 import { NAFI_ALIGNMENT_POLICY } from "./riwayat/warsh/aligned-farsh.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
@@ -124,6 +124,7 @@ export function annotateVerse(
   }
   const alignmentException = riwayah.id === WARSH_AZRAQ.id ? NAFI_ALIGNMENT_POLICY : undefined;
   const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah, alignmentException) : undefined;
+  const groups = aligned && opts.corpus ? alignedTanzilGroups(opts.corpus, loadCorpus(), surah, ayah, alignmentException) : undefined;
   const previousAligned = aligned && opts.corpus && precedingText ?
     alignedTanzilWords(opts.corpus, loadCorpus(), previousSurahLast ? surah - 1 : surah,
       previousSurahLast || ayah - 1, alignmentException) : undefined;
@@ -140,6 +141,7 @@ export function annotateVerse(
     ...(opts.openingMimAllah !== undefined ? { openingMimAllah: opts.openingMimAllah } : {}),
     ...(alignedPrevious ? { alignedPreviousWord: alignedPrevious } : {}),
     ...(aligned !== undefined ? { alignedSourceWords: aligned } : {}),
+    ...(groups?.length ? { alignedSourceGroups: groups } : {}),
     ...(riwayah.inputProfile === "kfgqpc" ? { riwayah } : {}),
     ...(riwayah.inputProfile === "kfgqpc" ? { verseRef: { surah, ayah } } : {}),
     ...(followingText !== undefined ? { followingText } : {}),

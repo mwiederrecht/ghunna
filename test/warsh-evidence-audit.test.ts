@@ -16,7 +16,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(markedWithoutRule).toHaveLength(name==="silent"?158:143);
       expect(markedWithoutRule.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
       if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){
-        expect(result.families[name].mixed.filter(x=>x.reason.includes("not yet adjudicated"))).toEqual([]);
+        expect(result.families[name].mixed.filter(x=>x.reason.includes("not yet adjudicated")).length).toBe(0);
         expect(result.families[name].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
       }
     }
@@ -84,8 +84,9 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":951,"yes/no":52,"no/yes":0,"no/no":331141});
     expect(result.families["aligned-ibdal"].skippedSites).toHaveLength(result.families["aligned-ibdal"].skipped);
     expect(result.families["aligned-ibdal"].skippedSites.every(x=>x.reason.includes("annotation cites"))).toBe(true);
-    expect(result.families["aligned-ibdal"].skippedSites.find(x=>x.ref==="7:165@134")?.reason).toContain("704–705");
-    expect(result.families["aligned-ibdal"].skippedSites.find(x=>x.ref==="7:165@134")?.reason).toContain("medial-ibdal.ts needs correction");
+    // Al-Wāfī 704–705 distinguishes bīsin from biʾsa. The old erroneous
+    // sākin-hamzah label was removed, so this is no longer a skipped label.
+    expect(result.families["aligned-ibdal"].skippedSites.some(x=>x.ref==="7:165@134")).toBe(false);
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.cell==="no/yes").every(x=>x.reason.includes("starting on hamzat al-waṣl"))).toBe(true);
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.reason.includes("listed first radical"))).toHaveLength(27);
     expect(result.families["aligned-ibdal"].mixed.filter(x=>x.reason.includes("two open hamzahs"))).toHaveLength(18);
@@ -95,7 +96,9 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(result.families["independent-sila"].mixed.map(x=>x.ref)).toEqual(["27:28@36"]);
       expect(result.families["independent-sila"].mixed[0]?.reason).toContain("al-Wāfī c110");
       expect(result.families["independent-ibdal"].cells).toEqual({"yes/yes":951,"yes/no":51,"no/yes":0,"no/no":252941});
-      expect(result.families["independent-ibdal"].skippedSites).toHaveLength(8);
+      expect(result.families["independent-ibdal"].skippedSites.map(x=>x.ref)).toEqual([
+        "3:13@178", "9:37@19", "10:15@99", "20:63@34", "26:9@40", "41:10@83", "45:24@104",
+      ]);
       expect(result.families["independent-ibdal"].skippedSites.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
       expect(result.families["independent-ibdal"].skippedSites.some(x=>x.ref==="7:165@134")).toBe(false);
       expect(result.families["independent-ibdal"].mixed.every(x=>x.reason.includes("al-Wāfī"))).toBe(true);
@@ -116,6 +119,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(result.families["same-hamza-source-agreement"].cells).toEqual({"yes/yes":17,"yes/no":0,"no/yes":0,"no/no":691});
     }
     const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
+    expect(annotateVerse(7,165,{riwayah:WARSH_AZRAQ,corpus}).annotations.some(a=>a.rule==="ibdal-hamzah"&&a.range[0]===134)).toBe(false);
     for(const site of result.families["aligned-ibdal"].mixed.filter(x=>x.cell==="no/yes")){
       const [,s,a,offset]=/^(\d+):(\d+)@(\d+)$/u.exec(site.ref)!;
       const text=corpus.get(Number(s),Number(a))!;

@@ -3,6 +3,7 @@ import type { RiwayahCorpus } from "./kfgqpc-corpus.js";
 import { alignWords } from "./word-alignment.js";
 import { tanwinSkeleton } from "./tanwin-key.js";
 import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { findAlignmentGroups, type AlignmentGroupSpec, type AlignmentWordGroup } from "./alignment-groups.js";
 
 type Indexed = { ayah: number; index: number; word: Word };
 export type AlignmentReferenceCheck = (surah:number,targetAyah:number,targetIndex:number,sourceAyah:number,sourceIndex:number)=>boolean;
@@ -20,8 +21,22 @@ export interface AlignmentPolicy {
   /** Permit a short, gap-free run of weak spellings between exact anchors.
    * The caller remains responsible for excluding named reading differences. */
   readonly allowAdjacentWeak?:boolean;
+  /** Cited multiword differences, indexed in each edition's verse count.
+   * These establish groups, never permission to borrow unrelated vowels. */
+  readonly wordGroups?: (surah: number) => readonly AlignmentGroupSpec[];
 }
 const cache = new WeakMap<RiwayahCorpus, WeakMap<ReadonlyMap<string, string>, Map<AlignmentPolicy | undefined, Map<number, Map<number, Array<Word | undefined>>>>>>();
+const groupsForRow = new WeakMap<readonly (Word | undefined)[], readonly AlignmentWordGroup[]>();
+
+/** Return the anchored multiword groups touching this target verse. The
+ * one-word API remains undefined for every member of such a group. Source
+ * words and offsets belong to the source edition; consumers must explicitly
+ * verify any smaller correspondence before using source letters or vowels. */
+export function alignedTanzilGroups(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number,
+  policy?: AlignmentPolicy): readonly AlignmentWordGroup[] | undefined {
+  const words = alignedTanzilWords(corpus, tanzil, surah, ayah, policy);
+  return words && (groupsForRow.get(words) ?? []);
+}
 
 /** Normalize edition-specific orthographic marks for word matching only. Returned
  * target offsets must not be used against the original text. */
@@ -127,6 +142,8 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
       for (const word of tokenize(text).words) source.push({ ayah: a, index: word.index, word });
     }
     const pairs = alignWords(targetWords.map(x => x.word), source.map(x => x.word));
+    const groups = findAlignmentGroups(targetWords, source, pairs, policy?.wordGroups?.(surah));
+    const groupedTargets = new Set(groups.flatMap(group => group.target.map(word => `${word.ayah}:${word.index}`)));
     // Two already anchored exact matches can bound other exact matches even
     // when weak spellings or one-for-one lexical gaps separate them. Every
     // paired position in the span must retain the same source offset, so an
@@ -158,6 +175,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
       let match = pairs[i];
       let naqlQaAnchored = false;
       const row = byAyah.get(target.ayah) ?? []; byAyah.set(target.ayah, row);
+      if (groupedTargets.has(`${target.ayah}:${target.index}`)) continue;
       const left = pairs[i - 1], right = pairs[i + 1];
       // A single weak word omitted by the global aligner can be recovered
       // between two exact contiguous anchors (e.g. a changed hamzah seat).
@@ -279,6 +297,8 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
           policy?.followingWordException?.(surah,targetWords[i+1]!.ayah,targetWords[i+1]!.index,source[match.sourceIndex+1]!.ayah,source[match.sourceIndex+1]!.index)??false))anchored=true;
       if (anchored) row[target.index] = source[match.sourceIndex]?.word;
     }
+    for (const [targetAyah, row] of byAyah)
+      groupsForRow.set(row, groups.filter(group => group.target.some(word => word.ayah === targetAyah)));
     bySurah.set(surah, byAyah);
   }
   return byAyah.get(ayah);

@@ -69,7 +69,6 @@ for(const ref of ["6:97@3","31:32@85","31:32@142","47:2@173","47:6@28","83:3@11"
 const skippedIbdalSourceDecisions:Record<string,string>={
   "3:13@178":"al-Wāfī explicitly includes yuʾayyid among first-radical fatḥah hamzahs replaced by wāw after ḍammah (215)",
   "4:151@111":"the verb has nūn for Nāfiʿ versus yāʾ for Ḥafṣ (611–612), with first-radical substitution (214–215; al-Wāfī on both passages)",
-  "7:165@134":"al-Wāfī 704–705 describes bīsin with kasrah and no hamzah for Nāfiʿ, versus baʾīsin with a moving kasrah hamzah for Ḥafṣ; line 222 describes biʾsa instead. The sākin-hamzah annotation in medial-ibdal.ts needs correction",
   "9:37@19":"al-Wāfī explicitly gives the replacement and assimilation in al-nasīʾ (224)",
   "10:15@99":"al-Wāfī explicitly gives liqāʾanā iʾti as a first-radical hamzah after waṣl (214–215)",
   "20:63@34":"al-Wāfī explicitly gives thumma iʾtū ṣaffan as a first-radical hamzah after waṣl (214–215)",
@@ -401,7 +400,25 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const sourceBackedSilence=(a:typeof annotations[number]):string|undefined=>{
           const independentLettersForSilence=independentWord?.letters;
           const sourceRef=independentPosition?`${row.sura_no}:${independentPosition.ayah}:${independentPosition.word.index}`:undefined;
-          if(a.derivation==="this final alif is an unpronounced orthographic separator"&&
+          if(a.derivation.startsWith("this word-final long vowel is omitted before the following connecting hamzah") &&
+            a.citation.lines.includes(168) && a.citation.lines.includes(226))
+            return "al-Wāfī on 168 and 226 and al-Budūr on qālū al-āna describe omission of a final long vowel before a connecting hamzah, including after naql";
+          if(a.derivation.startsWith("the final long vowel is omitted in connection before the next word's connecting hamzah") &&
+            a.citation.lines.includes(335) && a.citation.lines.includes(336))
+            return "al-Wāfī on 335–336 describes omission of the final long vowel before the next connecting hamzah";
+          if((a.derivation.startsWith("in yā ulī, al-Nashr") ||
+              a.derivation.startsWith("this written yāʾ is not pronounced; retain the hamzah") ||
+              a.derivation.startsWith("the written wāw is not pronounced here; retain the preceding hamzah")) &&
+              a.citation.text==="jazariyyah" && a.citation.lines.includes(7))
+            return `${a.derivation}; al-Wāfī on 168–170 describes the sounded long-vowel conditions`;
+          if(a.derivation.startsWith("this alif after the hamzah written on wāw") &&
+            letter===word.letters.at(-1) && letter.base===ALEF && word.letters.at(-2)?.base===0x0624) {
+            const original=independentLettersForSilence?.filter(l=>![DAGGER_ALIF,SMALL_WAW,SMALL_YEH].includes(l.base));
+            if (["39:33@57","55:20@32"].includes(ref) && HAMZA_FAMILY.has(original?.at(-1)?.base ?? -1))
+              return `the independent Ḥafṣ word ${sourceRef} has the corresponding final hamzah without the additional alif; al-Nashr I:448, 451–452 describes the spelling and al-Wāfī on 168–170 describes sounded long alifs`;
+            return "al-Nashr I:448, 451–452 treats this as an unpronounced spelling alif after hamzah on wāw, including singular forms; al-Wāfī on 168–170 describes sounded long alifs";
+          }
+          if(a.derivation.startsWith("this final alif is an unpronounced orthographic separator")&&
             letter===word.letters.at(-1)&&letter.base===ALEF){
             if(finalAlifFarsh[ref])return finalAlifFarsh[ref];
             const original=(independentLettersForSilence??aligned?.[word.index]?.letters)?.filter(l=>![DAGGER_ALIF,SMALL_WAW,SMALL_YEH].includes(l.base));
@@ -426,7 +443,8 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
               independentLettersForSilence[i-1]?.base===MEEM&&independentLettersForSilence[i-1]?.vowel==="kasra"&&
               HAMZA_FAMILY.has(independentLettersForSilence[i+1]?.base??-1)))
             return `the independent KFGQPC Ḥafṣ word ${sourceRef} marks the historical alif as non-vocalic (168–170, 837; al-Wāfī on those lines)`;
-          if(a.derivation.startsWith("the written alif is additional to the source-attested first-person"))
+          if(a.derivation.startsWith("the written alif is additional to the first-person") ||
+             a.derivation.startsWith("the written alif is additional to the source-attested first-person"))
             return "al-Wāfī gives the original first-person aḏbaḥ form without a sounded alif after its initial hamzah (1000)";
           if(a.derivation.startsWith("the alif of anā is omitted"))
             return "al-Wāfī specifies omission of anā's alif in connection and its stated hamzah exceptions, with restoration at a stop (521)";
@@ -452,6 +470,12 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
           const paired=companion&&sourceBackedSilence(companion);
           if(paired)return paired;
           const naqlAnnotation=annotations.find(x=>x.rule==="naql"&&x.range[0]<=letter.start&&letter.start<x.range[1]);
+          if(naqlAnnotation?.derivation.startsWith("the following verse begins with qaṭʿ hamzah; its vowel transfers to the preceding tanwīn") &&
+            naqlAnnotation.citation.lines.includes(226) && independentWord && originalSakinEvidence(independentWord)) {
+            const next=independent?.get(`${row.sura_no}:${row.aya_no+1}`)?.[0]?.letters[0];
+            if(next && HAMZA_FAMILY.has(next.base) && next.vowel)
+              return "the independently aligned preceding tanwīn and next verse's vowelled qaṭʿ confirm the cross-verse transfer (226; al-Wāfī on 226)";
+          }
           const following=naqlAnnotation&&words.find(w=>w.letters[0]?.base===ALEF&&
             w.letters[0].start>=naqlAnnotation.range[0]&&w.letters[0].end<=naqlAnnotation.range[1]);
           const crossWordDecision=following&&checkedCrossWordNaql.get(following.letters[0]!.start);
@@ -497,8 +521,8 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const marked=letter.hints.includes(0x06df),silent=starts("silent");
         record("silent",ref,silent,marked,()=>marked&&!silent?otherSignTreatment()??explanation("silent"):explanation("silent"));
         if(silent&&letter===word.letters.at(-1)&&word.letters.at(-2)?.base===0x0624&&
-          annotations.some(a=>a.rule==="silent"&&a.range[0]===letter.start&&a.derivation==="this final alif is an unpronounced orthographic separator"))
-          families.silent.notes.push({ref,reason:"the alif follows a hamzah on wāw; al-Wāfī on 174 discusses badal, not this spelling. Review the separator wording and citation in orthographic-silence.ts"});
+          annotations.some(a=>a.rule==="silent"&&a.range[0]===letter.start&&a.derivation.startsWith("this alif after the hamzah written on wāw")))
+          families.silent.notes.push({ref,reason:"orthographic-silence.ts cites al-Nashr I:448, 451–452 for the unpronounced spelling alif after hamzah on wāw, including singular words"});
         if(letter.base===HEH||letter.base===MEEM){
           const next=word.letters[word.letters.indexOf(letter)+1];
           const small=!!next&&[SMALL_WAW,SMALL_YEH].includes(next.base);

@@ -24,6 +24,7 @@ import {
   isLinLetter, isMaddLetter, isSakin, tokenize,
   type Letter, type TokenizedVerse, type Word,
 } from "./tokenizer.js";
+import type { AlignmentWordGroup } from "./riwayat/common/alignment-groups.js";
 
 export interface AnnotateOptions {
   /** Riwāyah selection. Warsh support is experimental and incomplete. */
@@ -32,6 +33,9 @@ export interface AnnotateOptions {
   verseRef?: { surah: number; ayah: number };
   /** Independently aligned source words, when supplied by a verse corpus caller. */
   alignedSourceWords?: readonly (Word | undefined)[];
+  /** Anchored groups with differing word divisions or spellings. A consumer
+   * must prove its own letter correspondence before using group evidence. */
+  alignedSourceGroups?: readonly AlignmentWordGroup[];
   /** Original form of the supplied previous verse's final word, if aligned. */
   alignedPreviousWord?: Word;
   /** Following text, when known, for rules that cross the end of this text. */

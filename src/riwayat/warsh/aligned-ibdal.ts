@@ -25,7 +25,14 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
       }
       continue;
     }
-    const source = opts.alignedSourceWords?.[word.index];
+    // A one-to-one spelling gap is still not a safe general word match.
+    // This rule may examine its original only after the group has established
+    // the position; the letter, vowel, prefix, and remaining-letter checks
+    // below independently decide whether it is a sākin fāʾ-hamzah.
+    const spelling = opts.alignedSourceGroups?.find(group => group.kind === "orthographic" &&
+      group.target.length === 1 && group.source.length === 1 &&
+      group.target[0]?.index === word.index && group.target[0]?.ayah === opts.verseRef?.ayah);
+    const source = opts.alignedSourceWords?.[word.index] ?? spelling?.source[0]?.word;
     if (!source) continue;
     const original = source.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
     if (target.length !== original.length) continue;

@@ -1,0 +1,3 @@
+import {readFileSync} from 'node:fs';import {loadRiwayahCorpus} from './src/riwayat/common/kfgqpc-corpus.js';import {annotateVerse} from './src/verse.js';import {WARSH_AZRAQ} from './src/riwayah.js';import {tokenize} from './src/tokenizer.js';
+const c=loadRiwayahCorpus(JSON.parse(readFileSync('vendor/riwayat/kfgqpc/warsh/warshData_v10.json','utf8')));
+for(const [s,a] of [[15,7],[37,17],[40,26],[41,50],[72,16],[7,136],[33,53],[39,66]]){const x=annotateVerse(s,a,{corpus:c,riwayah:WARSH_AZRAQ});const ws=tokenize(x.text,{profile:'kfgqpc'}).words;console.log(JSON.stringify({ref:`${s}:${a}`,flags:x.annotations.filter(z=>z.confidence==='flagged').map(z=>({rule:z.rule,at:z.range[0],word:ws.find(w=>w.start<=z.range[0]&&z.range[0]<w.end)?.index,why:z.derivation}))}));}

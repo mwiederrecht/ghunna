@@ -7,6 +7,17 @@ const differingSurahs=new Set([9,21,33,39,61,90,104]);
  * other two sites; Ḥafṣ's hamzah is not decisive for the unhamzated form. */
 export const NAFI_ALIGNMENT_POLICY:AlignmentPolicy=Object.freeze({
   allowAdjacentWeak:true,
+  // Word divisions in the two editions, bounded in each stream by exact
+  // neighbors. At 40:26 the conjunction itself differs (1010–1011); at
+  // 72:16 the source writes the nūn assimilated into lām (286).
+  wordGroups:(surah:number)=>surah===7 ? [{target:[{ayah:136,index:12}],source:[{ayah:137,index:12}],kind:"orthographic" as const,allowDifferentLetters:true}] :
+    surah===15 ? [{target:[{ayah:7,index:0}],source:[{ayah:7,index:0},{ayah:7,index:1}],kind:"division" as const}] :
+    surah===33 ? [{target:[{ayah:53,index:29}],source:[{ayah:53,index:29}],kind:"orthographic" as const,allowDifferentLetters:true}] :
+    surah===37 ? [{target:[{ayah:17,index:0},{ayah:17,index:1}],source:[{ayah:17,index:0}],kind:"division" as const}] :
+    surah===39 ? [{target:[{ayah:66,index:6}],source:[{ayah:69,index:6}],kind:"orthographic" as const,allowDifferentLetters:true}] :
+    surah===40 ? [{target:[{ayah:26,index:12}],source:[{ayah:26,index:12},{ayah:26,index:13}],kind:"reading-and-division" as const}] :
+    surah===41 ? [{target:[{ayah:50,index:5}],source:[{ayah:51,index:5},{ayah:51,index:6}],kind:"division" as const}] :
+    surah===72 ? [{target:[{ayah:16,index:0},{ayah:16,index:1}],source:[{ayah:16,index:0}],kind:"division" as const,allowDifferentLetters:true}] : [],
   mayRejectSourceInSurah:(surah:number)=>differingSurahs.has(surah),
   followingWordException:(surah:number,targetAyah:number,targetIndex:number,sourceAyah:number,sourceIndex:number)=>
     surah===6&&targetAyah===64&&targetIndex===11&&sourceAyah===63&&sourceIndex===11,

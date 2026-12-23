@@ -101,6 +101,8 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   });
   opts = { ...opts,
     ...(opts.alignedSourceWords ? { alignedSourceWords: opts.alignedSourceWords.map(word => word ? cleanSource(word) : undefined) } : {}),
+    ...(opts.alignedSourceGroups ? { alignedSourceGroups: opts.alignedSourceGroups.map(group => ({ ...group,
+      source: group.source.map(item => ({ ...item, word: cleanSource(item.word) })) })) } : {}),
     ...(opts.alignedPreviousWord ? { alignedPreviousWord: cleanSource(opts.alignedPreviousWord) } : {}),
   };
   if (opts.riwayah && (opts.riwayah.maddMuttasil !== 6 || opts.riwayah.maddMunfasil !== 6 || opts.riwayah.maddLazim !== 6)) {

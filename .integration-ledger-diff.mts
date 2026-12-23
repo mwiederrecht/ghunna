@@ -1,0 +1,12 @@
+import { pathToFileURL } from 'node:url';
+import { alignmentLedger } from './tools/riwayat/alignment-ledger.js';
+import { readFileSync } from 'node:fs';
+import { loadRiwayahCorpus } from './src/riwayat/common/kfgqpc-corpus.js';
+import { tokenize } from './src/tokenizer.js';
+const old=await import(pathToFileURL('/private/tmp/ghunna-align-previous/tools/riwayat/alignment-ledger.ts').href);
+const before=await old.alignmentLedger(),after=await alignmentLedger();
+const weak=(r:any)=>r.differences.filter((x:any)=>x.evidence.startsWith('weak alignment'));
+const a=new Map(weak(before).map((x:any)=>[x.ref, x])), b=new Map(weak(after).map((x:any)=>[x.ref, x]));
+const corpus=loadRiwayahCorpus(JSON.parse(readFileSync('vendor/riwayat/kfgqpc/warsh/warshData_v10.json','utf8')));
+const details=(items:any[])=>items.map((x:any)=>{const [s,a,i]=x.ref.split(':').map(Number), text=corpus.get(s,a)!, w=tokenize(text,{profile:'kfgqpc'}).words[i]; return {...x,word:[...text].slice(w!.start,w!.end).join('')};});
+console.log(JSON.stringify({before:before.weakSource.counts,after:after.weakSource.counts,added:details([...b].filter(([k])=>!a.has(k)).map(([,v])=>v)),removed:details([...a].filter(([k])=>!b.has(k)).map(([,v])=>v))},null,2));

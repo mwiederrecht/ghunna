@@ -24,10 +24,16 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(result.weakSource.available).toBe(true);
       // The additional conservatively anchored words agree in both source
       // editions; neither a changed spelling nor an unavailable source is hidden.
-      expect(result.weakSource.counts).toEqual({exact:1293,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
+      // The two āl-āna words each contribute a continuation and stop row:
+      // the corrected first alif is no longer counted as ordinary badal.
+      expect(result.weakSource.counts).toEqual({exact:1297,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
       const verified=new Set(weakAlignmentAudit(true).verified.map(x=>x.ref));
       const weakRows=result.differences.filter(x=>x.evidence.startsWith("weak alignment"));
-      expect(weakRows).toHaveLength(1299);
+      expect(weakRows).toHaveLength(1303);
+      for (const ref of ["10:51:6:continue", "10:51:6:stop", "10:91:0:continue", "10:91:0:stop"]) {
+        const row = weakRows.find(x => x.ref === ref);
+        expect(row && [row.target, row.hafs, row.source], ref).toEqual([1, 2, ref.replace(/:(?:continue|stop)$/u, "")]);
+      }
       expect(weakRows.map(x=>x.ref.replace(/:(?:continue|stop)$/u,"")).filter(ref=>!verified.has(ref))).toEqual([]);
       expect(result.weakSource.exceptions.map(x=>`${x.ref}:${x.kind}`)).toEqual([
         "3:48:25:continue:iqlab-sign","3:48:25:stop:iqlab-sign",

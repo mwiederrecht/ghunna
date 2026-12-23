@@ -164,7 +164,7 @@ export function verseFinalTwoHamza(verse: TokenizedVerse, opts: WarshJunctionOpt
   const first = following.words[0]?.letters[0];
   if (!first) return [];
   const { stopAt: _stopAt, followingText: _followingText, nextSurah: _nextSurah,
-    alignedSourceWords: _alignedSourceWords, ...nextContext } = opts;
+    alignedSourceWords: _alignedSourceWords, alignedSourceGroups: _alignedSourceGroups, ...nextContext } = opts;
   const nextOpts: AnnotateOptions = { ...nextContext, mode: "continue", startFresh: false,
     precedingText: verse.text, ...(opts.alignedNextWord ? { alignedSourceWords: [opts.alignedNextWord] } : {}) };
   return crossHamza(following, nextOpts).filter(a => a.rule === "hamzatayn-kalimatayn" && a.range[0] === first.start).map(a => ({
