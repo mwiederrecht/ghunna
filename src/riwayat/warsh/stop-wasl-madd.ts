@@ -1,0 +1,32 @@
+import type { Annotation } from "../../annotation.js";
+import { YEH } from "../../chars.js";
+import type { AnnotateOptions } from "../../engine.js";
+import { RULE_META } from "../../rules/meta.js";
+import type { TokenizedVerse } from "../../tokenizer.js";
+import { tanwinSkeleton } from "../common/tanwin-key.js";
+
+/** In these independently identifiable indicative occurrences of yuḥyī,
+ * the final long yāʾ is suppressed at the following waṣl. Al-Nashr 1:415
+ * and 1:446 describe the junction and the single written yāʾ. */
+export function restoredWaslMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
+  const chars = [...verse.text], out: Annotation[] = [];
+  for (const word of verse.words) {
+    if (opts.stopAt !== word.index && !(word.index === verse.words.length - 1 && opts.mode === "stop")) continue;
+    const last = word.letters.at(-1), previous = verse.words[word.index - 1], next = verse.words[word.index + 1];
+    const prior = verse.words[word.index - 2];
+    const before = previous && tanwinSkeleton(previous), after = next && tanwinSkeleton(next);
+    const indicative = before === "كذلك" && after === "الله" || before === "وانه" && after === "الموتي" ||
+      before === "كيف" && after === "الارض" || before === "وهو" && after === "الموتي" ||
+      before === "الله" && after === "الارض" || before === "من" && !!prior && tanwinSkeleton(prior) === "قال" && after === "العظم";
+    if (!last || last.base !== YEH || last.vowel !== "kasra" || last.shadda || tanwinSkeleton(word) !== "يحي" ||
+        word.letters[0]?.vowel !== "damma" || !indicative || !next ||
+        !existing.some(a => a.rule === "hamzat-wasl" && a.range[0] === next.letters[0]?.start) ||
+        existing.some(a => a.rule.startsWith("madd-") && a.range[0] <= last.start && last.start < a.range[1])) continue;
+    const meta = RULE_META["madd-tabii"];
+    out.push({ rule: "madd-tabii", name: meta.name, range: [last.start, last.end],
+      trigger: { letters: chars.slice(last.start, last.end).join(""), description: meta.name.english },
+      derivation: "at a stop the final long yāʾ of yuḥyī returns; al-Nashr 1:415, 446 describes its suppression at the following waṣl and its abbreviated spelling",
+      citation: { text: "shatibiyyah", lines: [168] }, waqfDependent: true, confidence: "certain", counts: 2 });
+  }
+  return out;
+}

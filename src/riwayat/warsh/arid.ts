@@ -30,7 +30,6 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
   const count = opts.riwayah?.maddArid ?? 6;
   const chars = [...verse.text], out: Annotation[] = [];
   for (const word of verse.words) {
-    if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah)) continue;
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     if (!stopped && !both) continue;
@@ -40,11 +39,27 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
     const lastIndex = word.letters.length - (suffix ? 2 : 1);
     const last = word.letters[lastIndex], madd = word.letters[lastIndex - 1];
     const index = lastIndex - 1;
-    const inclinedAlif = madd && existing.some((a) => (a.rule === "taqlil" || a.rule === "fath-ra") && a.range[0] <= madd.start && a.range[1] >= last!.end);
+    const inclinedAlif = madd && existing.some((a) =>
+      (a.rule === "taqlil" || a.rule === "fath-ra" || a.rule === "dhawat-al-ya") &&
+      a.range[0] <= madd.start && a.range[1] >= madd.end);
     const beforeMadd = word.letters[index - 1];
     const lexicalSmall = madd && (madd.base === SMALL_WAW && beforeMadd?.base === WAW && beforeMadd.vowel === "damma" ||
       madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra");
-    if (!last || !madd || ([SMALL_WAW, SMALL_YEH].includes(madd.base) && !lexicalSmall) || (!isMaddLetter(word.letters, index) && !inclinedAlif) ||
+    const validMadd = !!madd && (![SMALL_WAW, SMALL_YEH].includes(madd.base) || !!lexicalSmall) &&
+      (isMaddLetter(word.letters, index) || !!inclinedAlif);
+    if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah, deletedYa)) {
+      if (deletedYa && last && madd && validMadd && !existing.some(a => a.rule.startsWith("madd-") &&
+        a.range[0] <= madd.start && madd.start < a.range[1])) {
+        const meta = RULE_META["madd-tabii"];
+        out.push({ rule: "madd-tabii", name: meta.name, range: [madd.start, madd.end],
+          trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: meta.name.english },
+          derivation: "with rawm the original final vowel remains audible, so this long vowel has its ordinary two counts",
+          citation: { text: "shatibiyyah", lines: [168, 176, 368, 370] }, waqfDependent: true, confidence: "certain", counts: 2,
+          ...(both ? { appliesIn: "waqf" as const } : {}) });
+      }
+      continue;
+    }
+    if (!last || !madd || !validMadd ||
         (!last.vowel && !last.tanwin) || (last.tanwin === "fath" && last.base !== TEH_MARBUTA) ||
         existing.some((a) => (a.rule === "madd-arid-lissukun" || a.rule === "madd-muttasil" ||
           a.rule.startsWith("madd-lazim-") || a.rule === "hamzatayn-kalima") && a.range[0] <= madd.start && madd.start < a.range[1])) continue;

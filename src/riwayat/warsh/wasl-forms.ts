@@ -2,6 +2,16 @@ import { ALEF_MAKSURA, BEH, DAGGER_ALIF, JEEM, MEEM, NOON, REH, SEEN, TEH, THAL,
 import { isSakin, type Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
+/** Weak-final plural imperatives have an incidental ḍammah before the
+ * plural wāw; the underlying vowel on the third letter is kasrah (Wāfī 495–498). */
+export function weakPluralWasl(word: Word): boolean {
+  const key = tanwinSkeleton(word);
+  if (/^ا(?:مش|قض|بن|مض|تق)و/u.test(key)) return true;
+  const [, replacement, third, plural] = word.letters;
+  return replacement?.base === YEH && !replacement.vowel && !replacement.tanwin && !replacement.shadda && third?.base === TEH &&
+    third.vowel === "damma" && plural?.base === WAW;
+}
+
 /** Narrow verbal/noun patterns excluded by the collision-free general
  * lexicons. Contextual inference is flagged by the caller. */
 export function additionalWaslForm(word: Word, previous?: Word, next?: Word): number[] | null {

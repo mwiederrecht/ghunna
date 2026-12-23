@@ -5,47 +5,127 @@ import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { tokenize } from "../src/tokenizer.js";
 import type { Annotation } from "../src/annotation.js";
+import { CORPUS_LINES } from "../src/corpus-data.js";
+import { ALEF, HAMZA_FAMILY, HAMZAT_WASL, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../src/chars.js";
+import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
+import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
 
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 
 it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agrees at verse ends", async () => {
   const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no: number; aya_no: number }[];
   const corpus = loadRiwayahCorpus(rows);
+  const tanzil = new Map(CORPUS_LINES.split("\n").map(line => {
+    const first = line.indexOf("|"), second = line.indexOf("|", first + 1);
+    return [line.slice(0, second), line.slice(second + 1)] as const;
+  }));
   const opts = { corpus, riwayah: WARSH_AZRAQ };
   const failures: string[] = [];
   const endingCounts: Record<string, number> = {};
+  const flaggedEndings: Record<string, { count: number; examples: string[] }> = {};
+  const freshFailures: string[] = [];
+  const unoffered: Record<string, { count: number; examples: string[] }> = {};
+  const shortenedYuhyi: Record<string, { count: number; examples: string[] }> = {};
+  const shortenedHayyOthers: Record<string, { count: number; examples: string[] }> = {};
+  let freshMissing = 0, leakedNaql = 0;
   let stops = 0;
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
     // Let Vitest service its worker RPC while the corpus pass is running.
     if (rowIndex % 16 === 0) await new Promise<void>(resolve => setImmediate(resolve));
     const connected = annotateVerse(surah, ayah, opts);
     const words = tokenize(connected.text, { profile: "kfgqpc" }).words;
+    const source = alignedTanzilWords(corpus, tanzil, surah, ayah);
     const finalStop = annotateVerse(surah, ayah, { ...opts, mode: "stop" });
     for (const annotation of finalStop.annotations) {
       if (!["waqf-vowel", "madd-iwad", "madd-arid-lissukun"].includes(annotation.rule)) continue;
       const key = `${annotation.rule}:${annotation.confidence}`;
       endingCounts[key] = (endingCounts[key] ?? 0) + 1;
+      if (annotation.rule === "waqf-vowel" && annotation.confidence === "flagged") {
+        const followingText = corpus.get(surah, ayah + 1);
+        const next = followingText ? tokenize(followingText, { profile: "kfgqpc" }).words[0]?.letters[0] : undefined;
+        const nextSource = followingText ? alignedTanzilWords(corpus, tanzil, surah, ayah + 1)?.[0]?.letters[0] : undefined;
+        const kind = !source?.at(-1) ? "unaligned" : !next ? "no-following-word" :
+          nextSource?.base === HAMZAT_WASL ? "following-wasl" :
+          nextSource && HAMZA_FAMILY.has(nextSource.base) ? "following-qat" : "other";
+        const group = flaggedEndings[kind] ??= { count: 0, examples: [] };
+        group.count++;
+        if (group.examples.length < 5) group.examples.push(`${surah}:${ayah}`);
+      }
     }
     for (let index = 0; index < words.length; index++) {
       const stopped = annotateVerse(surah, ayah, { ...opts, stopAt: index });
       stops++;
       const ref = `${surah}:${ayah}:${index}`;
+      const stopWord = words[index]!;
+      if (tanwinSkeleton(stopWord) === "يحي" && stopWord.letters[0]?.vowel === "damma" &&
+          stopWord.letters.at(-1)?.base === YEH && stopWord.letters.at(-1)?.vowel === "kasra") {
+        const restored = stopped.annotations.some(a => a.rule === "madd-tabii" && a.range[0] === stopWord.letters.at(-1)!.start);
+        const key = restored ? "restored" : "not-restored";
+        const group = shortenedYuhyi[key] ??= { count: 0, examples: [] };
+        group.count++;
+        if (group.examples.length < 5) group.examples.push(ref);
+      }
+      const stem = tanwinSkeleton(stopWord);
+      if (["نحي", "تحي", "احي"].includes(stem) && stopWord.letters[0]?.vowel === "damma" &&
+          stopWord.letters.at(-1)?.base === YEH && stopWord.letters.at(-1)?.vowel === "kasra") {
+        const group = shortenedHayyOthers[stem] ??= { count: 0, examples: [] };
+        group.count++;
+        if (group.examples.length < 5) group.examples.push(ref);
+      }
+      const writtenLast = stopWord.letters.at(-1), prior = stopWord.letters.at(-2);
+      const last = writtenLast && [SMALL_WAW, SMALL_YEH].includes(writtenLast.base) && prior?.base === HEH ? prior : writtenLast;
+      if (last && [HEH, WAW, YEH].includes(last.base) && (last.vowel === "damma" || last.vowel === "kasra" ||
+          last.tanwin === "damm" || last.tanwin === "kasr") &&
+          !stopped.annotations.some(a => a.rule === "waqf-vowel" && a.range[0] === last.start)) {
+        const before = stopWord.letters[stopWord.letters.indexOf(last) - 1];
+        const kind = last.base !== HEH ? (last.shadda ? "doubled" : "single") :
+          before?.base === WAW && !before.vowel ? "after-sakin-waw" : before?.base === YEH && !before.vowel ? "after-sakin-ya" :
+          before?.vowel === "damma" || before?.vowel === "kasra" ? "after-damm-kasr" : "other";
+        const key = `${String.fromCodePoint(last.base)}:${kind}`;
+        const item = unoffered[key] ??= { count: 0, examples: [] };
+        item.count++;
+        if (item.examples.length < 10) item.examples.push(ref);
+      }
+      const incoming = (items: Annotation[]) => items.filter(a => a.range[0] < stopWord.start &&
+        a.range[1] > stopWord.start && a.range[1] <= stopWord.end).map(a => JSON.stringify(a)).sort();
+      if (JSON.stringify(incoming(stopped.annotations)) !== JSON.stringify(incoming(connected.annotations))) {
+        if (failures.length < 20) failures.push(`${ref}: preceding junction changed`);
+      }
       if (index === words.length - 1) {
-        if (JSON.stringify(stopped.annotations) !== JSON.stringify(finalStop.annotations)) failures.push(`${ref}: final stop differs`);
+        if (JSON.stringify(stopped.annotations) !== JSON.stringify(finalStop.annotations) && failures.length < 20) failures.push(`${ref}: final stop differs`);
         continue;
       }
-      const stopWord = words[index]!, freshWord = words[index + 1]!;
+      const freshWord = words[index + 1]!;
+      const original = source?.[index + 1], first = freshWord.letters[0];
+      if (first?.base === ALEF && (first.vowel === "kasra" || first.vowel === "damma") &&
+          original?.letters[0]?.base === HAMZAT_WASL && original.letters[1]?.base === freshWord.letters[1]?.base &&
+          tanwinSkeleton(original) === tanwinSkeleton(freshWord) &&
+          !stopped.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start)) {
+        freshMissing++;
+        if (freshFailures.length < 20) freshFailures.push(`${ref}: aligned waṣl word has no fresh-start annotation`);
+      }
+      const connectedNaql = first && original?.letters[0] && HAMZA_FAMILY.has(original.letters[0].base) &&
+        connected.annotations.some(a => a.rule === "naql" && a.range[0] < freshWord.start && a.range[1] === first.end);
+      if (connectedNaql && stopped.annotations.some(a => a.rule === "silent" && a.range[0] === first!.start && a.citation.lines.includes(226))) {
+        leakedNaql++;
+        if (freshFailures.length < 20) freshFailures.push(`${ref}: transferred hamzah remains silent at a fresh start`);
+      }
       const remote = (items: Annotation[]) => items.filter(a => a.range[1] <= stopWord.start || a.range[0] >= freshWord.end)
         .map(a => JSON.stringify(a)).sort();
-      if (JSON.stringify(remote(stopped.annotations)) !== JSON.stringify(remote(connected.annotations))) failures.push(`${ref}: remote annotation changed`);
+      if (JSON.stringify(remote(stopped.annotations)) !== JSON.stringify(remote(connected.annotations)) && failures.length < 20) failures.push(`${ref}: remote annotation changed`);
       const crosses = stopped.annotations.filter(a => a.range[0] < stopWord.end && a.range[1] > freshWord.start &&
         (a.rule === "naql" || a.rule === "iqlab" || a.rule.startsWith("idgham-") || a.rule === "madd-munfasil"));
-      if (crosses.length) failures.push(`${ref}: ${crosses.map(a => a.rule).join(", ")} crosses the stop`);
-      if (failures.length >= 20) break;
+      if (crosses.length && failures.length < 20) failures.push(`${ref}: ${crosses.map(a => a.rule).join(", ")} crosses the stop`);
     }
-    if (failures.length >= 20) break;
   }
+  console.log("Fresh-start audit:", { freshMissing, leakedNaql, examples: freshFailures });
+  console.log("Moving final letters without a stop-vowel label:", unoffered);
+  console.log("Shortened yuḥyī shapes:", shortenedYuhyi);
+  console.log("Other shortened ḥayā forms:", shortenedHayyOthers);
+  console.log("Verse-end stop annotations:", endingCounts);
+  console.log("Flagged verse-end vowel contexts:", flaggedEndings);
   expect(failures).toEqual([]);
   expect(stops).toBe(77427);
-  console.log("Verse-end stop annotations:", endingCounts);
+  expect(freshFailures).toEqual([]);
+  expect(shortenedYuhyi["not-restored"]?.count ?? 0).toBe(0);
 }, 600_000);

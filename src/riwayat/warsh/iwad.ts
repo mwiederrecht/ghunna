@@ -25,12 +25,12 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
     }
     if (!seat || !prev || ![ALEF, ALEF_MAKSURA].includes(seat.base) || prev.base === TEH_MARBUTA) continue;
     const next = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
-    const inferred = seat.vowel === "fatha" && next?.letters[0]?.base === BEH && !hasExplicitArticle(word) &&
-      TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`);
-    if (!(seat.tanwin === "fath" || prev.tanwin === "fath" || inferred)) continue;
     const source = opts.alignedSourceWords?.[word.index];
     const confirmedTanwin = !!source && tanwinSkeleton(source) === tanwinSkeleton(word) &&
       source.letters.slice(-2).some(letter => letter.tanwin === "fath");
+    const inferred = seat.vowel === "fatha" && (confirmedTanwin ||
+      next?.letters[0]?.base === BEH && !hasExplicitArticle(word) && TANWIN_IQLAB_FORMS.has(`${tanwinSkeleton(word)}:fath`));
+    if (!(seat.tanwin === "fath" || prev.tanwin === "fath" || inferred)) continue;
     const meta = RULE_META["madd-iwad"];
     out.push({ rule: "madd-iwad", name: meta.name, range: [prev.start, seat.end],
       trigger: { letters: chars.slice(prev.start, seat.end).join(""), description: meta.name.english },
