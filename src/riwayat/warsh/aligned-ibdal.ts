@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, DAGGER_ALIF, HAMZAT_WASL, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, DAGGER_ALIF, HAMZAT_WASL, HAMZA_FAMILY, MEEM, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
 
@@ -10,9 +10,23 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
   const out: Annotation[] = [], chars = [...verse.text];
   const canonical = (cp: number) => [ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, HAMZAT_WASL, DAGGER_ALIF].includes(cp) ? ALEF : [YEH, ALEF_MAKSURA, 0x06d2].includes(cp) ? YEH : cp;
   for (const word of verse.words) {
+    const target = word.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
+    const ref=opts.verseRef;
+    const disputed=word.index===2 && (ref?.surah===90&&ref.ayah===20 || ref?.surah===104&&ref.ayah===8);
+    if(disputed&&target.length===5&&target[0]?.base===MEEM&&target[0].vowel==="damma"&&
+      target[1]?.base===WAW&&!target[1].vowel&&!target[1].shadda){
+      const letter=target[1];
+      if(!existing.some(a=>a.rule==="ibdal-hamzah"&&a.range[0]===letter.start)){
+        const name={arabic:"إبدال الهمز",transliteration:"ibdāl al-hamz",english:"substitution of a hamzah"};
+        out.push({rule:"ibdal-hamzah",name,range:[letter.start,letter.end],
+          trigger:{letters:chars.slice(letter.start,letter.end).join(""),description:name.english},
+          derivation:"Nāfiʿ reads this form without hamzah; its derivation from hamzah or wāw is disputed",
+          citation:{text:"shatibiyyah",lines:[220,1114]},waqfDependent:false,confidence:"flagged"});
+      }
+      continue;
+    }
     const source = opts.alignedSourceWords?.[word.index];
     if (!source) continue;
-    const target = word.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
     const original = source.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
     if (target.length !== original.length) continue;
     // These are lexical farsh readings, rather than the general rule for a

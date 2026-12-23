@@ -9,6 +9,7 @@ import { annotateVerse } from "../../src/verse.js";
 import { WARSH_AZRAQ } from "../../src/riwayah.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
+import { NAFI_ALIGNMENT_POLICY } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { openingWords } from "../../src/riwayat/warsh/fawatih.js";
 import type { Annotation } from "../../src/annotation.js";
 
@@ -54,7 +55,7 @@ export async function letterLedger(): Promise<LedgerResult> {
     const row = rows[n]!, text = corpus.get(row.sura_no, row.aya_no)!;
     const tokens = tokenize(text, { profile: "kfgqpc" });
     const opening = new Set(openingWords(tokens, {verseRef:{surah:row.sura_no,ayah:row.aya_no}}).map(w=>w.index));
-    const aligned = alignedTanzilWords(corpus, tanzil, row.sura_no, row.aya_no);
+    const aligned = alignedTanzilWords(corpus, tanzil, row.sura_no, row.aya_no, NAFI_ALIGNMENT_POLICY);
     const nextRow=rows[n+1], sameSurah=nextRow?.sura_no===row.sura_no;
     let nextVerseWasl:boolean|undefined;
     for (const mode of ["continue", "stop"] as const) {

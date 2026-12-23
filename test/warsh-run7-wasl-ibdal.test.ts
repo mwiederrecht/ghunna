@@ -7,6 +7,7 @@ import { isSakin, tokenize } from "../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { CORPUS_LINES } from "../src/corpus-data.js";
 import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
+import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { ALEF, HAMZA_FAMILY, HAMZAT_WASL, WAW, YEH } from "../src/chars.js";
 
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
@@ -80,7 +81,7 @@ it.skipIf(!existsSync(path))("finds every independently aligned waṣl plus sāk
   for (const row of rows) {
     const {sura_no:s,aya_no:a} = row;
     const words = tokenize(corpus.get(s,a)!,{profile:"kfgqpc"}).words;
-    const originals = alignedTanzilWords(corpus,source,s,a);
+    const originals = alignedTanzilWords(corpus,source,s,a,NAFI_ALIGNMENT_POLICY);
     const candidates = words.flatMap(word => {
       const [alif, replacement, third] = word.letters, original = originals?.[word.index]?.letters;
       return alif?.base === ALEF && !!replacement && [YEH,WAW].includes(replacement.base) && isSakin(replacement) &&
