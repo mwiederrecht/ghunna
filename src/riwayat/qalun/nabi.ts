@@ -26,8 +26,18 @@ export function qalunNabi(positions: readonly ReadingPosition[], start: boolean,
     positions[i + 3]?.base === HAMZA && positions[i + 4]?.base === TEH_MARBUTA);
   if (root < 0 && !nubuwwa) return undefined;
   const prefix = positions[0] && [WAW, FEH].includes(positions[0]!.base) ? 1 : 0;
-  const normalized = positions.map((p, i) => i === prefix && p.base === ALEF && positions[i + 1]?.base === LAM ?
-    { ...p, base: HAMZAT_WASL, vowel: null, silent: null } : p);
+  const final = positions.at(-1), penultimate = positions.at(-2);
+  const shiftedTanwin = final?.base === ALEF && final.tanwin === "fath" && penultimate?.base === HAMZA && !penultimate.tanwin;
+  const normalized = positions.map((p, i) => {
+    if (i === prefix && p.base === ALEF && positions[i + 1]?.base === LAM)
+      return { ...p, base: HAMZAT_WASL, vowel: null, silent: null };
+    if (shiftedTanwin && i === positions.length - 2) return { ...p, tanwin: "fath" as const };
+    if (shiftedTanwin && i === positions.length - 1) return { ...p, tanwin: null };
+    // A word-initial shaddah on nūn is supplied by a preceding merger, not
+    // by the prophet lexeme; the shared merger pass reconstructs it.
+    if (i === 0 && p.base === NOON) return { ...p, shadda: false };
+    return p;
+  });
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
     ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
     { kind: "word-end", word: positions[0]!.word, stop }, { kind: "verse-end" }];

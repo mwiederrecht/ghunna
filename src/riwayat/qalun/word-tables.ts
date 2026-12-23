@@ -4,6 +4,9 @@ import type { ReadingPosition } from "../common/reading-input.js";
 import { QALUN_BAQARAH_FARSH, qalunBaqarahFarsh } from "./baqarah-farsh.js";
 import { QALUN_TAZAHARA, qalunTazahara } from "./tazahara.js";
 import { QALUN_GHUFR, qalunGhufr } from "./ghufr.js";
+import { QALUN_SABIIN, qalunSabiin } from "./sabiin.js";
+import { QALUN_TRIPLE_HAMZA, qalunTripleHamza } from "./triple-hamza.js";
+import { QALUN_SALASIL, qalunSalasil } from "./salasil.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }>;
 export interface ResolvedFarshWord { readonly site: Site; readonly items: readonly ReadingItem[] }
@@ -26,5 +29,8 @@ export function qalunFarshWords(ref: { readonly surah: number; readonly ayah: nu
   add(QALUN_BAQARAH_FARSH, qalunBaqarahFarsh);
   add(QALUN_TAZAHARA, qalunTazahara);
   add(QALUN_GHUFR, qalunGhufr);
+  add(QALUN_SABIIN, qalunSabiin);
+  add(QALUN_TRIPLE_HAMZA, qalunTripleHamza);
+  add(QALUN_SALASIL, qalunSalasil);
   return result;
 }

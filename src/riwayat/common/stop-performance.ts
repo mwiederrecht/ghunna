@@ -15,7 +15,7 @@ export function stopPerformance(reading: Reading, params: RiwayahParams): Readin
     if ((item.kind !== "consonant" && item.kind !== "hamzah") || !item.stopTail ||
         (item.kind === "consonant" && ((item.sourceBase === HEH && item.haKinayahStop !== "allow" &&
           (item.haKinayahStop === "restricted" || (!isJalalahHeh(reading, index) && !haStopAvailable(reading, index)))) ||
-          item.sourceBase === TEH_MARBUTA || item.mimJam === "stop"))) {
+          item.sourceBase === TEH_MARBUTA || item.feminineOpenTaStop === "ha" || item.mimJam === "stop"))) {
       items.push(item); continue;
     }
     const vowel: Vowel | undefined = item.sourceVowel ??

@@ -5,14 +5,12 @@ import { nextConsonant } from "../common/reading-rules.js";
 /** General Qālūn tashīl and alif separation. Triple-hamzah words require a
  * dedicated lexical treatment and are conservatively left to that table. */
 export const qalunInWordHamzaPolicy: InWordHamzaPolicy = (first, second, reading) => {
-  const ref = reading.verseRef;
-  if (!ref || first.vowel !== "fatha") return undefined;
-  if ((ref.surah === 7 && ref.ayah === 123) || (ref.surah === 20 && ref.ayah === 71) ||
-      (ref.surah === 26 && ref.ayah === 49) || (ref.surah === 43 && ref.ayah === 58)) return undefined;
+  if (!reading.verseRef || first.vowel !== "fatha") return undefined;
   const vowel = second.vowel ?? second.sourceVowel;
   if (vowel !== "fatha" && vowel !== "kasra" && vowel !== "damma") return undefined;
   const index = reading.items.findIndex((item) => item.kind === "hamzah" && item.origin.word === second.origin.word && item.origin.letter === second.origin.letter);
   const mim = nextConsonant(reading, index);
+  if (mim && !mim.external && mim.sound.kind === "hamzah" && mim.sound.origin.word === second.origin.word) return undefined;
   const end = mim && !mim.external ? nextConsonant(reading, mim.index) : undefined;
   const aimmah = vowel === "kasra" && !!mim && !mim.external && mim.sound.kind === "consonant" && mim.sound.base === MEEM && mim.sound.geminated &&
     !!end && !end.external && end.sound.kind === "consonant" && end.sound.origin.word === second.origin.word &&

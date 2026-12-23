@@ -145,6 +145,10 @@ export interface RiwayahParams {
   taamanna?: "ishmam" | "ikhtilas";
   /** Stop method for the currently supported original-vowel endings. */
   stopVowel?: "sukun" | "rawm" | "ishmam";
+  /** Ḥafṣ's two stop readings of salāsila (Shāṭibiyyah 1093–1095). */
+  salsilaStop?: "qasr" | "madd";
+  /** Stop realization of feminine words written with an open tāʾ. */
+  feminineOpenTaStop?: "ta" | "ha";
   /** Two transmitted approaches to rawm/ishmām on pronominal hāʾ. */
   stopHaKinayah?: "restricted" | "allow-all";
 }
@@ -171,5 +175,5 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddLazim: 6,
-  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar",
+  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };

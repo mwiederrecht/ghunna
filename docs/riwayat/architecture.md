@@ -42,6 +42,13 @@ sites, divine-name lām after a linking kasrah, and alternative hāʾ stop
 approaches. These checks do not establish complete phonetic accuracy or prove
 that the unimplemented recitation-specific passes are present.
 
+`withFeminineOpenTaStop` applies the recitation's `feminineOpenTaStop` choice
+to the currently sourced open-tāʾ feminine lexemes. Its table presently covers
+*raḥmat*, *niʿmat* and *baqiyyat*, not every such word. Qālūn and the default
+Ḥafṣ profile retain tāʾ; a profile that transmits hāʾ can select it before stop
+performance is resolved. That hāʾ realization is present in `Reading`; the
+public rule catalog does not yet have a distinct label for it.
+
 `withHaKinayah` and `withMimJam` are optional reading transforms followed by
 their respective annotation passes. They require a recitation-supplied lexical
 classifier; neither guesses pronoun membership from a written linking sign.
@@ -74,6 +81,14 @@ the public registry while unresolved words and neighbor inputs remain open.
 `special-mergers.ts` applies sourced positional
 choices before the merger pass; Qālūn's initial table covers yalhath dhālika
 and irkab maʿanā in its own verse and word count.
+
+The selected scope is al-Shāṭibiyyah through Abū Nashīṭ. Al-Wāfī on line 111
+gives Qālūn both plural-mīm connection and sukūn; Ibn Barrī's *al-Durar*,
+line 48, describes sukūn. The code follows the requested Shāṭibiyyah reading;
+the reason for the difference in scope between those descriptions has not
+been established here. Ibn Barrī line 55 also explicitly gives the
+demonstrative hāʾ of *hādhihi* its connection before a moving sound, and
+lines 96–97 corroborate the special *bi-s-sūʾi illā* readings.
 
 `farsh.ts` indexes entries either by `(surah, ayah, word)` in the selected
 recitation's own count or by a hint-free vocalized word key. Entries carry

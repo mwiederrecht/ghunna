@@ -31,6 +31,8 @@ import { crossVerseJunction } from "./verse-junction.js";
 import { openingMimJunction } from "./opening-junction.js";
 import { withMimJam } from "./mim-jam.js";
 import { PRONOMINAL_MIM } from "./plural-mim.js";
+import { withFeminineOpenTaStop } from "./open-ta.js";
+import { hafsSalasilStop } from "./salasil-stop.js";
 
 /** A recitation supplies its own reader and ordered, validated rule passes. */
 export interface SharedProfile {
@@ -100,8 +102,8 @@ export function sharedRulePasses(pairs: readonly MergerPair[]): readonly RulePas
 
 const HAFS_PROFILE: SharedProfile = {
   inputProfile: "tanzil", read: (text, input) => resolveReading(text, input),
-  transforms: [(reading, params) => withMimJam(reading, { ...params, mimJam: "sukun" }, PRONOMINAL_MIM),
-    stopPerformance, taamannaReading, (reading) => withMergerPartners(reading, HAFS_MERGER_PAIRS)],
+  transforms: [hafsSalasilStop, (reading, params) => withMimJam(reading, { ...params, mimJam: "sukun" }, PRONOMINAL_MIM),
+    withFeminineOpenTaStop, stopPerformance, taamannaReading, (reading) => withMergerPartners(reading, HAFS_MERGER_PAIRS)],
   passes: sharedRulePasses(HAFS_MERGER_PAIRS),
 };
 

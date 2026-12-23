@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, TEH, THAL, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, TEH, TEH_MARBUTA, THAL, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { Word } from "../../tokenizer.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "../common/reading-exceptions.js";
@@ -13,7 +13,7 @@ import { qalunMahyaya } from "./yaat.js";
 import { qalunOpening } from "./opening.js";
 import { qalunHuwaHiya } from "./huwa-hiya.js";
 import { qalunSeparators } from "./separators.js";
-import { QALUN_HA_WORDS, qalunHaWord } from "./ha-kinayah.js";
+import { QALUN_HA_WORDS, QALUN_YARAHU, qalunHaWord, qalunYarahuWord } from "./ha-kinayah.js";
 import { qalunHamzaWaw } from "./hamza-waw.js";
 import { qalunInniYah } from "./inni.js";
 import { qalunAimmahHamzah } from "./aimmah.js";
@@ -26,6 +26,7 @@ import { QALUN_ALAN, qalunAlan } from "./alan.js";
 import { qalunVowelFarsh } from "./vowel-farsh.js";
 import { QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunNabi, qalunNabiJunction } from "./nabi.js";
 import { qalunFarshWords } from "./word-tables.js";
+import { qalunHuzuwan } from "./huzuwan.js";
 
 /** Qālūn does not inherit Ḥafṣ's lexical imālah or ṣād-to-sīn readings. */
 const EXCEPTIONS: ReadingExceptions = {
@@ -66,7 +67,8 @@ function alignWord(target: readonly ReadingPosition[], source: Word | undefined,
     // lexical form, without looking at the maddah sign.
     for (let i = 0; i < target.length - 1; i++) {
       const p = target[i]!, first = source.letters[i], second = source.letters[i + 1];
-      const family = target[i + 1]?.base === KHAH || target[i + 1]?.base === DAL && target[i + 2]?.base === MEEM;
+      const family = target[i + 1]?.base === KHAH || target[i + 1]?.base === DAL && target[i + 2]?.base === MEEM ||
+        target[i + 1]?.base === YEH && target[i + 1]?.vowel === "fatha" && [DAGGER_ALIF, TEH_MARBUTA].includes(target[i + 2]?.base ?? -1);
       if (p.base !== ALEF_HAMZA_ABOVE || p.vowel || p.tanwin || p.shadda || !family ||
           !first || !HAMZA_FAMILY.has(first.base) || first.vowel !== "fatha" || second?.base !== ALEF || second.vowel || second.tanwin || second.shadda) continue;
       const expanded = [...target.slice(0, i), { ...p, base: first.base, vowel: "fatha" as const },
@@ -79,6 +81,7 @@ function alignWord(target: readonly ReadingPosition[], source: Word | undefined,
   const positions: ReadingPosition[] = [];
   const pronoun = qalunHuwaHiya(target, source, ref, start);
   const vowelFarsh = qalunVowelFarsh(target, source);
+  const huzuwan = qalunHuzuwan(target, source);
   // The North African spelling may place fatḥ tanwīn on its alif seat;
   // the independently aligned word places it on the preceding consonant.
   const n = target.length, final = target[n - 1], penultimate = target[n - 2];
@@ -101,7 +104,8 @@ function alignWord(target: readonly ReadingPosition[], source: Word | undefined,
     if (i === n - 1 && next?.base === BEH && original.tanwin && p.vowel === tanwinVowel && !p.tanwin)
       p = { ...p, vowel: null, tanwin: original.tanwin };
     if (i === inniYah) p = { ...p, base: YEH, vowel: "fatha", sukun: false };
-    if (i === vowelFarsh?.index) p = { ...p, vowel: "kasra" };
+    if (i === vowelFarsh?.index) p = { ...p, vowel: vowelFarsh.selected === "kasra" ? "kasra" : null,
+      sukun: vowelFarsh.selected === "sukun" };
     p = qalunAimmahHamzah(target, source, i) ?? p;
     if (pronoun?.index === i) p = { ...p, vowel: pronoun.sukun ? null : original.vowel, sukun: pronoun.sukun };
     const wasl = original.base === HAMZAT_WASL && p.base === ALEF;
@@ -121,7 +125,7 @@ function alignWord(target: readonly ReadingPosition[], source: Word | undefined,
     const sameLongAlif = [ALEF, DAGGER_ALIF].includes(original.base) && [ALEF, DAGGER_ALIF].includes(p.base) &&
       !original.vowel && !original.tanwin && !original.shadda && !p.vowel && !p.tanwin && !p.shadda &&
       source.letters[i - 1]?.vowel === "fatha" && target[i - 1]?.vowel === "fatha";
-    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
+    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && i !== huzuwan?.index && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
     // Initial shaddah in this encoding can record a preceding merger. The
     // shared merger pass reconstructs it from the sounds on either side.
     if (i === 0 && p.shadda && !original.shadda && p.vowel === original.vowel && p.tanwin === original.tanwin)
@@ -174,6 +178,7 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   }
   const replacements = new Map<string, ReadingPosition[]>(), unresolved = new Map<number, string>(), inniChoices: LexicalChoice[] = [];
   const farshVowels: NonNullable<Reading["vowelChoices"]>[number][] = [];
+  const lexicalFarsh: NonNullable<Reading["farshReadings"]>[number][] = [];
   const fresh = new Set(input.filter((item): item is Extract<ReadingInputItem, { kind: "word-start" }> => item.kind === "word-start" && item.utteranceStart).map((item) => item.word));
   const stoppedWords = new Set(input.filter((item): item is Extract<ReadingInputItem, { kind: "word-end" }> => item.kind === "word-end" && item.stop).map((item) => item.word));
   for (const [word, positions] of grouped) {
@@ -181,10 +186,16 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
     const inniYah = source ? qalunInniYah(positions, source, grouped.get(word + 1)?.[0], opts.alignedSourceWords?.[word + 1]) : undefined;
     const match = alignWord(positions, source, opts.verseRef, fresh.has(word), inniYah, grouped.get(word + 1)?.[0], opts.alignedSourceWords?.[word + 1]);
     if (!match.positions) { unresolved.set(word, match.reason ?? "word-unresolved"); continue; }
+    const huzuwan = source ? qalunHuzuwan(positions, source) : undefined;
+    if (huzuwan) lexicalFarsh.push({ origin: { word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
+      parameter: huzuwan.entry.parameter, selected: huzuwan.entry.readings[0], readings: huzuwan.entry.readings, poemLines: huzuwan.entry.poemLines });
     const vowelFarsh = source ? qalunVowelFarsh(positions, source) : undefined;
     if (vowelFarsh) {
       const p = positions[vowelFarsh.index]!;
-      farshVowels.push({ origin: { word: p.word, letter: p.letter, range: p.range }, selected: "kasra", options: ["kasra"], poemLines: vowelFarsh.entry.poemLines });
+      farshVowels.push({ origin: { word: p.word, letter: p.letter, range: p.range }, selected: vowelFarsh.selected,
+        options: [vowelFarsh.selected], poemLines: vowelFarsh.entry.poemLines });
+      lexicalFarsh.push({ origin: { word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
+        parameter: vowelFarsh.entry.parameter, selected: vowelFarsh.entry.readings[0], readings: vowelFarsh.entry.readings, poemLines: vowelFarsh.entry.poemLines });
     }
     if (inniYah !== undefined && !stoppedWords.has(word)) {
       const y = positions[inniYah]!, vowel = grouped.get(word + 1)?.[0]?.vowel ?? opts.alignedSourceWords?.[word + 1]?.letters[0]?.vowel;
@@ -241,6 +252,11 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
     if (site.surah !== opts.verseRef?.surah || site.ayah !== opts.verseRef.ayah) continue;
     const start = fresh.has(site.word), stop = input.some((item) => item.kind === "word-end" && item.word === site.word && item.stop);
     const sounds = qalunHaWord(site, grouped.get(site.word) ?? [], start, stop);
+    if (sounds) haWords.set(site.word, sounds);
+  }
+  for (const site of QALUN_YARAHU) {
+    if (site.surah !== opts.verseRef?.surah || site.ayah !== opts.verseRef?.ayah) continue;
+    const sounds = qalunYarahuWord(grouped.get(site.word) ?? [], fresh.has(site.word), stoppedWords.has(site.word));
     if (sounds) haWords.set(site.word, sounds);
   }
   const allaiWords = new Map<number, ReturnType<typeof qalunAllai>>();
@@ -339,8 +355,15 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   const lexicalChoices = [...inniChoices, ...(ula ? [ula.choice] : []), ...(mahyaya ? [mahyaya.choice] : []),
     ...[...allaiWords.values()].flatMap((result) => result ? [result.choice] : []), ...[...haAntumWords.values()].map((result) => result.choice),
     ...[...araaytaWords.values()].map((result) => result.choice), ...(riyan ? [riyan.choice] : []), ...(alan ? [alan.choice] : []), ...(nabi?.choice ? [nabi.choice] : [])];
+  for (const { site } of farshWords.values()) if (site.parameter === "tripleHamza") {
+    const second = grouped.get(site.word)?.[1];
+    if (second) lexicalChoices.push({ origin: { word: site.word, letter: second.letter, range: second.range }, rule: "hamzatayn-kalima",
+      name: { arabic: "الهمزات الثلاث", transliteration: "al-hamazāt al-thalāth", english: "three hamzahs in one word" },
+      selected: "tashil-no-fasl", options: ["tashil-no-fasl"], description: "the second hamzah is softened without a separating alif; the third is replaced by alif",
+      poemLines: site.poemLines });
+  }
   const maddOverrides = [...[...haAntumWords.values()].map((result) => result.madd), ...(alan?.madd ? [alan.madd] : [])];
-  const farshReadings: NonNullable<Reading["farshReadings"]>[number][] = [];
+  const farshReadings: NonNullable<Reading["farshReadings"]>[number][] = [...lexicalFarsh];
   for (const { site } of farshWords.values()) {
     const positions = grouped.get(site.word)!;
     farshReadings.push({ origin: { word: site.word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],

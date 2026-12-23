@@ -50,12 +50,13 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
     else if (item.kind === "word-end") words[item.word]!.stop = item.stop;
   }
   const items: ReadingItem[] = [{ kind: "verse-boundary", edge: "start" }];
+  const sourceWords = words.map((word) => word.positions);
   words.forEach((word, wi) => {
     // A recitation's own lexical policy can identify silent carriers without
     // an outcome sign. The existing adapter fallback remains for cases the
     // policy does not yet classify, and is reported by the corpus audit.
     const positions = word.positions.map((p, i) => p.silent || !exceptions.silentCarrier ? p :
-      { ...p, silent: exceptions.silentCarrier(word.positions, i) ?? null });
+      { ...p, silent: exceptions.silentCarrier(word.positions, i, { words: sourceWords, wordIndex: wi }) ?? null });
     let initialWaslVowel: Vowel | undefined;
     let last = positions.length - 1;
     while (last >= 0 && positions[last]!.silent === "always") last--;

@@ -21,6 +21,8 @@ import { qalunHaPolicy } from "./ha-kinayah.js";
 import { QALUN_SPECIAL_MERGERS } from "./farsh.js";
 import { qalunSurahJoin } from "./surah-join.js";
 import { QALUN_MERGER_PAIRS } from "./mergers.js";
+import { withHadihiSila } from "../common/demonstrative-ha.js";
+import { withFeminineOpenTaStop } from "../common/open-ta.js";
 
 /** Experimental composition for corpus evaluation. It is deliberately not
  * registered until the unresolved-word and neighbour-alignment audits pass. */
@@ -30,6 +32,8 @@ export const QALUN_PROFILE: SharedProfile = {
   transforms: [
     (reading, params) => withMimJam(reading, params, PRONOMINAL_MIM),
     (reading, params) => withHaKinayah(reading, qalunHaPolicy(params)),
+    withHadihiSila,
+    withFeminineOpenTaStop,
     stopPerformance,
     (reading, params) => withInWordHamzas(reading, params, qalunInWordHamzaPolicy),
     (reading, params) => withCrossHamzas(reading, params, qalunCrossHamzaPolicy),
@@ -47,5 +51,6 @@ export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotate
   if (params.id !== QALUN.id) throw new RangeError("Qālūn profile requires Qālūn parameters");
   if ((params.noonYasin && params.noonYasin !== "izhar") || (params.noonQalam && params.noonQalam !== "izhar"))
     throw new RangeError("Qālūn reads the opening nūn clearly in both sūrahs");
+  if (params.feminineOpenTaStop && params.feminineOpenTaStop !== "ta") throw new RangeError("Qālūn retains the open feminine tāʾ at a stop");
   return annotateWithProfile(verse, { ...opts, riwayah: params }, QALUN_PROFILE);
 }

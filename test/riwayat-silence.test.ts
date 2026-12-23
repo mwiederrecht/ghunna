@@ -17,7 +17,10 @@ describe("shared silent positions", () => {
     expect(result).toContainEqual(expect.objectContaining({ rule: "madd-tabii", counts: 2 }));
   });
   it("derives common written carriers without consulting their printed zero", () => {
-    for (const text of ["كَفَرُوا۟", "يَرَوْا۟", "أُو۟لَٰٓئِكَ", "أُو۟لِى", "مِا۟ئَةٍ", "وَمَلَإِي۟هِۦ", "أَنَا۠"]) {
+    for (const text of ["كَفَرُوا۟", "يَرَوْا۟", "ٱشْتَرَوُا۟", "أُو۟لَٰٓئِكَ", "أُو۟لِى", "مِا۟ئَةٍ", "وَمَلَإِي۟هِۦ", "أَنَا۠",
+      "وَثَمُودَا۟", "أُو۟لَآءِ", "أَفَإِي۟ن", "سَأُو۟رِيكُمْ", "يَا۟يْـَٔسُ", "وَجِا۟ىٓءَ", "يَعْفُوَا۟", "تَلْوُۥٓا۟", "ٱمْرُؤٌا۟", "نَّبَإِى۟", "لَّٰكِنَّا۠",
+      "لِشَا۟ىْءٍ", "لَأَا۟ذْبَحَنَّهُۥٓ", "لِّتَتْلُوَا۟", "نَّدْعُوَا۟", "ٱلظُّنُونَا۠", "ٱلرَّسُولَا۠", "ٱلسَّبِيلَا۠",
+      "بِأَيْي۟دٍ", "سَلَٰسِلَا۟", "كَانَتْ قَوَارِيرَا۠", "قَوَارِيرَا۟ مِن فِضَّةٍ"]) {
       for (const mode of ["continue", "stop"] as const) {
         const sounds = (source: string) => {
           const verse = tokenize(source), reading = resolveReading(source, readingInput(verse, boundariesFor(verse, { startFresh: true }, mode)));
@@ -28,5 +31,7 @@ describe("shared silent positions", () => {
       }
     }
     expect(annotateShared(tokenize("هَوَا")).some((a) => a.rule === "silent")).toBe(false);
+    for (const text of ["جَآءَنَا", "أَنَّا", "ءَابَآءَنَا", "ثَمُودًا", "أُولَىٰهُمْ", "أُولَىٰ", "أُولِيَ", "مَّسْـُٔولُونَ"])
+      expect(annotateShared(tokenize(text)).some((a) => a.rule === "silent")).toBe(false);
   });
 });

@@ -105,7 +105,7 @@ describe("conservative Qālūn reading", () => {
       expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "omitted", reason: "silent-always", base: 0x0648 }));
     }
-    for (const text of ["أُوتِيَ", "مُسْتَهْزِءُونَ", "أَنْبِـُٔونِي"]) {
+    for (const text of ["أُوتِيَ", "أُولِيَ", "مُسْتَهْزِءُونَ", "أَنْبِـُٔونِي"]) {
       const reading = read(text, text);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "damma", length: "long", carrier: "waw" }));
     }
@@ -142,6 +142,15 @@ describe("conservative Qālūn reading", () => {
         const reading = read(spelling, source);
         expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
         expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "realized", vowel: "fatha" }));
+        expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-badal", counts: 2 }));
+      }
+    }
+  });
+  it("expands the aligned āyah family without a maddah hint", () => {
+    for (const [target, source] of [["اَلْأٓيَٰتِ", "ٱلْـَٔايَٰتِ"], ["أٓيَةٌ", "ءَايَةٌ"], ["وَأٓيَٰتٌ", "وَءَايَٰتٌ"]] as const) {
+      for (const spelling of [target, target.replace("ٓ", "")]) {
+        const reading = read(spelling, source);
+        expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
         expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-badal", counts: 2 }));
       }
     }
@@ -198,6 +207,18 @@ describe("conservative Qālūn reading", () => {
     }
     expect(read("حَسِبْتُمْ", "حَسِبْتُمْ").vowelChoices).toBeUndefined();
     expect(read("بِيتٌ", "بَيْتٌ").vowelChoices).toBeUndefined();
+  });
+  it("realizes the hamzah in huzuʾan and kufuʾan", () => {
+    for (const [target, source] of [["هُزُؤاٗ", "هُزُوًا"], ["وَهُزُؤاٗ", "وَهُزُوًا"], ["كُفُؤاٗ", "كُفُوًا"]] as const) {
+      const verse = tokenize(target, { profile: "kfgqpc" });
+      for (const mode of ["continue", "stop"] as const) {
+        const reading = qalunReading(target, readingInput(verse, boundariesFor(verse, { startFresh: true }, mode)), { alignedSourceWords: tokenize(source).words });
+        expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
+        expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "realized" }));
+        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ poemLines: [460, 461] }));
+      }
+    }
+    expect(read("هُزُوًا", "هُزُوًا").farshReadings).toBeUndefined();
   });
   it("derives initial yāʾ gemination from a merger and removes it at a fresh start", () => {
     const text = "مَنْ يَّقُولُ", verse = tokenize(text, { profile: "kfgqpc" });

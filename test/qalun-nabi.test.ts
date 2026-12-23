@@ -47,4 +47,13 @@ describe("the two Qālūn al-nabīʾ junctions", () => {
       expect(near.reading.items.some((item) => item.kind === "unresolved" && item.origin.word === near.word)).toBe(true);
     }
   });
+  it("restores the lexical fatḥ tanwīn on the hamzah, including at a stop", () => {
+    for (const text of ["نَبِيٓـٔاٗ", "وَنَبِيٓـٔاٗ", "نَّبِيٓـٔاٗ"]) for (const mode of ["continue", "stop"] as const) {
+      const verse = tokenize(text, { profile: "kfgqpc" });
+      const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, { startFresh: true }, mode)), {});
+      expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
+      expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
+      if (mode === "stop") expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-iwad", counts: 2 }));
+    }
+  });
 });

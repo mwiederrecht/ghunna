@@ -1,9 +1,10 @@
 import type { Annotation } from "../../annotation.js";
-import { HEH, TEH_MARBUTA, THAL, WAW, YEH } from "../../chars.js";
+import { HEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { Reading, ReadingItem } from "./phonology.js";
 import { emitRule } from "./reading-rules.js";
 import { isJalalahHeh } from "./article.js";
 import { isKnownFeminineOpenTa } from "./open-ta.js";
+import { isHadihiHa } from "./demonstrative-ha.js";
 
 /** The restricted approach to pronominal hāʾ excludes rawm/ishmām only
  * after u/i and their wāw/yāʾ. In the other contexts it is available even
@@ -11,6 +12,9 @@ import { isKnownFeminineOpenTa } from "./open-ta.js";
 export function haStopAvailable(reading: Reading, index: number): boolean {
   const current = reading.items[index];
   if (!current || !("origin" in current)) return false;
+  // Tanwīn cannot attach to the suffixed pronoun: this hāʾ is a noun's
+  // original final consonant and is outside the pronominal restriction.
+  if (current.kind === "consonant" && current.sourceTanwin) return true;
   const earlier: ReadingItem[] = [];
   for (let i = index - 1; i >= 0; i--) {
     const item = reading.items[i]!;
@@ -19,9 +23,7 @@ export function haStopAvailable(reading: Reading, index: number): boolean {
   }
   // Hādhihi is a demonstrative, not the pronominal hāʾ governed by the
   // disputed restriction. Its final kasrah admits rawm.
-  const consonants = earlier.filter((item): item is Extract<ReadingItem, { kind: "consonant" }> => item.kind === "consonant");
-  if (consonants[0]?.base === THAL && consonants[1]?.base === HEH &&
-      earlier.some((item) => item.kind === "vowel" && item.length === "long" && item.vowel === "fatha")) return true;
+  if (isHadihiHa(reading, index)) return true;
   const previous = earlier[0];
   if (previous?.kind === "vowel") return previous.vowel === "fatha";
   if (previous?.kind === "consonant" && previous.sakin) return previous.base !== WAW && previous.base !== YEH;
@@ -53,7 +55,7 @@ export function stopRules(reading: Reading): Annotation[] {
     // needs separate lexical restrictions; do not infer its alternatives.
     if (item.kind === "consonant" && ((item.sourceBase === HEH && item.haKinayahStop !== "allow" &&
         (item.haKinayahStop === "restricted" || (!isJalalahHeh(reading, index) && !haStopAvailable(reading, index)))) ||
-        item.sourceBase === TEH_MARBUTA || item.mimJam === "stop")) continue;
+        item.sourceBase === TEH_MARBUTA || item.feminineOpenTaStop === "ha" || item.mimJam === "stop")) continue;
     if (item.sourceVowel === "damma" || item.sourceTanwin === "damm") {
       const rawm = emitRule(reading, "rawm", origin, origin.range[1]), ishmam = emitRule(reading, "ishmam", origin, origin.range[1]);
       if (item.kind === "consonant" && item.haKinayahStop) {

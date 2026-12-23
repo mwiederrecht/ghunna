@@ -7,8 +7,8 @@ export function qalunHamzaWaw(word: readonly ReadingPosition[], index: number): 
   const p = word[index], previous = word[index - 1], lam = word[index + 1], after = word[index + 2], next = word[index + 3];
   if (!p || p.base !== WAW || p.vowel || p.tanwin || p.shadda || !previous || !HAMZA_FAMILY.has(previous.base) || previous.vowel !== "damma") return undefined;
   const silent = lam?.base === LAM && !!after && (
-    lam.vowel === "damma" && after.base === WAW ||
-    lam.vowel === "kasra" && after.base === YEH ||
+    lam.vowel === "damma" && after.base === WAW && !after.vowel && !after.tanwin && !after.shadda ||
+    lam.vowel === "kasra" && after.base === YEH && !after.vowel && !after.tanwin && !after.shadda ||
     lam.vowel === "fatha" && after.base === DAGGER_ALIF && !!next && (next.base === TEH || HAMZA_FAMILY.has(next.base)));
   return silent ? { ...p, silent: "always", sukun: false } : { ...p, silent: null, sukun: false };
 }

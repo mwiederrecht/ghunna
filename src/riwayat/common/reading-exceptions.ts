@@ -7,7 +7,7 @@ export interface ReadingExceptions {
   softenedHamza(word: readonly ReadingPosition[], index: number): boolean;
   inclinedVowel(word: readonly ReadingPosition[], index: number): boolean;
   waslVerbVowel?(word: readonly ReadingPosition[]): "damma" | "kasra" | undefined;
-  silentCarrier?(word: readonly ReadingPosition[], index: number): "always" | "wasl" | undefined;
+  silentCarrier?(word: readonly ReadingPosition[], index: number, context?: { readonly words: readonly (readonly ReadingPosition[])[]; readonly wordIndex: number }): "always" | "wasl" | undefined;
   consonantSubstitution?(word: readonly ReadingPosition[], index: number): number | undefined;
   taamanna?(word: readonly ReadingPosition[], index: number): boolean;
 }

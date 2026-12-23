@@ -38,6 +38,7 @@ describe("experimental Qālūn pass composition", () => {
     expect(run(target, source, { mode: "both" })).toEqual(mergeReadings(run(target, source, { mode: "continue" }), run(target, source, { mode: "stop" })));
     expect(() => run(target, source, { riwayah: { ...QALUN, id: "other" } })).toThrow(RangeError);
     expect(() => run(target, source, { riwayah: { ...QALUN, noonYasin: "idgham" } })).toThrow(RangeError);
+    expect(() => run(target, source, { riwayah: { ...QALUN, feminineOpenTaStop: "ha" } })).toThrow(RangeError);
   });
   it("uses the following verse's own alignment for a connected junction", () => {
     const opts = { followingText: "رَبِّهِمْ", alignedFollowingWords: tokenize("رَبِّهِمْ").words };
