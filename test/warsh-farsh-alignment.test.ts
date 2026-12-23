@@ -29,7 +29,7 @@ it("has unique cited farsh and explicit split/join groups",()=>{
   }
 });
 
-it.skipIf(!existsSync(warshPath))("accounts for every still-unaligned raw Warsh gap",()=>{
+it.skipIf(!existsSync(warshPath))("accounts for every still-unaligned Warsh word",()=>{
   const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(warshPath,"utf8")));
   const tanzil=new Map<string,string>();
   for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
@@ -58,6 +58,7 @@ it.skipIf(!existsSync(warshPath))("accounts for every still-unaligned raw Warsh 
       if(alignedTanzilWords(corpus,tanzil,surah,ayah,NAFI_ALIGNMENT_POLICY)?.[target[i]!.word.index])continue;
       if(pair){
         if(listed){expect(listed).toEqual([source[pair.sourceIndex]!.ref]);seen.add(ref);}
+        else missing.push(ref);
         continue;
       }
       if(!listed){missing.push(ref);continue;}

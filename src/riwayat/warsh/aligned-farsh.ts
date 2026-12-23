@@ -1,4 +1,5 @@
 import type { AlignmentPolicy } from "../common/verse-alignment.js";
+const differingSurahs=new Set([9,21,33,39,61,90,104]);
 
 /** Reference-scoped Nāfiʿ differences. Shāṭibiyyah 644 and al-Wāfī on
  * 644–645 identify the shared initial hamzah despite a different verb.
@@ -6,6 +7,7 @@ import type { AlignmentPolicy } from "../common/verse-alignment.js";
  * other two sites; Ḥafṣ's hamzah is not decisive for the unhamzated form. */
 export const NAFI_ALIGNMENT_POLICY:AlignmentPolicy=Object.freeze({
   allowAdjacentWeak:true,
+  mayRejectSourceInSurah:(surah:number)=>differingSurahs.has(surah),
   followingWordException:(surah:number,targetAyah:number,targetIndex:number,sourceAyah:number,sourceIndex:number)=>
     surah===6&&targetAyah===64&&targetIndex===11&&sourceAyah===63&&sourceIndex===11,
   rejectSource:(surah:number,targetAyah:number,targetIndex:number,sourceAyah:number,sourceIndex:number)=>

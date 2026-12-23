@@ -52,6 +52,27 @@ export function independentHafsMatches(corpus:RiwayahCorpus):Map<string,Array<In
       const adjacent=(p:typeof pair,neighbour:typeof pair,delta:number)=>!!p&&neighbour?.strength==="exact"&&neighbour.sourceIndex===p.sourceIndex+delta;
       let anchored=!!pair&&(pair.strength==="exact"?(adjacent(pair,left,-1)||adjacent(pair,right,1)):
         (adjacent(pair,left,-1)&&adjacent(pair,right,1)));
+      if(!anchored&&pair?.strength==="weak"){
+        // A short sequence of changed spellings is independently located by
+        // exact words on both sides only when the source offset stays fixed.
+        const offset=pair.sourceIndex-i;
+        let first=i,last=i;
+        while(first>0&&i-first<3&&pairs[first-1]?.strength==="weak"&&pairs[first-1]!.sourceIndex-(first-1)===offset)first--;
+        while(last+1<pairs.length&&last-i<3&&pairs[last+1]?.strength==="weak"&&pairs[last+1]!.sourceIndex-(last+1)===offset)last++;
+        const before=pairs[first-1],after=pairs[last+1];
+        if(last-first+1<=3&&before?.strength==="exact"&&after?.strength==="exact"&&
+          before.sourceIndex-(first-1)===offset&&after.sourceIndex-(last+1)===offset)anchored=true;
+      }
+      if(!anchored&&pair){
+        const earlier=pairs[i-2],earliest=pairs[i-3];
+        if(!left&&earlier?.strength==="exact"&&earlier.sourceIndex===pair.sourceIndex-2){
+          if(pair.strength==="weak"&&right?.strength==="exact"&&right.sourceIndex===pair.sourceIndex+1)anchored=true;
+          if(pair.strength==="exact"&&earliest?.strength==="exact"&&earliest.sourceIndex===pair.sourceIndex-3)anchored=true;
+        }
+        if(pair.strength==="weak"&&i===target.length-1&&pair.sourceIndex===source.length-1&&
+          left?.strength==="exact"&&earlier?.strength==="exact"&&
+          left.sourceIndex===pair.sourceIndex-1&&earlier.sourceIndex===pair.sourceIndex-2)anchored=true;
+      }
       // A short form can be omitted by the weak aligner. Recover it only
       // between exact anchors, or at stream end, and only when every other
       // letter matches and the source itself witnesses the substitution.

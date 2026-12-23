@@ -6,6 +6,7 @@ import { alignedTanzilWords, alignmentTargetText } from "../src/riwayat/common/v
 import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
+import { normalizeHafsEvidenceText } from "../tools/riwayat/independent-ibdal.js";
 
 // Warsh reference followed by Kufan reference. Each newly recovered exact
 // word is checked against the same position and adjacent words in the
@@ -54,6 +55,31 @@ it.skipIf(!existsSync(warshPath)||!existsSync(hafsPath))(
   });
 
 it.skipIf(!existsSync(warshPath)||!existsSync(hafsPath))(
+  "aligns words beside a cited farsh difference or at the end of a sūrah",()=>{
+    const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(warshPath,"utf8")));
+    const tanzil=new Map<string,string>();
+    for(const line of readFileSync("vendor/quran-uthmani-current.txt","utf8").split("\n")){
+      const [s,a,text]=line.split("|");if(s&&a&&text)tanzil.set(`${s}|${a}`,text);
+    }
+    const hafs=new Map<string,string>();
+    for(const row of JSON.parse(readFileSync(hafsPath,"utf8")) as Array<{sora:number;aya_no:number;aya_text:string}>)
+      hafs.set(`${row.sora}:${row.aya_no}`,row.aya_text.replace(/\s+[٠-٩]+$/u,""));
+    // 10:5:19 has the named person difference (742); 37:17 has the
+    // separately written conjunction (995–996). The other two words end
+    // their sūrahs, so two preceding source words replace a right anchor.
+    for(const [surah,ayah,index] of [[10,5,20],[12,111,22],[37,16,6],[77,50,3]] as const){
+      const source=tokenize(tanzil.get(`${surah}|${ayah}`)!).words;
+      const independent=tokenize(normalizeHafsEvidenceText(hafs.get(`${surah}:${ayah}`)!),{profile:"kfgqpc"}).words;
+      expect(source.length).toBe(independent.length);
+      for(let j=Math.max(0,index-2);j<=Math.min(source.length-1,index+1);j++){
+        const nextIsBa=source[j+1]?.letters[0]?.base===0x628&&independent[j+1]?.letters[0]?.base===0x628;
+        expect(compareHafsSources(source[j]!,independent[j]!,nextIsBa),`${surah}:${ayah}:${j}`).not.toBe("different");
+      }
+      expect(alignedTanzilWords(corpus,tanzil,surah,ayah,NAFI_ALIGNMENT_POLICY)?.[index],`${surah}:${ayah}:${index}`).toEqual(source[index]);
+    }
+  });
+
+it.skipIf(!existsSync(warshPath)||!existsSync(hafsPath))(
   "corroborates exact opening words despite the source basmalah prefix",()=>{
     const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(warshPath,"utf8")));
     const tanzil=new Map<string,string>();
@@ -94,8 +120,13 @@ it.skipIf(!existsSync(warshPath)||!existsSync(hafsPath))(
       const independent=tokenize(alignmentTargetText(hafs.get(`${surah}:${sourceAyah}`)!),{profile:"kfgqpc"}).words;
       expect(source.length).toBe(independent.length);
       for(const index of indices){
-        for(const j of [index-1,index,index+1])
+        for(const j of [index-1,index,index+1].filter(j=>j>=0&&j<source.length))
           expect(compareHafsSources(source[j]!,independent[j]!,false),`${surah}:${sourceAyah}:${j}`).not.toBe("different");
+        if(index===source.length-1){
+          const next=tokenize(tanzil.get(`${surah}|${sourceAyah+1}`)!).words[0]!;
+          const independentNext=tokenize(alignmentTargetText(hafs.get(`${surah}:${sourceAyah+1}`)!),{profile:"kfgqpc"}).words[0]!;
+          expect(compareHafsSources(next,independentNext,false),`${surah}:${sourceAyah+1}:0`).not.toBe("different");
+        }
         expect(alignedTanzilWords(corpus,tanzil,surah,ayah,NAFI_ALIGNMENT_POLICY)?.[index],`${surah}:${ayah}:${index}`).toEqual(source[index]);
       }
     }

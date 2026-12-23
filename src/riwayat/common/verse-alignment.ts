@@ -11,6 +11,12 @@ export type AlignmentReferenceCheck = (surah:number,targetAyah:number,targetInde
 export interface AlignmentPolicy {
   readonly followingWordException?:AlignmentReferenceCheck;
   readonly rejectSource?:AlignmentReferenceCheck;
+  /** Optional coarse filter to avoid per-word rejection checks in other
+   * sūrahs. Omit it when a rejection may occur anywhere. */
+  readonly mayRejectSourceInSurah?:(surah:number)=>boolean;
+  /** A caller may provide a separately verified weak correspondence that
+   * cannot meet the normal adjacency anchors in that edition. */
+  readonly recoverWeak?:AlignmentReferenceCheck;
   /** Permit a short, gap-free run of weak spellings between exact anchors.
    * The caller remains responsible for excluding named reading differences. */
   readonly allowAdjacentWeak?:boolean;
@@ -110,6 +116,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
   let bySurah = byException.get(policy); if (!bySurah) { bySurah = new Map(); byException.set(policy, bySurah); }
   let byAyah = bySurah.get(surah);
   if (!byAyah) {
+    const rejectSource=policy?.mayRejectSourceInSurah?.(surah)===false?undefined:policy?.rejectSource;
     const targetWords: Indexed[] = [], source: Indexed[] = [];
     for (let a = 1; ; a++) {
       const text = corpus.get(surah, a); if (text === undefined) break;
@@ -126,20 +133,6 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
     // insertion or deletion cannot be bridged. Weak and unmatched words
     // themselves remain subject to the stricter rule.
     const boundedExact = new Uint8Array(pairs.length);
-    const boundedWeak = new Uint8Array(pairs.length);
-    if(policy?.allowAdjacentWeak){
-      for(let start=0;start<pairs.length;){
-        if(pairs[start]?.strength!=="weak"){start++;continue;}
-        const offset=pairs[start]!.sourceIndex-start;
-        let end=start+1;
-        while(end<pairs.length&&pairs[end]?.strength==="weak"&&pairs[end]!.sourceIndex-end===offset)end++;
-        const before=pairs[start-1],after=pairs[end];
-        if(end-start<=3&&before?.strength==="exact"&&after?.strength==="exact"&&
-          before.sourceIndex-(start-1)===offset&&after.sourceIndex-end===offset)
-          for(let j=start;j<end;j++)boundedWeak[j]=1;
-        start=end;
-      }
-    }
     for (let start = 0; start < pairs.length;) {
       if (!pairs[start]) { start++; continue; }
       const offset = pairs[start]!.sourceIndex - start;
@@ -201,12 +194,43 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         tanwinSeatPredecessorMatches(previousTarget,previousSource))naqlQaAnchored=true;
       if (!match) continue;
       const candidate=source[match.sourceIndex];
-      if(candidate&&policy?.rejectSource?.(surah,target.ayah,target.index,candidate.ayah,candidate.index))continue;
+      if(candidate&&rejectSource?.(surah,target.ayah,target.index,candidate.ayah,candidate.index))continue;
       if(match.strength==="weak"&&candidate&&
         (differentHamzaAndDoubling(target.word,candidate.word)||differentDoublingOrInitialVowel(target.word,candidate.word)))continue;
       const leftExact = left?.strength === "exact" && left.sourceIndex === match.sourceIndex - 1;
       const rightExact = right?.strength === "exact" && right.sourceIndex === match.sourceIndex + 1;
-      let anchored = naqlQaAnchored || (match.strength === "exact" ? leftExact || rightExact || boundedExact[i] === 1 : leftExact && rightExact || boundedWeak[i] === 1);
+      let anchored = naqlQaAnchored || (match.strength === "exact" ? leftExact || rightExact || boundedExact[i] === 1 : leftExact && rightExact);
+      if(!anchored&&match.strength==="weak"&&candidate&&
+        policy?.recoverWeak?.(surah,target.ayah,target.index,candidate.ayah,candidate.index))anchored=true;
+      if(!anchored&&policy?.allowAdjacentWeak&&match===pairs[i]&&match.strength==="weak"){
+        const offset=match.sourceIndex-i;
+        let first=i,last=i;
+        while(first>0&&i-first<3&&pairs[first-1]?.strength==="weak"&&pairs[first-1]!.sourceIndex-(first-1)===offset)first--;
+        while(last+1<pairs.length&&last-i<3&&pairs[last+1]?.strength==="weak"&&pairs[last+1]!.sourceIndex-(last+1)===offset)last++;
+        const before=pairs[first-1],after=pairs[last+1];
+        if(last-first+1<=3&&before?.strength==="exact"&&after?.strength==="exact"&&
+          before.sourceIndex-(first-1)===offset&&after.sourceIndex-(last+1)===offset)anchored=true;
+      }
+      if(!anchored&&policy?.allowAdjacentWeak&&match===pairs[i]){
+        // An explicitly unmatched lexical word may lie immediately before
+        // a safe match. Preserve the source offset across it, bounded by
+        // exact anchors. At a stream end use two preceding exact anchors.
+        const earlier=pairs[i-2],earliest=pairs[i-3];
+        if(!left&&earlier?.strength==="exact"&&earlier.sourceIndex===match.sourceIndex-2){
+          if(match.strength==="weak"&&right?.strength==="exact"&&right.sourceIndex===match.sourceIndex+1)anchored=true;
+          if(match.strength==="exact"&&earliest?.strength==="exact"&&earliest.sourceIndex===match.sourceIndex-3)anchored=true;
+        }
+        if(match.strength==="weak"&&i===targetWords.length-1&&match.sourceIndex===source.length-1&&
+          left?.strength==="exact"&&earlier?.strength==="exact"&&
+          left.sourceIndex===match.sourceIndex-1&&earlier.sourceIndex===match.sourceIndex-2)anchored=true;
+      }
+      // At a sūrah end an exact final word has no right neighbor. A weak
+      // predecessor and two exact predecessors still establish its unique
+      // gap-free position when it also ends the source stream.
+      if(!anchored&&match.strength==="exact"&&i===targetWords.length-1&&match.sourceIndex===source.length-1&&
+        left?.strength==="weak"&&pairs[i-2]?.strength==="exact"&&pairs[i-3]?.strength==="exact"&&
+        left.sourceIndex===match.sourceIndex-1&&pairs[i-2]!.sourceIndex===match.sourceIndex-2&&
+        pairs[i-3]!.sourceIndex===match.sourceIndex-3)anchored=true;
       // At the beginning of a sūrah there is no preceding word to serve as
       // a left anchor. Two consecutive exact words on the right establish the
       // position of an otherwise weak first-word match.
