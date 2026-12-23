@@ -194,7 +194,10 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   expect(checkedRestoredAlif).toBeGreaterThan(0);
   expect(missingAlignedIwad).toEqual([]);
   expect(checkedAlignedIwad).toBeGreaterThan(0);
+  expect(flaggedIwad).toEqual({});
   expect(flaggedEndings).toEqual({});
+  expect(flaggedInternalVowels).toEqual({});
+  expect(Object.keys(unofferedHaWords).sort()).toEqual(["ارجه", "ينته"].sort());
   expect(shortenedYuhyi["not-restored"]?.count ?? 0).toBe(0);
   expect(Object.entries(shortenedHayyOthers).filter(([key]) => key.endsWith(":not-restored"))).toEqual([]);
 }, 600_000);

@@ -73,7 +73,8 @@ it("excludes the passing kasrah in the imperative falyanẓur", () => {
 
 it.skipIf(!corpus)("separates imperative and particle junction vowels from original noun vowels", () => {
   for (const [s,a,key] of [[2,24,"وبشر"],[2,101,"لمن"],[3,28,"يتخذ"],[3,142,"يعلم"],[4,114,"يشاقق"],
-    [6,122,"يذكر"],[18,41,"لم"],[49,14,"يدخل"],[69,18,"هاام"],[73,1,"قم"],[77,25,"نجعل"]] as const) {
+    [6,122,"يذكر"],[7,176,"فاقصص"],[13,32,"ياياس"],[18,29,"فليكفر"],[18,71,"اقل"],[18,41,"لم"],
+    [19,44,"تعبد"],[46,16,"اامن"],[49,14,"يدخل"],[59,4,"يشاق"],[69,18,"هاام"],[73,1,"قم"],[77,25,"نجعل"]] as const) {
     const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
     const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
     expect(word, key).toBeDefined();
@@ -94,7 +95,11 @@ it.skipIf(!corpus)("establishes the case vowels of common nouns and the nominati
     [2,205,"مرضات"],[2,212,"يقول"],[2,254,"العلي"],[2,256,"ولي"],[3,7,"ام"],[3,23,"كتب"],
     [2,274,"يقوم"],[3,72,"بيد"],[3,76,"بعهد"],[3,103,"بحبل"],[3,121,"تبوا"],
     [2,204,"اتق"],[2,213,"وابن"],[2,282,"فليود"],[3,37,"زكرياا"],[4,14,"يعص"],[5,111,"علم"],[7,25,"ايت"],[7,178,"يهد"],
-    [9,82,"رسول"],[16,61,"يواخذ"],[19,91,"يكاد"],[22,62,"الغني"],[33,1,"النبيا"],[40,8,"تق"],[40,27,"بيوم"]] as const) {
+    [5,77,"ياكلن"],[6,94,"غمرت"],[7,39,"سم"],[7,72,"ارض"],[7,158,"الامي"],[9,82,"رسول"],[10,5,"نفصل"],
+    [11,41,"بسم"],[11,42,"يبني"],[14,7,"باييم"],[15,10,"شيع"],[16,61,"يواخذ"],[16,79,"جو"],[19,27,"ابوك"],[19,91,"يكاد"],
+    [20,108,"للحي"],[22,19,"خصمن"],[22,62,"الغني"],[26,9,"ايت"],[26,196,"زبر"],[27,37,"ااتين"],
+    [33,1,"النبيا"],[35,43,"السيا"],[37,64,"اصل"],[39,53,"جنب"],[40,8,"تق"],[40,11,"العلي"],[40,27,"بيوم"],[40,29,"باس"],
+    [46,16,"يستغيثن"],[62,9,"يوم"]] as const) {
     const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
     const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key &&
       !(s === 5 && a === 111 && key === "علم" && w.letters.at(-1)?.vowel !== "damma"))!;
@@ -106,6 +111,8 @@ it.skipIf(!corpus)("establishes the case vowels of common nouns and the nominati
   expect(imperative.find(a => a.rule === "waqf-vowel")?.confidence).not.toBe("certain");
   const build = annotate("وَابْنِ الْفُلْكَ", { riwayah: WARSH_AZRAQ, stopAt: 0 });
   expect(build.find(a => a.rule === "waqf-vowel")?.confidence).not.toBe("certain");
+  const name = annotate("سَمِّ الْخَيْطَ", { riwayah: WARSH_AZRAQ, stopAt: 0 });
+  expect(name.find(a => a.rule === "waqf-vowel")?.confidence).not.toBe("certain");
 });
 
 it.skipIf(!corpus)("removes junction vowels from opening mīm and feminine past tāʾ", () => {
@@ -231,7 +238,7 @@ it.skipIf(!corpus)("confirms written case vowels before a sounded consonant", ()
     const result = annotateVerse(s,a,{ riwayah: WARSH_AZRAQ, corpus: corpus!, mode: "stop" });
     const vowel = result.annotations.find(a => a.rule === "waqf-vowel");
     expect(vowel?.confidence, `${s}:${a}`).toBe("certain");
-    expect(vowel?.derivation, `${s}:${a}`).toContain("following sounded onset");
+    expect(vowel?.derivation, `${s}:${a}`).toMatch(/following sounded onset|grammatical or fixed vowel/);
   }
 });
 

@@ -7,7 +7,7 @@ export const STOP_VOWEL_EVIDENCE = new Map<string, string>([
   ["د:damma:_:_|و:_:_:_|ن:kasra:_:_", "48:27"],
   ["ه:fatha:_:_|ا:damma:_:_|ل:fatha:_:_|ا:_:_:_|ا:kasra:_:_", "83:32"],
   ["ي:fatha:_:_|ا:fatha:_:_|ا:_:_:_|د:fatha:_:_|م:damma:_:_", "20:120"],
-  ["ر:kasra:_:s|ز:_:_:_|ق:kasra:_:_", "34:15"],
+  ["ر:kasra:_:_|ز:_:_:_|ق:kasra:_:_", "34:15"],
   ["ب:kasra:_:_|ا:fatha:_:_|ا:_:_:_|ي:fatha:_:_|ت:kasra:_:_", "45:11"],
   ["ب:kasra:_:_|غ:fatha:_:_|ي:_:_:_|ر:kasra:_:_", "48:25"],
   ["ع:kasra:_:_|ن:_:_:_|د:kasra:_:_", "4:82"],

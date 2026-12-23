@@ -16,6 +16,9 @@ const KNOWN_HA = new Set(["له", "به", "ربه", "قلبه", "زوجه", "ق�
   "يعيده", "افتريه", "ماله", "يده", "موزينه", "وحده", "ملايه", "هويه", "مسه", "عبده", "ملاكته", "عمله", "نعمته", "امه", "باايته", "ذريته", "ياتيه", "اخاه", "حمده", "الونه", "يمينه", "ولديه", "رزقه", "اجره", "راسه", "ملكه", "كتبه", "حملته", "نصره", "نوته", "ماويه", "اوليااه", "مواضعه", "انزله", "عبادته", "يجعله"]);
 // These final hāʾs are part of the word, not feminine hāʾ or hāʾ al-sakt.
 const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "فوكه", "وجوه", "الوجوه", "بالوجوه", "هذه", "وجه", "بوجه", "لوجه"]);
+const GENITIVE_NOUN_FOLLOWERS: Readonly<Record<string, string>> = { سم: "الخياط", ارض: "الله", غافر: "الذنب", وقابل: "التوب", شديد: "العقاب",
+  لحن: "القول", صوت: "النبيا", حبل: "الوريد", زبر: "الاولين", نار: "السموم", غسق: "اليل", جاعل: "الملاكة", جو: "السماا",
+  اصل: "الجحيم", جنب: "الله", باس: "الله" };
 const lexicalLaghw = (key: string) => /^(?:و|ف)?(?:اللغو|باللغو|للغو)$/u.test(key);
 const sameStopBase = (left: number, right: number) => left === right || HAMZA_FAMILY.has(left) && HAMZA_FAMILY.has(right);
 const knownHaWithPrefix = (key: string) => KNOWN_HA.has(key) ||
@@ -73,27 +76,56 @@ export function stopVowelReadingEvidence(word: Word, dropAddedYa = false, next?:
     return { description: "the written genitive of dīni is a grammatical case vowel, as described by al-Wāfī on 372", lines: [372] };
   if (last?.vowel === "kasra" && /^(?:و|ف)?ابن$/u.test(key) && next && tanwinSkeleton(next) === "السبيل")
     return { description: "ibni in ibni al-sabīl is the genitive noun, rather than the similarly spelled imperative ibni; al-Wāfī on 372 includes case vowels", lines: [372] };
-  const genitiveNoun = /^(?:و|ف)?(?:اشد|بروح|روح|تصريف|كحب|لغير|بذات|قلوب|مرضات|رسول|فاطر|تاويل|بذكر|صدور|طعام|بيوم|ليوم|بيد|بعهد|فباذن|عزم|سواا|نساا|ثواب|ابتغاا|ورق|لقاا|جهد|ارذل|جانب|اثر|طلوع|معصيت|لسنت)$/u.test(key) ||
+  if (last?.vowel === "kasra" && dropAddedYa && key === "ااتين")
+    return { description: "the original nūn kasrah remains when Warsh omits the additional yāʾ of ātāniya at a stop; al-Wāfī on 429", lines: [372, 429] };
+  const nextLast = next && originalStopLetter(next);
+  if (last?.vowel === "kasra" && next && GENITIVE_NOUN_FOLLOWERS[key] === tanwinSkeleton(next) &&
+      (nextLast?.vowel === "kasra" || nextLast?.tanwin === "kasr"))
+    return { description: "the written genitive noun heads this construct with the following genitive noun; al-Wāfī on 372 includes case vowels", lines: [372] };
+  const genitiveNoun = /^(?:و|ف)?(?:اشد|بروح|روح|تصريف|كحب|لغير|بذات|قلوب|مرضات|رسول|فاطر|تاويل|بذكر|صدور|طعام|بيوم|ليوم|بيد|بعهد|فباذن|عزم|سواا|نساا|ثواب|ابتغاا|ورق|لقاا|جهد|ارذل|جانب|اثر|طلوع|معصيت|لسنت|ملكوت|رباط|لامر|لحدود|لاهل|دار|ايام|وراا|خزاان|وعاا|نار|اوزار|جلود|كلمح|لدلوك|غسق|جذع|جذوع|اعين|كطي|مال|اقام|شطا|كعذاب|لخلق|اعناق|غيب|بالعشي|حول|اعداا|دعاا|روضات|فورب|كهشيم|اقطار|كامثل|اللالا|لذكر|كعرض|لاول|مطلع|لحب)$/u.test(key) ||
     (/^(?:و|ف)?(?:خلق|عمل)$/u.test(key) && !word.letters[word.letters.indexOf(last!) - 1]?.shadda) ||
     (/^(?:و|ف)?حظ$/u.test(key) && word.letters[word.letters[0] && [WAW, FEH].includes(word.letters[0].base) ? 1 : 0]?.vowel === "fatha") ||
-    (/^(?:و|ف)?(?:اصحب|شعار|اختلف|خطوت|امول|كتب|صرط|ايت|ظلمت|علم|كلمت|لكلمت|غيبت|صلوت|همزت|عورت)$/u.test(key) && word.letters.some(l => l.base === DAGGER_ALIF));
+    (/^(?:و|ف)?(?:اصحب|لاصحب|كصحب|باصحب|شعار|اختلف|خطوت|امول|كتب|صرط|ايت|ظلمت|علم|كلمت|لكلمت|غيبت|صلوت|همزت|عورت|حرمت|غمرت|مسكن|ثمرت)$/u.test(key) && word.letters.some(l => l.base === DAGGER_ALIF));
   if (last?.vowel === "kasra" && genitiveNoun)
     return { description: "the written kasrah belongs to this declinable noun or adjective in a genitive construction; al-Wāfī on 372 includes grammatical case vowels", lines: [372] };
   if (last?.vowel === "damma" && key === "ابرهيم")
     return { description: "the written ḍammah is the nominative case of the proper name Ibrāhīm; al-Wāfī on 372 includes grammatical case vowels", lines: [372] };
   if (last?.vowel === "damma" && /^(?:ي)?زكرياا$/u.test(key))
     return { description: "the nominative or vocative ḍammah of hamzated Zakariyyāʾ is specified by al-Wāfī on 553 and al-Taysīr in Āl ʿImrān", lines: [372, 553] };
-  if (last?.vowel === "kasra" && (key === "ننج" && last.shadda || key === "يناد"))
+  if (last?.vowel === "damma" && key === "نفصل" && next && tanwinSkeleton(next) === "الايت")
+    return { description: "nufaṣṣilu is an indicative verb with its original ḍammah before the connective article; al-Wāfī on 372 includes fixed and case vowels", lines: [372] };
+  if (last?.vowel === "damma" && key === "السيا" && next && tanwinSkeleton(next) === "الا")
+    return { description: "al-sayyiʾu has the written nominative ḍammah before illā; al-Wāfī on 372 includes grammatical case vowels", lines: [372] };
+  if (last?.base === KAF && last.vowel === "kasra" && key === "ابوك")
+    return { description: "the attached feminine second-person kāf has an original kasrah; al-Wāfī on 372 includes fixed vowels", lines: [372] };
+  if (last?.vowel === "kasra" && key === "يبني" && last.shadda)
+    return { description: "Nāfiʿ reads the doubled yāʾ of yā bunayyi with kasrah; al-Wāfī on 756–758", lines: [372, 756, 758] };
+  if (last?.vowel === "kasra" && last.shadda && /^(?:الامي|العلي|للحي)$/u.test(key))
+    return { description: "the doubled final yāʾ carries the noun or adjective's original genitive kasrah; al-Wāfī on 372", lines: [372] };
+  if (last?.vowel === "kasra" && key === "باييم")
+    return { description: "the written genitive is the case vowel of bi-ayyāmi; al-Wāfī on 372", lines: [372] };
+  if (last?.vowel === "kasra" && key === "شيع" && word.letters[0]?.vowel === "kasra" && !word.letters[1]?.shadda)
+    return { description: "the written kasrah is the genitive of shiyaʿi, distinct from the imperative shayyiʿ; al-Wāfī on 372", lines: [372] };
+  if (last?.vowel === "kasra" && key === "زبر" && word.letters[0]?.vowel === "damma" && word.letters[1]?.vowel === "damma")
+    return { description: "the written kasrah is the genitive of zuburi; al-Wāfī on 372", lines: [372] };
+  if (last?.vowel === "kasra" && (key === "ننج" && last.shadda || /^(?:يناد|يردن|لهاد|واد|بهد|صال)$/u.test(key)))
     return { description: "the original kasrah remains when the unwritten yāʾ is omitted at a stop; al-Taysīr, Yūnus, and al-Nashr II, 137–139 describe the script-based stop", lines: [372] };
-  if (last?.vowel === "kasra" && (/^(?:و|ف)?(?:يعص|يغن|يهد|تبغ|تق|يوت)$/u.test(key) ||
+  if (last?.vowel === "kasra" && (/^(?:و|ف)?(?:يعص|يغن|يهد|تبغ|تق|يوت|يات)$/u.test(key) ||
       /^(?:و|ف)?(?:اتق|ليتق|يتق)$/u.test(key) && word.letters.some(l => l.base === TEH && l.shadda) ||
-      /^(?:و|ف)?ليود$/u.test(key) && last.shadda))
+      /^(?:و|ف)?ليود$/u.test(key) && last.shadda || key === "ايت" && word.letters[0]?.vowel === "kasra" && !word.letters.some(l => l.base === DAGGER_ALIF)))
     return { description: "the kasrah precedes the weak-final yāʾ deleted by the jussive or imperative; al-Sirāj on the additional yāʾs names ittaqi, yughni, tabghi, taqi, yaʿṣi and yahdi, and al-Ghayth, al-Baqarah, names falyuʾaddi", lines: [372] };
+  const lastIndex = last ? word.letters.indexOf(last) : -1;
+  const beforeNun = word.letters[lastIndex - 1], beforeAlif = word.letters[lastIndex - 2];
+  if (key === "يقوم" && last?.base === MEEM && last.vowel === "kasra" && word.letters[1]?.base === DAGGER_ALIF)
+    return { description: "the genitive kasrah before the omitted vocative yāʾ is original; al-Sirāj's chapter on additional yāʾs names yā qawmi", lines: [372] };
+  if (last?.base === NOON && last.vowel === "kasra" && beforeNun && [ALEF, DAGGER_ALIF].includes(beforeNun.base) &&
+      !beforeNun.vowel && beforeAlif?.vowel === "fatha")
+    return { description: "the written kasrah of final nūn after long alif is a grammatical or fixed vowel, including dual endings; al-Wāfī on 372", lines: [372] };
   if (last?.vowel === "damma" && /^(?:و|ف)?يقول$/u.test(key))
     return { description: "the long-wāw imperfect has its original nominative ḍammah; al-Wāfī on 506 and al-Taysīr, al-Baqarah, name Nāfiʿ's reading at ḥattā yaqūlu", lines: [372, 506] };
-  if (last?.vowel === "damma" && last.shadda && /^(?:و|ف)?(?:العلي|الغني|القوي|ولي|ام)$/u.test(key))
+  if (last?.vowel === "damma" && last.shadda && /^(?:و|ف)?(?:العلي|الغني|القوي|الولي|ولي|ام|اي)$/u.test(key))
     return { description: "the doubled final consonant carries the noun's nominative ḍammah; al-Wāfī on 372 includes grammatical case vowels", lines: [372] };
-  if ((last?.vowel === "damma" || last?.vowel === "kasra") && /^(?:و|ف)?النبيا$/u.test(key))
+  if ((last?.vowel === "damma" || last?.vowel === "kasra") && /^(?:و|ف)?(?:ال|لل)نبيا$/u.test(key))
     return { description: "the written ending is the case or building vowel of Nāfiʿ's hamzated al-nabīʾ; al-Wāfī on 458–459 and 372", lines: [372, 458, 459] };
   return undefined;
 }
@@ -174,6 +206,7 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
       (last.base === WAW && !last.shadda && !last.tanwin && !consonantalFinalWaw(word))) return null;
   if (/^(?:و|ف)?(?:قل|(?:ل|م|ب|ك)?من|عن|بل|ل?قد|هل|اذ|ل?ان|لم|لن|قم|يكن)$/u.test(skeleton) ||
       (/^(?:و|ف)?(?:ام|لكن)$/u.test(skeleton) && !last.shadda) || /(?:يوماذ|حيناذ)$/u.test(skeleton)) return null;
+  if (skeleton === "افمن" && !last.shadda) return null;
   // Al-Nashr II, 140 explicitly identifies the final mīm of hāʾum as
   // mīm al-jamʿ, even though it follows hamzah rather than hāʾ or kāf.
   if (/^(?:و|ف)?هاام$/u.test(skeleton)) return null;
@@ -186,10 +219,13 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
   const beforeLastLetter = word.letters[word.letters.indexOf(last) - 1];
   const femininePast = /^(?:و|ف|ل)?(?:قالت|كانت|ليست|فسدت|ااتت|انزلت|اخذت|دامت|ردت|خلت|بلغت|جاات|برزت|ازلفت|وقعت|بدت|احضرت|دخلت|تراات|غلقت|ارسلت|فصلت|كسبت|اجتمعت|اشارت|خشعت|عنت|غلبت|زاغت|تبينت|علمت|اشرقت|ربت|بغت|اقبلت|ازفت|اقتربت|انشقت|رجت|بست|قضيت|حملت|فتحت|سيرت|نفعت|دكت|زلزلت|اخرجت)$/u.test(skeleton) &&
     beforeLastLetter?.vowel === "fatha";
-  const imperative = /^(?:و|ف)?(?:ليتوكل|اصبر|اقم|ارجع|ليملل|ذر|اصفح|استغفر|قصص|انبذ|سال|اصنع|اذهب|اترك|ذق|ارتقب|ليتنافس|ليستعفف|ليعمل|ارسل)$/u.test(skeleton) ||
+  const imperative = /^(?:و|ف)?(?:ليتوكل|اصبر|اقم|ارجع|ليملل|ذر|اصفح|استغفر|قصص|اقصص|انبذ|سال|اصنع|اذهب|اترك|ذق|ارتقب|ليتنافس|ليستعفف|ليعمل|ليكفر|ارسل|اخرج|خذ|اضمم|انتظر|ادخل|اعبد|اعمل|اامن)$/u.test(skeleton) ||
     /^(?:و|ف)?(?:بشر|حرض|سبح|ذكر|مهل|رتل|تبتل)$/u.test(skeleton) && !!beforeLastLetter?.shadda;
   if (femininePast || last.vowel === "kasra" && (imperative ||
-      !last.shadda && /^(?:و|ف)?(?:يتبدل|يتخذ|يعلم|يضلل|يطع|تطع|يرد|تخف|يشاقق|يوفق|يلعن|يستغفر|يجد|يكسب|تدخل|يرسل|يذكر|يحادد|يسكن|يدخل|يفسح|يرفع|يشاق|ينقلب|يستمع|نهلك|نجعل|تزد|يهن)$/u.test(skeleton))) return null;
+      !last.shadda && /^(?:و|ف)?(?:يتبدل|يتخذ|يعلم|يضلل|يطع|تطع|يرد|تخف|يشاقق|يوفق|يلعن|يستغفر|يجد|يكسب|تدخل|يرسل|يذكر|يحادد|يسكن|يدخل|يفسح|يرفع|يشاق|ينقلب|يستمع|نهلك|نجعل|تزد|يهن|يشا|تطرد|تحزن|يايس|ياياس|نتبع|توجل|يجعل|تفرح|يفتح|تتبع|تحنث|اعهد|تعبد|اقل)$/u.test(skeleton))) return null;
+  // In al-Ḥashr the jussive final qāfs of yušāqq are written together;
+  // al-Nashr II, 254 contrasts this with the unmerged yušāqiq in al-Anfāl.
+  if (skeleton === "يشاق" && last.shadda && last.vowel === "kasra" && next && tanwinSkeleton(next) === "الله") return null;
   // Wāfī on 355–357 and 373 explicitly names these imperatives: their
   // final kasrah before waṣl is introduced only to resolve the junction.
   if (last.vowel === "kasra" && /^(?:و|ف)?(?:انذر|انظر|اذكر|انحر|اقترب|ليحذر|لينظر)$/u.test(skeleton)) return null;
@@ -292,10 +328,14 @@ export function alignedBiGenitiveEvidence(word: Word, source?: Word, next?: Word
   const letters=word.letters, first=letters[0];
   const prefixIndex=first && [WAW, FEH].includes(first.base) ? 1 : 0;
   const prefix=letters[prefixIndex], last=originalStopLetter(word), original=source && originalStopLetter(source);
+  const before=last && letters[letters.indexOf(last)-1];
+  const pluralMim=last?.base === MEEM && !!before &&
+    (before.base === HEH && (before.vowel === "damma" || before.vowel === "kasra") ||
+      [KAF, TEH].includes(before.base) && before.vowel === "damma");
   const nextFirst=next?.letters[0];
-  return !!source && !!prefix && prefix.base === BEH && prefix.vowel === "kasra" && letters.length - prefixIndex >= 4 &&
+  return !!source && !!prefix && prefix.base === BEH && prefix.vowel === "kasra" && letters.length - prefixIndex >= 3 &&
     !!last && !!original && last.vowel === "kasra" && original.vowel === "kasra" &&
-    ![WAW, YEH, MEEM].includes(last.base) && sameStopBase(last.base, original.base) &&
+    !pluralMim && ![WAW, YEH].includes(last.base) && sameStopBase(last.base, original.base) &&
     !/^(?:و|ف)?بمن$/u.test(tanwinSkeleton(word)) && !!nextFirst && nextFirst.base === ALEF &&
     sourceNext?.letters[0]?.base === HAMZAT_WASL && stopVowelFormKey(word) === stopVowelFormKey(source);
 }
