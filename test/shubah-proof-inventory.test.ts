@@ -38,5 +38,5 @@ it.skipIf(paths.some((p) => !existsSync(p)))("lists both positions of difference
   }
   console.log(JSON.stringify({ all, conventions, conventionDetails, withCompanionChecks, remainingCount: remaining.length, remaining }, null, 2));
   expect(all).toBe(conventions + withCompanionChecks + remaining.length);
-  expect(remaining.every((entry) => !entry.endsWith(":"))).toBe(true);
+  expect(remaining).toEqual([]);
 }, 120_000);

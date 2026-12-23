@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { decideShubahMerger, shubahAkhadhMerger, shubahMerger, shubahSmallMerger, shubahUniversalMerger } from "../src/riwayat/shubah/mergers.js";
 import { DAL, HEH, JEEM, LAM, REH, SEEN, TEH, THAL, THEH, ZAH } from "../src/chars.js";
@@ -17,6 +18,8 @@ describe("Shuʿbah cited merger decisions", () => {
     expect(decideShubahMerger("maliyah-halak", { stopAfterFirst: true })).toBeUndefined();
   });
   it("keeps the explicitly named non-mergers clear", () => {
+    expect(decideShubahMerger("bayyata-taifatun", { stopAfterFirst: false })).toEqual({ line: 602, readings: ["clear"], hafs: "clear" });
+    expect(decideShubahMerger("bayyata-taifatun", { stopAfterFirst: true })).toBeUndefined();
     expect(shubahMerger("jazm-ba-before-fa")).toEqual({ line: 277, readings: ["clear"] });
     expect(shubahMerger("nakhsif-bihim")).toEqual({ line: 278, readings: ["clear"] });
     expect(shubahMerger("udhtu")).toEqual({ line: 279, readings: ["clear"] });
@@ -56,6 +59,16 @@ describe("Shuʿbah cited merger decisions", () => {
     expect(shubahSmallMerger({ ...base, family: "qad", first: DAL, second: TEH })).toEqual({ line: 274, readings: ["merge"] });
     expect(shubahSmallMerger({ ...base, family: "qul-bal-hal", first: LAM, second: SEEN })).toBeUndefined();
     expect(shubahSmallMerger({ ...base, family: "bal-hal", first: LAM, second: TEH, stopAfterFirst: true })).toBeUndefined();
+  });
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/shouba/ShoubaData08.json"))("locates the line 602 bayyata–ṭāʾifah meeting in both witnesses", () => {
+    for (const [path, field] of [["vendor/riwayat/kfgqpc/shouba/ShoubaData08.json", "sura_no"], ["vendor/riwayat/kfgqpc/hafs/hafsData_v18.json", "sora"]] as const) {
+      const rows: Array<Record<string, any>> = JSON.parse(readFileSync(path, "utf8"));
+      const verse = rows.find((v) => v[field] === 4 && v.aya_no === 81)!;
+      const words = tokenizeKfgqpcUthmani(verse.aya_text).words;
+      expect(words[6]!.letters.at(-1)?.base).toBe(TEH);
+      expect(words[7]!.letters[0]?.base).toBe(0x0637);
+      expect(decideShubahMerger("bayyata-taifatun", { stopAfterFirst: false })?.readings).toEqual(["clear"]);
+    }
   });
   it("recognizes the akhadhtu family without merging a moving dhāl", () => {
     const merged = tokenizeKfgqpcUthmani("أَخَذتُّم").words[0]!;

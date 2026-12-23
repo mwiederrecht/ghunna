@@ -1,7 +1,7 @@
 /**
  * Named, source-identified cases. This table is intentionally not a general
  * small-idghām classifier; a caller must identify the lexical case first.
- * Al-Shāṭibiyyah 274–285 and al-Wāfī on those lines.
+ * Al-Shāṭibiyyah 259–285, 602 and 993–994, with al-Wāfī.
  */
 import { DAD, DAL, HEH, JEEM, KHAH, LAM, NOON, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, ZAH, ZAIN } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
@@ -82,6 +82,7 @@ export const SHUBAH_MERGERS = {
   "irkab-maana": { line: 284, readings: ["merge"] },
   "yalhath-dhalik": { line: 284, readings: ["merge"] },
   "maliyah-halak": { line: 276, readings: ["merge", "clear-with-sakt"] },
+  "bayyata-taifatun": { line: 602, readings: ["clear"], hafs: "clear" },
   "saffat-saffan": { line: 993, readings: ["clear"], hafs: "clear" },
   "zajirat-zajran": { line: 993, readings: ["clear"], hafs: "clear" },
   "taliyat-dhikran": { line: 993, readings: ["clear"], hafs: "clear" },

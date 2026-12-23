@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { HAMZA_FAMILY, HEH, QAF, SAD, TEH, YEH, YEH_HAMZA, ZAIN } from "../src/chars.js";
+import { AIN, BEH, DAGGER_ALIF, DAD, HAH, HAMZA_FAMILY, HEH, KAF, MEEM, NOON, QAF, REH, SAD, SEEN, TEH, THAL, YEH, YEH_HAMZA, ZAIN } from "../src/chars.js";
 import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { SHUBAH_SHARED_FARSH_FAMILIES, shubahAna } from "../src/riwayat/shubah/common-farsh.js";
 
@@ -22,10 +22,51 @@ it.skipIf(paths.some((p) => !existsSync(p)))("locates representative shared fami
     expect(word("28:61", 12).letters.find((l) => l.base === HEH)?.vowel).toBe("damma");
     expect(word("2:282", 47).letters.find((l) => l.base === HEH)?.vowel).toBe("damma");
     expect(word("2:54", 12).letters.find((l) => l.base === YEH_HAMZA)?.vowel).toBe("kasra");
+    expect(word("3:160", 11).letters.find((l) => l.base === REH)?.vowel).toBe("damma");
+    expect(word("6:109", 15).letters.find((l) => l.base === REH)?.vowel).toBe("damma");
+    for (const [ref, index] of [["6:122", 2], ["49:12", 23], ["25:49", 3], ["36:33", 3], ["2:173", 3]] as const) {
+      expect(word(ref, index).letters.find((l) => l.base === YEH)?.sukun).toBe(true);
+    }
+    expect(word("39:30", 1).letters.find((l) => l.base === YEH)?.shadda).toBe(true);
+    expect(word("3:146", 0).letters.find((l) => l.base === YEH)?.shadda).toBe(true);
     const nabi = word("2:61", 51);
     expect(nabi.letters.find((l) => l.base === YEH)?.shadda).toBe(true);
     expect(nabi.letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(false);
     expect(word("2:90", 11).letters.find((l) => l.base === ZAIN)?.shadda).toBe(true);
+    for (const [ref, index] of [["22:23", 18], ["35:33", 9]] as const) {
+      const lastHamza = word(ref, index).letters.filter((l) => HAMZA_FAMILY.has(l.base)).at(-1);
+      expect(lastHamza?.tanwin).toBe("fath");
+    }
+
+    expect(word("18:18", 21).letters.find((l) => l.base === AIN)?.sukun).toBe(true);
+    expect(word("3:176", 1).letters.find((l) => l.base === ZAIN)?.vowel).toBe("damma");
+    expect(word("6:141", 10).letters.find((l) => l.base === KAF)?.vowel).toBe("damma");
+    expect(word("14:25", 1).letters.find((l) => l.base === KAF)?.vowel).toBe("damma");
+    expect(word("16:78", 4).letters.find((l) => l.base === MEEM)?.vowel).toBe("fatha");
+    for (const [ref, index] of [["22:19", 0], ["28:27", 7], ["4:16", 0], ["41:29", 5], ["28:32", 14]] as const) {
+      expect(word(ref, index).letters.find((l) => l.base === NOON)?.shadda).toBe(false);
+    }
+    expect(word("6:61", 13).letters.find((l) => l.base === SEEN)?.vowel).toBe("damma");
+    expect(word("29:69", 4).letters.find((l) => l.base === BEH)?.vowel).toBe("damma");
+    expect(word("5:42", 3).letters.find((l) => l.base === HAH)?.sukun).toBe(true);
+    expect(word("9:61", 6).letters.find((l) => l.base === THAL)?.vowel).toBe("damma");
+    expect(word("2:211", 0).letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(false);
+    expect(word("4:32", 17).letters.some((l) => HAMZA_FAMILY.has(l.base))).toBe(true);
+
+    for (const [ref, index] of [["3:130", 7], ["4:40", 9], ["2:261", 18], ["25:69", 0]] as const) {
+      const letters = word(ref, index).letters;
+      const dad = letters.findIndex((l) => l.base === DAD);
+      expect(letters[dad + 1]?.base).toBe(DAGGER_ALIF);
+      expect(letters[dad + 2]?.base).toBe(AIN);
+      expect(letters[dad + 2]?.shadda).toBe(false);
+    }
+    expect(SHUBAH_SHARED_FARSH_FAMILIES.doublingImperfectAndParticiple.line).toBe(517);
+
+    const quran = word("2:185", 5);
+    const ra = quran.letters.findIndex((l) => l.base === REH);
+    expect(quran.letters[ra]?.sukun).toBe(true);
+    expect(HAMZA_FAMILY.has(quran.letters[ra + 1]!.base)).toBe(true);
+    expect(SHUBAH_SHARED_FARSH_FAMILIES.quranFamily.line).toBe(502);
     expect(word("2:124", 2).letters.find((l) => l.base === HEH)?.vowel).toBe("kasra");
     expect(word("2:258", 20).letters.length).toBeGreaterThan(1);
     expect(word("2:267", 14).letters.find((l) => l.base === TEH)?.shadda).toBe(false);
