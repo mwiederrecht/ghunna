@@ -407,6 +407,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
             a.citation.lines.includes(335) && a.citation.lines.includes(336))
             return "al-Wāfī on 335–336 describes omission of the final long vowel before the next connecting hamzah";
           if((a.derivation.startsWith("in yā ulī, al-Nashr") ||
+              a.derivation.startsWith("the written yāʾ is the seat of the preceding kasrah hamzah") ||
               a.derivation.startsWith("this written yāʾ is not pronounced; retain the hamzah") ||
               a.derivation.startsWith("the written wāw is not pronounced here; retain the preceding hamzah")) &&
               a.citation.text==="jazariyyah" && a.citation.lines.includes(7))

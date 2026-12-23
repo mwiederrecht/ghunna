@@ -84,6 +84,8 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     // assertion that every provisional category is phonologically correct.
     // A compact digest retains full-output regression checking without writing
     // another multi-megabyte report to this resource-constrained machine.
+    // Four yāʾ seats, in each mode, are now silent (al-Nashr I:451;
+    // warsh-hamza-yeh-seat-corpus.test.ts checks their exact positions).
     expect(createHash("sha256").update(renderLedger(result)).digest("hex"))
-      .toBe("de6c94b1dbd3b60d6e39040ad0bd8420ed40f5c903dc7ce2f0cd590bc5ef8847");
+      .toBe("32918efaef9e29a5001a49d5282f8123e458a5218e84b280bab5e76012292b77");
   }, 180_000);
