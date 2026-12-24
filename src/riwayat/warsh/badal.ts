@@ -58,7 +58,8 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
         const previous = verse.words[word.index - 1];
         const afterAd = previous && tanwinSkeleton(previous) === "عادا" && opts.stopAt !== previous.index;
         const fresh = (word.index === 0 && opts.startFresh) || opts.stopAt === word.index - 1;
-        const lamStart = fresh && startArticle === "lam";
+        // Behind a joined wāw one starts on that letter, never on the lām (Ghayth, p. 109).
+        const lamStart = fresh && lamIndex === 1 && startArticle === "lam";
         const restricted = lamStart || (afterAd && ulaPolicy === "qasr-only");
         const count = restricted ? 2 : choices.badal;
         const name = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
