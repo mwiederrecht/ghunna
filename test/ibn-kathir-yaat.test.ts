@@ -31,8 +31,8 @@ describe("Ibn Kathir yāʾ source selections", () => {
     expect(dai.qunbul.connected).toEqual(["omitted"]);
     expect(zaida(54, "muhtiin ila al-dai").qunbul.connected).toEqual(["retained"]);
   });
-  it("documents the disagreement about the Qunbul yarta route", () => {
-    const yarta = zaida(12, "yarta wa-yalab");
+  it("documents the disagreement about the Qunbul nartai route", () => {
+    const yarta = zaida(12, "nartai wa-nalab");
     expect(yarta.qunbul.stop).toEqual(["omitted"]);
     expect(yarta.lines).toContain(441);
     expect(yarta.note).toContain("outside the route");

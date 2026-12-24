@@ -36,5 +36,8 @@ export const ALLAI_YAISNA = {
     "Al-Wafi on 131 reports both izhar and idgham as valid for al-Bazzi and Abu Amr.",
     "Al-Budur al-Zahira, Surat al-Talaq, says only izhar is taken from the Hirz routes and attributes idgham to routes in al-Nashr.",
   ],
+  // Al-Nashr 1:284–285 attributes izhar to the poem by analogy
+  // for Bazzi and also transmits both. Keep the disagreement visible.
+  selected: "izhar",
   status: "route-disagreement-unresolved",
 } as const;

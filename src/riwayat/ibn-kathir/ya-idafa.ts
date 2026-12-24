@@ -1,17 +1,18 @@
 /** Possessive ya, Shatibiyyah 387–419 with al-Wafi. These records describe
- * identified lexical sites, not a way to recognize a possessive ya. Phrases
- * identify occurrences and are not edition-specific word indices. */
-export type YaVowel = "fath" | "sukun";
+ * identified lexical sites, not a way to recognize a possessive ya. Locate named exceptions in aligned columns by Kufan verse and lexical stem. */
+export type YaVowel = "fath" | "sukun" | "omitted";
 export interface IdafaSite {
   /** The vowel is for connected recitation; an established ya is sakin at a stop. */
   readonly surah: number;
+  readonly kufanVerse: number;
+  readonly stem: string;
   readonly phrase: string;
   readonly lines: readonly number[];
   readonly bazzi: readonly YaVowel[];
   readonly qunbul: readonly YaVowel[];
 }
-const site = (surah: number, phrase: string, lines: readonly number[], bazzi: YaVowel, qunbul: YaVowel = bazzi): IdafaSite => ({
-  surah, phrase, lines, bazzi: [bazzi], qunbul: [qunbul],
+const site = (surah: number, kufanVerse: number, stem: string, phrase: string, lines: readonly number[], bazzi: YaVowel, qunbul: YaVowel = bazzi): IdafaSite => ({
+  surah, kufanVerse, stem, phrase, lines, bazzi: [bazzi], qunbul: [qunbul],
 });
 
 /** Apply only to possessive ya sites in the chapter, after checking the
@@ -28,70 +29,118 @@ export const IDAFA_GENERAL = [
 /** Named exceptions and distinctive readings; long lists of identical
  * grammar are expanded by surah so repeated phrases remain distinguishable. */
 export const IDAFA_SITES: readonly IdafaSite[] = [
-  site(7, "arini anzur ilayk", [391], "sukun"),
-  site(9, "la taftinni ala fil-fitna", [391], "sukun"),
-  site(19, "fattabini ahdika", [391], "sukun"),
-  site(11, "wa-tarhamni akun", [391], "sukun"),
-  site(40, "dharuni aqtul musa", [392], "fath"),
-  site(40, "uduni astajib lakum", [392], "fath"),
-  site(2, "fadhkuruni adhkurkum", [392], "fath"),
-  site(27, "awzini an ashkur", [392], "fath", "sukun"),
-  site(46, "awzini an ashkur", [392], "fath", "sukun"),
-  site(27, "liyabluwani a-ashkur", [393], "sukun"),
-  site(12, "sabili adu ila allah", [393], "sukun"),
-  site(12, "qala ahaduhuma inni arani", [394], "sukun"),
-  site(12, "qala al-akharu inni arani", [394], "sukun"),
-  site(12, "hatta yadhana li abi", [394], "sukun"),
-  site(11, "fi dayfi alaysa", [394], "sukun"),
-  site(20, "yassir li amri", [394], "sukun"),
-  site(18, "min duni awliya", [394], "sukun"),
-  site(3, "rabb ij-al li aya", [395], "sukun"),
-  site(19, "rabb ij-al li aya", [395], "sukun"),
-  site(11, "walakinni arakum", [395, 396], "fath", "sukun"),
-  site(46, "walakinni arakum", [395, 396], "fath", "sukun"),
-  site(43, "min tahti afala", [396], "fath", "sukun"),
-  site(11, "inni arakum bi-khayr", [396], "fath", "sukun"),
-  site(11, "fatarani afala", [396], "fath", "sukun"),
-  site(12, "layahzununi an tadhhabu", [397], "fath"),
-  site(46, "ataidanini an ukhraja", [397], "fath"),
-  site(20, "hashartani ama", [397], "fath"),
-  site(39, "tamurunni abudu", [397], "fath"),
-  site(11, "arahti aazzu alaykum", [398], "fath"),
-  site(40, "ya qawmi ma li adukum", [398], "fath"),
-  ...[12, 20, 28, 23, 28, 40].map((surah, index) => site(surah, ["laalli arjiu", "laalli atikum", "laalli atikum", "laalli amalu salihan", "laalli attaliu", "laalli ablughu al-asbab"][index]!, [398], "fath")),
-  site(9, "maiya abadan", [398, 399], "fath"),
-  site(67, "maiya aw rahimana", [398, 399], "fath"),
-  site(28, "ala ilmin indi a-walam", [399], "sukun", "fath"),
-  site(71, "duai illa firara", [403], "fath"),
-  site(12, "millata abai ibrahima", [403], "fath"),
-  ...[39, 2, 2, 7, 7, 14, 19, 21, 21, 29, 34, 38, 39, 67].map((surah, i) => site(surah, ["ya ibadi al-ladhina asrafu", "ahdi al-zalimin", "rabbi alladhi yuhyi", "ayati al-ladhina", "rabbi al-fawahish", "ibadi al-ladhina amanu", "atani al-kitaba", "ibadi al-salihun", "massaniya al-durr", "ya ibadi al-ladhina amanu", "ibadi al-shakur", "massaniya al-shaytan", "aradaniya allahu", "ahlakaniya allahu"][i]!, [407, 408, 409, 410], "fath")),
-  site(20, "akhi ushudd bihi azri", [411], "fath"),
-  site(7, "inni istafaituka", [411], "fath"),
-  site(25, "ya laytani ittakhadhtu", [411], "sukun"),
-  site(20, "li-nafsi idhhab", [412], "fath"),
-  site(20, "fi dhikri idhhaba", [412], "fath"),
-  site(25, "qawmi ittakhadhu", [412], "fath", "sukun"),
-  site(61, "min badi ismuhu ahmad", [412], "fath"),
-  site(6, "wa-mahyaya", [413], "fath"),
-  site(3, "aslamtu wajhiya lillah", [414], "sukun"),
-  site(6, "wajjahtu wajhiya lilladhi", [414], "sukun"),
-  site(71, "bayti muminan", [414], "sukun"),
-  site(2, "bayti lil-taifin wal-akifin", [414], "sukun"),
-  site(22, "bayti lil-taifin wal-qaimin", [414], "sukun"),
-  site(41, "ayna shurakai qalu adhannak", [415], "fath"),
-  site(19, "al-mawaliya min warai", [415], "fath"),
-  { surah: 109, phrase: "wa-liya din", lines: [415], bazzi: ["fath", "sukun"], qunbul: ["sukun"] },
-  site(6, "wa-mamati lillah", [416], "sukun"),
-  site(29, "inna ardi wasia", [416], "sukun"),
-  site(6, "wa-anna hadha sirati", [416], "sukun"),
-  site(27, "ma li la ara al-hudhud", [416], "fath"),
-  site(38, "wa-li najatun wahida", [417], "sukun"),
-  site(14, "wa-ma kana li alaykum", [417], "sukun"),
-  site(38, "ma kana li min ilm", [417], "sukun"),
-  ...[7, 9, 18, 18, 18, 21, 26, 28].map((surah, i) => site(surah, ["fa-arsil maiya bani israil", "lan tuqatilu maiya aduwwan", "maiya sabran first", "maiya sabran second", "maiya sabran third", "dhikru man maiya", "inna maiya rabbi", "fa-arsilhu maiya rida"][i]!, [417], "sukun")),
-  site(26, "wa-najjini wa-man maiya min al-muminin", [417], "sukun"),
-  site(44, "wa-in lam tuminu li fat-ifazilun", [418], "sukun"),
-  site(2, "wal-yuminu bi", [418], "sukun"),
-  site(20, "wa-li fiha maaribu", [419], "sukun"),
-  { surah: 36, phrase: "wa-ma liya la abudu", lines: [419], bazzi: ["fath"], qunbul: ["fath"] },
+  site(7, 143, "أرني", "arini anzur ilayk", [391], "sukun"),
+  site(9, 49, "تفتني", "la taftinni ala fil-fitna", [391], "sukun"),
+  site(19, 43, "فٱتبعني", "fattabini ahdika", [391], "sukun"),
+  site(11, 47, "وترحمني", "wa-tarhamni akun", [391], "sukun"),
+  site(40, 26, "ذروني", "dharuni aqtul musa", [392], "fath"),
+  site(40, 60, "ٱدعوني", "uduni astajib lakum", [392], "fath"),
+  site(2, 152, "فٱذكروني", "fadhkuruni adhkurkum", [392], "fath"),
+  site(27, 19, "أوزعني", "awzini an ashkur", [392], "fath", "sukun"),
+  site(46, 15, "أوزعني", "awzini an ashkur", [392], "fath", "sukun"),
+  site(27, 40, "ليبلوني", "liyabluwani a-ashkur", [393], "sukun"),
+  site(12, 108, "سبيلي", "sabili adu ila allah", [393], "sukun"),
+  site(12, 36, "إني", "qala ahaduhuma inni arani", [394], "sukun"),
+  site(12, 36, "إني", "qala al-akharu inni arani", [394], "sukun"),
+  site(12, 80, "لي", "hatta yadhana li abi", [394], "sukun"),
+  site(11, 78, "ضيفي", "fi dayfi alaysa", [394], "sukun"),
+  site(20, 26, "لي", "yassir li amri", [394], "sukun"),
+  site(18, 102, "دوني", "min duni awliya", [394], "sukun"),
+  site(3, 41, "لي", "rabb ij-al li aya", [395], "sukun"),
+  site(19, 10, "لي", "rabb ij-al li aya", [395], "sukun"),
+  site(11, 29, "ولكني", "walakinni arakum", [395, 396], "fath", "sukun"),
+  site(46, 23, "ولكني", "walakinni arakum", [395, 396], "fath", "sukun"),
+  site(43, 51, "تحتي", "min tahti afala", [396], "fath", "sukun"),
+  site(11, 84, "إني", "inni arakum bi-khayr", [396], "fath", "sukun"),
+  site(11, 51, "فطرني", "fatarani afala", [396], "fath", "sukun"),
+  site(12, 13, "ليحزنني", "layahzununi an tadhhabu", [397], "fath"),
+  site(46, 17, "أتعدانني", "ataidanini an ukhraja", [397], "fath"),
+  site(20, 125, "حشرتني", "hashartani ama", [397], "fath"),
+  site(39, 64, "تأمروني", "tamurunni abudu", [397], "fath"),
+  site(11, 92, "أرهطي", "arahti aazzu alaykum", [398], "fath"),
+  site(40, 41, "لي", "ya qawmi ma li adukum", [398], "fath"),
+  site(12, 46, "لعلي", "laalli arjiu", [398], "fath"),
+  site(20, 10, "لعلي", "laalli atikum", [398], "fath"),
+  site(28, 29, "لعلي", "laalli atikum", [398], "fath"),
+  site(23, 100, "لعلي", "laalli amalu salihan", [398], "fath"),
+  site(28, 38, "لعلي", "laalli attaliu", [398], "fath"),
+  site(40, 36, "لعلي", "laalli ablughu al-asbab", [398], "fath"),
+  site(9, 83, "معي", "maiya abadan", [398, 399], "fath"),
+  site(67, 28, "معي", "maiya aw rahimana", [398, 399], "fath"),
+  site(28, 78, "عندي", "ala ilmin indi a-walam", [399], "sukun", "fath"),
+  site(71, 6, "دعاءي", "duai illa firara", [403], "fath"),
+  site(12, 38, "ءاباءي", "millata abai ibrahima", [403], "fath"),
+  site(39, 53, "يعبادي", "ya ibadi al-ladhina asrafu", [407, 408, 409, 410], "fath"),
+  site(2, 124, "عهدي", "ahdi al-zalimin", [407, 408, 409, 410], "fath"),
+  site(2, 258, "ربي", "rabbi alladhi yuhyi", [407, 408, 409, 410], "fath"),
+  site(7, 146, "ءايتي", "ayati al-ladhina", [407, 408, 409, 410], "fath"),
+  site(7, 33, "ربي", "rabbi al-fawahish", [407, 408, 409, 410], "fath"),
+  site(14, 31, "لعبادي", "ibadi al-ladhina amanu", [407, 408, 409, 410], "fath"),
+  site(19, 30, "ءاتىني", "atani al-kitaba", [407, 408, 409, 410], "fath"),
+  site(21, 105, "عبادي", "ibadi al-salihun", [407, 408, 409, 410], "fath"),
+  site(21, 83, "مسني", "massaniya al-durr", [407, 408, 409, 410], "fath"),
+  site(29, 56, "يعبادي", "ya ibadi al-ladhina amanu", [407, 408, 409, 410], "fath"),
+  site(34, 13, "عبادي", "ibadi al-shakur", [407, 408, 409, 410], "fath"),
+  site(38, 41, "مسني", "massaniya al-shaytan", [407, 408, 409, 410], "fath"),
+  site(39, 38, "أرادني", "aradaniya allahu", [407, 408, 409, 410], "fath"),
+  site(67, 28, "أهلكني", "ahlakaniya allahu", [407, 408, 409, 410], "fath"),
+  site(20, 30, "أخي", "akhi ushudd bihi azri", [411], "fath"),
+  site(7, 144, "إني", "inni istafaituka", [411], "fath"),
+  site(25, 27, "يليتني", "ya laytani ittakhadhtu", [411], "sukun"),
+  site(20, 41, "لنفسي", "li-nafsi idhhab", [412], "fath"),
+  site(20, 42, "ذكري", "fi dhikri idhhaba", [412], "fath"),
+  site(25, 30, "قومي", "qawmi ittakhadhu", [412], "fath", "sukun"),
+  site(61, 6, "بعدي", "min badi ismuhu ahmad", [412], "fath"),
+  site(6, 162, "ومحياي", "wa-mahyaya", [413], "fath"),
+  site(3, 20, "وجهي", "aslamtu wajhiya lillah", [414], "sukun"),
+  site(6, 79, "وجهي", "wajjahtu wajhiya lilladhi", [414], "sukun"),
+  site(71, 28, "بيتي", "bayti muminan", [414], "sukun"),
+  site(2, 125, "بيتي", "bayti lil-taifin wal-akifin", [414], "sukun"),
+  site(22, 26, "بيتي", "bayti lil-taifin wal-qaimin", [414], "sukun"),
+  site(41, 47, "شركاءي", "ayna shurakai qalu adhannak", [415], "fath"),
+  site(19, 5, "وراءي", "al-mawaliya min warai", [415], "fath"),
+  { surah: 109, kufanVerse: 6, stem: "ولي", phrase: "wa-liya din", lines: [415], bazzi: ["fath", "sukun"], qunbul: ["sukun"] },
+  site(6, 162, "ومماتي", "wa-mamati lillah", [416], "sukun"),
+  site(29, 56, "أرضي", "inna ardi wasia", [416], "sukun"),
+  site(6, 153, "صرطي", "wa-anna hadha sirati", [416], "sukun"),
+  site(27, 20, "لي", "ma li la ara al-hudhud", [416], "fath"),
+  site(38, 23, "ولي", "wa-li najatun wahida", [417], "sukun"),
+  site(14, 22, "لي", "wa-ma kana li alaykum", [417], "sukun"),
+  site(38, 69, "لي", "ma kana li min ilm", [417], "sukun"),
+  site(7, 105, "معي", "fa-arsil maiya bani israil", [417], "sukun"),
+  site(9, 83, "معي", "lan tuqatilu maiya aduwwan", [417], "sukun"),
+  site(18, 67, "معي", "maiya sabran first", [417], "sukun"),
+  site(18, 72, "معي", "maiya sabran second", [417], "sukun"),
+  site(18, 75, "معي", "maiya sabran third", [417], "sukun"),
+  site(21, 24, "معي", "dhikru man maiya", [417], "sukun"),
+  site(26, 62, "معي", "inna maiya rabbi", [417], "sukun"),
+  site(28, 34, "معي", "fa-arsilhu maiya rida", [417], "sukun"),
+  site(26, 118, "معي", "wa-najjini wa-man maiya min al-muminin", [417], "sukun"),
+  site(44, 21, "لي", "wa-in lam tuminu li fat-ifazilun", [418], "sukun"),
+  site(2, 186, "بي", "wal-yuminu bi", [418], "sukun"),
+  site(43, 68, "يعباد", "ya ibadi la khawf", [418], "omitted"),
+  site(20, 18, "ولي", "wa-li fiha maaribu", [419], "sukun"),
+  { surah: 36, kufanVerse: 22, stem: "لي", phrase: "wa-ma liya la abudu", lines: [419], bazzi: ["fath"], qunbul: ["fath"] },
 ] as const;
+
+// The other possessive stems before qat in the six classes of 390–419.
+// Only accept possessive suffixes, never the root ya of a verb or a plural
+// in construct (bani, zalimi, muttakhidhi, ...). Matching is against the
+// aligned reference spelling. A phonetic hamza substitute is not a key.
+const qatStems = new Set(("إني وإني فإني أني إنني لي وربي ربي مني معي بي أبي أرىني بربي نفسي بعدي نصحي لعلي يدي أنصاري برأسي لذكري عيني فٱذكروني وأمي عذابي أجري عني ولكني فطرني ضيفي توفيقي شقاقي أرهطي ليحزنني ءاباءي وحزني إخوتي سبيلي عبادي بناتي ستجدني دوني حشرتني بعبادي لأبي أوزعني ليبلوني عندي لعنتي تأمروني ذروني أمري ٱدعوني تحتي أتعدانني ورسلي دعاءي").split(" "));
+const named = new Map(IDAFA_SITES.map(x => [[x.surah, x.kufanVerse, x.stem].join("."), x]));
+export type IdafaClass = "fath" | "kasr" | "damm" | "article" | "wasl" | "other" | "agreed";
+
+export function possessiveYa(surah: number, verse: number, stem: string, following: string) {
+  const site = named.get([surah, verse, stem].join("."));
+  const line = site?.lines[0] ?? 0;
+  const kind: IdafaClass | undefined =
+    line === 391 ? "agreed" : line >= 413 ? "other" : line >= 411 ? "wasl" : line >= 407 ? "article" :
+    site || qatStems.has(stem) ? (/^[ءأ]ُ/u.test(following) ? "damm" : /^(?:إ|[ءئ]ِ)/u.test(following) ? "kasr" :
+      /^[ءأ]/u.test(following) ? "fath" : undefined) : undefined;
+  if (!kind) return;
+  const general = IDAFA_GENERAL.find(x => x.context === "qat-hamza-" + kind);
+  if (!site && !general) return;
+  const connected = site ?? { lines: general!.lines, bazzi: [general!.bazzi], qunbul: [general!.qunbul] };
+  return { kind, ...connected, stopped: connected.bazzi[0] === "omitted" ? "omitted" : "sukun" } as const;
+}
