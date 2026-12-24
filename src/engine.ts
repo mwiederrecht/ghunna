@@ -15,7 +15,7 @@ import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
   HAMZAT_WASL, HEH, IKHFA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON,
   QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SHEEN, SMALL_WAW, SMALL_YEH,
-  DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TASHIL, TEH, THEH, THAL,
+  DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TASHIL, TEH, TEH_MARBUTA, THEH, THAL,
   THROAT_LETTERS, WAW, WAW_HAMZA, YANMU, YEH, YEH_HAMZA, ZAH,
 } from "./chars.js";
 import {
@@ -630,8 +630,11 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       emit("waqf-ta-maftuha", [f.start, f.end], ch(f), null);
     }
     // rawm/ishmām options at the stop (jazariyyah:103–104): ḍammah → both;
-    // kasrah → rawm only; fatḥah/naṣb → neither
-    if (f.vowel === "damma" || f.tanwin === "damm") {
+    // kasrah → rawm only; fatḥah/naṣb → neither. Neither on a tāʾ marbūṭah,
+    // a plural mīm, a passing vowel, or most pronoun hāʾs (shatibiyyah:372–375)
+    if (!takesHints(L, i, verse.words[wIdx + 1])) {
+      // plain sukūn only
+    } else if (f.vowel === "damma" || f.tanwin === "damm") {
       emit("rawm", [f.start, f.end], ch(f), null);
       emit("ishmam", [f.start, f.end], ch(f), null);
     } else if (f.vowel === "kasra" || f.tanwin === "kasr") {
@@ -790,16 +793,59 @@ const OPEN_TA_SKELETONS: readonly string[] = [
   "قرت", "فطرت", "شجرت", "جنت", "ابنت",
 ];
 
+/** Base letters of a word, hamzah seats and hamzat al-waṣl evened out. */
+function skeleton(L: readonly Letter[]): string {
+  return L.map((l) => {
+    const c = String.fromCodePoint(l.base);
+    return HAMZA_FAMILY.has(l.base) ? "ء" : c === "ٱ" ? "ا" : c === "ى" ? "ي" : c;
+  }).join("");
+}
+
 function isOpenTaWord(w: Word): boolean {
-  const skel = w.letters
-    .map((l) => {
-      const c = String.fromCodePoint(l.base);
-      return HAMZA_FAMILY.has(l.base) ? "ء" : c === "ٱ" ? "ا" : c;
-    })
-    .join("");
-  return OPEN_TA_SKELETONS.some(
-    (s) => skel === s || (skel.length === s.length + 1 && skel.endsWith(s))
-  );
+  const last = w.letters[w.letters.length - 1]!;
+  if (last.sukun) return false; // the tāʾ of a verb: لَعَنَتْ (7:38)
+  const skel = skeleton(w.letters);
+  // only a particle may stand before the noun: وَبِنِعْمَتِ, not حَسُنَتْ or أَنْعَمْتَ
+  return OPEN_TA_SKELETONS.some((s) => skel.endsWith(s) && /^[وفبلك]{0,2}$/.test(skel.slice(0, -s.length)));
+}
+
+/** Particles, commands and jussives that end in sukūn, and so take a kasrah of
+ *  joining before hamzat al-waṣl (قُلِ ٱللَّهُمَّ). Without a leading wa- or fa-. */
+const JOINING_KASRAH: ReadonlySet<string> = new Set((
+  "ءذ ءفمن ءقم ءم ءن ءنذر اترك ادخل اذكر ارجع استغفر اصفح اصنع اعبد اقصص بشر بل بمن تتبع تدخل تزد " +
+  "تطرد تطع تعبد جهد حرض خذ ذر رتل سءل سبح عن قد قل قم لءن لقد لكن لمن ليتنافس ليتوكل ليحذر " +
+  "ليستعفف ليعمل ليملل لينظر ممن من مهل نتبع نجعل نهلك هل يايءس يتبدل يتخذ يجد يجعل يحادد يدخل " +
+  "يذكر يرد يرسل يرفع يستغفر يستمع يسكن يشء يشاق يشاقق يضلل يطع يعلم يفتح يفسح يكن يلعن يهن يوفق"
+).split(" "));
+
+/** May the vowel of the last letter be hinted at (rawm, ishmām) when one stops? */
+function takesHints(L: readonly Letter[], i: number, next: Word | undefined): boolean {
+  const f = L[i]!, prev = i > 0 ? L[i - 1]! : null;
+  if (f.base === TEH_MARBUTA) return false; // read as a sākin hāʾ
+  const skel = skeleton(L.slice(0, i + 1));
+  // يَوْمَئِذٍ، حِينَئِذٍ: the kasrah only meets the tanwīn
+  if (skel.endsWith("ءذ") && f.tanwin === "kasr") return false;
+  // The pronoun hāʾ, by the view Ibn al-Jazarī calls the most balanced: not
+  // after ḍammah, kasrah, wāw or yāʾ. فَوَٰكِهُ and تُكْرِهُ end in a hāʾ of the root.
+  if (f.base === HEH && f.tanwin === null && prev !== null && !/(فواكه|تكره)$/.test(skel) &&
+      (prev.vowel === "damma" || prev.vowel === "kasra" ||
+       (prev.vowel === null && (prev.base === WAW || prev.base === YEH || prev.base === ALEF_MAKSURA)))) return false;
+  // a vowel that is there only to reach hamzat al-waṣl
+  if (prev === null || f.tanwin !== null || next?.letters[0]?.base !== HAMZAT_WASL) return true;
+  if (f.vowel === "damma") {
+    if (f.base === WAW && prev.vowel === "fatha") return false; // ٱشْتَرَوُا۟
+    // the plural mīm: هُمُ، عَلَيْهِمُ، لَكُمُ، أَنتُمُ، هَآؤُمُ
+    return !(f.base === MEEM && !f.shadda &&
+      (prev.base === HEH ? prev.vowel === "damma" || prev.vowel === "kasra"
+        : prev.vowel === "damma" && (prev.base === KAF || prev.base === TEH || HAMZA_FAMILY.has(prev.base))));
+  }
+  if (f.vowel !== "kasra") return true;
+  // أَوِ، يَدَىِ
+  if ((f.base === WAW || f.base === YEH || f.base === ALEF_MAKSURA) && !f.shadda && prev.vowel === "fatha") return false;
+  // the tāʾ of a verb: قَالَتِ
+  if (f.base === TEH && prev.vowel === "fatha") return isOpenTaWord({ letters: L } as Word) || /(غي.?بت|ءبت)$/.test(skel);
+  if (f.shadda && !skel.endsWith("يشاق")) return true; // أُمِّ
+  return !(JOINING_KASRAH.has(skel) || (/^[وف]/.test(skel) && JOINING_KASRAH.has(skel.slice(1))));
 }
 
 /** The small wāw or yāʾ that lengthens the vowel of the pronoun hāʾ, at the end
