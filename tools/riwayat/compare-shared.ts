@@ -175,8 +175,6 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       [YEH, DAD, LAM, LAM, HEH].every((base, index) => source.word.letters[index]?.base === base) &&
       source.word.letters.length === 5 && source.word.letters[2]?.vowel === "kasra")
       why = "engine-mislabels-root-lam-as-article";
-    // The lām of the verb in wa-lghaw (41:26) and wa-lʿanhum (33:68).
-    else if (a.rule === "lam-qamariyyah" && source && ["33:68", "41:26"].includes(`${surah}:${ayah}`) && source.index === 2) why = "engine-mislabels-root-lam-as-article";
     else if (a.rule === "rawm" && yaRestored(a)) why = "unwritten-ya-restored-at-stop";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && particleWithTemporaryVowel(a)) why = "engine-stops-on-junction-vowel";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && pluralMimStop(a)) why = "engine-offers-stop-vowels-on-plural-mim";
