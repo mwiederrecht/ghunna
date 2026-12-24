@@ -144,18 +144,20 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
 }
 
 /** The same meeting inside a verse: the text shows the tanwīn but not the
- * vowel its nūn takes before a connecting hamzah (495–498). */
-export function tanwinBeforeWasl(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): Annotation[] {
-  const chars = [...verse.text], out: Annotation[] = [];
+ * vowel its nūn takes. Say it with the connecting hamzah (495–498). */
+export function nameTanwinVowelBeforeWasl(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): void {
+  const chars = [...verse.text];
   for (const [index, word] of verse.words.entries()) {
     const next = verse.words[index + 1], source = opts.alignedSourceWords?.[index + 1];
     if (!next || opts.stopAt === index || source?.letters[0]?.base !== HAMZAT_WASL || !word.letters.slice(-2).some(l => l.tanwin)) continue;
+    const wasl = existing.find(a => a.rule === "hamzat-wasl" && a.range[0] === next.letters[0]!.start);
     const { stopAt: _stopAt, nextSurah: _nextSurah, ...connected } = opts;
-    out.push(...verseFinalNoon({ ...verse, words: verse.words.slice(0, index + 1) }, { ...connected, mode: "continue",
-      followingText: chars.slice(next.start).join(""), alignedNextWord: source }, existing)
-      .filter(a => a.rule === "hamzat-wasl").map(a => ({ ...a, waqfDependent: false })));
+    const junction = verseFinalNoon({ ...verse, words: verse.words.slice(0, index + 1) }, { ...connected, mode: "continue",
+      followingText: chars.slice(next.start).join(""), alignedNextWord: source }, []).find(a => a.rule === "hamzat-wasl");
+    if (!wasl || !junction) continue;
+    wasl.derivation += `; here ${junction.derivation}`;
+    wasl.citation = { ...wasl.citation, lines: [...new Set([...wasl.citation.lines, 495, 496])] };
   }
-  return out;
 }
 
 /** A source-confirmed final long vowel is dropped before a connecting

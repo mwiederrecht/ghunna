@@ -3,7 +3,7 @@
 import type { Annotation, HafsRuleId, RuleId } from "../../annotation.js";
 import { mergeWarshModes } from "./both.js";
 import { openingMimAllahWeight, openingMimBeforeAllah } from "./opening-mim-wasl.js";
-import { verseFinalConsonantBeforeWasl, verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, tanwinBeforeWasl, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
+import { verseFinalConsonantBeforeWasl, verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, nameTanwinVowelBeforeWasl, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
 import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type Letter, type TokenizedVerse, type Word } from "../../tokenizer.js";
@@ -1238,7 +1238,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...verseFinalLongBeforeWasl(verse, opts, out));
   out.push(...verseFinalTwoHamza(verse, opts));
   out.push(...verseFinalNoon(verse, opts, out));
-  out.push(...tanwinBeforeWasl(verse, opts, out));
+  nameTanwinVowelBeforeWasl(verse, opts, out);
   const finalNaql = verseFinalConsonantNaql(verse, opts, out);
   // The source-confirmed transfer makes this consonant moving in waṣl.
   for (const moved of finalNaql) for (let i = out.length - 1; i >= 0; i--) {

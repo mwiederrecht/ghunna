@@ -185,7 +185,7 @@ A stop makes a last moving wāw after ḍammah, or yāʾ after kasrah, a long vo
 
 A stop also silences the small wāw or yāʾ which links a pronoun or plural mīm. An opening letter is recited as its name, so a stop on it offers neither rawm nor a second length.
 
-Tanwīn before a connecting hamzah receives a `hamzat-wasl` label which names the vowel its nūn takes. It is ḍammah where the third letter of the next word has a lasting ḍammah, as in *baʿḍin unẓur*, and kasrah otherwise (495–498). The written text shows neither.
+After tanwīn, the derivation of `hamzat-wasl` names the vowel which the nūn of the tanwīn takes. It is ḍammah where the third letter of the next word has a lasting ḍammah, as in *baʿḍin unẓur*, and kasrah otherwise (495–498). The written text shows neither.
 
 The rāʾ after *li-* and the article, as in *lil-raḥmān* and *lil-rusul*, is heavy: the preposition is a separate word (352, with Abū Shāmah).
 

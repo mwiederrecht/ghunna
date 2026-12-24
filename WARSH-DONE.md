@@ -8,9 +8,9 @@ These are annotation counts across 6,214 verses with `WARSH_AZRAQ`. The comparis
 
 | Mode | Before | After |
 | --- | ---: | ---: |
-| `continue` | 153,437 | 156,116 |
-| `stop` | 154,549 | 157,271 |
-| `both` | 161,391 | 164,070 |
+| `continue` | 153,437 | 156,072 |
+| `stop` | 154,549 | 157,227 |
+| `both` | 161,391 | 164,069 |
 
 The next table lists every class that changed in these modes.
 
@@ -22,7 +22,7 @@ The next table lists every class that changed in these modes.
 | *Usārā* (2:84) and *asrā* (8:68, 17:1) lose a second, optional inclination label | 3 | The alif after rāʾ has taqlīl alone (314). |
 | *Ṭuwā* loses `idgham-bighunnah` in the join of 20:11 and 20:12 | 2 labels | Nāfiʿ reads it without tanwīn (872–873). |
 | Alif or yāʾ dropped before the next verse’s hamzat al-waṣl is `silent` at 20:29 and 79:16 | 2 | 335–336, 411. The yāʾ of *dhikriya* (20:41) is open for Nāfiʿ (412). |
-| The vowel of tanwīn before a connecting hamzah inside a verse is named | 44 | Ḍammah in four places, kasrah in 40 (495–498). |
+| The derivation of a connecting hamzah after tanwīn names the vowel which the tanwīn takes | 44 | Ḍammah in four places, kasrah in 40 (495–498). |
 | The link of a plural mīm or a pronoun is `silent` where the word is stopped on | 41 at verse ends | 111–112, 158–159. |
 | A stop on a word whose long vowel is itself a badal no longer offers a shorter length | 24 at verse ends | *Al-Nashr* I, p. 361; *Ghayth*, p. 58. |
 | Full-yāʾ endings at 87:1, 87:11, 92:15 and 92:17 have two counts at a stop | 4 | 168–170, 335–336. |

@@ -44,7 +44,8 @@ it.skipIf(!corpus)('checks all bare-yāʾ and maqṣūrah inclination spans in t
  // Each is a sourced elided alif restored at a stop, rather than qarrī's
  // true yāʾ; the inventory also detects any new false-positive span.
  expect(sites.sort()).toEqual(['18:13@10','20:9@17','20:120@10','20:3@5','20:6@6','20:22@3',
-  '20:51@10','20:57@13','20:58@7','20:127@8','20:134@10','53:30@15','79:16@5',
+  '20:51@10','20:57@13','20:58@7','20:127@8','20:134@10','53:30@15','79:16@5','75:35@4', // sudan regains its alif at the verse end (296, 337–338)
+ 
   '87:1@3','87:11@1','92:15@3','92:17@1'].sort());
 },180_000);
 it.skipIf(!corpus)('inventories true long-yāʾ candidates at internal stops',async()=>{

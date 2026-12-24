@@ -134,7 +134,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
           a.derivation.startsWith("at the stop the suppressed alif returns")))
           classFailures.push(`${ref}: true long yāʾ was inclined`);
       }
-      if (maq && beforeSeat && (maq.vowel || maq.tanwin) && maq.tanwin !== "fath" &&
+      if (maq && beforeSeat && (maq.vowel || maq.tanwin) && maq.tanwin !== "fath" && !beforeSeat.vowel && // the wāw of fal-yuwaddi moves and has no length
           stopped.annotations.some(a => a.rule === "ibdal-hamzah" && a.range[0] === beforeSeat.start && a.range[1] === beforeSeat.end)) {
         replacedBeforeFinal++;
         const madds = stopped.annotations.filter(a => a.rule.startsWith("madd-") && a.range[0] <= beforeSeat.start && a.range[1] > beforeSeat.start);

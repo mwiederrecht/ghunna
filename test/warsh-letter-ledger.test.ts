@@ -109,6 +109,12 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(result.locations["silent-annotation"]?.[`${ref}:continue`]).toContain(offset);
       expect(result.locations["long-vowel-with-ruling"]?.[`${ref}:stop`]).toContain(offset);
     }
+    // 111–112, 158–159: a stop silences the 44 links of plural mīm and the
+    // pronoun which the ledger once kept apart as suppressed-boundary-link.
+    // 411: the yāʾ of akhī (20:29) drops before ushdud.
+    expect(result.classes["suppressed-boundary-link"] ?? 0).toBe(0);
+    expect(result.locations["silent-annotation"]?.["47:10:stop"]).toContain(77);
+    expect(result.locations["silent-annotation"]?.["20:29:continue"]).toContain(13);
     expect(createHash("sha256").update(renderLedger(result)).digest("hex"))
-      .toBe("1b124ea938cbd850077fc782f260114037144ea488ca21418db4d18ec7077f94");
+      .toBe("4100fe1dceca7b98f3e5dce01daab424d35cacd65f73104fd95bd2dc5b64bbd8");
   }, 180_000);
