@@ -15,8 +15,10 @@ const fromPrint = (s: string): string => s.replace(/^((?:وa)?)ءa~~?i/u, "$1ءa
   .replace(/^سيءa/u, "سIءa").replace("ها?رiN", "هAرiN").replace(/رA~/u, "رa~").replace(/a~u$/u, "A~").replace(/~[aiuA]?/gu, "~")
   .replace(/^\^للuء/u, "^لuء").replace("^لiا?س", "^لi^س").replace(/^~(.)(?=[aiuAIU])/u, "~$1").replace("^ءaلAنa", "^لءAنa").replace(/^فAءaلAنa/u, "فa^لءAنa");
 const fromDerived = (d: Derived): string => {
+  // The print writes the ḍammah-kasrah pair as a wāw, the other way of 212.
   let s = d.text;
-  if (/^[وي]/u.test(s) && d.lines.some((l) => l === 211 || l === 212)) s = "^" + s.slice(2);
+  if (/^~i/u.test(s) && d.lines.includes(212)) s = "^" + s.slice(2);
+  if (/^[وي]/u.test(s) && d.lines.includes(211)) s = "^" + s.slice(2);
   return s.replace(/^~[aiu](.)\1/u, "~$1").replace(/سəيء/u, "سIء").replace(/ə(.)\1/gu, "$1").replace(/ə/gu, "")
     .replace(/~[aiuA]?/gu, "~").replace(/a°/gu, "A").replace(/ /gu, "");
 };

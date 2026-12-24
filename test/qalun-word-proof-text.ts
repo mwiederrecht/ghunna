@@ -105,10 +105,11 @@ export function plain(raw: string, print: "hafs" | "qalun"): string {
     s += (doubled ? g.c : "") + g.c + g.v + (g.n ? "N" : "") + (g.deg ? "°" : "");
   });
   // One written lām of the article for two: the relatives, al-layl, the Name.
-  return s.replace(/ة/gu, "ت")
-    .replace(/^((?:وa|فa|كa|بi|تa|ءa)*\^)لل?a?A?ه([aiu])$/u, "$1للAه$2").replace(/^((?:وa|فa|ءa)*)لi?للa?A?ه([aiu])$/u, "$1لiللAه$2")
-    .replace(/^((?:وa|فa)*)لiلل?a?A?هi$/u, "$1لiللAهi")
-    .replace(/\^لa?ذ/u, "^للaذ").replace(/\^لa?تI$/u, "^للaتI").replace(/لiلa?تI$/u, "لiللaتI").replace(/^لaلذ/u, "لaللaذ").replace(/^((?:وa|فa|كa|بi)*\^)لي(?=ل)/u, "$1للaي").replace(/^((?:وa|فa)*)لiلa?ذ/u, "$1لiللaذ");
+  // li-yasūʾū is printed with one wāw for its two long vowels.
+  return s.replace(/ة/gu, "ت").replace(/^لiيaسuءU$/u, "لiيaسUءU")
+    .replace(/^((?:وa|فa|كa|بi|تa|ءa)*\^)لل?a?A?ه([aiu])$/u, "$1للAه$2")
+    .replace(/^((?:وa|فa|ءa)*)لiلل?a?A?هi$/u, "$1لiللAهi")
+    .replace(/\^لa?ذ(?=I|aين|Aنi?$)/u, "^للaذ").replace(/\^لa?تI$/u, "^للaتI").replace(/لiلa?تI$/u, "لiللaتI").replace(/^لaلذ/u, "لaللaذ").replace(/^((?:وa|فa|كa|بi)*\^)لي(?=ل)/u, "$1للaي").replace(/^((?:وa|فa)*)لiلa?ذ(?=I|aين)/u, "$1لiللaذ");
 }
 
 function words(file: string, surahKey: string): PrintedWord[] {

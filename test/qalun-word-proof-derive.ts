@@ -79,6 +79,8 @@ export function derive(hafs: readonly PrintedWord[]): Derived[] {
     if (place(d, "7:98", "37:17", "56:48") && d.text.startsWith("ءaو")) d.text = d.text.replace(/^ءaوa?ء/u, "ءaو ء");
     // Two words written as one in the Ḥafṣ print.
     if (place(d, "72:16") && d.text === "وaءaللaوi") d.text = "وaءaن لaوi";
+    if (place(d, "15:7") && d.text === "لaومA") d.text = "لaو مA";
+    if (place(d, "27:20", "36:22") && /^(?:وa)?مAل/u.test(d.text)) d.text = d.text.replace("مAل", "مA ل");
     // 765: the sākin nūn before hamzat al-waṣl.
     if (place(d, "20:77", "26:52") && d.text === "ءaن") mark(d, 765, "ءaنi");
     if (place(d, "40:26") && d.text === "ءaو") { mark(d, 1010, ""); mark(base[i + 1]!, 1010, "وaءaن"); }
@@ -100,7 +102,7 @@ export function derive(hafs: readonly PrintedWord[]): Derived[] {
     // 559–562: hā antum with its alif, the hamzah softened.
     mark(d, 559, t.replace(/^هAءaنتuم/u, "هA~aنتuم")); t = d.text;
     // 199: aʾimmah, softened without an alif for Qālūn.
-    if (/^(?:وa)?ءaءiممaت/u.test(t)) { d.others.push(t.replace("ءaءi", "ءaيi")); mark(d, 199, t.replace("ءaءi", "ءa~i")); t = d.text; d.tags.add("aimmah"); }
+    if (/^(?:وa)?ءaءiممaت/u.test(t)) { mark(d, 199, t.replace("ءaءi", "ءa~i")); t = d.text; d.tags.add("aimmah"); }
     // 189, 1026: three hamzahs, no alif between (194).
     if (THREE_HAMZAS.has(at(d.source)) && t === "ءAمaنتuم") { mark(d, 189, "ءa~Aمaنتuم"); d.tags.add("three"); }
     else if (at(d.source) === "43:58" && t.startsWith("ءaءAلi")) { mark(d, 1026, t.replace("ءaءA", "ءa~A")); d.tags.add("three"); }
@@ -159,7 +161,8 @@ export function derive(hafs: readonly PrintedWord[]): Derived[] {
     // 521: anā before a hamzah.
     if (/(?:^|[وف]a)ءaنa°$/u.test(d.text) && /^ء/u.test(n.text)) {
       if (/^ء[aAuU]/u.test(n.text)) mark(d, 521, d.text.replace("a°", "A"));
-      else { d.others.push(d.text.replace("a°", "A")); d.lines.push(521); d.tags.add("ana-kasra"); }
+      // al-Taysīr gives Abū Nashīṭ the long vowel alone; 521 adds the short one.
+      else { d.others.push(d.text); mark(d, 521, d.text.replace("a°", "A")); d.tags.add("ana-kasra"); }
     }
     // 495–497: the first of two sākins before a third letter with an original ḍammah.
     if (/^\^/u.test(n.text) && DAMMA_START(n.text)) {
@@ -175,6 +178,8 @@ export function derive(hafs: readonly PrintedWord[]): Derived[] {
     const x = a[1]!, y = b[1]!.toLowerCase();
     d.tags.add(`cross-${x}${y}`);
     if (x === y) {
+      // 212: at a stop the first hamzah is no longer beside the second.
+      d.stop = [d.text.slice(0, -1)];
       if (x === "a") mark(d, 204, d.text.replace(/ءa$/u, ""));
       else if (/Uءi$/u.test(d.text)) { d.others.push(d.text.replace(/ءi$/u, "~i")); mark(d, 205, d.text.replace(/Uءi$/u, "uووi")); }
       else if (/Iءi$/u.test(d.text)) { mark(d, 459, d.text.replace(/Iءi$/u, "iييi")); }
@@ -183,7 +188,9 @@ export function derive(hafs: readonly PrintedWord[]): Derived[] {
       const rest = n.text.slice(1);
       if (x === "a") mark(n, 209, `~${rest}`);
       else if (y === "a") mark(n, 211, (x === "u" ? "و" : "ي") + rest);
-      else { n.others.push(`~${rest}`); mark(n, 212, `و${rest}`); }
+      // Both stand in al-Taysīr. The softened one is al-Dānī's reading on the
+      // way of Abū Nashīṭ (al-Nashr); the wāw he calls the better transmitted.
+      else { n.others.push(`و${rest}`); mark(n, 212, `~${rest}`); }
     }
   });
   return base;
