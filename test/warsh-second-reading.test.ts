@@ -191,3 +191,23 @@ describe.skipIf(!present)("the seven elevated letters", () => {
     }
   });
 });
+
+describe.skipIf(!present)("two readings without a word on which is preferred", () => {
+  const named = (s: number, a: number, rule: RuleId, letters: string) => {
+    const x = read(s, a).on(indexOf(s, a, letters), rule).find(y => (y.transmittedReadings?.length ?? 0) > 1)!;
+    return x.derivation + " " + x.transmittedReadings!.map(r => r.conditions ?? "").join(" ");
+  };
+  const preference = /prefer|most |majority|chose|choice/iu;
+  // al-Taysīr p. 127 calls the shortened vowel "the right one" and the word of
+  // most authorities, and 773 puts it first; al-Nashr I, p. 304 reports that
+  // and chooses the lip-rounding against it. The output names both only.
+  it.fails("says who prefers which at taʾmannā (773–774)", () => {
+    expect(named(12, 11, "taamanna", "تَامَ")).toMatch(preference);
+  });
+  // 212: "from most of the readers its wāw is substituted"; 211 calls the
+  // softened reading nearer to analogy. al-Nashr I, p. 388 agrees on "most".
+  it.fails("says so where a ḍammah hamzah meets a kasrah hamzah (211–212)", () => {
+    for (const [s, a, letters] of [[3, 13, "يَّشَاءُ"], [35, 15, "لْفُقَرَاءُ"], [2, 141, "يَّشَاءُ"]] as const)
+      expect(named(s, a, "hamzatayn-kalimatayn", letters), `${s}:${a}`).toMatch(preference);
+  });
+});
