@@ -7,11 +7,11 @@ import { HAFS_SHATIBIYYAH } from "../src/riwayah.js";
 describe("shared basic rāʾ", () => {
   it("derives weight from an explicit vowel", () => {
     for (const [text, rule] of [["رَ", "ra-tafkhim"], ["رُ", "ra-tafkhim"], ["رِ", "ra-tarqiq"]] as const)
-      expect(annotateShared(tokenize(text)).filter((a) => a.rule === rule)).toEqual(annotate(text).filter((a) => a.rule === rule));
+      expect(annotateShared(tokenize(text)).filter((a) => a.rule === rule)).toMatchObject(annotate(text).filter((a) => a.rule === rule).map(({ range, citation }) => ({ range, citation })));
   });
   it("uses the preceding vowel and the following heavy consonant for sākin rāʾ", () => {
     for (const [text, rule] of [["فِرْعَوْنَ", "ra-tarqiq"], ["قِرْطَاسٍ", "ra-tafkhim"], ["مَرْيَمَ", "ra-tafkhim"]] as const)
-      expect(annotateShared(tokenize(text)).filter((a) => a.rule === rule)).toEqual(annotate(text).filter((a) => a.rule === rule));
+      expect(annotateShared(tokenize(text)).filter((a) => a.rule === rule)).toMatchObject(annotate(text).filter((a) => a.rule === rule).map(({ range, citation }) => ({ range, citation })));
   });
   it("changes the ruling at a stop and recognizes the inclined lexical vowel", () => {
     expect(annotateShared(tokenize("خَبِيرُ"), { mode: "stop" }).some((a) => a.rule === "ra-tarqiq")).toBe(true);

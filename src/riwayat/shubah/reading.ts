@@ -98,7 +98,7 @@ const raa: WordFamily = { edits: (_target, source) => {
   return index < 0 ? undefined : [{ index, vowel: "fatha" }, { index: index + 1, vowel: "fatha" }];
 } };
 
-const EXCEPTIONS: ReadingExceptions = { ...PLAIN_EXCEPTIONS, taamanna: isTaamanna, longWawAtStop: true,
+const EXCEPTIONS: ReadingExceptions = { ...PLAIN_EXCEPTIONS, taamanna: isTaamanna,
   // The two texts are spelled alike, so the letters without a sound are the
   // same. Only al-ẓunūnā, al-rasūlā and al-sabīlā keep their alif in
   // connection (969); his salāsilan and qawārīran have tanwīn in the table.

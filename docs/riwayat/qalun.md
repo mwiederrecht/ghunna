@@ -30,7 +30,9 @@ printed signs never select a rule; tests compare with them afterwards.
 
 ## What he reads
 
-- **Openings and joins:** basmalah between sūrahs (100); three ways before
+- **Openings and joins:** basmalah between sūrahs in three ways (100, 107), chosen by
+  `basmalah: { text, afterSurah, afterBasmalah }`; joining it to the end of the
+  sūrah and stopping there is refused; three ways before
   Barāʾah (105); *yā-sīn* and *nūn* clear before wāw (281); the dāl of *ṣād*
   clear before *dhikr* (282).
 - **Mīm and hāʾ:** the plural mīm still or linked before a moving letter (111);
@@ -52,14 +54,17 @@ printed signs never select a rule; tests compare with them afterwards.
 - **Still letters:** *idh, qad, bal, hal* and the feminine tāʾ clear where the
   poem names a dispute (259–273); *akhadhtu, ittakhadhtu* merged (283).
 - **Inclination:** full in *hār* alone (323), both ways in *al-tawrāh* (546).
-- **Yāʾ:** the 212 disputed possessive yāʾs and the fifteen the poem names as
-  agreed each have an entry, open or still, also after *li-* and *bi-* and on
-  short words; other yāʾs have none (387–419). The added yāʾs he sounds have
+- **Yāʾ:** each of the 212 disputed possessive yāʾs has an entry, open or still,
+  also after *li-* and *bi-* and on short words. A yāʾ on which all readers
+  agree has none, open (*niʿmatiya llatī*) or still: an entry marks a place where
+  readings differ, and naming one agreed class would ask for the other, which the
+  poem does not list (387–419). The added yāʾs he sounds have
   one, joined and stopped (420–444).
 - **Words:** every line from 445 to 1120 that concerns him, about 480 places
   and the word families read alike everywhere.
 - **Stops:** sukūn, rawm and ishmām on a vowel of the word's own. A vowel that
-  only joins two words has none (373), nor has *yawmaʾidhin*.
+  only joins two words has none (373), nor has *yawmaʾidhin*. Where rawm is open
+  on a rāʾ the entry says which weight it keeps (357).
 
 ## Options
 
@@ -76,7 +81,7 @@ changes the reading and that the entry names the other ways.
 | `openingMimNaql` | **6**, 2 | The opening mīm joined to the divine Name in Āl ʿImrān. |
 | `mimJam` | **`sukun`**, `sila` | Plural mīm (111). |
 | `beforeBaraa` | **`waqf`**, `sakt`, `wasl` | Before Barāʾah (105). |
-| `haAntum` | as `maddMunfasil`; 2 also with 4 | *Hā antum* is never longer than the separated madd (559–562; Ghayth on Āl ʿImrān 66 and 119, al-Nashr on it). |
+| `haAntum` | as `maddMunfasil`; 2 also with 4 | Three sets of *hā antum* and the separated madd: 2 and 2, 2 and 4, 4 and 4 (559–562; Ghayth on Āl ʿImrān 66 and 119, al-Nashr on it). |
 | `maddBeforeChangedHamza` | 2, 4 | The madd before a dropped or softened first hamzah, with separated madd 2; with 4 it is 4 (208). Default: 4 where it is softened, as the separated madd where it is dropped. |
 | `differentHamzaDammKasr` | **`tashil`**, `ibdal` | Ḍammah then kasrah (211–212). |
 | `suiIlla` | **`ibdal-idgham`**, `tashil` | *Bi-s-sūʾi illā* (205). |

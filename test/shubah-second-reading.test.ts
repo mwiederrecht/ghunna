@@ -194,6 +194,12 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   it("names the article of al-aykah where its alif is not written", () => {
     expect(["26:176:2", "38:13:4"].filter((p) => !rules(ask(at(p))).includes("lam-qamariyyah"))).toEqual([]);
   });
+  // Ghayth al-Nafʿ on the same word: a connecting hamzah stands before the
+  // still lām. A reader who starts here says al-aykati; no entry tells him.
+  it("names the vowel of a fresh start on al-aykah where its alif is not written", () => {
+    const start = (p: string) => ask(at(p), { mode: "stop", stopAt: at(p).index - 1 });
+    expect(["26:176:2", "38:13:4"].filter((p) => !start(p).some((a) => a.rule === "hamzat-wasl" && /fat[hḥ]ah?/u.test(a.derivation)))).toEqual([]);
+  });
 });
 
 describe.skipIf(!present)("Shuʿbah, second reading: what goes together", () => {

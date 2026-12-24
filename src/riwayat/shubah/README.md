@@ -22,12 +22,11 @@ two forms, `choice` names the parameter and `ways` its values.
 ## What the core gives, and what this folder asks of it
 
 The shared core reads the other words, and gives madd, stops, the pronoun
-hāʾ, plural mīm, the letters in dispute and the basmalah. Four things in it
-were added for this recitation: a place for each word of a text in the Kūfan
-count, the label `farsh` for a word with two ways (`word-choices.ts`), a long
-ū for *huwa* and *yaʿfuwa* at a stop (`longWawAtStop`, given only to profiles
-that ask for it), and both weights of rāʾ in *yasr* and *asr* for those who
-never sound their yāʾ. The user's page is `docs/riwayat/shubah.md`.
+hāʾ, plural mīm, the letters in dispute and the basmalah. Added to it for this
+recitation: the label `farsh` for a word with two ways (`word-choices.ts`),
+both weights of rāʾ in *yasr* and *asr* for those who never sound their yāʾ,
+the root hāʾ at a stop (`root-ha-stop.ts`) and the clear mīm of the openings
+(`openingMimRules`). A profile asks for the last two by name. The user's page is `docs/riwayat/shubah.md`.
 
 ## What a stop and a following still letter do
 

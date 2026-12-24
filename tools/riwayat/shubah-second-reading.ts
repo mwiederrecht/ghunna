@@ -82,7 +82,7 @@ for (let surah = 1; surah <= 114; surah++) for (let ayah = 1; corpus.get(surah, 
     if (wanted !== undefined && wanted !== given && !helping) report(`stop: [${wanted}] by the vowel, [${given}] in the output`, place(word));
     if (next[0]?.base !== "ٱ") return;
     const start = all.find((a) => a.rule === "hamzat-wasl" && a.range[0] === next[0]!.point);
-    if (!start || !/fatha|kasra|damma/u.test(start.derivation)) report("a start without its vowel", place(word + 1));
+    if (!start || !/fatḥah|kasrah|ḍammah/u.test(start.derivation)) report("a start without its vowel", place(word + 1));
   });
 }
 for (const [kind, places] of [...found].sort((a, b) => a[1].length - b[1].length)) console.log(`${places.length} ${kind}: ${places.slice(0, 40).join(" ")}`);

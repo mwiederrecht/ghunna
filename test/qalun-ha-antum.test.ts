@@ -25,11 +25,11 @@ describe("Qālūn's hā antum", () => {
   // shortens the separated madd has 2 here; whoever lengthens it has 2 or 4.
   it("is never longer than the separated madd, joined and stopped", () => {
     for (const text of ["هَٰا۬نتُمْ", "هَٰا۬نتُمْ هَٰؤُلَآءِ"]) for (const stop of [false, true]) for (const [params, length, options] of [
-      [{ maddMunfasil: 2 }, 2, ["2"]], [{ maddMunfasil: 4 }, 4, ["2", "4"]], [{ maddMunfasil: 4, haAntum: 2 }, 2, ["2", "4"]]] as const) {
+      [{ maddMunfasil: 2 }, 2, ["2", "4"]], [{ maddMunfasil: 4 }, 4, ["2", "4"]], [{ maddMunfasil: 4, haAntum: 2 }, 2, ["2", "4"]]] as const) {
       const all = { ...QALUN, ...params };
       const madd = maddRules(read(text, all, stop), all).find(i => i.rule === "madd-munfasil");
       expect(madd).toMatchObject({ counts: length, wajh: { selected: String(length), options } });
-      expect(madd!.derivation).toContain("2 or 4 with a separated madd of 4");
+      expect(madd!.derivation).toContain("both this and the separated madd 2; this 2 and the separated madd 4; both 4");
     }
     expect(() => read("هَٰا۬نتُمْ", { ...QALUN, haAntum: 4 })).toThrow(RangeError);
   });

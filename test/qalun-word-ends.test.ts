@@ -52,6 +52,10 @@ it("does not take the verb's mīm in taktumū for a plural mīm", () => {
     expect(at(s, a, w, true)).toContainEqual(expect.objectContaining({ rule: "madd-tabii" }));
   }
 });
+it("ends huwa, hiya and yaʿfuwa in a long vowel at a stop", () => {
+  for (const [s, a, w] of [[2, 28, 0], [20, 17, 1], [2, 235, 17]] as const)
+    expect(at(s, a, w, true), `${s}:${a}`).toContainEqual(expect.objectContaining({ rule: "madd-tabii", counts: 2 }));
+});
 it("lengthens the līn yāʾ of bi-aydin at a stop", () => {
   expect(at(51, 47, 2, true)).toContainEqual(expect.objectContaining({ rule: "madd-lin" }));
 });

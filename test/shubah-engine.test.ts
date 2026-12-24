@@ -110,9 +110,9 @@ describe.skipIf(!present)("Shuʿbah from the outside", () => {
       expect(rules(place), place).not.toContain("madd-badal");
     }
     const vowel = (place: string, params: Partial<RiwayahParams> = {}) => get(place, "hamzat-wasl", { ...start(place), params })?.derivation.split(" ").at(-1);
-    expect(["5:107:11", "24:55:11", "40:46:8", "58:11:15"].map((p) => vowel(p))).toEqual(["damma", "damma", "damma", "damma"]);
-    expect(vowel("58:11:15", { unshuzu: "kasr" })).toBe("kasra");
-    expect(vowel("18:96:0")).toBe("kasra");
+    expect(["5:107:11", "24:55:11", "40:46:8", "58:11:15"].map((p) => vowel(p))).toEqual(["ḍammah", "ḍammah", "ḍammah", "ḍammah"]);
+    expect(vowel("58:11:15", { unshuzu: "kasr" })).toBe("kasrah");
+    expect(vowel("18:96:0")).toBe("kasrah");
   });
   it("opens his possessive yāʾs in connection only, and stills those of Ḥafṣ", () => {
     for (const place of ["2:124:17", "61:6:21", "43:68:0"]) {
@@ -230,8 +230,8 @@ describe.skipIf(!present)("the words shown to the reader", () => {
         if (said.some((m) => m[2] || Number(m[1]) !== a.counts)) wrong.push(at);
         if (!text.includes(a.trigger.letters)) wrong.push(`${at} [${a.trigger.letters}]`);
         const inclined = annotations.some((b) => b.rule === "imala-kubra" && b.range[0] >= a.range[0] && b.range[0] <= a.range[1] + 1);
-        if (a.rule === "ra-tarqiq" && inclined && !/inclined/u.test(a.derivation) && !chars.includes("ِ")) wrong.push(at);
-        if (a.rule === "ra-tarqiq" && /own|inclined/u.test(a.derivation) && !inclined && surah !== 9) wrong.push(at);
+        if (a.rule === "ra-tarqiq" && inclined && !/incline/u.test(a.derivation) && !chars.includes("ِ")) wrong.push(at);
+        if (a.rule === "ra-tarqiq" && /incline/u.test(a.derivation) && !inclined && surah !== 9) wrong.push(at);
         if (a.wajh && !a.wajh.options.includes(a.wajh.selected)) wrong.push(at);
         if (/Ḥafṣ|Qālūn|Nāfiʿ|Warsh|\{|undefined/u.test(a.derivation)) wrong.push(at);
       }

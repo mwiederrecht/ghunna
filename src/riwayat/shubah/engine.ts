@@ -28,10 +28,15 @@ import { SHUBAH_MERGER_PAIRS } from "./mergers.js";
 import { SHUBAH_READER, shubahReading } from "./reading.js";
 
 /** 928: al-aykati in 26:176 and 38:13 with the article, whose alif is not
- * written there. No word of his begins with a still lām otherwise. */
+ * written there. No word of his begins with a still lām otherwise. A start on
+ * it has the connecting hamzah all the same (Ghayth al-Nafʿ on 26:176). */
 function unwrittenArticle(reading: Reading): Reading {
-  return { ...reading, items: reading.items.map((item, i): ReadingItem => item.kind === "consonant" && item.base === LAM && item.sakin &&
-    item.origin.letter === 0 && reading.items[i + 1]?.kind === "hamzah" ? { ...item, article: true } : item) };
+  return { ...reading, items: reading.items.flatMap((item, i): ReadingItem[] => {
+    if (item.kind !== "consonant" || item.base !== LAM || !item.sakin || item.origin.letter !== 0 || reading.items[i + 1]?.kind !== "hamzah") return [item];
+    const before = reading.items[i - 1], article = { ...item, article: true };
+    return before?.kind === "word-boundary" && before.stop ?
+      [{ kind: "wasl", origin: item.origin, state: "realized", vowel: "fatha", startVowel: "fatha" }, article] : [article];
+  }) };
 }
 
 /** Give the dotted letters of the table their sound (536, 832, 847). */

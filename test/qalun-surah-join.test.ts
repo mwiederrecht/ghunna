@@ -10,9 +10,9 @@ const riwayah = { ...QALUN, inputProfile: "tanzil" as const };
 const verse = tokenize("نَعْبُدُ");
 
 describe("Qālūn's surah boundaries", () => {
-  it("selects basmalah at ordinary boundaries", () => {
+  it("names the three ways with basmalah at ordinary boundaries (107)", () => {
     for (const surah of [1, 2, 3]) expect(annotateWithProfile(verse, { riwayah, verseRef: { surah, ayah: 1 }, nextSurah: surah + 1 }, profile))
-      .toContainEqual(expect.objectContaining({ rule: "surah-boundary", wajh: { selected: "basmalah", options: ["basmalah"] } }));
+      .toContainEqual(expect.objectContaining({ rule: "surah-boundary", wajh: { selected: "basmalah-waqf-waqf", options: ["basmalah-waqf-waqf", "basmalah-waqf-wasl", "basmalah-wasl-wasl"] } }));
   });
   it("permits no basmalah before Barāʾah", () => {
     const result = annotateWithProfile(verse, { riwayah, verseRef: { surah: 8, ayah: 1 }, nextSurah: 9 }, profile);
