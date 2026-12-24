@@ -26,7 +26,7 @@ describe("Qālūn's general two-word hamzah policy", () => {
     expect(() => read(softened, { ...QALUN, maddMunfasil: 4, maddBeforeChangedHamza: 2 })).toThrow(RangeError);
   });
   it("treats the two open-hamzah analyses as one surface reading", () => {
-    expect(crossHamzaRules(read("جَآءَ أَمْرُنَا"))).toContainEqual(expect.objectContaining({ wajh: { selected: "elision", options: ["elision"] } }));
+    expect(crossHamzaRules(read("جَآءَ أَمْرُنَا"))).toContainEqual(expect.objectContaining({ wajh: { selected: "isqat", options: ["isqat"] } }));
   });
   it("excludes a stop, connecting hamzah and the separately treated exception", () => {
     expect(crossHamzaRules(read("جَآءَ أَمْرُنَا", QALUN, { surah: 2, ayah: 1 }, 0))).toEqual([]);
@@ -57,5 +57,19 @@ describe("Qālūn's general two-word hamzah policy", () => {
       expect(crossHamzaRules(readAt(true))).toEqual([]);
       expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
     }
+  });
+  it("recovers a second hamzah whose vowel is omitted from the junction spelling", () => {
+    for (const [target, source] of [["شُهَدَآءَ ا۪ذْ", "شُهَدَآءَ إِذْ"], ["جَآءَ ا۪ذْ", "جَآءَ إِذْ"],
+      ["جَآءَ ا۪نَّ", "جَآءَ إِنَّ"]] as const) {
+      const tokens = tokenize(target, { profile: "kfgqpc" }), alignedSourceWords = tokenize(source).words;
+      const readAt = (stop = false) => withCrossHamzas({ ...qalunReading(target, readingInput(tokens, boundariesFor(tokens, stop ? { stopAt: 0 } : {}, "continue")),
+        { alignedSourceWords, riwayah: QALUN }), verseRef: { surah: 2, ayah: 132 } }, QALUN, qalunCrossHamzaPolicy);
+      expect(readAt().items.some((item) => item.kind === "unresolved" && item.origin.word === 1)).toBe(false);
+      expect(readAt().items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word: 1 }) }));
+      expect(readAt(true).items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "realized", vowel: "kasra", origin: expect.objectContaining({ word: 1 }) }));
+    }
+    const target = "قَالَ ا۪ذْ", tokens = tokenize(target, { profile: "kfgqpc" });
+    const near = qalunReading(target, readingInput(tokens, boundariesFor(tokens, {}, "continue")), { alignedSourceWords: tokenize("قَالَ إِذْ").words });
+    expect(near.items.some((item) => item.kind === "unresolved" && item.origin.word === 1)).toBe(true);
   });
 });

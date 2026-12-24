@@ -1,9 +1,8 @@
 import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZAT_WASL, HAMZA_FAMILY, HEH, JEEM, KAF, LAM, MEEM, NOON, REH, SEEN, SHEEN, SMALL_WAW, TEH, THAL, THEH, WAW, WAW_HAMZA, YEH, YEH_HAMZA, ZAH } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
 
-/** Independently identified Ḥafṣ spelling carriers. This is deliberately
- * partial; unclassified positions still use the adapter's current source
- * information until the remaining lexical families have been established. */
+/** Independently identified Ḥafṣ spelling carriers. Printed zero signs are
+ * evidence checked by the corpus audit, never inputs to this policy. */
 export function hafsSilentCarrier(word: readonly ReadingPosition[], index: number,
   context?: { readonly words: readonly (readonly ReadingPosition[])[]; readonly wordIndex: number }): "always" | "wasl" | undefined {
   const p = word[index], before = word[index - 1], previous = word[index - 2], next = word[index + 1], after = word[index + 2];

@@ -34,7 +34,9 @@ describe("Qālūn's ʿādan al-ūlā", () => {
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", vowel: start === "original" ? "damma" : null, origin: expect.objectContaining({ word: 3 }) }));
     }
   });
-  it("does not apply the lexical table at another reference", () => {
-    expect(read(undefined, 54).lexicalChoices).toBeUndefined();
+  // The pair ʿādan al-ūlā stands once in the Qurʾān, so its two words
+  // identify it; a verse number is not needed.
+  it("recognizes the pair by its words", () => {
+    expect(read(undefined, 54).lexicalChoices).toContainEqual(expect.objectContaining({ rule: "naql", poemLines: [230, 231, 232, 233] }));
   });
 });

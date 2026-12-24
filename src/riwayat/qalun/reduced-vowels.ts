@@ -3,9 +3,9 @@ import type { RiwayahParams } from "../../riwayah.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingItem, VowelChoice } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
-import { qalunSeparators } from "./separators.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
+import { separatorAlifs } from "../common/spelling-carriers.js";
 
 type ReducedParameter = "nimma" | "taaddu" | "yahiddi" | "yakhissimun";
 type Site = Extract<FarshEntry<"ikhtilas" | "sukun">, { readonly surah: number }> & {
@@ -34,10 +34,7 @@ export function qalunReducedVowel(site: Site, positions: readonly ReadingPositio
   const normalized = positions.map((p, i) => i === site.vowelIndex ? { ...p, vowel: selected === "ikhtilas" ? site.vowel : null,
     tanwin: null, sukun: selected === "sukun", shadda: false, silent: null } :
     i === site.vowelIndex + 1 ? { ...p, shadda: true } : p);
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
-    ...qalunSeparators(normalized).map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
-  const items = resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary")
+  const items = resolveWord(separatorAlifs(normalized), { start, stop })
     .map((item): ReadingItem => item.kind === "vowel" && item.origin.letter === site.vowelIndex && selected === "ikhtilas" ? { ...item, intensity: "ikhtilas" } : item);
   return { items, choice: { origin: { word: target.word, letter: target.letter, range: target.range },
     selected, options: site.readings.map((reading) => reading.option), poemLines: site.poemLines } };

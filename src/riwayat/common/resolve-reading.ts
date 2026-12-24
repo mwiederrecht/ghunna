@@ -1,10 +1,12 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAMARI_LETTERS, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "./reading-input.js";
 import { isOpeningLetters, openingReading } from "./opening-reading.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "./reading-exceptions.js";
+import { isLinkingSakinParticle } from "./linking-sakin.js";
+import { isArticleLam, isSunArticleLam } from "./article-reading.js";
 
 interface SourceWord { positions: ReadingPosition[]; start: boolean; stop: boolean }
 
@@ -25,6 +27,9 @@ function maddVowel(word: readonly ReadingPosition[], i: number, exceptions: Read
   }
   const previous = word[j];
   if (!previous) return undefined;
+  // Some editions write final ā as maqṣūrah without a separate small alif.
+  // When a small alif follows, that next position is the sounded carrier.
+  if (p.base === ALEF_MAKSURA && word[i + 1]?.base !== DAGGER_ALIF && previous.vowel === "fatha") return "fatha";
   if ((p.base === ALEF || p.base === DAGGER_ALIF) && (previous.vowel === "fatha" || exceptions.inclinedVowel(word, j) || (p.base === DAGGER_ALIF && previous.tanwin === "fath"))) return "fatha";
   if ((p.base === YEH || p.base === ALEF_MAKSURA) && previous.vowel === "kasra") return "kasra";
   if (p.base === WAW && previous.vowel === "damma") return "damma";
@@ -39,8 +44,8 @@ function waslStartVowel(positions: readonly ReadingPosition[], exceptions: Readi
   return a === LAM ? "fatha" : "kasra";
 }
 
-/** Resolve the ordinary Tanzil spelling. Cases requiring lexical information
- * remain explicit unresolved events; this is not yet a complete Ḥafṣ reader. */
+/** Resolve a spelling using the supplied recitation's lexical policies.
+ * Unestablished lexical cases remain explicit unresolved events. */
 export function resolveReading(text: string, input: readonly ReadingInputItem[], exceptions: ReadingExceptions = HAFS_READING_EXCEPTIONS,
   params?: Pick<RiwayahParams, "waslSakinVowel">): Reading {
   const words: SourceWord[] = [];
@@ -52,14 +57,23 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
   const items: ReadingItem[] = [{ kind: "verse-boundary", edge: "start" }];
   const sourceWords = words.map((word) => word.positions);
   words.forEach((word, wi) => {
-    // A recitation's own lexical policy can identify silent carriers without
-    // an outcome sign. The existing adapter fallback remains for cases the
-    // policy does not yet classify, and is reported by the corpus audit.
-    const positions = word.positions.map((p, i) => p.silent || !exceptions.silentCarrier ? p :
+    // A recitation's own lexical policy identifies silent carriers without
+    // looking at an outcome sign; explicit flags come from lexical readers.
+    let positions = word.positions.map((p, i) => p.silent || !exceptions.silentCarrier ? p :
       { ...p, silent: exceptions.silentCarrier(word.positions, i, { words: sourceWords, wordIndex: wi }) ?? null });
+    const nextPositions = words[wi + 1]?.positions;
+    if (nextPositions?.[0]?.base === HAMZAT_WASL && isLinkingSakinParticle(positions)) {
+      const i = positions.length - 1, original = positions[i]!;
+      const starts = waslStartVowel(nextPositions, exceptions);
+      const prefix = positions[0] && [WAW, FEH].includes(positions[0]!.base) && positions[0]!.vowel === "fatha" ? 1 : 0;
+      const minArticle = positions[prefix]?.base === MEEM && positions[prefix]?.vowel === "kasra" && nextPositions[1]?.base === LAM;
+      const vowel = word.stop ? null : minArticle ? "fatha" : params?.waslSakinVowel === "follow-start" && starts === "damma" ? "damma" : "kasra";
+      const linkingUnresolved = !word.stop && !minArticle && params?.waslSakinVowel === "follow-start" && !starts;
+      positions = positions.map((p, at) => at === i ? { ...original, vowel, underlyingSakin: true, ...(linkingUnresolved ? { linkingUnresolved } : {}) } : p);
+    }
     let initialWaslVowel: Vowel | undefined;
     let last = positions.length - 1;
-    while (last >= 0 && positions[last]!.silent === "always") last--;
+    while (last >= 0 && (positions[last]!.silent === "always" || positions[last]!.silent === "link")) last--;
     const silaAtStop = word.stop && last > 0 && [SMALL_WAW, SMALL_YEH].includes(positions[last]!.base) && [HEH, MEEM].includes(positions[last - 1]!.base) ? last : -1;
     if (silaAtStop >= 0) last--;
     const opening = isOpeningLetters(positions);
@@ -69,15 +83,29 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       return;
     }
     positions.forEach((p, i) => {
-      const origin: SoundOrigin = { word: p.word, letter: p.letter, range: p.range };
+      const origin: SoundOrigin = { word: p.word, letter: p.letter, range: p.range }, before0 = positions[i - 1];
+      // In al-layl and the relative pronouns the article and the initial
+      // lexical lām share one written, doubled lām. Preserve both origins so
+      // the article pass can name the assimilation (Tuhfat al-Aṭfāl 26–27).
+      if (before0?.base === HAMZAT_WASL && p.base === LAM && p.shadda && p.vowel === "fatha")
+        items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM, mergedInto: origin });
+      if (p.linkingUnresolved) items.push({ kind: "unresolved", origin, reason: "wasl-junction-vowel" });
       const nextIsTanwinSeat = i === last - 1 && p.tanwin === "fath" &&
         !!positions[last] && [ALEF, ALEF_MAKSURA].includes(positions[last]!.base) && bare(positions[last]!);
       const stopped = word.stop && (i === last || nextIsTanwinSeat);
       const before = positions[i - 1];
       const after = positions[i + 1];
-      const hamzaAfterAlif = HAMZA_FAMILY.has(p.base) && i > 0 && maddVowel(positions, i - 1, exceptions) === "fatha";
-      const iwadConsonant = stopped && p.tanwin === "fath" && p.base !== TEH_MARBUTA && !hamzaAfterAlif;
+      // Ghayth on bināʾan (2:22). Even after a long alif, a final
+      // hamzah bearing fatḥ-tanwīn keeps its fatḥah before unwritten ā.
+      const iwadConsonant = stopped && p.tanwin === "fath" && p.base !== TEH_MARBUTA;
       if (i === silaAtStop) { items.push({ kind: "omitted", origin, reason: "sila-at-stop", base: p.base }); return; }
+      if (p.silent === "link") { items.push({ kind: "omitted", origin, reason: "written-link", base: p.base }); return; }
+      // A sākin hamzah read as the madd letter of the vowel before it.
+      if (p.role === "hamza-replaced" && before?.vowel) {
+        items.push({ kind: "hamzah", origin, state: "replaced", vowel: null, base: p.base },
+          { kind: "vowel", origin, vowel: before.vowel, length: "long", carrier: before.vowel === "damma" ? "waw" : before.vowel === "kasra" ? "ya" : "alif", cause: "hamza-replacement" });
+        return;
+      }
       if (p.silent === "always" || (p.silent === "wasl" && !stopped)) {
         items.push({ kind: "omitted", origin, reason: p.silent === "always" ? "silent-always" : "silent-in-connection", base: p.base,
           ...(p.lexeme ? { lexeme: p.lexeme } : {}) }); return;
@@ -121,7 +149,7 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         else {
           const start = i === 1 ? 0 : i === 2 && positions[0]?.vowel === "fatha" && [WAW, FEH, ALEF_HAMZA_ABOVE].includes(positions[0]!.base) ? 1 : -1;
           const particleBoundary = p.base === DAGGER_ALIF && start >= 0 && [YEH, HEH].includes(positions[start]!.base) && !!after && HAMZA_FAMILY.has(after.base);
-          const carrier = [YEH, ALEF_MAKSURA, SMALL_YEH].includes(p.base) ? "ya" : [WAW, SMALL_WAW].includes(p.base) ? "waw" : "alif";
+          const carrier = p.base === ALEF_MAKSURA && long === "fatha" ? "alif" : [YEH, ALEF_MAKSURA, SMALL_YEH].includes(p.base) ? "ya" : [WAW, SMALL_WAW].includes(p.base) ? "waw" : "alif";
           const cause = [SMALL_WAW, SMALL_YEH].includes(p.base) && before?.base === HEH ? "sila-ha" :
             p.base === SMALL_WAW && before?.base === MEEM ? "sila-mim" : undefined;
           items.push({ kind: "vowel", origin, vowel: long, length: "long", carrier, ...(cause ? { cause } : {}), ...(particleBoundary ? { particleBoundary: true } : {}) });
@@ -133,22 +161,22 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         items.push({ kind: "omitted", origin, reason: "madd-seat", base: p.base }); return;
       }
       if (p.base === ALEF && bare(p)) { items.push({ kind: "omitted", origin, reason: "bare-alif-seat" }); return; }
-      const article = p.base === LAM && !p.shadda && !!after &&
-        (before?.base === HAMZAT_WASL || (before?.base === LAM && (before.vowel === "kasra" || before.vowel === "fatha")) || (before?.base === ALEF && bare(before))) &&
-        ((p.sukun && (QAMARI_LETTERS.has(after.base) || HAMZA_FAMILY.has(after.base))) || (SHAMSI_LETTERS.has(after.base) && after.shadda));
-      if (article && after && SHAMSI_LETTERS.has(after.base) && after.shadda) {
-        items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM }); return;
+      const article = isArticleLam(positions, i);
+      if (article && after && isSunArticleLam(positions, i)) {
+        items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM,
+          mergedInto: { word: after.word, letter: after.letter, range: after.range } }); return;
       }
       const inclined = exceptions.inclinedVowel(positions, i);
       const substitution = exceptions.consonantSubstitution?.(positions, i);
       if (HAMZA_FAMILY.has(p.base)) items.push({ kind: "hamzah", origin, state: "realized", vowel: iwadConsonant ? "fatha" : stopped ? null : p.vowel,
         base: p.base, stopTail: stopped && !iwadConsonant, sourceVowel: p.vowel, sourceTanwin: p.tanwin });
       else items.push({ kind: "consonant", origin, base: substitution ?? (stopped && p.base === TEH_MARBUTA ? HEH : p.base === ALEF_MAKSURA ? YEH : p.base),
-        geminated: p.shadda && !(i === 0 && word.start), article: !!article,
+        geminated: p.shadda && !(i === 0 && word.start) || isSunArticleLam(positions, i - 1), article,
+        ...(before && isSunArticleLam(positions, i - 1) ? { mergedFrom: [{ word: before.word, letter: before.letter, range: before.range }] } : {}),
         ...(exceptions.taamanna?.(positions, i) ? { lexeme: "taamanna" as const } : {}),
-        sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !p.vowel && !inclined && !p.tanwin && !p.shadda,
+        sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !!p.underlyingSakin || !p.vowel && !inclined && !p.tanwin && !p.shadda,
         lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda && before?.vowel === "fatha" && after?.base !== DAGGER_ALIF,
-        stopTail: stopped && !iwadConsonant, sourceBase: p.base, sourceVowel: p.vowel, sourceTanwin: p.tanwin });
+        stopTail: stopped && !iwadConsonant, sourceBase: p.base, sourceVowel: p.underlyingSakin ? null : p.vowel, sourceTanwin: p.tanwin });
       if (!stopped && p.vowel) items.push({ kind: "vowel", origin, vowel: p.vowel, length: "short" });
       if (!stopped && inclined) items.push({ kind: "vowel", origin, vowel: "fatha", length: "short", quality: "imala" });
       if (iwadConsonant) items.push({ kind: "vowel", origin, vowel: "fatha", length: "short" });

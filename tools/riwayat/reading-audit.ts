@@ -18,6 +18,8 @@ function signature(reading: ReturnType<typeof resolveReading>): string {
   return JSON.stringify(reading.items.map((item) => {
     if (!("origin" in item)) return item;
     return { ...item, origin: origin(item.origin),
+      ...("mergedInto" in item && item.mergedInto ? { mergedInto: origin(item.mergedInto) } : {}),
+      ...("mergedFrom" in item && item.mergedFrom ? { mergedFrom: item.mergedFrom.map(origin) } : {}),
       ...(item.kind === "vowel" && item.governingOrigin ? { governingOrigin: origin(item.governingOrigin) } : {}) };
   }));
 }
@@ -68,4 +70,4 @@ for (const row of CORPUS_LINES.split("\n")) {
 }
 if (verses !== 6236) throw new Error(`Unexpected verse count ${verses}`);
 console.log(JSON.stringify({ verses, words, reads, hintInvariantVerses, zeroInvariantVerses, zeroDependentExamples, elapsedMs: Date.now() - started, unresolved: Object.fromEntries(reasons), examples: Object.fromEntries(examples), stems: Object.fromEntries([...stems].sort((a, b) => b[1] - a[1]).slice(0, 25)) }, null, 2));
-if (reasons.size) process.exitCode = 1;
+if (reasons.size || zeroInvariantVerses !== verses) process.exitCode = 1;

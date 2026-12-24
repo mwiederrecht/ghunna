@@ -35,7 +35,7 @@ describe("the two Qālūn al-nabīʾ junctions", () => {
       expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "replaced", origin: expect.objectContaining({ word }) }));
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x064a, geminated: true, origin: expect.objectContaining({ word }) }));
-      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "ibdal-hamzah", citation: { text: "shatibiyyah", lines: [458, 459] } }));
+      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalimatayn", citation: { text: "shatibiyyah", lines: [458, 459] } }));
     }
   });
   it("restores the hamzah when stopped and limits the exception to its two sites", () => {

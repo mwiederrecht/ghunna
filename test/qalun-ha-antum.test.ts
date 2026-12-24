@@ -18,7 +18,7 @@ describe("Qālūn's hā antum", () => {
       const reading = read(text);
       expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word: 0 }) }));
-      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "tashil-hamzah", wajh: { selected: "tashil", options: ["tashil"] } }));
+      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", wajh: { selected: "tashil", options: ["tashil"] } }));
     }
   });
   it("offers two and four counts in connection and at a stop", () => {

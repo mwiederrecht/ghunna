@@ -73,7 +73,8 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
     const preceding = reading.items[previous];
     const spec = decision.precedingMadd;
     const through = spec?.through === "second" ? second : first;
-    pairs.push({ first: first.origin, second: external ? { ...second.origin, source: "following" } : second.origin, selected: decision.selected, options: decision.options,
+    pairs.push({ first: first.origin, second: external ? { ...second.origin, source: "following" } : second.origin,
+      changed: decision.first === "keep" ? "second" : "first", selected: decision.selected, options: decision.options,
       poemLines: decision.poemLines, description: `${decision.first} / ${decision.second}`,
       ...(spec && preceding?.kind === "vowel" && preceding.length === "long" && preceding.origin.word === first.origin.word ?
         { precedingMadd: { origin: preceding.origin, end: external && through === second ? first.origin.range[1] : through.origin.range[1], nextBase: through.base ?? HAMZA,
@@ -98,11 +99,14 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
 
 export function crossHamzaRules(reading: Reading): Annotation[] {
   const chars = [...reading.text];
-  return (reading.crossHamzas ?? []).map((pair): Annotation => {
+  const local = (reading.crossHamzas ?? []).filter((pair) => !(pair.changed === "second" && pair.second.source === "following"));
+  const inherited = (reading.preceding?.crossHamzas ?? []).filter((pair) => pair.changed === "second" && pair.second.source === "following");
+  return [...local, ...inherited].map((pair): Annotation => {
     const name = { arabic: "الهمزتان من كلمتين", transliteration: "al-hamzatān min kalimatayn", english: "two hamzahs in two words" };
-    const end = pair.second.source === "following" ? pair.first.range[1] : pair.second.range[1];
-    return { rule: "hamzatayn-kalimatayn", name, range: [pair.first.range[0], end],
-      trigger: { letters: chars.slice(pair.first.range[0], end).join(""), description: name.english },
+    const origin = pair.changed === "second" ? pair.second : pair.first;
+    const end = pair.changed === "second" ? pair.second.range[1] : pair.second.source === "following" ? pair.first.range[1] : pair.second.range[1];
+    return { rule: "hamzatayn-kalimatayn", name, range: [origin.range[0], end],
+      trigger: { letters: chars.slice(origin.range[0], end).join(""), description: name.english },
       derivation: `the selected connected reading treats the two hamzahs as ${pair.description}`,
       citation: { text: "shatibiyyah", lines: [...pair.poemLines] }, waqfDependent: true, confidence: "certain",
       wajh: { selected: pair.selected, options: [...pair.options] } };

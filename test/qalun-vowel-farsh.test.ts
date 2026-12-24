@@ -33,4 +33,31 @@ describe("Qālūn's khutuwāt", () => {
     }
     expect(found).toBe(3);
   });
+  it("uses sukūn in ukul and ḍammah in rubwa from lexical families", () => {
+    for (const [surah, ayah, word, line, base, vowel] of [[2, 264, 16, 524, 0x0643, null], [6, 142, 10, 524, 0x0643, null],
+      [13, 36, 9, 524, 0x0643, null], [2, 264, 12, 525, 0x0631, "damma"], [2, 247, 22, 518, 0x063a, "fatha"]] as const) {
+      const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      const aligned = alignedTanzilWords(corpus, source, surah, ayah)!;
+      for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
+        const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { alignedSourceWords: aligned, verseRef: { surah, ayah } });
+        expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word), `${surah}:${ayah}:${word}`).toBe(false);
+        expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base, sourceVowel: vowel,
+          origin: expect.objectContaining({ word }) }));
+        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word }), poemLines: [line] }));
+      }
+    }
+  });
+});
+
+it("selects each family from the underlying stem even when given the other reading's vowel", () => {
+  for (const [text, letter, expected, line] of [
+    ["يَحْسَبُ",2,"kasra",538],["بُيُوتٌ",0,"kasra",503],["خُطُوَٰتِ",1,null,494],
+    ["أُكُلٍ",1,null,524],["رَبْوَةٍ",0,"damma",525],["غُرْفَةً",0,"fatha",518],
+    ["مُتُّمْ",0,"kasra",574],["أُذُنٌ",1,null,617]
+  ] as const) {
+    const verse = tokenize(text);
+    const result = qalunReading(text,readingInput(verse,boundariesFor(verse,{},"continue")),{alignedSourceWords:verse.words});
+    expect(result.farshReadings?.some(f=>f.poemLines.includes(line)),text).toBe(true);
+    expect(result.items,text).toContainEqual(expect.objectContaining({kind:"consonant",origin:expect.objectContaining({letter}),sourceVowel:expected}));
+  }
 });

@@ -13,7 +13,7 @@ function vowelAfter(reading: Reading, index: number): "fatha" | "damma" | "kasra
   for (let i = index + 1; i < reading.items.length; i++) {
     const x = reading.items[i]!;
     if (!("origin" in x) || !sameOrigin(item.origin, x.origin)) break;
-    if (x.kind === "vowel" && x.length === "short") return x.quality === "imala" ? "kasra" : x.vowel;
+    if (x.kind === "vowel" && x.length === "short") return x.quality === "imala" || x.quality === "taqlil" ? "kasra" : x.vowel;
     if (x.kind === "tanwin") return x.vowel === "fath" ? "fatha" : x.vowel === "damm" ? "damma" : "kasra";
   }
   return undefined;
@@ -33,6 +33,9 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
     if (item.kind !== "consonant" || item.base !== REH) return;
+    // Merged into another letter (yaghfir lakum) the rāʾ is not heard.
+    const target = item.mergedInto && nextConsonant(reading, index)?.sound;
+    if (target && (target.kind !== "consonant" || target.base !== REH)) return;
     if (item.geminated) out.push(emitRule(reading, "ra-takrir", item.origin, item.origin.range[1]));
     const ownVowel = vowelAfter(reading, index);
     let rule: HafsRuleId = ownVowel === "kasra" ? "ra-tarqiq" : "ra-tafkhim";
@@ -66,7 +69,45 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
         if (before?.item.kind === "vowel" && before.item.vowel === "kasra") rule = "ra-tarqiq";
       } else if (!previous) flagged = true;
     }
+    // Al-Nashr, chapter on rāʾ, cases 1 and 7. A still emphatic can
+    // intervene between kasrah and rāʾ. The preferred stop follows waṣl.
+    if (item.stopTail && params?.inputProfile === "kfgqpc") {
+      const key = reading.items.flatMap(i => i.kind === "consonant" && i.origin.word === item.origin.word
+        ? [String.fromCodePoint(i.base)] : []).join("");
+      const misr = key.endsWith("مصر") && !item.sourceTanwin;
+      const qitr = key.endsWith("قطر") && item.sourceVowel === "kasra";
+      const yasr = key === "يسر" && reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" &&
+        c.origin.word === item.origin.word && c.selected === "hadhf");
+      const omittedYa = yasr || key === "ونذر" && item.sourceVowel === "kasra";
+      if (misr || qitr || omittedYa) {
+        const preferred = misr ? params.raMisrStop : qitr ? params.raQitrStop : params.raZaidahStop;
+        const normal = qitr || yasr ? "tarqiq" : "tafkhim";
+        const rawm = item.stopMethod === "rawm";
+        const selected = rawm ? item.sourceVowel === "kasra" ? "tarqiq" : "tafkhim" : preferred ?? normal;
+        const result = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
+        result.wajh = {selected, options: rawm ? [selected] : normal === "tarqiq" ? ["tarqiq","tafkhim"] : ["tafkhim","tarqiq"]};
+        result.derivation = rawm ? "Rawm preserves the connected vowel and its weight." :
+          omittedYa ? "Both weights are transmitted when the final yāʾ is omitted at a stop (al-Nashr II, 109–110)." :
+          "Both weights are transmitted when a still emphatic intervenes between kasrah and the stopped rāʾ (al-Nashr, chapter on rāʾ).";
+        out.push(result);
+        return;
+      }
+    }
     const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
+    const followingInclination = reading.inclinations?.find((choice) => choice.rule === "taqlil" &&
+      choice.origin.word === item.origin.word && choice.origin.letter > item.origin.letter &&
+      !reading.items.some((x) => (x.kind === "consonant" || x.kind === "hamzah") && x.origin.word === item.origin.word &&
+        x.origin.letter > item.origin.letter && x.origin.letter <= choice.origin.letter) &&
+      choice.options.includes("fath") && choice.options.includes("taqlil"));
+    if (followingInclination) {
+      const selected = followingInclination.selected === "taqlil" ? "tarqiq" : "tafkhim";
+      const adjusted = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
+      adjusted.wajh = { selected, options: ["tafkhim", "tarqiq"] };
+      adjusted.citation = { text: "shatibiyyah", lines: [...followingInclination.poemLines] };
+      adjusted.derivation = "the rāʾ follows the selected fatḥ or taqlīl of the adjoining alif";
+      out.push(adjusted);
+      return;
+    }
     if (firqChoice) {
       annotation.wajh = { selected: firqChoice, options: ["tarqiq", "tafkhim"] };
       annotation.citation = { text: "shatibiyyah", lines: [350, 351] };

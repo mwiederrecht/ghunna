@@ -21,6 +21,15 @@ export function withInclinations(reading: Reading, policy: InclinationPolicy): R
     const { quality: _quality, ...rest } = item;
     return choice.selected === "fath" ? rest : { ...rest, quality: choice.selected };
   });
+  // The letter before an inclined alif inclines with it (al-Wāfī on 291).
+  items.forEach((item, index) => {
+    let at = index - 1;
+    while (items[at]?.kind === "omitted") at--;
+    const before = items[at];
+    if (item.kind === "vowel" && item.length === "long" && (item.quality === "imala" || item.quality === "taqlil") &&
+        before?.kind === "vowel" && before.length === "short" && before.vowel === "fatha" && before.origin.word === item.origin.word)
+      items[at] = { ...before, quality: item.quality };
+  });
   return { ...reading, items, inclinations: [...choices.values()] };
 }
 

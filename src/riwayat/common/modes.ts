@@ -7,9 +7,9 @@ import { boundariesFor, type Boundaries } from "./boundaries.js";
 export function runModes(
   verse: TokenizedVerse,
   opts: Pick<AnnotateOptions, "mode" | "stopAt" | "startFresh">,
-  run: (boundaries: Boundaries) => Annotation[],
+  run: (boundaries: Boundaries, mode: "continue" | "stop") => Annotation[],
 ): Annotation[] {
-  const concrete = (mode: "continue" | "stop") => run(boundariesFor(verse, opts, mode));
+  const concrete = (mode: "continue" | "stop") => run(boundariesFor(verse, opts, mode), mode);
   if (opts.mode !== "both") return concrete(opts.mode ?? "continue");
   return mergeReadings(concrete("continue"), concrete("stop"));
 }

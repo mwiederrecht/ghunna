@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { HEH, LAM, MEEM } from "../../chars.js";
+import { HEH, LAM, MEEM, YEH } from "../../chars.js";
 import type { Reading } from "./phonology.js";
 import { consonantBase, emitRule, nextConsonant } from "./reading-rules.js";
 
@@ -40,12 +40,21 @@ function jalalahAfter(reading: Reading, index: number, word: number): boolean {
   return !!lam && !lam.external && lam.sound.origin.word === word && isJalalahLam(reading, lam.index);
 }
 
+/** The noun layl, whose article is written with its own lām. */
+function isNightAfter(reading: Reading, lam: number): boolean {
+  const ya = nextConsonant(reading, lam), end = ya && nextConsonant(reading, ya.index);
+  return ya?.sound.kind === "consonant" && ya.sound.base === YEH && !!ya.sound.sakin && end?.sound.kind === "consonant" && end.sound.base === LAM;
+}
+
 export function articleRules(reading: Reading): Annotation[] {
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
     if (item.kind === "omitted" && item.reason === "sun-article-lam") {
       const next = nextConsonant(reading, index);
       if (!next || next.external || next.sound.origin.word !== item.origin.word || jalalahAfter(reading, index, item.origin.word)) return;
+      // The relatives (alladhī, allatī, allāʾī) share the one written lām with
+      // al-layl, but their lām belongs to the word and is no article.
+      if (item.mergedInto?.letter === item.origin.letter && !isNightAfter(reading, next.index)) return;
       out.push(emitRule(reading, "lam-shamsiyyah", item.origin, next.sound.origin.range[1], consonantBase(next.sound)));
     } else if (item.kind === "consonant" && item.base === LAM && item.article) {
       const next = nextConsonant(reading, index);

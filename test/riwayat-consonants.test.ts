@@ -22,8 +22,8 @@ describe("shared consonant mergers and qalqalah", () => {
     expect(annotateShared(tokenize("قَدْ تَّبَيَّنَ")).some((a) => a.rule === "qalqalah-sughra")).toBe(false);
     expect(annotateShared(tokenize("خَلَقَ"), { mode: "stop" }).some((a) => a.rule === "qalqalah-kubra")).toBe(true);
   });
-  it("does not merge a final līn wāw into a following wāw", () => {
-    expect(annotateShared(tokenize("عَصَوا۟ وَّكَانُوا۟")).some((a) => a.rule === "idgham-mithlayn")).toBe(false);
+  it("merges a final līn wāw into a following wāw (Ghayth, ʿaṣaw wa-kānū)", () => {
+    expect(annotateShared(tokenize("عَصَوا۟ وَّكَانُوا۟")).some((a) => a.rule === "idgham-mithlayn")).toBe(true);
     expect(annotateShared(tokenize("بِأَييِّكُمُ")).some((a) => a.rule === "idgham-mithlayn")).toBe(true);
   });
   it("marks the actual tanwīn or consonant and its merger partner", () => {

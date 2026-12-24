@@ -53,7 +53,9 @@ function tanwinSeatPredecessorMatches(target:Word,source:Word):boolean {
  * Tanzil stream. Return exact matches supported by one adjacent exact match, and weak
  * matches supported by two; leave isolated matches unclassified. */
 export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number): readonly (Word | undefined)[] | undefined {
-  if (corpus.size !== 6214) return undefined;
+  // A complete corpus in any transmitted count (al-Dānī, al-Bayān: 6204 to
+  // 6236). A partial one gives the global alignment too little to hold on to.
+  if (corpus.size < 6204 || corpus.size > 6236) return undefined;
   let bySurah = cache.get(corpus); if (!bySurah) { bySurah = new Map(); cache.set(corpus, bySurah); }
   let byAyah = bySurah.get(surah);
   if (!byAyah) {

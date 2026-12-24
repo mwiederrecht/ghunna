@@ -1,6 +1,6 @@
 /** KFGQPC text profile; offsets are always into the original text. */
 import {
-  BASE_LETTERS, DAGGER_ALIF, FATHA, DAMMA, KASRA, FATHATAN, DAMMATAN,
+  ALEF, BASE_LETTERS, DAGGER_ALIF, FATHA, DAMMA, KASRA, FATHATAN, DAMMATAN,
   KASRATAN, HAMZA, HAMZA_ABOVE, NOON, SHADDA, SMALL_WAW,
   SMALL_YEH, SUKUN, TATWEEL, WAW, YEH,
 } from "../../chars.js";
@@ -10,8 +10,15 @@ const HAMZA_BELOW = 0x0655;
 const YEH_BARREE = 0x06d2;
 const SMALL_HIGH_YEH = 0x06e7;
 const SMALL_HIGH_NOON = 0x06e8;
-const signs = new Set([0x06d6, 0x06de, 0x06e9]);
-const hints = new Set([0x0653, 0x06e2, 0x06ea, 0x06ec, 0x06df]);
+/** The Mashriqī editions write sukūn as a small khāʾ head and keep U+0652
+ * for the round zero on a silent letter, as the Maghribī ones do on alif. */
+const KHAH_HEAD = 0x06e1;
+const DOTLESS_BEH = 0x066e, ALEF_MADDA = 0x0622;
+const invisible = new Set([0x200d, 0x200f]);
+const signs = new Set([0x06d6, 0x06d7, 0x06d8, 0x06da, 0x06db, 0x06de, 0x06e9]);
+/** Outcome signs: maddah, small mīm, imālah and tashīl dots, zeros, the
+ * small sīn and the prostration line. They are evidence, never a cause. */
+const hints = new Set([0x0653, 0x065c, 0x06dc, 0x06df, 0x06e0, 0x06e2, 0x06e4, 0x06ea, 0x06ec, 0x06ed]);
 
 export function tokenizeKfgqpc(text: string): TokenizedVerse {
   const cps = [...text];
@@ -36,11 +43,15 @@ export function tokenizeKfgqpc(text: string): TokenizedVerse {
   for (let i = 0; i < cps.length; i++) {
     const cp = cps[i]!.codePointAt(0)!;
     if (cp === 0x20 || cp === 0xa0) { close(i); continue; }
-    if (cp === 0x200f) continue;
+    if (invisible.has(cp)) continue;
     // A sign may occur between a base and its vowel (e.g. 2:82), so it
     // cannot end the current letter or word.
     if (signs.has(cp)) { structural.push({ cp, afterWord: words.length - (letters.length ? 0 : 1), at: i }); continue; }
-    if (BASE_LETTERS.has(cp) || cp === YEH_BARREE) { add(cp === YEH_BARREE ? YEH : cp, i); continue; }
+    if (BASE_LETTERS.has(cp)) { add(cp, i); continue; }
+    // Both are written for yāʾ: at the end of a word, or without its dots
+    // under a softened hamzah.
+    if (cp === YEH_BARREE || cp === DOTLESS_BEH) { add(YEH, i); continue; }
+    if (cp === ALEF_MADDA) { add(ALEF, i).hints.push(0x0653); continue; }
     if (cp === DAGGER_ALIF || cp === SMALL_WAW || cp === SMALL_YEH) { add(cp, i); continue; }
     if (cp === TATWEEL) {
       const next = cps[i + 1]?.codePointAt(0);
@@ -58,7 +69,7 @@ export function tokenizeKfgqpc(text: string): TokenizedVerse {
       if (l.tanwin) throw new TokenizeError("two tanwin on one letter", i);
       l.tanwin = cp === FATHATAN || cp === 0x0657 ? "fath" : cp === DAMMATAN || cp === 0x065e ? "damm" : "kasr";
     } else if (cp === SHADDA) l.shadda = true;
-    else if (cp === SUKUN) l.sukun = true;
+    else if (cp === SUKUN || cp === KHAH_HEAD) l.sukun = true;
     else if (cp === HAMZA_ABOVE || cp === HAMZA_BELOW) {
       if (l.base === DAGGER_ALIF || ((l.base === YEH || l.base === WAW) && !l.sukun && !l.vowel)) l.base = HAMZA;
       else add(HAMZA, i);

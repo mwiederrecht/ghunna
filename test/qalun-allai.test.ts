@@ -26,9 +26,11 @@ describe("Qālūn's al-lāʾī", () => {
       }
     }
   });
-  it("requires the transmitted site", () => {
+  // The poem gives this word one reading wherever it stands (965–966), so
+  // the word itself identifies it, not a list of places.
+  it("recognizes the word itself", () => {
     const site = QALUN_ALLAI[0]!, text = corpus.get(site.surah, site.ayah)!, tokens = tokenize(text, { profile: "kfgqpc" });
     const reading = qalunReading(text, readingInput(tokens, boundariesFor(tokens, {}, "continue")), { verseRef: { surah: 34, ayah: site.ayah } });
-    expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word)).toBe(true);
+    expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word)).toBe(false);
   });
 });

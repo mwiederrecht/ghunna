@@ -12,6 +12,10 @@ export function istilaa(reading: Reading): Annotation[] {
   const seen = new Set<string>();
   for (const item of reading.items) {
     if (item.kind !== "consonant" || !ISTILA_LETTERS.has(item.base)) continue;
+    // A letter fully merged into the next is no longer heard; ṭāʾ into tāʾ
+    // and the incomplete qāf into kāf keep their elevation.
+    if (item.mergedInto && !reading.mergers?.some((merger) => merger.retainedQuality && merger.first.word === item.origin.word &&
+        merger.first.letter === item.origin.letter)) continue;
     const [start, end] = item.origin.range;
     const key = `${start}:${end}`;
     if (seen.has(key)) continue;

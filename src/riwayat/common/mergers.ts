@@ -23,8 +23,10 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
     if (item.kind !== "consonant" || item.opening || !item.sakin || item.geminated || item.article || item.base === NOON || item.base === MEEM) return;
     const next = nextConsonant(reading, index);
     if (!next || next.crossedSakt || next.crossedWasl) return;
-    if (item.lin && (next.external || next.sound.origin.word !== item.origin.word)) return;
     const base = consonantBase(next.sound);
+    // Līn wāw/yāʾ remains a consonant and can merge with its like. A madd
+    // carrier is represented as a vowel and never reaches this pass.
+    if (item.lin && (next.external || next.sound.origin.word !== item.origin.word) && item.base !== base) return;
     const pair = pairs.find((candidate) => candidate.first === item.base && candidate.second === base &&
       (!candidate.applies || candidate.applies(reading, item.origin, next.sound.origin)));
     const rule: HafsRuleId | undefined = item.base === base ? "idgham-mithlayn" : pair?.rule;
@@ -40,12 +42,18 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
       return;
     }
     const annotation = emitRule(reading, rule, item.origin, localEnd(item.origin, next), base);
+    // Ghayth al-Nafʿ, at basaṭta and aḥaṭtu: ṭāʾ retains iṭbāq
+    // when merging into tāʾ; this is an incomplete merger for all readers.
+    const retainedQuality = item.base === TAH && base === TEH ? "itbaq" as const :
+      item.base === QAF && base === KAF && choice?.selected === "partial" ? "istila" as const : undefined;
+    if (retainedQuality === "itbaq") annotation.derivation += "; the ṭāʾ retains its iṭbāq in the merger";
+    if (retainedQuality === "istila") annotation.derivation += "; the qāf retains its istiʿlāʾ in the merger";
     if (pair?.poemLines?.length) annotation.citation = { text: "shatibiyyah", lines: [...pair.poemLines] };
     if (choice) { annotation.citation = { text: "shatibiyyah", lines: [...choice.poemLines] }; annotation.wajh = { selected: choice.selected, options: [...choice.options] }; }
     annotations.push(annotation);
     consumed.add(`${item.origin.word}:${item.origin.letter}`);
     if (rule === "idgham-mithlayn" || rule === "idgham-mutajanisayn" || rule === "idgham-mutaqaribayn")
-      mergers.push({ first: item.origin, second: next.sound.origin, rule });
+      mergers.push({ first: item.origin, second: next.sound.origin, rule, ...(retainedQuality ? { retainedQuality } : {}) });
   });
   return { annotations, consumed, mergers };
 }

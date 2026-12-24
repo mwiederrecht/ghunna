@@ -32,6 +32,9 @@ export function withHadihiSila(reading: Reading): Reading {
       if (next.kind === "vowel" && next.length === "long" && next.origin.word === item.origin.word && next.origin.letter === item.origin.letter + 1) {
         existing = after++; continue;
       }
+      if (next.kind === "omitted" && next.reason === "written-ha-link" && next.origin.word === item.origin.word) {
+        existing = after++; continue;
+      }
       if (next.kind === "omitted" && next.origin.word === item.origin.word) { after++; continue; }
       break;
     }
@@ -40,7 +43,12 @@ export function withHadihiSila(reading: Reading): Reading {
     const next = nextConsonant(reading, after);
     if (!next || next.crossedSakt) return;
     const link = !next.crossedWasl && (next.sound.kind === "hamzah" ? next.sound.vowel !== null : !next.sound.sakin && !next.sound.geminated);
+    if (link) replacements.set(index, { ...item, haKinayah: "sila", haKinayahLines: [158] });
     if (link && existing < 0) insertions.set(after, { kind: "vowel", origin: item.origin, vowel: "kasra", length: "long", cause: "sila-ha" });
+    else if (link && existing >= 0 && reading.items[existing]?.kind === "omitted") {
+      const written = reading.items[existing]!;
+      if ("origin" in written) replacements.set(existing, { kind: "vowel", origin: written.origin, vowel: "kasra", length: "long", cause: "sila-ha" });
+    }
     else if (!link && existing >= 0) {
       const previous = reading.items[existing]!;
       if ("origin" in previous) replacements.set(existing, { kind: "omitted", origin: previous.origin, reason: "demonstrative-ha-before-sakin" });

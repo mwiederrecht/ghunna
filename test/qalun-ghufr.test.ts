@@ -17,7 +17,7 @@ describe("Qālūn's passive ghufr readings", () => {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah, ayah } });
         expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
         expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: first, origin: expect.objectContaining({ word, letter: 0 }) }));
-        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ selected: { name, option: "passive" }, poemLines: [456, 457] }));
+        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ selected: { name, option: "fixed" }, poemLines: [456, 457] }));
       }
       const near = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { verseRef: { surah, ayah: ayah + 1 } });
       expect(near.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(true);

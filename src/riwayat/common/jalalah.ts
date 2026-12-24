@@ -12,12 +12,13 @@ export function jalalahRules(reading: Reading): Annotation[] {
     const heh = nextConsonant(reading, index);
     if (!heh) return;
     let start = item.origin.range[0], vowel: "fatha" | "damma" | "kasra" | undefined;
-    let foundSource = false;
+    let foundSource = false, unknownContext = false;
     for (let i = index - 1; i >= 0; i--) {
       const prev = reading.items[i]!;
       if (prev.kind === "word-boundary") { if (prev.stop) break; continue; }
       if (prev.kind === "verse-boundary") break;
       if (!("origin" in prev)) continue;
+      if (prev.kind === "unresolved") { unknownContext = true; break; }
       if (!foundSource && prev.origin.word === item.origin.word && prev.origin.letter === item.origin.letter - 1) {
         start = prev.origin.range[0]; foundSource = true;
       }
@@ -32,9 +33,11 @@ export function jalalahRules(reading: Reading): Annotation[] {
         if (prev.kind === "verse-boundary" || prev.kind === "omitted") continue;
         if (prev.kind === "vowel") { vowel = prev.vowel; break; }
         if (prev.kind === "tanwin") { vowel = prev.linkingVowel ?? (prev.vowel === "kasr" ? "kasra" : prev.vowel === "damm" ? "damma" : "fatha"); break; }
-        if (prev.kind === "consonant" || prev.kind === "hamzah" || prev.kind === "unresolved") break;
+        if (prev.kind === "unresolved") { unknownContext = true; break; }
+        if (prev.kind === "consonant" || prev.kind === "hamzah") break;
       }
     }
+    if (unknownContext) return;
     // The source span includes the preceding written lām even if it is silent.
     const origin = { ...item.origin, range: [start, heh.sound.origin.range[1]] as const };
     out.push(emitRule(reading, vowel === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim", origin, heh.sound.origin.range[1]));

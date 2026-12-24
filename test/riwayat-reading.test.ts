@@ -45,7 +45,9 @@ describe("reading resolver", () => {
       expect(read(text, "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "damma" }));
     for (const text of ["ٱمْشُوا۟", "ٱقْضُوا۟", "ٱتَّقُوا۟", "ٱئْتُوا۟"])
       expect(read(text, "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "kasra" }));
-    expect(read("ٱفْعُلْ", "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "unresolved", reason: "wasl-verb-original-vowel" }));
+    // 495–496. The third letter's original ḍammah governs the start.
+    for (const verb of ["ٱفْعُلْ", "ٱعْبُدُوا۟", "ٱكْتُبْ", "ٱرْزُقْ"])
+      expect(read(verb, "continue", { startFresh: true }).items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "damma" }));
   });
   it("replaces a sākin second hamzah with the matching long vowel only at a fresh start", () => {
     for (const [text, vowel] of [["ٱئْتُوا۟", "kasra"], ["ٱؤْتُمِنَ", "damma"]] as const) {
@@ -109,6 +111,6 @@ describe("reading resolver", () => {
     const stopped = withMergerPartners(read("مِنْ رَبِّهِمْ", "continue", { stopAt: 0 }), HAFS_MERGER_PAIRS);
     expect(stopped.mergers).toEqual([]);
     expect(withMergerPartners(read("ٱلرَّحْمَٰنِ"), HAFS_MERGER_PAIRS).mergers).toContainEqual(expect.objectContaining({ rule: "lam-shamsiyyah" }));
-    expect(withMergerPartners(read("الٓمٓ"), HAFS_MERGER_PAIRS).mergers).toContainEqual(expect.objectContaining({ rule: "idgham-mithlayn" }));
+    expect(withMergerPartners(read("الٓمٓ"), HAFS_MERGER_PAIRS).mergers).toContainEqual(expect.objectContaining({ rule: "idgham-shafawi" }));
   });
 });

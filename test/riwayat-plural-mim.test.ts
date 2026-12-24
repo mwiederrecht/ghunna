@@ -33,4 +33,13 @@ describe("pronominal plural mīm", () => {
     for (const text of ["كَمْ", "هُمَا", "لَكُمَا", "أَنْتُمَا", "يَحْكُمُ", "تَحْكُمُوا۟"])
       expect(read(text, "أَنْفُسِكُمْ", "sila").items.some((item) => item.kind === "consonant" && item.mimJam)).toBe(false);
   });
+  it("recognizes known moving suffixes independently of the printed small wāw", () => {
+    const signature = (text: string, selected: "sukun" | "sila", stop: boolean) => read(text, "أَنْفُسِكُمْ", selected, stop).items
+      .flatMap((item) => item.kind === "omitted" ? [] : ["origin" in item ? { ...item, origin: undefined } : item]);
+    for (const [marked, plain] of [["هُمُۥ", "هُمُ"], ["لَكُمُۥ", "لَكُمُ"], ["أَنْتُمُۥ", "أَنْتُمُ"]] as const) {
+      for (const selected of ["sukun", "sila"] as const) for (const stop of [false, true])
+        expect(signature(marked, selected, stop)).toEqual(signature(plain, selected, stop));
+    }
+    expect(read("يَحْكُمُۥ", "أَنْفُسِكُمْ", "sila").items.some((item) => item.kind === "consonant" && item.mimJam)).toBe(false);
+  });
 });

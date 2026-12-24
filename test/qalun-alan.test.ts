@@ -25,7 +25,7 @@ describe("Qālūn's two interrogative āl-āna sites", () => {
       const { reading, params, word } = read(ayah, "ibdal", length);
       expect(reading.items.some((x) => x.kind === "unresolved" && x.origin.word === word)).toBe(false);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "omitted", origin: expect.objectContaining({ word }) }));
-      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "ibdal-hamzah", wajh: { selected: "ibdal", options: ["ibdal", "tashil"] } }));
+      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", wajh: { selected: "ibdal", options: ["ibdal", "tashil"] } }));
       expect(maddRules(reading, params)).toContainEqual(expect.objectContaining({ rule: "madd-lazim-kalimi-mukhaffaf", counts: length,
         wajh: { selected: String(length), options: ["6", "2"] } }));
     }
@@ -34,7 +34,7 @@ describe("Qālūn's two interrogative āl-āna sites", () => {
     for (const ayah of [51, 91] as const) {
       const { reading, params, word } = read(ayah, "tashil", 6, true);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word }) }));
-      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "tashil-hamzah" }));
+      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima" }));
       expect(maddRules(reading, params)).toContainEqual(expect.objectContaining({ rule: "madd-arid-lissukun", wajh: { selected: "2", options: ["2", "4", "6"] } }));
     }
   });

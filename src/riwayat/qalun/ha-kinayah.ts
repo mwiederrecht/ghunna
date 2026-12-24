@@ -4,8 +4,10 @@ import type { Vowel } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { HaKinayahPolicy } from "../common/ha-kinayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
+import { isPronominalHa } from "../common/pronominal-ha.js";
+import { isKnownRootHa } from "../common/root-ha.js";
 
 type Site = Extract<FarshEntry<"qasr" | "sila">, { readonly surah: number }> & {
   readonly bases: readonly number[];
@@ -39,20 +41,14 @@ export function qalunYarahuWord(positions: readonly ReadingPosition[], start: bo
       positions[2]?.base !== HEH || positions.length === 4 && positions[3]?.base !== SMALL_WAW) return undefined;
   const normalized = positions.map((p, i) => i === 0 || i === 1 ? { ...p, vowel: "fatha" as const, shadda: false } :
     i === 2 ? { ...p, vowel: "damma" as const, shadda: false } : p);
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: positions[0]!.word, stop }, { kind: "verse-end" }];
-  return resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  return resolveWord(normalized, { start, stop });
 }
 
 export function qalunHaWord(site: Site, positions: readonly ReadingPosition[], start: boolean, stop: boolean): ReadingItem[] | undefined {
   if (positions.length !== site.bases.length || positions.some((p, i) => p.base !== site.bases[i])) return undefined;
   const normalized = positions.map((p, i) => i === positions.length - 1 ? { ...p, vowel: site.vowel, tanwin: null, shadda: false, silent: null } :
     i === 0 ? { ...p, shadda: false } : p);
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
-  return resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  return resolveWord(normalized, { start, stop });
 }
 
 export function qalunHaPolicy(params: RiwayahParams): HaKinayahPolicy {
@@ -66,7 +62,9 @@ export function qalunHaPolicy(params: RiwayahParams): HaKinayahPolicy {
     matches(reading, origin.word, [YEH, REH, HEH]);
   return {
     stopApproach: params.stopHaKinayah ?? "restricted",
-    isKinayah: (origin, reading) => !!locate(origin, reading) || yarahu(origin, reading),
+    isKinayah: (origin, reading) => !!locate(origin, reading) || yarahu(origin, reading) ||
+      isPronominalHa(origin, reading),
+    isRootHa: isKnownRootHa,
     treatment: (origin, reading) => locate(origin, reading) ? "qasr" : "regular",
     choice: (origin, reading) => {
       const site = locate(origin, reading);

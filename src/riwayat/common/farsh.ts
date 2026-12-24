@@ -20,9 +20,10 @@ import type { Word } from "../../tokenizer.js";
 
 
 /** A spelling/vocalization key, independent of outcome hints and sukūn shape.
- * A recitation can supply multiple entries where a lexical word has variants. */
+ * Initial shaddah can merely print a merger from the previous word, so it
+ * does not distinguish lexical entries. Internal shaddah is retained. */
 export function farshWordKey(word: Word): string {
-  return JSON.stringify(word.letters.map((letter) => [letter.base, letter.vowel, letter.tanwin, letter.shadda]));
+  return JSON.stringify(word.letters.map((letter, index) => [letter.base, letter.vowel, letter.tanwin, index === 0 ? false : letter.shadda]));
 }
 
 export interface FarshPosition { readonly surah: number; readonly ayah: number; readonly word: number; readonly key: string }

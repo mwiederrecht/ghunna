@@ -1,7 +1,7 @@
 import type { Annotation } from "../../annotation.js";
 import { WAW, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
-import type { InWordHamzaPair, Reading, ReadingItem } from "./phonology.js";
+import type { InWordHamzaPair, Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import type { HamzaAction } from "./cross-hamza.js";
 
 type Hamzah = Extract<ReadingItem, { kind: "hamzah" }>;
@@ -22,15 +22,18 @@ export function withInWordHamzas(reading: Reading, params: RiwayahParams, policy
   reading.items.forEach((first, index) => {
     if (first.kind !== "hamzah" || first.state !== "realized" || first.vowel === null || occupied.has(index)) return;
     let j = index + 1, existingSeparator = false;
+    let separatorOrigin: SoundOrigin | undefined;
     while (j < reading.items.length) {
       const item = reading.items[j]!;
       if (item.kind === "vowel" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter && item.length === "short") { j++; continue; }
-      if (item.kind === "vowel" && item.origin.word === first.origin.word && item.cause === "hamza-fasl" && !existingSeparator) { existingSeparator = true; j++; continue; }
+      if (item.kind === "vowel" && item.origin.word === first.origin.word && item.cause === "hamza-fasl" && !existingSeparator) { existingSeparator = true; separatorOrigin = item.origin; j++; continue; }
       break;
     }
     const second = reading.items[j];
-    if (!second || second.kind !== "hamzah" || second.state !== "realized" ||
-        second.origin.word !== first.origin.word || second.origin.letter !== first.origin.letter + (existingSeparator ? 2 : 1) || occupied.has(j)) return;
+    if (!second || second.kind !== "hamzah" || second.state !== "realized" || second.origin.word !== first.origin.word || occupied.has(j)) return;
+    const coalesced = existingSeparator && second.origin.letter === first.origin.letter + 1 &&
+      separatorOrigin?.word === second.origin.word && separatorOrigin.letter === second.origin.letter;
+    if (second.origin.letter !== first.origin.letter + (existingSeparator ? 2 : 1) && !coalesced) return;
     const decision = policy(first, second, reading, params);
     if (!decision) return;
     if (existingSeparator && !decision.insertAlif) return;
