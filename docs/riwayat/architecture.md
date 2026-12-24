@@ -1,7 +1,8 @@
 # Shared recitation core
 
 `annotateVerse(surah, ayah, { corpus, riwayah: QALUN })` reads a verse of a
-KFGQPC corpus in the recitation's own verse count. Qālūn runs on this core.
+KFGQPC corpus in the recitation's own verse count. Qālūn
+([his page](qalun.md)) runs on this core.
 Ḥafṣ and Warsh keep their own passes. A caller can choose `mode`, `startFresh`,
 a zero-based `stopAt` word and the recitation's named parameters. A range is
 half-open in Unicode codepoints of the returned text. Never index that text
@@ -16,8 +17,10 @@ tokenizer as `hints` and select nothing. They are outside evidence in tests.
    and the Mashriqī ones (Shuʿbah, al-Dūrī, al-Sūsī, al-Bazzī, Qunbul), whose
    sukūn, pause marks and *hamzat al-waṣl* are written differently.
 2. **Alignment.** `verse-alignment.ts` pairs each word of a complete corpus, in
-   any transmitted verse count, with the bundled Tanzil word. `WordSpan` pairs
-   letters where one word stands for several, or crosses a verse edge.
+   any transmitted verse count, with the bundled Tanzil word. For recitations on
+   this core a word too different to match is placed by its neighbours, cut or
+   joined where the editions divide words differently. `lexicalPlace` gives the
+   word's Kūfan `sūrah:āyah:word`, the key of tables common to all readers.
 3. **Reader.** `word-reader.ts` turns each word into sounds. It asks the
    recitation's `words` rules first; the first that knows the word decides it.
    Otherwise `align-word.ts` accepts the word if it agrees with the aligned
@@ -28,7 +31,9 @@ tokenizer as `hints` and select nothing. They are outside evidence in tests.
 4. **Sound stream.** `resolve-reading.ts` gives consonants, vowels, hamzahs,
    *waṣl*, tanwīn, omitted letters and boundaries (`phonology.ts`). Several
    sounds can share one written origin. A stop and the following start are one
-   fact (`boundaries.ts`), so any word can be stopped on or started from.
+   fact (`boundaries.ts`), so any word can be stopped on or started from. At a
+   stop `junction-vowel.ts` takes away a vowel that only joined the next word
+   (373) and gives *yuḥyī* back its yāʾ.
 5. **Transforms** change the stream in the order the profile gives: links of
    hāʾ and mīm, yāʾ, stops, changed hamzahs, inclinations, mergers.
 6. **Neighbours.** `core.ts` reads the verse before and after with their own
@@ -55,6 +60,7 @@ follows Warsh's published names.
 | Any other stop that differs from the writing | `waqf-rasm` |
 | Link of hāʾ or mīm | `sila-ha-kinayah`, `sila-mim-jam` |
 | Its absence | named only where the poem names an exception or gives a choice (`qasr-ha-kinayah`; `sila-mim-jam` with `sukun` selected) |
+| Possessive yāʾ | `ya-idafah` at the 212 disputed places (387–419) and the fifteen named as agreed, open or still, joined and stopped; no other yāʾ |
 | Two hamzahs | `hamzatayn-kalima`, `hamzatayn-kalimatayn`, on the hamzah that changes |
 | Long vowel dropped before *waṣl* | `silent` |
 | Unwritten alif of the divine Name | `madd-tabii`, at a stop `madd-arid-lissukun` |
@@ -104,8 +110,11 @@ them is a reading of its own that needs a source:
 | Doubled first letter (al-Bazzī, 526–535) | a `LetterEdit` with `shadda`, if the word is not a start; the madd before it follows |
 | Openings (177, 281–283, 738–741) | `openingReading`, `withInclinations`, `noonYasin`, `noonQalam`, `saadDhikr` |
 | Hamzahs of one word, of two words (183–213) | `withInWordHamzas`, `withCrossHamzas` |
-| Yāʾ (387–444) | `ReaderTables.openYa`, `withYaat` |
-| Small mergers (255–285) | `MergerPair` table, `withSpecialMergers`, `clearConsonantRules` |
+| Yāʾ (387–444) | `possessiveYa(code)` as `ReaderTables.possessiveYa`, `extraYa(code, families)` among the `words`; the tables for all readers are in `ya-tables.ts` |
+| Small mergers (255–285) | `MergerPair` table, `withSpecialMergers`; `clearInDispute` for a reader who keeps the disputed letters clear |
+| Interrogative before the article (192–194) | `interrogativeWasl` |
+| Long vowel for the second hamzah (Qunbul, 206) | the `replace-long` action of `withCrossHamzas` |
+| Lengths at a stop (176, 180–181) | set `maddArid: 6, maddLinStop: 6`; the core's own default is 2, for Ḥafṣ |
 
 5. Compose the profile and register it in `registry.ts`:
 
@@ -119,6 +128,11 @@ export const PROFILE: SharedProfile = {
   ...recitationOutput(PAIRS, [haKinayahRules, inclinationRules, lexicalRules]),
 };
 ```
+
+Tanwīn that only this reader has (*mawaddatan baynakum*, 953) needs a row of
+its own: before bāʾ the print writes a plain vowel, so the word looks like the
+aligned one. Copy `test/qalun-whole-text.test.ts` for each recitation. It finds
+any nūn, tanwīn or mīm without exactly one rule, joined and stopped.
 
 `test/riwayat-recitation-profiles.test.ts` has a small working profile for each
 trait above. A table entry gives the preferred reading first.

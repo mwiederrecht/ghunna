@@ -7,7 +7,7 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { maddRules } from "../src/riwayat/common/madd.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_ALLAI } from "../src/riwayat/qalun/allai.js";
+import { QALUN_ALLAI } from "../src/riwayat/qalun/hamza-words.js";
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
 const corpus = loadRiwayahCorpus(rows);

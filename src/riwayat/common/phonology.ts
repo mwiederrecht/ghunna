@@ -118,6 +118,8 @@ export interface Inclination {
   readonly selected: "fath" | "taqlil" | "imala";
   readonly options: readonly ("fath" | "taqlil" | "imala")[];
   readonly poemLines: readonly number[];
+  /** Why the sources disagree, where the choice cannot be settled. */
+  readonly note?: string;
 }
 
 export interface InWordHamzaPair {

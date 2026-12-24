@@ -1,10 +1,10 @@
 import { KAF, KHAH, LAM, MEEM, NOON, QAF } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
-import type { Reading } from "../common/phonology.js";
+import type { Reading } from "./phonology.js";
 
 /** Al-Wāfī on 139–140 names complete and incomplete qāf–kāf merging;
  * the complete reading is preferred. */
-export function withQalunNakhluqkum(reading: Reading, params: RiwayahParams): Reading {
+export function withNakhluqkum(reading: Reading, params: RiwayahParams): Reading {
   if (reading.verseRef?.surah !== 77 || reading.verseRef.ayah !== 20) return reading;
   const selected = params.nakhluqkum ?? "complete";
   if (selected !== "complete" && selected !== "partial") throw new RangeError("nakhluqkum must be complete or partial");
