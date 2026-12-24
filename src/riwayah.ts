@@ -229,7 +229,7 @@ export const QALUN: RiwayahParams = {
   id: "qalun-abu-nashit-shatibiyyah",
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
-  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
+  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [6, 4], maddLazim: 6,
   // 176 and 180–181: long and middle are the two known ways at a stop.
   maddArid: 6, maddLinStop: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",

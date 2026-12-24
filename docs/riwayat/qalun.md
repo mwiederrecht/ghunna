@@ -1,9 +1,9 @@
 # Qālūn ʿan Nāfiʿ, Abū Nashīṭ via al-Shāṭibiyyah
 
-**Experimental. Do not use this output for teaching or production.** Every
-word of the text has a reading and every entry cites its source, but no entry
-has been certified by anyone. `certain` records that the sources used here
-settle a point, `flagged` that they do not.
+**Experimental. Do not use this output for teaching or production.** Every word
+of the text has a reading and every entry cites its source, but no entry has
+been certified by anyone. `certain` records that the sources used here settle a
+point, `flagged` that they do not.
 
 The input is KFGQPC Qālūn v10 with its Madani verse count (6,214 verses). The
 caller supplies the licensed corpus; it is not part of the package.
@@ -20,57 +20,58 @@ const result = annotateVerse(2, 5, { riwayah: QALUN, corpus, mode: "both" });
 zero-based word and `startFresh` starts the first word afresh. Ranges are
 half-open codepoint offsets into the returned text. `counts` is in ḥarakāt.
 `wajh.selected` is the reading applied and `wajh.options` names every
-transmitted way that agrees with the other choices, the preferred one first;
-of the lengths 2 and 4, or 4 and 6 at a stop, the shorter stands first. How the reading is made, and
-which label stands for what, is in [architecture.md](architecture.md).
+transmitted way that agrees with the other choices, the preferred one first.
+How the reading is made, and which label stands for what, is in
+[architecture.md](architecture.md).
 
-Verse numbers are Madani, as in the corpus. Line numbers are those of the [poem](../sources/shatibiyyah.md). The books
-used are al-Wāfī, al-Nashr, Ghayth al-Nafʿ, al-Taysīr and Jāmiʿ al-bayān. The
-printed signs never select a rule; tests compare with them afterwards.
+Verse numbers are Madani, as in the corpus. Line numbers are those of the
+[poem](../sources/shatibiyyah.md). The books used are al-Wāfī, al-Nashr, Ghayth
+al-Nafʿ, al-Taysīr and Jāmiʿ al-bayān. The printed signs never select a rule;
+tests compare with them afterwards.
 
 ## What he reads
 
-- **Openings and joins:** basmalah between sūrahs in three ways (100, 107), chosen by
-  `basmalah: { text, afterSurah, afterBasmalah }`; joining it to the end of the
-  sūrah and stopping there is refused; three ways before
-  Barāʾah (105); *yā-sīn* and *nūn* clear before wāw (281); the dāl of *ṣād*
-  clear before *dhikr* (282).
+- **Openings and joins:** basmalah between sūrahs in three ways (100, 107),
+  chosen by `basmalah: { text, afterSurah, afterBasmalah }`; joining it to the
+  end of the sūrah and stopping there is refused; three ways before Barāʾah
+  (105); *yā-sīn* and *nūn* clear before wāw (281); the dāl of *ṣād* clear
+  before *dhikr* (282).
 - **Mīm and hāʾ:** the plural mīm still or linked before a moving letter (111);
   a linked mīm before a hamzah is a separated madd. The hāʾ is linked between
   two moving letters and short in *yuʾaddih, nuʾtih, nuwallih, nuṣlih,
   fa-alqih, yattaqih, arjih, yarḍah* (160–167).
 - **Madd:** separated 2 or 4, connected 4, lāzim 6 (168–176). No longer badal.
 - **Hamzahs in one word:** the second is softened with an alif between them
-  (183–201), without it in *aʾimmah* (199) and where three meet
-  (*a-āmantum, a-ālihatunā*, 189–194). Before the article it becomes a long
-  alif or is softened (192–193).
+  (183–201), without it in *aʾimmah* (199) and where three meet (*a-āmantum,
+  a-ālihatunā*, 189–194). Before the article it becomes a long alif or is
+  softened (192–193).
 - **Hamzahs in two words:** two with fatḥah lose the first, two with kasrah or
   ḍammah soften the first (202–205); with different vowels the second changes
   (209–212).
 - **Single words:** *araʾayta* and *hā antum* softened (559, 638), *al-lāʾi*
   with hamzah and no yāʾ (965), *al-nabīʾ* with hamzah, but joined with a
-  doubled yāʾ at 33:50 and 33:53 (458–459), *riyyan* (866), *āl-āna* and *ʿādan al-ūlā* with
-  naql (229–233), *ridan* (234).
+  doubled yāʾ at 33:50 and 33:53 (458–459), *riyyan* (866), *āl-āna* and *ʿādan
+  al-ūlā* with naql (229–233), *ridan* (234).
 - **Still letters:** *idh, qad, bal, hal* and the feminine tāʾ clear where the
   poem names a dispute (259–273); *akhadhtu, ittakhadhtu* merged (283).
 - **Inclination:** full in *hār* alone (323), both ways in *al-tawrāh* (546).
-- **Yāʾ:** each of the 212 disputed possessive yāʾs has an entry, open or still,
-  also after *li-* and *bi-* and on short words. A yāʾ on which all readers
-  agree has none, open (*niʿmatiya llatī*) or still: an entry marks a place where
-  readings differ, and naming one agreed class would ask for the other, which the
-  poem does not list (387–419). The added yāʾs he sounds have
+- **Yāʾ:** each of the 212 disputed possessive yāʾs has an entry, open or
+  still, also after *li-* and *bi-* and on short words. A yāʾ on which all
+  readers agree has none, open (*niʿmatiya llatī*) or still: an entry marks a
+  place where readings differ, and naming one agreed class would ask for the
+  other, which the poem does not list (387–419). The added yāʾs he sounds have
   one, joined and stopped (420–444).
 - **Words:** every line from 445 to 1120 that concerns him, about 480 places
   and the word families read alike everywhere.
 - **Stops:** sukūn, rawm and ishmām on a vowel of the word's own. A vowel that
-  only joins two words has none (373), nor has *yawmaʾidhin*. Where rawm is open
-  on a rāʾ the entry says which weight it keeps (357).
+  only joins two words has none (373), nor has *yawmaʾidhin*. Where rawm is
+  open on a rāʾ the entry says which weight it keeps (357).
 
 ## Options
 
 Write `{ ...QALUN, option: value }`. The default is in bold. A value he does
-not read throws a `RangeError`. `test/qalun-options.test.ts` checks that each value
-changes the reading and that the entry names the other ways.
+not read throws a `RangeError`. `test/qalun-options.test.ts` checks that each
+value changes the reading and that the entry names the other ways.
 
 | Option | Values | Scope and source |
 | --- | --- | --- |

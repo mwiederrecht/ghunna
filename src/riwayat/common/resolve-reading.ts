@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
@@ -7,7 +7,7 @@ import { isOpeningLetters, openingReading } from "./opening-reading.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "./reading-exceptions.js";
 import { endsInUnwrittenYa, isJunctionVowel, isYawmaidhin } from "./junction-vowel.js";
 import { isLinkingSakinParticle } from "./linking-sakin.js";
-import { isArticleLam, isSunArticleLam } from "./article-reading.js";
+import { isArticleLam, isSunArticleLam, isVerbLam } from "./article-reading.js";
 
 interface SourceWord { positions: ReadingPosition[]; start: boolean; stop: boolean }
 
@@ -42,8 +42,7 @@ function waslStartVowel(positions: readonly ReadingPosition[], exceptions: Readi
   const noun = (a === BEH && b === NOON) || (a === MEEM && b === 0x0631) || (a === THEH && b === NOON) || (a === SEEN && b === MEEM);
   if (a !== LAM && positions[1]?.shadda && positions[1]?.vowel === "damma") return "damma";
   if (a !== LAM && !noun && positions[2]?.vowel === "damma") return exceptions.waslVerbVowel?.(positions);
-  // Iltaqā, iltaffa: this lām is a letter of the verb, not the article.
-  return a === LAM && !(b === TEH && !positions[1]!.shadda && !positions[2]!.shadda) ? "fatha" : "kasra";
+  return a === LAM && !isVerbLam(positions, 1) ? "fatha" : "kasra";
 }
 
 /** Abū ʿAmr's two words with ḍammah among his kasrahs (495–497). */
