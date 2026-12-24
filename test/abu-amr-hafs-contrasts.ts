@@ -70,7 +70,10 @@ export function checkContrasts(aligned: Map<string,Span>) {
 // is intentional even when another word in the verse has a citation.
 // This inventory does not measure unprinted sound or inclination.
 function contrastForm(s: string) {
-  return form(s.replace(/^ا[َُِ][۪۬۟]?/u,"ا").replace(/[۪ۭ]/gu,"َ")).normalize("NFD");
+  // Waṣl often follows a proclitic in the same token. Strip its
+  // connecting sign only on the carrier. Preserve hamzat al-qatʿ.
+  return form(s.replace(/ا[َُِ][۪۬۟]/gu,"ا").replace(/ا[۪۬]/gu,"ا")
+    .replace(/[۪ۭ]/gu,"َ")).normalize("NFD");
 }
 export function* hafsDifferences(spans: Iterable<Span>) {
   const checked = new Set([
@@ -98,6 +101,11 @@ export function* hafsDifferences(spans: Iterable<Span>) {
     else if (n===72 && i===0 && a>=3 && a<=14 && d.replace("ءِ","ءَ")===h) explanation="1084";
     else if (/عذت|نبذتها|ءورثتم|لبثت|خذت/u.test(stem) && d.replace(/([ثذ]ت[َُِ]?)ّ/u,"$1")===h)
       explanation="279,282–283";
-    yield { duri, hafs, explanation };
+    let offset = 0;
+    while (offset<d.length && d[offset]===h[offset]) offset++;
+    let end = 0;
+    while (end<Math.min(d.length,h.length)-offset && d.at(-1-end)===h.at(-1-end)) end++;
+    const edit = d.slice(offset,d.length-end)+" → "+h.slice(offset,h.length-end);
+    yield { duri, hafs, explanation, edit };
   }
 }

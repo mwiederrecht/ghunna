@@ -98,10 +98,13 @@ export function checkQuality(span: Span, next: Span | undefined, stats: Counts, 
   const token = span.hafs[0]!, letters = bases(token.text);
   const name = letters.map(x=>x.base).join("");
   const nas = /^(?:[وف]?[بك]?ال|[وف]?لل)ناس$/u.test(name);
-  const raa = /^[وف]?رء[اىي]?(?:ك|ه|ها|هم)?$/u.test(name);
+  // The hamza of the past verb has fatha. The noun raʾya al-ʿayn
+  // has a sakin radical and a moving ya (216), despite the same bases.
+  const raa = /^[وف]?رء[اىي]?(?:ك|ه|ها)?$/u.test(name) &&
+    letters.some(l=>l.base==="ء" && l.marks.includes("َ"));
   if (!nas && !raa) return;
   const genitive = nas && letters.at(-1)!.marks.includes("ِ");
-  const attached = raa && /[كه]$|ها$|هم$/u.test(name);
+  const attached = raa && /[كه]$|ها$/u.test(name);
   const sakin = next && bases(next.hafs[0]!.text)[0]!.base === "ا";
   const category = nas ? genitive ? "nas-i" : "nas-other" :
     attached ? "raa-object" : sakin ? "raa-sakin" : "raa-moving";

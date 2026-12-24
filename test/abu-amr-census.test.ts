@@ -85,9 +85,12 @@ it("enumerates the joined and interrupted readings, then compares all three witn
   expect.soft(stats).toMatchObject({"raa-sakin":6,"raa-object":9,"raa-moving":7});
   expect(totals).toEqual({duri:77426,susi:77468,hafs:77430});
   checkContrasts(aligned);
-  const inventory: Counts = {};
-  for (const x of hafsDifferences(aligned.values())) count(inventory,x.explanation ?? "pending");
-  console.info({inventory});
+  const inventory: Counts = {}, edits: Counts = {};
+  for (const x of hafsDifferences(aligned.values())) {
+    count(inventory,x.explanation ?? "pending");
+    if (!x.explanation) count(edits,x.edit);
+  }
+  console.info({inventory, frequentPendingEdits:Object.entries(edits).sort((a,b)=>b[1]-a[1]).slice(0,15)});
   verifyPositions([...aligned.values()],opening);
   for (const named of [...ISOLATED_NEAR_SITES,...NAMED_IDENTICAL_SITES]) {
     const site=sites.get(String(named.reference.duri[0]));
