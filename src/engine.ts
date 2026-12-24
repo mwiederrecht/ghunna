@@ -14,9 +14,9 @@ import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
   HAMZAT_WASL, HEH, IKHFA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON,
-  QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS,
-  DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TEH, THEH, THAL,
-  THROAT_LETTERS, WAW, WAW_HAMZA, YANMU, YEH, ZAH,
+  QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SHEEN, SMALL_WAW, SMALL_YEH,
+  DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TASHIL, TEH, THEH, THAL,
+  THROAT_LETTERS, WAW, WAW_HAMZA, YANMU, YEH, YEH_HAMZA, ZAH,
 } from "./chars.js";
 import {
   isLinLetter, isMaddLetter, isSakin, tokenize,
@@ -793,6 +793,21 @@ function startWaslVowel(w: Word): { vowel: string; why: string; confidence: "cer
   if (bases[1] === LAM && !isRootLam(L, 1)) {
     return { vowel: "fatḥah", why: "the lām of the definite article follows (jazariyyah:101 «غير اللام»)", confidence: "certain" };
   }
+  // Verbs from a root that ends in yāʾ: the ḍammah before the plural wāw is not
+  // the verb's own (iqḍiyū → iqḍū), so they start with kasrah (jazariyyah:101).
+  const WEAK: number[][] = [
+    [QAF, DAD, WAW], // ٱقْضُوا۟
+    [MEEM, SHEEN, WAW], // ٱمْشُوا۟
+    [MEEM, DAD, WAW], // ٱمْضُوا۟
+    [BEH, NOON, WAW], // ٱبْنُوا۟
+    [YEH_HAMZA, TEH, WAW], // ٱئْتُوا۟, ٱئْتُونِى
+  ];
+  // Starting there, a sākin hamzah after the vowel becomes a long vowel.
+  const long = bases[1] === YEH_HAMZA ? "; the sākin hamzah after it is then read as a long yāʾ" :
+    bases[1] === WAW_HAMZA ? "; the sākin hamzah after it is then read as a long wāw" : "";
+  if (WEAK.some((x) => x.every((b, i) => bases[i + 1] === b))) {
+    return { vowel: "kasrah", why: `the ḍammah of the verb's third letter is not original (jazariyyah:101)${long}`, confidence: "certain" };
+  }
   // the seven nouns (jazariyyah:102): ابن ابنة امرئ امرأة اثنين اثنتين اسم
   const NOUNS: number[][] = [
     [BEH, NOON], // ٱبن / ٱبنة
@@ -805,13 +820,13 @@ function startWaslVowel(w: Word): { vowel: string; why: string; confidence: "cer
       return { vowel: "kasrah", why: "one of the seven listed nouns (jazariyyah:102)", confidence: "certain" };
     }
   }
-  // verb: third letter's vowel decides (jazariyyah:100–101). A ḍammah that is
-  // not original (ٱقْضُوا۟-type) still takes kasrah: flagged, morphology-level.
-  const third = L[2];
+  // verb: third letter's vowel decides (jazariyyah:100–101)
+  // A doubled second letter is itself the third: ittaqū, uttubiʿū.
+  const third = L[1]?.shadda ? L[1] : L[2];
   if (third !== undefined && third.vowel === "damma") {
-    return { vowel: "ḍammah", why: "the verb's third letter carries ḍammah (jazariyyah:100)", confidence: "flagged" };
+    return { vowel: "ḍammah", why: `the verb's third letter carries ḍammah (jazariyyah:100)${long}`, confidence: "flagged" };
   }
-  return { vowel: "kasrah", why: "the verb's third letter carries fatḥah/kasrah (jazariyyah:101)", confidence: "certain" };
+  return { vowel: "kasrah", why: `the verb's third letter carries fatḥah/kasrah (jazariyyah:101)${long}`, confidence: "certain" };
 }
 
 /** Ḥafṣ mutajānisayn pairs (first sākin): ت/ط ط/ت ت/د د/ت ذ/ظ ث/ذ ب/م: tuhfah:32–33, jazariyyah:50. */
