@@ -37,7 +37,7 @@ export interface RiwayahParams {
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
-  anaKasra?: "madd" | "qasr";
+  anaKasra?: "ithbat" | "hadhf";
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
   /** Qālūn's shortened vowel or sukūn in the named lexical families. */
@@ -212,7 +212,7 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
-  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
+  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };
 
 /** Experimental Shuʿbah implementation: see docs/riwayat/shubah.md. */

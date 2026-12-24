@@ -6,7 +6,8 @@ import type { ReadingPosition } from "./reading-input.js";
 /* Letters of the KFGQPC spelling that carry no sound. Each is recognized by
  * its letters and vowels or by the aligned word, never by a printed zero. */
 
-/** Orthographic final alifs after plural ū and the written form of ribā.
+/** Orthographic final alifs after plural ū, after a final hamzah on its
+ * seat, and in the written form of ribā.
  * The decision uses letter and vowel structure, not the printed zero. */
 export function separatorAlifs(positions: readonly ReadingPosition[]): ReadingPosition[] {
   const n = positions.length, last = positions[n - 1], before = positions[n - 2], prior = positions[n - 3], earlier = positions[n - 4];
@@ -14,7 +15,10 @@ export function separatorAlifs(positions: readonly ReadingPosition[]): ReadingPo
   const plural = before.base === WAW && !before.vowel && !before.tanwin && !before.shadda && (prior?.vowel === "damma" || prior?.vowel === "fatha");
   const smallWaw = before.base === SMALL_WAW && prior?.base === WAW && prior.vowel === "damma";
   const riba = before.base === DAGGER_ALIF && prior?.base === WAW && !prior.vowel && earlier?.vowel === "fatha";
-  return plural || smallWaw || riba ? positions.map((p, i) => i === n - 1 ? { ...p, silent: "always" } : p) : [...positions];
+  // After ḍammah or kasrah no ā can sound: the seat of a final hamzah
+  // (al-malaʾu, imruʾun) is followed by an alif of the spelling only.
+  const seat = before.vowel === "damma" || before.vowel === "kasra" || before.tanwin === "damm" || before.tanwin === "kasr";
+  return plural || smallWaw || riba || seat ? positions.map((p, i) => i === n - 1 ? { ...p, silent: "always" } : p) : [...positions];
 }
 
 /** The first wāw in ulāʾika and the ulū/ulī/ulāt families is an

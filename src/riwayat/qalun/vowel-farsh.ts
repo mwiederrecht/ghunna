@@ -59,7 +59,9 @@ function vowelFarsh(word: readonly ReadingPosition[], source: Word):
     if (word[i]?.base === REH && word[i + 1]?.base === BEH && word[i + 2]?.base === WAW &&
         word[i + 3]?.base === TEH_MARBUTA && source.letters[i]?.base === REH && source.letters[i]?.vowel === "fatha")
       return { index: i, selected: "damma", entry: QALUN_VOWEL_FARSH[4]! };
-    if (word[i]?.base === GHAIN && word[i + 1]?.base === REH && word[i + 2]?.base === FEH &&
+    // Ghurfatan of the river in al-Baqarah alone; al-ghurfah, the high
+    // chamber of al-Furqān, has ḍammah for everyone.
+    if (i === 0 && word[i]?.base === GHAIN && word[i + 1]?.base === REH && word[i + 2]?.base === FEH &&
         word[i + 3]?.base === TEH_MARBUTA && source.letters[i]?.base === GHAIN && source.letters[i]?.vowel === "damma")
       return { index: i, selected: "fatha", entry: QALUN_VOWEL_FARSH[5]! };
   }

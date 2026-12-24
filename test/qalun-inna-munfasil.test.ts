@@ -15,7 +15,7 @@ describe("innā before a hamzah", () => {
         const params = { ...QALUN, maddMunfasil: counts };
         const raw = qalunReading(text, readingInput(target, boundariesFor(target, boundary, "continue")), { alignedSourceWords: source.words });
         const reading = qalunAnaReading(raw, params), stopped = "stopAt" in boundary;
-        expect(qalunAnaRules(reading), text).toEqual([]);
+        expect(qalunAnaRules(reading, params), text).toEqual([]);
         const separated = maddRules(reading, params).filter((a) => a.rule === "madd-munfasil");
         if (stopped) expect(separated, text).toEqual([]);
         else expect(separated, text).toContainEqual(expect.objectContaining({ counts, wajh: { selected: String(counts), options: ["2", "4"] } }));
@@ -23,6 +23,6 @@ describe("innā before a hamzah", () => {
     }
     const text = "أَنَا أَخُوكَ", verse = tokenize(text, { profile: "kfgqpc" });
     const raw = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { alignedSourceWords: tokenize("أَنَا۠ أَخُوكَ").words });
-    expect(qalunAnaRules(qalunAnaReading(raw, QALUN))).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", citation: { text: "shatibiyyah", lines: [521] } }));
+    expect(qalunAnaRules(qalunAnaReading(raw, QALUN), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", citation: { text: "shatibiyyah", lines: [521] } }));
   });
 });
