@@ -17,8 +17,8 @@ const RECITATIONS: readonly { params: RiwayahParams; profile: SharedProfile; fil
   { params: QALUN, profile: QALUN_PROFILE, file: "qaloon/QaloonData_v10" },
   { params: SHUBAH, profile: SHUBAH_PROFILE, file: "shouba/ShoubaData08" },
 ];
-/** The last way of every choice at once, for a recitation with a list. */
-const LAST_WAYS = { ...SHUBAH, ...Object.fromEntries(Object.entries(SHUBAH_OPTIONS).map(([key, ways]) => [key, ways!.at(-1)])) } as RiwayahParams;
+/** The last way of every choice at once (six on a final hamzah does not go with two elsewhere), for a recitation with a list. */
+const LAST_WAYS = { ...SHUBAH, ...Object.fromEntries(Object.entries(SHUBAH_OPTIONS).map(([key, ways]) => [key, ways!.at(-1)])), maddMuttasilStop: 4 } as RiwayahParams;
 const NASAL = new Set(["izhar-halqi", "idgham-bighunnah", "izhar-mutlaq", "idgham-bila-ghunnah", "iqlab", "ikhfa-haqiqi",
   "ikhfa-shafawi", "idgham-shafawi", "izhar-shafawi"]);
 

@@ -81,8 +81,11 @@ way there or the choice belongs to another recitation.
 | `stopHaKinayah` | `restricted`, `allow-all` | rawm and ishmām on the pronoun hāʾ (374, 375). |
 | `beforeBaraa` | `waqf`, `sakt`, `wasl` | From al-Anfāl to al-Tawbah, without basmalah (105). |
 
-No source ties one of these choices to another, except that the two words of
-58:11 go together. Every combination is accepted.
+The two words of 58:11 go together. Six on a final hamzah (`maddMuttasilStop`)
+counts the passing sukūn as a cause, so it is refused beside `maddArid` 2
+(al-Nashr I, 360, 361). The same passage pairs four there with 2; four beside a
+longer `maddArid`, as the defaults have it, is accepted. No other choice is
+tied to another.
 
 Between two other sūrahs he reads the basmalah (100, 107). Give `basmalah: {
 text, afterSurah, afterBasmalah }` for its three ways: stop and stop, stop and

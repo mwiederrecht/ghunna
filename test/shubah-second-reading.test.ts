@@ -1,7 +1,6 @@
 /** Shuʿbah, read a second time from the books. Every expectation was written
  * from al-Shāṭibiyyah (with al-Wāfī), al-Taysīr, al-Nashr or Ghayth al-Nafʿ
- * before the library was asked. `it.fails` marks a class that it still gets
- * wrong; the mark goes when the class is mended.
+ * before the library was asked. A class that fails is an error of the output.
  *
  * Places are sūrah:āyah:word, Kūfan count, words from 0. */
 import { existsSync, readFileSync } from "node:fs";
@@ -123,7 +122,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
   });
   // 370: a ḍammah takes rawm and ishmām, a kasra rawm. The dispute of 374 and
   // 375 is about the pronoun; here the hāʾ belongs to the root.
-  it.fails("treats the root hāʾ of wujūh, fawākih and tukrihu as any letter", () => {
+  it("treats the root hāʾ of wujūh, fawākih and tukrihu as any letter", () => {
     const wanted = { "20:111:1": "rawm ishmam", "67:27:4": "rawm ishmam", "23:19:9": "rawm ishmam", "37:42:0": "rawm ishmam", "10:99:10": "rawm ishmam", "22:72:7": "rawm" };
     expect(Object.entries(wanted).filter(([place, ways]) => signs(at(place)).join(" ") !== ways).map(([place]) => place)).toEqual([]);
   });
@@ -143,7 +142,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
 describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", () => {
   // Tuḥfah 52: the lengthened opening letter is heavy when it merges, light
   // when it does not. 281: he merges both nūns into the wāw.
-  it.fails("calls yā-sīn and nūn heavy where their nūn merges", () => {
+  it("calls yā-sīn and nūn heavy where their nūn merges", () => {
     expect(["36:1:0", "68:1:0"].filter((p) => !rules(ask(at(p))).includes("madd-lazim-harfi-muthaqqal"))).toEqual([]);
   });
   it("calls them light at a stop, where it does not", () => {
@@ -165,7 +164,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   });
   // 177 gives ʿayn six or four; al-Nashr I 361 gives a final hamzah six at a
   // stop. The words of the entry must not name another length than its number.
-  it.fails("does not say six counts of an ʿayn of four", () => {
+  it("does not say six counts of an ʿayn of four", () => {
     expect(["19:1:0", "42:2:0"].filter((p) => ask(at(p), {}, { fawatihAyn: 4 }).some((a) => a.counts === 4 && a.derivation.includes("six counts")))).toEqual([]);
   });
   it("does not say four to five counts of a final hamzah stopped on with six", () => {
@@ -185,14 +184,14 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   });
   // Tuḥfah 22, 23: a still mīm is clear before every letter but bāʾ and mīm.
   // At the end of a verse the library says so of every mīm but the openings'.
-  it.fails("names the clear mīm of the openings joined to the next verse", () => {
+  it("names the clear mīm of the openings joined to the next verse", () => {
     const openings = [2, 7, 13, 26, 28, 29, 30, 31, 32, 40, 41, 42, 43, 44, 45, 46].map((s) => at(`${s}:1:0`)).filter((w) => /م\u0653?$/u.test(vowelled(w.text)));
     expect(openings.length).toBeGreaterThan(10);
     expect(openings.filter((w) => !rules(ask(w)).includes("izhar-shafawi")).map((w) => w.at)).toEqual([]);
   });
   // 928: in al-Shuʿarāʾ and Ṣād he reads al-aykati with a still lām and a
   // hamzah, as in the two other sūrahs; only the spelling is short.
-  it.fails("names the article of al-aykah where its alif is not written", () => {
+  it("names the article of al-aykah where its alif is not written", () => {
     expect(["26:176:2", "38:13:4"].filter((p) => !rules(ask(at(p))).includes("lam-qamariyyah"))).toEqual([]);
   });
 });
@@ -200,7 +199,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
 describe.skipIf(!present)("Shuʿbah, second reading: what goes together", () => {
   // Al-Nashr I 361: who does not count the passing sukūn stops on al-samāʾ as
   // he joins it, and on al-kitāb with two; who counts it lengthens both.
-  it.fails("refuses six on a final hamzah beside two before other letters", () => {
+  it("refuses six on a final hamzah beside two before other letters", () => {
     expect(() => stopped(at("2:19:3"), { maddMuttasilStop: 6, maddArid: 2 })).toThrow();
   });
   it("accepts the two consistent ways", () => {

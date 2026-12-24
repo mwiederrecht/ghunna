@@ -60,6 +60,7 @@ export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotate
   if (params.surahBoundary && params.surahBoundary !== "basmalah") throw new RangeError("Qālūn separates ordinary sūrahs with the basmalah");
   if ((params.noonYasin && params.noonYasin !== "izhar") || (params.noonQalam && params.noonQalam !== "izhar"))
     throw new RangeError("Qālūn reads the opening nūn clearly in both sūrahs");
+  if (params.saadDhikr && params.saadDhikr !== "izhar") throw new RangeError("Qālūn keeps the dāl of ṣād clear before dhikr");
   if (params.feminineOpenTaStop && params.feminineOpenTaStop !== "ta") throw new RangeError("Qālūn retains the open feminine tāʾ at a stop");
   return annotateWithProfile(verse, { ...opts, riwayah: params }, QALUN_PROFILE);
 }

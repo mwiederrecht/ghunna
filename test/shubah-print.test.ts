@@ -29,7 +29,7 @@ it.skipIf(!existsSync(path))("agrees with the signs of the print, class by class
       const here = annotations.filter((a) => a.range[0] === letter.start), last = endOfSurah && word.index === words.length - 1;
       const next = words[word.index + 1] ?? undefined, joinsWasl = next ? chars[next.start] === "ٱ" : /^[^\u0621-\u064a\u0671]*ٱ/u.test(corpus.get(surah, ayah + 1) ?? "");
 
-      const long = here.some((a) => a.rule.startsWith("madd-") && a.counts! >= 4), maddah = sign.includes(MADDAH);
+      const long = here.some((a) => a.rule.startsWith("madd-") && a.rule !== "madd-arid-lissukun" && a.rule !== "madd-lin" && a.counts! >= 4), maddah = sign.includes(MADDAH);
       if (long && maddah) good("long madd");
       else if (long || maddah) differ("maddah", maddah && HAMZA_FAMILY.has(letter.base) && "maddah stands for the alif after a hamzah", at);
 
