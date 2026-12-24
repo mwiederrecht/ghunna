@@ -1,14 +1,16 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, it } from "vitest";
 import { SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
 import { SELECTED_USUL } from "../src/riwayat/abu-amr/selected-usul.js";
 
-const commentary = "/Users/mwiederrecht/AgentJobs/ghunna-riwayat/data/shatibiyyah/wafi-commentary.md";
+const sources = process.env.GHUNNA_SOURCES;
+const commentary = sources === undefined ? "" : join(sources, "wafi.md");
 
 it.skipIf(!existsSync(commentary))("lists cited and uncited al-Wafi farsh commentary groups and poem lines", () => {
   const text = readFileSync(commentary, "utf8");
-  const groups = [...text.matchAll(/^## (f\d+[a-z]?) \(verses (\d+)-(\d+)\)$/gmu)]
-    .map(match => ({ group: match[1]!, first: Number(match[2]), last: Number(match[3]) }))
+  const groups = [...text.matchAll(/^## verses (\d+)-(\d+)$/gmu)]
+    .map(match => ({ group: `${match[1]}-${match[2]}`, first: Number(match[1]), last: Number(match[2]) }))
     .filter(group => group.first <= 1120 && group.last >= 445);
   expect(groups).toHaveLength(496);
   const entries = [...SELECTED_USUL, ...SELECTED_FARSH];

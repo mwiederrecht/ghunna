@@ -242,7 +242,7 @@ from the supplied three editions, with zero-based per-verse skeletal word
 indices. It contains references, not corpus text. Exact skeletal matches can
 still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
-through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
+with `ABU_AMR_WRITE_RESIDUALS=1`.
 `exact-print-comparison.json` compares normalized printed strings for the
 provisional exact skeletal matches. Of 76,751 Dūrī–Sūsī exact matches,
 6,438 differ in print; of 77,125 Dūrī–Ḥafṣ exact matches, 16,056 differ.
@@ -291,8 +291,8 @@ before removing it. It also removes sixteen source-verified Dūrī–Sūsī medi
 silent-hamza pairs and five root-hamza pairs after waṣl; their individual
 references are in `reviewed-duri-susi.ts`. Their remaining Dūrī–Sūsī lists
 are 6 Dūrī-only, 48 Sūsī-only and 648 weak pairs. `reviewed-residuals.json`
-contains the reference-only remaining lists; regenerate it through
-`bin/heavy` by setting `ABU_AMR_WRITE_REVIEWED_RESIDUALS=1` for
+contains the reference-only remaining lists; regenerate it
+by setting `ABU_AMR_WRITE_REVIEWED_RESIDUALS=1` for
 `test/abu-amr-residual-review.test.ts`.
 `weak-iman-hamza-audit.json` records 405 of the weak pairs for which the
 silent root hamza in the īmān family is source-identified and its omission
