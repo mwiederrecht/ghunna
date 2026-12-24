@@ -99,7 +99,7 @@ const DESC: Record<Lang, Record<string, string>> = {
 // ---- poems ----
 function poemLines(path: string): Map<number, string> {
   const out = new Map<number, string>();
-  for (const line of readFileSync(path, "utf8").split("\n")) {
+  for (const line of readFileSync(path, "utf8").replace(/\r\n/g, "\n").split("\n")) {
     const m = line.match(/^(\d+)\. (.+)$/);
     if (m) out.set(Number(m[1]), m[2].replace(/\s*\*\*\*\s*/, " ۞ "));
   }
@@ -236,8 +236,8 @@ function sourcesBody(lang: Lang): string {
 
 // ---- /api ----
 function apiBody(lang: Lang): string {
-  const index = readFileSync("dist/index.d.ts", "utf8");
-  const core = readFileSync("dist/core.d.ts", "utf8");
+  const index = readFileSync("dist/index.d.ts", "utf8").replace(/\r\n/g, "\n");
+  const core = readFileSync("dist/core.d.ts", "utf8").replace(/\r\n/g, "\n");
   return `<section style="padding-bottom: 8px">
   <p class="label">${T(lang, "API reference", "مرجع الواجهة")}</p>
   <h1>${T(lang, "The interface, verbatim.", "الواجهة نصًّا.")}</h1>
@@ -271,7 +271,7 @@ function relHref(lang: Lang, id: string): string {
 }
 
 // ---- the shell ----
-const css = readFileSync("site/assets/site.css", "utf8");
+const css = readFileSync("site/assets/site.css", "utf8").replace(/\r\n/g, "\n");
 
 function rail(lang: Lang, current: string): string {
   const L = LANG[lang];
@@ -353,7 +353,7 @@ for (const lang of ["en", "ar"] as Lang[]) {
 
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) {
     const id = basename(f, ".html");
-    const src = readFileSync(join(dir, f), "utf8");
+    const src = readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n");
     const head = src.match(/<!--\s*title:\s*([^|]+?)\s*(?:\|.*?)?-->/);
     const titleText = head ? head[1] : (TITLE[lang][id] ?? id);
     const body = head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim();
