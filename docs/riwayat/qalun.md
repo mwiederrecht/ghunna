@@ -75,7 +75,7 @@ changes the reading and that the entry names the other ways.
 | Option | Values | Scope and source |
 | --- | --- | --- |
 | `maddMunfasil` | **2**, 4 | Separated madd (168–169). |
-| `maddMuttasilStop` | **4**, 6 | A stop on a final hamzah after a long vowel; never 2 (Ghayth on *al-sufahāʾ*, al-Baqarah). |
+| `maddMuttasilStop` | **6**, 4 | A stop on a final hamzah after a long vowel; never 2 (Ghayth on *al-sufahāʾ*, al-Baqarah). It goes with `maddArid`: 6 where the stop is counted, 4 with `maddArid` 2, where 6 is refused (al-Nashr I, 360). |
 | `maddArid`, `maddLinStop` | **6**, 4, 2 (`"qasr"` for līn) | Long and līn vowels before a letter still by the stop (176, 180–181). |
 | `fawatihAyn` | **6**, 4 | ʿAyn in the openings of Maryam and al-Shūrā (177). |
 | `openingMimNaql` | **6**, 2 | The opening mīm joined to the divine Name in Āl ʿImrān. |
@@ -89,7 +89,7 @@ changes the reading and that the entry names the other ways.
 | `alanIbdalLength` | **6**, 2 | Its alif in *āl-āna*, 10:51 and 10:91. |
 | `ulaStart` | **`original`**, `wasl-naql`, `lam-naql` | Starting on *al-ūlā* of 53:49 (231–233). |
 | `ashhaduFasl` | **`fasl`**, `no-fasl` | *A-ushhidū*, 43:18 (1022). |
-| `liAhaba` | **`ya`**, `hamza` | *Li-ahaba*, 19:18 (862). |
+| `liAhaba` | **`hamza`**, `ya` | *Li-ahaba*, 19:18 (862). Al-Taysīr names only the hamzah for Abū Nashīṭ, says al-Nashr. |
 | `anaKasra` | **`ithbat`**, `hadhf` | Alif of *anā* before a hamzah with kasrah (521). Before fatḥah and ḍammah it is always kept. |
 | `yatihiHa` | **`qasr`**, `sila` | *Yaʾtihi muʾminan*, 20:74 (162–163). |
 | `nimma`, `taaddu`, `yahiddi`, `yakhissimun` | **`ikhtilas`**, `sukun` | The vowel before the doubled letter (536, 612, 748, 988). |

@@ -1,3 +1,5 @@
+import { openingMimRules } from "../common/opening-rules.js";
+import { rootHaStops } from "../common/root-ha-stop.js";
 import type { Annotation } from "../../annotation.js";
 import { QALUN } from "../../riwayah.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
@@ -38,7 +40,7 @@ export const QALUN_PROFILE: SharedProfile = {
     (reading, params) => withMimJam(reading, params, PRONOMINAL_MIM),
     (reading, params) => withHaKinayah(reading, qalunHaPolicy(params)),
     withHadihiSila,
-    withFeminineOpenTaStop,
+    rootHaStops, withFeminineOpenTaStop,
     stopPerformance, taamannaReading, silenceHaJunction,
     (reading, params) => withInWordHamzas(reading, params, qalunInWordHamzaPolicy),
     (reading, params) => withCrossHamzas(reading, params, qalunCrossHamzaPolicy),
@@ -49,7 +51,7 @@ export const QALUN_PROFILE: SharedProfile = {
     (reading, params) => withMergerPartners(reading, QALUN_MERGER_PAIRS, params),
   ],
   ...recitationOutput(QALUN_MERGER_PAIRS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
-    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin, (reading) => clearConsonantRules(reading, qalunClearConsonants)]),
+    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin, openingMimRules, (reading) => clearConsonantRules(reading, qalunClearConsonants)]),
 };
 
 export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] {

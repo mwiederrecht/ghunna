@@ -60,7 +60,7 @@ export interface RiwayahParams {
   /** Qālūn's two stop readings of ātāniya in al-Naml. */
   ataniStop?: "ithbat" | "hadhf";
   /** Qālūn's two readings of li-ahaba in Maryam. */
-  liAhaba?: "ya" | "hamza";
+  liAhaba?: "hamza" | "ya";
   /** Qālūn's separating alif in a-ushhidū (43:18). */
   ashhaduFasl?: "fasl" | "no-fasl";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
@@ -88,6 +88,8 @@ export interface RiwayahParams {
   /** The great merger: full sukūn, with ishmām, or rawm instead of merging
    * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
   greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The lām of the Name after an inclined vowel, narā llāha (335–336). */
+  jalalahAfterImala?: "tafkhim" | "tarqiq";
   /** The words of the great merger with two ways (127–148). */
   greatMergerNamed?: "idgham" | "izhar";
   /** The final dāl of the opening ṣād before dhikr in Maryam (282). */

@@ -29,7 +29,9 @@ export function nasalAnalysis(reading: Reading): { annotations: Annotation[]; me
     else if (base === BEH) rule = "iqlab";
     else if (IKHFA_LETTERS.has(base)) rule = "ikhfa-haqiqi";
     if (rule) {
-      out.push(emitRule(reading, rule, item.origin, localEnd(item.origin, next), base));
+      // At a verse end the entry still covers the seat that bears the tanwīn.
+      const seat = reading.items[index + 1], bearing = tanwin && next.external && seat?.kind === "omitted" && seat.reason === "tanwin-seat" ? seat.origin.range[1] : undefined;
+      out.push(emitRule(reading, rule, item.origin, bearing ?? localEnd(item.origin, next), base));
       if (rule === "idgham-bighunnah" || rule === "idgham-bila-ghunnah" || rule === "idgham-shafawi") {
         if (!next.external) mergedTargets.add(`${target.origin.word}:${target.origin.letter}`);
         mergers.push({ first: item.origin, second: target.origin, rule });

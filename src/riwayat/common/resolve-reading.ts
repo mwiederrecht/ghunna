@@ -42,7 +42,8 @@ function waslStartVowel(positions: readonly ReadingPosition[], exceptions: Readi
   const noun = (a === BEH && b === NOON) || (a === MEEM && b === 0x0631) || (a === THEH && b === NOON) || (a === SEEN && b === MEEM);
   if (a !== LAM && positions[1]?.shadda && positions[1]?.vowel === "damma") return "damma";
   if (a !== LAM && !noun && positions[2]?.vowel === "damma") return exceptions.waslVerbVowel?.(positions);
-  return a === LAM ? "fatha" : "kasra";
+  // Iltaqā, iltaffa: this lām is a letter of the verb, not the article.
+  return a === LAM && (positions[1]!.shadda || isArticleLam(positions, 1)) ? "fatha" : "kasra";
 }
 
 /** Abū ʿAmr's two words with ḍammah among his kasrahs (495–497). */
