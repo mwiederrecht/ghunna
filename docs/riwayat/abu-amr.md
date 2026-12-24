@@ -169,5 +169,5 @@ skipped without them.
   against entry, each difference with its reason.
 - `abu-amr-whole-text`: every word stopped on and started from has a reading,
   one length on each long vowel, and no sounded letter called silent.
-- `abu-amr-teacher`, `abu-amr-stops`: the rules in three places with a near
+- `abu-amr-teacher`, `abu-amr-stops`, `abu-amr-labels`, `abu-amr-second-reading`: the rules in three places with a near
   miss, the options and the refused combinations.

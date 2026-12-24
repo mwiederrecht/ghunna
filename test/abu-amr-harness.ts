@@ -31,3 +31,6 @@ export function readingOf(who: Transmitter, surah: number, ayah: number, change:
     ...(previous ? { precedingText: previous, alignedPrecedingWords: aligned(ayah - 1) } : {}) });
   return readings[mode]!;
 }
+
+/** Long loops give way to the runner now and then, or it takes them for dead. */
+export const breathe = (): Promise<void> => new Promise((next) => setImmediate(next));

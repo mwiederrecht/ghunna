@@ -16,7 +16,7 @@ function explanation(a: Annotation, all: readonly Annotation[]): string {
   const counts = a.counts;
   switch (a.rule) {
     case "madd-munfasil": {
-      if (/hā antum/u.test(a.derivation)) return `${a.derivation}, ${counts} counts; it is never longer than the separated madd`;
+      if (/hā antum/u.test(a.derivation)) return `${a.derivation}; it is never longer than the separated madd`;
       const dropped = all.some((x) => x.rule === "hamzatayn-kalimatayn" && x.wajh?.selected === "isqat" && overlaps(x, a) && x.range[0] >= a.range[0]);
       return dropped ? `the hamzah that ended this word is dropped before the hamzah of the next: this alif has ${counts} counts here` :
         `a madd letter ends the word and the next word begins with a hamzah: ${counts} counts in this reading`;

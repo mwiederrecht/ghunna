@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { soundedWords } from "../src/riwayat/abu-amr/stream.js";
 import { derive } from "./abu-amr-derivation.js";
-import { corpusPresent, readingOf, verses } from "./abu-amr-harness.js";
+import { breathe, corpusPresent, readingOf, verses } from "./abu-amr-harness.js";
 
 /** The words of the core against the outcome of the tables, which the proof
  * compares with the printed texts. What the core reads through its own steps
@@ -22,9 +22,10 @@ const EXPLAINED: Record<string, string> = {
 const CONNECTED_IBDAL = /^(?:ā|ī|ū)(?:t|ḏ)/u; // iʾti after a word: the vowel before decides, the script keeps that of the start
 
 describe.skipIf(!corpusPresent)("the reading of the core, word by word", () => {
-  it.each(["duri", "susi"] as const)("%s", { timeout: 120_000 }, (who) => {
+  it.each(["duri", "susi"] as const)("%s", { timeout: 120_000 }, async (who) => {
     const heard = new Map<string, string>(), unread: string[] = [];
     for (const { sura_no: s, aya_no: a } of verses[who]) {
+      if (a % 40 === 0) await breathe();
       const reading = readingOf(who, s, a, who === "susi" ? { greatMergerVowel: "sukun" } : {});
       for (const w of soundedWords(reading)) heard.set(`${s}:${a}:${w.index}`, w.text);
       for (const i of reading.items) if (i.kind === "unresolved") unread.push(`${s}:${a}:${i.origin.word}`);

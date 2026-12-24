@@ -4,7 +4,7 @@ import { ABU_AMR_OPTIONS } from "../src/riwayat/abu-amr/engine.js";
 import { soundedWords } from "../src/riwayat/abu-amr/stream.js";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
-import { corpora, corpusPresent, PARAMS, readingOf, verses } from "./abu-amr-harness.js";
+import { breathe, corpora, corpusPresent, PARAMS, readingOf, verses } from "./abu-amr-harness.js";
 
 /** What must hold in every verse in every state. A stop on a word is also a
  * fresh start on the next. The run takes every twentieth verse; set
@@ -26,7 +26,7 @@ describe.skipIf(!corpusPresent)("every word, stopped on and started from", () =>
     const wrong: string[] = [];
     for (const [i, { sura_no: s, aya_no: a }] of verses[who].entries()) {
       if (i % STEP) continue;
-      await new Promise((next) => setImmediate(next)); // lets the runner breathe
+      await breathe();
       const text = corpora![who].get(s, a)!, words = tokenize(text, { profile: "kfgqpc" }).words.length;
       for (let stopAt = -1; stopAt < words; stopAt++) {
         const state = stopAt < 0 ? {} : { stopAt }, reading = readingOf(who, s, a, {}, state), { items } = reading;

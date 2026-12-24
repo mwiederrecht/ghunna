@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Annotation } from "../src/annotation.js";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
-import { corpora, corpusPresent, PARAMS, verses } from "./abu-amr-harness.js";
+import { breathe, corpora, corpusPresent, PARAMS, verses } from "./abu-amr-harness.js";
 
 /** The signs of the printed texts beside the entries, class by class. They
  * are evidence from outside: no rule reads them. Each word where a sign and an
@@ -42,10 +42,11 @@ const CLASSES: Record<string, Class> = {
 };
 
 describe.skipIf(!corpusPresent)("the printed signs", () => {
-  it.each(["duri", "susi"] as const)("%s", { timeout: 120_000 }, (who) => {
+  it.each(["duri", "susi"] as const)("%s", { timeout: 120_000 }, async (who) => {
     // The print of al-Duri marks the longer munfasil.
     const riwayah = { ...PARAMS[who], ...(who === "duri" ? { maddMunfasil: 4 } : {}) }, words: Word[] = [];
     for (const [i, { sura_no: s, aya_no: a }] of verses[who].entries()) {
+      if (i % 40 === 0) await breathe();
       const r = annotateVerse(s, a, { corpus: corpora![who], riwayah }), chars = [...r.text];
       for (const w of tokenize(r.text, { profile: "kfgqpc" }).words) words.push({ text: chars.slice(w.start, w.end).join(""), first: w.index === 0, verse: `${s}:${a}:${w.index}`,
         lastOfSurah: verses[who][i + 1]?.sura_no !== s, labels: r.annotations.filter((x) => x.range[0] >= w.start && x.range[0] < w.end) });
