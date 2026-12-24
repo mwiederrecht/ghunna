@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF_MAKSURA } from "../../chars.js";
+import { ALEF_MAKSURA, LAM } from "../../chars.js";
 import { SHUBAH, type RiwayahParams } from "../../riwayah.js";
 import { tokenize, type TokenizedVerse, type Vowel } from "../../tokenizer.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
@@ -15,7 +15,9 @@ import { withMimJam } from "../common/mim-jam.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import type { Reading, ReadingItem } from "../common/phonology.js";
+import { openingMimRules } from "../common/opening-rules.js";
 import { PRONOMINAL_MIM } from "../common/plural-mim.js";
+import { rootHaStops } from "../common/root-ha-stop.js";
 import { silenceHaJunction } from "../common/silence-ha.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { surahJoinPass } from "../common/surah-join.js";
@@ -24,6 +26,13 @@ import { wordChoiceRules } from "../common/word-choices.js";
 import { shubahInclinations, type InclinedLetter } from "./inclination.js";
 import { SHUBAH_MERGER_PAIRS } from "./mergers.js";
 import { SHUBAH_READER, shubahReading } from "./reading.js";
+
+/** 928: al-aykati in 26:176 and 38:13 with the article, whose alif is not
+ * written there. No word of his begins with a still lām otherwise. */
+function unwrittenArticle(reading: Reading): Reading {
+  return { ...reading, items: reading.items.map((item, i): ReadingItem => item.kind === "consonant" && item.base === LAM && item.sakin &&
+    item.origin.letter === 0 && reading.items[i + 1]?.kind === "hamzah" ? { ...item, article: true } : item) };
+}
 
 /** Give the dotted letters of the table their sound (536, 832, 847). */
 function dottedLetters(reading: Reading): Reading {
@@ -77,15 +86,15 @@ export const SHUBAH_PROFILE: SharedProfile = {
   inputProfile: "kfgqpc",
   read: shubahReading,
   transforms: [
-    dottedLetters, interrogativeWasl,
+    dottedLetters, unwrittenArticle, interrogativeWasl,
     (reading, params) => withMimJam(reading, { ...params, mimJam: "sukun" }, PRONOMINAL_MIM),
     (reading, params) => withHaKinayah(reading, { ...SHUBAH_READER.haPolicy(params), ...(params.stopHaKinayah ? { stopApproach: params.stopHaKinayah } : {}) }),
-    withHadihiSila, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
+    rootHaStops, withHadihiSila, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
     withShubahInclinations,
     withNakhluqkum,
     (reading, params) => withMergerPartners(reading, SHUBAH_MERGER_PAIRS, params),
   ],
-  ...recitationOutput(SHUBAH_MERGER_PAIRS, [haKinayahRules, inclinationRules, lexicalRules, wordChoiceRules, surahJoin,
+  ...recitationOutput(SHUBAH_MERGER_PAIRS, [haKinayahRules, inclinationRules, lexicalRules, wordChoiceRules, openingMimRules, surahJoin,
     (reading) => clearConsonantRules(reading, clearInDispute("ʿĀṣim", "Shuʿbah"))]),
 };
 
@@ -107,6 +116,10 @@ function check(params: RiwayahParams): void {
     if (!allowed) throw new RangeError(`${key} cannot be changed: al-Shāṭibiyyah gives Shuʿbah one way there, ${SHUBAH[key] === undefined ? "or the choice belongs to another recitation" : JSON.stringify(SHUBAH[key])}`);
     if (!allowed.includes(value as string | number)) throw new RangeError(`Shuʿbah has ${key} ${allowed.join(" or ")}`);
   }
+  // Al-Nashr I, 360–361: six on a final hamzah counts the passing sukūn as a
+  // cause, and whoever counts it lengthens before the other letters too.
+  if (params.maddMuttasilStop === 6 && params.maddArid === 2)
+    throw new RangeError("Six counts on a final hamzah (maddMuttasilStop) go with a lengthened maddArid, 4 or 6, not with 2 (al-Nashr I, 360–361)");
 }
 
 /** Experimental: see docs/riwayat/shubah.md. */

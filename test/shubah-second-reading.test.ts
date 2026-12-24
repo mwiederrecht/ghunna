@@ -1,7 +1,6 @@
 /** Shuʿbah, read a second time from the books. Every expectation was written
  * from al-Shāṭibiyyah (with al-Wāfī), al-Taysīr, al-Nashr or Ghayth al-Nafʿ
- * before the library was asked. `it.fails` marks a class that it still gets
- * wrong; drop the mark when the class is mended.
+ * before the library was asked. All are mended.
  *
  * Places are sūrah:āyah:word, Kūfan count, words from 0. */
 import { existsSync, readFileSync } from "node:fs";
@@ -58,7 +57,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: words without a reading", (
   // The neighbour of a changed word, or the changed word itself, has no entry
   // at all. Lines 742, 816 and 891 change the word beside it, 664 the word of
   // 6:124; at 18:1 he does not pause (830), so the tanwīn meets the next qāf.
-  it.fails("reads every word, joined", () => {
+  it("reads every word, joined", () => {
     expect(lacks({
       "6:55:2": ["hamzat-wasl", "lam-qamariyyah", "madd-badal", "madd-tabii"],
       "10:5:20": ["hamzat-wasl", "lam-qamariyyah", "madd-badal", "madd-tabii"],
@@ -68,7 +67,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: words without a reading", (
       "18:1:10": ["ikhfa-haqiqi"],
     }, (w) => ask(w))).toEqual([]);
   });
-  it.fails("reads every word, stopped", () => {
+  it("reads every word, stopped", () => {
     expect(lacks({
       "6:55:2": ["madd-arid-lissukun", "waqf-vowel"], "10:5:20": ["madd-arid-lissukun", "waqf-vowel"],
       "17:7:10": ["waqf-ta-marbuta"], "21:88:7": ["madd-arid-lissukun"], "6:124:17": ["ra-tarqiq", "waqf-vowel"], "18:1:10": ["madd-iwad"],
@@ -76,18 +75,18 @@ describe.skipIf(!present)("Shuʿbah, second reading: words without a reading", (
   });
   // jīʾa is written with an alif that is not read. Its long yāʾ stands before
   // a hamzah in one word (168; Tuḥfah 42, 43).
-  it.fails("lengthens jīʾa", () => {
+  it("lengthens jīʾa", () => {
     expect(["39:69:6", "89:23:0"].filter((p) => !ask(at(p)).some((a) => a.rule === "madd-muttasil" && a.counts === 4))).toEqual([]);
   });
   // The hamzah of masʾūlūn has no seat here. The wāw after it is its long ū,
   // which the library calls silent.
-  it.fails("sounds the first long ū of masʾūlūn in 37:24", () => {
+  it("sounds the first long ū of masʾūlūn in 37:24", () => {
     const got = rules(ask(at("37:24:2")));
     expect(got.includes("madd-badal") && !got.includes("silent")).toBe(true);
   });
   // 1040: wa-yabluwa has an open wāw. A vowelled wāw is no madd letter, and
   // the alif after it is only written.
-  it.fails("does not lengthen wa-yabluwa before akhbārakum (47:31)", () => {
+  it("does not lengthen wa-yabluwa before akhbārakum (47:31)", () => {
     expect(rules(ask(at("47:31:6"))).filter((r) => r.startsWith("madd-"))).toEqual([]);
   });
 });
@@ -99,14 +98,14 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
   const ROOT_MIM = /^[فل]?[أيتن](?:حكم|كتم)$/u;
   const pluralMim = WORDS.filter((w) => /[هكت]\u064f?\u0650?مُ$/u.test(vowelled(w.text)) && !ROOT_MIM.test(letters(w.text)) && beforeWasl(w));
   it("finds the plural mīm before a connecting hamzah", () => expect(pluralMim.length).toBeGreaterThan(500));
-  it.fails("offers no rawm or ishmām on the plural mīm", () => {
+  it("offers no rawm or ishmām on the plural mīm", () => {
     expect(pluralMim.filter((w) => signs(w).length).map((w) => w.at)).toEqual([]);
   });
   // Al-Nashr II 122 to 123 and 125: the dhāl of yawmaʾidhin and ḥīnaʾidhin is
   // still by origin; its kasra came with the tanwīn and goes with it.
   const idhin = WORDS.filter((w) => /(?:يوم|حين)ئذ$/u.test(letters(w.text)));
   it("finds yawmaʾidhin and ḥīnaʾidhin", () => expect(idhin).toHaveLength(71));
-  it.fails("offers no rawm on yawmaʾidhin and ḥīnaʾidhin", () => {
+  it("offers no rawm on yawmaʾidhin and ḥīnaʾidhin", () => {
     expect(idhin.filter((w) => signs(w).length).map((w) => w.at)).toEqual([]);
   });
   // The same page: a letter still by origin that takes a vowel only for the
@@ -116,14 +115,14 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
     "يوفق يشاقق واترك نهلك يتبدل وليملل فليتوكل بل تدخل يضلل فسل يرسل وسل يجعل ادخل فليعمل يدخل هل ورتل نجعل فمهل أم يعلم وأقم أقم قم " +
     "لمن ولئن لئن عن وعن أفمن يكن يلعن ممن يهن يسكن ولمن بمن بدت فصلت اجتمعت وعنت خلت اقتربت انشقت وانشقت وقعت رجت وبست والتفت دكت " +
     "لو ولو وألو يطع تطع وحرض حرض يشإ فاقصص واصنع اصنع ونتبع نتبع تتبع فاصفح وليستعفف يفتح يفسح يرفع فارجع ارجع يستمع سبح فليتنافس يايس طرفي يصحبي يدي ثلثي").split(" "));
-  const helped = WORDS.filter((w) => beforeWasl(w) && (/ِ$/u.test(vowelled(w.text)) && HELPED.has(letters(w.text.replace(/ٱ/gu, "ا"))) || /َوُاْ$/u.test(vowelled(w.text))));
+  const helped = WORDS.filter((w) => beforeWasl(w) && (/[^ّ]ِ$/u.test(vowelled(w.text)) && HELPED.has(letters(w.text.replace(/ٱ/gu, "ا"))) || /َوُاْ$/u.test(vowelled(w.text))));
   it("finds the helping vowels", () => expect(helped.length).toBeGreaterThan(300));
-  it.fails("offers no rawm or ishmām on a helping vowel", () => {
+  it("offers no rawm or ishmām on a helping vowel", () => {
     expect(helped.filter((w) => signs(w).length).map((w) => w.at)).toEqual([]);
   });
   // 370: a ḍammah takes rawm and ishmām, a kasra rawm. The dispute of 374 and
   // 375 is about the pronoun; here the hāʾ belongs to the root.
-  it.fails("treats the root hāʾ of wujūh, fawākih and tukrihu as any letter", () => {
+  it("treats the root hāʾ of wujūh, fawākih and tukrihu as any letter", () => {
     const wanted = { "20:111:1": "rawm ishmam", "67:27:4": "rawm ishmam", "23:19:9": "rawm ishmam", "37:42:0": "rawm ishmam", "10:99:10": "rawm ishmam", "22:72:7": "rawm" };
     expect(Object.entries(wanted).filter(([place, ways]) => signs(at(place)).join(" ") !== ways).map(([place]) => place)).toEqual([]);
   });
@@ -136,7 +135,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
     expect(hiya.length).toBeGreaterThan(50);
     expect(hiya.filter((w) => !rules(stopped(w)).includes("madd-tabii")).map((w) => w.at)).toEqual([]);
   });
-  it.fails("lengthens huwa and its like at a stop", () => {
+  it("lengthens huwa and its like at a stop", () => {
     expect(openWaw.filter((w) => !stopped(w).some((a) => a.rule === "madd-tabii" && a.range[1] >= w.end - 4)).map((w) => w.at)).toEqual([]);
   });
 });
@@ -144,7 +143,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
 describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", () => {
   // Tuḥfah 52: the lengthened opening letter is heavy when it merges, light
   // when it does not. 281: he merges both nūns into the wāw.
-  it.fails("calls yā-sīn and nūn heavy where their nūn merges", () => {
+  it("calls yā-sīn and nūn heavy where their nūn merges", () => {
     expect(["36:1:0", "68:1:0"].filter((p) => !rules(ask(at(p))).includes("madd-lazim-harfi-muthaqqal"))).toEqual([]);
   });
   it("calls them light at a stop, where it does not", () => {
@@ -156,20 +155,20 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
     entries.some((b) => b.rule === "imala-kubra" && b.range[0] >= a.range[0] && b.range[0] <= a.range[1] + 1)).map((a) => ({ a, w: WORDS[i]! })))
     .filter(({ w }) => w.at !== "9:109:16");
   it("finds the rāʾ that is light by inclination", () => expect(inclinedRa).toHaveLength(43));
-  it.fails("explains a rāʾ that is light by inclination by the inclination", () => {
+  it("explains a rāʾ that is light by inclination by the inclination", () => {
     expect(inclinedRa.filter(({ a }) => !/im[āa]l|inclin/iu.test(a.derivation)).map(({ w }) => w.at)).toEqual([]);
   });
   // 309 and 875: what he inclines at the stop is the word's own alif, from a
   // yāʾ. An alif that only replaces the tanwīn is not inclined.
-  it.fails("does not call the inclined alif of suwan and sudan a substitute for the tanwīn", () => {
+  it("does not call the inclined alif of suwan and sudan a substitute for the tanwīn", () => {
     expect(["20:58:13", "75:36:4"].filter((p) => rules(stopped(at(p))).includes("madd-iwad"))).toEqual([]);
   });
   // 177 gives ʿayn six or four; al-Nashr I 361 gives a final hamzah six at a
   // stop. The words of the entry must not name another length than its number.
-  it.fails("does not say six counts of an ʿayn of four", () => {
+  it("does not say six counts of an ʿayn of four", () => {
     expect(["19:1:0", "42:2:0"].filter((p) => ask(at(p), {}, { fawatihAyn: 4 }).some((a) => a.counts === 4 && a.derivation.includes("six counts")))).toEqual([]);
   });
-  it.fails("does not say four to five counts of a final hamzah stopped on with six", () => {
+  it("does not say four to five counts of a final hamzah stopped on with six", () => {
     expect(["2:19:3", "2:142:1"].filter((p) => stopped(at(p), { maddMuttasilStop: 6 }).some((a) => a.rule === "madd-muttasil" && a.counts === 6 && a.derivation.includes("4–5")))).toEqual([]);
   });
   // The library names a letter that is written and not read (Jazariyyah 7, 8)
@@ -177,7 +176,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   // after the open wāw of yaʿfuwa.
   const SILENT = /[\u0627\u064a]\u0652/u;
   const unread = WORDS.filter((w) => SILENT.test(w.text));
-  it.fails("names every letter that is written and not read", () => {
+  it("names every letter that is written and not read", () => {
     const missing = unread.filter((w) => {
       const points = [...w.text], silent = points.flatMap((c, i) => /[\u0627\u064a]/u.test(c) && points[i + 1] === "\u0652" ? [w.start + i] : []);
       const got = ask(w).filter((a) => a.rule === "silent").map((a) => a.range[0]);
@@ -187,14 +186,14 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   });
   // Tuḥfah 22, 23: a still mīm is clear before every letter but bāʾ and mīm.
   // At the end of a verse the library says so of every mīm but the openings'.
-  it.fails("names the clear mīm of the openings joined to the next verse", () => {
+  it("names the clear mīm of the openings joined to the next verse", () => {
     const openings = [2, 7, 13, 26, 28, 29, 30, 31, 32, 40, 41, 42, 43, 44, 45, 46].map((s) => at(`${s}:1:0`)).filter((w) => /م\u0653?$/u.test(vowelled(w.text)));
     expect(openings.length).toBeGreaterThan(10);
     expect(openings.filter((w) => !rules(ask(w)).includes("izhar-shafawi")).map((w) => w.at)).toEqual([]);
   });
   // 928: in al-Shuʿarāʾ and Ṣād he reads al-aykati with a still lām and a
   // hamzah, as in the two other sūrahs; only the spelling is short.
-  it.fails("names the article of al-aykah where its alif is not written", () => {
+  it("names the article of al-aykah where its alif is not written", () => {
     expect(["26:176:2", "38:13:4"].filter((p) => !rules(ask(at(p))).includes("lam-qamariyyah"))).toEqual([]);
   });
 });
@@ -202,7 +201,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
 describe.skipIf(!present)("Shuʿbah, second reading: what goes together", () => {
   // Al-Nashr I 361: who does not count the passing sukūn stops on al-samāʾ as
   // he joins it, and on al-kitāb with two; who counts it lengthens both.
-  it.fails("refuses six on a final hamzah beside two before other letters", () => {
+  it("refuses six on a final hamzah beside two before other letters", () => {
     expect(() => stopped(at("2:19:3"), { maddMuttasilStop: 6, maddArid: 2 })).toThrow();
   });
   it("accepts the two consistent ways", () => {
