@@ -9,10 +9,11 @@ import type { Annotation } from "./annotation.js";
 import { CORPUS_LINES } from "./corpus-data.js";
 import { annotate, annotateTokens, type AnnotateOptions } from "./engine.js";
 import { withBasmalah, type BasmalahPerformance, type BasmalahResult } from "./riwayat/common/basmalah.js";
-import { usesSharedCore } from "./riwayat/registry.js";
+import { textSlips, usesSharedCore } from "./riwayat/registry.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 import type { SharedAnnotateOptions, VerseReadings } from "./riwayat/common/core.js";
+import { mendedCorpus } from "./riwayat/common/text-slips.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
@@ -84,6 +85,7 @@ export function annotateVerse(
 ): VerseAnnotationResult {
   const riwayah = opts.riwayah ?? HAFS_SHATIBIYYAH;
   if (riwayah.inputProfile === "kfgqpc" && opts.corpus === undefined) throw new TypeError("KFGQPC riwayah requires a caller-supplied corpus");
+  if (opts.corpus && textSlips(riwayah.id)) opts = { ...opts, corpus: mendedCorpus(opts.corpus, textSlips(riwayah.id)) };
   const text = opts.corpus === undefined ? getVerseText(surah, ayah) : opts.corpus.get(surah, ayah);
   if (text === undefined) throw new RangeError(`No such verse: ${surah}:${ayah}`);
   const nextInSurah = riwayah.inputProfile === "kfgqpc" ? opts.corpus?.get(surah, ayah + 1) : undefined;

@@ -8,12 +8,23 @@ import type { TokenizedVerse } from "../tokenizer.js";
 import { annotateWarshPartial } from "./warsh/engine.js";
 import { annotateQalunPartial } from "./qalun/engine.js";
 import { annotateShubah } from "./shubah/engine.js";
+import { TEXT_SLIPS } from "./ibn-kathir/text-slips.js";
+import type { TextSlip } from "./common/text-slips.js";
+import { annotateBazziPartial, annotateQunbulPartial } from "./ibn-kathir/engine.js";
+
+/** Words that the edition of a recitation writes against its reading. */
+const SLIPS: Readonly<Record<string, readonly TextSlip[]>> = {
+  "bazzi-shatibiyyah": TEXT_SLIPS.bazzi, "qunbul-shatibiyyah": TEXT_SLIPS.qunbul,
+};
+export const textSlips = (id: string): readonly TextSlip[] | undefined => Object.hasOwn(SLIPS, id) ? SLIPS[id] : undefined;
 
 export type RiwayahPass = (verse: TokenizedVerse, opts: AnnotateOptions) => Annotation[];
 
 const SHARED: Readonly<Record<string, RiwayahPass>> = {
   "qalun-abu-nashit-shatibiyyah": annotateQalunPartial,
   "shubah-shatibiyyah": annotateShubah,
+  "bazzi-shatibiyyah": annotateBazziPartial,
+  "qunbul-shatibiyyah": annotateQunbulPartial,
 };
 
 export const usesSharedCore = (id: string) => Object.hasOwn(SHARED, id);

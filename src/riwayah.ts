@@ -114,9 +114,32 @@ export interface RiwayahParams {
   /** Treatment of the second hamzah in jāʾa āli. */
   jaaAlHamza?: "tashil" | "ibdal-2" | "ibdal-6";
   /** Length before the softened hamzah of al-lāʾī in continuation. */
-  allaiWasl?: 2 | 6;
+  allaiWasl?: 2 | 6 | "ibdal-6" | "tashil-4" | "tashil-2";
   /** Stop on al-lāʾī: replacement, or softening with rawm. */
-  allaiStop?: "ibdal-6" | "rawm-tashil-2" | "rawm-tashil-6";
+  allaiStop?: "ibdal-6" | "rawm-tashil-2" | "rawm-tashil-4" | "rawm-tashil-6";
+  /** Al-Bazzī's sākin yāʾ of al-lāʾī before yaʾisna (131). */
+  allaiYaisna?: "izhar" | "idgham";
+  /** Al-Bazzī's hamzah of la-aʿnatakum (509). */
+  laanatakum?: "tashil" | "tahqiq";
+  /** Ibn Kathīr's lām without alif, or al-Bazzī's second way with it, in
+   * wa-la-adrākum and la-uqsimu (744). */
+  laQasam?: "hadhf" | "ithbat";
+  /** Al-Bazzī's yaʾyasu and its forms: an alif, or the hamzah (782). */
+  yayas?: "ibdal" | "tahqiq";
+  /** Qunbul's hamzah in al-sūq and sūqihi (938). */
+  suqHamza?: "hamz" | "hamz-waw";
+  /** Qunbul's raʾāhu in al-ʿAlaq (1115). */
+  raahuAlaq?: "qasr" | "madd";
+  /** Al-Bazzī's possessive yāʾ in wa-liya dīn (415). */
+  waliyaDin?: "sukun" | "fath";
+  /** Al-Bazzī's stop on fīma, mimma, ʿamma, lima and bima (386). */
+  interrogativeMaStop?: "ha" | "no-ha";
+  /** Ibn Kathīr's stop on yunādi in Qāf (1045). */
+  yunadiStop?: "ithbat" | "hadhf";
+  /** Qunbul's stop on bi-l-wādi in al-Fajr (427). */
+  wadiStop?: "ithbat" | "hadhf";
+  /** The sākin yāʾ before the doubled nūn of the two duals (177, 593). */
+  doubledNunLin?: 2 | 4 | 6;
   /** The second hamzah in interrogative araʾayta and its inflections. */
   araayta?: "ibdal" | "tashil";
   /** Stop on singular araʾayta: general tashīl or the al-Dānī ibdāl transmission. */
@@ -234,3 +257,12 @@ export const SHUBAH: RiwayahParams = {
   maddArid: 6, maddLinStop: 6,
   noonYasin: "idgham", noonQalam: "idgham", surahBoundary: "basmalah", feminineOpenTaStop: "ta",
 };
+/** Experimental: Ibn Kathīr through al-Bazzī and Qunbul. What each option can
+ * be, and which way comes first, is in src/riwayat/ibn-kathir/options.ts. */
+const IBN_KATHIR: Omit<RiwayahParams, "id" | "name"> = {
+  // Shāṭibiyyah 111, 158–159, 168–170, 176, 378, 495–498.
+  maddMunfasil: 2, maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6, maddArid: 6, saktSites: [], inputProfile: "kfgqpc",
+  waslSakinVowel: "follow-start", mimJam: "sila", feminineOpenTaStop: "ha", surahBoundary: "basmalah", noonYasin: "izhar", noonQalam: "izhar", yalhath: "izhar",
+};
+export const BAZZI: RiwayahParams = { id: "bazzi-shatibiyyah", name: { arabic: "البزي عن ابن كثير من الشاطبية", english: "al-Bazzī ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "izhar" };
+export const QUNBUL: RiwayahParams = { id: "qunbul-shatibiyyah", name: { arabic: "قنبل عن ابن كثير من الشاطبية", english: "Qunbul ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "idgham" };
