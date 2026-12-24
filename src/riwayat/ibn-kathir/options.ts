@@ -60,6 +60,7 @@ export const OPTIONS = {
   raMisrStop: both(["tafkhim", "tarqiq"], [355, 356, 357], "the rāʾ of Miṣr has both weights at a stop"),
   raQitrStop: both(["tarqiq", "tafkhim"], [355, 356, 357], "the rāʾ of al-qiṭr has both weights at a stop"),
   raZaidahStop: both(["tarqiq", "tafkhim"], [355, 356, 357], "the rāʾ of fa-sri has both weights at a stop"),
+  startOnNaqlArticle: both(["hamzat-wasl", "lam"], [226], "a start on al-ismu (49:11) has the hamzah of the article or its lām"),
   stopVowel: both(["sukun", "rawm", "ishmam"], [365, 367, 368, 369], "a stop is made with sukūn, rawm or ishmām"),
   stopHaKinayah: both(["restricted", "allow-all"], [374, 375], "the two approaches to the hāʾ of the pronoun at a stop"),
 } as const satisfies Partial<Record<keyof RiwayahParams, Option>>;

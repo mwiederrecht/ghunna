@@ -19,7 +19,7 @@ import { withSpecialMergers } from "../common/special-mergers.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { taamannaReading } from "../common/taamanna.js";
 import { crossPolicy, inWordPolicy, joinedWaw } from "./hamzas.js";
-import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, MERGER_PAIRS, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
+import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, lamStart, MERGER_PAIRS, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
 import type { Transmitter } from "./lexical.js";
 import { explained, joinedWays } from "./explanations.js";
 import { checkOptions } from "./options.js";
@@ -32,7 +32,7 @@ const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
     inputProfile: "kfgqpc",
     read: ibnKathirReader(reader, params),
     transforms: [
-      interrogativeWasl, namedTashil, wordEnd,
+      interrogativeWasl, namedTashil, wordEnd, lamStart(reader),
       (reading, chosen) => withMimJam(reading, chosen, IBN_KATHIR_MIM),
       (reading, chosen) => withHaKinayah(reading, ibnKathirHaPolicy(reader)(chosen)),
       withHadihiSila, withFeminineOpenTaStop, openTaStop(reader),

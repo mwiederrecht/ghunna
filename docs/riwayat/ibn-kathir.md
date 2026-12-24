@@ -91,6 +91,7 @@ not have is refused, with the reason and the line.
 | `raFirq` | `tarqiq`, `tafkhim` | `tarqiq`, `tafkhim` | 26:63 (350–351) |
 | `raMisrStop` | `tafkhim`, `tarqiq` | `tafkhim`, `tarqiq` | Stop on *Miṣr* (355–357) |
 | `raQitrStop` | `tarqiq`, `tafkhim` | `tarqiq`, `tafkhim` | Stop on *al-qiṭr*, 34:12 |
+| `startOnNaqlArticle` | `hamzat-wasl`, `lam` | the same | A start on *al-ismu*, 49:11 (al-Nashr 1:416) |
 | `raZaidahStop` | `tarqiq`, `tafkhim` | `tarqiq`, `tafkhim` | Stop on *fa-sri* (al-Nashr 2:111) |
 | `stopVowel` | `sukun`, `rawm`, `ishmam` | the same | Where the vowel allows it (365–373) |
 | `stopHaKinayah` | `restricted`, `allow-all` | the same | Hāʾ of the pronoun (374–375) |
@@ -114,9 +115,11 @@ to the basmalah and stopping there is refused (107).
 
 ## Where the sources differ
 
-- **65:4, the sākin yāʾ before yaʾisna.** Al-Wāfī on 131 accepts a clear and a
-  merged yāʾ. Ghayth al-Nafʿ 1:590 reports only the clear one from al-Dānī and
-  its author's teachers. Both are offered, the clear one first.
+- **65:4, the sākin yāʾ before yaʾisna.** The clear yāʾ is the way of al-Dānī
+  and al-Shāṭibī, given for Abū ʿAmr and by analogy for al-Bazzī. The merged
+  one is the way of Ibn al-Bādhish and Abū Shāmah. Al-Nashr 1:284–285 takes
+  both, and al-Wāfī on 131 accepts both. Ghayth al-Nafʿ 1:590 follows the clear
+  one. Both are offered, the clear one first, and each entry says whose it is.
 - **The length before a dropped hamzah.** Al-Wāfī prefers two counts,
   al-Taysīr 1:33–34 four. Both are offered, two first.
 - **The līn before the doubled nūn.** Al-Wāfī has six and four. Ghayth
@@ -130,6 +133,18 @@ to the basmalah and stopping there is refused (107).
   the sukūn and Qunbul the fatḥah.
 - **The takbīr** at the end of the Qurʾan (1126–1133) is a choice of the
   session and stands in no entry.
+
+## Slips of the printed text
+
+`annotateVerse` shows and annotates these words mended, so the ranges count in
+the text it returns. The mending applies only where the edition holds the slip.
+
+| Place | Edition | Printed | Shown | Why |
+| --- | --- | --- | --- | --- |
+| 4:135 | Qunbul | kasrah on the still nūn, fatḥah on the zāy | *unzila* | 610 |
+| 10:16 | Qunbul | alif without the sign of silence | the sign added | 744 |
+| 20:70 | Qunbul | the dot of a softened second hamzah | one hamzah | 190 |
+| 81:24 | both | ḍād and ẓāʾ together | ẓāʾ | 1104 |
 
 ## Proof
 

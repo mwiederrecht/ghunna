@@ -30,8 +30,8 @@ export async function wholeText(reader: Transmitter, mode: "continue" | "stop", 
   const text = corpus(reader), riwayah = { ...PARAMS[reader], ...options }, wrong = new Set<string>();
   await withSounds(reader, async (sounds) => {
     for (let surah = 1; surah <= 114; surah++) for (let ayah = (await rest(), 1); text.get(surah, ayah) !== undefined; ayah++) {
-      const { annotations } = annotateVerse(surah, ayah, { corpus: text, riwayah, mode }), { items } = sounds();
-      const printed = [...text.get(surah, ayah)!], places = new Map<string, Placed[]>();
+      const { annotations, text: shown } = annotateVerse(surah, ayah, { corpus: text, riwayah, mode }), { items } = sounds();
+      const printed = [...shown], places = new Map<string, Placed[]>();
       const say = (what: string, word: number) => wrong.add(`${what} ${surah}:${ayah}:${word}`);
       for (const item of items) if ("origin" in item) { const key = item.origin.range.join(); places.set(key, [...places.get(key) ?? [], item]); }
       const stopped = (word: number) => items.some((item) => item.kind === "word-boundary" && item.afterWord === word && item.stop);

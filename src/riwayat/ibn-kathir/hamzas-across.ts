@@ -37,6 +37,9 @@ export function crossHamzas(word: string, next: string): CrossHamzas | undefined
 
 /** Bi-s-sūʾi illā, where al-Bazzī's hamzah can merge into the wāw (204). */
 export const SUI_SITES = new Set(["12:53:6"]);
+/** The merger has no madd left before it. The softened hamzah keeps four
+ * counts or two (208). */
+export const SUI_WAYS = ["ibdal-idgham", "tashil-4", "tashil-2"] as const;
 
 const REPLACEMENT = { fath: "alif", kasr: "ya", damm: "waw" } as const;
 

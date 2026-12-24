@@ -7,7 +7,6 @@ describe.skipIf(!hasPrints)("the output for Qunbul beside the signs of the print
     "The print has no maddah on this wāw, which Ibn Kathīr reads long before the hamzah (816–817).": ["maddah 17:7:11"],
     "177 with 593: printed at alladhaynni, not at hātaynni.": ["maddah 28:27:7"],
     "A dot for the ishmām of taʾmannā, not for a hamzah (773).": ["changed hamzah 12:11:5"],
-    "Print slips, see print-slips.ts.": ["vowel 4:135:13", "changed hamzah 20:70:1"],
     "191: a small wāw stands for the first hamzah, the dot is on the second.": ["changed hamzah 7:122:2"],
     "794: a small yāʾ in place of the tanwīn. It is read at a stop only.": ["13:8:14", "13:12:34", "13:34:38", "13:35:13", "13:38:19", "16:96:6"].flatMap((at) => [`vowel ${at}`, `link ${at}`])
       .concat(["13:34:38", "13:35:13", "13:38:19", "16:96:6"].map((at) => `tanwin ${at}`)),

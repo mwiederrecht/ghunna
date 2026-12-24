@@ -9,7 +9,7 @@ describe.skipIf(!hasPrints)("every row that names a place, for Qunbul", () => {
     // Rows proven, by table and by the way of proving them.
     expect(proven).toEqual({
       "farsh, replaced": 884, "farsh, removed": 690,
-      "unpaired, removed": 3, "possessive yāʾ, removed": 215, "added yāʾ, removed": 26, "added yāʾ, replaced": 36, "stop forms, replaced": 10, "open tāʾ, removed": 6, "stopped rāʾ, removed": 5,
+      "unpaired, removed": 3, "possessive yāʾ, removed": 215, "added yāʾ, removed": 26, "added yāʾ, replaced": 36, "stop forms, replaced": 10, "open tāʾ, removed": 6, "stopped rāʾ, removed": 5, "al-ismu, removed": 1,
       "joined wāw, removed": 2, "special mergers, removed": 2,
     });
   }, 120_000);

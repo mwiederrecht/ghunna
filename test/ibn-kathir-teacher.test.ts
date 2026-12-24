@@ -63,7 +63,9 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
     expect(word(Q, "7:32:5", "joined", { doubleHamzaWords: "ibdal" })).toContain("madd-tabii 2");
     expect(word(Q, "15:61:2", "joined", { jaaAlHamza: "ibdal-6" })).toContain("madd-lazim-kalimi-mukhaffaf 6 6");
     expect(word(B, "12:53:6")).toContain("hamzatayn-kalimatayn ibdal-idgham");
-    expect(word(B, "12:53:6", "joined", { suiIlla: "tashil" })).toEqual(expect.arrayContaining(["madd-muttasil 4 4", "hamzatayn-kalimatayn tashil"]));
+    expect(word(B, "12:53:6", "joined", { suiIlla: "tashil" })).toEqual(expect.arrayContaining(["madd-muttasil 4 4", "hamzatayn-kalimatayn tashil-4"]));
+    expect(word(Q, "2:30:12", "joined", { doubleHamzaWords: "ibdal" })).toContain("hamzatayn-kalimatayn ibdal-6");
+    expect(word(Q, "7:32:5", "joined", { doubleHamzaWords: "ibdal" })).toContain("hamzatayn-kalimatayn ibdal-2");
   });
   it("changes the second of two hamzahs with two vowels (209–212)", () => {
     for (const [place, way] of [["2:12:12", "ibdal-waw"], ["2:233:9", "ibdal-ya"], ["2:132:3", "tashil"], ["23:44:7", "tashil"], ["2:141:18", "ibdal-waw"]] as const) for (const reader of [B, Q]) {

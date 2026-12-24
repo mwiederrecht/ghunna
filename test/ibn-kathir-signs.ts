@@ -49,6 +49,8 @@ export async function disagreements(reader: Transmitter): Promise<{ found: strin
         const shared = mine.filter((item) => item.kind === "hamzah").length > 0 && (long || mine.filter((item) => item.kind === "hamzah" || item.kind === "consonant").length > 1);
         const changed = mine.some((item) => item.kind === "hamzah" && (item.state === "softened" || item.state === "replaced"));
         const rule = first(letter.start, (entry) => NASAL.test(entry.rule))?.rule ?? "none";
+        // The text shown has no letter that the reading replaces by another.
+        if (!/[اوىيٱلۥۦٰ]/u.test(String.fromCodePoint(letter.base))) say("letter", mine.some((item) => item.kind !== "omitted"), at);
         // 168–178: the maddah where a madd is longer than two counts.
         const longer = first(letter.start, (entry) => /^madd-/u.test(entry.rule) && (entry.counts ?? 0) > 2);
         if (longer?.rule !== "madd-arid-lissukun" && !(stopped && longer?.rule === "madd-lin")) say("maddah", has(raw, 0x0653) === !!longer || shared && long, at);

@@ -5,7 +5,7 @@ import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
 import { clearInDispute } from "../common/disputed-mergers.js";
 import type { HaKinayahPolicy } from "../common/ha-kinayah.js";
 import type { MergerPair } from "../common/mergers.js";
-import type { Reading, ReadingItem, ReadingPass, RulePass } from "../common/phonology.js";
+import type { LexicalChoice, Reading, ReadingItem, ReadingPass, RulePass } from "../common/phonology.js";
 import { PRONOMINAL_MIM } from "../common/plural-mim.js";
 import type { MimJamPolicy } from "../common/mim-jam.js";
 import { isPronominalHa } from "../common/pronominal-ha.js";
@@ -58,6 +58,28 @@ export const wordEnd: ReadingPass = (reading) => ({ ...reading, items: reading.i
     return { kind: "vowel", origin: item.origin, vowel: before.vowel, length: "long", carrier: item.base === WAW ? "waw" : "ya", stopTail: true };
   return item.base === HEH && item.sourceBase === HEH && isRadicalHa(reading, item.origin.word) ? { ...item, radical: true } : item;
 }) });
+
+/** Biʾsa l-ismu: the lām of the article has a passing kasrah, so a start can
+ * do without its hamzah. Al-Nashr 1:416 allows both and puts the hamzah
+ * first. */
+export const ISMU_SITES = new Set(["49:11:29"]);
+/** How a fresh start sounds hamzat al-waṣl where the first letter after it is
+ * a lām: with fatḥah for the article, with kasrah in the verbs iltaqā,
+ * iltaqaṭa and iltaqaytum, whose lām is of the root (al-Jazariyyah 101–102). */
+export const lamStart = (reader: Transmitter): ReadingPass => (reading, params) => {
+  const choices: LexicalChoice[] = [];
+  const items = reading.items.map((item, i): ReadingItem => {
+    const lam = reading.items[i + 1];
+    if (item.kind !== "wasl" || item.state !== "realized" || lam?.kind !== "consonant" || lam.base !== LAM) return item;
+    if (lam.sakin) return lam.article ? item : { ...item, vowel: "kasra", startVowel: "kasra" };
+    if (!ISMU_SITES.has(siteOf(reader, reading, item.origin.word) ?? "")) return item;
+    const selected = params.startOnNaqlArticle ?? "hamzat-wasl";
+    choices.push({ origin: item.origin, rule: "hamzat-wasl", name: { arabic: "الابتداء بالاسم", transliteration: "al-ibtidāʾ bi-l-ismu", english: "start on al-ismu" }, selected, options: ["hamzat-wasl", "lam"], poemLines: [226],
+      description: selected === "lam" ? "a start on the lām itself, which has a passing kasrah: li-smu" : "a start with the hamzah of the article, pronounced with fatḥah, before the lām with its passing kasrah: ali-smu" });
+    return selected === "lam" ? { ...item, state: "omitted", vowel: null } : item;
+  });
+  return { ...reading, items, ...(choices.length ? { lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] } : {}) };
+};
 
 /** The rāʾ of the named verbs at a stop (al-Nashr 2:110–111). */
 export const raStops = (reader: Transmitter, general: RulePass): RulePass => (reading, params) => general(reading, params).map((entry) => {

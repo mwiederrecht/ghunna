@@ -5,7 +5,7 @@ import { DOUBLED_TA_SITES } from "../src/riwayat/ibn-kathir/doubled-ta.js";
 import { FARSH_SITES } from "../src/riwayat/ibn-kathir/farsh.js";
 import { SUI_SITES } from "../src/riwayat/ibn-kathir/hamzas-across.js";
 import { JOINED_WAW } from "../src/riwayat/ibn-kathir/hamzas-in-word.js";
-import { SPECIAL_MERGERS } from "../src/riwayat/ibn-kathir/junctions.js";
+import { ISMU_SITES, SPECIAL_MERGERS } from "../src/riwayat/ibn-kathir/junctions.js";
 import { TRANSMITTERS, type Transmitter } from "../src/riwayat/ibn-kathir/lexical.js";
 import { IDAFA, UNPAIRED, ZAWAID } from "../src/riwayat/ibn-kathir/reading.js";
 import { HAYHAT_SITES, OPEN_TA_SITES, RA_STOP_SITES, STOP_SITES } from "../src/riwayat/ibn-kathir/stops.js";
@@ -36,6 +36,7 @@ function rows(reader: Transmitter): Row[] {
     { ...entry, [reader]: { connected: ["retained"], stop: ["retained"] } } : undefined);
   fromMap("stop forms", STOP_SITES, (entry) => ({ ...entry, [reader]: [OTHER] }));
   fromSet("open tāʾ", OPEN_TA_SITES);
+  fromSet("al-ismu", ISMU_SITES);
   fromMap("stopped rāʾ", RA_STOP_SITES);
   if (reader === "bazzi") {
     fromMap("doubled tāʾ", DOUBLED_TA_SITES);
@@ -50,7 +51,7 @@ function rows(reader: Transmitter): Row[] {
 }
 
 /** The rows whose absence, or other reading, changes nothing at their word:
- * joined, at the end of the verse, and stopped on that word. The output is
+ * joined, at the end of the verse, stopped on that word and started from it. The output is
  * the entries of the word and the sounds they are read from. */
 export async function idleRows(reader: Transmitter): Promise<{ idle: string[]; proven: Record<string, number> }> {
   const text = corpus(reader), places = new Map<string, readonly [number, number, number]>(), idle: string[] = [], proven: Record<string, number> = {};
@@ -61,7 +62,7 @@ export async function idleRows(reader: Transmitter): Promise<{ idle: string[]; p
     }
   let run = 0;
   await withSounds(reader, async (sounds) => {
-    const output = ([surah, ayah, index]: readonly [number, number, number]) => [{}, { mode: "stop" as const }, { stopAt: index }].map((state) => {
+    const output = ([surah, ayah, index]: readonly [number, number, number]) => [{}, { mode: "stop" as const }, { stopAt: index }, ...(index ? [{ stopAt: index - 1 }] : [])].map((state) => {
       // A new name each time keeps the last verse's reading out of the way.
       const riwayah = { ...PARAMS[reader], name: { arabic: "", english: String(run++) } };
       const { annotations, text: verse } = annotateVerse(surah, ayah, { corpus: text, riwayah, ...state });
