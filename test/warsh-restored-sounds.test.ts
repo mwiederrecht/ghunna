@@ -65,6 +65,14 @@ describe.skipIf(!corpus)("sounds restored or dropped at a stop or a start", () =
       if (excepted) plain++; else inclined++;
     }
     expect(inclined).toBeGreaterThan(100); expect(plain).toBeGreaterThan(100);
+  }, 120_000);
+
+  it("reads kiltā with fatḥ at a stop and names taqlīl beside it (al-Nashr II, 79)", () => {
+    const [found, ...more] = on(18, 33, 0, { stopAt: 0 }).all.filter(x => x.rule === "dhawat-al-ya");
+    expect(more).toEqual([]);
+    expect(found?.wajh?.selected).toBe("fath");
+    expect(found?.transmittedReadings?.map(x => x.reading)).toEqual(["fath", "taqlil"]);
+    expect(on(18, 33, 0, { stopAt: 0, riwayah: { ...WARSH_AZRAQ, maddBadal: 6 } }).all.filter(x => x.counts === 2)).toHaveLength(1);
   });
 
   it("sounds the hamzah in full when starting on a word changed only by the hamzah before it (212)", () => {
@@ -88,6 +96,15 @@ describe.skipIf(!corpus)("sounds restored or dropped at a stop or a start", () =
       const link = on(s, a, i).word.letters.at(-1)!;
       expect(on(s, a, i, { stopAt: i }).all.some(x => x.rule === "silent" && x.range[0] === link.start), `${s}:${a}`).toBe(true);
       expect(on(s, a, i).all.some(x => x.rule === "silent" && x.range[0] === link.start), `${s}:${a}`).toBe(false);
+    }
+  });
+
+  it("names both rāʾ weights at a stop on fa-sri, light first (al-Nashr II, 110–111)", () => {
+    for (const [s, a, i] of [[11,80,8],[15,65,0],[44,22,0]] as const) {
+      const at = (riwayah = WARSH_AZRAQ as typeof WARSH_AZRAQ) => on(s, a, i, { stopAt: i, riwayah }).all.filter(x => x.rule.startsWith("ra-"));
+      expect(at().map(x => [x.rule, x.wajh?.options]), `${s}:${a}`).toEqual([["ra-tarqiq", ["tarqiq", "tafkhim"]]]);
+      expect(rules(at({ ...WARSH_AZRAQ, raZaidahStop: "tafkhim" }))).toEqual(["ra-tafkhim"]);
+      expect(rules(on(s, a, i).all.filter(x => x.rule.startsWith("ra-")))).toEqual(["ra-tarqiq"]);
     }
   });
 

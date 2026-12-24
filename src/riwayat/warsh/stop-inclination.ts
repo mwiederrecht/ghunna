@@ -17,6 +17,15 @@ export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions
     if (!stopped) continue;
     const seat = word.letters.at(-1), before = word.letters.at(-2);
     if (!seat || !before || seat.vowel || seat.shadda || seat.sukun || (seat.tanwin ?? "fath") !== "fath") continue;
+    if (seat.base === ALEF && tanwinSkeleton(word) === "كلتا") {
+      const kilta = { arabic: "ألف كلتا وقفًا", transliteration: "alif kiltā waqfan", english: "final alif of kiltā at a stop" };
+      out.push({ rule: "dhawat-al-ya", name: kilta, range: [before.start, seat.end],
+        trigger: { letters: chars.slice(before.start, seat.end).join(""), description: kilta.english },
+        derivation: "the alif of kiltā is a dual ending for the reciters, hence fatḥ, and a feminine ending for others, hence taqlīl. Al-Nashr, vol. 2 p. 79, accepts both and leans to fatḥ; Ghayth on al-Kahf calls fatḥ better known",
+        citation: { text: "shatibiyyah", lines: [291, 292, 293, 335, 336] }, waqfDependent: true, confidence: "certain",
+        wajh: { selected: "fath", options: ["fath"] } });
+      continue;
+    }
     if (!(seat.base === ALEF_MAKSURA && inclinableMaqsura(word)) &&
         !(seat.base === ALEF && /^(?:(?:ال)?اقصا|طغا)$/u.test(tanwinSkeleton(word)))) continue;
     const fixed = final && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah) || before.base === REH;

@@ -113,7 +113,7 @@ export interface RiwayahParams {
   raMisrStop?: "tafkhim" | "tarqiq";
   /** The two stop weights in al-qiṭr. */
   raQitrStop?: "tafkhim" | "tarqiq";
-  /** Stop weight when an additional yāʾ after rāʾ is omitted. */
+  /** Stop weight of a rāʾ whose following yāʾ is dropped, as in nudhur, yasr and fa-sri. */
   raZaidahStop?: "tafkhim" | "tarqiq";
   /** The two weights of the sākin rāʾ in firq. */
   raFirq?: "tafkhim" | "tarqiq";
