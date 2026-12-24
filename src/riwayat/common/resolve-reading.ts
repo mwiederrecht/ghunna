@@ -125,6 +125,11 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         items.push({ kind: "vowel", origin, vowel: "kasra", length: "long", carrier: "ya", stopTail: true });
         return;
       }
+      // The same for wāw after ḍammah (huwa, yaʿfuwa).
+      if (exceptions.longWawAtStop && stopped && p.base === WAW && p.vowel === "fatha" && !p.shadda && before?.vowel === "damma") {
+        items.push({ kind: "vowel", origin, vowel: "damma", length: "long", carrier: "waw", stopTail: true });
+        return;
+      }
       const tanwinSeat = (p.base === ALEF || p.base === ALEF_MAKSURA) && bare(p) && before?.tanwin === "fath";
       if (tanwinSeat) {
         items.push(stopped ? { kind: "vowel", origin, vowel: "fatha", length: "long", cause: "iwad",

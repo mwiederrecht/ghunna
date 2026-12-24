@@ -26,7 +26,10 @@ export function separatorAlifs(positions: readonly ReadingPosition[]): ReadingPo
 export function hamzaWaw(word: readonly ReadingPosition[], index: number): ReadingPosition | undefined {
   const p = word[index], previous = word[index - 1], lam = word[index + 1], after = word[index + 2], next = word[index + 3];
   if (!p || p.base !== WAW || p.vowel || p.tanwin || p.shadda || !previous || !HAMZA_FAMILY.has(previous.base) || previous.vowel !== "damma") return undefined;
-  const silent = lam?.base === LAM && !!after && (
+  // Ulū and ulāʾ begin their word, after particles at most. In masʾūlūna the
+  // hamzah is in the middle and its wāw is a long vowel.
+  const initial = word.slice(0, index - 1).every((letter) => [WAW, FEH, BEH, LAM, YEH, ALEF, DAGGER_ALIF].includes(letter.base));
+  const silent = initial && lam?.base === LAM && !!after && (
     lam.vowel === "damma" && after.base === WAW && !after.vowel && !after.tanwin && !after.shadda ||
     lam.vowel === "kasra" && after.base === YEH && !after.vowel && !after.tanwin && !after.shadda ||
     lam.vowel === "fatha" && [ALEF, DAGGER_ALIF].includes(after.base) && !!next && (next.base === TEH || HAMZA_FAMILY.has(next.base)));

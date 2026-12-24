@@ -10,6 +10,9 @@ export interface ReadingExceptions {
   waslVerbVowel?(word: readonly ReadingPosition[]): "damma" | "kasra" | undefined;
   silentCarrier?(word: readonly ReadingPosition[], index: number, context?: { readonly words: readonly (readonly ReadingPosition[])[]; readonly wordIndex: number }): "always" | "wasl" | undefined;
   consonantSubstitution?(word: readonly ReadingPosition[], index: number): number | undefined;
+  /** A final moving wāw after ḍammah is a long ū at a stop, as the yāʾ of
+   * hiya is a long ī there. Not yet given to every profile. */
+  readonly longWawAtStop?: boolean;
   taamanna?(word: readonly ReadingPosition[], index: number): boolean;
 }
 

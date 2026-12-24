@@ -28,6 +28,31 @@ function previousSound(reading: Reading, from: number, word: number): { item: Re
   return undefined;
 }
 
+/** Yasri (89:4) and asri in the readings that never sound their yāʾ: its loss
+ * still shows in the kasrah, so al-Nashr II, 110–111 allows a light rāʾ at the
+ * stop beside the heavy one, and prefers it in yasri. */
+function lostYa(reading: Reading, ra: { readonly origin: { readonly word: number }; readonly sourceVowel?: string | null }): boolean {
+  if (ra.sourceVowel !== "kasra") return false;
+  const word = reading.items.filter((x) => "origin" in x && x.origin.word === ra.origin.word && (x.kind === "consonant" || x.kind === "hamzah"));
+  const key = word.map((x) => x.kind === "consonant" ? String.fromCodePoint(x.base) : x.kind === "hamzah" && x.state === "realized" ? "ء" : "").join("");
+  return key === "يسر" && word[0]?.kind === "consonant" && word[0].sourceVowel === "fatha" || /^ف?ءسر$/u.test(key);
+}
+
+/** Why a rāʾ is light where neither its own kasrah nor one directly before it
+ * is the reason (al-Shāṭibiyyah 356, 357). */
+function lightBecause(reading: Reading, index: number): string | undefined {
+  const item = reading.items[index]!;
+  if (item.kind !== "consonant") return undefined;
+  const own = reading.items.slice(index + 1).find((x) => x.kind === "vowel" || x.kind === "consonant" || x.kind === "hamzah" || x.kind === "tanwin");
+  if (own?.kind === "vowel" && sameOrigin(own.origin, item.origin))
+    return own.quality === "imala" || own.quality === "taqlil" ? "the vowel after it is inclined towards kasrah" : undefined;
+  if (own?.kind === "tanwin" && sameOrigin(own.origin, item.origin)) return undefined;
+  const previous = previousSound(reading, index, item.origin.word);
+  if (previous?.item.kind === "vowel") return previous.item.quality === "imala" ? "sākinah at the stop after an inclined alif" : undefined;
+  if (previous?.item.kind === "consonant" && previous.item.base === YEH) return "sākinah at the stop after a still yāʾ";
+  return "sākinah at the stop, with only a still letter between it and a kasrah";
+}
+
 /** Basic rāʾ weight; recitation-specific options can replace this pass. */
 export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] {
   const out: Annotation[] = [];
@@ -78,7 +103,8 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       const intervenes = vowelBefore?.item.kind === "vowel" && vowelBefore.item.vowel === "kasra";
       const qitr = intervenes && item.sourceVowel === "kasra", misr = intervenes && !qitr;
       const yasr = !!reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word &&
-        c.selected === "hadhf") && previous?.item.kind === "consonant" && previous.item.base === SEEN;
+        c.selected === "hadhf") && previous?.item.kind === "consonant" && previous.item.base === SEEN ||
+        !reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word) && lostYa(reading, item);
       if (misr || qitr || yasr) {
         const preferred = misr ? params.raMisrStop : qitr ? params.raQitrStop : params.raZaidahStop;
         const normal = misr ? "tafkhim" : "tarqiq";
@@ -113,6 +139,8 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       annotation.citation = { text: "shatibiyyah", lines: [350, 351] };
     }
     if (flagged) annotation.confidence = "flagged";
+    const why = params?.inputProfile === "kfgqpc" && rule === "ra-tarqiq" && !firqChoice && lightBecause(reading, index);
+    if (why) annotation.derivation = `rāʾ ${annotation.trigger.letters}: ${why} → tarqīq`;
     out.push(annotation);
   });
   return out;

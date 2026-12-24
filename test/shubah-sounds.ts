@@ -3,8 +3,9 @@ import { tokenize, type Letter } from "../src/tokenizer.js";
 
 /** A vocalised word as plain sounds, to compare spellings of one reading.
  * One consonant is one sign and is written twice when doubled; ā ī ū are
- * long, ē is the inclined alif and e the vowel that inclines with it; ° is a
- * consonant with a gesture of the lips or a softened hamzah. `_` is the
+ * long, ē is the inclined alif and e the vowel that inclines with it; ° after a
+ * consonant is a gesture of the lips or a softened hamzah, after a vowel
+ * that the vowel is shortened. `_` is the
  * connecting hamzah. The doubling of a first letter belongs to the junction
  * with the word before it and is left out here. */
 const NAMES: Record<string, string> = {
@@ -35,7 +36,7 @@ export function soundsOf(letters: readonly Letter[]): string {
     const c = HAMZA_FAMILY.has(l.base) ? "ʾ" : l.base === SAD && l.hints.includes(SMALL_SIN) ? "s" : NAMES[String.fromCodePoint(l.base)]!;
     out += i > 0 && l.shadda ? c + c : c;
     const nun = l.vowel && l.hints.some((h) => IQLAB.includes(h)) ? "n" : "";
-    out += l.tanwin ? NUN[l.tanwin] : l.vowel ? SHORT[l.vowel] + nun : l.hints.includes(INCLINED) ? "e" : l.hints.includes(LIPS) ? "°" : "";
+    out += l.tanwin ? NUN[l.tanwin] : l.vowel ? SHORT[l.vowel] + nun + (l.hints.includes(LIPS) ? "°" : "") : l.hints.includes(INCLINED) ? "e" : l.hints.includes(LIPS) ? "°" : "";
   });
   return out;
 }

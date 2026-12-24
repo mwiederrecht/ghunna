@@ -1,4 +1,4 @@
-import { ALEF, HAMZAT_WASL, HAMZA_FAMILY, SMALL_YEH, YEH } from "../../chars.js";
+import { ALEF, DAGGER_ALIF, HAMZAT_WASL, HAMZA_FAMILY, SMALL_YEH, YEH } from "../../chars.js";
 import { SHUBAH, type RiwayahParams } from "../../riwayah.js";
 import { tokenize, type Letter } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
@@ -6,7 +6,8 @@ import { HAFS_HA_POLICY } from "../common/hafs-ha.js";
 import { openingWord } from "../common/opening-words.js";
 import type { LexicalChoice, SoundOrigin, VowelChoice } from "../common/phonology.js";
 import { possessiveYa } from "../common/possessive-ya.js";
-import { isTaamanna } from "../common/reading-exceptions.js";
+import { hafsSilentCarrier } from "../common/hafs-silence.js";
+import { isTaamanna, type ReadingExceptions } from "../common/reading-exceptions.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 import { PLAIN_EXCEPTIONS } from "../common/resolve-word.js";
 import { separatorAlifs } from "../common/spelling-carriers.js";
@@ -35,7 +36,7 @@ for (const row of [...GENERAL_WORDS, ...FARSH]) {
   }
 }
 
-const kind = (base: number) => HAMZA_FAMILY.has(base) ? "hamzah" : base === SMALL_YEH ? YEH : base;
+const kind = (base: number) => HAMZA_FAMILY.has(base) ? "hamzah" : base === SMALL_YEH ? YEH : base === DAGGER_ALIF ? ALEF : base;
 /** Lay the sounds of the form on the printed letters. The two readings of
  * baʾīs have the same letters in another order; for ātūnī the printed
  * connecting alif and hamzah stand for hamzah and alif. */
@@ -48,7 +49,7 @@ function place(letters: readonly Letter[], printed: readonly ReadingPosition[]):
     if (i < 2 && printed[0]!.base === HAMZAT_WASL && letters[1]!.base === ALEF) at = i;
     if (at === undefined || !free.delete(at)) return undefined;
     // The doubling of a first letter comes from the word before it.
-    out.push({ ...printed[at]!, base: l.base === SMALL_YEH && l.vowel ? YEH : l.base, vowel: l.vowel, tanwin: l.tanwin,
+    out.push({ ...printed[at]!, base: l.base === SMALL_YEH && l.vowel ? YEH : l.base === ALEF && printed[at]!.base === DAGGER_ALIF ? DAGGER_ALIF : l.base, vowel: l.vowel, tanwin: l.tanwin,
       shadda: l.shadda && i > 0, sukun: false, silent: null });
   }
   return separatorAlifs(out);
@@ -97,9 +98,18 @@ const raa: WordFamily = { edits: (_target, source) => {
   return index < 0 ? undefined : [{ index, vowel: "fatha" }, { index: index + 1, vowel: "fatha" }];
 } };
 
+const EXCEPTIONS: ReadingExceptions = { ...PLAIN_EXCEPTIONS, taamanna: isTaamanna, longWawAtStop: true,
+  // The two texts are spelled alike, so the letters without a sound are the
+  // same. Only al-ẓunūnā, al-rasūlā and al-sabīlā keep their alif in
+  // connection (969); his salāsilan and qawārīran have tanwīn in the table.
+  silentCarrier: (word, index, context) => {
+    const silent = hafsSilentCarrier(word, index, context);
+    return silent === "wasl" && word[0]?.base === HAMZAT_WASL ? undefined : silent;
+  } };
+
 export const SHUBAH_READER: ReaderTables = {
   params: SHUBAH, words: [table, opening], families: [raa], possessiveYa: possessiveYa("B"),
-  exceptions: { ...PLAIN_EXCEPTIONS, taamanna: isTaamanna },
+  exceptions: EXCEPTIONS,
   // He shortens yarḍahu as Ḥafṣ does (164), but does not link fīhi muhānan
   // (159): the rule for a hāʾ after a still letter holds there.
   haPolicy: () => ({ isKinayah: HAFS_HA_POLICY.isKinayah,

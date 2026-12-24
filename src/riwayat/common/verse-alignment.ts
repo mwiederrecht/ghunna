@@ -53,6 +53,24 @@ function tanwinSeatPredecessorMatches(target:Word,source:Word):boolean {
   return t.slice(0,-2).every((l,i)=>l.base===s[i]!.base&&l.vowel===s[i]!.vowel&&l.shadda===s[i]!.shadda);
 }
 
+/** A corpus in the Kūfan count has the verses of the lexical text. Where a
+ * verse has the same number of words, and every word found so far stands in
+ * its own place, the words between two changed neighbours stand there too. */
+function sameCount(target: readonly Indexed[], source: readonly Indexed[], found: Map<number, Array<Word | undefined>>): void {
+  const verses = (words: readonly Indexed[]) => {
+    const out = new Map<number, Word[]>();
+    for (const { ayah, word } of words) out.set(ayah, [...(out.get(ayah) ?? []), word]);
+    return out;
+  };
+  const lexical = verses(source);
+  for (const [ayah, words] of verses(target)) {
+    // The lexical text writes the basmalah before the first verse.
+    const all = lexical.get(ayah) ?? [], own = all.slice(all.length > words.length && ayah === 1 ? 4 : 0), row = found.get(ayah) ?? [];
+    if (own.length === words.length && row.every((word, i) => word === undefined || word === own[i])) words.forEach((_, i) => { row[i] ??= own[i]; });
+    found.set(ayah, row);
+  }
+}
+
 /** Align complete caller-supplied Warsh sūrah streams to the already bundled
  * Tanzil stream. Return exact matches supported by one adjacent exact match, and weak
  * matches supported by two; leave isolated matches unclassified. */
@@ -147,6 +165,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         naqlPredecessorMatches(target.word,source[match.sourceIndex]!.word,targetNext,sourceNext))anchored=true;
       if (anchored) row[target.index] = source[match.sourceIndex]?.word;
     }
+    if (corpus.size === 6236) sameCount(warsh, source, byAyah);
     bySurah.set(surah, byAyah);
   }
   return byAyah.get(ayah);

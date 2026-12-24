@@ -80,7 +80,11 @@ export function recitationLabels(annotations: readonly Annotation[], params: Riw
       continue;
     }
     const family = FAMILY[a.rule], length = a.counts !== undefined && a.wajh && a.wajh.options.every((option) => /^\d$/u.test(option));
-    out.push({ ...a, ...(family ? { rule: "idgham-riwayah" as const, idghamFamily: family } : {}),
+    // The catalogue's texts name the lengths of Ḥafṣ; say the one read here.
+    const fit = (text: string) => a.counts === undefined ? text : text.replace("(4–5 counts)", `(${a.counts} counts)`);
+    const texts = a.rule === "madd-muttasil" || a.rule === "madd-munfasil" ?
+      { name: { ...a.name, english: fit(a.name.english) }, trigger: { ...a.trigger, description: fit(a.trigger.description) }, derivation: fit(a.derivation) } : {};
+    out.push({ ...a, ...texts, ...(family ? { rule: "idgham-riwayah" as const, idghamFamily: family } : {}),
       ...(length ? { wajh: { selected: `${a.wajh!.selected} ḥarakāt`, options: a.wajh!.options.map((option) => `${option} ḥarakāt`) } } : {}) });
   }
   // A selected way that this letter does not have falls back to sukūn.

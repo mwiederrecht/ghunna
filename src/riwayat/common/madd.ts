@@ -20,6 +20,15 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
       out.push(annotation);
       return;
     }
+    // An inclined alif at the end of suwan is the word's own, not the one
+    // that stands for tanwīn (335, 337; al-Wāfī there).
+    if (item.cause === "iwad" && item.quality) {
+      const annotation = emitRule(reading, "madd-tabii", item.origin, item.origin.range[1]);
+      annotation.counts = 2;
+      annotation.derivation = "at a stop the tanwīn is dropped and the alif of the word returns → natural madd of two counts";
+      out.push(annotation);
+      return;
+    }
     if (item.cause === "iwad") {
       const first = item.governingOrigin ?? item.origin;
       const origin = { ...first, range: [first.range[0], item.origin.range[1]] as const };

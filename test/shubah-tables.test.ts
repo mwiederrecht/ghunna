@@ -114,10 +114,11 @@ it("opens and stills his possessive yāʾs", () => {
   for (const place of ["2:124:17", "61:6:21", "43:68:0", "39:53:1", "6:162:4"]) expect(yaIdafahAt(place)?.open, place).toContain("B");
   for (const place of ["5:28:8", "10:72:7", "2:125:17", "71:28:6", "109:6:2", "27:20:5"]) expect(yaIdafahAt(place)?.open ?? "", place).not.toContain("B");
 });
-it("names the ways of a word that spelling cannot tell apart", () => {
+it("names the two ways of a word, and the parameter that chooses", () => {
   for (const row of TABLE) {
-    if (row.shubah.some((w) => sounds(w).includes("°"))) expect(row.ways, row.hafs).toHaveLength(row.shubah.length);
-    expect(new Set(row.shubah.map((w, i) => `${w}${row.ways?.[i] ?? ""}`)).size).toBe(row.shubah.length);
+    if (row.shubah.length > 1) expect([row.choice, row.ways?.length], row.hafs).toEqual([expect.any(String), row.shubah.length]);
+    expect(new Set(row.shubah.map(sounds)).size).toBe(row.shubah.length);
+    for (const w of row.shubah) if (sounds(w).includes("°")) expect(row.ways, w).toBeDefined();
   }
   expect(TABLE.filter((r) => r.shubah.length > 1).flatMap((r) => r.at)).toEqual(
     ["2:271:3", "4:58:17", "6:109:16", "7:165:14", "18:76:11", "18:96:15", "55:24:2", "58:11:15", "58:11:16"]);
