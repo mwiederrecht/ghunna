@@ -230,7 +230,7 @@ const flaggedStopSection = `\n## Flagged stop-dependent annotations at verse end
     `The four muttaṣil candidates have source-confirmed fatḥ tanwīn; the opening ʿayn has the stated four- and six-count options and the source-confirmed *maḥyāya* form retains both yāʾ readings (168–170, 177, 413; c113, c116, c230). ` +
     `Stop-vowel choices with independently confirmed explicit tanwīn are certain about their listed options; inferred original vowels remain flagged (367–370; stop chapter). ` +
     `The three source-confirmed final nūn words named in al-Wāfī c115 receive ʿāriḍ (176).\n\n`;
-  return intro + ledgerSection + body + "\n" + alternativeSection + joinedIqlabSection + unmarkedNaqlSection + unmarkedSection + crossLazimSection + unmarkedInclinationSection + haSaktSection + comparisonSection + runFourDecisions + runSixDecisions + runSevenDecisions + flaggedSection + flaggedStopSection;
+  return (intro + ledgerSection + body + "\n" + alternativeSection + joinedIqlabSection + unmarkedNaqlSection + unmarkedSection + crossLazimSection + unmarkedInclinationSection + haSaktSection + comparisonSection + runFourDecisions + runSixDecisions + runSevenDecisions + flaggedSection + flaggedStopSection).trimEnd() + "\n";
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

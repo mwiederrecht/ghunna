@@ -158,7 +158,11 @@ export async function letterLedger(riwayah: RiwayahParams = WARSH_AZRAQ): Promis
           const coveringLengths = madd ? length : directLength;
           for (const violation of letterViolations({madd,silent,sounding,dropped,deleted:deletedZaidah,changed,lengths:silent || dropped ? directLength.length : length.length,seatWithLength,maddRules:madd?length.filter(a=>a.rule.startsWith("madd-")).length:0,lengthCounts:coveringLengths.flatMap(a=>typeof a.counts==="number"?[a.counts]:[]),raWeights:ra.map(a=>a.rule),noonRules,mimRules,mergerActions,initialWasl:wasl.length,initialNaql:naql})) issue(violation,letter.start);
           const merged=!madd&&covering.some(a=>(a.rule.startsWith("idgham-")||a.rule==="lam-shamsiyyah")&&a.range[0]===letter.start);
-          const isSeparator=silent&&letter.base===ALEF&&previous?.base===0x0648;
+          // A transferred hamzah after wāw (aw-amina) is silent, but is
+          // not the separator alif written after a plural wāw.
+          const sameWordNaql = !!previous && covering.some(a=>a.rule==="naql" &&
+            a.range[0]===previous.start && a.range[1]===letter.end);
+          const isSeparator=silent&&!sameWordNaql&&letter.base===ALEF&&previous?.base===0x0648;
           const category = isSeparator ? "separator-alif" : silent ? "silent-annotation" : opening.has(word.index) ? "opening-letter-name" : wasl.length ? "connecting-hamzah" : naqlSeat ? "naql-hamzah-seat" : alifSeat ? "seat-of-written-long-alif" : tanwinSeat ? "tanwin-alif-seat" : tanwinConsonant ? "tanwin-bearing-consonant" : consonantalYa ? inclinedAfter || covering.some(a=>["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule)) ? "consonant-with-inclined-vowel" : "vocalized-consonant-candidate" : deletedZaidah ? "deleted-added-ya" : boundaryPause ? "suppressed-boundary-link" : dropped ? "dropped-madd-before-wasl-candidate" : changed ? "changed-hamzah" : originalQat ? "pronounced-qat-from-alignment-candidate" : merged ? "merged-letter-candidate" :
             madd ? length.length ? "long-vowel-with-ruling" : "unresolved-long-vowel" :
             (letter.base === ALEF || letter.base === DAGGER_ALIF || letter.base === ALEF_MAKSURA || letter.base === SMALL_WAW || letter.base === SMALL_YEH) && !letter.vowel && !letter.shadda ? "unresolved-seat-or-vowel" :

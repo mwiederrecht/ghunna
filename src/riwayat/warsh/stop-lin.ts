@@ -22,7 +22,7 @@ export function stopLinMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
     if (opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah, dropped)) continue;
     const last = originalStopLetter(word, dropped), index = last ? word.letters.indexOf(last) - 1 : -1;
     const lin = word.letters[index];
-    if (!last || !lin || index < 1 || !isLinLetter(word.letters, index) || HAMZA_FAMILY.has(last.base) ||
+    if (!last || !lin || existing.some(a => a.rule === "ibdal-hamzah" && a.range[0] === lin.start && a.range[1] === lin.end) || index < 1 || !isLinLetter(word.letters, index) || HAMZA_FAMILY.has(last.base) ||
         last.shadda || (!last.vowel && !last.tanwin) || last.tanwin === "fath") continue;
     const meta = RULE_META["madd-lin"], option = selected === "qasr" ? "qasr (unextended)" : `${selected} ḥarakāt`;
     out.push({ rule: "madd-lin", name: meta.name, range: [lin.start, last.end],

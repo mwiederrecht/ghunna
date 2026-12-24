@@ -1,3 +1,4 @@
+import { RECITATION_RULE_META } from "../../rules/meta.js";
 import type { Annotation } from "../../annotation.js";
 import { ALEF, DAGGER_ALIF, HAMZA_FAMILY, LAM, WAW } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
@@ -49,4 +50,14 @@ export function restoredInitialQatOnset(word: Word, original?: Word): RestoredQa
   const idh=key === "اذ" && source.vowel === "kasra" && !second.vowel && !second.shadda;
   if (!ulaika && !passive && !idh) return undefined;
   return { range: [initial.start, initial.end], vowel: source.vowel, confidence: "certain", lines: key === "اذن" ? [226, 898, 899] : [226] };
+}
+
+/** Public annotation for a restored initial qaṭʿ, separate from connected naql. */
+export function qatOnsetAnnotation(evidence: RestoredQatOnset, text: string): Annotation {
+  const meta = RECITATION_RULE_META["hamzat-qat"];
+  return { rule: "hamzat-qat", name: meta.name, range: evidence.range,
+    trigger: { letters: [...text].slice(...evidence.range).join(""), description: meta.name.english },
+    derivation: `at a fresh start the original initial qaṭʿ hamzah is pronounced with ${evidence.vowel}`,
+    citation: { text: "shatibiyyah", lines: evidence.lines }, waqfDependent: true,
+    confidence: evidence.confidence, wajh: { selected: evidence.vowel, options: [evidence.vowel] } };
 }

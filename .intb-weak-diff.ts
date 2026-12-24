@@ -1,0 +1,3 @@
+import {pathToFileURL} from 'node:url';import {alignmentLedger} from './tools/riwayat/alignment-ledger.js';
+const old=await import(pathToFileURL('/private/tmp/ghunna-intb-ledger-before/tools/riwayat/alignment-ledger.ts').href),a=await old.alignmentLedger(),b=await alignmentLedger();
+const rows=(x:any)=>x.differences.filter((d:any)=>d.evidence.startsWith('weak alignment'));const prior=rows(a),now=rows(b),p=new Map(prior.map((x:any)=>[x.ref,x])),q=new Map(now.map((x:any)=>[x.ref,x]));console.log(JSON.stringify({before:a.weakSource.counts,after:b.weakSource.counts,removed:prior.filter((x:any)=>!q.has(x.ref)),added:now.filter((x:any)=>!p.has(x.ref))},null,2));

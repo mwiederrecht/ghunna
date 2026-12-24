@@ -28,11 +28,12 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
       !!nextKey && nextKey.startsWith("باذن");
     // The regular indefinite nouns jazāʾan and māʾan have tanwīn in
     // these independently indexed prepositional constructions.
+    const namedNushuran = key === "نشرا" && nextKey === "بين" && word.letters[0]?.vowel === "damma" && word.letters[1]?.vowel === "damma";
     const namedBeforeBa = key === "جزاا" && nextKey === "بما" || key === "ماا" && nextKey === "بقدر";
     const lexicalBeforeBa = next?.letters[0]?.base === BEH && !hasExplicitArticle(word) &&
       TANWIN_IQLAB_FORMS.has(`${key}:fath`);
-    const inferred = seat?.vowel === "fatha" && (confirmedTanwin || namedTaair || namedBeforeBa || lexicalBeforeBa);
-    const certain = !!seat && (seat.tanwin === "fath" || confirmedTanwin || namedTaair || namedBeforeBa);
+    const inferred = seat?.vowel === "fatha" && (confirmedTanwin || namedTaair || namedBeforeBa || namedNushuran || lexicalBeforeBa);
+    const certain = !!seat && (seat.tanwin === "fath" || confirmedTanwin || namedTaair || namedBeforeBa || namedNushuran);
     if (seat && HAMZA_FAMILY.has(seat.base) && (seat.tanwin === "fath" || inferred)) {
       const meta = RULE_META["madd-iwad"];
       out.push({ rule: "madd-iwad", name: meta.name, range: [seat.start, seat.end],
@@ -47,7 +48,7 @@ export function iwadMadd(verse: TokenizedVerse, opts: AnnotateOptions): Annotati
     const meta = RULE_META["madd-iwad"];
     out.push({ rule: "madd-iwad", name: meta.name, range: [prev.start, seat.end],
       trigger: { letters: chars.slice(prev.start, seat.end).join(""), description: meta.name.english },
-      derivation: (inferred ? namedTaair ? "al-Wāfī on 558 identifies Nāfiʿ's ṭāʾiran here, whose fatḥ-tanwīn becomes a two-count alif at the stop" : confirmedTanwin ? "the aligned word confirms fatḥ-tanwīn, replaced at a stop by a two-count alif" :
+      derivation: (inferred ? namedTaair ? "al-Wāfī on 558 identifies Nāfiʿ's ṭāʾiran here, whose fatḥ-tanwīn becomes a two-count alif at the stop" : confirmedTanwin ? "the aligned word confirms fatḥ-tanwīn, replaced at a stop by a two-count alif" : namedNushuran ? "Nāfiʿ reads nushuran before bayna; its fatḥ-tanwīn becomes a two-count alif" :
         "at a stop, this independently indexed tanwīn candidate is replaced by a two-count alif" : "at a stop the explicit fatḥ-tanwīn is replaced by a two-count alif") +
         "; al-Taysīr, Sūrat Hūd, describes replacement of tanwīn by alif at the stop",
       // Line 385 supplies the poem's example; the general source is stated

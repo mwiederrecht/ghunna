@@ -154,6 +154,7 @@ const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; i
 }
 function ruleCard(id: RuleId, lang: Lang): string {
   if (id === "madd-lin-mahmuz") throw new Error("Warsh metadata is not part of the Ḥafṣ site catalog");
+  if (id === "hamzat-qat") throw new Error("Recitation-specific metadata is not part of the Ḥafṣ site catalog");
   if (id === "naql" || id === "taqlil" || id === "lam-taghliz" || id === "lam-tarqiq" || id === "izhar-mutajanisayn" || id === "ibdal-hamzah" || id === "tashil-hamzah" || id === "hamzatayn-kalima" || id === "hamzatayn-kalimatayn" || id === "dhawat-al-ya" || id === "sila-mim-jam" || id === "sila-ha-kinayah" || id === "qasr-ha-kinayah" || id === "fath-ra" || id === "surah-boundary" || id === "ya-idafah" || id === "ya-zaidah" || id === "ishmam-vowel" || id === "taamanna" || id === "imala-kubra" || id === "waqf-vowel" || id === "waqf-ta-marbuta" || id === "idgham-riwayah" || id === "izhar-riwayah" || id === "hadhf-hamzah") throw new Error("Warsh metadata is not part of the Ḥafṣ site catalog");
   const m = RULE_META[id];
   const src = POEMS[m.citation.text as keyof typeof POEMS];

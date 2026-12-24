@@ -57,6 +57,14 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     }
     expect(duplicates).toEqual([]);
     expect(seen.size).toBe(result.letters);
+    for (const mode of ["continue", "stop"]) {
+      // The deleted hamzah in aw-amina is not a plural-wāw separator;
+      // the unextended līn in sawʾāt is not a counted long vowel.
+      expect(result.locations["silent-annotation"]?.[`7:97:${mode}`]).toContain(4);
+      // A cross-word naql range can also cover a genuine separator alif.
+      expect(result.locations["separator-alif"]?.[`2:13:${mode}`]).toContain(72);
+      expect(result.locations["unvocalized-consonant-candidate"]?.[`7:19:${mode}`]).toContain(81);
+    }
     // Unlike the reproducibility snapshot, these assertions fail even if a
     // report was regenerated after losing a vowel/seat classification.
     expect(result.unresolvedSeats).toEqual([]);
@@ -86,8 +94,9 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     // assertion that every provisional category is phonologically correct.
     // A compact digest retains full-output regression checking without writing
     // another multi-megabyte report to this resource-constrained machine.
-    // Four yāʾ seats, in each mode, are now silent (al-Nashr I:451;
-    // warsh-hamza-yeh-seat-corpus.test.ts checks their exact positions).
+    // The class-by-class comparison adds 568 omitted maqṣūrah alifs and
+    // the hamzah of aw-amina per mode; five unextended sawʾāt wāws are
+    // correctly līn rather than long vowels (al-Wāfī on 182, 335–336, 692).
     expect(createHash("sha256").update(renderLedger(result)).digest("hex"))
-      .toBe("32918efaef9e29a5001a49d5282f8123e458a5218e84b280bab5e76012292b77");
+      .toBe("446c7c0dbb773d807c0155788d916c2c4688c8c40f0b810ad9ef39b4032c813d");
   }, 180_000);

@@ -46,7 +46,8 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   let firstWordQatChecked = 0, firstWordQatUnwritten = 0, firstWordQatRecovered = 0, firstWordQatUnresolved = 0;
   let unalignedInitialWords = 0, variantInitialWords = 0;
   let compressedQatChecked = 0;
-  let stops = 0;
+  let stops = 0, finalYaSeats = 0, replacedBeforeFinal = 0, publicQatVowels = 0;
+  const classFailures: string[] = [];
   const crossJunctionRules = new Set(["naql", "iqlab", "madd-munfasil", "hamzatayn-kalimatayn", "tashil-hamzah", "ibdal-hamzah",
     "ikhfa-haqiqi", "izhar-halqi", "ikhfa-shafawi", "izhar-shafawi", "sila-ha-kinayah", "sila-mim-jam", "qalqalah-sughra"]);
   for (const [rowIndex, { sura_no: surah, aya_no: ayah }] of rows.entries()) {
@@ -76,7 +77,14 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       firstWordQatChecked++;
       if (!firstLetter.vowel) {
         firstWordQatUnwritten++;
-        if (restoredInitialQatOnset(first, firstSource)?.confidence === "certain") firstWordQatRecovered++;
+        if (restoredInitialQatOnset(first, firstSource)?.confidence === "certain") {
+          firstWordQatRecovered++;
+          const fresh = annotateVerse(surah, ayah, { ...opts, startFresh: true });
+          const expected = restoredInitialQatOnset(first, firstSource)!;
+          if (!fresh.annotations.some(a => a.rule === "hamzat-qat" && a.range[0] === first.start && a.wajh?.selected === expected.vowel))
+            classFailures.push(`${surah}:${ayah}:0 missing public qaṭʿ`);
+          else publicQatVowels++;
+        }
         else firstWordQatUnresolved++;
         if (firstWordQatUnwrittenExamples.length < 20) firstWordQatUnwrittenExamples.push(`${surah}:${ayah}: ${sourceFirst.vowel ?? "none"}`);
       }
@@ -106,6 +114,22 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       const ref = `${surah}:${ayah}:${index}`;
       const stopWord = words[index]!;
       const maq = stopWord.letters.at(-1), nextWord = words[index + 1], originalWord = source?.[index];
+      const beforeSeat = stopWord.letters.at(-2);
+      if (maq && [YEH, ALEF_MAKSURA].includes(maq.base)) {
+        finalYaSeats++;
+        if (beforeSeat?.vowel === "kasra" && stopped.annotations.some(a =>
+          (a.rule === "taqlil" || a.rule === "dhawat-al-ya") && a.range[1] === maq.end &&
+          a.derivation.startsWith("at the stop the suppressed alif returns")))
+          classFailures.push(`${ref}: true long yāʾ was inclined`);
+      }
+      if (maq && beforeSeat && (maq.vowel || maq.tanwin) && maq.tanwin !== "fath" &&
+          stopped.annotations.some(a => a.rule === "ibdal-hamzah" && a.range[0] === beforeSeat.start && a.range[1] === beforeSeat.end)) {
+        replacedBeforeFinal++;
+        const madds = stopped.annotations.filter(a => a.rule.startsWith("madd-") && a.range[0] <= beforeSeat.start && a.range[1] > beforeSeat.start);
+        if (!madds.some(a => a.rule === "madd-arid-lissukun" || a.rule === "madd-muttasil" || a.rule.startsWith("madd-lazim-")) ||
+            madds.some(a => a.rule === "madd-tabii" || a.rule === "madd-lin"))
+          classFailures.push(`${ref}: replacement length ${madds.map(a => a.rule).join(",")}`);
+      }
       const flaggedVowel = stopped.annotations.find(a => a.rule === "waqf-vowel" && a.confidence === "flagged" &&
         a.range[0] >= stopWord.start && a.range[1] <= stopWord.end);
       if (flaggedVowel) {
@@ -206,7 +230,8 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       if (first?.base === ALEF && !first.vowel && original && !naql && tanwinSkeleton(freshWord) === "ال" && tanwinSkeleton(original) === "اال") {
         compressedQatChecked++;
         const evidence=restoredInitialQatOnset(freshWord,original);
-        if (!evidence || !stopped.annotations.some(a => a.rule === "madd-badal" && a.range[0] >= freshWord.start && a.range[1] <= freshWord.end)) {
+        if (!evidence || !stopped.annotations.some(a => a.rule === "hamzat-qat" && a.range[0] === first.start && a.wajh?.selected === evidence.vowel) ||
+            !stopped.annotations.some(a => a.rule === "madd-badal" && a.range[0] >= freshWord.start && a.range[1] <= freshWord.end)) {
           if (freshFailures.length < 20) freshFailures.push(`${ref}: compressed āla onset or badal was not recovered`);
         }
       }
@@ -219,7 +244,12 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
           const namedVariant = first.vowel === "kasra" && naql?.confidence === "certain" &&
             (naql.citation.lines.includes(791) && naql.citation.lines.includes(792) || naql.citation.lines.includes(1020));
           if (namedVariant) visibleQatVariants++;
-          else if (evidence?.confidence === "certain") recoveredQatEvidence++;
+          else if (evidence?.confidence === "certain") {
+            recoveredQatEvidence++;
+            if (!stopped.annotations.some(a => a.rule === "hamzat-qat" && a.range[0] === first.start && a.wajh?.selected === evidence.vowel))
+              classFailures.push(`${ref}: missing public qaṭʿ`);
+            else publicQatVowels++;
+          }
           else unresolvedQatEvidence++;
         }
         if (stopped.annotations.some(a => a.rule === "hamzat-wasl" && a.range[0] === first.start) && qatMisclassified.length < 30)
@@ -229,14 +259,35 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         leakedNaql++;
         if (freshFailures.length < 20) freshFailures.push(`${ref}: transferred hamzah remains silent at a fresh start`);
       }
-      const remote = (items: Annotation[]) => items.filter(a => a.range[1] <= stopWord.start || a.range[0] >= freshWord.end)
-        .map(a => JSON.stringify(a)).sort();
-      if (JSON.stringify(remote(stopped.annotations)) !== JSON.stringify(remote(connected.annotations)) && failures.length < 20) failures.push(`${ref}: remote annotation changed`);
+      const remote = (items: Annotation[]) => items.filter(a => a.range[1] <= stopWord.start || a.range[0] >= freshWord.end);
+      // Breaking a passage can change the alternatives paired by al-Qāḍī,
+      // and their source metadata. It cannot change a remote rule, its
+      // selected reading, its count, weight or any other explanation.
+      const core = (a: Annotation) => {
+        const { wajh, tahrirat: _source, transmittedReadings: _readings, ...rest } = a;
+        return JSON.stringify({ ...rest, ...(wajh ? { wajh: { selected: wajh.selected } } : {}) });
+      };
+      const beforeRemote=remote(connected.annotations), afterRemote=remote(stopped.annotations);
+      const beforeCore=beforeRemote.map(core).sort(), afterCore=afterRemote.map(core).sort();
+      if (JSON.stringify(beforeCore)!==JSON.stringify(afterCore) && failures.length<20)
+        failures.push(`${ref}: remote rule, selection or count changed`);
+      else for (const before of beforeRemote) {
+        const after=afterRemote.find(a=>core(a)===core(before));
+        if (!after) continue;
+        const alternativesChanged=JSON.stringify(before.wajh?.options)!==JSON.stringify(after.wajh?.options);
+        const metadataChanged=before.tahrirat!==after.tahrirat || JSON.stringify(before.transmittedReadings)!==JSON.stringify(after.transmittedReadings);
+        if (metadataChanged && !alternativesChanged && failures.length<20)
+          failures.push(`${ref}: remote source metadata changed without an option change`);
+        if (alternativesChanged && ![before.tahrirat,after.tahrirat].some(source=>source?.includes("al-Qāḍī")) && failures.length<20)
+          failures.push(`${ref}: remote options changed without the pairing source`);
+      }
       const crosses = stopped.annotations.filter(a => a.range[0] < stopWord.end && a.range[1] > freshWord.start &&
         (crossJunctionRules.has(a.rule) || a.rule.startsWith("idgham-")));
       if (crosses.length && failures.length < 20) failures.push(`${ref}: ${crosses.map(a => a.rule).join(", ")} crosses the stop`);
     }
   }
+  console.log("Stop-class audit:", { finalYaSeats, replacedBeforeFinal, publicQatVowels, classFailures: classFailures.slice(0,30) });
+  expect(classFailures).toEqual([]);
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, firstWordWaslChecked, restoredQatChecked, qatVowelDifferenceCount,
     recoveredQatEvidence, visibleQatVariants, unresolvedQatEvidence, firstWordQatChecked, firstWordQatUnwritten, firstWordQatRecovered, firstWordQatUnresolved, compressedQatChecked,
     unalignedInitialWords, variantInitialWords, freshAlignmentExamples, firstWordQatUnwrittenExamples, qatVowelDifferences, qatMisclassified, examples: freshFailures });
