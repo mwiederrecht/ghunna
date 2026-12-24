@@ -2,7 +2,7 @@ import { QALUN } from "../../riwayah.js";
 import { farshTable } from "../common/farsh-table.js";
 import { extraYa, possessiveYa } from "../common/possessive-ya.js";
 import { wordReader, type ReaderTables, type WordContext, type WordFamily, type WordRule } from "../common/word-reader.js";
-import { QALUN_AHABA, QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunAhaba, qalunAllai, qalunAraayta, qalunHaAntum, qalunNabi, qalunNabiJunction, qalunRiyan } from "./hamza-words.js";
+import { QALUN_AHABA, QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunAhaba, qalunAhabaChoice, qalunAllai, qalunAraayta, qalunHaAntum, qalunNabi, qalunNabiJunction, qalunRiyan } from "./hamza-words.js";
 import { QALUN_ASHHADU, QALUN_TRIPLE_HAMZA, qalunAimmahHamzah, qalunAshhadu, qalunTripleHamza } from "./inword-hamza.js";
 import { QALUN_ALAN, qalunAlan, qalunPlainAlan, qalunUlaReading } from "./naql-words.js";
 import { QALUN_FARSH } from "./farsh-readings.js";
@@ -42,7 +42,7 @@ const WORDS: readonly WordRule[] = [
   },
   (w) => {
     const items = isAt(w, QALUN_AHABA) && qalunAhaba(w.positions, w.start, w.stop, w.params.liAhaba ?? "ya");
-    return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "ya" } } : undefined;
+    return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "ya" }, choices: [qalunAhabaChoice(w.positions, w.params.liAhaba ?? "ya")] } : undefined;
   },
   qalunUlaReading,
   qalunSuiReading,
