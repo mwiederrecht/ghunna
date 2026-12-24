@@ -61,11 +61,13 @@ The [public option table](docs/riwayat/warsh.md#options) gives names, values, de
 
 ## Coverage and evidence
 
-- A count of whitespace fields containing Arabic base letters gives 77,427 words. The stop sweep compares remote annotations and checks the junction at each stop. The letter ledger covers 677,618 letter records across the two separate modes. Reversing just seven corrected classifications reproduces the earlier ledger digest.
+- A count of whitespace fields containing Arabic base letters gives 77,427 words. The stop sweep compares remote annotations and checks the junction at each stop. No stop changes the selected reading, length or weight of a word on the other side of it. The letter ledger covers 677,618 letter records across the two separate modes. Since `ffea8af` 52 of them changed class, each for a reason in the table above.
 - The corpus has 568 bare maqṣūrah endings dropped before a connecting hamzah within a verse. Six more drop across verse boundaries. Four further verse endings use full yāʾ. A true long ī after kasrah is a separate case.
 - The start tests locate 16 aligned instances of hamzat al-waṣl followed by a sākin first-radical hamzah. The stop evidence tests check 1,075 plural stems and 74 cited vowel forms against the bundled independent text.
 - [Alignment groups](docs/riwayat/alignment.md) preserve separate word and letter positions. Eight Warsh groups cover ten target words and 42 paired letters. In *yuʾdhī* at 33:53 the rule needs all four aligned positions before using the original hamzah. The Qālūn audit also exposes the three split conjunctions without importing their source vowels.
-- The 31,180 saved Ḥafṣ records match. A second comparison against `riwayat/warsh` at `27f87e3` checks 31,180 serialized results including a stop on word zero. It found zero changes.
+- `test/warsh-stop-start-classes.test.ts` checks three classes over the whole text: the last glide at a stop, the first vowel at a start, and a named source for every reading that has another beside it.
+- `test/warsh-second-reading.test.ts` holds the findings of a separate reading of the sources, made without the engine’s output.
+- All 31,180 Ḥafṣ records are identical to `riwayat/base`.
 
 ## Reproducing the checks
 
