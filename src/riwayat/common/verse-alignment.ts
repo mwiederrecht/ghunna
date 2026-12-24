@@ -59,7 +59,8 @@ const weakKey = (word: Word) => tanwinSkeleton(word).replace(/[اويىءآأؤ�
 /** Cut one lexical word where the edition writes a space in it. */
 function cut(word: Word, first: Word): [Word, Word] | undefined {
   for (let k = 1; k < word.letters.length; k++) {
-    const head = { ...word, letters: word.letters.slice(0, k) }, tail = { ...word, letters: word.letters.slice(k) };
+    const head = { ...word, letters: word.letters.slice(0, k) }, tail = { ...word, letters: word.letters.slice(k) }, place = places.get(word);
+    if (place) places.set(tail, place);
     if (tanwinSkeleton(head) === tanwinSkeleton(first)) return [head, tail];
   }
   return undefined;
@@ -67,7 +68,8 @@ function cut(word: Word, first: Word): [Word, Word] | undefined {
 
 /** The words an edition spells too differently to be matched on their own,
  * placed by the matched words on both sides: as many words as the lexical
- * text has there, one written as two, or two written as one. */
+ * text has there, one written as two, or two written as one. What is cut or
+ * joined keeps the place of its end, where a possessive yāʾ would stand. */
 function closeGaps(target: readonly Indexed[], source: readonly Indexed[], rows: Map<number, Array<Word | undefined>>): void {
   const at = new Map(source.map((s, j) => [s.word, j] as const));
   const known = target.map((t) => { const word = rows.get(t.ayah)?.[t.index]; return word ? at.get(word) : undefined; });
@@ -85,7 +87,9 @@ function closeGaps(target: readonly Indexed[], source: readonly Indexed[], rows:
       if (parts) { pairs.push([i + a, parts[0]], [i + a + 1, parts[1]]); a++; split++; continue; }
       const next = lexical[b + 1]?.word;
       if (spare < 0 && next && weakKey(own) !== weakKey(word) && weakKey(word) === weakKey({ ...own, letters: [...own.letters, ...next.letters] })) {
-        pairs.push([i + a, { ...own, end: next.end, letters: [...own.letters, ...next.letters] }]); b++; joined++; continue;
+        const both = { ...own, end: next.end, letters: [...own.letters, ...next.letters] }, place = places.get(next);
+        if (place) places.set(both, place);
+        pairs.push([i + a, both]); b++; joined++; continue;
       }
       pairs.push([i + a, own]);
     }

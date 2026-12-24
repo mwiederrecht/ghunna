@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
@@ -45,6 +45,10 @@ function waslStartVowel(positions: readonly ReadingPosition[], exceptions: Readi
   return a === LAM ? "fatha" : "kasra";
 }
 
+/** Abū ʿAmr's two words with ḍammah among his kasrahs (495–497). */
+const isQulOrAw = (word: readonly ReadingPosition[], prefix: number) => word.length === prefix + 2 &&
+  (word[prefix]!.base === QAF && word[prefix + 1]!.base === LAM || word[prefix]!.base === ALEF_HAMZA_ABOVE && word[prefix + 1]!.base === WAW);
+
 /** Resolve a spelling using the supplied recitation's lexical policies.
  * Unestablished lexical cases remain explicit unresolved events. */
 export function resolveReading(text: string, input: readonly ReadingInputItem[], exceptions: ReadingExceptions = HAFS_READING_EXCEPTIONS,
@@ -68,7 +72,7 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       const starts = waslStartVowel(nextPositions, exceptions);
       const prefix = positions[0] && [WAW, FEH].includes(positions[0]!.base) && positions[0]!.vowel === "fatha" ? 1 : 0;
       const minArticle = positions[prefix]?.base === MEEM && positions[prefix]?.vowel === "kasra" && nextPositions[1]?.base === LAM;
-      const vowel = word.stop ? null : minArticle ? "fatha" : params?.waslSakinVowel === "follow-start" && starts === "damma" ? "damma" : "kasra";
+      const vowel = word.stop ? null : minArticle ? "fatha" : starts === "damma" && (params?.waslSakinVowel === "follow-start" || params?.waslSakinVowel === "qul-aw-damma" && isQulOrAw(positions, prefix)) ? "damma" : "kasra";
       const linkingUnresolved = !word.stop && !minArticle && params?.waslSakinVowel === "follow-start" && !starts;
       positions = positions.map((p, at) => at === i ? { ...original, vowel, underlyingSakin: true, ...(linkingUnresolved ? { linkingUnresolved } : {}) } : p);
     }
