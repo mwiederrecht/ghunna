@@ -14,7 +14,7 @@ const apart = (id: string, poemLines: readonly number[], bazzi: readonly string[
  * Ways stand in order of preference. */
 export const STOPS = {
   performance: both("performance", [365, 367, 368, 369, 370, 371, 372, 373, 374, 375], ["sukun", "rawm-on-kasra-or-damma", "ishmam-on-damma"],
-    "Neither rawm nor ishmām on the feminine hāʾ, the plural mīm or a helping vowel. On the hāʾ of the pronoun one school forbids them after ḍammah, kasrah, wāw and yāʾ, the other allows them."),
+    "Neither rawm nor ishmām on the feminine hāʾ (also where it is written as tāʾ and stopped as hāʾ), the plural mīm or a helping vowel. On the hāʾ of the pronoun one school forbids them after ḍammah, kasrah, wāw and yāʾ, the other allows them."),
   script: both("script", [376, 377], ["follow-rasm"], "Accepted practice for Ibn Kathīr at a testing or forced stop, unless a ruling below differs."),
   openTa: both("open-ta", [378], ["ha"], "The feminine hāʾ written as open tāʾ. A word read as a plural and the words of 379 keep tāʾ."),
   hayhat: apart("hayhat", [379], ["ha"], ["ta"], "Both words in al-Muʾminūn."),
