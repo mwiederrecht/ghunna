@@ -148,6 +148,9 @@ qalqalah ṣughrā and kubrā.
   no label of its own beyond the madd.
 - The labels at 11:41 and 41:44 cite al-Shāṭibiyyah and are not in `RULE_META`, which
   holds the 41 rules drawn from the two poems above.
+- A call sees one verse, so what joining it to the next verse does is not labelled.
+- Where two ways of reading a word are transmitted the engine gives one: al-ism (49:11),
+  ātāni at a stop (27:36), the optional silence at 69:28, rawm beside ishmām at 12:11.
 - One riwāyah only: Ḥafṣ ʿan ʿĀṣim by the way of al-Shāṭibiyyah.
 
 ## Project documents
