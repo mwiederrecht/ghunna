@@ -1,6 +1,6 @@
 /** Shuʿbah, read a second time from the books. Every expectation was written
  * from al-Shāṭibiyyah (with al-Wāfī), al-Taysīr, al-Nashr or Ghayth al-Nafʿ
- * before the library was asked. All are mended.
+ * before the library was asked. A class that fails is an error of the output.
  *
  * Places are sūrah:āyah:word, Kūfan count, words from 0. */
 import { existsSync, readFileSync } from "node:fs";
@@ -54,9 +54,9 @@ const beforeWasl = (w: Word) => verse(w)[w.index + 1]?.text.startsWith("ٱ") ?? 
 const signs = (w: Word) => stopped(w).filter((a) => a.rule === "waqf-vowel").flatMap((a) => a.wajh?.options ?? []).filter((o) => o !== "sukun");
 
 describe.skipIf(!present)("Shuʿbah, second reading: words without a reading", () => {
-  // The neighbour of a changed word, or the changed word itself, has no entry
-  // at all. Lines 742, 816 and 891 change the word beside it, 664 the word of
-  // 6:124; at 18:1 he does not pause (830), so the tanwīn meets the next qāf.
+  // Each stands beside a word that 742, 816 or 891 changes, or is itself
+  // changed (664); at 18:1 he does not pause (830), so the tanwīn meets the
+  // next qāf.
   it("reads every word, joined", () => {
     expect(lacks({
       "6:55:2": ["hamzat-wasl", "lam-qamariyyah", "madd-badal", "madd-tabii"],
@@ -78,8 +78,8 @@ describe.skipIf(!present)("Shuʿbah, second reading: words without a reading", (
   it("lengthens jīʾa", () => {
     expect(["39:69:6", "89:23:0"].filter((p) => !ask(at(p)).some((a) => a.rule === "madd-muttasil" && a.counts === 4))).toEqual([]);
   });
-  // The hamzah of masʾūlūn has no seat here. The wāw after it is its long ū,
-  // which the library calls silent.
+  // The hamzah of masʾūlūn has no seat here. The wāw after it is its long ū
+  // and not a silent letter.
   it("sounds the first long ū of masʾūlūn in 37:24", () => {
     const got = rules(ask(at("37:24:2")));
     expect(got.includes("madd-badal") && !got.includes("silent")).toBe(true);
@@ -115,7 +115,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
     "يوفق يشاقق واترك نهلك يتبدل وليملل فليتوكل بل تدخل يضلل فسل يرسل وسل يجعل ادخل فليعمل يدخل هل ورتل نجعل فمهل أم يعلم وأقم أقم قم " +
     "لمن ولئن لئن عن وعن أفمن يكن يلعن ممن يهن يسكن ولمن بمن بدت فصلت اجتمعت وعنت خلت اقتربت انشقت وانشقت وقعت رجت وبست والتفت دكت " +
     "لو ولو وألو يطع تطع وحرض حرض يشإ فاقصص واصنع اصنع ونتبع نتبع تتبع فاصفح وليستعفف يفتح يفسح يرفع فارجع ارجع يستمع سبح فليتنافس يايس طرفي يصحبي يدي ثلثي").split(" "));
-  const helped = WORDS.filter((w) => beforeWasl(w) && (/[^ّ]ِ$/u.test(vowelled(w.text)) && HELPED.has(letters(w.text.replace(/ٱ/gu, "ا"))) || /َوُاْ$/u.test(vowelled(w.text))));
+  const helped = WORDS.filter((w) => beforeWasl(w) && (/[^\u0651]ِ$/u.test(vowelled(w.text)) && HELPED.has(letters(w.text.replace(/ٱ/gu, "ا"))) || /َوُاْ$/u.test(vowelled(w.text))));
   it("finds the helping vowels", () => expect(helped.length).toBeGreaterThan(300));
   it("offers no rawm or ishmām on a helping vowel", () => {
     expect(helped.filter((w) => signs(w).length).map((w) => w.at)).toEqual([]);
@@ -126,8 +126,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: stopping on a final vowel",
     const wanted = { "20:111:1": "rawm ishmam", "67:27:4": "rawm ishmam", "23:19:9": "rawm ishmam", "37:42:0": "rawm ishmam", "10:99:10": "rawm ishmam", "22:72:7": "rawm" };
     expect(Object.entries(wanted).filter(([place, ways]) => signs(at(place)).join(" ") !== ways).map(([place]) => place)).toEqual([]);
   });
-  // Al-Nashr I 352: at a stop huwa and hiya have a madd letter again. The
-  // library gives it to every yāʾ after kasra and to no wāw after ḍammah.
+  // Al-Nashr I 352: at a stop huwa and hiya have a madd letter again.
   const openWaw = WORDS.filter((w) => /ُوَ(?:اْ)?$/u.test(vowelled(w.text)) && w.at !== "47:31:6");
   it("finds the open wāw after ḍammah", () => expect(openWaw).toHaveLength(488));
   it("lengthens hiya at a stop", () => {
@@ -150,7 +149,7 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
     expect(["36:1:0", "68:1:0"].filter((p) => !rules(stopped(at(p))).includes("madd-lazim-harfi-mukhaffaf"))).toEqual([]);
   });
   // 356: a rāʾ is light after kasra or after an inclined sound. The entry
-  // explains it by a kasra that nobody hears, and does not cite the line.
+  // must not explain it by a kasra that nobody hears.
   const inclinedRa = WORDS.flatMap((w) => [ask(w)]).flatMap((entries, i) => entries.filter((a) => a.rule === "ra-tarqiq" &&
     entries.some((b) => b.rule === "imala-kubra" && b.range[0] >= a.range[0] && b.range[0] <= a.range[1] + 1)).map((a) => ({ a, w: WORDS[i]! })))
     .filter(({ w }) => w.at !== "9:109:16");
@@ -171,9 +170,8 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   it("does not say four to five counts of a final hamzah stopped on with six", () => {
     expect(["2:19:3", "2:142:1"].filter((p) => stopped(at(p), { maddMuttasilStop: 6 }).some((a) => a.rule === "madd-muttasil" && a.counts === 6 && a.derivation.includes("4–5")))).toEqual([]);
   });
-  // The library names a letter that is written and not read (Jazariyyah 7, 8)
-  // after a plural wāw, but not in miʾah, li-shayʾin, afaʾin, taʾyʾasū or
-  // after the open wāw of yaʿfuwa.
+  // Not only after a plural wāw: also in miʾah, li-shayʾin, afaʾin, taʾyʾasū
+  // and after the open wāw of yaʿfuwa.
   const SILENT = /[\u0627\u064a]\u0652/u;
   const unread = WORDS.filter((w) => SILENT.test(w.text));
   it("names every letter that is written and not read", () => {
