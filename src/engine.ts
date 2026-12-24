@@ -9,14 +9,14 @@
  * Rule *metadata* (names, citations, derivation text) lives in rules/meta.ts;
  * letter classes live in chars.ts; this module is the pattern logic.
  */
-import type { Annotation, RuleId } from "./annotation.js";
+import type { Annotation, HafsRuleId, RuleId } from "./annotation.js";
 import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
   HAMZAT_WASL, HEH, IKHFA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON,
-  QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS,
-  DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TEH, THEH, THAL,
-  THROAT_LETTERS, WAW, WAW_HAMZA, YANMU, YEH, ZAH,
+  QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SHEEN, SMALL_WAW, SMALL_YEH,
+  DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TASHIL, TEH, THEH, THAL,
+  THROAT_LETTERS, WAW, WAW_HAMZA, YANMU, YEH, YEH_HAMZA, ZAH,
 } from "./chars.js";
 import {
   isLinLetter, isMaddLetter, isSakin, tokenize,
@@ -113,7 +113,10 @@ function isPronounced(p: Pos, verse: TokenizedVerse): boolean {
   if (
     (l.base === ALEF || l.base === ALEF_MAKSURA || l.base === WAW) &&
     l.vowel === null && l.tanwin === null && !l.shadda && !l.sukun &&
-    !isMaddLetter(letters, p.idx)
+    !isMaddLetter(letters, p.idx) &&
+    // a wāw after fatḥah is sounded even where it is printed bare, because it
+    // merges into the next word's wāw (عَصَوا۟ وَّكَانُوا۟, 2:61)
+    !(l.base === WAW && isLinLetter(letters, p.idx))
   ) {
     return false;
   }
@@ -213,7 +216,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
   const nextLetter = (fi: number): Pos | null => (fi + 1 < flat.length ? flat[fi + 1]! : null);
 
   const emit = (
-    rule: RuleId,
+    rule: HafsRuleId,
     range: [number, number],
     triggerLetters: string,
     nextChar: string | null,
@@ -231,6 +234,13 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       citation: meta.citation,
       waqfDependent: meta.waqfDependent,
       confidence,
+    });
+  };
+
+  const emitMarked = (rule: RuleId, l: Letter, name: Annotation["name"], derivation: string, line: number) => {
+    anns.push({
+      rule, name, range: [l.start, l.end], trigger: { letters: ch(l), description: name.english }, derivation,
+      citation: { text: "shatibiyyah", lines: [line] }, waqfDependent: false, confidence: "certain",
     });
   };
 
@@ -268,7 +278,8 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       }
       // assimilation between letter names (نْ + م → idghām bi-ghunnah, etc.)
       if (info.final === NOON) {
-        const nb = nextL ?? (wIdx + 1 < verse.words.length ? verse.words[wIdx + 1]!.letters[0]! : null);
+        // (a stop on the word cuts it off from the next: طسٓ, نٓ)
+        const nb = nextL ?? (wIdx + 1 < verse.words.length && !stops.has(wIdx) ? verse.words[wIdx + 1]!.letters[0]! : null);
         if (nb !== null) {
           if (YANMU.has(nb.base) && nextL !== null) {
             // within the fawātiḥ word (طسٓمٓ): idghām with ghunnah
@@ -334,6 +345,15 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       }
       emit("lam-qamariyyah", [l.start, l.end], ch(l), baseCh(w.letters[1]!));
       articleLams.add(l);
+    }
+    // the two places the text itself marks (shatibiyyah:185, 311)
+    if (l.ortho.includes(TASHIL)) {
+      emitMarked("tashil-hamzah", l, { arabic: "تسهيل الهمزة", transliteration: "tashīl", english: "softened hamzah" },
+        "the second hamzah of this word is softened: read between a hamzah and an alif, with no lengthening", 185);
+    }
+    if (l.ortho.includes(IMALA)) {
+      emitMarked("imala-kubra", l, { arabic: "إمالة كبرى", transliteration: "imālah kubrā", english: "full inclination" },
+        "the fatḥah of this rāʾ and the alif after it are inclined toward kasrah and yāʾ; the only such word for Ḥafṣ", 311);
     }
     if (l.silent === "always") {
       emit("silent", [l.start, l.end], ch(l), null);
@@ -442,7 +462,9 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
         (prev.base === HAMZAT_WASL && !isRootLam(w.letters, p.idx)) ||
         // alif-less forms: لِلنَّاسِ (li- prefix), وَلَلدَّارُ (emphatic la-),
         // and the istifhām contraction ءَآلذَّكَرَيْنِ (plain alif seat)
-        (prev.base === LAM && (prev.vowel === "kasra" || prev.vowel === "fatha")) ||
+        // (only at the head of the word: the lāms of يُضْلِلْهُ, 6:39, are the root's)
+        (prev.base === LAM && (prev.vowel === "kasra" || prev.vowel === "fatha") &&
+          (p.idx === 1 || (p.idx === 2 && (w.letters[0]!.base === WAW || w.letters[0]!.base === FEH)))) ||
         (prev.base === ALEF && prev.vowel === null);
       if (isArticle) {
         const nl = p.idx + 1 < w.letters.length ? w.letters[p.idx + 1]! : null;
@@ -479,13 +501,19 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       let gv: "fatha" | "damma" | "kasra" | null = null;
       for (let j = fi - 1; j >= 0; j--) {
         const q = flat[j]!.letter;
+        // starting on the Name: hamzat al-waṣl is read with fatḥah
+        if (stopBetween(flat[j]!.word, p.word)) break;
         if (j === fi - 1 && q.base === LAM && q.vowel === null && q.tanwin === null && !q.shadda) continue; // bare article lām
         if (q.base === HAMZAT_WASL) continue;
         if (q.vowel !== null) { gv = q.vowel; break; }
-        if (q.tanwin !== null) { gv = q.tanwin === "kasr" ? "kasra" : q.tanwin === "damm" ? "damma" : "fatha"; break; }
+        // tanwīn before hamzat al-waṣl takes a kasrah (قَوْمًا ٱللَّهُ, 7:164)
+        if (q.tanwin !== null) { gv = "kasra"; break; }
+        // a madd letter is dropped before hamzat al-waṣl: the vowel before it
+        // decides (فِى ٱللَّهِ, يَهْدِى ٱللَّهُ)
+        if (isMaddLetter(verse.words[flat[j]!.word]!.letters, flat[j]!.idx)) continue;
         if (isPronounced(flat[j]!, verse)) break; // pronounced but vowel-less (sākin): start fresh: tafkhīm
       }
-      const rule: RuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
+      const rule: HafsRuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
       emit(rule, [w.letters[p.idx - 1]!.start, heh.end], sliceText(verse, w.letters[p.idx - 1]!.start, heh.end), null);
     }
 
@@ -551,6 +579,8 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
     let i = L.length - 1;
     while (i >= 0 && L[i]!.silent === "always") i--;
     if (i < 0) continue;
+    // the pronoun hāʾ loses its long vowel at a stop (حَوْلَهُۥ → ḥawlah)
+    if (isSilahLetter(L, i)) i--;
     const f = L[i]!;
 
     if (f.silent === "wasl") {
@@ -565,6 +595,25 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       i > 0 && L[i - 1]!.tanwin === "fath"
     ) {
       emit("madd-iwad", [L[i - 1]!.start, f.end], sliceText(verse, L[i - 1]!.start, f.end), null);
+      continue;
+    }
+    // the same after a hamzah, where the alif is not written (مَآءً، جَزَآءً)
+    if (HAMZA_FAMILY.has(f.base) && f.tanwin === "fath") {
+      emit("madd-iwad", [f.start, f.end], ch(f), null);
+      continue;
+    }
+    // A long alif that joining drops before hamzat al-waṣl is written without
+    // its small alif there (إِلَى ٱلسَّمَآءِ); a stop brings it back.
+    if (f.base === ALEF_MAKSURA && i > 0 && L[i - 1]!.vowel === "fatha" &&
+        f.vowel === null && f.tanwin === null && !f.shadda && !f.sukun) {
+      emitTabiiOrBadal(L, i, [f.start, f.end], ch(f), emit);
+      continue;
+    }
+    // هُوَ، هِىَ: the last letter falls still after its own vowel and is long
+    if (f.vowel === "fatha" && !f.shadda && i > 0 &&
+        ((f.base === WAW && L[i - 1]!.vowel === "damma") ||
+         ((f.base === YEH || f.base === ALEF_MAKSURA) && L[i - 1]!.vowel === "kasra"))) {
+      emitTabiiOrBadal(L, i, [f.start, f.end], ch(f), emit);
       continue;
     }
     // word ends in a madd letter itself (قَالُوا۟، فِى، عَلَىٰ): ṭabīʿī stands
@@ -622,7 +671,9 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       if (isMaddLetter(L, bIdx) && !strongerCause) {
         emit("madd-arid-lissukun", [before.start, f.end], ch(before), baseCh(f));
         aridMadds.add(before);
-      } else if (isLinLetter(L, bIdx) && !strongerCause) {
+      } else if (isLinLetter(L, bIdx) && !f.shadda) {
+        // a final hamzah does not lengthen a līn letter for Ḥafṣ: شَىْء and
+        // سَوْء take 2, 4 or 6 at a stop like any other
         emit("madd-lin", [before.start, f.end], ch(before), baseCh(f));
       }
     }
@@ -666,13 +717,14 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
 
     // rāʾ at the stopped word's final position: waqf ruling (below, tail pass)
     const isStoppedFinal =
-      stops.has(p.word) &&
+      stops.has(p.word) && !muqattaatWords.has(p.word) &&
       p.idx === lastPronouncedIdx(w) ;
     if (isStoppedFinal) continue;
 
     // the imālah rāʾ (11:41 مَجْر۪ىٰهَا) is muraqqaqah
     if (l.ortho.includes(IMALA)) {
       emit("ra-tarqiq", [l.start, l.end], ch(l), null);
+      anns[anns.length - 1]!.derivation = `rāʾ ${ch(l)}: its fatḥah is inclined toward kasrah here → tarqīq`;
       continue;
     }
 
@@ -750,6 +802,14 @@ function isOpenTaWord(w: Word): boolean {
   );
 }
 
+/** The small wāw or yāʾ that lengthens the vowel of the pronoun hāʾ, at the end
+ *  of its word. The small yāʾ of يُحْىِۦ is the verb's own and stays at a stop. */
+function isSilahLetter(L: readonly Letter[], i: number): boolean {
+  const l = L[i]!;
+  return i > 0 && i === L.length - 1 && L[i - 1]!.base === HEH && l.vowel === null &&
+    (l.base === SMALL_WAW || l.base === SMALL_YEH);
+}
+
 /** Index of the last letter of the word that is pronounced at a stop
  *  (skipping trailing always-silent letters); -1 if none. */
 function lastPronouncedIdx(w: Word): number {
@@ -787,6 +847,21 @@ function startWaslVowel(w: Word): { vowel: string; why: string; confidence: "cer
   if (bases[1] === LAM && !isRootLam(L, 1)) {
     return { vowel: "fatḥah", why: "the lām of the definite article follows (jazariyyah:101 «غير اللام»)", confidence: "certain" };
   }
+  // Verbs from a root that ends in yāʾ: the ḍammah before the plural wāw is not
+  // the verb's own (iqḍiyū → iqḍū), so they start with kasrah (jazariyyah:101).
+  const WEAK: number[][] = [
+    [QAF, DAD, WAW], // ٱقْضُوا۟
+    [MEEM, SHEEN, WAW], // ٱمْشُوا۟
+    [MEEM, DAD, WAW], // ٱمْضُوا۟
+    [BEH, NOON, WAW], // ٱبْنُوا۟
+    [YEH_HAMZA, TEH, WAW], // ٱئْتُوا۟, ٱئْتُونِى
+  ];
+  // Starting there, a sākin hamzah after the vowel becomes a long vowel.
+  const long = bases[1] === YEH_HAMZA ? "; the sākin hamzah after it is then read as a long yāʾ" :
+    bases[1] === WAW_HAMZA ? "; the sākin hamzah after it is then read as a long wāw" : "";
+  if (WEAK.some((x) => x.every((b, i) => bases[i + 1] === b))) {
+    return { vowel: "kasrah", why: `the ḍammah of the verb's third letter is not original (jazariyyah:101)${long}`, confidence: "certain" };
+  }
   // the seven nouns (jazariyyah:102): ابن ابنة امرئ امرأة اثنين اثنتين اسم
   const NOUNS: number[][] = [
     [BEH, NOON], // ٱبن / ٱبنة
@@ -799,13 +874,13 @@ function startWaslVowel(w: Word): { vowel: string; why: string; confidence: "cer
       return { vowel: "kasrah", why: "one of the seven listed nouns (jazariyyah:102)", confidence: "certain" };
     }
   }
-  // verb: third letter's vowel decides (jazariyyah:100–101). A ḍammah that is
-  // not original (ٱقْضُوا۟-type) still takes kasrah: flagged, morphology-level.
-  const third = L[2];
+  // verb: third letter's vowel decides (jazariyyah:100–101)
+  // A doubled second letter is itself the third: ittaqū, uttubiʿū.
+  const third = L[1]?.shadda ? L[1] : L[2];
   if (third !== undefined && third.vowel === "damma") {
-    return { vowel: "ḍammah", why: "the verb's third letter carries ḍammah (jazariyyah:100)", confidence: "flagged" };
+    return { vowel: "ḍammah", why: `the verb's third letter carries ḍammah (jazariyyah:100)${long}`, confidence: "flagged" };
   }
-  return { vowel: "kasrah", why: "the verb's third letter carries fatḥah/kasrah (jazariyyah:101)", confidence: "certain" };
+  return { vowel: "kasrah", why: `the verb's third letter carries fatḥah/kasrah (jazariyyah:101)${long}`, confidence: "certain" };
 }
 
 /** Ḥafṣ mutajānisayn pairs (first sākin): ت/ط ط/ت ت/د د/ت ذ/ظ ث/ذ ب/م: tuhfah:32–33, jazariyyah:50. */
@@ -821,7 +896,7 @@ const MUTAQARIB_PAIRS: ReadonlySet<string> = new Set([
 // ---------- madd analysis ----------
 
 type Emit = (
-  rule: RuleId,
+  rule: HafsRuleId,
   range: [number, number],
   trigger: string,
   next: string | null,
@@ -844,6 +919,7 @@ function annotateMadd(
     const l = p.letter;
     if (!isMaddLetter(letters, p.idx)) continue;
     if (aridMadds.has(l)) continue; // upgraded to madd ʿāriḍ at a stop
+    if (stops.has(p.word) && isSilahLetter(letters, p.idx)) continue; // dropped at a stop
     // fawātiḥ words handled separately
     if (letters.every((x) => x.vowel === null && x.tanwin === null && !x.shadda && !x.sukun && x.silent === null)) continue;
 
