@@ -30,7 +30,7 @@ const phrases: readonly Phrase[] = [
   { id: "qala-labithtu", firstKey: "قال", secondKey: "لبثت", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
   { id: "tabayyana-lahu", firstKey: "تبين", prefixes: ["و", "ف"], secondKey: "له", first: "ن", second: "ل", firstVowel: "a", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
   { id: "allahu-yalamu-ma", firstKey: "يعلم", previousKey: "الله", secondKey: "ما", first: "م", second: "م", firstVowel: "u", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
-  { id: "adhabi-bilmaghfira", firstKey: "العذاب", secondKey: "بالمغفرة", first: "ب", second: "ب", firstVowel: "i", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "adhaba-bilmaghfira", firstKey: "العذاب", prefixes: ["و"], secondKey: "بالمغفرة", first: "ب", second: "ب", firstVowel: "a", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
   { id: "masiru-la-yukallif", firstKey: "المصير", secondKey: "لا", first: "ر", second: "ل", firstVowel: "u", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
   { id: "rahim-maliki", firstKey: "الرحيم", secondKey: "ملك", first: "م", second: "م", firstVowel: "i", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
   { id: "fihi-huda", firstKey: "فيه", prefixes: ["و", "ف"], secondKey: "هدي", first: "ه", second: "ه", firstVowel: "i", secondVowel: "u", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
@@ -79,13 +79,13 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
   const byRef = new Map(s.map((word, index) => [refKey(word.reference), { word, index }]));
   const observations: { phrase: string; lines: readonly number[]; transmitter: "susi"; first: Ref; second: Ref;
     firstLetter: string; firstVowel: Exclude<Vowel, "sukun">; secondLetter: string; secondVowel: Exclude<Vowel, "sukun">;
-    before: Before; reading: "idgham" | "ikhfa"; susiPrint: string }[] = [];
+    before: Before; reading: "idgham" | "ikhfa"; susiFirst: Ref | null; susiSecond: Ref | null; susiPrint: string }[] = [];
   for (const phrase of phrases) {
     const result = greatIdgham({ transmitter: "susi", boundary: "between-words", connected: true,
       first: phrase.first, second: phrase.second, firstVowel: phrase.firstVowel, secondVowel: phrase.secondVowel,
       before: phrase.before, firstHasTanwin: false, firstHasShaddah: false, firstIsPersonalTa: false, lexicalCase: phrase.lexicalCase });
     expect(result, phrase.id).toMatchObject({ kind: "reading", readings: [phrase.expected ?? "idgham"] });
-    expect(result.lines, phrase.id).toEqual(expect.arrayContaining(phrase.lines));
+    expect(result.lines, phrase.id).toEqual(expect.arrayContaining([...phrase.lines]));
     const beforeCount = observations.length;
     for (let index = 0; index + 1 < d.length; index++) {
       const first = d[index]!, second = d[index + 1]!;
@@ -94,16 +94,30 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
       const previous = d[index - 1];
       const previousMatches = !phrase.previousKey || (!!previous && previous.reference.surah === first.reference.surah && key(previous) === phrase.previousKey);
       if (first.reference.surah !== second.reference.surah || (phrase.surah && first.reference.surah !== phrase.surah) || !firstMatches || !previousMatches || key(second) !== phrase.secondKey) continue;
-      const aligned = byRef.get(refKey(first.reference)), next = aligned && s[aligned.index + 1];
+      let aligned = byRef.get(refKey(first.reference));
+      let next = aligned && s[aligned.index + 1];
+      if (!aligned || !next || refKey(next.reference) !== refKey(second.reference) || key(aligned.word) !== key(first) || key(next) !== key(second)) {
+        // A split earlier in the Susi verse can shift both word indices.
+        // Locate the two source-selected words by their verse and neighbors,
+        // independently of the print's assimilation signs.
+        const candidates = s.flatMap((word, susiIndex) => {
+          const following = s[susiIndex + 1];
+          return word.reference.surah === first.reference.surah && word.reference.ayah === first.reference.ayah && key(word) === key(first)
+            && following && following.reference.surah === second.reference.surah && following.reference.ayah === second.reference.ayah && key(following) === key(second)
+            ? [{ word, index: susiIndex }] : [];
+        });
+        aligned = candidates.length === 1 ? candidates[0] : undefined;
+        next = aligned && s[aligned.index + 1];
+      }
       let susiPrint = "unresolved-word-alignment";
-      if (aligned && next && refKey(next.reference) === refKey(second.reference) && key(aligned.word) === key(first) && key(next) === key(second)) {
+      if (aligned && next && key(aligned.word) === key(first) && key(next) === key(second)) {
         const sf = aligned.word.letters.at(-1)!, sn = next.letters[0]!;
         const moving = /[\u064e\u064f\u0650]/u.test(sf.marks);
         susiPrint = !moving && sn.marks.includes("\u0651") ? "printed-merge" : moving && !sn.marks.includes("\u0651") ? "printed-distinct" : "ambiguous-print";
       }
       observations.push({ phrase: phrase.id, lines: phrase.lines, transmitter: "susi", first: first.reference, second: second.reference,
         firstLetter: phrase.first, firstVowel: phrase.firstVowel, secondLetter: phrase.second, secondVowel: phrase.secondVowel,
-        before: phrase.before, reading: phrase.expected ?? "idgham", susiPrint });
+        before: phrase.before, reading: phrase.expected ?? "idgham", susiFirst: aligned?.word.reference ?? null, susiSecond: next?.reference ?? null, susiPrint });
     }
     expect(observations.length, phrase.id).toBeGreaterThan(beforeCount);
   }
