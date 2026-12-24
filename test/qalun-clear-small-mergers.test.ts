@@ -4,7 +4,7 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
 import { clearConsonantRules } from "../src/riwayat/common/clear-consonants.js";
-import { qalunClearConsonants } from "../src/riwayat/qalun/clear-consonants.js";
+import { qalunClearConsonants } from "../src/riwayat/qalun/mergers.js";
 
 describe("Qālūn's clear small consonant meetings", () => {
   it("names the sourced internal and cross-word forms with their boundaries", () => {

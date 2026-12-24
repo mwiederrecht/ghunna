@@ -9,7 +9,7 @@ import { resolveReading } from "../src/riwayat/common/resolve-reading.js";
 import { withSpecialMergers } from "../src/riwayat/common/special-mergers.js";
 import { HAFS_MERGER_PAIRS, mergerRules } from "../src/riwayat/common/mergers.js";
 import { qalqalah } from "../src/riwayat/common/qalqalah.js";
-import { QALUN_SPECIAL_MERGERS } from "../src/riwayat/qalun/farsh.js";
+import { QALUN_SPECIAL_MERGERS } from "../src/riwayat/qalun/mergers.js";
 
 function reading(site: typeof QALUN_SPECIAL_MERGERS[number], text: string, selected: "izhar" | "idgham", stop = false) {
   const whole = `${"مَا ".repeat(site.word)}${text}`, tokens = tokenize(whole);

@@ -125,7 +125,7 @@ describe("Ordinary words between alignment anchors", () => {
   });
 });
 
-it("opens the hāʾ and yāʾ of Maryam on Qālūn's route (al-Wāfī on 741)", () => {
+it("opens the hāʾ and yāʾ of Maryam unless the other way is chosen (al-Wāfī on 741)", () => {
   for (const stop of [undefined,0])
-    expect(at(19,1,0,{},stop).some(i=>i.rule==="taqlil" || i.rule==="imala-kubra")).toBe(false);
+    expect(at(19,1,0,{},stop).filter(i=>i.rule==="taqlil").map(i=>i.wajh!.selected)).toEqual(["fath","fath"]);
 });
