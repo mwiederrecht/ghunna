@@ -4,7 +4,9 @@ import { ALEF, HAMZAT_WASL, MEEM } from "../src/chars.js";
 import type { Annotation } from "../src/annotation.js";
 import { QALUN, type RiwayahParams } from "../src/riwayah.js";
 import { tokenize, type Word } from "../src/tokenizer.js";
+import { CORPUS_LINES } from "../src/corpus-data.js";
 import { annotateVerse } from "../src/verse.js";
+import { annotateShared } from "../src/riwayat/common/core.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 
 /** The nine points mended in the frozen Ḥafṣ baseline, each asked again for
@@ -12,6 +14,8 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
  * unless another book is named. */
 const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")));
 const bare = (text: string) => text.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED\u08D0-\u08FF]/g, "");
+const LEXICAL = new Map(CORPUS_LINES.split("\n").map(line => { const [surah, ayah, text] = line.split("|"); return [`${surah}:${ayah}`, text!]; }));
+const lexicalVerse = (surah: number, ayah: number) => LEXICAL.get(`${surah}:${ayah}`);
 type Boundary = "joined" | "stop" | "start";
 /** The entries that touch the nth word of a verse with this undotted spelling. */
 function on(surah: number, ayah: number, spelling: string, boundary: Boundary = "joined", params: Partial<RiwayahParams> = {}, nth = 0): Annotation[] {
@@ -98,6 +102,34 @@ describe("the Ḥafṣ baseline's nine points in Qālūn's reading", () => {
     // stands before their mīm, it is of the root: ḥukmu llāh, al-bukmu lladhīna.
     expect([...new Set(answer.filter(row => !row.own && row.ways && /[هكت]م$/u.test(row.place)).map(row => row.place.split(" ")[1]))]).toEqual(["حكم", "البكم"]);
     expect(answer.find(row => row.place.startsWith("56:74"))?.ways).toBeUndefined();
+  }, 60_000);
+  it("gives a doubled ending before a connecting hamzah its rawm: yushāqqi 59:4 (Abū Shāma on 373; al-Nashr II, 122)", () => {
+    // Its kasrah meets a sākin merged inside the word, which is still there at
+    // the stop. Every doubled ending is asked, in both texts.
+    const doubled = (text: string, profile: "tanzil" | "kfgqpc") => tokenize(text, { profile }).words.filter((word, i, words) => {
+      const last = word.letters.at(-1)!;
+      return last.shadda && (last.vowel === "kasra" || last.vowel === "damma") && [ALEF, HAMZAT_WASL].includes(words[i + 1]?.letters[0]?.base ?? 0);
+    });
+    const found = { qalun: 0, core: 0 }, wrong: string[] = [];
+    for (let surah = 1; surah <= 114; surah++) for (let ayah = 1; ayah <= 286; ayah++) {
+      const own = corpus.get(surah, ayah), lexical = lexicalVerse(surah, ayah);
+      for (const word of own ? doubled(own, "kfgqpc") : []) {
+        if (surah === 3 && ayah === 1) continue; // the mīm of the opening letters is a name
+        found.qalun++;
+        const last = word.letters.at(-1)!, got = ways(annotateVerse(surah, ayah, { riwayah: QALUN, corpus, stopAt: word.index }).annotations.filter(a => a.range[0] >= last.start && a.range[0] < word.end));
+        if (got?.join() !== (last.vowel === "damma" ? "sukun,rawm,ishmam" : "sukun,rawm")) wrong.push(`Qālūn ${surah}:${ayah}:${word.index}`);
+      }
+      for (const word of lexical ? doubled(lexical, "tanzil") : []) {
+        found.core++;
+        const last = word.letters.at(-1)!, got = annotateShared(tokenize(lexical!), { stopAt: word.index }).filter(a => a.range[0] >= last.start && a.range[0] < word.end).map(a => a.rule).filter(r => r === "rawm" || r === "ishmam");
+        if (got.sort().join() !== (last.vowel === "damma" ? "ishmam,rawm" : "rawm")) wrong.push(`core ${surah}:${ayah}:${word.index}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(Math.min(found.qalun, found.core)).toBeGreaterThan(40);
+    expect(ways(on(59, 4, "يشاق", "stop"))).toEqual(["sukun", "rawm"]);
+    // Undoubled, the same verb ends on a sākin of its own (4:115, 8:13).
+    expect(ways(on(8, 13, "يشاقق", "stop"))).toBeUndefined();
   }, 60_000);
   it("8 holds: a noun's open tāʾ stays tāʾ and keeps rawm, and a verb's tāʾ has no note (373, 378)", () => {
     const noun = on(11, 72, "رحمت", "stop");

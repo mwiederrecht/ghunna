@@ -6,6 +6,8 @@
   (2:253, 9:73 and others); the i is only there to reach the next word.
 - Rawm and ishmām are offered on a hāʾ that belongs to the word itself:
   fawākihu (23:19, 37:42), wujūhu (20:111, 67:27), wujūhi (22:72, rawm only).
+- Rawm is offered on yushāqqi (59:4): the qāf is doubled, so its i has its cause
+  in the word itself.
 
 ## 0.2.0 (24 December 2026)
 

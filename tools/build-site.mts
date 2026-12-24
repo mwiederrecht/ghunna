@@ -152,6 +152,7 @@ const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; i
   if (missing.length) throw new Error(`rules page missing: ${missing.join(", ")}`);
   if (covered.size !== all.length) throw new Error("rules page lists unknown rules");
 }
+const isHafsRule = (id: RuleId): id is HafsRuleId => Object.hasOwn(RULE_META, id);
 // What a rule leaves out: said on the site, beside the card's own template.
 const EXTRA: Partial<Record<RuleId, Record<Lang, string>>> = {
   rawm: {
@@ -171,7 +172,6 @@ const EXTRA: Partial<Record<RuleId, Record<Lang, string>>> = {
     ar: "يُذكَر في أربعة مواضع: ١٨:١ و٣٦:٥٢ و٧٥:٢٧ و٨٣:١٤. فإن وُقِف عليها لم يُذكَر. والسكتُ في ٦٩:٢٨ جائزٌ في الرواية لا واجب، ولا تذكره المكتبة.",
   },
 };
-const isHafsRule = (id: RuleId): id is HafsRuleId => Object.hasOwn(RULE_META, id);
 function ruleCard(id: RuleId, lang: Lang): string {
   if (!isHafsRule(id)) throw new Error("this rule is not part of the Ḥafṣ site catalog");
   const m = RULE_META[id];
