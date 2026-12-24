@@ -162,7 +162,7 @@ function incline(w: string, row: Row, transmitter: Transmitter, following: "movi
   }
   const r = inclinedReading({ word: w, surah, ayah, ...(previous ? { previous } : {}), verseHead: row.duri.at(-1)!.verseEnd,
     alifWrittenYa: /ىٰ|ى(?![\u064e-\u0650])/u.test(row.hafs.at(-1)!.raw) }, transmitter, following, jalala);
-  if (!r) return w;
+  if (!r || r.word.tanwin || r.word.case === "kilta" && following === "sakin") return w;
   if (r.reading.kind !== "reading") throw new Error(`undecided inclination at ${row.duri[0]!.at}`);
   note(r.reading.lines);
   return r.reading.options.map(o => {

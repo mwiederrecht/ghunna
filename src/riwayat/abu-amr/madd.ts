@@ -23,3 +23,12 @@ export function changedHamzaMaddPairs(input: {
   if (input.transmitter === "duri") result.push({ otherMunfasil: 4, changedHamzaMadd: 4 });
   return result;
 }
+
+/** The ha of ha-antum (559 to 562; Al Imran 66 and 119, al-Nisa 109, Muhammad
+ * 38 in the Kufan count) stands before a softened hamza. It may be short
+ * whatever the munfasil is, but it is not longer than the munfasil: Ghayth
+ * al-Naf I 142 to 143 gives al-Duri the three pairs and al-Susi the first. */
+export function haAntumMaddPairs(transmitter: Transmitter): readonly { munfasil: 2 | 4; ha: 2 | 4 }[] {
+  return transmitter === "susi" ? [{ munfasil: 2, ha: 2 }]
+    : [{ munfasil: 2, ha: 2 }, { munfasil: 4, ha: 2 }, { munfasil: 4, ha: 4 }];
+}

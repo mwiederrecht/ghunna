@@ -76,7 +76,8 @@ with `npm run riwayat:fetch`. Without them these tests are skipped.
    (al-Duri), `ni'imma`, `akramani` and `ahanani`, `al-la'i`, the three words
    with a second hamza on damma, `bushraya`, `ta'manna`, `fa-bashshir ibad`
    (al-Susi), the still ra before lam (280, al-Duri), stop on `ataniya`,
-   munfasil 2 or 4 (al-Duri), a joined surah.
+   munfasil 2 or 4 (al-Duri) with the ha of `ha-antum`
+   (`haAntumMaddPairs`), a joined surah.
 3. Order of the links: word readings; the hamza of `sakin-hamza.ts` for
    al-Susi; the great merger; then small mergers, two hamzas, inclination.
    The merger looks at the sound after the hamza has changed (*rasu shayban*),

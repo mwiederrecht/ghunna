@@ -21,6 +21,8 @@ export interface InclinedWord {
   readonly alif: number;
   readonly attachedPronoun: boolean;
   readonly afterRa: boolean;
+  /** The alif drops before tanwin in connection and is heard at a stop. */
+  readonly tanwin: boolean;
 }
 
 /** The eleven surahs whose verse ends are inclined (306 to 308). */
@@ -44,8 +46,8 @@ const BEFORE_RA = /ārin?(?:h[iā]|him[iāu]?|himā|hinna|hā|ka|ki|kum|kumu|nā
 const NOT_BEFORE_RA = /^(?:wa)?(?:ljāri|ljawāri|ljawārī|tumāri|ʾanṣārī|bāriʾ.*|jabbārīna)$/u;
 
 export function inclinedWord({ word, alifWrittenYa, surah, ayah, verseHead, previous }: WordInContext): InclinedWord | undefined {
-  const found = (c: InclinationCase, alif: number, attachedPronoun = false): InclinedWord =>
-    ({ case: c, alif, attachedPronoun, afterRa: word[alif - 1] === "r" });
+  const found = (c: InclinationCase, alif: number, attachedPronoun = false, tanwin = false): InclinedWord =>
+    ({ case: c, alif, attachedPronoun, afterRa: word[alif - 1] === "r", tanwin });
   const last = word.lastIndexOf("ā");
   let m: RegExpExecArray | null;
   if ((m = /^(?:wa|fa)?raʾā(ka|hu|hā)?$/u.exec(word))) return found("raa", word.indexOf("ā"), !!m[1]);
@@ -55,6 +57,14 @@ export function inclinedWord({ word, alifWrittenYa, surah, ayah, verseHead, prev
   if (surah === 9 && word === "hārin") return found("harin", last);
   if (word === "ʾaʿmā" && surah === 17 && ayah === 72) return found(previous === "hāḏihī" ? "ama-isra-first" : "ama-isra-second", last);
   if (word === "yābušrāya") return found("bushraya", last);
+  // The alif of tatran takes the place of tanwin, or it belongs to the word (337, 338, 905).
+  if (word === "tatran") return found("tatra", word.length - 2, false, true);
+  if (word === "kiltā") return found("kilta", last);
+  // Words such as quran and muftaran, and the verse ends hudan and suwan (309, 337).
+  if (alifWrittenYa && /an$/u.test(word)) {
+    if (/ran$/u.test(word)) return found("eligible-final-alif-after-ra", word.length - 2, false, true);
+    return verseHead && INCLINED_VERSE_END_SURAHS.includes(surah) ? found("eleven-surah-verse-end", word.length - 2, false, true) : undefined;
+  }
   if (alifWrittenYa && (m = AFTER_RA.exec(word)))
     return found(/ʾadrā/u.test(word) ? "adra" : "eligible-final-alif-after-ra", m.index + 1, !!m[1]);
   if (!NOT_BEFORE_RA.test(word) && (m = BEFORE_RA.exec(word))) return found("alif-before-final-kasra-ra", m.index);
@@ -77,5 +87,6 @@ export function inclinedReading(context: WordInContext, transmitter: Transmitter
   return { word, reading: inclination({
     transmitter, lexicalCase: word.case, connected: following !== "stop", following: following === "sakin" ? "sakin" : "moving",
     alifAfterRa: word.afterRa, alifIsTanwinReplacement: false, followingIsJalala, alifFollowedByAttachedPronoun: word.attachedPronoun,
+    alifFollowedByTanwin: word.tanwin,
   }) };
 }
