@@ -74,8 +74,8 @@ way there or the choice belongs to another recitation.
 | `raZaidahStop` | `tarqiq`, `tafkhim` | *yasr* 89:4 and *asr* at a stop. Al-Nashr II, 110–111 prefers the light one in *yasr*; by the wording of the poem (355) both are heavy. |
 | `fawatihAyn` | 6, 4 | ʿayn in 19:1 and 42:2 (177). |
 | `openingMimNaql` | 6, 2 | The mīm of 3:1 joined to the Name (177). |
-| `maddArid` | 2, 4, 6 | A long vowel before a letter that is still at a stop (176). |
-| `maddLinStop` | `qasr`, 4, 6 | *Khawf*, *bayt* at a stop (179, 180). |
+| `maddArid` | 6, 4, 2 | A long vowel before a letter that is still at a stop (176). |
+| `maddLinStop` | 6, 4, `qasr` | *Khawf*, *bayt* at a stop (180, 181). |
 | `maddMuttasilStop` | 4, 6 | *Al-samāʾ* at a stop. |
 | `stopVowel` | `sukun`, `rawm`, `ishmam` | 365 to 373. A letter that does not allow the choice has sukūn. |
 | `stopHaKinayah` | `restricted`, `allow-all` | rawm and ishmām on the pronoun hāʾ (374, 375). |

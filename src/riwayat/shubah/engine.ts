@@ -95,7 +95,7 @@ export const SHUBAH_OPTIONS: Partial<Record<keyof RiwayahParams, readonly (strin
   atuni: ["wasl", "qat"], munshaat: ["kasr", "fath"], unshuzu: ["damm", "kasr"],
   interrogativeWasl: ["ibdal", "tashil"], taamanna: ["ishmam", "ikhtilas"], nakhluqkum: ["complete", "partial"], maliyahHa: ["sakt", "idgham"],
   raFirq: ["tarqiq", "tafkhim"], raMisrStop: ["tafkhim", "tarqiq"], raQitrStop: ["tarqiq", "tafkhim"], raZaidahStop: ["tarqiq", "tafkhim"],
-  fawatihAyn: [6, 4], openingMimNaql: [6, 2], maddArid: [2, 4, 6], maddLinStop: ["qasr", 4, 6], maddMuttasilStop: [4, 6],
+  fawatihAyn: [6, 4], openingMimNaql: [6, 2], maddArid: [6, 4, 2], maddLinStop: [6, 4, "qasr"], maddMuttasilStop: [4, 6],
   stopVowel: ["sukun", "rawm", "ishmam"], stopHaKinayah: ["restricted", "allow-all"], beforeBaraa: ["waqf", "sakt", "wasl"],
 };
 

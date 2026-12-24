@@ -53,7 +53,7 @@ describe("the great merger of al-Sūsī (116–157)", () => {
       const result = susi({ maddArid })("قَالَ رَبِّ", "قَالَ رَبِّ");
       expect(result).toContainEqual(expect.objectContaining({ rule: "idgham-riwayah", idghamFamily: "mutaqaribayn", text: "لَ رَ", wajh: { selected: "sukun", options: ["sukun"] } }));
       expect(result).toContainEqual(expect.objectContaining({ rule: "madd-arid-lissukun", counts: maddArid,
-        wajh: { selected: `${maddArid} ḥarakāt`, options: ["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"] } }));
+        wajh: { selected: `${maddArid} ḥarakāt`, options: ["6 ḥarakāt", "4 ḥarakāt", "2 ḥarakāt"] } }));
     }
   });
   it("gives ishmām and rawm by the vowel, and neither between the lip letters (155)", () => {

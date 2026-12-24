@@ -169,6 +169,13 @@ describe.skipIf(!present)("Shuʿbah from the outside", () => {
     for (const place of ["2:98:7", "3:37:8", "17:7:11", "24:35:15", "34:52:5"]) expect(get(place, "madd-muttasil")?.counts, place).toBe(4);
     expect(rules("3:37:8").filter((r) => r === "madd-munfasil")).toEqual([]);
   });
+  it("gives length first at a stop, then the middle, short last (176, 180, 181: for all)", () => {
+    for (const [place, rule] of [["1:2:3", "madd-arid-lissukun"], ["106:4:6", "madd-lin"]] as const) {
+      const found = get(place, rule, stop(place));
+      expect(found?.counts, place).toBe(6);
+      expect([found?.wajh?.selected, ...found?.wajh?.options ?? []].map((way) => way?.[0]), place).toEqual(["6", "6", "4", "2"]);
+    }
+  });
   it("names both ways of a word, the preferred first, and reads the chosen one", () => {
     const places: Partial<Record<keyof RiwayahParams, readonly [string, string][]>> = {
       nimma: [["2:271:3", "idgham-riwayah"], ["4:58:17", "idgham-riwayah"]], annaha: [["6:109:16", "farsh"]], bais: [["7:165:14", "farsh"]],

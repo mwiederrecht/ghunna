@@ -93,7 +93,7 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
       if (!params.maddMunfasilOptions.includes(counts)) throw new RangeError("Selected munfaṣil duration is not available");
       annotation.wajh = { selected: String(counts), options: params.maddMunfasilOptions.map(String) };
     }
-    if (rule === "madd-arid-lissukun") annotation.wajh = { selected: String(counts), options: ["2", "4", "6"] };
+    if (rule === "madd-arid-lissukun") annotation.wajh = { selected: String(counts), options: ["6", "4", "2"] };
     if (stoppedMuttasil) annotation.wajh = { selected: String(counts), options: params.maddMuttasilStopOptions!.map(String) };
     out.push(annotation);
   });
