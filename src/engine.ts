@@ -11,7 +11,6 @@
  */
 import type { Annotation, HafsRuleId, RuleId } from "./annotation.js";
 import type { RiwayahParams } from "./riwayah.js";
-import { riwayahPass } from "./riwayat/registry.js";
 import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
@@ -164,13 +163,19 @@ const sliceText = (verse: TokenizedVerse, start: number, end: number) =>
 
 // ---------- the annotator ----------
 
+export type RiwayahPass = (verse: TokenizedVerse, opts: AnnotateOptions) => Annotation[];
+/** The passes of the recitations other than Ḥafṣ. riwayat/registry.ts fills
+ * it, so that "ghunna/core" does not carry them. */
+const passes = new Map<string, RiwayahPass>();
+export function registerRiwayahPass(id: string, pass: RiwayahPass): void { passes.set(id, pass); }
+
 export function annotateTokens(verse: TokenizedVerse, opts: AnnotateOptions = {}): Annotation[] {
-  const pass = riwayahPass(opts.riwayah?.id);
+  const pass = opts.riwayah && passes.get(opts.riwayah.id);
   if (pass) {
     if (opts.riwayah?.inputProfile !== "kfgqpc" || verse.profile !== "kfgqpc") throw new DerivationError("This riwayah requires the KFGQPC text profile");
     return pass(verse, opts);
   }
-  if (verse.profile === "kfgqpc" || opts.riwayah?.inputProfile === "kfgqpc") throw new DerivationError("Unsupported KFGQPC riwayah");
+  if (verse.profile === "kfgqpc" || opts.riwayah?.inputProfile === "kfgqpc") throw new DerivationError('Unsupported KFGQPC riwayah. The recitations other than Ḥafṣ are in "ghunna", not in "ghunna/core"');
   const mode = opts.mode ?? "continue";
   const sakt = new Set(opts.saktAfterWord ?? []);
   const baseStops = new Set(opts.stopAt !== undefined ? [opts.stopAt] : []);

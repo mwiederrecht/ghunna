@@ -8,7 +8,6 @@ import { tokenize } from "../src/tokenizer.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
 import type { Annotation } from "../src/annotation.js";
 import { RECITATION_RULE_META } from "../src/index.js";
-import { RECITATION_RULE_META as CORE_RECITATION_RULE_META } from "../src/core.js";
 
 const corpusPath = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const corpus = () => loadRiwayahCorpus(JSON.parse(readFileSync(corpusPath, "utf8")));
@@ -68,7 +67,6 @@ describe.skipIf(!existsSync(corpusPath))("source-confirmed farsh corrections", (
     const unrelated = tokenize("وَالصَّٰبِرِينَ").words[0]!;
     expect(annotate("وَالصَّٰبِينَ", { riwayah: WARSH_AZRAQ, alignedSourceWords: [unrelated] }).some(a => a.rule === "hadhf-hamzah")).toBe(false);
     expect(RECITATION_RULE_META["hadhf-hamzah"].name.english).toBe("hamzah deletion");
-    expect(CORE_RECITATION_RULE_META["hadhf-hamzah"]).toEqual(RECITATION_RULE_META["hadhf-hamzah"]);
   });
 });
 

@@ -12,6 +12,7 @@ import { withBasmalah, type BasmalahPerformance, type BasmalahResult } from "./r
 import { textSlips, usesSharedCore } from "./riwayat/registry.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
+import { requireOwnText } from "./riwayat/common/corpus-check.js";
 import type { SharedAnnotateOptions, VerseReadings } from "./riwayat/common/core.js";
 import { mendedCorpus } from "./riwayat/common/text-slips.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
@@ -91,6 +92,7 @@ export function annotateVerse(
 ): VerseAnnotationResult {
   const riwayah = opts.riwayah ?? HAFS_SHATIBIYYAH;
   if (riwayah.inputProfile === "kfgqpc" && opts.corpus === undefined) throw new TypeError("KFGQPC riwayah requires a caller-supplied corpus");
+  if (riwayah.inputProfile === "kfgqpc" && opts.corpus) requireOwnText(opts.corpus, riwayah.id);
   if (opts.corpus && textSlips(riwayah.id)) opts = { ...opts, corpus: mendedCorpus(opts.corpus, textSlips(riwayah.id)) };
   const text = opts.corpus === undefined ? getVerseText(surah, ayah) : opts.corpus.get(surah, ayah);
   if (text === undefined) throw new RangeError(`No such verse: ${surah}:${ayah}`);
