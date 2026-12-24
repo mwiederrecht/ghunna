@@ -136,6 +136,21 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
   it("lightens a rāʾ after a sākin yāʾ at a stop, and it is heavy when joined (349–353)", () => {
     for (const [reader, place] of all("2:60:29 2:53:16 2:109:8")) { expect(word(reader, place, "stop").join(), place).toMatch(/ra-tarqiq/u); }
   });
+  // 33:68 waits for the shared core.
+  it.fails("hears the lām of the verb as a letter of its root, not as the article, in all twelve words", () => {
+    // Iltaqā, iltaqaṭa, iltaqama, iltamasa, iltaffa, laʿana and laghā.
+    const words = "3:13:6 3:155:5 3:166:3 8:41:26 8:45:3 28:7:0 33:68:5 37:142:0 41:25:7 54:12:3 57:13:13 75:28:0".split(" ");
+    const root = /^\u0671\u0644\u06e1(?:\u062a\u064e[\u0642\u0641]|\u062a\u064e\u0645\u0650|\u0639\u064e\u0646\u06e1|\u063a\u064e\u0648\u06e1)/u;
+    for (const reader of [B, Q]) {
+      const found: string[] = [];
+      for (let surah = 1; surah <= 114; surah++) for (let ayah = 1, verse; (verse = texts[reader].get(surah, ayah)) !== undefined; ayah++)
+        for (const { index, start, end } of tokenize(verse, { profile: "kfgqpc" }).words) if (root.test([...verse].slice(start, end).join("").replace(/^[\u0648\u0641]\u064e/u, ""))) found.push(`${surah}:${ayah}:${index}`);
+      expect(found).toEqual(words);
+      for (const place of words) for (const state of ["joined", "stop", "fresh"] as const) expect(word(reader, place, state).join(), `${place} ${state}`).not.toMatch(/lam-(?:qamariyyah|shamsiyyah)/u);
+      // The article beside them keeps its entry.
+      expect(word(reader, "1:2:0")).toContain("lam-qamariyyah");
+    }
+  });
   it("answers to every way of every option, and refuses the others", () => {
     // Where each option is heard: place, state, and what it depends on.
     const PLACES: Partial<Record<OptionName, readonly [string, State?, Partial<RiwayahParams>?]>> = {
