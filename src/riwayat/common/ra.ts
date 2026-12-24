@@ -28,16 +28,6 @@ function previousSound(reading: Reading, from: number, word: number): { item: Re
   return undefined;
 }
 
-/** Yasri (89:4) and asri in the readings that never sound their yāʾ: its loss
- * still shows in the kasrah, so al-Nashr II, 110–111 allows a light rāʾ at the
- * stop beside the heavy one, and prefers it in yasri. */
-function lostYa(reading: Reading, ra: { readonly origin: { readonly word: number }; readonly sourceVowel?: string | null }): boolean {
-  if (ra.sourceVowel !== "kasra") return false;
-  const word = reading.items.filter((x) => "origin" in x && x.origin.word === ra.origin.word && (x.kind === "consonant" || x.kind === "hamzah"));
-  const key = word.map((x) => x.kind === "consonant" ? String.fromCodePoint(x.base) : x.kind === "hamzah" && x.state === "realized" ? "ء" : "").join("");
-  return key === "يسر" && word[0]?.kind === "consonant" && word[0].sourceVowel === "fatha" || /^ف?ءسر$/u.test(key);
-}
-
 const VOWEL = { fatha: "fatḥah", damma: "ḍammah", kasra: "kasrah" } as const;
 const LONG = { fatha: "a long ā", damma: "a long ū", kasra: "a long ī" } as const;
 
@@ -60,6 +50,15 @@ function cause(reading: Reading, index: number, own: "fatha" | "damma" | "kasra"
   if (previous.item.kind === "consonant" && previous.item.base === YEH) return `${still} after a still yāʾ`;
   const before = previousSound(reading, previous.index, item.origin.word)?.item;
   return `${still} after a still letter${before?.kind === "vowel" ? ` with ${VOWEL[before.vowel]} before it` : before?.kind === "wasl" ? " at the head of the word" : ""}`;
+}
+
+/** Asri, fa-sri, yasri: the yāʾ after this rāʾ is gone and its kasrah stays. */
+function lostYa(reading: Reading, ra: Extract<ReadingItem, { kind: "consonant" }>): "yasri" | "fa-sri" | "sri" | undefined {
+  if (ra.sourceVowel !== "kasra") return undefined;
+  const key = reading.items.flatMap((x) => !("origin" in x) || x.origin.word !== ra.origin.word ? [] : x.kind === "wasl" ? ["ٱ"] :
+    x.kind === "hamzah" ? ["ء"] : x.kind === "consonant" ? [String.fromCodePoint(x.base)] : []).join("");
+  if (key === "يسر") return "yasri";
+  return /^ف[ٱء]سر$/u.test(key) || key === "ءسر" ? "fa-sri" : key === "ٱسر" ? "sri" : undefined;
 }
 
 /** 357: a stop with rawm keeps the vowel, and with it the weight in connection. */
@@ -122,9 +121,16 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       const vowelBefore = emphatic ? previousSound(reading, emphatic.index, item.origin.word) : null;
       const intervenes = vowelBefore?.item.kind === "vowel" && vowelBefore.item.vowel === "kasra";
       const qitr = intervenes && item.sourceVowel === "kasra", misr = intervenes && !qitr;
-      const yasr = !!reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word &&
-        c.selected === "hadhf") && previous?.item.kind === "consonant" && previous.item.base === SEEN ||
-        !reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word) && lostYa(reading, item);
+      // Al-Nashr II, 109–110, seventh note. Ani sri, read with waṣl, stands
+      // between two kasrahs and is light; fa-sri and yasri have both weights.
+      const lost = previous?.item.kind === "consonant" && previous.item.base === SEEN && previous.item.sakin ? lostYa(reading, item) : undefined;
+      if (lost === "sri") {
+        const light = emitRule(reading, "ra-tarqiq", item.origin, item.origin.range[1]);
+        light.derivation = "the yāʾ after this rāʾ is dropped by the verb's form; its kasrah and the kasrah of the nūn before keep it light at a stop (al-Nashr II, 109–110)";
+        out.push(light);
+        return;
+      }
+      const yasr = !!lost;
       if (misr || qitr || yasr) {
         const preferred = misr ? params.raMisrStop : qitr ? params.raQitrStop : params.raZaidahStop;
         const normal = misr ? "tafkhim" : "tarqiq";
