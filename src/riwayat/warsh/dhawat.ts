@@ -148,13 +148,5 @@ export function dhawatAlYa(verse: TokenizedVerse, opts: AnnotateOptions, choices
       ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}),
     });
   }
-  // The transmitted readings are wider than the options compatible with a
-  // caller's current choices. Keep the two concepts separate, as in the
-  // shared Warsh transmitted-readings metadata.
-  return out.map(annotation => annotation.rule !== "dhawat-al-ya" ? annotation : ({ ...annotation, transmittedReadings: [
-    { reading: "fath", source: { work: "shatibiyyah", lines: annotation.citation.lines },
-      conditions: "al-Qāḍī pairs fatḥ with badal 2 or 6; verse-count disagreements are noted where relevant" },
-    { reading: "taqlil", source: { work: "shatibiyyah", lines: annotation.citation.lines },
-      conditions: "al-Qāḍī pairs taqlīl with badal 4 or 6; verse-count disagreements are noted where relevant" },
-  ] }));
+  return out;
 }

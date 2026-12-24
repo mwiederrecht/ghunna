@@ -47,7 +47,7 @@ describe("Warsh inclination of past raʾā", () => {
 });
 
 it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("marks the optional final inclination in tarāʾā only when stopped", () => {
-  // al-Budūr, Sūrat al-Shuʿarāʾ 26:61; Gháyth, its discussion of tarāʾā.
+  // al-Budūr, Sūrat al-Shuʿarāʾ 26:61; Ghayth, its discussion of tarāʾā.
   const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
   for (const [maddBadal, dhawatAlYa] of [[2, "fath"], [4, "taqlil"], [6, "fath"], [6, "taqlil"]] as const) {
     const riwayah = { ...WARSH_AZRAQ, maddBadal, dhawatAlYa };

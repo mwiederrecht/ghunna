@@ -5,6 +5,7 @@ import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import { originalStopVowel } from "./stop-vowel.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
+import { availableBadal, TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
 
 /** Conservative natural-madd cases whose stronger causes are already absent. */
 export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[], externalWasl = false): Annotation[] {
@@ -28,17 +29,33 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
     const madd = word.letters[i]!, previous = word.letters[i - 1], next = word.letters[i + 1];
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
-    // A final moving yāʾ after kasrah becomes a long ī when its own vowel
-    // is suppressed at a stop. Rawm preserves some of that vowel instead.
-    const stopYa = madd.base === YEH && !next && !!madd.vowel && !madd.shadda && previous?.vowel === "kasra" &&
-      !HAMZA_FAMILY.has(previous.base) && !(opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word,opts.riwayah?.stopHaKinayah) !== null);
-    if(stopYa && (stopped || both)) {
-      const meta=RULE_META["madd-tabii"];
-      out.push({rule:"madd-tabii",name:meta.name,range:[madd.start,madd.end],
-        trigger:{letters:chars.slice(madd.start,madd.end).join(""),description:meta.name.english},
-        derivation:"at the stop, the final yāʾ loses its vowel and forms a two-count long vowel after kasrah",
-        citation:{text:"shatibiyyah",lines:[168]},otherCitations:[{text:"tuhfah",lines:[35,36,37,39,40]}],
-        waqfDependent:true,confidence:"certain",counts:2,...(both?{appliesIn:"waqf" as const}:{})});
+    // A final wāw moving after ḍammah, or yāʾ after kasrah, loses its vowel
+    // at a stop and is heard as a long ū or ī. Al-Nashr I, p. 352: at the
+    // stop on huwa and hiya the quality of a madd letter returns to them.
+    // Rawm would keep part of a ḍammah or kasrah of its own instead.
+    const stopGlide = !next && !!madd.vowel && !madd.shadda &&
+      (madd.base === YEH && previous?.vowel === "kasra" || madd.base === WAW && previous?.vowel === "damma") &&
+      !(opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word,opts.riwayah?.stopHaKinayah) !== null);
+    if (stopGlide && stopped) {
+      const letters = chars.slice(madd.start, madd.end).join("");
+      // After hamzah, as in ābāʾī and shurakāʾī, the restored yāʾ is a badal.
+      if (HAMZA_FAMILY.has(previous!.base)) {
+        const choices = warshChoices(opts.riwayah);
+        out.push({ rule: "madd-badal", name: { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" },
+          range: [madd.start, madd.end], trigger: { letters, description: "substitute lengthening" },
+          derivation: "at the stop this yāʾ is a long vowel after hamzah. Ibn al-Jazarī, al-Nashr I, pp. 343–344, applies the three badal lengths by analogy",
+          citation: { text: "shatibiyyah", lines: [171, 172] }, waqfDependent: true, confidence: "certain", counts: choices.badal,
+          wajh: { selected: `${choices.badal} ḥarakāt`, options: availableBadal(choices).map(n => `${n} ḥarakāt`) }, tahrirat: TAHRIRAT_SOURCE,
+          transmittedReadings: [2, 4, 6].map(n => ({ reading: `${n} ḥarakāt`, source: { work: "al-Nashr", location: "I, pp. 343–344" },
+            conditions: "at a stop; Ibn al-Jazarī's analogy with the badal of the poem, 171–172" })) });
+        continue;
+      }
+      const meta = RULE_META["madd-tabii"];
+      out.push({ rule: "madd-tabii", name: meta.name, range: [madd.start, madd.end], trigger: { letters, description: meta.name.english },
+        derivation: `at the stop, the final ${madd.base === YEH ? "yāʾ loses its vowel and forms a two-count long vowel after kasrah" :
+          "wāw loses its vowel and forms a two-count long vowel after ḍammah"} (al-Nashr I, p. 352)`,
+        citation: { text: "shatibiyyah", lines: [168] }, otherCitations: [{ text: "tuhfah", lines: [35, 36, 37, 39, 40] }],
+        waqfDependent: true, confidence: "certain", counts: 2 });
       continue;
     }
     // In munādiyan and similar spellings, fatḥ-tanwīn is written on the

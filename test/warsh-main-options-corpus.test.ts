@@ -15,7 +15,7 @@ const tests: { key: keyof RiwayahParams; value: string | number | boolean; rules
   // option list at either Yūnus site (warsh-alan-options.test.ts).
   { key: "maddBadal", value: 6, rules: ["madd-badal", "madd-lin-mahmuz", "hamzatayn-kalimatayn"], counted: "madd-badal", expected: 1773 },
   { key: "maddLinMahmuz", value: 6, rules: ["madd-lin-mahmuz"], counted: "madd-lin-mahmuz", expected: 297 },
-  { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1105 },
+  { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1102 /* alif after rāʾ (usārā, asrā) has taqlīl alone, 314 */ },
   { key: "sawatLin", value: "tawassut", rules: ["madd-lin-mahmuz", "madd-badal", "hamzatayn-kalimatayn"], counted: "madd-lin-mahmuz", expected: 5 },
   { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "madd-arid-lissukun", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3202 },
 ];

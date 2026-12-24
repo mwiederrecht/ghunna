@@ -55,7 +55,7 @@ describe("transmitted readings alongside choices valid under current settings", 
     const a = annotate("جَآءَ اَ۟لِ لُوطٖ", { riwayah: WARSH_AZRAQ }).find(x => x.rule === "hamzatayn-kalimatayn" && x.derivation.includes("jāʾa āli"))!;
     expect(allReadings(a)?.map(x => x.reading)).toEqual(["tashil-2", "tashil-4", "tashil-6", "ibdal-2", "ibdal-6"]);
   });
-  it("lists the al-Budūr pairs and the separate Gháyth analysis for āl-āna", () => {
+  it("lists the al-Budūr pairs and the separate Ghayth analysis for āl-āna", () => {
     const annotations = annotate("ءَالَٰنَ", { riwayah: WARSH_AZRAQ });
     const pair = annotations.find(x => x.rule === "hamzatayn-kalima" && x.citation.lines.includes(193))!;
     expect(allReadings(pair)?.filter(x => x.source.work === "al-Budūr al-Zāhirah")).toHaveLength(7);

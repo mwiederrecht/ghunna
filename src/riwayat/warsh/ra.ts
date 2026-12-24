@@ -263,6 +263,10 @@ function stoppedAddedYaRa(verse: TokenizedVerse, opts: AnnotateOptions, prior: r
         imperative ? "the root yāʾ of fa-sri is dropped, so at the stop both rāʾ weights are possible; al-Nashr, volume 2, pages 110–111, judges yasr alike and calls the light rāʾ preferable" :
         "with the additional yāʾ omitted, both rāʾ weights are transmitted; al-Nashr, volume 2, pages 109–111, prefers light for yasr and generally favours the heavy stop",
       citation: { text: "shatibiyyah", lines: [355, 356, 357, 358] }, waqfDependent: true, confidence: "certain",
-      wajh: { selected, options: rawm ? ["tarqiq"] : ["tarqiq", "tafkhim"] } });
+      wajh: { selected, options: rawm ? ["tarqiq"] : ["tarqiq", "tafkhim"] }, transmittedReadings: [
+        { reading: "tafkhim", source: { work: "shatibiyyah", lines: [355, 358] }, conditions: "at a stop with sukūn, judging the rāʾ by the sound before it" },
+        { reading: "tarqiq", source: { work: "al-Nashr", location: "II, pp. 110–111" }, conditions: imperative || tanwinSkeleton(word) === "يسر" ?
+          "at a stop with sukūn, as a sign of the dropped yāʾ; preferred there for this word" :
+          "at a stop with sukūn, as a sign of the dropped yāʾ; stated there for fa-sri and yasr, whose yāʾ is dropped in the same way" }] });
   }
 }

@@ -34,7 +34,7 @@ export function specialHamza(verse: TokenizedVerse, opts: AnnotateOptions, choic
       }
     }
     // Nāfiʿ's al-ṣābūn is a lexical naql even though bāʾ was originally
-    // moving: Gháyth on al-Māʾidah states that its kasrah is replaced by
+    // moving: Ghayth on al-Māʾidah states that its kasrah is replaced by
     // the ḍammah of the omitted hamzah (Shāṭibiyyah 460).
     if (/^(?:و|ف)?الص(?:ا)?بون$/u.test(tanwinSkeleton(word))) {
       const i = l.findIndex((letter, j) => letter.base === BEH && letter.vowel === "damma" &&

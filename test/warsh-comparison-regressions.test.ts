@@ -20,9 +20,11 @@ describe("independent comparison regressions", () => {
   });
   it("marks fixed-sukūn madd only on the ibdāl wajh", () => {
     for (const text of ["ءَآنذَرْتَهُمُۥٓ", "ءَآسْلَمْتُمْ", "ءَآقْرَرْتُمْ", "هَآنتُمْ", "أَرَٰٓيْتَ", "آَٰلذَّكَرَيْنِ"]) {
-      expect(annotate(text, opts).some((a) => a.rule === "madd-lazim-kalimi-mukhaffaf" && a.counts === 6)).toBe(true);
+      // The doubled dhāl of al-dhakarayn makes its madd muthaqqal; the others precede a plain sukūn.
+      const kind = text.includes("ذَّ") || text.includes("\u0630\u0651") ? "madd-lazim-kalimi-muthaqqal" : "madd-lazim-kalimi-mukhaffaf";
+      expect(annotate(text, opts).some((a) => a.rule === kind && a.counts === 6)).toBe(true);
       const riwayah = { ...WARSH_AZRAQ, doubleHamzaFath: "tashil" as const, haantum: "tashil" as const, araayta: "tashil" as const, interrogativeWasl: "tashil" as const };
-      expect(annotate(text, { riwayah }).some((a) => a.rule === "madd-lazim-kalimi-mukhaffaf")).toBe(false);
+      expect(annotate(text, { riwayah }).some((a) => a.rule === kind)).toBe(false);
     }
   });
   it("leaves the divine-name lām to the jalālah rule", () => {
