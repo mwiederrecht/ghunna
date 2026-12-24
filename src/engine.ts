@@ -384,6 +384,11 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       emit("silent", [l.start, l.end], ch(l), null);
     }
 
+    // a breathless pause that no nūn rule names (18:1, 36:52, 83:14)
+    if (sakt.has(p.word) && !stops.has(p.word) && l.base !== NOON && p.idx === lastPronouncedIdx(w)) {
+      emit("sakt", [l.start, l.end], ch(l), null);
+    }
+
     // --- nūn sākinah & tanwīn family ---
     const isNS = l.base === NOON && isSakin(l) && l.silent === null;
     const hasTanwin = l.tanwin !== null;
