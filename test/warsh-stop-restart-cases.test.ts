@@ -128,7 +128,14 @@ describe.skipIf(!corpus)("stop and fresh-start corrections", () => {
   it("retains stop-induced madd when the additional yāʾ drops in ātāniya", () => {
     const w = wordAt(27,37,w => w.letters[0]?.base === HAMZA && w.letters.at(-1)?.base === SMALL_YEH);
     const madd = stop(27,37,w).find(x => x.rule === "madd-arid-lissukun" && x.range[0] >= w.start && x.range[1] <= w.end);
-    expect(madd?.wajh?.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
+    // Al-Qāḍī, al-Budūr on al-Baqarah's wa-bi-l-ākhirah: with a
+    // four-count badal, the following ʿāriḍ is four or six. The first alif
+    // in ātāniya is that preceding badal, including at this internal stop.
+    expect(madd?.wajh?.options).toEqual(["4 ḥarakāt", "6 ḥarakāt"]);
+    expect(() => stop(27,37,w,{ ...WARSH_AZRAQ, maddArid: 2 })).toThrow(/al-Qāḍī/);
+    const relaxed=stop(27,37,w,{ ...WARSH_AZRAQ, maddArid: 2, stricterTahrirat: false })
+      .find(x => x.rule === "madd-arid-lissukun" && x.range[0] >= w.start && x.range[1] <= w.end);
+    expect(relaxed?.wajh?.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
   });
   it("offers both rāʾ weights where the additional yāʾ is omitted", () => {
     for (const [s,a] of [[54,16],[89,4]] as const) {

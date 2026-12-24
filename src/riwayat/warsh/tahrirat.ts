@@ -187,8 +187,11 @@ export function applyQadiPassageChoices(
     if (choices.stricter) {
       a.wajh = { ...a.wajh, options: a.wajh.options.filter(x => Number.parseInt(x, 10) >= choices.badal) };
       for (const b of earlier) if (b.wajh?.options.every(x => /^\d ḥarakāt$/.test(x))) {
-        b.wajh = { ...b.wajh, options: b.wajh.options.filter(x => Number.parseInt(x, 10) <= a.counts!) };
-        b.tahrirat = source;
+        const options = b.wajh.options.filter(x => Number.parseInt(x, 10) <= a.counts!);
+        if (options.length !== b.wajh.options.length) {
+          b.wajh = { ...b.wajh, options };
+          b.tahrirat = source;
+        }
       }
     } else {
       a.confidence = "flagged";

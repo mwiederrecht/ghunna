@@ -18,7 +18,12 @@ function choices(a: Annotation, reading: string): Partial<RiwayahParams> {
   if (a.rule === "madd-lin") return { maddLinStop: n ? n as 4 | 6 : "qasr" };
   if (a.rule === "madd-lazim-harfi-mukhaffaf" && n) return { fawatihAyn: n === 4 ? 4 : 6, openingMimNaql: n === 2 ? 2 : 6 };
   if (a.rule === "surah-boundary") return reading === "waqf" ? { beforeBaraa: "waqf" } : { surahBoundary: reading as "sakt" | "wasl" | "basmalah", beforeBaraa: reading === "wasl" ? "wasl" : "sakt" };
-  if (a.rule === "waqf-vowel") return { stopVowel: reading.startsWith("rawm") ? "rawm" : reading as "sukun" | "ishmam", stopHaKinayah: "allow-all" };
+  // The parenthesized approach is explanatory text, not a stopVowel value.
+  if (a.rule === "waqf-vowel") {
+    if (!["sukun", "rawm", "rawm (allow-all)", "ishmam", "ishmam (allow-all)"].includes(reading))
+      throw new Error(`No witness mapping for ${a.rule}: ${reading}`);
+    return { stopVowel: reading.startsWith("rawm") ? "rawm" : reading.startsWith("ishmam") ? "ishmam" : "sukun", stopHaKinayah: "allow-all" };
+  }
   if (a.rule === "dhawat-al-ya") return { dhawatAlYa: reading as "fath" | "taqlil" };
   if (a.rule === "taqlil" || a.rule === "ra-tarqiq" && ["fath", "taqlil"].includes(reading)) return { jarJabbar: reading as "fath" | "taqlil", arakahum: reading as "fath" | "taqlil" };
   if (a.rule === "ra-tarqiq" || a.rule === "ra-tafkhim") return { raTanwinFath: reading as "tafkhim" | "tarqiq", raHayran: reading as "tafkhim" | "tarqiq", raMisrStop: reading as "tafkhim" | "tarqiq", raQitrStop: reading as "tafkhim" | "tarqiq", raFirq: reading as "tafkhim" | "tarqiq" };
@@ -79,7 +84,8 @@ it.skipIf(!existsSync(path))("can select every named reading at its own corpus s
         a.range[0] < b.range[1] && b.range[0] < a.range[1]) &&
         (b.wajh?.selected === r.reading || b.wajh?.selected?.startsWith(`${r.reading} (`) || b.wajh?.selected?.endsWith(`: ${r.reading}`) ||
           (r.reading.match(/^(2|4|6) ḥarakāt$/) && b.counts === Number(r.reading[0])) ||
-          (r.reading === "rawm (allow-all)" && b.wajh?.selected === "rawm")));
+          (r.reading === "rawm (allow-all)" && b.wajh?.selected === "rawm") ||
+          (r.reading === "ishmam (allow-all)" && b.wajh?.selected === "ishmam")));
       if (!found) issues.push(`${row.sura_no}:${row.aya_no}:${mode} ${a.rule}@${a.range.join("-")} ${r.reading}`);
     }
     if (i % 100 === 99 && mode === "stop") await new Promise<void>(resolve => setImmediate(resolve));

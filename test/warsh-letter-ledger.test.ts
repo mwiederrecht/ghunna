@@ -9,6 +9,8 @@ it("detects missing lengths and contradictory letter rulings", () => {
   const base = { madd: true, silent: false, dropped: false, changed: false, lengths: 0, raWeights: [] as string[], initialWasl: 0, initialNaql: false };
   expect(letterViolations(base)).toContain("madd-candidate-without-length");
   expect(letterViolations({ ...base, lengths: 1 })).toEqual([]);
+  expect(letterViolations({ ...base, lengths: 1, lengthCounts: [] })).toContain("madd-candidate-without-count");
+  expect(letterViolations({ ...base, lengths: 1, lengthCounts: [2] })).not.toContain("madd-candidate-without-count");
   expect(letterViolations({ ...base, silent: true, lengths: 1 })).toContain("silent-with-length");
   expect(letterViolations({ ...base, silent: true, sounding: true, lengths: 1 })).toContain("silent-with-sounding-rule");
   expect(letterViolations({ ...base, dropped: true, lengths: 1 })).toContain("dropped-madd-with-length");
@@ -78,7 +80,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(missingRaw).toEqual([]);
     // Fail immediately if a detected contradiction returns. This does not
     // discharge the unresolved seat and consonant classifications.
-    const forbidden = new Set(["madd-candidate-without-length", "initial-alif-unclassified", "silent-with-length", "silent-with-sounding-rule", "dropped-madd-with-length", "deleted-ya-with-length", "seat-with-length", "conflicting-lengths", "multiple-madd-rulings", "ra-without-weight", "ra-conflicting-weight", "noon-conflicting-rule", "mim-conflicting-rule", "merger-conflicting-rule", "jalalah-without-weight", "duplicate-wasl", "wasl-and-naql-same-start", "wasl-and-changed-hamza"]);
+    const forbidden = new Set(["madd-candidate-without-length", "madd-candidate-without-count", "initial-alif-unclassified", "silent-with-length", "silent-with-sounding-rule", "dropped-madd-with-length", "deleted-ya-with-length", "seat-with-length", "conflicting-lengths", "multiple-madd-rulings", "ra-without-weight", "ra-conflicting-weight", "noon-conflicting-rule", "mim-conflicting-rule", "merger-conflicting-rule", "jalalah-without-weight", "duplicate-wasl", "wasl-and-naql-same-start", "wasl-and-changed-hamza"]);
     expect(result.issues.filter(x => forbidden.has(x.kind))).toEqual([]);
     // This is deliberately a snapshot of unresolved candidates, not an
     // assertion that every provisional category is phonologically correct.

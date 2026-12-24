@@ -36,6 +36,11 @@ export function lengthAppliesToLetter(a: Annotation, start: number, end: number)
 export function letterViolations(state: {madd:boolean; silent:boolean; sounding?:boolean; dropped:boolean; deleted?:boolean; changed:boolean; lengths:number; seatWithLength?:boolean; maddRules?:number; lengthCounts?:number[]; raWeights:string[]; noonRules?:string[]; mimRules?:string[]; mergerActions?:string[]; initialWasl:number; initialNaql:boolean}): string[] {
   const issues: string[] = [];
   if (state.madd && !state.silent && !state.dropped && !state.changed && !state.lengths) issues.push("madd-candidate-without-length");
+  // An inclination or ṣilah description may cover the vowel without saying
+  // how long it is. Count only explicit numeric lengths for this separate
+  // coverage check; the other rules remain relevant to contradiction checks.
+  if (state.madd && !state.silent && !state.dropped && !state.changed && state.lengths &&
+      state.lengthCounts !== undefined && state.lengthCounts.length === 0) issues.push("madd-candidate-without-count");
   if ((state.silent || state.dropped) && state.lengths) issues.push(state.dropped ? "dropped-madd-with-length" : "silent-with-length");
   if (state.silent && state.sounding) issues.push("silent-with-sounding-rule");
   if (state.deleted && state.lengths) issues.push("deleted-ya-with-length");
@@ -113,7 +118,12 @@ export async function letterLedger(riwayah: RiwayahParams = WARSH_AZRAQ): Promis
           const boundaryPause=word.index===tokens.words.length-1 && i===word.letters.length-1 && [SMALL_WAW,SMALL_YEH].includes(letter.base) &&
             !!previous && [HEH,MEEM].includes(previous.base) && (mode==="stop"||!sameSurah);
           const endingAlif = letter.base===ALEF_MAKSURA && i===word.letters.length-1 && previous?.vowel==="fatha" && !letter.sukun && !letter.tanwin;
-          const directLong = [ALEF,ALEF_MAKSURA,DAGGER_ALIF,SMALL_WAW,SMALL_YEH,YEH,0x0648].includes(letter.base) && directLength.length>0;
+          // Qaṣr in sawʾāt describes unextended līn, not a separately
+          // counted long vowel (al-Wāfī on 182). Its annotation includes the
+          // following hamzah, but its initial wāw must not become a madd
+          // candidate merely because the rule name starts with madd-.
+          const directLong = [ALEF,ALEF_MAKSURA,DAGGER_ALIF,SMALL_WAW,SMALL_YEH,YEH,0x0648].includes(letter.base) &&
+            directLength.some(a=>!(a.rule==="madd-lin-mahmuz" && a.wajh?.selected==="qasr" && a.counts===undefined));
           const endingLong = [ALEF,DAGGER_ALIF].includes(letter.base) && length.some(a=>a.rule==="madd-badal"&&a.range[1]===letter.end);
           const madd = (isMaddLetter(word.letters, i) || inclinedLong || directLong || endingLong || iwad && [ALEF,ALEF_MAKSURA].includes(letter.base) || endingAlif) &&
             !wasl.length && !naqlSeat && !consonantalYa && !tanwinConsonant && !alifSeat && !tanwinSeat && !boundaryPause && !deletedZaidah;

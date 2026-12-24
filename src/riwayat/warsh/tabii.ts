@@ -54,14 +54,20 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
     // consonant before that vowel, not a second, independent long vowel.
     const glideBeforeInclinedAlif=[YEH,WAW].includes(madd.base)&&next?.base===ALEF&&existing.some(a=>
       ["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule)&&a.range[0]===next.start);
+    // The inclination rule independently identifies the sounded alif even
+    // when the edition does not write its governing fatḥah. Its inclination
+    // is not itself a numeric length; the ordinary madd still needs a count.
+    const inclinedVowel = [ALEF,DAGGER_ALIF,ALEF_MAKSURA].includes(madd.base) && next?.base!==DAGGER_ALIF &&
+      existing.some(a=>["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule) &&
+        a.range[0]<=madd.start && a.range[1]>=madd.end);
     const silentWaslOnly=both && existing.some(a=>a.rule==="silent"&&a.appliesIn==="wasl"&&a.range[0]<=madd.start&&madd.start<a.range[1]);
     if (tanwinOnFollowingAlif || inclinedConsonant || glideBeforeInclinedAlif || ([SMALL_WAW, SMALL_YEH].includes(madd.base) && !lexicalSmall) ||
-        ([YEH, WAW].includes(madd.base) && next?.base === DAGGER_ALIF) || !isMaddLetter(word.letters, i) ||
+        ([YEH, WAW].includes(madd.base) && next?.base === DAGGER_ALIF) || !(isMaddLetter(word.letters, i) || inclinedVowel) ||
         existing.some(a => (a.rule === "hamzat-wasl" || a.rule === "silent" && !silentWaslOnly || a.rule === "naql") && a.range[0] <= madd.start && madd.start < a.range[1]) ||
         (previous && HAMZA_FAMILY.has(previous.base)) ||
         existing.some((a) => (a.rule.startsWith("madd-") || a.rule === "hamzatayn-kalima") &&
           !(a.rule === "madd-arid-lissukun" && a.appliesIn === "waqf") && a.range[0] <= madd.start && madd.start < a.range[1])) continue;
-    if (word.letters.every((l) => !l.vowel && !l.tanwin && !l.shadda && !l.sukun)) continue;
+    if (!inclinedVowel && word.letters.every((l) => !l.vowel && !l.tanwin && !l.shadda && !l.sukun)) continue;
     const pluralSeat = next?.base === ALEF && i + 1 === word.letters.length - 1 &&
       (madd.base === WAW && previous?.vowel === "damma" || madd.base === SMALL_WAW && previous?.base === WAW && previous.vowel === "damma" ||
        madd.base === DAGGER_ALIF && previous?.base === WAW && tanwinSkeleton(word).endsWith("الربوا"));
@@ -121,11 +127,16 @@ function connectedMaddElisions(verse: TokenizedVerse, opts: AnnotateOptions, exi
     const last = word.letters[i];
     if (last?.base === ALEF && existing.some(a => a.rule === "silent" && a.range[0] === last.start && a.range[1] >= last.end)) i--;
     const madd = word.letters[i];
-    if (!madd || !isMaddLetter(word.letters, i) || existing.some(a => a.rule === "silent" && a.range[0] === madd.start)) continue;
+    // The final bare maqṣūrah here writes an alif, although the generic
+    // tokenizer reserves bare ى for long ī elsewhere in this edition.
+    const maqsurahAlif = madd?.base===ALEF_MAKSURA && i===word.letters.length-1 &&
+      !madd.vowel && !madd.tanwin && !madd.shadda && !madd.sukun && word.letters[i-1]?.vowel==="fatha";
+    if (!madd || !(isMaddLetter(word.letters, i) || maqsurahAlif) || existing.some(a => a.rule === "silent" && a.range[0] === madd.start)) continue;
     out.push({ rule: "silent", name: meta.name, range: [madd.start, madd.end],
       trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: meta.name.english },
-      derivation: "this word-final long vowel is omitted before the following connecting hamzah; al-Budūr on qālū al-āna confirms omission even after naql",
-      citation: { text: "shatibiyyah", lines: [168, 226, 233] }, waqfDependent: true, confidence: "certain" });
+      derivation: maqsurahAlif ? "this final alif, written as maqṣūrah, drops before the following sākin after hamzat al-waṣl (al-Wāfī on 335–336)" :
+        "this word-final long vowel is omitted before the following connecting hamzah; al-Budūr on qālū al-āna confirms omission even after naql",
+      citation: { text: "shatibiyyah", lines: maqsurahAlif ? [335,336] : [168, 226, 233] }, waqfDependent: true, confidence: "certain" });
   }
   return out;
 }

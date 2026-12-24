@@ -9,6 +9,15 @@ import { tokenize } from "../src/tokenizer.js";
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8"))) : undefined;
 describe("combinations in al-Qāḍī, al-Budūr al-zāhirah", () => {
+  it.skipIf(!corpus)("does not replace a remote badal's source when the stop removes no option",()=>{
+    // Al-Qāḍī permits all earlier badal lengths with six-count ʿāriḍ;
+    // at the default six-count stop this pairing adds no restriction.
+    const connected=annotateVerse(2,7,{corpus:corpus!,riwayah:WARSH_AZRAQ});
+    const stopped=annotateVerse(2,7,{corpus:corpus!,riwayah:WARSH_AZRAQ,stopAt:5});
+    const badal=connected.annotations.find(a=>a.rule==='madd-badal'&&a.range[0]===32)!;
+    expect(badal.wajh?.options).toEqual(['4 ḥarakāt','6 ḥarakāt']);
+    expect(stopped.annotations.find(a=>a.rule==='madd-badal'&&a.range[0]===32)).toEqual(badal);
+  });
   it("enforces his badal, dhawāt and līn table by default", () => {
     expect(() => warshChoices({ ...WARSH_AZRAQ, maddBadal: 2, dhawatAlYa: "taqlil" })).toThrow(/al-Qāḍī|al-Budūr/);
     expect(() => warshChoices({ ...WARSH_AZRAQ, maddBadal: 4, dhawatAlYa: "taqlil", maddLinMahmuz: 6 })).toThrow(/al-Qāḍī|al-Budūr/);

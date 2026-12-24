@@ -20,8 +20,9 @@ export function originallySakin(word: Word): boolean {
 /** General naql when both words have an independently aligned source form.
  * No outcome signs and no predecessor vocabulary are read by this pass. */
 export function alignedNaql(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
-  const original = opts.alignedSourceWords; if (!original) return [];
-  const chars = [...verse.text], out: Annotation[] = [];
+  const original = opts.alignedSourceWords;
+  const chars = [...verse.text], out: Annotation[] = joinedAwNaql(verse, existing);
+  if (!original) return out;
   const pairs: Array<{ before: Word; after: Word; srcBefore: Word | undefined; srcAfter: Word | undefined; external: boolean }> = [];
   if (opts.precedingText && !opts.startFresh && verse.words[0]) {
     const before = tokenize(opts.precedingText, { profile: "kfgqpc" }).words.at(-1);
@@ -87,6 +88,30 @@ export function alignedNaql(verse: TokenizedVerse, opts: AnnotateOptions, existi
       derivation: corroborated ? "the source-confirmed initial hamzah is omitted after naql" :
         "the initial hamzah is omitted after this source-aligned naql; the alignment and reading remain under review",
       citation: { text: "shatibiyyah", lines: sourceLines }, waqfDependent: true, confidence: corroborated ? "certain" : "flagged" });
+  }
+  return out;
+}
+
+/** Nāfiʿ's aw-amina has a sākin conjunction, unlike the aligned Ḥafṣ
+ * reading. Al-Wāfī on 692 and al-Budūr on al-Aʿrāf establish that source
+ * reading before Warsh transfers the following hamzah's vowel. */
+function joinedAwNaql(verse: TokenizedVerse, existing: readonly Annotation[]): Annotation[] {
+  const out: Annotation[] = [], chars = [...verse.text];
+  for (const word of verse.words) {
+    const letters=word.letters, first=letters[0], waw=letters[1], carrier=letters[2];
+    if (tanwinSkeleton(word)!=="اوامن" || letters.length!==5 || !first || !HAMZA_FAMILY.has(first.base) ||
+        first.vowel!=="fatha" || waw?.base!==WAW || waw.vowel!=="fatha" || carrier?.base!==ALEF ||
+        carrier.vowel!=="fatha" || existing.some(a=>a.rule==="naql"&&a.range[0]===waw.start)) continue;
+    const citation={text:"shatibiyyah" as const,lines:[226,692]};
+    out.push({rule:"naql",name:NAQL_META.name,range:[waw.start,carrier.end],
+      trigger:{letters:chars.slice(waw.start,waw.end).join(""),description:NAQL_META.name.english},
+      derivation:"Nāfiʿ reads aw with a sākin wāw; Warsh transfers the following hamzah's fatḥah to it and omits that hamzah (al-Wāfī on 692)",
+      citation,waqfDependent:false,confidence:"certain"});
+    const meta=RULE_META.silent;
+    out.push({rule:"silent",name:meta.name,range:[carrier.start,carrier.end],
+      trigger:{letters:chars.slice(carrier.start,carrier.end).join(""),description:meta.name.english},
+      derivation:"the hamzah following aw is omitted after its vowel transfers to wāw (al-Wāfī on 692)",
+      citation,waqfDependent:false,confidence:"certain"});
   }
   return out;
 }
