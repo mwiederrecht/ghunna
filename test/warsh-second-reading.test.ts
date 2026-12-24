@@ -87,8 +87,8 @@ describe.skipIf(!present)("one word with a badal and a stop", () => {
     const at = indexOf(15, 11, "يَسْتَهْزِءُونَ");
     const short = read(15, 11, { stopAt: at }, { maddBadal: 2, dhawatAlYa: "fath", maddArid: 2 }).on(at, "madd-arid-lissukun")[0]!;
     expect(short.wajh!.options.length).toBe(3);
-    const isra = indexOf(17, 2, "إِسْرَ");
-    expect(read(17, 2, { stopAt: isra }).on(isra, "madd-arid-lissukun")[0]!.wajh!.options).toContain("2 ḥarakāt");
+    const isra = indexOf(2, 46, "إِسْرَ");
+    expect(read(2, 46, { stopAt: isra }).on(isra, "madd-arid-lissukun")[0]!.wajh!.options).toContain("2 ḥarakāt");
   });
 });
 
