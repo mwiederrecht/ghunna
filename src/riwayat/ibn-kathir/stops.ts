@@ -79,6 +79,16 @@ export const OPEN_TA_SITES = new Set(["12:7:5", "12:10:8", "12:15:7", "29:50:4",
 /** 379: al-Bazzī alone stops on hayhāt as hāʾ. */
 export const HAYHAT_SITES = new Set(["23:36:0", "23:36:1"]);
 
+/** A stopped rāʾ whose kasrah is that of a verb with a lost yāʾ. Al-Nashr
+ * 2:110–111: an-i sri, with the nūn joined by kasrah, is light on either
+ * view. In fa-sri the light rāʾ keeps the kasrah of the verb in mind and the
+ * heavy one the passing sukūn; al-Nashr calls the light one the better in the
+ * like of it, yasr. */
+export const RA_STOP_SITES = new Map<string, readonly ("tarqiq" | "tafkhim")[]>([
+  ["20:77:5", ["tarqiq"]], ["26:52:4", ["tarqiq"]],
+  ["11:81:8", ["tarqiq", "tafkhim"]], ["15:65:0", ["tarqiq", "tafkhim"]], ["44:23:0", ["tarqiq", "tafkhim"]],
+]);
+
 /** 521: the final alif of anā is silent in connection before every hamzah of
  * separation and sounds at a stop. */
 export const ANA = { poemLines: [521], joined: "no-alif", stop: "alif" } as const;

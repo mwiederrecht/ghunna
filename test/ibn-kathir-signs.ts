@@ -10,13 +10,15 @@ const FILES = { bazzi: "vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", qunbul:
 export const corpus = (reader: Transmitter) => loadRiwayahCorpus(readFileSync(FILES[reader], "utf8"));
 export const PARAMS: Record<Transmitter, RiwayahParams> = { bazzi: BAZZI, qunbul: QUNBUL };
 
+/** Let the test runner breathe between two sūrahs. */
+export const rest = () => new Promise<void>((resolve) => { setImmediate(resolve); });
 /** Run `use` with a pass that shows the sounds behind the annotations. */
-export function withSounds<T>(reader: Transmitter, use: (sounds: () => Reading) => T): T {
+export async function withSounds(reader: Transmitter, use: (sounds: () => Reading) => Promise<void>): Promise<void> {
   let current: Reading | undefined;
   const passes = (reader === "bazzi" ? BAZZI_PROFILE : QUNBUL_PROFILE).passes as RulePass[];
   const watch: RulePass = (reading) => { current = reading; return []; };
   passes.push(watch);
-  try { return use(() => current!); } finally { passes.splice(passes.indexOf(watch), 1); }
+  try { await use(() => current!); } finally { passes.splice(passes.indexOf(watch), 1); }
 }
 
 const has = (raw: readonly number[], ...signs: number[]) => signs.some((sign) => raw.includes(sign));
@@ -24,11 +26,11 @@ const NASAL = /^(izhar-(halqi|shafawi|mutlaq)|idgham|iqlab|ikhfa)/u;
 type Item<K extends ReadingItem["kind"]> = Extract<ReadingItem, { kind: K }>;
 
 /** Every disagreement as `class surah:ayah:word`, in the Meccan count. */
-export function disagreements(reader: Transmitter): { found: string[]; agreed: Record<string, number> } {
+export async function disagreements(reader: Transmitter): Promise<{ found: string[]; agreed: Record<string, number> }> {
   const text = corpus(reader), found: string[] = [], agreed: Record<string, number> = {};
   const say = (name: string, same: boolean, at: string) => { if (same) agreed[name] = (agreed[name] ?? 0) + 1; else found.push(`${name} ${at}`); };
-  withSounds(reader, (sounds) => {
-    for (let surah = 1; surah <= 114; surah++) for (let ayah = 1; text.get(surah, ayah) !== undefined; ayah++) {
+  await withSounds(reader, async (sounds) => {
+    for (let surah = 1; surah <= 114; surah++) for (let ayah = (await rest(), 1); text.get(surah, ayah) !== undefined; ayah++) {
       const result = annotateVerse(surah, ayah, { corpus: text, riwayah: PARAMS[reader] }), chars = [...result.text].map((ch) => ch.codePointAt(0)!);
       const { items } = sounds(), end = text.get(surah, ayah + 1) === undefined, words = tokenize(result.text, { profile: "kfgqpc" }).words;
       const first = (start: number, test: (entry: Annotation) => boolean) => result.annotations.find((entry) => entry.range[0] === start && test(entry));
@@ -75,7 +77,7 @@ export function disagreements(reader: Transmitter): { found: string[]; agreed: R
 }
 
 /** What the list of explained places leaves over, on either side. */
-export function unexplained(reader: Transmitter, explained: Readonly<Record<string, readonly string[]>>) {
-  const { found, agreed } = disagreements(reader), known = new Set(Object.values(explained).flat());
+export async function unexplained(reader: Transmitter, explained: Readonly<Record<string, readonly string[]>>) {
+  const { found, agreed } = await disagreements(reader), known = new Set(Object.values(explained).flat());
   return { agreed, left: [...new Set(found)].filter((entry) => !known.has(entry)), stale: [...known].filter((entry) => !found.includes(entry)) };
 }

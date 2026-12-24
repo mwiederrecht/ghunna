@@ -12,8 +12,8 @@ describe.skipIf(!hasPrints)("the output for Qunbul beside the signs of the print
     "794: a small yāʾ in place of the tanwīn. It is read at a stop only.": ["13:8:14", "13:12:34", "13:34:38", "13:35:13", "13:38:19", "16:96:6"].flatMap((at) => [`vowel ${at}`, `link ${at}`])
       .concat(["13:34:38", "13:35:13", "13:38:19", "16:96:6"].map((at) => `tanwin ${at}`)),
   };
-  it("differs only where a source or a slip explains it", () => {
-    const { agreed, left, stale } = unexplained("qunbul", EXPLAINED);
+  it("differs only where a source or a slip explains it", async () => {
+    const { agreed, left, stale } = await unexplained("qunbul", EXPLAINED);
     expect(left).toEqual([]);
     expect(stale).toEqual([]);
     // Letters compared in each class.

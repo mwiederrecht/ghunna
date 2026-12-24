@@ -2,7 +2,7 @@ import { MEEM, NOON, REH, YEH } from "../src/chars.js";
 import { annotateVerse, type Annotation, type RiwayahParams } from "../src/index.js";
 import type { ReadingItem } from "../src/riwayat/common/phonology.js";
 import type { Transmitter } from "../src/riwayat/ibn-kathir/lexical.js";
-import { corpus, PARAMS, withSounds } from "./ibn-kathir-signs.js";
+import { corpus, PARAMS, rest, withSounds } from "./ibn-kathir-signs.js";
 
 const NASAL = new Set(["izhar-halqi", "idgham-bighunnah", "izhar-mutlaq", "idgham-bila-ghunnah", "iqlab", "ikhfa-haqiqi", "ikhfa-shafawi", "idgham-shafawi", "izhar-shafawi"]);
 const NUMBER: Record<string, number> = { two: 2, four: 4, six: 6 };
@@ -26,10 +26,10 @@ function contradiction(entry: Annotation, here: readonly Placed[]): string | und
 /** Every verse joined or stopped: the places where a still nūn, a tanwīn or a
  * still mīm has not exactly one rule, a long vowel not exactly one length, a
  * rāʾ after a sākin yāʾ is not light at a stop, or a text is not the sound. */
-export function wholeText(reader: Transmitter, mode: "continue" | "stop", options: Partial<RiwayahParams> = {}): string[] {
+export async function wholeText(reader: Transmitter, mode: "continue" | "stop", options: Partial<RiwayahParams> = {}): Promise<string[]> {
   const text = corpus(reader), riwayah = { ...PARAMS[reader], ...options }, wrong = new Set<string>();
-  withSounds(reader, (sounds) => {
-    for (let surah = 1; surah <= 114; surah++) for (let ayah = 1; text.get(surah, ayah) !== undefined; ayah++) {
+  await withSounds(reader, async (sounds) => {
+    for (let surah = 1; surah <= 114; surah++) for (let ayah = (await rest(), 1); text.get(surah, ayah) !== undefined; ayah++) {
       const { annotations } = annotateVerse(surah, ayah, { corpus: text, riwayah, mode }), { items } = sounds();
       const printed = [...text.get(surah, ayah)!], places = new Map<string, Placed[]>();
       const say = (what: string, word: number) => wrong.add(`${what} ${surah}:${ayah}:${word}`);
