@@ -39,8 +39,8 @@ export function inclinationRules(reading: Reading): Annotation[] {
     const name = { arabic: "الإمالة والفتح", transliteration: "al-imālah wa-l-fatḥ", english: "vowel inclination" };
     return { rule: choice.rule, name, range: [choice.origin.range[0], choice.origin.range[1]],
       trigger: { letters: chars.slice(...choice.origin.range).join(""), description: name.english },
-      derivation: `the selected vocalic reading is ${choice.selected}`,
-      citation: { text: "shatibiyyah", lines: [...choice.poemLines] }, waqfDependent: true, confidence: "certain",
+      derivation: `the selected vocalic reading is ${choice.selected}${choice.note ? `; ${choice.note}` : ""}`,
+      citation: { text: "shatibiyyah", lines: [...choice.poemLines] }, waqfDependent: true, confidence: choice.note ? "flagged" : "certain",
       wajh: { selected: choice.selected, options: [...choice.options] } };
   });
 }

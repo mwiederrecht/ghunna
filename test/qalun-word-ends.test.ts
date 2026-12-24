@@ -58,3 +58,10 @@ it("lengthens the līn yāʾ of bi-aydin at a stop", () => {
 it("merges yuʿadhdhib man by the poem's own line (285)", () => {
   expect(at(2, 283, 20)).toContainEqual(expect.objectContaining({ rule: "idgham-riwayah", citation: { text: "shatibiyyah", lines: [285] } }));
 });
+it("names both ways in the hāʾ and yāʾ of Maryam, fatḥ first (741)", () => {
+  for (const selected of ["fath", "taqlil"] as const) {
+    const { annotations } = annotateVerse(19, 1, { corpus, riwayah: { ...QALUN, haYaMaryam: selected } });
+    expect(annotations.filter(a => a.rule === "taqlil").map(a => [a.wajh, a.confidence])).toEqual(
+      Array(2).fill([{ selected, options: ["fath", "taqlil"] }, "flagged"]));
+  }
+});

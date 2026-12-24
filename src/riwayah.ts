@@ -74,6 +74,8 @@ export interface RiwayahParams {
   dhawatAlYa?: "fath" | "taqlil";
   /** Optional fatḥ or taqlīl in al-tawrāh. */
   tawrah?: "fath" | "taqlil";
+  /** Qālūn's hāʾ and yāʾ opening Maryam (741); the sources disagree. */
+  haYaMaryam?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Treatment of the final nūn in yā-sīn before wa-l-qurʾān. */
