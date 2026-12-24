@@ -1,4 +1,4 @@
-import { HEH, REH, TEH, TEH_MARBUTA, WAW } from "../../chars.js";
+import { HEH, REH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { InclinationPolicy } from "../common/inclination.js";
 import type { ReadingItem } from "../common/phonology.js";
@@ -8,8 +8,16 @@ import type { ReadingItem } from "../common/phonology.js";
 export function qalunInclinationPolicy(params: RiwayahParams): InclinationPolicy {
   const selected = params.tawrah ?? "fath";
   if (selected !== "fath" && selected !== "taqlil") throw new RangeError("tawrah must be fath or taqlil");
+  const maryam = params.haYaMaryam ?? "fath";
+  if (maryam !== "fath" && maryam !== "taqlil") throw new RangeError("haYaMaryam must be fath or taqlil");
   return (vowel, reading) => {
     if (vowel.vowel !== "fatha" || vowel.length !== "long") return undefined;
+    // 741 with al-Taysīr gives Nāfiʿ taqlīl in both letters; al-Wāfī there and
+    // al-Nashr hold that Qālūn's comes from outside this road.
+    if (vowel.opening) return reading.verseRef?.surah === 19 && reading.items.some((item) => item.kind === "consonant" && item.opening &&
+      item.origin.letter === vowel.origin.letter && (item.base === HEH || item.base === YEH && !item.sakin)) ?
+      { rule: "taqlil", selected: maryam, options: ["fath", "taqlil"], poemLines: [741],
+        note: "the poem gives taqlīl for Nāfiʿ by both transmitters, al-Wāfī on it and al-Nashr only fatḥ for Qālūn by this road" } : undefined;
     const sounds = reading.items.filter((item): item is Extract<ReadingItem, { kind: "consonant" }> => item.kind === "consonant" && item.origin.word === vowel.origin.word);
     if (sounds.length === 2 && sounds[0]?.kind === "consonant" && sounds[0].base === HEH &&
         sounds[1]?.kind === "consonant" && sounds[1].base === REH && sounds[0].origin.letter < vowel.origin.letter &&

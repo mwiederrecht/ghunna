@@ -12,7 +12,7 @@ import { nextConsonant } from "../../src/riwayat/common/reading-rules.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
 import { qalunReading } from "../../src/riwayat/qalun/reading.js";
-import { qalunClearConsonants } from "../../src/riwayat/qalun/clear-consonants.js";
+import { qalunClearConsonants } from "../../src/riwayat/qalun/mergers.js";
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
 const corpus = loadRiwayahCorpus(rows), source = new Map<string, string>();

@@ -74,6 +74,7 @@ export type RuleId =
   | "imala-kubra"
   | "waqf-vowel"
   | "idgham-riwayah"
+  | "ikhtilas"
   | "izhar-riwayah"
   | "farsh"
   | "hamzat-wasl"
@@ -81,7 +82,7 @@ export type RuleId =
   | "sakt";
 
 /** Rule catalog used by the original Ḥafṣ engine and site. */
-export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "tashil-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "izhar-riwayah" | "farsh">;
+export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "tashil-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "ikhtilas" | "izhar-riwayah" | "farsh">;
 
 export interface SourceRef {
   /** Which classical text: citation targets in docs/sources/. */
