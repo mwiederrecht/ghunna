@@ -13,7 +13,7 @@
 | ikhfa_shafawi | 496 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | iqlab | 0 | 562 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | lam_shamsiyyah | 0 | 2728 | 0 | 5 | 224 | 0 | 0 | 0 | 99.82% |
-| madd_2 | 9027 | 0 | 0 | 1 | 112 | 0 | 29031 | 0 | 99.99% |
+| madd_2 | 9027 | 0 | 0 | 1 | 112 | 0 | 29014 | 0 | 99.99% |
 | madd_246 | 0 | 4543 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | madd_6 | 44 | 104 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | madd_munfasil | 0 | 3169 | 51 | 3 | 0 | 0 | 0 | 0 | 98.32% |
@@ -26,8 +26,8 @@
 - Matched with a different extent: 18673 (31.06%)
 - Unmatched: 122, at 67 places
 - Agreement, exact or overlapping: 99.80%
-- Set aside as differences of scope: 30002 (basmalah 672, verse-boundary 231, plain-tabii 29093, fawatih 6)
-- Agreement if every set-aside span is counted as a disagreement: 66.57%
+- Set aside as differences of scope: 29985 (basmalah 672, verse-boundary 231, plain-tabii 29076, fawatih 6)
+- Agreement if every set-aside span is counted as a disagreement: 66.59%
 - Categories with no unmatched span: 12 of 18
 
 ## Every unmatched span, by place

@@ -119,7 +119,7 @@ qalqalah ṣughrā/kubrā · madd ṭabīʿī, badal, muttaṣil, munfaṣil, ʿ
 līn, ʿiwaḍ, lāzim (kalimī/ḥarfī × muthaqqal/mukhaffaf, ʿayn wajhān flagged) with
 aqwā-al-maddayn precedence · fawātiḥ letter-name model incl. cross-name
 assimilation · hamzat al-waṣl (silent in flow; start-vowel rules when starting)
-· orthographic silence · sakt.
+· orthographic silence · sakt · imālah at 11:41, tashīl at 41:44.
 
 ## What no outside data checks
 
@@ -129,6 +129,7 @@ They rest on the cited lines and on this package's own tests:
 - iẓhār (ḥalqī, muṭlaq, shafawī), lām qamariyyah, idghām mithlayn
 - the lām of the Name, heavy and light
 - heavy and light letters: istiʿlāʾ, the rāʾ (tafkhīm, tarqīq, takrīr), ḍād beside ẓāʾ
+- the inclined vowel at 11:41 (imālah) and the softened hamzah at 41:44 (tashīl)
 - rawm, ishmām, madd ʿiwaḍ, tāʾ maftūḥah at a stop, sakt
 - which vowel a connecting hamzah starts with (the dataset marks only the hamzah)
 - how natural madd is read on letters the script writes in full, and at word ends
@@ -145,6 +146,8 @@ qalqalah ṣughrā and kubrā.
 - Tāʾ marbūṭah is read as hāʾ at a stop; no label says so.
 - The doubled or still mīm inside the names of the opening letters (as in الٓمٓ) gets
   no label of its own beyond the madd.
+- The labels at 11:41 and 41:44 cite al-Shāṭibiyyah and are not in `RULE_META`, which
+  holds the 41 rules drawn from the two poems above.
 - One riwāyah only: Ḥafṣ ʿan ʿĀṣim by the way of al-Shāṭibiyyah.
 
 ## Project documents

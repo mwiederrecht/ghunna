@@ -174,6 +174,10 @@ group("scope: natural madd at a word end", "plain-tabii", "both", "tuhfah 36-40"
 group("scope: natural madd on a written letter", "plain-tabii", "both", "tuhfah 36-40", "alif, wāw or yāʾ with its own vowel before it and nothing after it that lengthens; the reference marks only letters the script leaves out",
   (a) => a.row.cat === "madd_2" && !opening(a) && /[اويى]/.test(a.units[a.i]!.base) && longVowel(a, a.i) && nothingLengthens(a, a.i) && !["madd_muttasil", "madd_munfasil", "madd_6", ...(a.stop ? ["madd_246"] : [])].some((r) => says(a, r)));
 group("scope: natural madd on a surfaced alif", "plain-tabii", "both", "al-Shatibiyyah (ana, qawarira and the like)", "an alif read only at a stop", (a) => a.row.cat === "madd_2" && a.stop && a.last && has(a.units[a.i], "\u06E0"));
+const lastOf = (a: At) => a.stop && a.last && a.i === a.units.length - 1;
+group("scope: natural madd that a stop brings back", "plain-tabii", "both", "tuhfah 36-40; the stop itself", "the last alif, left bare because the next verse begins with a connecting hamzah, or a last yāʾ whose vowel the stop drops after a kasrah",
+  (a) => a.row.cat === "madd_2" && lastOf(a) && ((a.units[a.i]!.base === "ى" && a.units[a.i]!.marks === "" && has(a.units[a.i - 1], VOWEL.fatha)) ||
+    (/[يى]/.test(a.units[a.i]!.base) && a.units[a.i]!.marks === VOWEL.fatha && has(a.units[a.i - 1], VOWEL.kasra) && !has(a.units[a.i - 1], SHADDA))));
 group("scope: alif read only at a stop", "plain-tabii", "both", "the sign itself (U+06E0)", "silent in joining; the reference has no label for it", (a) => a.row.cat === "silent" && has(a.units[a.i], "\u06E0"));
 group("R-007 between the names of the opening letters", "fawatih", "ghunna", "tuhfah 7-16", "the nūn that ends ʿayn or sīn meets the next name or word; the reference marks only written letters",
   (a) => opening(a) && /[عس]/.test(a.units[a.i]!.base));

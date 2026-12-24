@@ -36,11 +36,10 @@ A row that fits no group makes the script fail. "Joined" is reading on past the 
 
 ## Stopped
 
-90121 spans: 41324 identical on both sides, 48797 different, each in one group.
+90104 spans: 41324 identical on both sides, 48780 different, each in one group.
 
 | group | spans | different words | who is right | what differs | source |
 |---|---|---|---|---|---|
-| ENGINE WRONG: the pronoun's long vowel kept at a stop | 28 | 25 | reference | the vowel of the pronoun hāʾ is not lengthened when the word is stopped on | al-Shatibiyyah 158 and following |
 | R-001 incomplete merging | 4 | 4 | ghunna | still ṭāʾ before tāʾ in one word: merged, the heaviness kept; the reference has nothing | tuhfah 32-33; al-Mizan p. 141 |
 | R-002 allahumma | 5 | 1 | ghunna | the reference calls the lām of the Name a sun lām, in this word only | jazariyyah 43 |
 | R-003 particle hā or yā | 102 | 5 | ghunna | hā and yā are words of their own: separated madd; the reference says joined madd | tuhfah 44 |
@@ -65,6 +64,7 @@ A row that fits no group makes the script fail. "Joined" is reading on past the 
 | scope: natural madd in an opening letter | 21 | 8 | both; not a disagreement | two-letter names such as rā and hā | tuhfah 55-57 |
 | scope: natural madd on a surfaced alif | 4 | 4 | both; not a disagreement | an alif read only at a stop | al-Shatibiyyah (ana, qawarira and the like) |
 | scope: natural madd on a written letter | 27420 | 6778 | both; not a disagreement | alif, wāw or yāʾ with its own vowel before it and nothing after it that lengthens; the reference marks only letters the script leaves out | tuhfah 36-40 |
+| scope: natural madd that a stop brings back | 11 | 10 | both; not a disagreement | the last alif, left bare because the next verse begins with a connecting hamzah, or a last yāʾ whose vowel the stop drops after a kasrah | tuhfah 36-40; the stop itself |
 | scope: verse start | 231 | 75 | both; not a disagreement | the verse begins with the connecting hamzah; the reference does not mark it there | jazariyyah 100-102 |
 
 ## Every span that only one side has
