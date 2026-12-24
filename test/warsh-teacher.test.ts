@@ -8,7 +8,7 @@ import { tokenize } from "../src/tokenizer.js";
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8"))) : undefined;
 type Site = readonly [number, number, string];
-type Row = { rule:string; positive:readonly Site[]; near:Site; reason:string; losesAtStop?:boolean; positiveStop?:boolean; nearStop?:boolean; singletonReason?:string; stopVowel?:"rawm"|"ishmam"; stopSelected?:string; params?:Partial<RiwayahParams> };
+type Row = { rule:string; positive:readonly Site[]; near:Site; reason:string; losesAtStop?:boolean; positiveStop?:boolean; nearStop?:boolean; startBefore?:boolean; singletonReason?:string; stopVowel?:"rawm"|"ishmam"; stopSelected?:string; params?:Partial<RiwayahParams> };
 // Each near miss tests the named word, not the whole verse.
 const rows:readonly Row[] = [
   {rule:"izhar-halqi",positive:[[1,6,"أَنْعَمْتَ"],[2,5,"سَوَآءٌ"],[2,6,"عَذَابٌ"]],near:[2,7,"مَنْ"],reason:"nūn before yāʾ merges instead of being clear"},
@@ -67,6 +67,9 @@ const rows:readonly Row[] = [
   {rule:"ya-idafah",positive:[[2,29,"إِنِّيَ"],[2,32,"إِنِّيَ"],[2,123,"عَهْدِيَ"]],near:[2,7,"وَمِنَ"],reason:"this word has no possessive yāʾ",stopSelected:"sukun"},
   {rule:"ya-zaidah",positive:[[2,185,"اَ۬لدَّاعِۦٓ"],[3,20,"اِ۪تَّبَعَنِۦ"],[11,46,"تَسْـَٔلَنِّۦ"]],near:[1,1,"رَبِّ"],reason:"this word has no added yāʾ",stopSelected:"hadhf"},
   {rule:"hamzat-wasl",positive:[[2,259,"اَ۪جْعَل"],[7,138,"اَ۪جْعَل"],[29,45,"اَ۟تْلُ"]],near:[18,91,"اَجْعَل"],reason:"the first-person verb has qaṭʿ, unlike the imperative"},
+  // Al-Wāfī on 226: a transferred qaṭʿ returns at a fresh start; on
+  // 898–899 he identifies the passive ʾudhina. A waṣl onset is distinct.
+  {rule:"hamzat-qat",positive:[[2,48,"اٰلِ"],[19,2,"ا۪ذْ"],[22,37,"ا۟ذِنَ"]],near:[2,277,"اُ۪تَّقُواْ"],reason:"the imperative begins with waṣl, not a restored qaṭʿ",startBefore:true},
   {rule:"naql",positive:[[2,195,"يَكُنَ"],[3,75,"مَنَ"],[5,50,"تَتَّبِعَ"]],near:[20,24,"اِ۪شْرَحْ"],reason:"the imperative begins with waṣl rather than transferred qaṭʿ",losesAtStop:true},
   {rule:"ibdal-hamzah",positive:[[12,66,"لَتَاتُنَّنِے"],[15,24,"اَ۬لْمُسْتَٰخِرِينَ"],[20,46,"فَاتِيَٰهُ"]],near:[3,151,"مَأْو"],reason:"the shelter root is excluded from the general substitution"},
   // Al-Shāṭibiyyah 460 and al-Wāfī on that line: Nāfiʿ deletes the
@@ -77,24 +80,26 @@ const rows:readonly Row[] = [
   {rule:"ra-tarqiq",positive:[[24,31,"اِ۬لِارْبَةِ"],[55,25,"وَالِاكْرَامِ"],[48,11,"خَبِيرا"]],near:[20,24,"اِ۪شْرَحْ"],reason:"the initial kasrah is that of waṣl, not an original kasrah"},
   {rule:"lam-taghliz",positive:[[6,115,"مُفَصَّلا"],[2,124,"مُصَلّى"],[87,12,"يَصْلَى"]],near:[41,2,"فُصِّلَ"],reason:"the preceding ṣād has kasrah, outside the heavy-lām rule"},
 ];
-function find(site:Site,rule:string,stop=false,stopVowel?:"rawm"|"ishmam",params?:Partial<RiwayahParams>,selected?:string) {
+function find(site:Site,rule:string,stop=false,stopVowel?:"rawm"|"ishmam",params?:Partial<RiwayahParams>,selected?:string,startBefore=false) {
   const riwayah={...WARSH_AZRAQ,...params,...(stopVowel?{stopVowel}:{})};
   const [s,a,part]=site, initial=annotateVerse(s,a,{riwayah,corpus:corpus!});
   const chars=[...initial.text],word=tokenize(initial.text,{profile:"kfgqpc"}).words.find(w=>chars.slice(w.start,w.end).join("").includes(part));
   expect(word,`${s}:${a} ${part}`).toBeDefined();
-  const result=stop?annotateVerse(s,a,{riwayah,corpus:corpus!,stopAt:word!.index}):initial;
+  const result=startBefore?annotateVerse(s,a,{riwayah,corpus:corpus!,...(word!.index ? {stopAt:word!.index-1} : {startFresh:true})}):
+    stop?annotateVerse(s,a,{riwayah,corpus:corpus!,stopAt:word!.index}):initial;
   return result.annotations.some(x=>x.rule===rule&&x.range[0]>=word!.start&&x.range[0]<word!.end&&(!selected||x.wajh?.selected===selected));
 }
 describe.skipIf(!corpus)("source-checked Warsh teacher examples",()=>{
   for(const row of rows) it(`${row.rule}: positives and a near miss`,()=>{
     expect(row.positive.length>=3||!!row.singletonReason).toBe(true);
     for(const site of row.positive) {
-      expect(find(site,row.rule,row.positiveStop,row.stopVowel,row.params),`${row.rule} ${site[0]}:${site[1]}`).toBe(true);
+      expect(find(site,row.rule,row.positiveStop,row.stopVowel,row.params,undefined,row.startBefore),`${row.rule} ${site[0]}:${site[1]}`).toBe(true);
+      if(row.startBefore)expect(find(site,row.rule),`${row.rule} connection ${site[0]}:${site[1]}`).toBe(false);
       if(row.losesAtStop)expect(find(site,row.rule,true,row.stopVowel,row.params),`${row.rule} stop ${site[0]}:${site[1]}`).toBe(false);
       if(row.positiveStop)expect(find(site,row.rule,false,row.stopVowel,row.params),`${row.rule} connection ${site[0]}:${site[1]}`).toBe(false);
       if(row.stopSelected)expect(find(site,row.rule,true,row.stopVowel,row.params,row.stopSelected),`${row.rule} selected stop ${site[0]}:${site[1]}`).toBe(true);
     }
-    expect(find(row.near,row.rule,row.nearStop,row.stopVowel,row.params),row.reason).toBe(false);
+    expect(find(row.near,row.rule,row.nearStop,row.stopVowel,row.params,undefined,row.startBefore),row.reason).toBe(false);
   });
   it("has a teacher row for every rule emitted throughout the corpus and modes",async()=>{
     const references:Array<{sura_no:number;aya_no:number}>=JSON.parse(readFileSync(path,"utf8"));
