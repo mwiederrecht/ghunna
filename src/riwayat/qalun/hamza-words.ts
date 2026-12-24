@@ -174,3 +174,10 @@ export function qalunAhaba(positions: readonly ReadingPosition[], start: boolean
     vowel: i === 0 ? "kasra" as const : "fatha" as const, tanwin: null, shadda: false, silent: null }));
   return resolveWord(normalized, { start, stop }, QALUN_READING_EXCEPTIONS);
 }
+
+export function qalunAhabaChoice(positions: readonly ReadingPosition[], selected: AhabaReading): LexicalChoice {
+  const { word, letter, range } = positions[1]!;
+  return { origin: { word, letter, range }, rule: "ibdal-hamzah",
+    name: { arabic: "إبدال همز لأهب", transliteration: "ibdāl hamz li-ahaba", english: "substitution in li-ahaba" },
+    selected, options: ["ya", "hamza"], description: selected === "ya" ? "the hamzah of li-ahaba is read as a moving yāʾ" : "li-ahaba is read with its hamzah", poemLines: [862] };
+}
