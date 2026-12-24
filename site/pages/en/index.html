@@ -6,11 +6,11 @@
   rule annotations out: every span carries its trigger letters, a derivation in English
   and Arabic, and a citation to the line of the source poem it comes from.</p>
   <div class="facts">
-    <span><b>41</b> rules</span>
-    <span><b>2</b> classical sources, cited to the line</span>
-    <span><b>99.78%</b> corpus agreement with independent datasets</span>
+    <span><b>43</b> rules</span>
+    <span><b>3</b> classical poems, cited to the line</span>
+    <span><b>99.78%</b> agreement with an independent dataset</span>
     <span><b>67</b> places of divergence, each one examined and documented</span>
-    <span><b>178</b> tests</span>
+    <span><b>188</b> tests</span>
     <span><b>0</b> runtime dependencies</span>
   </div>
 </section>
@@ -19,27 +19,28 @@
   <h2>What a call returns</h2>
   <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
 
-<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
 
 <span class="c">// each annotation:</span>
 <span class="c">// {</span>
 <span class="c">//   rule: "iqlab",</span>
 <span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
-<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   range: [24, 29],            // codepoint range into text</span>
 <span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
 <span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
 <span class="c">//   waqfDependent: false,</span>
 <span class="c">//   confidence: "certain",</span>
 <span class="c">// }</span></code></pre>
   <p>The scope is riwāyat Ḥafṣ ʿan ʿĀṣim by ṭarīq al-Shāṭibiyyah. The library is pure
-  TypeScript, runs identically in the browser and in Node, and ships as ESM and CJS.</p>
+  TypeScript, runs identically in the browser and in Node, and ships as ESM and CJS. These pages
+  describe version 0.2.0.</p>
 </section>
 
 <section id="derived">
   <h2>Derived, not looked up</h2>
-  <p>Existing digital tajweed resources are, without exception we are aware of, encodings
-  of an already-annotated muṣḥaf: a fixed table of colored spans transcribed from a
-  printed page. This library takes the opposite approach. It implements the rules as
+  <p>Many digital tajweed resources are encodings of an already-annotated muṣḥaf: a fixed
+  table of colored spans transcribed from a printed page. This library works the other
+  way. It implements the rules as
   stated in the two canonical teaching poems, <a href="/sources">Tuḥfat al-Aṭfāl and
   al-Muqaddimah al-Jazariyyah</a>, and derives every annotation from the letters and
   diacritics of the text alone.</p>
@@ -53,21 +54,21 @@
   <p>Three consequences follow. First, every annotation can explain itself: the output
   carries the derivation and the citation, not just a color class. Second, recitation
   context becomes a parameter rather than a baked-in assumption; see
-  <a href="/waqf">the waqf model</a>. Third, rule families that the digital datasets never
-  carried at all, such as the tafkhīm and tarqīq family, can be derived like any other;
+  <a href="/waqf">the waqf model</a>. Third, rule families that the two comparison
+  datasets do not carry, such as the tafkhīm and tarqīq family, can be derived like any other;
   see <a href="/rules">the rule catalog</a>.</p>
 </section>
 
 <section id="verified">
-  <h2>Verified against the printed tradition</h2>
-  <p>The engine's output over all 6,236 verses is compared against two independent
-  datasets and, at every disputed site, against page photographs of the printed Dar
-  al-Maarifah tajweed muṣḥaf itself. Agreement over the mapped categories is 99.78% in
+  <h2>Compared with independent data</h2>
+  <p>The engine's output over all 6,236 verses is compared with one independent dataset;
+  a second was consulted at the disputed places. Agreement over the mapped categories is 99.78% in
   continuation mode and 99.80% in stop mode. The 67 places of disagreement are not
   averaged away: each one is classified, researched against the published tajweed
   literature, and documented in <a href="/residue">the residue</a>. In every group the
-  evidence favors the rules as written over the datasets, and 54 of the 67 reduce to a
-  single identifiable defect in the reference dataset's madd classifier.</p>
+  engine's label is the one the cited lines give, and 54 of the 67 places reduce to a
+  single identifiable defect in the reference dataset's madd classifier. One point in one
+  group is left open.</p>
   <p><a href="/verification">Method and results in full.</a></p>
 </section>
 

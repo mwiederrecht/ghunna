@@ -152,13 +152,6 @@ export const openTaStop = (reader: Transmitter): ReadingPass => (reading) => ({ 
   return OPEN_TA_SITES.has(site) || reader === "bazzi" && HAYHAT_SITES.has(site) || abat() ? { ...item, base: HEH, feminineOpenTaStop: "ha" } : item;
 }) });
 
-/** The kasrah of yushāqqi llāha (59:4) also comes from two sākins that meet,
- * but the first is the merged qāf, which stays with it stopped and joined, so
- * it keeps rawm (Abū Shāmah on 373, 1:271). A doubled letter that the shared
- * reader calls sākin by itself can only be of this kind. */
-export const mergedSakinStop: ReadingPass = (reading) => ({ ...reading, items: reading.items.map((item): ReadingItem =>
-  item.kind === "consonant" && item.stopTail && item.geminated && item.originalSakin && !item.sourceVowel && !item.sourceTanwin ? { ...item, originalSakin: false, sourceVowel: "kasra" } : item) });
-
 /** Hādhihi is no pronoun, though its hāʾ goes with that of the pronoun, so its
  * entry at a stop says so (Abū Shāmah on 158, 1:105). */
 export const hadhihiStop = (general: RulePass): RulePass => (reading, params) => {

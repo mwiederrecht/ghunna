@@ -12,8 +12,8 @@ basis, but the engine is never changed merely to match the oracle.
 
 **Re-verification pass (2026-07-12):** every group below was re-researched
 independently against fresh sources. R-001 (idgham naqis): confirmed again via
-Sharh Tayyibat al-Nashr (al-Nuwayri) — the verse line "وبين الإطباق من أحطت مع
-بسطت" names these exact words — and al-Mizan p.141. R-002: multiple current
+jazariyyah:45 "وبين الاطباق من أحطت مع بسطت", which names two of these
+very words, and al-Mizan p.141. R-002: multiple current
 tajweed references state the jalalah-lam tafkhim rule for الله AND اللهم
 together, one giving وَإِذْ قَالُوا۟ ٱللَّهُمَّ (8:32, a residue site) as the
 tafkhim example. R-003: reconfirmed from four independent angles — the
@@ -42,7 +42,8 @@ A word whose rule the two sides name differently gives two spans.
 | R-008 | 3 | 3 |
 | total | 67 | 122 |
 
-In every one of these groups the evidence favors the rules-as-written over the oracle.
+In every one of these groups the engine's label is the one the cited lines give. One
+point is open: whether the first lām of ٱللَّهُمَّ may also be called a sun lām (R-002).
 R-006 and R-009 record faults of the engine, since corrected, and R-007 is a difference
 of scope. `npm run compare:rows` puts every difference in a group by a test on the
 letters of its own word, including the differences of extent and the spans set aside as
@@ -78,20 +79,11 @@ recorded per entry below. Notably it exhibits the same glyph-keyed behavior as
 cpfair (17:7), consistent with both datasets descending from printed-color
 conventions rather than rule derivation.
 
-**Third source — the printed muṣḥaf itself (added 2026-07-11):** the Dar
-al-Maarifah colored tajweed muṣḥaf (the print cpfair claims descent from) is
-scanned at archive.org (item `Quran26`); the disputed sites were inspected in
-the actual page images (page crops archived in the private verification workspace). Two
-findings recolor the whole residue picture:
-
-1. **The print has a tafkhīm color class (blue) that neither dataset ever
-   digitized.** The blue class carries: the lafẓ al-jalālah at tafkhīm sites
-   (whole word — وَإِلَى ٱللَّهِ p.53), istiʿlāʾ letters, and the retained
-   iṭbāq of the idghām nāqiṣ ṭāʾ (بَسَطتَ p.112). Dropping this one class
-   explains, at a stroke: the datasets' missing jalālah annotations, their
-   missing بسطت-family annotations, and their asymmetric treatment of اللهم.
-2. **Where a print color directly encodes a disputed quantity, it sides with
-   the engine** (17:7: red = 4–5 counts, both datasets said 2).
+**The printed muṣḥaf: not used (24 December 2026).** Earlier versions of this file cited
+photographs of a printed tajweed muṣḥaf. Those readings were made by an AI model from
+scanned pages and no person has checked them against a printed copy, so they have been
+removed and no verdict below rests on them. Checking the 67 places in a printed muṣḥaf is
+still to be done.
 
 ---
 
@@ -114,12 +106,7 @@ all four sites — although its `idgham_mutajanisayn` class exists and fires at
 قَد تَّبَيَّنَ (2:256). Both datasets appear to key on the written shaddah of
 complete idghām; the nāqiṣ sites carry no shaddah by rasm convention, so the
 coloring omits them.
-**Print (p.112, evidence/5-28-basatta-blue-ta.jpg):** the ط of بَسَطتَ is
-printed BLUE — the retained-tafkhīm/iṭbāq of the partially assimilated ṭāʾ,
-i.e. the idghām nāqiṣ doctrine rendered in color. The datasets missed it
-because they never digitized the blue class.
-**Verdict:** the print annotates it; the literature names it; both datasets
-dropped it. Engine correct.
+**Verdict:** engine correct, on tuhfah:32–33 and jazariyyah:45; both datasets are silent.
 
 ## R-002 — Lām of ٱللَّهُمَّ: 5 sites
 
@@ -140,21 +127,10 @@ unsuffixed lafẓ al-jalālah gets no lām annotation anywhere.
 **Oracle #2 (checked 2026-07-11):** Quran.com/KFGQPC **also** tags
 ٱللَّهُمَّ's lām as `laam_shamsiyah` while giving the unsuffixed lafẓ al-jalālah no lām
 annotation (3:26, 39:46 verified).
-**Print (2026-07-11 — the resolution):** page images settle it.
-- 3:26 قُلِ ٱللَّهُمَّ (tarqīq context): first lām printed **GRAY** (the
-  legend's "idghām / not pronounced"), rest black, مّ green
-  (evidence/3-26-allahumma-gray-lam.jpg).
-- 10:10 ٱللَّهُمَّ and وَإِلَى ٱللَّهِ (tafkhīm contexts): jalālah lām printed
-  **BLUE** — the tafkhīm class (evidence/10-10-…, 3-28-…).
-So the print gives ٱللَّهُمَّ the same treatment as the unsuffixed lafẓ al-jalālah: blue at tafkhīm, default at
-tarqīq, with the assimilated first lām gray. The datasets digitized the gray
-as `lam_shamsiyyah` and dropped the blue class entirely — hence their
-asymmetry (tags at اللهم, nothing at الله). A digitization artifact, not a
-scholarly position.
-**Verdict:** resolved — the engine's jalālah tafkhīm/tarqīq output matches the
-print's actual color distinction better than either dataset does. (Possible
-future enhancement: also emit an "assimilated first lām" span to mirror the
-print's gray.)
+**Verdict:** the engine's label stands on jazariyyah:43. **Open:** whether the first lām
+may also be called a sun lām. The cited lines do not settle it. Both datasets say so here
+and not on the unsuffixed Name, which is inconsistent, but that does not show which of the
+two is wrong.
 
 ## R-003 — al-munfaṣil al-ḥukmī sites the oracle calls muttaṣil: 51 sites — **verified**
 
@@ -202,11 +178,7 @@ identical pattern وٓ + hamzah (ٱلسُّوٓأَ) as `madda_obligatory`; only
 small-wāw glyph differs. And the muṣḥaf itself prints the maddah sign on
 ـۥٓ here — the printed hint says *long* madd, contradicting both datasets'
 2-count classification.
-**Print (p.282, evidence/17-7-liyasuu-red-madd.jpg):** the small wāw and its
-maddah are printed RED — the legend’s «مد واجب ٤ أو ٥ حركات». The print says
-4–5 counts; both datasets said 2.
-**Verdict:** print-confirmed; engine correct, both datasets wrong (glyph-keyed
-undercount).
+**Verdict:** engine correct, on tuhfah:43; both datasets carry a glyph-keyed undercount.
 
 ## R-006 — 2:72 فَٱدَّٰرَٰٔتُمْ — **RESOLVED 2026-07-11 (our letter-model bug)**
 
@@ -239,11 +211,8 @@ the same-word restriction on idghām.
 annotations inside fawātiḥ. **Oracle #2 (checked 2026-07-11):** likewise —
 `madda_necessary` on the letters only, nothing between طسٓ and مٓ or across
 طسٓ تِلْكَ.
-**Print (p.367, evidence/26-1-tasinmim-lazim-only.jpg):** طسٓمٓ carries only
-the lāzim-madd coloring — necessarily: the assimilating nūn lives inside the
-letter NAME «سين», which has no glyph on the page to color. Print-style
-annotation structurally cannot express this rule; only an engine operating on
-letter names can.
+**Why the datasets are silent:** the assimilating nūn lives inside the letter NAME «سين»,
+which has no glyph on the page. Annotation of written letters cannot express this rule.
 **Verdict:** annotation-scope gap in both datasets (and unavoidably so); the
 recitation (idghām in طسم by all readers except Ḥamzah and Abū Jaʿfar) is not
 in dispute. Kept in the

@@ -85,7 +85,7 @@ describe.skipIf(!hasPrints)("the Ḥafṣ baseline's points in Ibn Kathīr's rea
       expect(rules(reader, place)).not.toContain("waqf-vowel");
     });
   });
-  it("keeps rawm on the qāf of yushāqqi, whose first sākin stays at the stop (Abū Shāmah 1:271)", () => {
+  it("gives the qāf of yushāqqi rawm and no ishmām, for its sākin is of the same word (Abū Shāmah 1:271, al-Nashr 2:122–123)", () => {
     both("59:4:6", (reader, place) => {
       expect(ways(reader, place, "stop")).toBe("sukun rawm");
       expect(rules(reader, place, "stop")).toContain("qalqalah-kubra");

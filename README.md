@@ -9,13 +9,13 @@ Ask for a verse, get its tajweed rules: **derived, not looked up**.
 ```ts
 import { annotateVerse } from "ghunna";
 
-const { text, annotations } = annotateVerse(2, 255); // Āyat al-Kursī
+const { text, annotations } = annotateVerse(36, 52);
 
 // each annotation:
 // {
 //   rule: "iqlab",
 //   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },
-//   range: [17, 22],                       // codepoint range into `text`
+//   range: [24, 29],                       // codepoint range into `text`
 //   trigger: { letters: "نۢ", description: "conversion to mīm" },
 //   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",
 //   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl
@@ -46,7 +46,7 @@ teaching poems, cited down to the line:
 - *Tuḥfat al-Aṭfāl* (al-Jamzūrī, 1198 AH): `docs/sources/tuhfah.md`
 - *al-Muqaddimah al-Jazariyyah* (Ibn al-Jazarī, d. 833 AH): `docs/sources/jazariyyah.md`
 
-**2. It models stopping (waqf); no existing tool does.** Some rules exist only
+**2. It models stopping (waqf).** Some rules exist only
 at a pause (madd ʿāriḍ lil-sukūn, qalqalah kubrā, madd ʿiwaḍ); others die
 across one (idghām, madd munfaṣil). Precomputed tajweed datasets bake in one
 pause assumption; this engine makes it a parameter:
@@ -58,7 +58,7 @@ annotateVerse(36, 52, { stopAt: 5 });           // recitation-tutor: stop after 
 annotateVerse(1, 2, { startFresh: true });      // starting here: hamzat al-waṣl start-vowel derived
 ```
 
-**3. It is verified against the annotated-mushaf tradition, and the
+**3. It is compared with an independent dataset, and the
 disagreements are catalogued, not hidden.** The engine's output is compared
 over all 6,236 verses against
 [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed) (CC-BY 4.0,
@@ -76,7 +76,8 @@ put in a group by a test on the letters of its own word (`npm run compare:rows`,
 summary in [reports/differences.md](./reports/differences.md)); a difference that fits
 no group fails the run. The 67 places fall into six groups in
 [RESIDUE.md](./RESIDUE.md), each checked against the published tajweed literature, and
-in all six the evidence favors the rules-as-written over the dataset. 108 of the
+in all six the engine's label is the one the cited lines give (whether the first lām of
+ٱللَّهُمَّ may also be called a sun lām is left open). 108 of the
 122 spans reduce to a single defect in the dataset's
 madd classifier (it branches on the hamzah's seat glyph instead of word
 identity, so it misfiles هَٰٓؤُلَآءِ and يَٰٓـَٔادَمُ as muttaṣil and تَبُوٓأَ as
@@ -93,10 +94,10 @@ npm install ghunna
 ```
 
 ```ts
-// full package (bundled Qur'an text, ~730 KB ESM):
+// full package (bundled Qur'an text, ~1.5 MB ESM):
 import { annotateVerse, getVerseText } from "ghunna";
 
-// corpus-free core (~34 KB): bring your own Tanzil-Uthmani-encoded text
+// corpus-free core (~70 KB): bring your own Tanzil-Uthmani-encoded text
 import { annotate, tokenize, RULE_META } from "ghunna/core";
 
 annotate("مِن رَّبِّهِمْ");  // → [{ rule: "idgham-bila-ghunnah", … }]

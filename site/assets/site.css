@@ -79,6 +79,8 @@ body { margin: 0; background: var(--paper); color: var(--ink);
   font: 500 11.5px/1.7 var(--sans); }
 .rail .foot a { color: var(--quiet); text-decoration: none; display: block; }
 .rail .foot a:hover { color: var(--acc); }
+/* 24px is the smallest comfortable target; the phone layout already spaces them */
+@media (min-width: 901px) { .rail .foot a { line-height: 24px; } }
 
 main { margin-left: var(--rail); padding: 0 var(--m); }
 .content { max-width: 1120px; margin: 0 auto; }

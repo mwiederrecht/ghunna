@@ -20,7 +20,7 @@ it("none on the vowel of a plural mīm", () => check((w, n) => /(هُمُ|هِم
 it("none on the wāw of a plural after fatḥah", () => check((w) => /َوُا۟$/.test(w), 20, ""));
 it("none on yawmaʾidhin and ḥīnaʾidhin", () => check((w) => /ئِذٍۭ?$/.test(w), 70, ""));
 it("none on a kasrah of joining", () => check((w, n) => /^(وَ|فَ)?(قُلِ|عَنِ|مَنِ|أَنِ|إِنِ|أَوِ|بَلِ|أَمِ|قَدِ|قَالَتِ|يَكُنِ|لَٰكِنِ|جَٰهِدِ)$/.test(w) && n?.startsWith("ٱ") === true, 200, ""));
-it("rawm on a real kasrah before hamzat al-waṣl", () => check((w, n) => /^(بِسْمِ|دُونِ|سَبِيلِ|يَوْمِ|أُمِّ|رَحْمَتِ)$/.test(w) && n?.startsWith("ٱ") === true, 200, "rawm"));
+it("rawm on a real kasrah before hamzat al-waṣl", () => check((w, n) => /^(يُشَآقِّ|بِسْمِ|دُونِ|سَبِيلِ|يَوْمِ|أُمِّ|رَحْمَتِ)$/.test(w) && n?.startsWith("ٱ") === true, 200, "rawm"));
 it("both on a real ḍammah", () => check((w) => /^(نَحْنُ|قَبْلُ|أُمُّ|يُحْكِمُ|يَعْلَمُ|ٱللَّهُ)$/.test(w), 180, "ishmam rawm"), 60000);
 it("a hāʾ of the word itself keeps them (fawākih, wujūh)", () => {
   const at = wordsWhere(LINES, (w) => /(فَوَٰكِه|وُجُوه)[ٌُِ]$/.test(w));
