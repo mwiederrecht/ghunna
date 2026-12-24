@@ -13,6 +13,17 @@ type Phrase = { id: string; firstKey: string; secondKey: string; first: string; 
 /** Al-Budūr's first source-named examples, using words only to locate the
  * phrase. These source descriptions, not the Susi print, select the rule. */
 const phrases: readonly Phrase[] = [
+  { id: "qala-lahum", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لهم", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
+  { id: "qala-laha", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لها", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
+  { id: "qala-likullin", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لكل", first: "ل", second: "ل", firstVowel: "a", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
+  { id: "qala-liman", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لمن", first: "ل", second: "ل", firstVowel: "a", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
+  { id: "qila-linnasi", firstKey: "قيل", prefixes: ["و", "ف"], secondKey: "للناس", first: "ل", second: "ل", firstVowel: "a", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
+  { id: "qila-lahu", firstKey: "قيل", prefixes: ["و", "ف"], secondKey: "له", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
+  { id: "qala-rabb", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "رب", first: "ل", second: "ر", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "qala-ra", lines: [150, 151] },
+  { id: "qala-rabbi", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "ربي", first: "ل", second: "ر", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "qala-ra", lines: [150, 151] },
+  { id: "qala-rabbana", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "ربنا", first: "ل", second: "ر", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "qala-ra", lines: [150, 151] },
+  { id: "qala-rabbukum", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "ربكم", first: "ل", second: "ر", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "qala-ra", lines: [150, 151] },
+  { id: "innahu-huwa", firstKey: "انه", prefixes: ["و", "ف"], secondKey: "هو", first: "ه", second: "ه", firstVowel: "u", secondVowel: "u", before: "moving", lexicalCase: "ordinary", lines: [118, 119] },
   { id: "ladhahaba-bisamihim", firstKey: "لذهب", secondKey: "بسمعهم", first: "ب", second: "ب", firstVowel: "a", secondVowel: "i", before: "moving", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
   { id: "numinu-laka", firstKey: "نومن", secondKey: "لك", first: "ن", second: "ل", firstVowel: "u", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
   { id: "israila-la", firstKey: "اسرءيل", secondKey: "لا", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
@@ -134,7 +145,7 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
   // open dal after a sakin before ta; the first uses Abu Amr's tazighu form.
   expect(observations.filter(site => site.phrase === "kada-tazighu" || site.phrase === "bada-tawkidiha")).toHaveLength(2);
   if (process.env.ABU_AMR_WRITE_SOURCE_IDGHAM === "1") writeFileSync("src/riwayat/abu-amr/source-phrase-idgham-audit.json", JSON.stringify({
-    status: "Forty-two source-selected phrase families, not a complete great-idgham census. Susi marks are observations only.",
+    status: "Fifty-three source-selected phrase families, not a complete great-idgham census. Susi marks are observations only.",
     source: "al-Shatibiyyah 118–119 and 139–151 with al-Wafi; al-Budur al-Zahira vol. 1, first al-Baqara sections", counts, sites: observations,
   }) + "\n");
 });

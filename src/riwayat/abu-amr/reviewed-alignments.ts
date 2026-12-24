@@ -7,7 +7,7 @@ export interface ReviewedAlignment {
   duri: readonly [number, number, number];
   susi: readonly [number, number, number];
   hafs: readonly [number, number, number];
-  analysis: "nun-vs-ya" | "ya-vs-nun" | "ya-vs-ta" | "ta-vs-ya" | "ta-vs-nun" | "nun-vs-ba" | "khataya-vs-khatiatikum" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "wara-two-hamzas-omission" | "yuha-vs-nuhi" | "nunshir-vs-nunshiz" | "atbana-vs-ittabaat" | "witaan-vs-watan" | "zha-vs-dad" | "tha-vs-ba";
+  analysis: "nun-vs-ya" | "ya-vs-nun" | "ya-vs-ta" | "ta-vs-ya" | "ta-vs-nun" | "nun-vs-ba" | "khataya-vs-khatiatikum" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "wara-two-hamzas-omission" | "yuha-vs-nuhi" | "nunshir-vs-nunshiz" | "atbana-vs-ittabaat" | "witaan-vs-watan" | "zha-vs-dad" | "tha-vs-ba" | "fityat-vs-fityan" | "infatir-vs-tafattar" | "pronoun-ha-omission" | "khatayahum-vs-khatiatihim" | "idha-vs-idh" | "awliya-two-hamzas-omission" | "hamza-carrier-encoding" | "different-vowel-hamzas-encoding" | "interrogative-shape-equal";
   beforeOffset?: number;
   afterOffset?: number;
   explanation: string;
@@ -27,6 +27,38 @@ const earlyVariant = (farshId: string, lines: readonly number[], duri: readonly 
 
 /** Source-named variants; each keeps its poem line and analysis. */
 export const REVIEWED_ALIGNMENTS: readonly ReviewedAlignment[] = [
+  earlyVariant("hayyi-kahf", [218], [18,10,11], [18,10,11], "hamza-carrier-encoding"),
+  earlyVariant("yuhayyi-kahf", [216,217], [18,16,14], [18,16,14], "hamza-carrier-encoding"),
+  earlyVariant("samai-ayatan-shuara", [209,210,211,212], [26,3,6], [26,4,6], "different-vowel-hamzas-encoding"),
+  earlyVariant("a-inna-lana-shuara", [196,197,198,692], [26,40,5], [26,41,5], "interrogative-shape-equal"),
+  earlyVariant("a-in-dhukkirtum-yasin", [196,197,198], [36,18,3], [36,19,3], "interrogative-shape-equal"),
+  earlyVariant("a-inna-la-tariku-saffat", [196,197,198], [37,36,1], [37,36,1], "interrogative-shape-equal"),
+  earlyVariant("hadha-ma-yuaduna-sad", [1002], [38,52,2], [38,53,2], "ya-vs-ta"),
+  earlyVariant("li-fityatihi-yusuf", [781], [12, 62, 1], [12, 62, 1], "fityat-vs-fityan"),
+  earlyVariant("ma-tanazzalu-hijr", [802, 803], [15, 8, 1], [15, 8, 1], "ta-vs-nun"),
+  earlyVariant("tusayyaru-al-jibalu-kahf", [841, 842], [18, 46, 1], [18, 47, 1], "ta-vs-nun"),
+  earlyVariant("a-idha-maryam", [196, 197, 198, 865], [19, 65, 2], [19, 66, 2], "interrogative-encoding"),
+  earlyVariant("yanfatirna-maryam", [868, 869], [19, 90, 2], [19, 90, 2], "infatir-vs-tafattar"),
+  earlyVariant("yuha-ilayhim-anbiya", [783], [21, 7, 5], [21, 7, 5], "yuha-vs-nuhi"),
+  earlyVariant("yuha-ilayhi-anbiya", [783], [21, 25, 7], [21, 25, 7], "yuha-vs-nuhi"),
+  { ...earlyVariant("tawaqqadu-nur", [915, 916], [24, 35, 16], [24, 35, 16], "ta-vs-ya"), beforeOffset: 2 },
+  earlyVariant("yanfatirna-shura", [868, 869], [42, 3, 2], [42, 5, 2], "infatir-vs-tafattar"),
+  earlyVariant("a-idha-qaf", [196, 197, 198], [50, 3, 0], [50, 3, 0], "interrogative-encoding"),
+  earlyVariant("tashtahi-al-anfusu-zukhruf", [1027], [43, 71, 8], [43, 71, 8], "pronoun-ha-omission"),
+  earlyVariant("khatayahum-nuh", [702, 703], [71, 26, 1], [71, 25, 1], "khatayahum-vs-khatiatihim"),
+  { ...earlyVariant("idha-dabara-muddaththir", [1090], [74, 33, 1], [74, 33, 1], "idha-vs-idh"), afterOffset: 2 },
+  earlyVariant("jaa-amruna-muminun", [202, 203, 204, 205, 208], [23, 27, 8], [23, 27, 8], "two-hamzas-omission"),
+  earlyVariant("jaa-ahadahum-muminun", [202, 203, 204, 205, 208], [23, 100, 2], [23, 99, 2], "two-hamzas-omission"),
+  earlyVariant("shaa-an-furqan", [202, 203, 204, 205, 208], [25, 57, 8], [25, 57, 8], "two-hamzas-omission"),
+  earlyVariant("shaa-aw-ahzab", [202, 203, 204, 205, 208], [33, 24, 7], [33, 24, 7], "two-hamzas-omission"),
+  earlyVariant("jaa-ajaluhum-fatir", [202, 203, 204, 205, 208], [35, 45, 18], [35, 45, 18], "two-hamzas-omission"),
+  earlyVariant("jaa-amruna-ghafir", [202, 203, 204, 205, 208], [40, 77, 24], [40, 78, 24], "two-hamzas-omission"),
+  earlyVariant("awliya-ulaika-ahqaf", [202, 203, 204, 205, 208], [46, 31, 13], [46, 32, 13], "awliya-two-hamzas-omission"),
+  earlyVariant("jaa-ashratuha-muhammad", [202, 203, 204, 205, 208], [47, 19, 8], [47, 18, 8], "two-hamzas-omission"),
+  earlyVariant("jaa-ala-firawn-qamar", [202, 203, 204, 205, 208], [54, 41, 1], [54, 41, 1], "two-hamzas-omission"),
+  earlyVariant("jaa-amru-allah-hadid", [202, 203, 204, 205, 208], [57, 13, 41], [57, 14, 14], "two-hamzas-omission"),
+  earlyVariant("jaa-ajaluha-munafiqun", [202, 203, 204, 205, 208], [63, 11, 5], [63, 11, 5], "two-hamzas-omission"),
+  earlyVariant("shaa-ansharahu-abasa", [202, 203, 204, 205, 208], [80, 22, 2], [80, 22, 2], "two-hamzas-omission"),
   earlyVariant("yawma-nanfukhu-ta-ha", [883], [20,100,1], [20,102,1], "nun-vs-ya"),
   earlyVariant("li-yuhsinakum-anbiya", [890], [21,79,4], [21,80,4], "ya-vs-ta"),
   earlyVariant("fa-kaayyin-ahlaktuha-hajj", [900], [22,43,3], [22,45,3], "ta-vs-nun"),

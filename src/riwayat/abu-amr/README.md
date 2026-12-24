@@ -85,8 +85,10 @@ matches. A match is not proof of a reading or an explanation of a difference.
 The three editions have not yet been reconciled with this ledger.
 
 The yāʾāt zawāʾid data identify the Abū ʿAmr forms named by al-Wāfī on
-423–439 by phrase and sūrah, with continuation and stop forms. They are not
-yet mapped and verified at every occurrence in the supplied corpora. For *fa-bashshir ʿibād* (line 439), the poem's
+423–439 by phrase and sūrah, with continuation and stop forms.
+`ya-zaida-audit.json` locates the 36 selected forms in each supplied edition;
+the print is evidence for its selected form, not a substitute for the source's
+continuation and stop alternatives. For *fa-bashshir ʿibād* (line 439), the poem's
 al-Sūsī form and al-Wāfī's route-specific correction are recorded separately.
 Al-Taysīr (vol. 1, pp. 66 and 188) explicitly retains it; al-Nashr (vol. 2,
 pp. 188–189) attests both retention and omission and explains that the retained
@@ -130,10 +132,10 @@ genitive reading of *wa-qawmi Nūḥ*. The poem's ḥāʾ code, al-Taysīr on
 al-Dhāriyāt, and Ghayth al-Nafl vol. 1 p. 556 all include him; the table
 uses kasra for both transmitters and retains this source discrepancy here.
 
-`source-phrase-idgham-audit.json` records 150 source-selected great-idghām
-sites in 42 phrase families named by al-Budūr and al-Wāfī: 78 first lām,
-23 mīm, 14 dāl, 14 nūn, six thāʾ, five bāʾ, four kāf, three hāʾ, one tāʾ,
-one yāʾ and one rāʾ. The source rules select the sites; 149 show a merger in
+`source-phrase-idgham-audit.json` records 234 source-selected great-idghām
+sites in 53 phrase families named by al-Budūr and al-Wāfī: 139 first lām,
+26 hāʾ, 23 mīm, 14 dāl, 14 nūn, six thāʾ, five bāʾ, four kāf, one tāʾ,
+one yāʾ and one rāʾ. The source rules select the sites; 233 show a merger in
 the Sūsī print. The remaining
 site is source-described as mīm-before-bāʾ *ikhfāʾ*, for which this comparison is
 ambiguous. The four *naḥnu lahu* sites in the relevant al-Baqarah section
@@ -193,14 +195,14 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records 128 source-explained Dūrī–Ḥafṣ pairs,
+`reviewed-alignments.ts` records 153 source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
 unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
 ledgers. The eleven repeated-interrogation passages account for sixteen more
 unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
-128. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
+153. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
 verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
-recite it at the start. After these explanations, 39 Dūrī-only, 39 Ḥafṣ-only,
+recite it at the start. After these explanations, 14 Dūrī-only, 14 Ḥafṣ-only,
 and 86 weak pairs remain for review. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first
@@ -231,6 +233,11 @@ this accounts for the hamza only, not every sound in the word.
 38 *jiʾta/jīʾnā*, 10 *shiʾta*, 43 *ūti*, five *yuʾkhadh*, six *yuʾmar*,
 and one *yuʾlūn*. All show the expected omission of the hamza mark; their
 other sounds likewise remain unreviewed.
+`weak-hamza-print-diff.json` compares those 548 source-selected pairs without
+using print signs to choose the rule. After removing the one known hamza and
+sukūn mark from the Dūrī spelling, 517 pairs have otherwise identical printed
+code points and 31 have another printed difference. All remain in the weak
+ledger: identical printing cannot rule out an unwritten or contextual sound.
 
 `segmentation-candidates.json` records 44 unique local one-to-many spelling
 candidates in the Dūrī–Sūsī ledger, covering six of its 27 Dūrī-only and 48

@@ -77,6 +77,7 @@ export const JINN_TWELVE_HAMZAS = {
 } as const;
 
 export const SELECTED_USUL: readonly UsulEntry[] = [
+  { id: "usara-baqara", lines: [466], duri: ["hamza-damma-sin-fatha-alif"], susi: ["hamza-damma-sin-fatha-alif"], scope: "wa-in yatukum usara in al-Baqara; Hafs has the same reading" },
   { id: "walakinna-al-birra-baqara-two", lines: [499], duri: ["nun-shaddah-birr-ra-fatha"], susi: ["nun-shaddah-birr-ra-fatha"], scope: "wa-lakinna al-birra man amana and wa-lakinna al-birra mani ittaqa in al-Baqara; Hafs reads the same" },
   { id: "min-musin-baqara", lines: [499], duri: ["waw-sukun-sad-unshaddened"], susi: ["waw-sukun-sad-unshaddened"], scope: "min musin janafan in al-Baqara; Hafs reads the same" },
   { id: "tatawwaa-khayran-two", lines: [490], duri: ["initial-ta-fatha-ta-unshaddened-ayn-fatha"], susi: ["initial-ta-fatha-ta-unshaddened-ayn-fatha"], scope: "the two tatawwaa khayran forms in al-Baqara; Hafs reads the same forms" },
@@ -480,7 +481,7 @@ export const SELECTED_USUL: readonly UsulEntry[] = [
   { id: "qawlu-al-haqq-maryam", lines: [864], duri: ["lam-damma"], susi: ["lam-damma"], scope: "qawlu al-haqq in Maryam; Hafs reads lam-fatha" },
   { id: "wa-anna-allaha-rabbi", lines: [865], duri: ["hamza-fatha"], susi: ["hamza-fatha"], scope: "wa-anna Allaha rabbi wa-rabbukum in Maryam; Hafs reads hamza-kasra" },
   { id: "maluhu-wa-wulduhu", lines: [867], duri: ["waw-damma-lam-sukun"], susi: ["waw-damma-lam-sukun"], scope: "maluhu wa-wulduhu in Nuh; Hafs reads waw-fatha and lam-fatha. The similarly spelled named Maryam and al-Zukhruf forms use fatha for both" },
-  { id: "yanfatirna-maryam-shura", lines: [868, 869], duri: ["nun-sukun-ta-kasra-unshaddened"], susi: ["nun-sukun-ta-kasra-unshaddened"], scope: "yanfatirna in Maryam and al-Shura; Hafs reads tatafattarna with an additional ta and ta-shaddah" },
+  { id: "yanfatirna-maryam-shura", lines: [868, 869], duri: ["nun-sukun-ta-kasra-unshaddened"], susi: ["nun-sukun-ta-kasra-unshaddened"], scope: "yanfatirna in Maryam and al-Shura; Hafs reads yatafattarna with ta in place of the sakin nun and a shaddened ta" },
   { id: "anni-ana-rabbuka", lines: [871], duri: ["hamza-fatha"], susi: ["hamza-fatha"], scope: "anni ana rabbuka in Ta Ha; Hafs reads hamza-kasra" },
   { id: "tuwa-two", lines: [872, 873], duri: ["no-tanwin"], susi: ["no-tanwin"], scope: "tuwa in Ta Ha and al-Naziat; Hafs reads tanwin. The original final alif and its applicable stop inclination are resolved separately" },
   { id: "mihadan-two", lines: [874], duri: ["mim-kasra-ha-fatha-alif"], susi: ["mim-kasra-ha-fatha-alif"], scope: "al-arda mihadan in Ta Ha and al-Zukhruf; Hafs reads mahdan with mim-fatha and ha-sukun" },

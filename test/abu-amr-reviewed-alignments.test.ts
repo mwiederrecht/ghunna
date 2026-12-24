@@ -18,7 +18,7 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(row).toBeDefined();
       return row!.aya_text.trim().split(/\s+/u).filter(w => /[\u0621-\u064a]/u.test(w)).map(key);
     };
-    expect(REVIEWED_ALIGNMENTS).toHaveLength(128);
+    expect(REVIEWED_ALIGNMENTS).toHaveLength(160);
     for (const site of REVIEWED_ALIGNMENTS) {
       expect(SELECTED_FARSH.find(entry => entry.id === site.farshId)?.lines).toContain(site.lines[0]);
       const d = words(0, site.duri), s = words(1, site.susi), h = words(2, site.hafs);
@@ -28,12 +28,35 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(d[di + (site.afterOffset ?? 1)]).toBe(h[hi + (site.afterOffset ?? 1)]);
       if (site.analysis === "interrogative-encoding") {
         expect(h[hi]).toBe(d[di]![0] + "ء" + d[di]!.slice(1));
+      } else if (site.analysis === "hamza-carrier-encoding") {
+        expect(d[di]).toBe(h[hi]);
+        const classification = site.farshId === "hayyi-kahf" ? "imperative-final-sukun" : "jussive-final-sukun";
+        expect(sakinHamza({ transmitter: "susi", hamzaIsSakin: true, precedingVowel: "i", classification, secondOfTwoHamzasInOneWord: false })).toMatchObject({ treatment: "retain" });
+      } else if (site.analysis === "different-vowel-hamzas-encoding") {
+        expect([d[di], h[hi]]).toEqual(["اية", "ءاية"]);
+        expect(twoHamzasBetweenWords({ transmitter: "susi", connected: true, firstVowel: "i", secondVowel: "a", firstHasPrecedingMadd: true, otherMunfasil: 2 })).toMatchObject({ kind: "different-vowels", first: "pronounced", second: ["ya"], precedingMadd: [4] });
+      } else if (site.analysis === "interrogative-shape-equal") {
+        expect(d[di]).toBe(h[hi]);
+        expect(twoHamzasInWord({ secondVowel: "i", lexicalCase: "ordinary" })).toMatchObject({ second: "tashil", separatorLengths: [2] });
       } else if (site.analysis === "yaqdi-vs-yaquss") {
         expect(d[di]).toBe("يقض");
         expect(h[hi]).toBe("يقص");
       } else if (site.analysis === "two-hamzas-omission") {
-        expect(d[di]).toMatch(/^[وف]?جا$/u);
+        expect(d[di]).toMatch(/^[وف]?[جش]ا$/u);
         expect(h[hi]).toBe(d[di] + "ء");
+      } else if (site.analysis === "awliya-two-hamzas-omission") {
+        expect([d[di], h[hi]]).toEqual(["اوليا", "اولياء"]);
+      } else if (site.analysis === "fityat-vs-fityan") {
+        expect([d[di], h[hi]]).toEqual(["لفتيته", "لفتينه"]);
+      } else if (site.analysis === "infatir-vs-tafattar") {
+        expect([d[di], h[hi]]).toEqual(["ينفطرن", "يتفطرن"]);
+      } else if (site.analysis === "pronoun-ha-omission") {
+        expect(h[hi]).toBe(d[di] + "ه");
+      } else if (site.analysis === "khatayahum-vs-khatiatihim") {
+        expect(d[di]).toBe("خطييهم");
+        expect(h[hi]!.replace(/ـ/gu, "")).toBe("خطيتهم");
+      } else if (site.analysis === "idha-vs-idh") {
+        expect([d[di], h[hi], d[di + 1], h[hi + 1]]).toEqual(["اذا", "اذ", "دبر", "ادبر"]);
       } else if (site.analysis === "wara-two-hamzas-omission") {
         expect([d[di], h[hi]]).toEqual(["ورا", "وراء"]);
       } else if (site.analysis === "yuha-vs-nuhi") {
@@ -98,8 +121,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(contains(duriOnly, site.duri)).toBe(true);
       expect(contains(hafsOnly, site.hafs)).toBe(true);
     }
-    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(55);
-    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(59);
+    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(23);
+    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(27);
     for (const surah of [2, 3, 4, 5, 6, 7, 17]) {
       expect(duriOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toBe(true);
       expect(hafsOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toBe(true);
