@@ -827,12 +827,13 @@ const JOINING_KASRAH: ReadonlySet<string> = new Set((
 function takesHints(L: readonly Letter[], i: number, next: Word | undefined): boolean {
   const f = L[i]!, prev = i > 0 ? L[i - 1]! : null;
   if (f.base === TEH_MARBUTA) return false; // read as a sākin hāʾ
-  const skel = skeleton(L.slice(0, i + 1));
+  // (the small alif of وَلَٰكِنِ and جَٰهِدِ is not one of the word's written letters)
+  const skel = skeleton(L.slice(0, i + 1).filter((l) => l.base !== DAGGER_ALIF));
   // يَوْمَئِذٍ، حِينَئِذٍ: the kasrah only meets the tanwīn
   if (skel.endsWith("ءذ") && f.tanwin === "kasr") return false;
   // The pronoun hāʾ, by the view Ibn al-Jazarī calls the most balanced: not
-  // after ḍammah, kasrah, wāw or yāʾ. فَوَٰكِهُ and تُكْرِهُ end in a hāʾ of the root.
-  if (f.base === HEH && f.tanwin === null && prev !== null && !/(فواكه|تكره)$/.test(skel) &&
+  // after ḍammah, kasrah, wāw or yāʾ. فَوَٰكِهُ، وُجُوهُ and تُكْرِهُ end in a hāʾ of the root.
+  if (f.base === HEH && f.tanwin === null && prev !== null && !/(فوكه|وجوه|تكره)$/.test(skel) &&
       (prev.vowel === "damma" || prev.vowel === "kasra" ||
        (prev.vowel === null && (prev.base === WAW || prev.base === YEH || prev.base === ALEF_MAKSURA)))) return false;
   // a vowel that is there only to reach hamzat al-waṣl
@@ -848,7 +849,7 @@ function takesHints(L: readonly Letter[], i: number, next: Word | undefined): bo
   // أَوِ، يَدَىِ
   if ((f.base === WAW || f.base === YEH || f.base === ALEF_MAKSURA) && !f.shadda && prev.vowel === "fatha") return false;
   // the tāʾ of a verb: قَالَتِ
-  if (f.base === TEH && prev.vowel === "fatha") return isOpenTaWord({ letters: L } as Word) || /(غي.?بت|ءبت)$/.test(skel);
+  if (f.base === TEH && prev.vowel === "fatha") return isOpenTaWord({ letters: L } as Word) || /(غيبت|ءبت)$/.test(skel);
   if (f.shadda && !skel.endsWith("يشاق")) return true; // أُمِّ
   return !(JOINING_KASRAH.has(skel) || (/^[وف]/.test(skel) && JOINING_KASRAH.has(skel.slice(1))));
 }

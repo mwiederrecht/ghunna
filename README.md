@@ -142,7 +142,8 @@ qalqalah ṣughrā and kubrā.
 
 ## Known limits
 
-- The long a in the Name (ٱللَّه) is not written in the text and gets no madd label.
+- The long a in the Name (ٱللَّه) is not written in the text and gets no madd label,
+  joined or stopped on.
 - Tāʾ marbūṭah is read as hāʾ at a stop; no label says so.
 - The doubled or still mīm inside the names of the opening letters (as in الٓمٓ) gets
   no label of its own beyond the madd.
