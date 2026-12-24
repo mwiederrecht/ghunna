@@ -52,6 +52,15 @@ function cause(reading: Reading, index: number, own: "fatha" | "damma" | "kasra"
   return `${still} after a still letter${before?.kind === "vowel" ? ` with ${VOWEL[before.vowel]} before it` : before?.kind === "wasl" ? " at the head of the word" : ""}`;
 }
 
+/** Asri, fa-sri, yasri: the yāʾ after this rāʾ is gone and its kasrah stays. */
+function lostYa(reading: Reading, ra: Extract<ReadingItem, { kind: "consonant" }>): "yasri" | "fa-sri" | "sri" | undefined {
+  if (ra.sourceVowel !== "kasra") return undefined;
+  const key = reading.items.flatMap((x) => !("origin" in x) || x.origin.word !== ra.origin.word ? [] : x.kind === "wasl" ? ["ٱ"] :
+    x.kind === "hamzah" ? ["ء"] : x.kind === "consonant" ? [String.fromCodePoint(x.base)] : []).join("");
+  if (key === "يسر") return "yasri";
+  return /^ف[ٱء]سر$/u.test(key) || key === "ءسر" ? "fa-sri" : key === "ٱسر" ? "sri" : undefined;
+}
+
 /** 357: a stop with rawm keeps the vowel, and with it the weight in connection. */
 function withRawmWeight(annotation: Annotation, item: ReadingItem): Annotation {
   if (item.kind !== "consonant" || !item.stopTail || item.stopMethod === "rawm") return annotation;
@@ -115,12 +124,17 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       const vowelBefore = emphatic ? previousSound(reading, emphatic.index, item.origin.word) : null;
       const intervenes = vowelBefore?.item.kind === "vowel" && vowelBefore.item.vowel === "kasra";
       const qitr = intervenes && item.sourceVowel === "kasra", misr = intervenes && !qitr;
-      const yasr = !!reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word &&
-        c.selected === "hadhf") && previous?.item.kind === "consonant" && previous.item.base === SEEN;
-      // Asri and fa-asri with a cut hamzah lost their final yāʾ in the word itself.
-      const sin = previous?.item.kind === "consonant" && previous.item.base === SEEN && previous.item.sakin ? previousSound(reading, previous.index, item.origin.word) : null;
-      const asri = item.sourceVowel === "kasra" && sin?.item.kind === "vowel" && sin.item.vowel === "fatha" && reading.items.slice(0, sin.index).reverse().find((i) => i.kind !== "omitted")?.kind === "hamzah";
-      if (misr || qitr || yasr || asri) {
+      // Al-Nashr II, 109–110, seventh note. Ani sri, read with waṣl, stands
+      // between two kasrahs and is light; fa-sri and yasri have both weights.
+      const lost = previous?.item.kind === "consonant" && previous.item.base === SEEN && previous.item.sakin ? lostYa(reading, item) : undefined;
+      if (lost === "sri") {
+        const light = emitRule(reading, "ra-tarqiq", item.origin, item.origin.range[1]);
+        light.derivation = "the yāʾ after this rāʾ is dropped by the verb's form; its kasrah and the kasrah of the nūn before keep it light at a stop (al-Nashr II, 109–110)";
+        out.push(light);
+        return;
+      }
+      const yasr = !!lost;
+      if (misr || qitr || yasr) {
         const preferred = misr ? params.raMisrStop : qitr ? params.raQitrStop : params.raZaidahStop;
         const normal = misr ? "tafkhim" : "tarqiq";
         const rawm = item.stopMethod === "rawm";
@@ -128,7 +142,7 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
         const result = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
         result.wajh = {selected, options: rawm ? [selected] : normal === "tarqiq" ? ["tarqiq","tafkhim"] : ["tafkhim","tarqiq"]};
         result.derivation = rawm ? "rawm keeps the vowel of connection and with it the weight (357)" :
-          yasr || asri ? "both weights are transmitted where the final yāʾ is left out at a stop (al-Nashr II, 109–110)" :
+          yasr ? "both weights are transmitted where the final yāʾ is left out at a stop (al-Nashr II, 109–110)" :
           "both weights are transmitted where a still heavy letter stands between kasrah and the stopped rāʾ (al-Wāfī on 355–357, al-Nashr on the rāʾ)";
         out.push(withRawmWeight(result, item));
         return;

@@ -106,7 +106,7 @@ value changes the reading and that the entry names the other ways.
 | `ataniStop` | **`ithbat`**, `hadhf` | Stop on *ātāniya*, 27:37 (429). |
 | `raFirq` | **`tarqiq`**, `tafkhim` | *Firq* (350–351). |
 | `raMisrStop` | **`tafkhim`**, `tarqiq` | Stop on *Miṣr* (355–357). |
-| `raQitrStop`, `raZaidahStop` | **`tarqiq`**, `tafkhim` | Stop on *al-qiṭr*; on *yasr* (al-Nashr on the rāʾ, last note). |
+| `raQitrStop`, `raZaidahStop` | **`tarqiq`**, `tafkhim` | Stop on *al-qiṭr*; on *yasr* and *fa-sri*. *Ani sri* is light alone (al-Nashr II, 109–110). |
 | `stopVowel` | **`sukun`**, `rawm`, `ishmam` | Way of stopping, where the vowel allows it (367–373). |
 | `stopHaKinayah` | **`restricted`**, `allow-all` | Rawm and ishmām on the pronoun hāʾ (374–375). |
 
