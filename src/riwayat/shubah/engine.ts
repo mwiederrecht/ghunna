@@ -109,7 +109,7 @@ export const SHUBAH_OPTIONS: Partial<Record<keyof RiwayahParams, readonly (strin
   atuni: ["wasl", "qat"], munshaat: ["kasr", "fath"], unshuzu: ["damm", "kasr"],
   interrogativeWasl: ["ibdal", "tashil"], taamanna: ["ishmam", "ikhtilas"], nakhluqkum: ["complete", "partial"], maliyahHa: ["sakt", "idgham"],
   raFirq: ["tarqiq", "tafkhim"], raMisrStop: ["tafkhim", "tarqiq"], raQitrStop: ["tarqiq", "tafkhim"], raZaidahStop: ["tarqiq", "tafkhim"],
-  fawatihAyn: [6, 4], openingMimNaql: [6, 2], maddArid: [6, 4, 2], maddLinStop: [6, 4, "qasr"], maddMuttasilStop: [4, 6],
+  fawatihAyn: [6, 4], openingMimNaql: [6, 2], maddArid: [6, 4, 2], maddLinStop: [6, 4, "qasr"], maddMuttasilStop: [6, 4],
   stopVowel: ["sukun", "rawm", "ishmam"], stopHaKinayah: ["restricted", "allow-all"], beforeBaraa: ["waqf", "sakt", "wasl"],
 };
 
@@ -121,10 +121,6 @@ function check(params: RiwayahParams): void {
     if (!allowed) throw new RangeError(`${key} cannot be changed: al-Shāṭibiyyah gives Shuʿbah one way there, ${SHUBAH[key] === undefined ? "or the choice belongs to another recitation" : JSON.stringify(SHUBAH[key])}`);
     if (!allowed.includes(value as string | number)) throw new RangeError(`Shuʿbah has ${key} ${allowed.join(" or ")}`);
   }
-  // Al-Nashr I, 360–361: six on a final hamzah counts the passing sukūn as a
-  // cause, and whoever counts it lengthens before the other letters too.
-  if (params.maddMuttasilStop === 6 && params.maddArid === 2)
-    throw new RangeError("Six counts on a final hamzah (maddMuttasilStop) go with a lengthened maddArid, 4 or 6, not with 2 (al-Nashr I, 360–361)");
 }
 
 /** Experimental: see docs/riwayat/shubah.md. */

@@ -69,3 +69,36 @@ it("names both ways in the hāʾ and yāʾ of Maryam, fatḥ first (741)", () =>
       Array(2).fill([{ selected, options: ["fath", "taqlil"] }, "flagged"]));
   }
 });
+
+// The classes an independent second reading of Qālūn found.
+describe("the second reading", () => {
+  it("keeps amattanā's fatḥah (40:11): 574 rules on the simple verb", () => {
+    expect(at(40, 10, 2).some(i => i.citation.lines.includes(574))).toBe(false);
+  });
+  it("joins lākinna huwa without its alif and stops on it (839)", () => {
+    expect(at(18, 37, 0)).toContainEqual(expect.objectContaining({ rule: "silent" }));
+    expect(at(18, 37, 0, true).filter(i => i.rule === "madd-tabii")).toHaveLength(2);
+    expect(at(28, 45, 0).some(i => i.rule === "silent")).toBe(false);
+  });
+  it("starts iltaqā with kasrah", () => {
+    const { text, annotations } = annotateVerse(3, 155, { corpus, riwayah: QALUN, stopAt: 4 });
+    const word = tokenize(text, { profile: "kfgqpc" }).words[5]!;
+    expect(annotations.find(i => i.range[0] === word.start)).toMatchObject({ rule: "hamzat-wasl", derivation: expect.stringContaining("kasrah") });
+  });
+  it("finds no article in the verb wa-lghaw (41:26)", () => {
+    expect(at(41, 25, 7).some(i => i.rule.startsWith("lam-"))).toBe(false);
+  });
+  it("starts al-ismu with the article's fatḥah (49:11)", () => {
+    const { text, annotations } = annotateVerse(49, 11, { corpus, riwayah: QALUN, stopAt: 28 });
+    const word = tokenize(text, { profile: "kfgqpc" }).words[29]!;
+    expect(annotations.find(i => i.range[0] === word.start)?.derivation).toContain("fatḥah");
+  });
+  it("stops on a root hāʾ like on any letter (370)", () => {
+    for (const [s, a, w, ways] of [[37, 42, 0, 3], [20, 108, 1, 3], [67, 28, 4, 3], [22, 70, 7, 2]] as const)
+      expect(at(s, a, w, true).find(i => i.rule === "waqf-vowel")?.wajh?.options, `${s}:${a}`).toHaveLength(ways);
+  });
+  it("covers a tanwīn at a verse end with its sign", () => {
+    const { text, annotations } = annotateVerse(4, 1, { corpus, riwayah: QALUN });
+    expect([...text].slice(...annotations.filter(i => /^idgham|^ikhfa|^izhar|^iqlab/u.test(i.rule)).at(-1)!.range).join("")).toMatch(/[ًٗ]/u);
+  });
+});

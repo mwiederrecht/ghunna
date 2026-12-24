@@ -62,7 +62,11 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
         rule = item.particleBoundary ? "madd-munfasil" : "madd-muttasil";
         counts = item.particleBoundary ? params.maddMunfasil : params.maddMuttasil;
         if (rule === "madd-muttasil" && sound.stopTail && sound.stopMethod !== "rawm" && params.maddMuttasilStopOptions) {
-          counts = params.maddMuttasilStop ?? params.maddMuttasil;
+          // Al-Nashr (I, 360): who does not count the stop, and stops short on
+          // al-kitāb, keeps the connected length; who counts it fills this too.
+          const counted = (params.maddArid ?? 2) > 2;
+          counts = params.maddMuttasilStop ?? (counted ? Math.max(...params.maddMuttasilStopOptions) : params.maddMuttasil);
+          if (!counted && params.maddArid === 2 && counts > params.maddMuttasil) throw new RangeError("The longer stop on a final hamzah does not go with the short stop on al-kitāb");
           if (!params.maddMuttasilStopOptions.includes(counts as 4 | 6)) throw new RangeError("Selected stopped muttaṣil duration is not available");
           stoppedMuttasil = true;
         }

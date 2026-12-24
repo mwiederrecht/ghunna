@@ -1,4 +1,4 @@
-import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SAD, SMALL_WAW, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KAF, KHAH, LAM, MEEM, NOON, REH, SAD, SMALL_WAW, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
 import type { Vowel, Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "./reading-input.js";
 import { isLinkingSakinParticle } from "./linking-sakin.js";
@@ -292,6 +292,13 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
         !!source.letters[prefix] && HAMZA_FAMILY.has(source.letters[prefix]!.base) && source.letters[prefix]!.vowel === "fatha" &&
         source.letters[prefix + 1]?.base === NOON && source.letters[prefix + 1]?.vowel === "fatha" && !source.letters[prefix + 1]?.shadda) {
       positions.push({ ...p, silent: "wasl", lexeme: "ana" });
+      continue;
+    }
+    // 839: all but Ibn ʿĀmir join lākinna huwa (18:38) without its last alif,
+    // and all stop on it. In lākinnā anshaʾanā the alif is the pronoun.
+    if (p.base === ALEF && i === n - 1 && n >= 5 && target[i - 1]?.base === NOON && target[i - 1]?.shadda && target[i - 2]?.base === KAF && target[i - 2]?.vowel === "kasra" &&
+        nextSource?.letters.length === 2 && nextSource.letters[0]?.base === HEH && nextSource.letters[1]?.base === WAW) {
+      positions.push({ ...p, silent: "wasl" });
       continue;
     }
     if (sameYa && original.base === ALEF_MAKSURA && p.base === YEH && target[i + 1]?.base === DAGGER_ALIF)

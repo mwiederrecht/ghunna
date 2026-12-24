@@ -60,7 +60,7 @@ export interface RiwayahParams {
   /** Qālūn's two stop readings of ātāniya in al-Naml. */
   ataniStop?: "ithbat" | "hadhf";
   /** Qālūn's two readings of li-ahaba in Maryam. */
-  liAhaba?: "ya" | "hamza";
+  liAhaba?: "hamza" | "ya";
   /** Qālūn's separating alif in a-ushhidū (43:18). */
   ashhaduFasl?: "fasl" | "no-fasl";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
@@ -88,6 +88,8 @@ export interface RiwayahParams {
   /** The great merger: full sukūn, with ishmām, or rawm instead of merging
    * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
   greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The lām of the Name after an inclined vowel, narā llāha (335–336). */
+  jalalahAfterImala?: "tafkhim" | "tarqiq";
   /** The words of the great merger with two ways (127–148). */
   greatMergerNamed?: "idgham" | "izhar";
   /** The final dāl of the opening ṣād before dhikr in Maryam (282). */
@@ -217,7 +219,7 @@ export const QALUN: RiwayahParams = {
   id: "qalun-abu-nashit-shatibiyyah",
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
-  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
+  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [6, 4], maddLazim: 6,
   // 176 and 180–181: long and middle are the two known ways at a stop.
   maddArid: 6, maddLinStop: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
@@ -227,7 +229,7 @@ export const QALUN: RiwayahParams = {
 export const SHUBAH: RiwayahParams = {
   id: "shubah-shatibiyyah",
   name: { arabic: "شعبة عن عاصم من طريق الشاطبية", english: "Shuʿbah ʿan ʿĀṣim (al-Shāṭibiyyah)" },
-  maddMunfasil: 4, maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6, saktSites: [], inputProfile: "kfgqpc",
+  maddMunfasil: 4, maddMuttasil: 4, maddMuttasilStopOptions: [6, 4], maddLazim: 6, saktSites: [], inputProfile: "kfgqpc",
   // 176 and 180–181, for all readers: long and middle first at a stop, then short.
   maddArid: 6, maddLinStop: 6,
   noonYasin: "idgham", noonQalam: "idgham", surahBoundary: "basmalah", feminineOpenTaStop: "ta",

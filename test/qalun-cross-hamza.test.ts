@@ -22,7 +22,7 @@ describe("Qālūn's general two-word hamzah policy", () => {
     const params = { ...QALUN, maddMunfasil: 4, maddBeforeChangedHamza: 4 as const };
     expect(maddRules(read(text, params), params)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 4, wajh: { selected: "4", options: ["4"] } }));
     const softened = "مِنَ ٱلسَّمَآءِ إِنَّ";
-    expect(maddRules(read(softened), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4, wajh: { selected: "4", options: ["2", "4"] } }));
+    expect(maddRules(read(softened), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4, wajh: { selected: "4", options: ["4", "2"] } }));
     expect(() => read(softened, { ...QALUN, maddMunfasil: 4, maddBeforeChangedHamza: 2 })).toThrow(RangeError);
   });
   it("treats the two open-hamzah analyses as one surface reading", () => {
@@ -43,7 +43,7 @@ describe("Qālūn's general two-word hamzah policy", () => {
       expect(connected.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "omitted", origin: expect.objectContaining({ word: 0 }) }));
       expect(maddRules(connected, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 2 }));
       expect(crossHamzaRules(readAt(true))).toEqual([]);
-      expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
+      expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 6 }));
     }
   });
   it("recovers a softened first hamzah with matching kasrah or ḍammah", () => {
@@ -55,7 +55,7 @@ describe("Qālūn's general two-word hamzah policy", () => {
       expect(readAt().items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
       expect(readAt().items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word: 0 }) }));
       expect(crossHamzaRules(readAt(true))).toEqual([]);
-      expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
+      expect(maddRules(readAt(true), QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 6 }));
     }
   });
   it("recovers a second hamzah whose vowel is omitted from the junction spelling", () => {

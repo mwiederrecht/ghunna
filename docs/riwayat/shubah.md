@@ -76,16 +76,15 @@ way there or the choice belongs to another recitation.
 | `openingMimNaql` | 6, 2 | The mīm of 3:1 joined to the Name (177). |
 | `maddArid` | 6, 4, 2 | A long vowel before a letter that is still at a stop (176). |
 | `maddLinStop` | 6, 4, `qasr` | *Khawf*, *bayt* at a stop (180, 181). |
-| `maddMuttasilStop` | 4, 6 | *Al-samāʾ* at a stop. |
+| `maddMuttasilStop` | 6, 4 | *Al-samāʾ* at a stop. Without a choice it is 6 beside a lengthened `maddArid` and 4 beside `maddArid` 2. |
 | `stopVowel` | `sukun`, `rawm`, `ishmam` | 365 to 373. A letter that does not allow the choice has sukūn. |
 | `stopHaKinayah` | `restricted`, `allow-all` | rawm and ishmām on the pronoun hāʾ (374, 375). |
 | `beforeBaraa` | `waqf`, `sakt`, `wasl` | From al-Anfāl to al-Tawbah, without basmalah (105). |
 
 The two words of 58:11 go together. Six on a final hamzah (`maddMuttasilStop`)
 counts the passing sukūn as a cause, so it is refused beside `maddArid` 2
-(al-Nashr I, 360, 361). The same passage pairs four there with 2; four beside a
-longer `maddArid`, as the defaults have it, is accepted. No other choice is
-tied to another.
+(al-Nashr I, 360, 361). The same passage pairs four there with 2. No other
+choice is tied to another.
 
 Between two other sūrahs he reads the basmalah (100, 107). Give `basmalah: {
 text, afterSurah, afterBasmalah }` for its three ways: stop and stop, stop and

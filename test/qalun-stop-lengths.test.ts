@@ -19,7 +19,7 @@ describe("Qālūn's stopped lengths", () => {
       for (const length of [4, 6] as const) {
         const params = { ...QALUN, maddMuttasilStop: length };
         expect(maddRules(reading(text, "stop"), params), text).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: length,
-          wajh: { selected: String(length), options: ["4", "6"] } }));
+          wajh: { selected: String(length), options: ["6", "4"] } }));
       }
     }
   });
