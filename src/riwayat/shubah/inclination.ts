@@ -42,7 +42,7 @@ const isAlif = (l?: Letter) => !!l && !l.vowel && [ALEF, DAGGER_ALIF, ALEF_MAKSU
 /** Index of the rāʾ of the verb raʾā, whatever is before or after it. A verb
  * whose hamzah is followed by a still letter for good (raʾaytu, raʾaw, raʾat)
  * has no alif and is left alone (649). */
-function raaVerb(word: readonly Letter[]): number {
+export function raaVerb(word: readonly Letter[]): number {
   const at = word.findIndex((l) => l.base === REH);
   return at >= 0 && word.slice(0, at).every((l) => l.base === WAW || l.base === FEH) && word[at]!.vowel !== "kasra" &&
     !!word[at + 1] && HAMZA_FAMILY.has(word[at + 1]!.base) && isAlif(word[at + 2]) ? at : -1;
@@ -74,7 +74,7 @@ export function shubahInclinations(word: readonly Letter[], at: InclinationConte
   const ra = raaVerb(word);
   if (ra >= 0) {
     // Only an alif at the end of the word meets the letter after it: not raʾāka lladhīna (21:36).
-    const cut = at.beforeStill && !at.stop && ra + 3 === word.length, lines = cut ? [648] : [646];
+    const cut = at.beforeStill && !at.stop && word.slice(ra + 2).every(isAlif), lines = cut ? [648] : [646];
     return [{ sound: "fatha", letter: ra, lines }, ...(cut ? [] : [{ sound: "alif" as const, letter: ra + 2, lines }])];
   }
   const adra = adraAlif(word);

@@ -1,7 +1,8 @@
 import { reads, type WordReading } from "./word-readings.js";
 
 /** Single words of the general chapters: the pronoun hāʾ (159 to 162), two
- * hamzahs in one word (185 to 190) and the single hamzah (223). */
+ * hamzahs in one word (185 to 190), the single hamzah (223), and the two
+ * words whose spelling differs by a yāʾ (418, 429). */
 export const GENERAL_WORDS: readonly WordReading[] = [
   reads("159", "فِيهِۦ", "فِيهِ", "25:69:6"),
   reads("160", "يُؤَدِّهِۦ", "يُؤَدِّهۡ", "3:75:7 3:75:15"),
@@ -17,4 +18,6 @@ export const GENERAL_WORDS: readonly WordReading[] = [
   reads("223", "ٱللُّؤۡلُؤُ", "ٱللُّولُؤُ", "55:22:2"),
   reads("223", "ٱللُّؤۡلُوِٕ", "ٱللُّولُوِٕ", "56:23:1"),
   reads("223", "لُؤۡلُؤًا", "لُولُؤًا", "76:19:7"),
+  reads("418", "يَٰعِبَادِ", "يَٰعِبَادِيَ", "43:68:0", { note: "Joined the yāʾ is open, at a stop it is a long vowel (al-Taysīr, on the extra yāʾs)." }),
+  reads("429", "ءَاتَىٰنِۦَ", "ءَاتَىٰنِ", "27:36:7", { note: "Without yāʾ, joined and stopped (al-Taysīr, al-Wāfī)." }),
 ];
