@@ -84,6 +84,11 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
     }
     positions.forEach((p, i) => {
       const origin: SoundOrigin = { word: p.word, letter: p.letter, range: p.range };
+      // In al-layl and the relative pronouns the article and the initial
+      // lexical lām share one written, doubled lām. Preserve both origins so
+      // the article pass can name the assimilation (Tuhfat al-Aṭfāl 26–27).
+      if (i === 1 && positions[0]?.base === HAMZAT_WASL && p.base === LAM && p.shadda && p.vowel === "fatha")
+        items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM, mergedInto: origin });
       if (p.linkingUnresolved) items.push({ kind: "unresolved", origin, reason: "wasl-junction-vowel" });
       const nextIsTanwinSeat = i === last - 1 && p.tanwin === "fath" &&
         !!positions[last] && [ALEF, ALEF_MAKSURA].includes(positions[last]!.base) && bare(positions[last]!);

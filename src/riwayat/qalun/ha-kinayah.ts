@@ -8,6 +8,7 @@ import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.
 import { resolveReading } from "../common/resolve-reading.js";
 import { isFunctionWordPronominalHa } from "../common/pronominal-ha.js";
 import { isPossessiveHa } from "../common/possessive-ha.js";
+import { isKnownRootHa } from "../common/root-ha.js";
 
 type Site = Extract<FarshEntry<"qasr" | "sila">, { readonly surah: number }> & {
   readonly bases: readonly number[];
@@ -70,6 +71,7 @@ export function qalunHaPolicy(params: RiwayahParams): HaKinayahPolicy {
     stopApproach: params.stopHaKinayah ?? "restricted",
     isKinayah: (origin, reading) => !!locate(origin, reading) || yarahu(origin, reading) ||
       isFunctionWordPronominalHa(origin, reading) || isPossessiveHa(origin, reading),
+    isRootHa: isKnownRootHa,
     treatment: (origin, reading) => locate(origin, reading) ? "qasr" : "regular",
     choice: (origin, reading) => {
       const site = locate(origin, reading);

@@ -1,4 +1,4 @@
-import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SAD, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SAD, SMALL_WAW, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 import { isLinkingSakinParticle } from "../common/linking-sakin.js";
@@ -12,11 +12,22 @@ import { qalunHuzn } from "./huzn-farsh.js";
 import { qalunAyyamSeats } from "./ayyam.js";
 import { qalunAyyikumSeat } from "./ayyikum.js";
 import { qalunMalaihiSilentYa } from "./malaihi.js";
+import { qalunExtraHamzaYa } from "./silent-hamza-ya.js";
 
 export function alignWord(target: readonly ReadingPosition[], source: Word | undefined, ref: { surah: number; ayah: number } | undefined,
   start: boolean, inniYah?: number, next?: ReadingPosition, nextSource?: Word, previousSource?: Word): { positions?: ReadingPosition[]; reason?: string } {
   if (!source) return { reason: "no-aligned-source" };
   if (target.length === source.letters.length + 1) {
+    const writtenLink = target.at(-1);
+    if (writtenLink && [SMALL_WAW, SMALL_YEH].includes(writtenLink.base) && target.at(-2)?.base === HEH && source.letters.at(-1)?.base === HEH) {
+      const aligned = alignWord(target.slice(0, -1), source, ref, start, inniYah, next, nextSource, previousSource);
+      if (aligned.positions) return { positions: [...aligned.positions, writtenLink] };
+    }
+    const extraYa = qalunExtraHamzaYa(target);
+    if (extraYa === target.length - 1) {
+      const aligned = alignWord(target.slice(0, extraYa), source, ref, start, undefined, next, nextSource, previousSource);
+      if (aligned.positions) return { positions: [...aligned.positions, { ...target[extraYa]!, silent: "always" }] };
+    }
     // Qālūn writes the separating alif as a distinct source position. The
     // independently aligned word supplies the second underlying hamzah.
     for (let i = 1; i + 1 < target.length; i++) {
@@ -38,6 +49,11 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     }
   }
   if (target.length + 1 === source.letters.length) {
+    const sourceLink = source.letters.at(-1);
+    if (sourceLink && [SMALL_WAW, SMALL_YEH].includes(sourceLink.base) && source.letters.at(-2)?.base === HEH && target.at(-1)?.base === HEH) {
+      const aligned = alignWord(target, { ...source, letters: source.letters.slice(0, -1) }, ref, start, inniYah, next, nextSource, previousSource);
+      if (aligned.positions) return aligned;
+    }
     const last = target.at(-1), writtenLong = source.letters.at(-2), omittedHamza = source.letters.at(-1);
     const nextVowel = next?.vowel ?? nextSource?.letters[0]?.vowel;
     if (last?.base === ALEF && writtenLong?.base === ALEF && omittedHamza && HAMZA_FAMILY.has(omittedHamza.base) &&
@@ -56,7 +72,8 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
         target[i + 1]?.base === YEH && target[i + 1]?.vowel === "fatha" && [DAGGER_ALIF, TEH_MARBUTA].includes(target[i + 2]?.base ?? -1) ||
         before?.base === LAM && target[i - 2]?.base === ALEF &&
           (target[i + 1]?.base === THEH && target[i + 2]?.base === MEEM || target[i + 1]?.base === FEH && target[i + 2]?.base === LAM ||
-            target[i + 1]?.base === SAD && target[i + 2]?.base === ALEF && target[i + 3]?.base === LAM) ||
+            target[i + 1]?.base === SAD && target[i + 2]?.base === ALEF && target[i + 3]?.base === LAM ||
+            target[i + 1]?.base === MEEM && target[i + 2]?.base === REH && target[i + 3]?.base === WAW) ||
         before?.base === LAM && before.vowel === "fatha" && (
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "fatha" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||

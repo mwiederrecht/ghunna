@@ -9,7 +9,8 @@ import { qalunUlaReading } from "./ula.js";
 import { QALUN_REDUCED_VOWELS, qalunReducedVowel } from "./reduced-vowels.js";
 import { qalunMahyaya } from "./yaat.js";
 import { qalunOpening } from "./opening.js";
-import { QALUN_HA_WORDS, QALUN_YARAHU, qalunHaWord, qalunYarahuWord } from "./ha-kinayah.js";
+import { QALUN_HA_WORDS, QALUN_YARAHU, qalunHaPolicy, qalunHaWord, qalunYarahuWord } from "./ha-kinayah.js";
+import { prepareHaLinks } from "../common/ha-link-evidence.js";
 import { qalunAhdiYah, qalunInniYah, qalunMamatiYah } from "./inni.js";
 import { qalunMaliki } from "./fatiha.js";
 import { QALUN_ALLAI, qalunAllai } from "./allai.js";
@@ -362,8 +363,9 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
       parameter: QALUN_TADHAKKAR.parameter, selected: QALUN_TADHAKKAR.readings[0], readings: QALUN_TADHAKKAR.readings,
       poemLines: QALUN_TADHAKKAR.poemLines });
   }
-  return { ...base, items, ...(sui?.pair ? { crossHamzas: [sui.pair] } : {}), ...(lexicalChoices.length ? { lexicalChoices } : {}),
+  const result: Reading = { ...base, items, ...(opts.verseRef ? { verseRef: opts.verseRef } : {}), ...(sui?.pair ? { crossHamzas: [sui.pair] } : {}), ...(lexicalChoices.length ? { lexicalChoices } : {}),
     ...(maddOverrides.length ? { maddOverrides } : {}),
     ...(farshReadings.length ? { farshReadings } : {}),
     ...(farshVowels.length || reduced ? { vowelChoices: [...farshVowels, ...(reduced ? [reduced.choice] : [])] } : {}) };
+  return prepareHaLinks(result, qalunHaPolicy(opts.riwayah ?? QALUN));
 }

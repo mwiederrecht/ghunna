@@ -27,5 +27,7 @@ describe("printed hāʾ links as external evidence", () => {
     }
     const name = tokenize("ٱللَّهِ كِتَابٌ"), raw = resolveReading(name.text, readingInput(name, boundariesFor(name, {}, "continue")));
     expect(prepareHaLinks(raw, policy).items.some((item) => item.kind === "unresolved" && item.reason === "ha-lexeme")).toBe(false);
+    const wasl = tokenize("نَكَرَهُ ٱلْبَيْتِ"), beforeWasl = resolveReading(wasl.text, readingInput(wasl, boundariesFor(wasl, {}, "continue")));
+    expect(prepareHaLinks(beforeWasl, policy).items.some((item) => item.kind === "unresolved" && item.reason === "ha-lexeme")).toBe(false);
   });
 });

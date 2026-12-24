@@ -18,11 +18,14 @@ and printed zero signs are not rule inputs. `readingInput` clears the zeros;
 the Ḥafṣ carrier policy derives their effects from lexical forms and, for
 the two *qawārīrā* words, their neighboring words. The Qālūn reader uses its
 own partial carrier policies. Opening-letter names are expanded separately.
-The small wāw/yāʾ characters following hāʾ and mīm still enter the base
-reader as long-vowel positions. The lexical hāʾ/mīm transforms override them
-where their classifiers apply, but those classifiers are incomplete; a full
-audit with those link characters removed is still required. Until then the
-core is not established as independent of every printed recitation sign.
+The base reader still represents small wāw/yāʾ characters as positions.
+Qālūn's `prepareHaLinks` makes a written hāʾ link a silent placeholder until
+the lexical and junction policies derive its sound. A potentially linking
+final hāʾ whose lexical identity is unknown is an explicit `ha-lexeme`
+event; known root hāʾs and joins before waṣl are handled separately. The
+Ḥafṣ reader and mīm-link handling still need a full audit with link characters
+removed. The core is therefore not yet proven independent of every printed
+recitation sign.
 `mergedInto` and `mergedFrom` preserve the source partners of a merger; an
 origin tagged `following` uses offsets in the following text, never offsets
 in the current verse. Long vowels identify their carrier where it is known;
@@ -53,7 +56,8 @@ unmarked *anā* alifs before waṣl. The continue/stop comparison checks 90,353
 readings including a stop after every word and classifies observed span differences;
 its source-backed categories include dropped hāʾ ṣilah at a stop, two ṣād/sīn
 sites, divine-name lām after a linking kasrah, and alternative hāʾ stop
-approaches. The legacy engine also labels the root lām of *yuḍlilhu* as an
+approaches, a sounded alif maqṣūrah at some stops, and a sun-article lām
+coalesced with the lexical lām in words such as *al-layl*. The legacy engine also labels the root lām of *yuḍlilhu* as an
 article; this is recorded separately. These checks do not establish complete phonetic accuracy or prove
 that the unimplemented recitation-specific passes are present.
 
@@ -95,8 +99,9 @@ two lengths of mīm and its helping fatḥah before the divine name.
 tables. The Qālūn folder currently supplies partial policies for general
 hamzah patterns, bi-s-sūʾi illā, ʿādan al-ūlā, al-tawrāh, hār, anā,
 selected hāʾ words, reduced vowels and yāʾ readings. Exceptional words and
-the full farsh remain open. `qalunReading` deliberately marks words unresolved if its
-independent alignment cannot establish an ordinary reading. `qalun/engine.ts`
+the full farsh remain open. `qalunReading` marks words unresolved if its
+independent alignment cannot establish an ordinary reading or a final hāʾ
+could link but its lexical identity is unknown. `qalun/engine.ts`
 composes the currently implemented transforms and `sharedRulePasses`; the
 registered profile remains experimental while unresolved words remain.
 `annotateVerse` supplies the selected corpus's aligned neighboring words to the

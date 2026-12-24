@@ -7,6 +7,7 @@ import { isHadihiHa } from "./demonstrative-ha.js";
 /** The recitation supplies lexical membership and any sourced exceptions. */
 export interface HaKinayahPolicy {
   readonly isKinayah: (origin: SoundOrigin, reading: Reading) => boolean;
+  readonly isRootHa?: (origin: SoundOrigin, reading: Reading) => boolean;
   readonly treatment?: (origin: SoundOrigin, reading: Reading) => "regular" | "sila" | "qasr";
   readonly choice?: (origin: SoundOrigin, reading: Reading) => { readonly selected: "sila" | "qasr"; readonly options: readonly ("sila" | "qasr")[] } | undefined;
   readonly poemLines?: (origin: SoundOrigin, reading: Reading) => readonly number[] | undefined;
@@ -43,6 +44,9 @@ export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Readin
       if (candidate.kind === "vowel" && candidate.length === "long" && candidate.origin.word === item.origin.word && candidate.origin.letter === item.origin.letter + 1) {
         existing = nextIndex; nextIndex++; continue;
       }
+      if (candidate.kind === "omitted" && candidate.reason === "written-ha-link" && candidate.origin.word === item.origin.word) {
+        existing = nextIndex; nextIndex++; continue;
+      }
       if (candidate.kind === "omitted" && candidate.origin.word === item.origin.word) { nextIndex++; continue; }
       break;
     }
@@ -62,6 +66,8 @@ export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Readin
       const original = reading.items[existing]!;
       if (state === "qasr" && "origin" in original) replacements.set(existing, { kind: "omitted", origin: original.origin, reason: "kinayah-qasr" });
       else if (original.kind === "vowel") replacements.set(existing, { ...original, cause: "sila-ha" });
+      else if (state === "sila" && original.kind === "omitted") replacements.set(existing, { kind: "vowel", origin: original.origin,
+        vowel: item.sourceVowel, length: "long", carrier: item.sourceVowel === "damma" ? "waw" : "ya", cause: "sila-ha" });
     } else if (state === "sila") {
       insertions.set(nextIndex, { kind: "vowel", origin: item.origin, vowel: item.sourceVowel, length: "long",
         carrier: item.sourceVowel === "damma" ? "waw" : "ya", cause: "sila-ha" });

@@ -146,6 +146,11 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       target.index === target.word.letters.length - 1 && target.index > 0 &&
       target.word.letters[target.index - 1]?.vowel === "fatha";
   };
+  const coalescedSunLam = (a: Annotation) => {
+    const target = at(a.range[0]);
+    return !!target && target.index === 1 && target.letter.base === LAM && target.letter.shadda &&
+      target.letter.vowel === "fatha" && target.word.letters[0]?.base === HAMZAT_WASL;
+  };
   for (const a of excess(engine, core)) {
     const source = at(a.range[0]);
     let why: string | undefined;
@@ -192,6 +197,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     // the older engine instead treats it as yāʾ and emits no natural madd.
     else if (a.rule === "madd-tabii" && stoppedMaqsurahBeforeWasl(a)) why = "maqsurah-restored-at-stop-before-wasl";
     else if (a.rule === "madd-tabii" && verseFinalBareMaqsurah(a)) why = "bare-verse-final-maqsurah";
+    else if (a.rule === "lam-shamsiyyah" && coalescedSunLam(a)) why = "coalesced-article-and-lexical-lam";
     else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterElidedYa(a)) why = "divine-name-after-elided-ya";
     else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterLinkedTanwin(a)) why = "divine-name-after-tanwin-link";
     else if (a.rule === "lam-jalalah-tafkhim" && engineSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && freshNameAfterStop(a)) why = "divine-name-fresh-start-after-stop";
