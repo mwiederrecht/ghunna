@@ -113,7 +113,10 @@ function isPronounced(p: Pos, verse: TokenizedVerse): boolean {
   if (
     (l.base === ALEF || l.base === ALEF_MAKSURA || l.base === WAW) &&
     l.vowel === null && l.tanwin === null && !l.shadda && !l.sukun &&
-    !isMaddLetter(letters, p.idx)
+    !isMaddLetter(letters, p.idx) &&
+    // a wāw after fatḥah is sounded even where it is printed bare, because it
+    // merges into the next word's wāw (عَصَوا۟ وَّكَانُوا۟, 2:61)
+    !(l.base === WAW && isLinLetter(letters, p.idx))
   ) {
     return false;
   }
