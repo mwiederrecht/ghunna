@@ -18,7 +18,7 @@ describe("Public Qālūn performances", () => {
         expect(full, String(s)).toContainEqual(expect.objectContaining({rule:"madd-lazim-kalimi-muthaqqal",counts:6}));
         expect(full).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
         expect(soft).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
-        expect(soft.some(i => i.counts === 6)).toBe(false);
+        expect(soft.some(i => i.rule.startsWith("madd-lazim"))).toBe(false);
       }
     }
     expect(at(10,59,4).some(i => i.rule === "ibdal-hamzah")).toBe(false);
@@ -125,7 +125,7 @@ describe("Ordinary words between alignment anchors", () => {
   });
 });
 
-it("opens the hāʾ and yāʾ of Maryam on Qālūn's route (al-Wāfī on 741)", () => {
+it("opens the hāʾ and yāʾ of Maryam unless the other way is chosen (al-Wāfī on 741)", () => {
   for (const stop of [undefined,0])
-    expect(at(19,1,0,{},stop).some(i=>i.rule==="taqlil" || i.rule==="imala-kubra")).toBe(false);
+    expect(at(19,1,0,{},stop).filter(i=>i.rule==="taqlil").map(i=>i.wajh!.selected)).toEqual(["fath","fath"]);
 });

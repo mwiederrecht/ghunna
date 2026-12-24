@@ -2,30 +2,15 @@ import { QALUN } from "../../riwayah.js";
 import { farshTable } from "../common/farsh-table.js";
 import { extraYa, possessiveYa } from "../common/possessive-ya.js";
 import { wordReader, type ReaderTables, type WordContext, type WordFamily, type WordRule } from "../common/word-reader.js";
-import { qalunAhaba, QALUN_AHABA } from "./ahaba.js";
-import { qalunAimmahHamzah } from "./aimmah.js";
-import { qalunAlan, QALUN_ALAN } from "./alan.js";
-import { qalunAllai } from "./allai.js";
-import { qalunAraayta } from "./araayta.js";
-import { qalunAshhadu, QALUN_ASHHADU } from "./ashhadu.js";
+import { QALUN_AHABA, QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunAhaba, qalunAhabaChoice, qalunAllai, qalunAraayta, qalunHaAntum, qalunNabi, qalunNabiJunction, qalunRiyan } from "./hamza-words.js";
+import { QALUN_ASHHADU, QALUN_TRIPLE_HAMZA, qalunAimmahHamzah, qalunAshhadu, qalunTripleHamza } from "./inword-hamza.js";
+import { QALUN_ALAN, qalunAlan, qalunPlainAlan, qalunUlaReading } from "./naql-words.js";
 import { QALUN_FARSH } from "./farsh-readings.js";
-import { qalunHaAntum } from "./ha-antum.js";
-import { qalunHaPolicy, qalunHaWord, QALUN_HA_WORDS, QALUN_YARAHU, qalunYarahuWord } from "./ha-kinayah.js";
-import { QALUN_HUWA_HIYA } from "./huwa-hiya.js";
-import { QALUN_HUZN, qalunHuzn } from "./huzn-farsh.js";
-import { QALUN_HUZUWAN_FAMILIES } from "./huzuwan.js";
-import { QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunNabi, qalunNabiJunction } from "./nabi.js";
+import { QALUN_HA_WORDS, QALUN_YARAHU, qalunHaPolicy, qalunHaWord, qalunYarahuWord } from "./ha-kinayah.js";
+import { QALUN_HUWA_HIYA, QALUN_HUZN, QALUN_HUZUWAN_FAMILIES, QALUN_REDUCED_VOWELS, QALUN_TADHAKKAR, QALUN_VOWEL_FAMILIES, QALUN_ZAKARIYYA, qalunHuzn, qalunReducedVowel, qalunTadhakkar, qalunZakariyya } from "./word-families.js";
 import { openingWord } from "../common/opening-words.js";
-import { qalunPlainAlan } from "./plain-alan.js";
 import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
-import { QALUN_REDUCED_VOWELS, qalunReducedVowel } from "./reduced-vowels.js";
-import { qalunRiyan } from "./riyan.js";
-import { qalunSuiReading } from "./sui.js";
-import { QALUN_TADHAKKAR, qalunTadhakkar } from "./tadhakkar.js";
-import { QALUN_TRIPLE_HAMZA, qalunTripleHamza } from "./triple-hamza.js";
-import { qalunUlaReading } from "./ula.js";
-import { QALUN_VOWEL_FAMILIES } from "./vowel-farsh.js";
-import { QALUN_ZAKARIYYA, qalunZakariyya } from "./zakariyya.js";
+import { qalunSuiReading } from "./cross-hamza.js";
 
 type Place = { readonly surah?: number; readonly ayah?: number; readonly word?: number };
 const isAt = ({ ref, index }: WordContext, place: Place) => ref?.surah === place.surah && ref?.ayah === place.ayah && index === place.word;
@@ -57,7 +42,7 @@ const WORDS: readonly WordRule[] = [
   },
   (w) => {
     const items = isAt(w, QALUN_AHABA) && qalunAhaba(w.positions, w.start, w.stop, w.params.liAhaba ?? "ya");
-    return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "ya" } } : undefined;
+    return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "ya" }, choices: [qalunAhabaChoice(w.positions, w.params.liAhaba ?? "ya")] } : undefined;
   },
   qalunUlaReading,
   qalunSuiReading,

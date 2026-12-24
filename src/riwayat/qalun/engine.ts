@@ -21,13 +21,11 @@ import { qalunInWordHamzaPolicy } from "./inword-hamza.js";
 import { qalunCrossHamzaPolicy } from "./cross-hamza.js";
 import { qalunInclinationPolicy } from "./inclination.js";
 import { qalunHaPolicy } from "./ha-kinayah.js";
-import { QALUN_SPECIAL_MERGERS } from "./farsh.js";
+import { QALUN_MERGER_PAIRS, QALUN_SPECIAL_MERGERS, qalunClearConsonants } from "./mergers.js";
 import { qalunSurahJoin } from "./surah-join.js";
-import { QALUN_MERGER_PAIRS } from "./mergers.js";
 import { withHadihiSila } from "../common/demonstrative-ha.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
-import { qalunClearConsonants } from "./clear-consonants.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 
 /** Experimental composition; unsupported lexical readings remain explicit
@@ -62,6 +60,7 @@ export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotate
   if (params.surahBoundary && params.surahBoundary !== "basmalah") throw new RangeError("Qālūn separates ordinary sūrahs with the basmalah");
   if ((params.noonYasin && params.noonYasin !== "izhar") || (params.noonQalam && params.noonQalam !== "izhar"))
     throw new RangeError("Qālūn reads the opening nūn clearly in both sūrahs");
+  if (params.saadDhikr && params.saadDhikr !== "izhar") throw new RangeError("Qālūn keeps the dāl of ṣād clear before dhikr");
   if (params.feminineOpenTaStop && params.feminineOpenTaStop !== "ta") throw new RangeError("Qālūn retains the open feminine tāʾ at a stop");
   return annotateWithProfile(verse, { ...opts, riwayah: params }, QALUN_PROFILE);
 }

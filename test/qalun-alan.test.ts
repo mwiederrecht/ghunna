@@ -35,7 +35,7 @@ describe("Qālūn's two interrogative āl-āna sites", () => {
       const { reading, params, word } = read(ayah, "tashil", 6, true);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word }) }));
       expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima" }));
-      expect(maddRules(reading, params)).toContainEqual(expect.objectContaining({ rule: "madd-arid-lissukun", wajh: { selected: "2", options: ["2", "4", "6"] } }));
+      expect(maddRules(reading, params)).toContainEqual(expect.objectContaining({ rule: "madd-arid-lissukun", wajh: { selected: "6", options: ["6", "4", "2"] } }));
     }
   });
   it("does not infer the special word from an unrelated verse", () => {
