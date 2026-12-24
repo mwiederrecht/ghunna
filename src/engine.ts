@@ -506,7 +506,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
         if (j === fi - 1 && q.base === LAM && q.vowel === null && q.tanwin === null && !q.shadda) continue; // bare article lām
         if (q.base === HAMZAT_WASL) continue;
         if (q.vowel !== null) { gv = q.vowel; break; }
-        // tanwīn before hamzat al-waṣl takes a kasrah (قَوْمًا ٱللَّهُ, 7:164)
+        // tanwīn before hamzat al-waṣl takes a kasrah (قَوْمًا ٱللَّهُ 7:164, خَيْرًا ٱللَّهُ 11:31)
         if (q.tanwin !== null) { gv = "kasra"; break; }
         // a madd letter is dropped before hamzat al-waṣl: the vowel before it
         // decides (فِى ٱللَّهِ, يَهْدِى ٱللَّهُ)
