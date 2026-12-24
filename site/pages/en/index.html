@@ -6,11 +6,11 @@
   rule annotations out: every span carries its trigger letters, a derivation in English
   and Arabic, and a citation to the line of the source poem it comes from.</p>
   <div class="facts">
-    <span><b>41</b> rules</span>
-    <span><b>2</b> classical sources, cited to the line</span>
+    <span><b>43</b> rules</span>
+    <span><b>3</b> classical poems, cited to the line</span>
     <span><b>99.78%</b> corpus agreement with independent datasets</span>
     <span><b>67</b> places of divergence, each one examined and documented</span>
-    <span><b>178</b> tests</span>
+    <span><b>188</b> tests</span>
     <span><b>0</b> runtime dependencies</span>
   </div>
 </section>
@@ -19,20 +19,21 @@
   <h2>What a call returns</h2>
   <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
 
-<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
 
 <span class="c">// each annotation:</span>
 <span class="c">// {</span>
 <span class="c">//   rule: "iqlab",</span>
 <span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
-<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   range: [24, 29],            // codepoint range into text</span>
 <span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
 <span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
 <span class="c">//   waqfDependent: false,</span>
 <span class="c">//   confidence: "certain",</span>
 <span class="c">// }</span></code></pre>
   <p>The scope is riwāyat Ḥafṣ ʿan ʿĀṣim by ṭarīq al-Shāṭibiyyah. The library is pure
-  TypeScript, runs identically in the browser and in Node, and ships as ESM and CJS.</p>
+  TypeScript, runs identically in the browser and in Node, and ships as ESM and CJS. These pages
+  describe version 0.2.0.</p>
 </section>
 
 <section id="derived">

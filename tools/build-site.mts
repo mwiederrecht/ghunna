@@ -152,6 +152,25 @@ const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; i
   if (missing.length) throw new Error(`rules page missing: ${missing.join(", ")}`);
   if (covered.size !== all.length) throw new Error("rules page lists unknown rules");
 }
+// What a rule leaves out: said on the site, beside the card's own template.
+const EXTRA: Partial<Record<RuleId, Record<Lang, string>>> = {
+  rawm: {
+    en: "Not offered on a tāʾ marbūṭah, on a plural mīm, or on a vowel that is only there to reach the next word (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). On the pronoun hāʾ the library follows the view Ibn al-Jazarī calls the most balanced: not after u, i, wāw or yāʾ. Other views are transmitted. Known gaps in 0.2.0: it is still offered on lākini and jāhidi before a connecting hamzah, and is missing on fawākihu, wujūhu and wujūhi, whose hāʾ belongs to the word.",
+    ar: "لا يُعرَض على التاء المربوطة، ولا على ميم الجمع، ولا على حركةٍ عارضةٍ للوصل (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). وفي هاء الضمير تتبع المكتبةُ المذهبَ الذي عدّه ابن الجزري أعدلَ المذاهب: المنعُ بعد الضمّ والكسر والواو والياء، وفيها مذاهبُ أخرى منقولة. ومن النقص المعروف في 0.2.0: ما زال يُعرَض على «لكنِ» و«جاهدِ» قبل همزة الوصل، ويغيب عن «فواكهُ» و«وجوهُ» و«وجوهِ» وهاؤها من أصل الكلمة.",
+  },
+  ishmam: {
+    en: "Left out in the same places as rawm. It is also given at 12:11, inside the word تَأْمَ۫نَّا, whether one stops or not; rawm is transmitted there too and is not labelled. Known gap in 0.2.0: it is missing on fawākihu and wujūhu.",
+    ar: "يمتنع حيث يمتنع الرَّوم. ويُذكَر أيضًا داخل كلمة تَأْمَ۫نَّا (١٢:١١) وصلًا ووقفًا؛ والرَّومُ منقولٌ فيها كذلك ولا تذكره المكتبة. ومن النقص المعروف في 0.2.0: يغيب عن «فواكهُ» و«وجوهُ».",
+  },
+  "waqf-ta-maftuha": {
+    en: "Given only on the nouns the poem lists. Verbs that end in tāʾ (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ) get no note.",
+    ar: "يُذكَر في الأسماء التي عدّتها المنظومة وحدها. ولا تنبيهَ على الأفعال المنتهية بالتاء (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ).",
+  },
+  sakt: {
+    en: "Labelled at four places: 18:1, 36:52, 75:27 and 83:14. If one stops there instead, the label is not given. The silence at 69:28 is optional in transmission and is not labelled.",
+    ar: "يُذكَر في أربعة مواضع: ١٨:١ و٣٦:٥٢ و٧٥:٢٧ و٨٣:١٤. فإن وُقِف عليها لم يُذكَر. والسكتُ في ٦٩:٢٨ جائزٌ في الرواية لا واجب، ولا تذكره المكتبة.",
+  },
+};
 function ruleCard(id: RuleId, lang: Lang): string {
   const m = RULE_META[id as keyof typeof RULE_META];
   const src = POEMS[m.citation.text as keyof typeof POEMS];
@@ -164,19 +183,20 @@ function ruleCard(id: RuleId, lang: Lang): string {
   return `<div class="rulecard" id="${id}">
   <div class="rn"><span class="ar">${esc(m.name.arabic)}</span><span class="id">${id}</span>${m.waqfDependent ? `<span class="badge">${T(lang, "waqf-dependent", "متعلّق بالوقف")}</span>` : ""}</div>
   <div class="tr">${esc(m.name.transliteration)} · ${esc(m.name.english)}</div>
-  ${lang === "ar" ? derivAr + derivEn : derivEn + derivAr}
+  ${lang === "ar" ? derivAr + derivEn : derivEn + derivAr}${EXTRA[id] ? `
+  <div class="why${lang === "ar" ? " ar" : ""}">${EXTRA[id][lang]}</div>` : ""}
   <div class="cite">${T(lang, src.name, src.nameAr)} ${m.citation.lines.join(", ")}</div>
   ${couplets}
 </div>`;
 }
 function rulesBody(lang: Lang): string {
-  const count = Object.keys(RULE_META).length;
+  const count = Object.keys(RULE_META).length + 2; // and the two single words
   let body = `<section style="padding-bottom: 8px">
   <p class="label">${T(lang, "Rule catalog", "فهرس الأحكام")} <span class="n">${count}</span></p>
   <h1>${T(lang, "Every rule, with its line.", "كلُّ حكمٍ ببيته.")}</h1>
   <p class="lede">${T(lang,
-    "This page is generated from <code>RULE_META</code>, the table the package ships, so the catalog and the code agree by construction.",
-    "هذه الصفحة مُولَّدة من <code>RULE_META</code>، الجدول الذي يُشحن مع الحزمة، فيتطابق الفهرس والكود بحكم البناء.")}</p>
+    "The cards on this page are generated from <code>RULE_META</code>, the table the package ships. Notes on what a rule leaves out, and the two labels at the end, are written by hand and describe version 0.2.0.",
+    "بطاقاتُ هذه الصفحة مُولَّدةٌ من <code>RULE_META</code>، الجدول الذي يُشحن مع الحزمة. أما التنبيهاتُ على ما يستثنيه الحكم، والحكمان في آخر الصفحة، فمكتوبةٌ باليد وتصف الإصدار 0.2.0.")}</p>
   <p>${T(lang,
     "Each entry gives the canonical Arabic name, transliteration and English gloss, the derivation template in English and Arabic, the citation into the source poem, and the cited couplets verbatim. In the templates, <code>{t}</code> is replaced with the trigger letters and <code>{n}</code> with the following letter at annotation time. Entries marked <i>waqf-dependent</i> change with the recitation mode described in <a href=\"" + relHref(lang, "waqf") + "\">the waqf model</a>.",
     "كلُّ مدخلٍ يذكر الاسم العربي المعتمد، ونقحرته وترجمته، وقالب الاستنباط بالعربية والإنجليزية، والإحالة إلى المنظومة، والبيت المُحال إليه نصًّا. في القوالب يحلّ <code>{t}</code> محلّ الحرف المُوجِب و<code>{n}</code> محلّ الحرف التالي عند الاستنباط. والمداخل الموسومة <i>متعلّق بالوقف</i> تتغيّر بحسب حال التلاوة الموصوفة في <a href=\"" + relHref(lang, "waqf") + "\">نموذج الوقف</a>.")}</p>
@@ -190,6 +210,24 @@ function rulesBody(lang: Lang): string {
   ${g.ids.map((id) => ruleCard(id, lang)).join("\n")}
 </section>\n`;
   }
+  const one = (id: string, name: string, tr: string, line: number, en: string, ar: string) => `<div class="rulecard" id="${id}">
+  <div class="rn"><span class="ar">${name}</span><span class="id">${id}</span></div>
+  <div class="tr">${tr}</div>
+  <div class="why${lang === "ar" ? " ar" : ""}">${T(lang, en, ar)}</div>
+  <div class="cite">${T(lang, "al-Shāṭibiyyah", "الشاطبية")} ${line}</div>
+</div>`;
+  body += `<section id="single-words">
+  <h2>${T(lang, "Two labels for one word each", "حكمان لكلمةٍ واحدةٍ لكلٍّ منهما")}</h2>
+  <p>${T(lang,
+    "Ḥafṣ reads two words in a way of their own. They are not in <code>RULE_META</code>; the name and the citation are on the annotation itself.",
+    "يقرأ حفصٌ كلمتين على وجهٍ يخصّهما. وليستا في <code>RULE_META</code>؛ والاسمُ والإحالةُ في الموضع نفسه.")}</p>
+  ${one("imala-kubra", "إمالة كبرى", "imālah kubrā · full inclination", 311,
+    "11:41, in مَجْر۪ىٰهَا: the fatḥah of the rāʾ and the alif after it are inclined toward kasrah and yāʾ.",
+    "١١:٤١، في مَجْر۪ىٰهَا: تُمال فتحةُ الراء والألفُ بعدها نحو الكسرة والياء.")}
+  ${one("tashil-hamzah", "تسهيل الهمزة", "tashīl · softened hamzah", 185,
+    "41:44, in ءَا۬عْجَمِىٌّ: the second hamzah is read between a hamzah and an alif, with no lengthening.",
+    "٤١:٤٤، في ءَا۬عْجَمِىٌّ: تُقرأ الهمزةُ الثانية بين الهمزة والألف، بلا مدّ.")}
+</section>\n`;
   return body;
 }
 
@@ -209,8 +247,8 @@ function sourcesBody(lang: Lang): string {
   <p class="label">${T(lang, "The sources", "المصادر")}</p>
   <h1>${T(lang, "The two poems, in full.", "المنظومتان كاملتين.")}</h1>
   <p class="lede">${T(lang,
-    "Every rule the library emits cites one of these two texts, to the line. The transcriptions below are the library's canonical citation targets.",
-    "كلُّ حكمٍ تُخرجه المكتبة يُحيل إلى إحدى هاتين المنظومتين ببيته. والنصّان أدناه هما مرجع الإحالة المعتمد.")}</p>
+    "Every rule in the catalog cites one of these two texts, to the line, except two labels for one word each, which cite al-Shāṭibiyyah (lines 185 and 311). The transcriptions below are the library's canonical citation targets.",
+    "كلُّ حكمٍ في الفهرس يُحيل إلى إحدى هاتين المنظومتين ببيته، إلا حكمين لكلمةٍ واحدةٍ لكلٍّ منهما يُحيلان إلى الشاطبية (البيتان ١٨٥ و٣١١). والنصّان أدناه هما مرجع الإحالة المعتمد.")}</p>
   <p>${T(lang,
     "Hemistichs are separated by ۞. The transcriptions are also shipped in the repository under <code>docs/sources/</code>, and the rule catalog quotes the relevant couplets beside each rule.",
     "الأشطر مفصولة بعلامة ۞. والنصّان مشحونان أيضًا في المستودع تحت <code>docs/sources/</code>، وفهرس الأحكام يقتبس البيت المناسب بجانب كل حكم.")}</p>
@@ -297,6 +335,8 @@ function rail(lang: Lang, current: string): string {
 </aside>`;
 }
 
+// Cloudflare Pages adds its own visitor counter to every page it serves; a second
+// one in this template would count each visit twice.
 function shell(lang: Lang, id: string, titleText: string, body: string): string {
   const L = LANG[lang];
   const route = ROUTE[id] ?? "/";
@@ -325,7 +365,6 @@ function shell(lang: Lang, id: string, titleText: string, body: string): string 
 <meta property="og:locale:alternate" content="${lang === "en" ? "ar_AR" : "en_US"}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%2314684f'/></svg>">
-<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a2215009a934488a8ab4777be9c67ca5"}'></script>
 <style>${css}</style>
 </head>
 <body>

@@ -9,13 +9,13 @@ Ask for a verse, get its tajweed rules: **derived, not looked up**.
 ```ts
 import { annotateVerse } from "ghunna";
 
-const { text, annotations } = annotateVerse(2, 255); // Āyat al-Kursī
+const { text, annotations } = annotateVerse(36, 52);
 
 // each annotation:
 // {
 //   rule: "iqlab",
 //   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },
-//   range: [17, 22],                       // codepoint range into `text`
+//   range: [24, 29],                       // codepoint range into `text`
 //   trigger: { letters: "نۢ", description: "conversion to mīm" },
 //   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",
 //   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl
@@ -86,10 +86,10 @@ npm install ghunna
 ```
 
 ```ts
-// full package (bundled Qur'an text, ~730 KB ESM):
+// full package (bundled Qur'an text, ~1.5 MB ESM):
 import { annotateVerse, getVerseText } from "ghunna";
 
-// corpus-free core (~34 KB): bring your own Tanzil-Uthmani-encoded text
+// corpus-free core (~70 KB): bring your own Tanzil-Uthmani-encoded text
 import { annotate, tokenize, RULE_META } from "ghunna/core";
 
 annotate("مِن رَّبِّهِمْ");  // → [{ rule: "idgham-bila-ghunnah", … }]

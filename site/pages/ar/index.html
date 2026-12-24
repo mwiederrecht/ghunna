@@ -6,11 +6,11 @@
   فتخرج منه الأحكام: كلُّ موضعٍ يحمل حروفه المُوجِبة، واستنباطه بالعربية والإنجليزية،
   والإحالة إلى بيت المنظومة الذي جاء منه.</p>
   <div class="facts">
-    <span><b>٤١</b> حكمًا</span>
-    <span><b>مصدران</b> كلاسيكيّان، بالإحالة إلى البيت</span>
+    <span><b>٤٣</b> حكمًا</span>
+    <span><b>٣</b> منظوماتٍ، بالإحالة إلى البيت</span>
     <span><b>٩٩٫٧٨٪</b> اتفاقًا مع مجموعات بياناتٍ مستقلة</span>
     <span><b>٦٧</b> موضعَ اختلافٍ، كلٌّ منها مبحوثٌ وموثَّق</span>
-    <span><b>١٧٨</b> اختبارًا</span>
+    <span><b>١٨٨</b> اختبارًا</span>
     <span><b>صفر</b> اعتماديّات وقت التشغيل</span>
   </div>
 </section>
@@ -19,20 +19,21 @@
   <h2>ما الذي يُرجِعه النداء</h2>
   <pre><code><span class="k">import</span> { annotateVerse } <span class="k">from</span> "ghunna";
 
-<span class="k">const</span> { text, annotations } = annotateVerse(2, 255);
+<span class="k">const</span> { text, annotations } = annotateVerse(36, 52);
 
 <span class="c">// each annotation:</span>
 <span class="c">// {</span>
 <span class="c">//   rule: "iqlab",</span>
 <span class="c">//   name: { arabic: "الإقلاب", transliteration: "iqlāb", english: "conversion to mīm" },</span>
-<span class="c">//   range: [17, 22],            // codepoint range into text</span>
+<span class="c">//   range: [24, 29],            // codepoint range into text</span>
 <span class="c">//   derivation: "nūn sākinah/tanwīn followed by ب → the nūn is converted to a concealed mīm with ghunnah",</span>
 <span class="c">//   citation: { text: "tuhfah", lines: [13] },   // line 13 of Tuḥfat al-Aṭfāl</span>
 <span class="c">//   waqfDependent: false,</span>
 <span class="c">//   confidence: "certain",</span>
 <span class="c">// }</span></code></pre>
   <p>النطاق هو رواية حفصٍ عن عاصم من طريق الشاطبية. والمكتبة مكتوبةٌ بلغة TypeScript
-  الخالصة، تعمل في المتصفّح وفي Node على السواء، وتُشحن بصيغتَي ESM وCJS.</p>
+  الخالصة، تعمل في المتصفّح وفي Node على السواء، وتُشحن بصيغتَي ESM وCJS. وتصف
+  هذه الصفحات الإصدار 0.2.0.</p>
 </section>
 
 <section id="derived">

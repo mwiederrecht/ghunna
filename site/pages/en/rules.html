@@ -1,8 +1,8 @@
 <!-- title: Rule catalog -->
 <section style="padding-bottom: 8px">
-  <p class="label">Rule catalog <span class="n">41</span></p>
+  <p class="label">Rule catalog <span class="n">43</span></p>
   <h1>Every rule, with its line.</h1>
-  <p class="lede">This page is generated from <code>RULE_META</code>, the table the package ships, so the catalog and the code agree by construction.</p>
+  <p class="lede">The cards on this page are generated from <code>RULE_META</code>, the table the package ships. Notes on what a rule leaves out, and the two labels at the end, are written by hand and describe version 0.2.0.</p>
   <p>Each entry gives the canonical Arabic name, transliteration and English gloss, the derivation template in English and Arabic, the citation into the source poem, and the cited couplets verbatim. In the templates, <code>{t}</code> is replaced with the trigger letters and <code>{n}</code> with the following letter at annotation time. Entries marked <i>waqf-dependent</i> change with the recitation mode described in <a href="/waqf">the waqf model</a>.</p>
 </section>
 <section id="n-n-s-kinah-and-tanw-n">
@@ -293,6 +293,7 @@
   <div class="rn"><span class="ar">الروم</span><span class="id">rawm</span><span class="badge">waqf-dependent</span></div>
   <div class="tr">rawm · vowel-hinting at the stop (permitted)</div>
   <div class="why">stopping on a ḍammah or kasrah: rawm (pronouncing a weakened third of the vowel) is a transmitted option</div><div class="why ar">الوقف على ضم أو كسر: الرَّوم (الإتيان بثلث الحركة بصوت خفي) وجه منقول</div>
+  <div class="why">Not offered on a tāʾ marbūṭah, on a plural mīm, or on a vowel that is only there to reach the next word (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). On the pronoun hāʾ the library follows the view Ibn al-Jazarī calls the most balanced: not after u, i, wāw or yāʾ. Other views are transmitted. Known gaps in 0.2.0: it is still offered on lākini and jāhidi before a connecting hamzah, and is missing on fawākihu, wujūhu and wujūhi, whose hāʾ belongs to the word.</div>
   <div class="cite">al-Muqaddimah al-Jazariyyah 103, 104</div>
   <div class="couplet">وحاذر الوقف بكل الحركة ۞ إلا إذا رمت فبعض حركة <span class="ln">103</span></div><div class="couplet">إلا بفتح أو بنصب وأشم ۞ إشارة بالضم في رفع وضم <span class="ln">104</span></div>
 </div>
@@ -300,6 +301,7 @@
   <div class="rn"><span class="ar">الإشمام</span><span class="id">ishmam</span><span class="badge">waqf-dependent</span></div>
   <div class="tr">ishmām · lip-rounding at the stop (permitted)</div>
   <div class="why">stopping on a ḍammah: ishmām (soundless lip-rounding after the sukūn) is a transmitted option</div><div class="why ar">الوقف على ضم: الإشمام (ضم الشفتين بلا صوت بعد السكون) وجه منقول</div>
+  <div class="why">Left out in the same places as rawm. It is also given at 12:11, inside the word تَأْمَ۫نَّا, whether one stops or not; rawm is transmitted there too and is not labelled. Known gap in 0.2.0: it is missing on fawākihu and wujūhu.</div>
   <div class="cite">al-Muqaddimah al-Jazariyyah 104</div>
   <div class="couplet">إلا بفتح أو بنصب وأشم ۞ إشارة بالضم في رفع وضم <span class="ln">104</span></div>
 </div>
@@ -307,6 +309,7 @@
   <div class="rn"><span class="ar">الوقف على التاء المرسومة مفتوحة</span><span class="id">waqf-ta-maftuha</span><span class="badge">waqf-dependent</span></div>
   <div class="tr">al-tāʾ al-maftūḥah · stop with tāʾ (open-tāʾ rasm)</div>
   <div class="why">this feminine tāʾ is written open in the rasm ({t}): stopping here keeps the tāʾ sound (not hāʾ)</div><div class="why ar">هذه التاء مرسومة مفتوحة ({t}) ← الوقف عليها بالتاء لا بالهاء</div>
+  <div class="why">Given only on the nouns the poem lists. Verbs that end in tāʾ (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ) get no note.</div>
   <div class="cite">al-Muqaddimah al-Jazariyyah 93, 94, 95, 96, 97, 98, 99</div>
   <div class="couplet">ورحمتا الزخرف بالتا زبره ۞ الاعراف روم هود كاف البقرة <span class="ln">93</span></div><div class="couplet">نعمتها ثلاث نحل ابرهم ۞ معا أخيرات عقود الثان هم <span class="ln">94</span></div><div class="couplet">لقمان ثم فاطر كالطور ۞ عمران لعنت بها والنور <span class="ln">95</span></div><div class="couplet">وامرأت يوسف عمران القصص ۞ تحريم معصيت بقد سمع يخص <span class="ln">96</span></div><div class="couplet">شجرت الدخان سنت فاطر ۞ كلا والانفال وحرف غافر <span class="ln">97</span></div><div class="couplet">قرت عين جنت في وقعت ۞ فطرت بقيت وابنت وكلمت <span class="ln">98</span></div><div class="couplet">أوسط الأعراف وكل مااختلف ۞ جمعا وفردا فيه بالتاء عرف <span class="ln">99</span></div>
 </div>
@@ -328,7 +331,24 @@
   <div class="rn"><span class="ar">السكت</span><span class="id">sakt</span></div>
   <div class="tr">sakt · breathless pause</div>
   <div class="why">transmitted sakt site of Ḥafṣ: a brief breathless pause; blocks assimilation across it</div><div class="why ar">موضع سكت منقول عن حفص: وقفة لطيفة بلا تنفس؛ تمنع الإدغام عبرها</div>
+  <div class="why">Labelled at four places: 18:1, 36:52, 75:27 and 83:14. If one stops there instead, the label is not given. The silence at 69:28 is optional in transmission and is not labelled.</div>
   <div class="cite">al-Muqaddimah al-Jazariyyah 72</div>
   <div class="couplet">وبعد تجويدك للحروف ۞ لا بد من معرفة الوقوف <span class="ln">72</span></div>
+</div>
+</section>
+<section id="single-words">
+  <h2>Two labels for one word each</h2>
+  <p>Ḥafṣ reads two words in a way of their own. They are not in <code>RULE_META</code>; the name and the citation are on the annotation itself.</p>
+  <div class="rulecard" id="imala-kubra">
+  <div class="rn"><span class="ar">إمالة كبرى</span><span class="id">imala-kubra</span></div>
+  <div class="tr">imālah kubrā · full inclination</div>
+  <div class="why">11:41, in مَجْر۪ىٰهَا: the fatḥah of the rāʾ and the alif after it are inclined toward kasrah and yāʾ.</div>
+  <div class="cite">al-Shāṭibiyyah 311</div>
+</div>
+  <div class="rulecard" id="tashil-hamzah">
+  <div class="rn"><span class="ar">تسهيل الهمزة</span><span class="id">tashil-hamzah</span></div>
+  <div class="tr">tashīl · softened hamzah</div>
+  <div class="why">41:44, in ءَا۬عْجَمِىٌّ: the second hamzah is read between a hamzah and an alif, with no lengthening.</div>
+  <div class="cite">al-Shāṭibiyyah 185</div>
 </div>
 </section>
