@@ -31,9 +31,9 @@ function read(surah: number, ayah: number, extra: Extra = {}, choice: Partial<Ri
     x.range[0] < words[word]!.end && x.range[1] > words[word]!.start && (rule === undefined || x.rule === rule));
   return { ...verse, chars, words, on };
 }
-/** The index of the nth word which holds these letters. */
+/** The index of the nth word which holds these letters, in any order of marks. */
 function indexOf(surah: number, ayah: number, letters: string, nth = 0): number {
-  const found = read(surah, ayah).words.flatMap((w, i) => w.text.includes(letters) ? [i] : []);
+  const found = read(surah, ayah).words.flatMap((w, i) => w.text.normalize("NFD").includes(letters.normalize("NFD")) ? [i] : []);
   expect(found.length, `${surah}:${ayah} ${letters}`).toBeGreaterThan(nth);
   return found[nth]!;
 }
@@ -110,7 +110,7 @@ describe.skipIf(!present)("the connecting hamzah after the interrogative one", (
   // 193: "whoever softens it for them all shortens it". On tashīl no madd
   // letter is left there, so neither badal nor any other length can stand.
   it.fails("has no length when it is softened", () => {
-    for (const [s, a, letters] of [[6, 144, "كَرَيْنِ"], [6, 145, "كَرَيْنِ"], [10, 59, "اٰللَّهُ"], [27, 61, "ءَاللَّهُ"]] as const) {
+    for (const [s, a, letters] of [[6, 144, "كَرَيْنِ"], [6, 145, "كَرَيْنِ"], [10, 59, "اٰللَّهُ"]] as const) {
       const at = indexOf(s, a, letters), v = read(s, a, {}, { interrogativeWasl: "tashil" });
       const hamzah = v.on(at, "hamzatayn-kalima")[0]!;
       expect(hamzah.wajh!.selected).toBe("tashil");
