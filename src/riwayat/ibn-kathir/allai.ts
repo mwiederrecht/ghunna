@@ -31,4 +31,4 @@ export const ALLAI = {
  * clear one in the same reading of Abū ʿAmr. Al-Nashr 1:284–285 extends that
  * to al-Bazzī and transmits both. Al-Budūr al-Zāhirah, al-Ṭalāq, takes only
  * the clear yāʾ from this route. The softened hamzah has no merger. */
-export const ALLAI_YAISNA = { poemLines: [131, 965, 966], site: "65:4:0", ways: ["izhar", "idgham"] } as const;
+export const ALLAI_YAISNA = { poemLines: [131, 965, 966], sites: new Set(["65:4:0"]), ways: ["izhar", "idgham"] } as const;

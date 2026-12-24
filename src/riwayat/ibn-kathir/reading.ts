@@ -8,25 +8,21 @@ import type { ReadingPosition } from "../common/reading-input.js";
 import { waslVerbVowel } from "../common/wasl-verb-vowel.js";
 import { wordReader, type WordContext, type WordReading, type WordRule } from "../common/word-reader.js";
 import { ALLAI } from "./allai.js";
-import { DOUBLED_TA, doubledTa } from "./doubled-ta.js";
+import { doubledTa } from "./doubled-ta.js";
+import { SUI_SITES } from "./hamzas-across.js";
 import { farshAt } from "./farsh.js";
 import { ibnKathirHaPolicy } from "./junctions.js";
 import { formLetters, place, spelled } from "./letters.js";
 import { lexicalForm, type Transmitter } from "./lexical.js";
 import { chosen, waysOf, type OptionName } from "./options.js";
-import { lexicalStop, STOPS } from "./stops.js";
+import { lexicalStop, STOP_SITES, STOPS } from "./stops.js";
 import { kufanSite } from "./verses.js";
 import { IDAFA_GENERAL, IDAFA_SITES } from "./ya-idafa.js";
 import { IDAFA_BEFORE_HAMZA, IDAFA_NAMED, ZAWAID_NAMED } from "./ya-sites.js";
 import { YA_ZAWAID, type YaPresence } from "./ya-zawaid.js";
 
-/** Words that the alignment leaves without a partner. The reading is that of
- * the lexical text, or of the farsh table where it names them. */
-const UNPAIRED: Readonly<Record<string, string>> = {
-  "2:140:2": "إِنَّ", "6:91:26": "قَرَاطِيسَ", "15:7:0": "لَومَا", "16:43:7": "إِلَيهِم", "21:7:6": "إِلَيهِم", "22:48:0": "وَكَأَيِّن",
-  "27:20:3": "مَالِيَ", "27:25:12": "وَمَا", "29:20:12": "ٱلءَاخِرَةَ", "34:40:5": "لِلمَلَٰئِكَةِ", "36:1:0": "يس", "37:16:6": "لَمَبعُوثُونَ",
-  "38:1:0": "ص", "50:1:0": "ق", "75:20:3": "ٱلعَاجِلَةَ", "75:21:1": "ٱلءَاخِرَةَ", "112:4:4": "أَحَدٌ",
-};
+/** Three opening words that the alignment leaves without a partner. */
+export const UNPAIRED = new Map([["36:1:0", "يس"], ["38:1:0", "ص"], ["50:1:0", "ق"]]);
 /** The option that chooses between the forms of a farsh row, in the order of
  * the row. */
 const FORM_OPTIONS: Readonly<Record<string, OptionName>> = {
@@ -44,33 +40,36 @@ const YA_ZAIDAH = { arabic: "ياء زائدة", transliteration: "yāʾ zāʾid
 
 /** A possessive yāʾ: its vowel in connection and the ways of each reader. */
 interface Idafa { readonly poemLines: readonly number[]; readonly bazzi: readonly string[]; readonly qunbul: readonly string[] }
-const IDAFA = new Map<string, Idafa>();
+/** Looked up by the engine. The test on idle rows takes entries out. */
+export const IDAFA = new Map<string, Idafa>();
 for (const [kind, sites] of Object.entries(IDAFA_BEFORE_HAMZA)) {
   const rule = IDAFA_GENERAL.find((entry) => entry.context === `qat-hamza-${kind}`)!;
   for (const site of sites.split(" ")) IDAFA.set(site, { poemLines: rule.poemLines, bazzi: [rule.bazzi], qunbul: [rule.qunbul] });
 }
 IDAFA_NAMED.split(" ").forEach((site, i) => { if (IDAFA_SITES[i]!.bazzi[0] !== "omitted") IDAFA.set(site, IDAFA_SITES[i]!); });
-const ZAWAID = new Map(ZAWAID_NAMED.split(" ").map((site, i) => [site, YA_ZAWAID[i]!]));
+export const ZAWAID = new Map(ZAWAID_NAMED.split(" ").map((site, i) => [site, YA_ZAWAID[i]!]));
 
 /** The word as this transmitter reads it, before its junctions: a lexical
  * form where it differs from the aligned word, else the aligned letters. */
 function lettersAt(reader: Transmitter, word: WordContext, site: string, part: number, parts: number): { letters: readonly Letter[]; id?: string; option?: OptionName; poemLines?: readonly number[] } | undefined {
-  const known = UNPAIRED[site] ?? (word.source ? lexicalForm(spelled(word.source)) : undefined);
+  const known = UNPAIRED.get(site) ?? (word.source ? lexicalForm(spelled(word.source)) : undefined);
   const { forms, ruling, changed: read } = farshAt(reader, site, known);
   if (!forms.length) return;
   const option = ruling && forms.length > 1 ? FORM_OPTIONS[ruling.id] : undefined;
   let form = forms[0]!;
+  const ending = word.stop ? STOP_SITES.get(site) : undefined;
   if (option) {
     const ways = waysOf(reader, option);
     form = forms[Math.max(0, ways.indexOf(chosen(reader, word.params, option)))]!;
   }
+  if (ending) form = ending[reader][ending.option ? Math.max(0, waysOf(reader, ending.option).indexOf(chosen(reader, word.params, ending.option))) : 0]!;
   // One Kūfan word can be written as two (SPANS), and Qunbul's la-uqsimu is
   // written as two words with an alif that he does not read.
   if (parts === 2) {
     const at = form.includes(" ") ? form.indexOf(" ") : 2;
     form = part ? form.slice(at).trim() : form.slice(0, at);
   }
-  const changed = read || parts === 2 || !word.source || site in UNPAIRED;
+  const changed = read || !!ending || parts === 2 || !word.source || UNPAIRED.has(site);
   const letters = changed ? form.split(" ").flatMap((piece) => formLetters(piece)) : word.source!.letters;
   return { letters, ...(ruling ? { id: ruling.id, poemLines: ruling.poemLines } : {}), ...(option ? { option } : {}) };
 }
@@ -127,7 +126,7 @@ export function wordRule(reader: Transmitter): WordRule {
     // Al-Bazzī's doubled tāʾ (526–535).
     const doubled = doubledTa(reader, site, start);
     if (doubled) {
-      const before = DOUBLED_TA.find((entry) => entry.site === site)!.before, at = before === "fa" || before === "lam" ? 1 : 0;
+      const at = doubled.letter;
       positions = positions.map((p, i) => i === at ? { ...p, shadda: true } : p);
       choice(positions[at]!, { rule: "idgham-mithlayn", name: { arabic: "تاءات البزي", transliteration: "tāʾāt al-Bazzī", english: "al-Bazzī's doubled tāʾ" },
         selected: "idgham", options: ["idgham"], poemLines: doubled.poemLines,
@@ -152,7 +151,7 @@ export function wordRule(reader: Transmitter): WordRule {
       choice(unread ?? positions[lam + 1] ?? positions[lam]!, { rule: selected === "hadhf" ? "silent" : "madd-munfasil", name: { arabic: "لام القسم أو لا النافية", transliteration: "lām al-qasam aw lā", english: "the lām with or without alif" },
         selected, options: ["hadhf", "ithbat"], poemLines: found.poemLines!, description: selected === "hadhf" ? "the lām has no alif here" : "the lām has its alif here" });
       // Al-Bazzī's print writes both parts of 75:1 as one word.
-      if (selected === "ithbat" && site === "75:1:0") maddOverrides.push({ origin: originOf(positions[lam + 1]!), end: positions[lam + 2]!.range[1], rule: "madd-munfasil",
+      if (selected === "ithbat" && positions[lam + 2]) maddOverrides.push({ origin: originOf(positions[lam + 1]!), end: positions[lam + 2]!.range[1], rule: "madd-munfasil",
         selected: 2, options: [2], poemLines: [168, 744], description: "the alif of lā stands before the hamzah of the next word, written together here" });
     }
     const allai = found.id === "allai" ? allaiReading(reader, params, stop, positions) : undefined;
@@ -168,22 +167,18 @@ export function wordRule(reader: Transmitter): WordRule {
 function stopForm(reader: Transmitter, word: WordContext, site: string, positions: readonly ReadingPosition[],
   choice: (at: ReadingPosition, entry: Omit<LexicalChoice, "origin">) => void, set: (changed: ReadingPosition[]) => void): void {
   const { params, stop } = word, end = positions.at(-1)!;
-  // 1093–1094. The alif is silent in connection for both transmitters.
-  if (site === "76:4:3" && stop) {
-    const selected = chosen(reader, params, "salsilaStop");
-    set(positions.map((p) => p === end ? { ...p, silent: selected === "madd" ? "wasl" : "always" } : p));
-    if (waysOf(reader, "salsilaStop").length > 1) choice(end, { rule: "waqf-vowel", name: { arabic: "الوقف على سلاسل", transliteration: "al-waqf ʿalā salāsila", english: "stop on salāsila" },
-      selected, options: ["qasr", "madd"], poemLines: STOPS_SALASIL, description: selected === "madd" ? "the stop sounds the final alif" : "the stop is on the sākin lām, without the alif" });
+  if (!stop) return;
+  const option = STOP_SITES.get(site)?.option;
+  if (option && waysOf(reader, option).length > 1) {
+    const selected = chosen(reader, params, option);
+    if (option === "salsilaStop") choice(end, { rule: "waqf-vowel", name: { arabic: "الوقف على سلاسل", transliteration: "al-waqf ʿalā salāsila", english: "stop on salāsila" },
+      selected, options: ["qasr", "madd"], poemLines: [1093, 1094], description: selected === "madd" ? "the stop sounds the final alif" : "the stop is on the sākin lām, without the alif" });
+    else choice(end, { rule: "ya-zaidah", name: YA_ZAIDAH, selected, options: ["ithbat", "hadhf"], poemLines: [1045],
+      description: selected === "ithbat" ? "the stop on yunādi restores the yāʾ" : "the stop on yunādi follows the writing, without the yāʾ" });
     return;
   }
-  if (!stop) return;
   const ruling = lexicalStop(reader, positions.filter((p) => p.silent !== "always").map((p) => spelled({ letters: [p] } as never)).join(""));
-  if (site === "50:41:2") {
-    const selected = chosen(reader, params, "yunadiStop");
-    if (selected === "ithbat") set([...positions, long(end, YEH)]);
-    choice(end, { rule: "ya-zaidah", name: YA_ZAIDAH, selected, options: ["ithbat", "hadhf"], poemLines: [1045],
-      description: selected === "ithbat" ? "the stop on yunādi restores the yāʾ" : "the stop on yunādi follows the writing, without the yāʾ" });
-  } else if (ruling?.id === STOPS.fourWithYa.id) {
+  if (ruling?.id === STOPS.fourWithYa.id) {
     const { stem, written } = bareEnd(positions), last = stem.at(-1)!;
     set([...stem.slice(0, -1), { ...last, tanwin: null, vowel: "kasra" }, { ...long(last, YEH), range: (written ?? last).range }]);
     choice(written ?? last, { rule: "ya-zaidah", name: YA_ZAIDAH, selected: "ithbat", options: ["ithbat"], poemLines: ruling.poemLines, description: "Ibn Kathīr stops on this word with its yāʾ and joins it with tanwīn" });
@@ -194,7 +189,6 @@ function stopForm(reader: Transmitter, word: WordContext, site: string, position
       selected, options: ["ha", "no-ha"], poemLines: ruling.poemLines, description: selected === "ha" ? "al-Bazzī adds a sākin hāʾ at the stop" : "the stop is on the sākin mīm" });
   }
 }
-const STOPS_SALASIL = [1093, 1094] as const;
 
 /** Al-lāʾī for al-Bazzī (965–966): a sākin yāʾ in place of the hamzah, or the
  * softened hamzah, at a stop with rawm. */
@@ -214,7 +208,7 @@ function allaiReading(reader: Transmitter, params: RiwayahParams, stop: boolean,
 /** Bi-s-sūʾi illā for al-Bazzī (204–205): the hamzah becomes a wāw that takes
  * in the wāw before it. The other way is the general softening. */
 function suiReading(reader: Transmitter, word: WordContext, site: string, positions: readonly ReadingPosition[]): WordReading | undefined {
-  if (reader !== "bazzi" || site !== "12:53:6" || word.stop || !word.next || chosen(reader, word.params, "suiIlla") !== "ibdal-idgham") return;
+  if (reader !== "bazzi" || !SUI_SITES.has(site) || word.stop || !word.next || chosen(reader, word.params, "suiIlla") !== "ibdal-idgham") return;
   const waw = positions.findIndex((p) => p.base === WAW), next = word.next[0]!;
   const merged = positions.slice(0, waw + 1).map((p, i) => i === waw ? { ...p, vowel: "kasra" as const, shadda: true, sukun: false, range: [p.range[0], positions.at(-1)!.range[1]] as const } : p);
   return { positions: merged, crossHamzas: [{ first: originOf(merged.at(-1)!), second: originOf(next), changed: "first", selected: "ibdal-idgham", options: ["ibdal-idgham", "tashil"],
@@ -228,4 +222,4 @@ const EXCEPTIONS: ReadingExceptions = {
 };
 
 export const ibnKathirReader = (reader: Transmitter, params: RiwayahParams) =>
-  wordReader({ params, words: [wordRule(reader)], families: [], exceptions: EXCEPTIONS, haPolicy: ibnKathirHaPolicy });
+  wordReader({ params, words: [wordRule(reader)], families: [], exceptions: EXCEPTIONS, haPolicy: ibnKathirHaPolicy(reader) });

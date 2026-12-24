@@ -31,6 +31,8 @@ describe.skipIf(!hasPrints)("the tables against the two Meccan prints", () => {
         let forms = [...here.forms];
         const next = list[i + 1]?.surah === here.surah ? list[i + 1] : undefined;
         if (next && joinsWithDamma(forms[0]!, next.forms[0]!)) forms = forms.map(form => form.replace(/\u0650$/u, "\u064f"));
+        // An isri: the word after an begins with hamzat al-waṣl for him alone.
+        if (next?.forms[0]!.startsWith("\u0671") && !next.hafs.startsWith("\u0671")) forms = forms.map(form => form.replace(/^أَن$/u, "أَن\u0650"));
         const inside = inWordHamzas(reader, here.site, here.forms[0]!, false);
         if (inside && !inside.second.includes("alif-6")) {
           forms = forms.map(printedSecondInWord);

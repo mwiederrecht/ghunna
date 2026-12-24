@@ -32,8 +32,9 @@ export interface RiwayahParams {
   maddMuttasilStopOptions?: readonly (4 | 6)[];
   maddLazim: number;
   saktSites: readonly SaktSite[];
-  /** Vowel used by an ordinary sākin before a connecting hamzah. */
-  waslSakinVowel?: "kasra" | "follow-start";
+  /** Vowel used by an ordinary sākin before a connecting hamzah: always
+   * kasrah, the vowel of the start, or kasrah but in qul and aw (495–497). */
+  waslSakinVowel?: "kasra" | "follow-start" | "qul-aw-damma";
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
@@ -41,7 +42,7 @@ export interface RiwayahParams {
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
   /** Qālūn's shortened vowel or sukūn in the named lexical families. */
-  /** Al-Ghayth at Āl ʿImrān 66 and 119. Short hā is also possible with four-count munfaṣil. */
+  /** Hā antum, Ghayth on Āl ʿImrān 66 and 119: never longer than munfaṣil. */
   haAntum?: 2 | 4;
   /** Al-Wāfī on 1017, in connection before inna. */
   rabbiFussilat?: "fath" | "sukun";
@@ -73,6 +74,8 @@ export interface RiwayahParams {
   dhawatAlYa?: "fath" | "taqlil";
   /** Optional fatḥ or taqlīl in al-tawrāh. */
   tawrah?: "fath" | "taqlil";
+  /** Qālūn's hāʾ and yāʾ opening Maryam (741); the sources disagree. */
+  haYaMaryam?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Treatment of the final nūn in yā-sīn before wa-l-qurʾān. */
@@ -84,6 +87,8 @@ export interface RiwayahParams {
   /** The great merger: full sukūn, with ishmām, or rawm instead of merging
    * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
   greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The words of the great merger with two ways (127–148). */
+  greatMergerNamed?: "idgham" | "izhar";
   /** The final dāl of the opening ṣād before dhikr in Maryam (282). */
   saadDhikr?: "izhar" | "idgham";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */

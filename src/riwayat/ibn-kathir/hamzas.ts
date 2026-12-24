@@ -5,7 +5,8 @@ import type { CrossHamzaDecision, CrossHamzaPolicy, HamzaAction } from "../commo
 import type { InWordHamzaPolicy } from "../common/inword-hamza.js";
 import type { Reading, ReadingItem, ReadingPass } from "../common/phonology.js";
 import { nextConsonant } from "../common/reading-rules.js";
-import { crossHamzaWays, type CrossHamzaWay, type Following, type Vowel as PairVowel } from "./hamzas-across.js";
+import { JOINED_WAW } from "./hamzas-in-word.js";
+import { crossHamzaWays, SUI_SITES, type CrossHamzaWay, type Following, type Vowel as PairVowel } from "./hamzas-across.js";
 import type { Transmitter } from "./lexical.js";
 import { chosen } from "./options.js";
 import { kufanSite } from "./verses.js";
@@ -27,15 +28,15 @@ export const inWordPolicy: InWordHamzaPolicy = (first, second, reading) => {
  * fatḥah in place of the first hamzah. The second stays softened. */
 export const joinedWaw = (reader: Transmitter): ReadingPass => (reading) => {
   const { surah, ayah } = reading.verseRef ?? {};
-  if (reader !== "qunbul" || surah !== 7 && surah !== 67 || !ayah || ayah < 1) return reading;
-  const at = reading.items.findIndex((item) => item.kind === "hamzah" && item.origin.letter === 0 && item.state === "realized" &&
-    ["7:123:2", "67:16:0"].includes(kufanSite(reader, surah, ayah, item.origin.word).site));
+  if (reader !== "qunbul" || !surah || !ayah || ayah < 1) return reading;
+  const lines = (word: number) => JOINED_WAW.get(kufanSite(reader, surah, ayah, word).site);
+  const at = reading.items.findIndex((item) => item.kind === "hamzah" && item.origin.letter === 0 && item.state === "realized" && !!lines(item.origin.word));
   const first = reading.items[at];
   if (first?.kind !== "hamzah" || !joinedBefore(reading, at)) return reading;
   const items: ReadingItem[] = [...reading.items];
   items.splice(at, 1, { ...first, state: "replaced" }, { kind: "consonant", origin: first.origin, base: WAW, geminated: false, article: false, sakin: false, sourceVowel: "fatha" });
   return { ...reading, items, inWordHamzas: (reading.inWordHamzas ?? []).map((pair) => pair.first.word !== first.origin.word ? pair :
-    { ...pair, selected: "ibdal-waw-tashil", options: ["ibdal-waw-tashil"], poemLines: surah === 7 ? [189, 190, 191] : [191, 1076], action: "joined-waw" }) };
+    { ...pair, selected: "ibdal-waw-tashil", options: ["ibdal-waw-tashil"], poemLines: lines(first.origin.word)!, action: "joined-waw" }) };
 };
 function joinedBefore(reading: Reading, at: number): boolean {
   const before = reading.items.slice(0, at).reverse().find((item) => item.kind !== "verse-boundary");
@@ -77,7 +78,7 @@ export const crossPolicy = (reader: Transmitter): CrossHamzaPolicy => (first, se
   }
   if (reader === "bazzi") {
     const dropped = first.vowel === "fatha", selected = params.maddBeforeChangedHamza ?? (dropped ? 2 : 4);
-    const sui = !dropped && kufanSite(reader, reading.verseRef.surah, reading.verseRef.ayah, first.origin.word).site === "12:53:6";
+    const sui = !dropped && SUI_SITES.has(kufanSite(reader, reading.verseRef.surah, reading.verseRef.ayah, first.origin.word).site);
     return { first: dropped ? FIRST.dropped : softenTo(first.vowel), second: "keep", selected: dropped ? "isqat" : "tashil",
       options: dropped ? ["isqat"] : sui ? ["ibdal-idgham", "tashil"] : ["tashil"], poemLines: sui ? [203, 204, 205, 208] : poemLines,
       precedingMadd: { rule: dropped ? "madd-munfasil" : "madd-muttasil", selected, options: dropped ? [2, 4] : [4, 2], through: dropped ? "second" : "first" } };

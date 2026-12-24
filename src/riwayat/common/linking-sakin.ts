@@ -1,5 +1,12 @@
-import { ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, DAGGER_ALIF, DAL, FEH, TEH, KAF, LAM, MEEM, NOON, QAF, WAW } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, DAGGER_ALIF, DAL, FEH, HAMZA_FAMILY, TEH, KAF, LAM, MEEM, NOON, QAF, WAW } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
+
+/** Feminine nouns written with an open tāʾ (378), with yā abati and ghayābati:
+ * their final vowel is the word's own, unlike that of the verbal tāʾ. */
+export function isNounInOpenTa(word: readonly ReadingPosition[]): boolean {
+  const letters = word.filter((p) => p.base !== DAGGER_ALIF && p.base !== ALEF).map((p) => HAMZA_FAMILY.has(p.base) ? "أ" : String.fromCodePoint(p.base)).join("");
+  return /(?:رحمت|نعمت|لعنت|كلمت|سنت|معصيت|بقيت|قرت|فطرت|شجرت|جنت|بنت|مرأت|أبت|غيبت)$/u.test(letters);
+}
 
 /** Independently recognizable particles whose last consonant is intrinsically
  * sākin. A vowel written there before waṣl is the junction vowel, not a
@@ -11,10 +18,7 @@ export function isLinkingSakinParticle(word: readonly ReadingPosition[]): boolea
   if (stem.at(-1)?.base === TEH && !stem.at(-1)?.tanwin && !stem.at(-1)?.shadda &&
       stem.at(-2)?.vowel === "fatha" && (stem.at(-1)?.vowel === "kasra" || stem.at(-1)?.vowel === "damma") &&
       stem.length >= 4 && (a?.vowel === "fatha" || a?.vowel === "damma")) {
-    // Open feminine nouns (378) have a lexical case vowel. A stop
-    // on one of them must not be treated as a stopped verb.
-    const key = stem.map(p => String.fromCodePoint(p.base)).join("");
-    return !/(?:رحمت|نعمت|لعنت|كلمت|سنت|معصيت|بقيت|قرت|فطرت|شجرت|جنت|بنت|مرأت)$/u.test(key);
+    return !isNounInOpenTa(stem);
   }
   // The nūn in lākin is intrinsically sākin; its connection vowel is
   // governed by the following waṣl (al-Wāfī on 495–498).

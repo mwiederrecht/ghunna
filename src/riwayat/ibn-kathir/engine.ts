@@ -7,39 +7,40 @@ import { crossHamzaRules, withCrossHamzas } from "../common/cross-hamza.js";
 import { withHadihiSila } from "../common/demonstrative-ha.js";
 import { haKinayahRules, withHaKinayah } from "../common/ha-kinayah.js";
 import { inWordHamzaRules, withInWordHamzas } from "../common/inword-hamza.js";
+import { interrogativeWasl } from "../common/interrogative-wasl.js";
 import { lexicalRules } from "../common/lexical-readings.js";
 import { withMergerPartners } from "../common/merger-reading.js";
 import { mimJamRules, withMimJam } from "../common/mim-jam.js";
+import { withNakhluqkum } from "../common/nakhluqkum.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import { silenceHaJunction } from "../common/silence-ha.js";
 import { withSpecialMergers } from "../common/special-mergers.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { taamannaReading } from "../common/taamanna.js";
 import { crossPolicy, inWordPolicy, joinedWaw } from "./hamzas.js";
-import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, interrogativeArticle, MERGER_PAIRS, nakhluqkum, namedTashil, openTaStop, specialMergers } from "./junctions.js";
+import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, MERGER_PAIRS, namedTashil, openTaStop, SPECIAL_MERGERS } from "./junctions.js";
 import type { Transmitter } from "./lexical.js";
 import { explained, joinedWays } from "./explanations.js";
 import { checkOptions } from "./options.js";
 import { ibnKathirReader } from "./reading.js";
 
 const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
-  const sites = specialMergers(reader);
   const output = recitationOutput(MERGER_PAIRS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, lexicalRules, doubledNunLinRules,
     ibnKathirSurahJoin, (reading) => clearConsonantRules(reading, clearConsonants)]);
   return {
     inputProfile: "kfgqpc",
     read: ibnKathirReader(reader, params),
     transforms: [
-      interrogativeArticle, namedTashil,
+      interrogativeWasl, namedTashil,
       (reading, chosen) => withMimJam(reading, chosen, IBN_KATHIR_MIM),
-      (reading, chosen) => withHaKinayah(reading, ibnKathirHaPolicy(chosen)),
+      (reading, chosen) => withHaKinayah(reading, ibnKathirHaPolicy(reader)(chosen)),
       withHadihiSila, withFeminineOpenTaStop, openTaStop(reader),
       stopPerformance, taamannaReading, silenceHaJunction,
       (reading, chosen) => withInWordHamzas(reading, chosen, inWordPolicy),
       joinedWaw(reader),
       (reading, chosen) => withCrossHamzas(reading, chosen, crossPolicy(reader)),
-      (reading, chosen) => withSpecialMergers(reading, chosen, sites),
-      allaiYaisna(reader), nakhluqkum,
+      (reading, chosen) => withSpecialMergers(reading, chosen, SPECIAL_MERGERS[reader]),
+      allaiYaisna(reader), withNakhluqkum,
       (reading, chosen) => withMergerPartners(reading, MERGER_PAIRS, chosen),
     ],
     ...output, label: (annotations, chosen) => joinedWays(output.label!(annotations, chosen)).map(explained),

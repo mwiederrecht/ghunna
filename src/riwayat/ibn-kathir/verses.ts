@@ -69,11 +69,12 @@ const DIVISION: Readonly<Record<number, readonly [string, string]>> = {
   114: ["", "4:3"],
 };
 const numbers = (list: string | undefined) => (list ?? "").split(" ").filter(Boolean).map((entry) => entry.split(/[/:]/u).map(Number) as [number, number]);
-const parsed = new Map(Object.entries(DIVISION).map(([surah, [joins, splits]]) => [Number(surah), { joins: new Map(numbers(joins)), splits: numbers(splits) }]));
+/** Looked up by the engine. The test on idle rows takes entries out. */
+export const DIVISIONS = new Map(Object.entries(DIVISION).map(([surah, [joins, splits]]) => [Number(surah), { joins: new Map(numbers(joins)), splits: numbers(splits) }]));
 
 /** The Kūfan verse and word at which a Meccan verse begins. */
 function start(surah: number, ayah: number): [verse: number, word: number] {
-  const division = parsed.get(surah);
+  const division = DIVISIONS.get(surah);
   if (!division) return [ayah, 0];
   let count = 1, verse = 1, word = 0;
   while (count < ayah) {
@@ -96,7 +97,7 @@ export interface KufanSite {
 /** The Kūfan site of a word given in the count of the Meccan prints. */
 export function kufanSite(reader: Transmitter, surah: number, ayah: number, index: number): KufanSite {
   let [verse, word] = start(surah, ayah), left = index;
-  const joins = parsed.get(surah)?.joins;
+  const joins = DIVISIONS.get(surah)?.joins;
   for (let words = joins?.get(verse); words !== undefined && word + left >= words; words = joins?.get(verse)) {
     left -= words - word;
     verse++; word = 0;

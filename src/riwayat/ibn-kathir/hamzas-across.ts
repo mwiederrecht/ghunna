@@ -35,6 +35,9 @@ export function crossHamzas(word: string, next: string): CrossHamzas | undefined
   return { first: VOWELS[end[2] ?? end[3]!]!, second: VOWELS[start[1]!]!, following, afterLongWaw: /\u064f\u0651?\u0648$/u.test(end[1]) };
 }
 
+/** Bi-s-sūʾi illā, where al-Bazzī's hamzah can merge into the wāw (204). */
+export const SUI_SITES = new Set(["12:53:6"]);
+
 const REPLACEMENT = { fath: "alif", kasr: "ya", damm: "waw" } as const;
 
 /** The ways of one junction, preferred first. Each way is complete: take its

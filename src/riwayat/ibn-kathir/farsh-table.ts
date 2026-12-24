@@ -833,11 +833,6 @@ export const FARSH: readonly FarshRuling[] = [
       same("يَحزُنُهُم", "21:103:1"),
       same("لِيَحزُنَ", "58:10:4"),
     ] },
-  { id: "yahsabanna-kafaru-yabkhalun", poemLines: [579],
-    note: "The two la yahsabanna forms before alladhina kafaru and alladhina yabkhaluna in Al Imran: initial ya.",
-    words: [
-      both("يَحسَبَنَّ", "يَحسِبَنَّ", "3:178:1 3:180:1"),
-    ] },
   { id: "bima-yamaluna-khabir", poemLines: [579],
     note: "Wa-Allahu bima yamaluna khabir in Al Imran: initial ya.",
     words: [
@@ -1397,8 +1392,8 @@ export const FARSH: readonly FarshRuling[] = [
       same("يَكُن", "6:139:12"),
       same("مَيتَةً", "6:145:14"),
     ] },
-  { id: "tadhakkarun-sirati", poemLines: [677],
-    note: "Tadhakkaruna with one initial ta wherever it occurs has doubled dhal; wa-anna hadha sirati in al-Anam has hamza fath and doubled nun.",
+  { id: "tadhakkarun-sirati", poemLines: [677, 681],
+    note: "Tadhakkaruna with one initial ta wherever it occurs has doubled dhal, also at the opening of al-Araf without a ya before it; wa-anna hadha sirati in al-Anam has hamza fath and doubled nun.",
     everywhere: { from: /^تَذَكَّرُونَ/u, to: "تَذَّكَّرُونَ" },
     words: [
       same("وَأَنَّ", "6:153:0"),
@@ -1413,11 +1408,6 @@ export const FARSH: readonly FarshRuling[] = [
     note: "Dinan qayyiman in al-Anam: qaf fath and doubled ya kasra.",
     words: [
       both("قِيَمٗا", "قَيِّمٗا", "6:161:8"),
-    ] },
-  { id: "tadhakkarun-araf", poemLines: [681],
-    note: "Tadhakkaruna at the opening of al-Araf: no initial ya before the ta and doubled dhal.",
-    words: [
-      both("تَذَكَّرُونَ", "تَذَّكَّرُونَ", "7:3:13"),
     ] },
   { id: "tukhrajun-libasu", poemLines: [682, 683],
     note: "Tukhrajun in al-Araf, al-Zukhruf and the first al-Rum passage has ta damma and ra fath; yukhrajun in al-Jathiya has ya damma and ra fath; libasu al-taqwa in al-Araf has nominative sin.",
@@ -1624,7 +1614,6 @@ export const FARSH: readonly FarshRuling[] = [
   { id: "la-tahsabanna-sabaqu-mujizin", poemLines: [720],
     note: "Wa-la tahsabanna alladhina kafaru sabaqu in al-Anfal and la tahsabanna alladhina kafaru mujizin in al-Nur: initial ta in each.",
     words: [
-      both("تَحسَبَنَّ", "تَحسِبَنَّ", "24:57:1"),
       both("يَحسَبَنَّ", "تَحسِبَنَّ", "8:59:1"),
     ] },
   { id: "innahum-salm", poemLines: [721],
@@ -1882,7 +1871,6 @@ export const FARSH: readonly FarshRuling[] = [
     note: "Fa-sri in Hud, al-Hijr and al-Dukhan and an isri in Ta Ha and al-Shuara: initial hamza is wasl, with kasra on a fresh start; connected an has nun kasra before it.",
     words: [
       both("فَأَسرِ", "فَٱسرِ", "11:81:8 15:65:0 44:23:0"),
-      both("أَن", "أَنِ", "20:77:4 26:52:3"),
       both("أَسرِ", "ٱسرِ", "20:77:5 26:52:4"),
     ] },
   { id: "lamma-yarjiu", poemLines: [767, 768],

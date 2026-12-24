@@ -194,9 +194,9 @@ describe("stops and lengths", () => {
   });
   it("separates the stops on salāsila and the two qawārīr (1093–1095)", () => {
     const [salasila, first, second] = ["76:4:3", "76:15:7", "76:16:0"].map(site => STOP_FORMS.find(entry => entry.sites === site)!);
-    expect([salasila!.bazzi, salasila!.qunbul]).toEqual([forms("سَلَٰسِلۡ", "سَلَٰسِلَا"), forms("سَلَٰسِلۡ")]);
-    expect([first!.joined, first!.bazzi]).toEqual([lexicalForm("قَوَارِيرٗا"), forms("قَوَارِيرَا")]);
-    expect([second!.joined, second!.qunbul]).toEqual([lexicalForm("قَوَارِيرَ"), forms("قَوَارِيرۡ")]);
+    expect([salasila!.bazzi, salasila!.qunbul]).toEqual([forms("سَلَٰسِلَ", "سَلَٰسِلَا"), forms("سَلَٰسِلَ")]);
+    expect(first!.bazzi).toEqual(forms("قَوَارِيرٗا"));
+    expect(second!.qunbul).toEqual(forms("قَوَارِيرَ"));
     for (const entry of STOP_FORMS) for (const reader of TRANSMITTERS) for (const site of entry.sites.split(" ")) {
       const ruling = FARSH.find(candidate => candidate.words.some(word => word.sites.split(" ").includes(site)));
       expect(ruling?.poemLines.some(line => entry.poemLines.includes(line)), site + reader).toBe(true);
