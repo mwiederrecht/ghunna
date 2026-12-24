@@ -42,6 +42,14 @@ describe("the rāʾ where rawm is open (357)", () => {
   });
 });
 
+// Al-Nashr II, 109–110: an asri with waṣl is light at a stop; fa-asri and
+// yasri have both weights, the light first.
+it("stops on asri, fa-sri and yasri as al-Nashr has it", () => {
+  for (const [s, a, w] of [[20, 76, 5], [26, 52, 4]] as const) expect([ra(s, a, w).rule, ra(s, a, w).wajh], `${s}:${a}`).toEqual(["ra-tarqiq", undefined]);
+  for (const [s, a, w] of [[11, 80, 8], [15, 65, 0], [44, 22, 0], [89, 4, 2]] as const)
+    expect(ra(s, a, w), `${s}:${a}`).toMatchObject({ rule: "ra-tarqiq", wajh: { selected: "tarqiq", options: ["tarqiq", "tafkhim"] } });
+});
+
 it("names the qalqalah at the end of the letter name ṣād", () => {
   const rules = (s: number, stopAt?: number) => annotateVerse(s, 1, { corpus, riwayah: QALUN, ...(stopAt === undefined ? {} : { stopAt }) }).annotations
     .filter(i => i.rule.startsWith("qalqalah") && i.range[1] <= [...corpus.get(s, 1)!.split(" ")[0]!].length).map(i => i.rule);
