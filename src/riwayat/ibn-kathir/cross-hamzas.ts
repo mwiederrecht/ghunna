@@ -62,3 +62,15 @@ export const BAZZI_LENGTH_PAIRS = [
   { lines: [168, 169, 170, 202, 203, 204, 205, 208], firstHamza: "dropped", munfasil: 2, preceding: [2, 4] },
   { lines: [168, 169, 170, 202, 203, 204, 205, 208], firstHamza: "softened", munfasil: 2, preceding: [4, 2] },
 ] as const;
+
+/** Al-Wafi on 202–205 reports a dispute about which of two identical
+ * fath hamzas is omitted. The table above uses the majority attribution;
+ * the minority attributes the omission to the second hamza. This is a
+ * distinction in analysis of the same transmitted junction, not a third
+ * independently selectable length. */
+export const SAME_FATH_OMISSION_ATTRIBUTION = {
+  lines: [202, 203, 204, 205],
+  preferred: "first-hamza-omitted",
+  alternativeAnalysis: "second-hamza-omitted",
+  source: "al-Wafi on 202–205",
+} as const;

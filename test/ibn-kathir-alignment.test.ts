@@ -33,10 +33,19 @@ function corpus(path: string): Map<number, WordRef[]> {
 }
 
 function count(rows: ReturnType<typeof alignmentLedger>) {
+  // This is a textual inventory only: matching after removal of signs is
+  // not evidence that the two transmitted sounds or their lengths match.
+  const withoutOutcomeMarks = (s: string) => s.normalize("NFC")
+    .replace(/[\u0640\u0653\u06d6-\u06dc\u06df\u06e2\u06e9\u06ea\u06ec\u06ed]/gu, "");
   return { exact: rows.filter(x => x.strength === "exact-skeleton").length,
     weak: rows.filter(x => x.strength === "weak-skeleton").length,
     targetOnly: rows.filter(x => x.strength === "target-only").length,
     sourceOnly: rows.filter(x => x.strength === "source-only").length,
+    targetWords: rows.filter(x => x.target).length,
+    sourceWords: rows.filter(x => x.source).length,
+    exactPrintDifferent: rows.filter(x => x.strength === "exact-skeleton" && x.printDiffers).length,
+    exactDifferentOnlyInRemovedSigns: rows.filter(x => x.strength === "exact-skeleton" && x.printDiffers &&
+      withoutOutcomeMarks(x.target!.print) === withoutOutcomeMarks(x.source!.print)).length,
     printDifferent: rows.filter(x => x.printDiffers).length };
 }
 

@@ -244,6 +244,120 @@ export const REVIEWED_QUNBUL_HAFS_RUM_NUDHIQ = {
   surah: 30, qunbul: { ayah: 40, word: 9 }, hafs: { ayah: 41, word: 9 }, entry: "liyudhiqahum-rum", lines: [958],
 } as const;
 
+export const REVIEWED_QUNBUL_HAFS_LUQMAN_SABA = [
+  { surah: 31, qunbul: { ayah: 19, word: 14 }, hafs: { ayah: 20, word: 14 }, entry: "nimatan-bahru-khalaqahu", lines: [962, 963] },
+  { surah: 31, qunbul: { ayah: 29, word: 7 }, hafs: { ayah: 30, word: 7 }, entry: "muajjizin-taduna", lines: [901, 902] },
+  { surah: 33, qunbul: { ayah: 30, word: 7 }, hafs: { ayah: 30, word: 7 }, entry: "iswa-nudaif-aladhaba", lines: [971, 972] },
+  { surah: 33, qunbul: { ayah: 36, word: 11 }, hafs: { ayah: 36, word: 11 }, entry: "qirna-takuna-khatim-sadata", lines: [973, 974] },
+  { surah: 33, qunbul: { ayah: 68, word: 7 }, hafs: { ayah: 68, word: 7 }, entry: "qirna-takuna-khatim-sadata", lines: [973, 974] },
+  { surah: 34, qunbul: { ayah: 17, word: 5 }, hafs: { ayah: 17, word: 5 }, entry: "masakinihim-yujza", lines: [978, 979] },
+  { surah: 34, qunbul: { ayah: 40, word: 1 }, hafs: { ayah: 40, word: 1 }, entry: "nahshuruhum-named", lines: [667] },
+  { surah: 34, qunbul: { ayah: 40, word: 4 }, hafs: { ayah: 40, word: 4 }, entry: "nahshuruhum-named", lines: [667] },
+] as const;
+export const REVIEWED_QUNBUL_HAFS_SAJDA_HAMZAS = [
+  { surah: 32, qunbul: { ayah: 9, word: 1 }, hafs: { ayah: 10, word: 1 } },
+  { surah: 32, qunbul: { ayah: 9, word: 5 }, hafs: { ayah: 10, word: 5 } },
+].map(site => ({ ...site, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201], pairedLines: [789, 790, 791, 792, 793] }));
+export const REVIEWED_QUNBUL_HAFS_SABA_YASIN_WEAK = [
+  { surah: 34, qunbul: { ayah: 31, word: 6 }, hafs: { ayah: 31, word: 6 }, entry: "quran", lines: [502] },
+  { surah: 36, qunbul: { ayah: 1, word: 1 }, hafs: { ayah: 2, word: 0 }, entry: "quran", lines: [502] },
+  { surah: 36, qunbul: { ayah: 68, word: 10 }, hafs: { ayah: 69, word: 10 }, entry: "quran", lines: [502] },
+] as const;
+/** The equivalent words in Ya Sin have different whitespace segmentation. */
+export const YASIN_SPLIT_QUESTION = {
+  surah: 36, target: [{ ayah: 21, word: 0 }, { ayah: 21, word: 1 }], hafs: [{ ayah: 22, word: 0 }],
+  phrase: "wa-ma liya la abudu", lines: [419],
+  question: "Resolve the two-to-one span before attributing its sound and possessive-ya reading.",
+} as const;
+
+export const REVIEWED_QUNBUL_HAFS_SAFFAT_ZUKHRUF = [
+  { surah: 38, qunbul: { ayah: 52, word: 2 }, hafs: { ayah: 53, word: 2 }, entry: "yuaduna-sad-qaf", lines: [1002] },
+  { surah: 40, qunbul: { ayah: 52, word: 2 }, hafs: { ayah: 52, word: 2 }, entry: "la-tanfau-hudan-rahmatan", lines: [960] },
+  { surah: 40, qunbul: { ayah: 58, word: 12 }, hafs: { ayah: 58, word: 12 }, entry: "fattaliu-udkhulu-yatadhakkarun", lines: [1012, 1013, 1014] },
+  { surah: 42, qunbul: { ayah: 23, word: 11 }, hafs: { ayah: 25, word: 11 }, entry: "kadhalika-yuha-yafalun", lines: [1018] },
+  { surah: 43, qunbul: { ayah: 18, word: 4 }, hafs: { ayah: 19, word: 4 }, entry: "yanshau-inda-ashahidu", lines: [1021, 1022] },
+  { surah: 43, qunbul: { ayah: 71, word: 8 }, hafs: { ayah: 71, word: 8 }, entry: "tashtahi-yurjaun-qilahu", lines: [1027, 1028] },
+  { surah: 43, qunbul: { ayah: 85, word: 12 }, hafs: { ayah: 85, word: 12 }, entry: "tashtahi-yurjaun-qilahu", lines: [1027, 1028] },
+] as const;
+export const REVIEWED_QUNBUL_HAFS_SAFFAT_HAMZAS = ([[16,0], [16,5], [53,0], [53,5]] as const).map(([ayah, word]) => ({
+  surah: 37, qunbul: { ayah, word }, hafs: { ayah, word }, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201], pairedLines: [789, 790, 791, 792, 793],
+}));
+export const REVIEWED_QUNBUL_HAFS_SAFFAT_ZUKHRUF_WEAK = [
+  ...([[38,1,1,1,1], [39,26,5,27,5], [39,27,0,28,0], [41,2,3,3,3], [41,25,6,26,6], [41,43,2,44,2], [42,5,3,7,3], [43,2,2,3,2], [43,30,4,31,4]] as const).map(([surah, qa, qw, ha, hw]) => ({ surah, qunbul: { ayah: qa, word: qw }, hafs: { ayah: ha, word: hw }, entry: "quran", lines: [502] })),
+] as const;
+export const REVIEWED_QUNBUL_HAFS_SAFFAT_SAD_HAMZA_WEAK = [
+  { surah: 37, qunbul: { ayah: 52, word: 1 }, hafs: { ayah: 52, word: 1 }, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201] },
+  { surah: 38, qunbul: { ayah: 7, word: 0 }, hafs: { ayah: 8, word: 0 }, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201] },
+] as const;
+export const SAFFAT_SPLIT_QUESTION = {
+  surah: 37, target: [{ ayah: 17, word: 0 }, { ayah: 17, word: 1 }], hafs: [{ ayah: 17, word: 0 }],
+  entry: "zinati-kawakibi-yasmaun", lines: [995, 996], question: "The conjunction and abau-na are split in both transmitter prints and joined in Hafs; verify the span and the sourced waw reading.",
+} as const;
+export const GHAFIR_SPLIT_QUESTION = {
+  surah: 40, target: [{ ayah: 26, word: 12 }], hafs: [{ ayah: 26, word: 12 }, { ayah: 26, word: 13 }],
+  entry: "wa-an-yazhar-ghafir", lines: [1010, 1011], question: "The transmitted wa-an differs from Hafs aw an and the editions segment the phrase differently.",
+} as const;
+
+export const REVIEWED_QUNBUL_HAFS_AHQAF_QAF = [
+  { surah: 46, qunbul: { ayah: 15, word: 2 }, hafs: { ayah: 16, word: 2 }, entry: "yutaqabbalu-ahsanu-yutajawazu", lines: [1034] },
+  { surah: 46, qunbul: { ayah: 15, word: 7 }, hafs: { ayah: 16, word: 7 }, entry: "yutaqabbalu-ahsanu-yutajawazu", lines: [1034] },
+  { surah: 46, qunbul: { ayah: 24, word: 7 }, hafs: { ayah: 25, word: 7 }, entry: "la-tara-masakinahum", lines: [1036] },
+  ...([0, 3, 4, 5] as const).map(word => ({ surah: 48, qunbul: { ayah: 9, word }, hafs: { ayah: 9, word }, entry: "liyuminu-wayuazziru", lines: [1041] })),
+  { surah: 48, qunbul: { ayah: 10, word: 22 }, hafs: { ayah: 10, word: 22 }, entry: "liyuminu-wayuazziru", lines: [1041] },
+  { surah: 49, qunbul: { ayah: 18, word: 9 }, hafs: { ayah: 18, word: 9 }, entry: "yamaluna-naqulu-idbari", lines: [1044] },
+  { surah: 50, qunbul: { ayah: 32, word: 2 }, hafs: { ayah: 32, word: 2 }, entry: "yuaduna-sad-qaf", lines: [1002] },
+] as const;
+export const REVIEWED_QUNBUL_HAFS_QAF_WAQIA_HAMZAS = [
+  { surah: 50, qunbul: { ayah: 3, word: 0 }, hafs: { ayah: 3, word: 0 }, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201] },
+  { surah: 56, qunbul: { ayah: 50, word: 5 }, hafs: { ayah: 47, word: 7 }, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201] },
+] as const;
+export const REVIEWED_QUNBUL_HAFS_AHQAF_HASHR_WEAK = [
+  { surah: 46, qunbul: { ayah: 14, word: 3 }, hafs: { ayah: 15, word: 3 }, entry: "sa-atu-husnan", lines: [1033] },
+  { surah: 46, qunbul: { ayah: 19, word: 6 }, hafs: { ayah: 20, word: 6 }, entry: "aadhhabtum", lines: [186, 187, 188] },
+  { surah: 47, qunbul: { ayah: 16, word: 10 }, hafs: { ayah: 15, word: 10 }, entry: "qatalu-asin", lines: [1038, 1039] },
+  { surah: 53, qunbul: { ayah: 20, word: 0 }, hafs: { ayah: 20, word: 0 }, entry: "tumarunahu-manaata-diaza", lines: [1050, 1051] },
+  { surah: 53, qunbul: { ayah: 46, word: 2 }, hafs: { ayah: 47, word: 2 }, entry: "yaraw-nashaata", lines: [952] },
+  { surah: 56, qunbul: { ayah: 65, word: 2 }, hafs: { ayah: 62, word: 2 }, entry: "yaraw-nashaata", lines: [952] },
+  ...([[46,28,7,29,7], [47,25,2,24,2], [50,1,1,1,1], [50,45,9,45,9], [54,17,2,17,2], [54,22,2,22,2], [54,32,2,32,2], [54,40,2,40,2], [55,1,2,2,1], [56,80,1,77,1], [59,21,3,21,3]] as const).map(([surah,qa,qw,ha,hw]) => ({ surah, qunbul: { ayah: qa, word: qw }, hafs: { ayah: ha, word: hw }, entry: "quran", lines: [502] })),
+] as const;
+export const REVIEWED_QUNBUL_HAFS_QAMAR_HAMZA_WEAK = [
+  { surah: 54, qunbul: { ayah: 25, word: 0 }, hafs: { ayah: 25, word: 0 }, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201] },
+] as const;
+export const REVIEWED_QUNBUL_HAFS_QAMAR_JAA_ALA = {
+  surah: 54, qunbul: { ayah: 41, word: 2 }, hafs: { ayah: 41, word: 2 }, entry: "jaa-ala", lines: [206, 207],
+} as const;
+export const REVIEWED_BAZZI_HAFS_TUNDHIRA = {
+  surah: 46, bazzi: { ayah: 11, word: 11 }, hafs: { ayah: 12, word: 11 }, entry: "li-tundhira-ahqaf", lines: [992],
+} as const;
+
+export const REVIEWED_QUNBUL_HAFS_SAFF_ALAQ = [
+  { surah: 69, qunbul: { ayah: 41, word: 6 }, hafs: { ayah: 41, word: 6 }, entry: "yuminuna-yadhdhakkarun-taruju", lines: [1080] },
+  { surah: 69, qunbul: { ayah: 42, word: 5 }, hafs: { ayah: 42, word: 5 }, entry: "yuminuna-yadhdhakkarun-taruju", lines: [1080] },
+  { surah: 72, qunbul: { ayah: 17, word: 7 }, hafs: { ayah: 17, word: 7 }, entry: "anna-masajida-naslukh-qala", lines: [1085, 1086] },
+  { surah: 74, qunbul: { ayah: 33, word: 1 }, hafs: { ayah: 33, word: 1 }, entry: "rijza-idha-dabara", lines: [1090, 1091] },
+  { surah: 75, qunbul: { ayah: 19, word: 2 }, hafs: { ayah: 20, word: 2 }, entry: "bariqa-yuhibbuna-tumna", lines: [1092] },
+  { surah: 75, qunbul: { ayah: 20, word: 0 }, hafs: { ayah: 21, word: 0 }, entry: "bariqa-yuhibbuna-tumna", lines: [1092] },
+  { surah: 75, qunbul: { ayah: 36, word: 5 }, hafs: { ayah: 37, word: 5 }, entry: "bariqa-yuhibbuna-tumna", lines: [1092] },
+  { surah: 76, qunbul: { ayah: 30, word: 1 }, hafs: { ayah: 30, word: 1 }, entry: "aliyahum-khudrin-istabraqu", lines: [1096, 1097, 1098] },
+  { surah: 81, qunbul: { ayah: 24, word: 4 }, hafs: { ayah: 24, word: 4 }, entry: "bizanin-addalaka-yawmu", lines: [1104], note: "Both Ibn Kathir JSON prints have an extra dad before the source's za; see PRINT_SLIPS." },
+  { surah: 88, qunbul: { ayah: 11, word: 1 }, hafs: { ayah: 11, word: 1 }, entry: "tuthiruna-yusmau-laghiya", lines: [1108, 1109, 1110] },
+] as const;
+export const REVIEWED_QUNBUL_HAFS_NAZIAT_HAMZAS = [
+  { surah: 79, qunbul: { ayah: 10, word: 1 }, hafs: { ayah: 10, word: 1 } },
+  { surah: 79, qunbul: { ayah: 11, word: 0 }, hafs: { ayah: 11, word: 0 } },
+].map(site => ({ ...site, entry: "two-hamzas-one-word", lines: [183, 184, 195, 196, 197, 198, 200, 201], pairedLines: [789, 790, 791, 792, 793] }));
+export const REVIEWED_QUNBUL_HAFS_SAFF_ALAQ_WEAK = [
+  { surah: 61, qunbul: { ayah: 14, word: 4 }, hafs: { ayah: 14, word: 4 }, entry: "ansaran-lillah-tunjikum", lines: [1071] },
+  { surah: 61, qunbul: { ayah: 14, word: 5 }, hafs: { ayah: 14, word: 5 }, entry: "ansaran-lillah-tunjikum", lines: [1071] },
+  { surah: 72, qunbul: { ayah: 20, word: 0 }, hafs: { ayah: 20, word: 0 }, entry: "anna-masajida-naslukh-qala", lines: [1085, 1086] },
+  { surah: 74, qunbul: { ayah: 33, word: 2 }, hafs: { ayah: 33, word: 2 }, entry: "rijza-idha-dabara", lines: [1090, 1091] },
+  ...([[72,1,11,1,11], [73,3,4,4,4], [73,20,29,20,29], [75,16,9,17,3], [75,17,3,18,3], [76,23,4,23,4], [84,21,3,21,3], [85,21,2,21,2]] as const).map(([surah,qa,qw,ha,hw]) => ({ surah, qunbul: { ayah: qa, word: qw }, hafs: { ayah: ha, word: hw }, entry: "quran", lines: [502] })),
+] as const;
+export const REVIEWED_QUNBUL_HAFS_MULK_ALAQ_WEAK = [
+  { surah: 67, qunbul: { ayah: 17, word: 0 }, hafs: { ayah: 16, word: 0 }, entry: "aamantum-araf-and-nushur-aamintum", lines: [189, 190, 191] },
+  { surah: 96, qunbul: { ayah: 7, word: 1 }, hafs: { ayah: 7, word: 1 }, entry: "raahu-istaghna", lines: [1115] },
+] as const;
+
 export const REVIEWED_QUNBUL_HAFS_ARAF_HAMZA = {
   surah: 7, qunbul: { ayah: 122, word: 2 }, hafs: { ayah: 123, word: 2 },
   entry: "aamantum-araf-and-nushur-aamintum", lines: [189, 190, 191],
@@ -284,7 +398,7 @@ export const REVIEWED_QUNBUL_HAFS_BAQARA_WEAK = [
 /** Remove only cited pairs; reject a missing or stale ledger reference. */
 function remainingSharedHafs(rows: readonly ResidualReference[]): ResidualReference[] {
   const reviewed = new Set<number>();
-  for (const site of [...REVIEWED_QUNBUL_HAFS, ...REVIEWED_QUNBUL_HAFS_AL_IMRAN, ...REVIEWED_QUNBUL_HAFS_NISA, ...REVIEWED_QUNBUL_HAFS_ANAM, ...REVIEWED_QUNBUL_HAFS_ARAF, ...REVIEWED_QUNBUL_HAFS_ANFAL, ...REVIEWED_QUNBUL_HAFS_TAWBA, ...REVIEWED_QUNBUL_HAFS_YUNUS_HUD, ...REVIEWED_QUNBUL_HAFS_YUSUF, ...REVIEWED_QUNBUL_HAFS_RAD, ...REVIEWED_QUNBUL_HAFS_RAD_HAMZAS, ...REVIEWED_QUNBUL_HAFS_HIJR_NAHL, ...REVIEWED_QUNBUL_HAFS_ISRA, ...REVIEWED_QUNBUL_HAFS_ISRA_HAMZAS, ...REVIEWED_QUNBUL_HAFS_KAHF_TAHA, ...REVIEWED_QUNBUL_HAFS_MARYAM_HAMZA, ...REVIEWED_QUNBUL_HAFS_ANBIYA_SHUARA, ...REVIEWED_QUNBUL_HAFS_MUMINUN_HAMZAS, ...REVIEWED_QUNBUL_HAFS_ANBIYA_SHUARA_JOIN, ...REVIEWED_QUNBUL_HAFS_NAML_RUM, ...REVIEWED_QUNBUL_HAFS_NAML_HAMZA]) {
+  for (const site of [...REVIEWED_QUNBUL_HAFS, ...REVIEWED_QUNBUL_HAFS_AL_IMRAN, ...REVIEWED_QUNBUL_HAFS_NISA, ...REVIEWED_QUNBUL_HAFS_ANAM, ...REVIEWED_QUNBUL_HAFS_ARAF, ...REVIEWED_QUNBUL_HAFS_ANFAL, ...REVIEWED_QUNBUL_HAFS_TAWBA, ...REVIEWED_QUNBUL_HAFS_YUNUS_HUD, ...REVIEWED_QUNBUL_HAFS_YUSUF, ...REVIEWED_QUNBUL_HAFS_RAD, ...REVIEWED_QUNBUL_HAFS_RAD_HAMZAS, ...REVIEWED_QUNBUL_HAFS_HIJR_NAHL, ...REVIEWED_QUNBUL_HAFS_ISRA, ...REVIEWED_QUNBUL_HAFS_ISRA_HAMZAS, ...REVIEWED_QUNBUL_HAFS_KAHF_TAHA, ...REVIEWED_QUNBUL_HAFS_MARYAM_HAMZA, ...REVIEWED_QUNBUL_HAFS_ANBIYA_SHUARA, ...REVIEWED_QUNBUL_HAFS_MUMINUN_HAMZAS, ...REVIEWED_QUNBUL_HAFS_ANBIYA_SHUARA_JOIN, ...REVIEWED_QUNBUL_HAFS_NAML_RUM, ...REVIEWED_QUNBUL_HAFS_NAML_HAMZA, ...REVIEWED_QUNBUL_HAFS_LUQMAN_SABA, ...REVIEWED_QUNBUL_HAFS_SAJDA_HAMZAS, ...REVIEWED_QUNBUL_HAFS_SAFFAT_ZUKHRUF, ...REVIEWED_QUNBUL_HAFS_SAFFAT_HAMZAS, ...REVIEWED_QUNBUL_HAFS_AHQAF_QAF, ...REVIEWED_QUNBUL_HAFS_QAF_WAQIA_HAMZAS, ...REVIEWED_QUNBUL_HAFS_SAFF_ALAQ, ...REVIEWED_QUNBUL_HAFS_NAZIAT_HAMZAS]) {
     for (const [side, ref] of [["target", site.qunbul], ["source", site.hafs]] as const) {
       const found = rows.flatMap((row, i) => row.surah === site.surah && row.strength === `${side}-only` &&
         row[side]?.ayah === ref.ayah && row[side]?.word === ref.word ? [i] : []);
@@ -292,7 +406,7 @@ function remainingSharedHafs(rows: readonly ResidualReference[]): ResidualRefere
       reviewed.add(found[0]!);
     }
   }
-  for (const site of [...REVIEWED_QUNBUL_HAFS_IBRAHIM, ...REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, ...REVIEWED_QUNBUL_HAFS_ZAKARIYYA, ...REVIEWED_QUNBUL_HAFS_NISA_WEAK, ...REVIEWED_QUNBUL_HAFS_MAIDA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANAM_WEAK, ...REVIEWED_QUNBUL_HAFS_ARAF_WEAK, ...REVIEWED_QUNBUL_HAFS_TAWBA_WEAK, ...REVIEWED_QUNBUL_HAFS_YUNUS_WEAK, ...REVIEWED_QUNBUL_HAFS_YUSUF_WEAK, ...REVIEWED_QUNBUL_HAFS_RAD_WEAK, ...REVIEWED_QUNBUL_HAFS_HIJR_NAHL_WEAK, ...REVIEWED_QUNBUL_HAFS_ISRA_WEAK, ...REVIEWED_QUNBUL_HAFS_KAHF_TAHA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANBIYA_SHUARA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANBIYA_JOIN_WEAK, ...REVIEWED_QUNBUL_HAFS_NAML_RUM_WEAK, ...REVIEWED_QUNBUL_HAFS_NAML_ILAH]) {
+  for (const site of [...REVIEWED_QUNBUL_HAFS_IBRAHIM, ...REVIEWED_QUNBUL_HAFS_BAQARA_WEAK, ...REVIEWED_QUNBUL_HAFS_ZAKARIYYA, ...REVIEWED_QUNBUL_HAFS_NISA_WEAK, ...REVIEWED_QUNBUL_HAFS_MAIDA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANAM_WEAK, ...REVIEWED_QUNBUL_HAFS_ARAF_WEAK, ...REVIEWED_QUNBUL_HAFS_TAWBA_WEAK, ...REVIEWED_QUNBUL_HAFS_YUNUS_WEAK, ...REVIEWED_QUNBUL_HAFS_YUSUF_WEAK, ...REVIEWED_QUNBUL_HAFS_RAD_WEAK, ...REVIEWED_QUNBUL_HAFS_HIJR_NAHL_WEAK, ...REVIEWED_QUNBUL_HAFS_ISRA_WEAK, ...REVIEWED_QUNBUL_HAFS_KAHF_TAHA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANBIYA_SHUARA_WEAK, ...REVIEWED_QUNBUL_HAFS_ANBIYA_JOIN_WEAK, ...REVIEWED_QUNBUL_HAFS_NAML_RUM_WEAK, ...REVIEWED_QUNBUL_HAFS_NAML_ILAH, ...REVIEWED_QUNBUL_HAFS_SABA_YASIN_WEAK, ...REVIEWED_QUNBUL_HAFS_SAFFAT_ZUKHRUF_WEAK, ...REVIEWED_QUNBUL_HAFS_SAFFAT_SAD_HAMZA_WEAK, ...REVIEWED_QUNBUL_HAFS_AHQAF_HASHR_WEAK, ...REVIEWED_QUNBUL_HAFS_QAMAR_HAMZA_WEAK, ...REVIEWED_QUNBUL_HAFS_SAFF_ALAQ_WEAK]) {
     const found = rows.flatMap((row, i) => row.surah === site.surah && row.strength === "weak-skeleton" &&
       row.target?.ayah === site.qunbul.ayah && row.target.word === site.qunbul.word &&
       row.source?.ayah === site.hafs.ayah && row.source.word === site.hafs.word ? [i] : []);
@@ -315,11 +429,19 @@ export function remainingQunbulHafs(rows: readonly ResidualReference[]): Residua
     row.source?.ayah === s.hafs.ayah && row.source.word === s.hafs.word ? [i] : []);
   if (found.length !== 1) throw new Error("Missing or duplicate Qunbul–Hafs Araf hamza");
   const reviewed = new Set(found);
-  const special = REVIEWED_QUNBUL_HAFS_JAA_ALA;
+  for (const special of [REVIEWED_QUNBUL_HAFS_JAA_ALA, REVIEWED_QUNBUL_HAFS_QAMAR_JAA_ALA]) {
   for (const [side, ref] of [["target", special.qunbul], ["source", special.hafs]] as const) {
     const matches = remaining.flatMap((row, i) => row.surah === special.surah && row.strength === `${side}-only` &&
       row[side]?.ayah === ref.ayah && row[side]?.word === ref.word ? [i] : []);
     if (matches.length !== 1 || reviewed.has(matches[0]!)) throw new Error("Missing or duplicate jaa ala word");
+    reviewed.add(matches[0]!);
+  }
+  }
+  for (const site of REVIEWED_QUNBUL_HAFS_MULK_ALAQ_WEAK) {
+    const matches = remaining.flatMap((row, i) => row.surah === site.surah && row.strength === "weak-skeleton" &&
+      row.target?.ayah === site.qunbul.ayah && row.target.word === site.qunbul.word &&
+      row.source?.ayah === site.hafs.ayah && row.source.word === site.hafs.word ? [i] : []);
+    if (matches.length !== 1 || reviewed.has(matches[0]!)) throw new Error("Missing or duplicate Qunbul Mulk or Alaq weak pair");
     reviewed.add(matches[0]!);
   }
   const rum = REVIEWED_QUNBUL_HAFS_RUM_NUDHIQ;
@@ -370,6 +492,22 @@ export const REVIEWED_BAZZI_HAFS_HAMZAS = [
   { surah: 24, bazzi: { ayah: 33, word: 31 }, hafs: { ayah: 33, word: 31 }, entry: "same-kasr", strength: "weak-skeleton" },
   { surah: 25, bazzi: { ayah: 57, word: 8 }, hafs: { ayah: 57, word: 8 }, entry: "same-fath", strength: "gap-pair" },
   { surah: 26, bazzi: { ayah: 187, word: 4 }, hafs: { ayah: 187, word: 4 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 32, bazzi: { ayah: 4, word: 3 }, hafs: { ayah: 5, word: 3 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 33, bazzi: { ayah: 24, word: 7 }, hafs: { ayah: 24, word: 7 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 33, bazzi: { ayah: 32, word: 5 }, hafs: { ayah: 32, word: 5 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 33, bazzi: { ayah: 55, word: 10 }, hafs: { ayah: 55, word: 10 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 34, bazzi: { ayah: 9, word: 21 }, hafs: { ayah: 9, word: 21 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 34, bazzi: { ayah: 40, word: 6 }, hafs: { ayah: 40, word: 6 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 35, bazzi: { ayah: 45, word: 18 }, hafs: { ayah: 45, word: 18 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 38, bazzi: { ayah: 14, word: 2 }, hafs: { ayah: 15, word: 2 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 40, bazzi: { ayah: 77, word: 24 }, hafs: { ayah: 78, word: 24 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 43, bazzi: { ayah: 84, word: 3 }, hafs: { ayah: 84, word: 3 }, entry: "same-kasr", strength: "weak-skeleton" },
+  { surah: 46, bazzi: { ayah: 31, word: 13 }, hafs: { ayah: 32, word: 13 }, entry: "same-damm", strength: "gap-pair" },
+  { surah: 47, bazzi: { ayah: 19, word: 8 }, hafs: { ayah: 18, word: 8 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 54, bazzi: { ayah: 41, word: 1 }, hafs: { ayah: 41, word: 1 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 57, bazzi: { ayah: 13, word: 41 }, hafs: { ayah: 14, word: 14 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 63, bazzi: { ayah: 11, word: 5 }, hafs: { ayah: 11, word: 5 }, entry: "same-fath", strength: "gap-pair" },
+  { surah: 80, bazzi: { ayah: 22, word: 2 }, hafs: { ayah: 22, word: 2 }, entry: "same-fath", strength: "gap-pair" },
 ].map(site => ({ ...site, lines: [202, 203, 204, 205, 206, 207, 208] }));
 
 export function remainingBazziHafs(rows: readonly ResidualReference[]): ResidualReference[] {
@@ -390,6 +528,13 @@ export function remainingBazziHafs(rows: readonly ResidualReference[]): Residual
       if (matches.length !== 1 || reviewed.has(matches[0]!)) throw new Error(`Missing or duplicate ${side} at ${site.surah}:${site.bazzi.ayah}:${site.bazzi.word}`);
       reviewed.add(matches[0]!);
     }
+  }
+  const tundhira = REVIEWED_BAZZI_HAFS_TUNDHIRA;
+  for (const [side, ref] of [["target", tundhira.bazzi], ["source", tundhira.hafs]] as const) {
+    const matches = remaining.flatMap((row, i) => row.surah === tundhira.surah && row.strength === `${side}-only` &&
+      row[side]?.ayah === ref.ayah && row[side]?.word === ref.word ? [i] : []);
+    if (matches.length !== 1 || reviewed.has(matches[0]!)) throw new Error("Missing or duplicate Bazzi tundhira");
+    reviewed.add(matches[0]!);
   }
   const special = REVIEWED_BAZZI_HAFS_BISUI_ILLA;
   const matched = remaining.flatMap((row, i) => row.surah === special.surah && row.strength === "weak-skeleton" &&

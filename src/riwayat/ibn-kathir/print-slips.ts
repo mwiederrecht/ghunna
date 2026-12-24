@@ -8,6 +8,13 @@ export const PRINT_SLIPS = [
     discrepancy: "The printed second verb gives the zay fath and places kasra on nun; the selected reading has zay kasra in the passive verb.",
     sources: ["al-Wafi on Shatibiyyah 610", "Siraj al-Qari 1:195", "al-Nashr 2:252"],
   },
+  ...(["bazzi", "qunbul"] as const).map(edition => ({
+    edition, surah: 81, ayah: 24, word: 4,
+    entry: "bizanin-addalaka-yawmu", lines: [1104],
+    comparison: { bazzi: { ayah: 24, word: 4 }, hafs: { ayah: 24, word: 4 } },
+    discrepancy: "The JSON prints contain an extra dad before za; Ibn Kathir's source reading has za alone.",
+    sources: ["al-Wafi on Shatibiyyah 1104", "al-Taysir, Surat al-Takwir"],
+  })),
 ] as const;
 
 /** These print observations are not classified as slips. The selected

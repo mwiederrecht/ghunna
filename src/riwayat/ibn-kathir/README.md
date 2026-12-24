@@ -32,7 +32,15 @@ the cited verse. For each pair, `target` is the first-named edition and
 Bazzi–Qunbul, Bazzi–Hafs and Qunbul–Hafs respectively. Regenerate it with
 `IBN_KATHIR_WRITE_RESIDUALS=1` and `test/ibn-kathir-alignment.test.ts` through
 `bin/heavy`. It does not include the many unreviewed exact-skeleton matches or
-prove that either print accurately transmits a reading.
+prove that either print accurately transmits a reading. The conservation test
+retains 77,432 Bazzi, 77,433 Qunbul and 77,430 Hafs word references. It also
+finds 12,144 Bazzi–Hafs and 12,185 Qunbul–Hafs exact-skeleton pairs with
+unequal print strings. Those are observations, not 12,144 or 12,185 proven
+reading differences; their sound-level source reconciliation remains open.
+After removing only a documented set of printed outcome and stop signs,
+1,862 and 1,916 of those respective pairs become textually equal; that
+observation does not establish equal sounds. The other 10,282 and 10,269 pairs
+still differ textually even under that limited comparison.
 
 `ya-idafa.ts` gives the cited general contexts and named exceptions as
 continuation readings; `ya-zawaid.ts` separates continuation from stop. They
@@ -49,19 +57,18 @@ The remaining one-to-two word split is the first oath in al-Qiyama. This
 overlay does not review the exact-skeleton population, decide which alternative
 a print encodes, or settle the pairings with Hafs.
 
-`reviewed-hafs-alignments.ts` links source readings to identified gap and
-weak-skeleton pairs in al-Baqara through al-Isra, using each edition's verse
-numbering. The two al-Araf rows for the split *aw amina* remain open pending a
-span-aware comparison. Having no other gap or weak pair in these surahs does
-not review their exact-skeleton matches or establish their complete sound
-differences. The same cited pairs are checked against al-Bazzi's print, with
-additional source-identified two-hamza joins. The separate reference-only
-remainders `unreviewed-qunbul-hafs.json` and `unreviewed-bazzi-hafs.json` are
+`reviewed-hafs-alignments.ts` links source readings to the individual gap
+and weak-skeleton references in all three prints, using each edition's verse
+numbering. Its reference-only residuals contain ten Qunbul–Hafs and thirteen
+Bazzi–Hafs rows. `span-alignment.ts` groups these as four shared multiword
+spans plus al-Bazzi's first oath in al-Qiyama. It checks that every referenced
+word appears exactly once, and retains the original rows as evidence. The
+same structural check groups the three Bazzi–Qunbul oath rows. A structural
+span does not decide the Qunbul oath's printed-alif encoding or prove the
+sound of an exact-skeleton match. `unreviewed-qunbul-hafs.json` and
+`unreviewed-bazzi-hafs.json` preserve the pre-span remainders and can be
 regenerated with `IBN_KATHIR_WRITE_HAFS_RESIDUALS=1` and
 `test/ibn-kathir-reviewed-alignments.test.ts` through `bin/heavy`.
-These are provisional alignment categories;
-the exact-skeleton words still require sound-level reconciliation. The same
-environment switch regenerates both Hafs residual files.
 
 `bazzi-qunbul-print-differences.json` lists all 216 matched pairs with
 unequal print strings. The reviewed overlays identify the 20 weak-skeleton
@@ -76,7 +83,8 @@ and records the disagreement on its merger before *yaisna*: al-Wafi on 131
 accepts both merger and clear pronunciation, while al-Budur, Surat al-Talaq,
 restricts the Hirz route to clear pronunciation. The route conflict remains
 unresolved. `print-slips.ts` records the sourced zay-vowel discrepancy in the
-supplied Qunbul text at its al-Nisa 4:135; it is evidence only and does not
+supplied Qunbul text at its al-Nisa 4:135 and the extra dad in both Ibn
+Kathir JSON texts at al-Takwir 81:24; they are evidence only and do not
 select a reading.
 For Qunbul's stop on *al-lai*, al-Wafi likens the hamza to *al-sama*;
 al-Budur's rule for a stopped muttasil whose connected length is four gives
