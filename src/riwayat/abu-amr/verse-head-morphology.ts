@@ -48,3 +48,27 @@ export const REVIEWED_PLURAL_WAW_HEAD = {
   id: "wabudu-najm", ref: [53,61,2], classification: "silent-plural-alif",
   source: "al-Wafi 168–170 on the vowels of alif and waw; al-Budur al-Zahira on al-Najm",
 } as const;
+
+/** Fixed lexical and grammatical identities for further Basran verse heads.
+ * These come from the named source examples and their verse contexts, not
+ * from the vowel or tanwin signs used to compare the printed editions. */
+export const SOURCE_ORIGINAL_ALIF_HEADS = [
+  { id: "hudan-nar", ref: [20,9,17], stem: "هدي", followedByTanwin: true },
+  { id: "tuwa-ta-ha", ref: [20,11,8], stem: "طوي", followedByTanwin: false },
+  { id: "suwa-ta-ha", ref: [20,57,13], stem: "سوي", followedByTanwin: true },
+  { id: "duhan-ta-ha", ref: [20,58,7], stem: "ضحي", followedByTanwin: true },
+  { id: "hudan-minni", ref: [20,120,10], stem: "هدي", followedByTanwin: true },
+  { id: "musamman-ta-ha", ref: [20,127,8], stem: "مسمي", followedByTanwin: true },
+  { id: "sudan-qiyama", ref: [75,35,4], stem: "سدي", followedByTanwin: true },
+  { id: "tumna-qiyama", ref: [75,36,5], stem: "تمني", followedByTanwin: false },
+] as const;
+export const SOURCE_IWAD_HEADS = [
+  { id: "nasfan-yamm", ref: [20,95,27], stem: "نسفا" },
+  { id: "ilman-wasia", ref: [20,96,11], stem: "علما" },
+  { id: "nasfan-rabbi", ref: [20,103,6], stem: "نسفا" },
+  { id: "hamsan-tasmu", ref: [20,105,12], stem: "همسا" },
+  { id: "ilman-yuhituna", ref: [20,107,9], stem: "علما" },
+  { id: "zulman-hamala", ref: [20,108,8], stem: "ظلما" },
+  { id: "ilman-zidni", ref: [20,111,16], stem: "علما" },
+  { id: "azman-najid", ref: [20,112,10], stem: "عزما" },
+] as const;

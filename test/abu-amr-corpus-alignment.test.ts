@@ -13,9 +13,10 @@ type Row = { sura_no?: number; sora?: number; aya_no: number; aya_text: string }
 
 /** Test-only skeletal reader. It makes no pronunciation decisions and is not
  * an engine tokenizer; ignored marks cannot select a rule or prove a match. */
-function readCorpus(path: string): { rows: number; surahs: Map<number, ReferencedWord[]> } {
+function readCorpus(path: string): { rows: number; surahs: Map<number, ReferencedWord[]>; spellings: Map<string, string> } {
   const input = JSON.parse(readFileSync(path, "utf8")) as Row[];
   const surahs = new Map<number, ReferencedWord[]>();
+  const spellings = new Map<string, string>();
   for (const row of input) {
     const surah = row.sura_no ?? row.sora;
     if (surah === undefined) throw new Error("missing surah number");
@@ -36,10 +37,11 @@ function readCorpus(path: string): { rows: number; surahs: Map<number, Reference
       }
       if (!letters.length) continue;
       const word: Word = { letters, start: 0, end: pos, index };
+      spellings.set(`${surah}:${row.aya_no}:${index}`, spelling.normalize("NFD"));
       words.push({ surah, ayah: row.aya_no, index: index++, word });
     }
   }
-  return { rows: input.length, surahs };
+  return { rows: input.length, surahs, spellings };
 }
 
 describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFGQPC corpora: lossless alignment ledger", () => {
@@ -48,8 +50,10 @@ describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFG
     expect([d.rows, s.rows, h.rows]).toEqual([6217, 6217, 6236]);
     expect([d.surahs.size, s.surahs.size, h.surahs.size]).toEqual([114, 114, 114]);
     const counts = { duri: 0, susi: 0, hafs: 0, missingSusi: 0, susiOnly: 0, missingHafs: 0, hafsOnly: 0, weakSusi: 0, weakHafs: 0 };
+    const printComparison = { exactDuriSusi: 0, exactDuriSusiDifferentPrint: 0, exactDuriHafs: 0, exactDuriHafsDifferentPrint: 0 };
     type Ref = { surah: number; ayah: number; index: number };
     const ref = (word: ReferencedWord): Ref => ({ surah: word.surah, ayah: word.ayah, index: word.index });
+    const refKey = (word: ReferencedWord) => `${word.surah}:${word.ayah}:${word.index}`;
     const unresolved: {
       duriSusi: { duriOnly: Ref[]; susiOnly: Ref[]; weak: { duri: Ref; susi: Ref }[] };
       duriHafs: { duriOnly: Ref[]; hafsOnly: Ref[]; weak: { duri: Ref; hafs: Ref }[] };
@@ -67,6 +71,22 @@ describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFG
       counts.missingHafs += dw.length - hMatched; counts.hafsOnly += ledger.hafsOnly.length;
       counts.weakSusi += ledger.pivot.filter(row => row.susi?.strength === "weak").length;
       counts.weakHafs += ledger.pivot.filter(row => row.hafs?.strength === "weak").length;
+      for (const row of ledger.pivot) {
+        const dPrint = d.spellings.get(refKey(row.word));
+        if (dPrint === undefined) throw new Error("missing Duri print for aligned reference");
+        if (row.susi?.strength === "exact") {
+          printComparison.exactDuriSusi++;
+          const other = s.spellings.get(refKey(row.susi.word));
+          if (other === undefined) throw new Error("missing Susi print for aligned reference");
+          if (dPrint !== other) printComparison.exactDuriSusiDifferentPrint++;
+        }
+        if (row.hafs?.strength === "exact") {
+          printComparison.exactDuriHafs++;
+          const other = h.spellings.get(refKey(row.hafs.word));
+          if (other === undefined) throw new Error("missing Hafs print for aligned reference");
+          if (dPrint !== other) printComparison.exactDuriHafsDifferentPrint++;
+        }
+      }
       if (process.env.ABU_AMR_WRITE_RESIDUALS === "1") {
         unresolved.duriSusi.susiOnly.push(...ledger.susiOnly.map(ref));
         unresolved.duriHafs.hafsOnly.push(...ledger.hafsOnly.map(ref));
@@ -79,6 +99,11 @@ describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFG
       }
     }
     console.info("Skeletal alignment evidence (not explained differences):", counts);
+    console.info("Exact skeletal matches with different normalized printed strings (not sound rules):", printComparison);
+    if (process.env.ABU_AMR_WRITE_PRINT_COMPARISON === "1") writeFileSync("src/riwayat/abu-amr/exact-print-comparison.json", JSON.stringify({
+      status: "Raw normalized print comparison for provisional exact skeletal matches only; print differences include editorial and encoding differences, and identical print can still conceal sound differences. No rules are selected by these counts.",
+      counts: printComparison,
+    }) + "\n");
     if (process.env.ABU_AMR_WRITE_RESIDUALS === "1") {
       writeFileSync("src/riwayat/abu-amr/alignment-residuals.json", JSON.stringify({
         status: "Provisional skeletal matches only; not a list of all unexplained readings. Weak matches and unmatched words require review.",

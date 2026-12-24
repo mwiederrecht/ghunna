@@ -1,3 +1,5 @@
+import { REVIEWED_WEAK_FAMILY_SITES } from "./reviewed-weak-families.js";
+
 /** Selected farsh entries; deliberately not an exhaustive inventory. Verse
  * references are edition-specific and are not interchangeable across the
  * Basran and Kufan verse-counting traditions. */
@@ -10,6 +12,29 @@ export interface FarshEntry {
   reading: { duri: readonly string[]; susi: readonly string[]; hafs: readonly string[] };
 }
 export const SELECTED_FARSH: readonly FarshEntry[] = [
+  ...REVIEWED_WEAK_FAMILY_SITES.map(site => {
+    const shared = site.family === "rauf" ? "no-madd-after-hamza"
+      : site.family === "zakariyya" ? "final-hamza-after-alif"
+      : site.family === "huzuan" ? "zay-damma-moving-hamza" : "second-hamza-tashil-without-separator";
+    const hafs = site.family === "rauf" ? "long-waw-after-hamza"
+      : site.family === "zakariyya" ? "no-final-hamza"
+      : site.family === "huzuan" ? "zay-damma-waw-in-place-of-hamza" : "both-hamzas-pronounced";
+    return { id: site.id, lines: site.lines, reference: { duri: [site.duri[0],site.duri[1]] as const,
+      susi: [site.susi[0],site.susi[1]] as const, hafs: [site.hafs[0],site.hafs[1]] as const },
+      occurrence: 1, reading: { duri: [shared], susi: [shared], hafs: [hafs] } };
+  }),
+  { id: "nisyan-maryam", lines: [862], reference: { duri: [19,22], susi: [19,22], hafs: [19,23] }, occurrence: 1, reading: { duri: ["nun-kasra"], susi: ["nun-kasra"], hafs: ["nun-fatha"] } },
+  { id: "sukara-hajj-first", lines: [893], reference: { duri: [22,2], susi: [22,2], hafs: [22,2] }, occurrence: 1, reading: { duri: ["sin-damma-kaf-fatha-alif"], susi: ["sin-damma-kaf-fatha-alif"], hafs: ["sin-damma-kaf-fatha-alif"] } },
+  { id: "sukara-hajj-second", lines: [893], reference: { duri: [22,2], susi: [22,2], hafs: [22,2] }, occurrence: 2, reading: { duri: ["sin-damma-kaf-fatha-alif"], susi: ["sin-damma-kaf-fatha-alif"], hafs: ["sin-damma-kaf-fatha-alif"] } },
+  { id: "judhadhan-anbiya", lines: [890], reference: { duri: [21,58], susi: [21,58], hafs: [21,58] }, occurrence: 1, reading: { duri: ["jim-damma"], susi: ["jim-damma"], hafs: ["jim-damma"] } },
+  { id: "yusayyirukum-yunus", lines: [746], reference: { duri: [10,22], susi: [10,22], hafs: [10,22] }, occurrence: 1, reading: { duri: ["ya-damma-sin-fatha-ya-kasra-shaddah"], susi: ["ya-damma-sin-fatha-ya-kasra-shaddah"], hafs: ["ya-damma-sin-fatha-ya-kasra-shaddah"] } },
+  { id: "wa-li-sulaymana-al-riha-saba", lines: [977], reference: { duri: [34,12], susi: [34,12], hafs: [34,12] }, occurrence: 1, reading: { duri: ["ha-fatha"], susi: ["ha-fatha"], hafs: ["ha-fatha"] } },
+  { id: "fa-makutha-naml", lines: [932], reference: { duri: [27,22], susi: [27,22], hafs: [27,22] }, occurrence: 1, reading: { duri: ["kaf-damma"], susi: ["kaf-damma"], hafs: ["kaf-fatha"] } },
+  { id: "mufratuna-nahl", lines: [811], reference: { duri: [16,62], susi: [16,62], hafs: [16,62] }, occurrence: 1, reading: { duri: ["ra-fatha"], susi: ["ra-fatha"], hafs: ["ra-fatha"] } },
+  { id: "layuzliqunaka-qalam", lines: [1078], reference: { duri: [68,51], susi: [68,51], hafs: [68,51] }, occurrence: 1, reading: { duri: ["ya-damma"], susi: ["ya-damma"], hafs: ["ya-damma"] } },
+  { id: "bariqa-al-basaru-qiyama", lines: [1092], reference: { duri: [75,7], susi: [75,7], hafs: [75,7] }, occurrence: 1, reading: { duri: ["ra-kasra"], susi: ["ra-kasra"], hafs: ["ra-kasra"] } },
+  { id: "faqadarna-mursalat", lines: [1097], reference: { duri: [77,23], susi: [77,23], hafs: [77,23] }, occurrence: 1, reading: { duri: ["dal-unshaddened"], susi: ["dal-unshaddened"], hafs: ["dal-unshaddened"] } },
+  { id: "lamma-sabaru-sajda", lines: [964], reference: { duri: [32,24], susi: [32,24], hafs: [32,24] }, occurrence: 1, reading: { duri: ["lam-fatha-mim-shaddah"], susi: ["lam-fatha-mim-shaddah"], hafs: ["lam-fatha-mim-shaddah"] } },
   { id: "tayran-imran", lines: [558], reference: { duri: [3,48], susi: [3,48], hafs: [3,49] }, occurrence: 1, reading: { duri: ["ta-fatha-sakin-ya"], susi: ["ta-fatha-sakin-ya"], hafs: ["ta-fatha-sakin-ya"] } },
   { id: "tayran-maida", lines: [558], reference: { duri: [5,112], susi: [5,112], hafs: [5,110] }, occurrence: 1, reading: { duri: ["ta-fatha-sakin-ya"], susi: ["ta-fatha-sakin-ya"], hafs: ["ta-fatha-sakin-ya"] } },
   { id: "hajj-al-bayt-imran", lines: [566], reference: { duri: [3,97], susi: [3,97], hafs: [3,97] }, occurrence: 1, reading: { duri: ["ha-fatha"], susi: ["ha-fatha"], hafs: ["ha-kasra"] } },

@@ -13,6 +13,18 @@ type Phrase = { id: string; firstKey: string; secondKey: string; first: string; 
 /** Al-Budūr's first source-named examples, using words only to locate the
  * phrase. These source descriptions, not the Susi print, select the rule. */
 const phrases: readonly Phrase[] = [
+  { id: "adam-min", firstKey: "ءادم", secondKey: "من", first: "م", second: "م", firstVowel: "u", secondVowel: "i", before: "moving", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "nahnu-nusabbihu", firstKey: "نحن", prefixes: ["و"], secondKey: "نسبح", first: "ن", second: "ن", firstVowel: "u", secondVowel: "u", before: "consonant-sukun", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "huda-allahi-huwa", firstKey: "الله", previousKey: "هدي", secondKey: "هو", first: "ه", second: "ه", firstVowel: "i", secondVowel: "u", before: "moving", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "ilmi-malaka", firstKey: "العلم", secondKey: "ما", first: "م", second: "م", firstVowel: "i", secondVowel: "a", before: "consonant-sukun", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "taamu-miskin", firstKey: "طعام", secondKey: "مسكين", first: "م", second: "م", firstVowel: "u", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "shahru-ramadan", firstKey: "شهر", secondKey: "رمضان", first: "ر", second: "ر", firstVowel: "u", secondVowel: "a", before: "consonant-sukun", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "yatabayyana-lakum", firstKey: "يتبين", secondKey: "لكم", first: "ن", second: "ل", firstVowel: "a", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
+  { id: "haythu-thaqiftumuhum", firstKey: "حيث", secondKey: "ثقفتموهم", first: "ث", second: "ث", firstVowel: "u", secondVowel: "a", before: "lin", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "yaqulu-rabbana", firstKey: "يقول", secondKey: "ربنا", first: "ل", second: "ر", firstVowel: "u", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
+  { id: "yujibuka-qawluhu", firstKey: "يعجبك", secondKey: "قوله", first: "ك", second: "ق", firstVowel: "a", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [139, 140], surah: 2 },
+  { id: "ikhtalafa-fihi", firstKey: "اختلف", secondKey: "فيه", first: "ف", second: "ف", firstVowel: "a", secondVowel: "i", before: "moving", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
+  { id: "nikahi-hatta", firstKey: "النكاح", secondKey: "حتي", first: "ح", second: "ح", firstVowel: "i", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
   { id: "qala-lahum", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لهم", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
   { id: "qala-laha", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لها", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
   { id: "qala-likullin", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "لكل", first: "ل", second: "ل", firstVowel: "a", secondVowel: "i", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119] },
@@ -25,7 +37,7 @@ const phrases: readonly Phrase[] = [
   { id: "qala-rabbukum", firstKey: "قال", prefixes: ["و", "ف"], secondKey: "ربكم", first: "ل", second: "ر", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "qala-ra", lines: [150, 151] },
   { id: "innahu-huwa", firstKey: "انه", prefixes: ["و", "ف"], secondKey: "هو", first: "ه", second: "ه", firstVowel: "u", secondVowel: "u", before: "moving", lexicalCase: "ordinary", lines: [118, 119] },
   { id: "ladhahaba-bisamihim", firstKey: "لذهب", secondKey: "بسمعهم", first: "ب", second: "ب", firstVowel: "a", secondVowel: "i", before: "moving", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
-  { id: "numinu-laka", firstKey: "نومن", secondKey: "لك", first: "ن", second: "ل", firstVowel: "u", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
+  { id: "numinu-laka", firstKey: "نومن", secondKey: "لك", first: "ن", second: "ل", firstVowel: "a", secondVowel: "a", before: "moving", lexicalCase: "ordinary", lines: [150, 151], surah: 2 },
   { id: "israila-la", firstKey: "اسرءيل", secondKey: "لا", first: "ل", second: "ل", firstVowel: "a", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
   { id: "bayyinati-thumma", firstKey: "البينت", prefixes: ["ب"], secondKey: "ثم", first: "ت", second: "ث", firstVowel: "i", secondVowel: "u", before: "long-vowel", lexicalCase: "ordinary", lines: [146, 147, 148], surah: 2 },
   { id: "azimi-ma", firstKey: "العظيم", secondKey: "ما", first: "م", second: "م", firstVowel: "i", secondVowel: "a", before: "long-vowel", lexicalCase: "ordinary", lines: [118, 119], surah: 2 },
@@ -91,6 +103,7 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
   const observations: { phrase: string; lines: readonly number[]; transmitter: "susi"; first: Ref; second: Ref;
     firstLetter: string; firstVowel: Exclude<Vowel, "sukun">; secondLetter: string; secondVowel: Exclude<Vowel, "sukun">;
     before: Before; reading: "idgham" | "ikhfa"; susiFirst: Ref | null; susiSecond: Ref | null; susiPrint: string }[] = [];
+  const evidenceErrors: string[] = [];
   for (const phrase of phrases) {
     const result = greatIdgham({ transmitter: "susi", boundary: "between-words", connected: true,
       first: phrase.first, second: phrase.second, firstVowel: phrase.firstVowel, secondVowel: phrase.secondVowel,
@@ -105,6 +118,13 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
       const previous = d[index - 1];
       const previousMatches = !phrase.previousKey || (!!previous && previous.reference.surah === first.reference.surah && key(previous) === phrase.previousKey);
       if (first.reference.surah !== second.reference.surah || (phrase.surah && first.reference.surah !== phrase.surah) || !firstMatches || !previousMatches || key(second) !== phrase.secondKey) continue;
+      // The source phrase and grammar select the rule; compare the Duri
+      // spelling and vowels only after that independent selection.
+      const firstLetter = first.letters.at(-1)!, secondLetter = second.letters[0]!;
+      const marks = { a: "\u064e", i: "\u0650", u: "\u064f" } as const;
+      if (firstLetter.base !== phrase.first || secondLetter.base !== phrase.second ||
+          !firstLetter.marks.includes(marks[phrase.firstVowel]) || !secondLetter.marks.includes(marks[phrase.secondVowel]))
+        evidenceErrors.push(`${phrase.id} at ${refKey(first.reference)}: letters or vowels differ from the source identity`);
       let aligned = byRef.get(refKey(first.reference));
       let next = aligned && s[aligned.index + 1];
       if (!aligned || !next || refKey(next.reference) !== refKey(second.reference) || key(aligned.word) !== key(first) || key(next) !== key(second)) {
@@ -130,8 +150,9 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
         firstLetter: phrase.first, firstVowel: phrase.firstVowel, secondLetter: phrase.second, secondVowel: phrase.secondVowel,
         before: phrase.before, reading: phrase.expected ?? "idgham", susiFirst: aligned?.word.reference ?? null, susiSecond: next?.reference ?? null, susiPrint });
     }
-    expect(observations.length, phrase.id).toBeGreaterThan(beforeCount);
+    if (observations.length === beforeCount) evidenceErrors.push(`${phrase.id}: no source-identified phrase found`);
   }
+  expect(evidenceErrors).toEqual([]);
   const counts: Record<string, number> = {};
   for (const site of observations) counts[site.firstLetter] = (counts[site.firstLetter] ?? 0) + 1;
   expect(new Set(observations.map(site => refKey(site.first))).size).toBe(observations.length);
@@ -145,7 +166,7 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("locates source-
   // open dal after a sakin before ta; the first uses Abu Amr's tazighu form.
   expect(observations.filter(site => site.phrase === "kada-tazighu" || site.phrase === "bada-tawkidiha")).toHaveLength(2);
   if (process.env.ABU_AMR_WRITE_SOURCE_IDGHAM === "1") writeFileSync("src/riwayat/abu-amr/source-phrase-idgham-audit.json", JSON.stringify({
-    status: "Fifty-three source-selected phrase families, not a complete great-idgham census. Susi marks are observations only.",
+    status: "Sixty-five source-selected phrase families, not a complete great-idgham census. Susi marks are observations only.",
     source: "al-Shatibiyyah 118–119 and 139–151 with al-Wafi; al-Budur al-Zahira vol. 1, first al-Baqara sections", counts, sites: observations,
   }) + "\n");
 });

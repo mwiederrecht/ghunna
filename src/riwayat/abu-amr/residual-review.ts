@@ -2,6 +2,7 @@ import { EXPLAINED_HAFS_ONLY, REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } fr
 import { REPEATED_INTERROGATION_PASSAGES } from "./selected-usul.js";
 import { REVIEWED_DURI_SUSI, REVIEWED_WASL_HAMZA_PAIRS } from "./reviewed-duri-susi.js";
 import { REVIEWED_SPANS } from "./reviewed-spans.js";
+import { REVIEWED_WEAK_FAMILY_SITES } from "./reviewed-weak-families.js";
 
 export interface ResidualRef { surah: number; ayah: number; index: number; }
 export interface ResidualWeak { duri: ResidualRef; hafs: ResidualRef; }
@@ -44,6 +45,7 @@ export function remainingResiduals(raw: RawResiduals) {
   };
   for (const site of REVIEWED_ALIGNMENTS) addUnmatched(fromTuple(site.duri), fromTuple(site.hafs));
   for (const site of REVIEWED_WEAK_ALIGNMENTS) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
+  for (const site of REVIEWED_WEAK_FAMILY_SITES) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
   for (const site of REVIEWED_SPANS) {
     for (const ref of site.unmatchedDuri) addDuriOnly(fromTuple(ref));
     for (const ref of site.unmatchedHafs) addHafsOnly(fromTuple(ref));

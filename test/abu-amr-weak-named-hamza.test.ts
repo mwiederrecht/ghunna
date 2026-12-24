@@ -16,7 +16,6 @@ function letters(word: string): Letter[] {
   return out;
 }
 const skeleton = (word: Letter[]) => word.map(item => item.base).join("").replace(/ٱ/gu, "ا");
-const vowel = (marks: string) => marks.includes("\u064e") ? "a" : marks.includes("\u0650") ? "i" : marks.includes("\u064f") ? "u" : null;
 
 it.skipIf(Object.values(paths).some(path => !existsSync(path)))("records silent-hamza contributions in selected weak lexical families", () => {
   const editions = Object.fromEntries(Object.entries(paths).map(([edition, path]) => {
@@ -32,19 +31,21 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("records silent-
     const key = skeleton(d);
     // The family classifiers identify source-named stems, with no use of
     // Susi's marks. They do not certify other differences within the word.
-    const family = key.includes("بيس") ? "bisa" : key.includes("شيت") ? "shita" :
-      /جي(?:ت|ن)/u.test(key) ? "jita-jina" : /[يتنم]وت/u.test(key) ? "uti" :
-      /[يتن]وخذ/u.test(key) ? "yukhadh" : /[يتن]ومر/u.test(key) ? "yumaru" :
-      key.includes("يولون") ? "yulun" : null;
-    if (!family) continue;
-    const hamza = d.findIndex((letter, i) => i > 0 && letter.marks.includes("\u0654") && /[\u0652\u06e1]/u.test(letter.marks) && !["ا", "ٱ"].includes(d[i - 1]!.base) && vowel(d[i - 1]!.marks) !== null);
-    if (hamza < 0) continue;
-    const v = vowel(d[hamza - 1]!.marks)!;
-    const expected = { a: "ا", i: "ي", u: "و" }[v];
-    if (d[hamza]!.base !== expected) continue;
+    const lexical: readonly [string, RegExp, "i" | "u"][] = [
+      ["bisa", /بيس/u, "i"], ["shita", /شيت/u, "i"], ["jita-jina", /جي(?:ت|ن)/u, "i"],
+      ["uti", /[يتنم]وت/u, "u"], ["yukhadh", /[يتن]وخذ/u, "u"],
+      ["yumaru", /[يتن]ومر/u, "u"], ["yulun", /يولون/u, "u"],
+    ];
+    const identity = lexical.map(([family, pattern, vowel]) => ({ family, match: pattern.exec(key), vowel })).find(item => item.match);
+    if (!identity) continue;
+    const { family, vowel: v } = identity;
+    const hamza = identity.match!.index + 1;
     const result = sakinHamza({ transmitter: "susi", hamzaIsSakin: true, precedingVowel: v, classification: "ordinary", secondOfTwoHamzasInOneWord: false });
     expect(result.treatment).toBe("replace");
     if (result.treatment !== "replace") throw new Error("source classification unexpectedly failed");
+    expect(d[hamza]!.marks, `${family}/${key}/${pair.duri.surah}:${pair.duri.ayah}`).toContain("\u0654");
+    expect(/[\u0652\u06e1]/u.test(d[hamza]!.marks)).toBe(true);
+    expect(d[hamza - 1]!.marks).toContain(v === "i" ? "\u0650" : "\u064f");
     sites.push({ ...pair, family, replacement: result.replacement, susiPrint: s[hamza]!.marks.includes("\u0654") ? "hamza-mark-retained" : "hamza-mark-absent" });
   }
   expect(sites.length).toBeGreaterThan(0);

@@ -132,10 +132,11 @@ genitive reading of *wa-qawmi Nūḥ*. The poem's ḥāʾ code, al-Taysīr on
 al-Dhāriyāt, and Ghayth al-Nafl vol. 1 p. 556 all include him; the table
 uses kasra for both transmitters and retains this source discrepancy here.
 
-`source-phrase-idgham-audit.json` records 234 source-selected great-idghām
-sites in 53 phrase families named by al-Budūr and al-Wāfī: 139 first lām,
-26 hāʾ, 23 mīm, 14 dāl, 14 nūn, six thāʾ, five bāʾ, four kāf, one tāʾ,
-one yāʾ and one rāʾ. The source rules select the sites; 233 show a merger in
+`source-phrase-idgham-audit.json` records 247 source-selected great-idghām
+sites in 65 phrase families named by al-Budūr and al-Wāfī: 141 first lām,
+27 hāʾ, 26 mīm, 16 nūn, 14 dāl, seven thāʾ, five bāʾ, five kāf, two rāʾ,
+and one each of tāʾ, yāʾ, fāʾ and ḥāʾ. The source rules select the sites;
+246 show a merger in
 the Sūsī print. The remaining
 site is source-described as mīm-before-bāʾ *ikhfāʾ*, for which this comparison is
 ambiguous. The four *naḥnu lahu* sites in the relevant al-Baqarah section
@@ -146,7 +147,7 @@ sākin before tāʾ match al-Wāfī's explicit count of two. This is not a compl
 source-selected examples against edition-specific references and written
 letter contrasts. They are samples of those source ranges, not a claim that
 every entry or every word in the ranges has been reconciled.
-`early-source-readings-audit.json` locates 28 further source-selected early
+`early-source-readings-audit.json` locates 40 further source-selected
 readings in all three editions, including the eight named shaddened
 *yubashshiru* forms; it does not exhaust their general word families.
 `tur-dhurriyya-audit.json` separately checks both plural descendant forms in
@@ -197,6 +198,12 @@ indices. It contains references, not corpus text. Exact skeletal matches can
 still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
+`exact-print-comparison.json` compares normalized printed strings for the
+provisional exact skeletal matches. Of 76,751 Dūrī–Sūsī exact matches,
+6,438 differ in print; of 77,125 Dūrī–Ḥafṣ exact matches, 16,056 differ.
+These counts include editorial and encoding differences and are not counts
+of pronunciation variants. Conversely, identical print does not prove equal
+sounds. No rule is selected from this comparison.
 
 `reviewed-alignments.ts` records 160 source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
@@ -240,6 +247,19 @@ this accounts for the hamza only, not every sound in the word.
 38 *jiʾta/jīʾnā*, 10 *shiʾta*, 43 *ūti*, five *yuʾkhadh*, six *yuʾmar*,
 and one *yuʾlūn*. All show the expected omission of the hamza mark; their
 other sounds likewise remain unreviewed.
+`weak-additional-hamza-audit.json` identifies the silent-hamza contribution
+in 50 more nonoverlapping weak pairs, using ten further lexical families.
+The Sūsī print omits the hamza mark in 45 and shows a small wāw in the five
+*ruʾyā* forms. These pairs also remain open for other sound differences.
+`wasl-hamza-context-audit.json` identifies eleven further weak pairs whose
+root hamza follows waṣl. Their connected Sūsī outcomes are six wāw, three
+yāʾ and two alif, based on the preceding sound; at a fresh start both
+transmitters have ten yāʾ and one wāw. The print alone does not select these
+context-dependent outcomes, and the pairs remain open for other differences.
+`weak-partial-coverage.json` checks the 405, 143, 50, 11 and 39
+nonoverlapping classifications against all 648 Dūrī–Sūsī weak pairs. This
+establishes at least one identified contribution per pair, not a complete
+explanation of any remaining sounds or an excuse to remove the pairs.
 `weak-hamza-print-diff.json` compares those 548 source-selected pairs without
 using print signs to choose the rule. After removing the one known hamza and
 sukūn mark from the Dūrī spelling, 517 pairs have otherwise identical printed
@@ -295,6 +315,11 @@ The Ḥafṣ-supported
 words still need Abū ʿAmr source and morphological review. The scan does not
 account for every possible unwritten or differently encoded alif and is not a
 complete verse-head list.
+For *suwā* in Ṭā Hā and *sudā* in al-Qiyāmah, both transmitters have
+taqlīl at a stop as qualifying verse heads. The major imālah assigned to
+Shuʿbah, Ḥamzah and al-Kisāʾī in al-Wāfī on 309 is a separate reading;
+al-Budūr's lists for both sūrahs explicitly include the two words in Abū
+ʿAmr's verse-head taqlīl. A former `stop-fath` table value was incorrect.
 
 `stopPerformance` models the cited sukūn, rawm and ishmām choices after the
 caller has resolved the underlying vowel and morphology. It preserves the two

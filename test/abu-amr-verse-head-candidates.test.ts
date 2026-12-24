@@ -4,7 +4,7 @@ import { ALEF, ALEF_HAMZA_ABOVE, BASE_LETTERS, YEH_HAMZA } from "../src/chars.js
 import type { Letter as TokenLetter, Word } from "../src/tokenizer.js";
 import { inclination } from "../src/riwayat/abu-amr/inclination.js";
 import { INCLINED_VERSE_END_SURAHS } from "../src/riwayat/abu-amr/selected-usul.js";
-import { REVIEWED_IWAD_VERSE_HEADS, REVIEWED_PLURAL_WAW_HEAD } from "../src/riwayat/abu-amr/verse-head-morphology.js";
+import { REVIEWED_IWAD_VERSE_HEADS, REVIEWED_PLURAL_WAW_HEAD, SOURCE_IWAD_HEADS, SOURCE_ORIGINAL_ALIF_HEADS } from "../src/riwayat/abu-amr/verse-head-morphology.js";
 import { alignmentLedger, type ReferencedWord } from "../src/riwayat/abu-amr/alignment-ledger.js";
 
 const path = "vendor/riwayat/kfgqpc/doori/DooriData_v09.json";
@@ -71,6 +71,8 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
           exactSusi.set(refKey(aligned.target), { surah, ayah: aligned.source.ayah, index: aligned.source.index });
     const heads: Head[] = [];
     const iwadByRef = new Map(REVIEWED_IWAD_VERSE_HEADS.map(item => [refKey({ surah: item.ref[0], ayah: item.ref[1], index: item.ref[2] }), item]));
+    const sourceIwad = new Map(SOURCE_IWAD_HEADS.map(item => [refKey({ surah: item.ref[0], ayah: item.ref[1], index: item.ref[2] }), item]));
+    const originalAlif = new Map(SOURCE_ORIGINAL_ALIF_HEADS.map(item => [refKey({ surah: item.ref[0], ayah: item.ref[1], index: item.ref[2] }), item]));
     const pluralWawRef = refKey({ surah: REVIEWED_PLURAL_WAW_HEAD.ref[0], ayah: REVIEWED_PLURAL_WAW_HEAD.ref[1], index: REVIEWED_PLURAL_WAW_HEAD.ref[2] });
     for (const row of rows) {
       const surah = row.sura_no ?? row.sora!;
@@ -83,13 +85,9 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
         if (!previous || tanwin.test(last.marks) || tanwin.test(previous.marks)) classification = "unclassified-stop-morphology";
         else if (!previous.marks.includes("\u064e")) classification = "unclassified-preceding-vowel";
         else {
-          const afterRa = previous.base === "ر";
-          const reading = inclination({ transmitter: "duri", lexicalCase: "eleven-surah-verse-end", connected: false,
-            following: "unknown", alifAfterRa: afterRa, alifIsTanwinReplacement: false, followingIsJalala: false });
-          expect(reading.kind).toBe("reading");
-          if (reading.kind !== "reading") throw new Error("source-named head not classified");
-          expect(reading.options[0]!.quality).toBe(afterRa ? "imala" : "taqlil");
-          classification = afterRa ? "candidate-imala" : "candidate-taqlil";
+          // This is print-based discovery only: without a lexical and
+          // morphological identity it must not select an inclination rule.
+          classification = previous.base === "ر" ? "printed-alif-after-ra-needs-morphology" : "printed-alif-needs-morphology";
         }
       } else if (last.marks.includes("\u0670")) classification = "unclassified-final-small-alif";
       if (classification) {
@@ -118,43 +116,25 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
             sourceLines: [168, 169, 170], sources: [REVIEWED_PLURAL_WAW_HEAD.source] });
           continue;
         }
-        // Al-Wafi explicitly identifies these Abu Amr readings, resolving
-        // the morphology that prevented a simple Hafs correspondence.
-        if (classification === "unclassified-final-small-alif" &&
-            ((surah === 20 && row.aya_no === 11 && stem === "طوي") || (surah === 75 && row.aya_no === 36 && stem === "تمني"))) {
-          const lines = stem === "طوي" ? [306, 307, 308, 316, 317, 872, 873] : [306, 307, 308, 316, 317, 1092];
+        const original = originalAlif.get(refKey(ref));
+        if (original) {
+          expect(stem).toBe(original.stem);
           const reading = inclination({ transmitter: "duri", lexicalCase: "eleven-surah-verse-end", connected: false,
-            following: "unknown", alifAfterRa: false, alifIsTanwinReplacement: false, followingIsJalala: false });
+            following: "unknown", alifAfterRa: false, alifIsTanwinReplacement: false, alifFollowedByTanwin: original.followedByTanwin, followingIsJalala: false });
           expect(reading.kind === "reading" && reading.options[0]?.quality).toBe("taqlil");
-          heads.push({ ...ref, classification: "source-named-original-alif-taqlil", sourceLines: lines });
+          heads.push({ ...ref, classification: "source-named-original-alif-taqlil", sourceId: original.id,
+            sourceLines: [306,307,308,316,317,337,338], sources: ["al-Wafi on 306–308, 316–317 and 337–338", "al-Budur al-Zahira on the verse heads of Ta Ha and al-Qiyama"] });
           continue;
         }
-        // Al-Wafi 337–338 expressly names these original-alif words before
-        // tanwin. Do not generalize the classification to other endings:
-        // their alif could instead be the replacement added at a stop.
-        if (classification === "unclassified-stop-morphology") {
-          const named = ["هدي", "مسمي", "مولي", "مصلي", "مفتري", "مصفي", "ضحي", "سوي", "سدي", "قري", "غزي"];
-          if (named.some(item => stem === item || stem === "و" + item || stem === "ف" + item)) {
-            const afterRa = previous?.base === "ر";
-            const reading = inclination({ transmitter: "duri", lexicalCase: "eleven-surah-verse-end", connected: false,
-              following: "unknown", alifAfterRa: afterRa, alifIsTanwinReplacement: false, alifFollowedByTanwin: true, followingIsJalala: false });
-            expect(reading.kind).toBe("reading");
-            if (reading.kind !== "reading") throw new Error("source-named original alif not classified");
-            const quality = afterRa ? "imala" : "taqlil";
-            expect(reading.options[0]!.quality).toBe(quality);
-            heads.push({ ...ref, classification: `source-named-original-alif-${quality}`, sourceLines: [337, 338], sources: ["al-Wafi on 337–338", "al-Nashr vol. 2 p. 73"] });
-            continue;
-          }
-          // These are the six concrete iwaḍ examples in al-Wafi 306–308;
-          // other tanwin spellings remain open rather than being inferred.
-          const replacement = ["همس", "ضنك", "نسف", "علم", "ظلم", "عزم"];
-          const beforeAlif = last.base === "ا" ? stem.slice(0, -1) : "";
-          if (replacement.some(item => beforeAlif === item || beforeAlif === "و" + item || beforeAlif === "ف" + item)) {
-            expect(inclination({ transmitter: "duri", lexicalCase: "eleven-surah-verse-end", connected: false,
-              following: "unknown", alifAfterRa: false, alifIsTanwinReplacement: true, followingIsJalala: false }).kind).toBe("not-covered");
-            heads.push({ ...ref, classification: "source-named-tanwin-replacement-excluded", sourceLines: [306, 307, 308] });
-            continue;
-          }
+        const sourcedReplacement = sourceIwad.get(refKey(ref));
+        if (sourcedReplacement) {
+          expect(stem).toBe(sourcedReplacement.stem);
+          expect(inclination({ transmitter: "duri", lexicalCase: "eleven-surah-verse-end", connected: false,
+            following: "unknown", alifAfterRa: false, alifIsTanwinReplacement: true, followingIsJalala: false }).kind).toBe("not-covered");
+          // Printed tanwin is checked after the source identity and grammar.
+          expect(tanwin.test(last.marks) || !!previous && tanwin.test(previous.marks)).toBe(true);
+          heads.push({ ...ref, classification: "source-named-tanwin-replacement-excluded", sourceId: sourcedReplacement.id, sourceLines: [306, 307, 308] });
+          continue;
         }
         const support = exactHafs.get(refKey(ref));
         if (support && ["unclassified-final-small-alif", "unclassified-preceding-vowel"].includes(classification)) {
@@ -166,7 +146,7 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
           if (hLast && hPrev && ["ا", "ى"].includes(hLast.base) && hPrev.marks.includes("\u064e") &&
               !tanwin.test(hLast.marks) && !tanwin.test(hPrev.marks) && !/[\u0654\u0655]/u.test(hLast.marks) &&
               !/[\u0654\u0655]/u.test(last.marks)) {
-            classification = hPrev.base === "ر" ? "hafs-supported-candidate-imala" : "hafs-supported-candidate-taqlil";
+            classification = hPrev.base === "ر" ? "hafs-printed-alif-after-ra-needs-morphology" : "hafs-printed-alif-needs-morphology";
             heads.push({ ...ref, classification, hafsSupport: support });
             continue;
           }
@@ -174,8 +154,10 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
         heads.push({ ...ref, classification });
       }
     }
-    expect(heads.some(head => head.classification === "candidate-taqlil")).toBe(true);
+    expect(heads.some(head => head.classification === "printed-alif-needs-morphology")).toBe(true);
     expect(heads.some(head => head.classification.startsWith("source-named-original-alif-"))).toBe(true);
+    expect(heads.filter(head => head.classification === "source-named-original-alif-taqlil")).toHaveLength(SOURCE_ORIGINAL_ALIF_HEADS.length);
+    expect(heads.filter(head => head.classification === "source-named-tanwin-replacement-excluded")).toHaveLength(SOURCE_IWAD_HEADS.length);
     expect(heads.filter(head => head.classification === "context-reviewed-tanwin-replacement-excluded")).toHaveLength(REVIEWED_IWAD_VERSE_HEADS.length);
     expect(heads.filter(head => head.classification === "silent-plural-alif")).toHaveLength(1);
     const counts: Record<string, number> = {};

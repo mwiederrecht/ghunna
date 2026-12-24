@@ -5,6 +5,12 @@ const input = (changes: Partial<InclinationInput> = {}): InclinationInput => ({
   following: "moving", alifAfterRa: false, alifIsTanwinReplacement: false, followingIsJalala: false, ...changes,
 });
 describe("Abu Amr: selected inclination contexts", () => {
+  it("gives suwa and suda taqlil at a stop as qualifying verse heads", () => {
+    for (const transmitter of ["duri", "susi"] as const) {
+      const stop = input({ transmitter, lexicalCase: "eleven-surah-verse-end", connected: false, alifFollowedByTanwin: true });
+      expect(inclination(stop)).toMatchObject({ kind: "reading", options: [{ alif: "present", quality: "taqlil" }] });
+    }
+  });
   it("elides an original alif before tanwin in continuation and restores its quality at a stop", () => {
     const hudan = input({ lexicalCase: "eleven-surah-verse-end", alifFollowedByTanwin: true, following: "moving" });
     expect(inclination(hudan)).toMatchObject({ options: [{ alif: "elided", quality: "not-applicable" }] });

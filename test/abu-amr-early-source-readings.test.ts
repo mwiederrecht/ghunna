@@ -38,6 +38,18 @@ const specs: readonly Spec[] = [
   { id: "qarh-imran-three", surah: 3, word: "قرح", previous: "القوم", vowelBase: "ق", vowel: "\u064e" },
   { id: "qarh-imran-three", surah: 3, word: "القرح", previous: "اصابهم", vowelBase: "ق", vowel: "\u064e" },
   { id: "an-yaghulla-imran", surah: 3, word: "يغل", previous: "ان", vowelBase: "ي", vowel: "\u064e" },
+  { id: "nisyan-maryam", surah: 19, word: "نسيا", previous: "وكنت", next: "منسيا", vowelBase: "ن", vowel: "\u0650", hafsVowel: "\u064e" },
+  { id: "sukara-hajj-two", surah: 22, word: "سكري", previous: "الناس", vowelBase: "س", vowel: "\u064f" },
+  { id: "sukara-hajj-two", surah: 22, word: "بسكري", previous: "هم", vowelBase: "س", vowel: "\u064f" },
+  { id: "judhadhan-anbiya", surah: 21, word: "جذذا", next: "الا", vowelBase: "ج", vowel: "\u064f" },
+  { id: "yusayyirukum-yunus", surah: 10, word: "يسيركم", previous: "الذي", vowelBase: "ي", vowel: "\u064f" },
+  { id: "wa-li-sulaymana-al-riha-saba", surah: 34, word: "الريح", previous: "ولسليمن", vowelBase: "ح", vowel: "\u064e" },
+  { id: "fa-makutha-naml", surah: 27, word: "فمكث", next: "غير", vowelBase: "ك", vowel: "\u064f", hafsVowel: "\u064e" },
+  { id: "mufratuna-nahl", surah: 16, word: "مفرطون", previous: "وانهم", vowelBase: "ر", vowel: "\u064e" },
+  { id: "layuzliqunaka-qalam", surah: 68, word: "ليزلقونك", next: "بابصرهم", vowelBase: "ي", vowel: "\u064f" },
+  { id: "bariqa-al-basaru-qiyama", surah: 75, word: "برق", previous: "فاذا", next: "البصر", vowelBase: "ر", vowel: "\u0650" },
+  { id: "faqadarna-mursalat", surah: 77, word: "فقدرنا", next: "فنعم", vowelBase: "د", vowel: "\u064e" },
+  { id: "lamma-sabaru-sajda", surah: 32, word: "لما", next: "صبروا", vowelBase: "م", vowel: "\u0651" },
 ];
 const farshIds = [
   "hatta-yaqula-al-rasul", "la-aanatakum-baqara", "illa-an-yakhafa", "asaytum-baqara", "asaytum-qital",
@@ -47,6 +59,9 @@ const farshIds = [
   "litubashshira-maryam", "nubashshiruka-hijr",
   "tayran-imran", "tayran-maida", "hajj-al-bayt-imran", "wa-sariu-imran", "qarh-yamsaskum-imran",
   "qarh-qawm-imran", "qarh-asabahum-imran", "an-yaghulla-imran",
+  "nisyan-maryam", "sukara-hajj-first", "sukara-hajj-second", "judhadhan-anbiya", "yusayyirukum-yunus",
+  "wa-li-sulaymana-al-riha-saba", "fa-makutha-naml", "mufratuna-nahl", "layuzliqunaka-qalam",
+  "bariqa-al-basaru-qiyama", "faqadarna-mursalat", "lamma-sabaru-sajda",
 ] as const;
 function letters(word: string): Letter[] {
   const out: Letter[] = [];

@@ -19,6 +19,7 @@ describe("selected Abu Amr usul", () => {
     expect(SELECTED_USUL.find(e => e.id === "nara-allah-combinations")?.susi).toEqual(["ra-fath-jalala-tafkhim", "ra-imala-jalala-tafkhim", "ra-imala-jalala-tarqiq"]);
     expect(SELECTED_USUL.find(e => e.id === "raa-before-sakin")).toMatchObject({ duri: ["ra-fath-hamza-fath"], susi: ["ra-fath-hamza-fath"] });
     expect(SELECTED_USUL.find(e => e.id === "inclined-alif-after-ra-before-sakin")).toMatchObject({ susi: ["ra-fath", "ra-imala"] });
+    expect(SELECTED_USUL.find(e => e.id === "suwa-suda-stop")).toMatchObject({ duri: ["stop-taqlil"], susi: ["stop-taqlil"], lines: expect.arrayContaining([306, 308, 309, 316, 875]) });
     expect(SELECTED_USUL.find(e => e.id === "surah-join")).toMatchObject({ duri: ["sakt-without-basmala", "wasl-without-basmala", "basmala-three-forms"] });
     expect(SELECTED_USUL.find(e => e.id === "mim-jam-him-before-sakin")).toMatchObject({ duri: ["mim-kasra-without-sila"], susi: ["mim-kasra-without-sila"] });
     expect(SELECTED_USUL.find(e => e.id === "yunazzil-present-exceptions")).toMatchObject({ duri: ["nun-fatha-zay-shaddah"], susi: ["nun-fatha-zay-shaddah"] });

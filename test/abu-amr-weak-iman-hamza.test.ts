@@ -27,12 +27,17 @@ it.skipIf(Object.values(paths).some(path => !existsSync(path)))("records silent-
   for (const pair of residual.unresolved.duriSusi.weak) {
     const d = editions.duri.get(`${pair.duri.surah}:${pair.duri.ayah}`)?.[pair.duri.index];
     const s = editions.susi.get(`${pair.susi.surah}:${pair.susi.ayah}`)?.[pair.susi.index];
-    if (!d || !s || skeleton(d) !== skeleton(s) || !skeleton(d).includes("ومن")) continue;
-    const hamza = d.findIndex((letter, i) => i > 0 && letter.base === "و" && letter.marks.includes("\u0654") && /[\u0652\u06e1]/u.test(letter.marks) && d[i - 1]!.marks.includes("\u064f"));
-    if (hamza < 0) continue;
-    // Selection is based on Duri's sounded underlying hamza and the
-    // source-named iman family; Susi's marks are comparison evidence only.
+    if (!d || !s || skeleton(d) !== skeleton(s)) continue;
+    const key = skeleton(d);
+    const match = /[يمتن]ومن/u.exec(key);
+    if (!match) continue;
+    const hamza = match.index + 1;
+    // The iman-family identity supplies the sounded hamza and its vowel.
+    // Marks in either print are checked only after that lexical selection.
     expect(sakinHamza({ transmitter: "susi", hamzaIsSakin: true, precedingVowel: "u", classification: "ordinary", secondOfTwoHamzasInOneWord: false })).toMatchObject({ treatment: "replace", replacement: "waw", lines: [216] });
+    expect(d[hamza]!.marks, `${key}/${pair.duri.surah}:${pair.duri.ayah}`).toContain("\u0654");
+    expect(/[\u0652\u06e1]/u.test(d[hamza]!.marks)).toBe(true);
+    expect(d[hamza - 1]!.marks).toContain("\u064f");
     sites.push({ ...pair, susiPrint: s[hamza]!.marks.includes("\u0654") ? "hamza-mark-retained" : "hamza-mark-absent" });
   }
   expect(sites.length).toBeGreaterThan(0);
