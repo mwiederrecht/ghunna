@@ -52,7 +52,8 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
   it("treats two hamzahs of one vowel as each transmitter does (202–208)", () => {
     for (const place of ["4:5:2", "7:32:4", "11:40:2"]) {
       expect(word(B, place)).toEqual(expect.arrayContaining(["madd-munfasil 2 2", "hamzatayn-kalimatayn isqat"]));
-      expect(word(B, place, "stop")).toContain("madd-muttasil 4 4");
+      expect(word(B, place, "stop")).toContain("madd-muttasil 6 6");
+      expect(word(B, place, "stop", { maddArid: 2 })).toContain("madd-muttasil 4 4");
       expect(word(Q, place)).toContain("madd-muttasil 4");
     }
     for (const place of ["4:5:3", "7:32:5", "11:40:3"]) {
@@ -102,8 +103,8 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
     expect(word(B, "23:36:0", "stop")).toContain("waqf-ta-maftuha");
     expect(word(Q, "23:36:0", "stop").join()).not.toMatch(/waqf-ta/u);
     for (const place of ["4:96:7", "78:1:0", "27:36:5"]) {
-      expect(word(B, place, "stop")).toContain("waqf-vowel ha");
-      expect(word(Q, place, "stop").join()).not.toMatch(/waqf-vowel ha/u);
+      expect(word(B, place, "stop")).toContain("waqf-rasm ha");
+      expect(word(Q, place, "stop").join()).not.toMatch(/waqf-rasm ha/u);
     }
     for (const [reader, place] of all("13:8:14 13:12:34 16:96:6")) expect(word(reader, place, "stop")).toEqual(expect.arrayContaining(["ya-zaidah ithbat", "madd-tabii 2"]));
     expect(word(B, "50:41:2", "stop", { yunadiStop: "hadhf" }).join()).not.toMatch(/madd-tabii 2.*madd-tabii 2/u);

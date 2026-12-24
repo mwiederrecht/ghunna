@@ -17,9 +17,9 @@ export const ALLAI = {
     connected: [{ hamza: "realised", precedingCounts: [4] }],
     // The hamza here is kasra, so there is no ish mam. Al-Wafi on 965–966
     // sends this stop to al-sama; al-Budur, Surat al-Baqara at "bima unzila",
-    // specifies 4/6 with pure sukun and 4 with rawm when connected is 4.
+    // specifies 4 and 6 with pure sukun and 4 with rawm when connected is 4.
     stopped: [
-      { hamza: "realised", performance: "sukun", precedingCounts: [4, 6] },
+      { hamza: "realised", performance: "sukun", precedingCounts: [6, 4] },
       { hamza: "realised", performance: "rawm", precedingCounts: [4] },
     ],
     stoppedSource: "al-Wafi on 965–966 and 370–371; al-Budur, Surat al-Baqara at bima unzila (muttasil stopped)",

@@ -171,7 +171,7 @@ function stopForm(reader: Transmitter, word: WordContext, site: string, position
   const option = STOP_SITES.get(site)?.option;
   if (option && waysOf(reader, option).length > 1) {
     const selected = chosen(reader, params, option);
-    if (option === "salsilaStop") choice(end, { rule: "waqf-vowel", name: { arabic: "الوقف على سلاسل", transliteration: "al-waqf ʿalā salāsila", english: "stop on salāsila" },
+    if (option === "salsilaStop") choice(end, { rule: "waqf-rasm", name: { arabic: "الوقف على سلاسل", transliteration: "al-waqf ʿalā salāsila", english: "stop on salāsila" },
       selected, options: ["qasr", "madd"], poemLines: [1093, 1094], description: selected === "madd" ? "the stop sounds the final alif" : "the stop is on the sākin lām, without the alif" });
     else choice(end, { rule: "ya-zaidah", name: YA_ZAIDAH, selected, options: ["ithbat", "hadhf"], poemLines: [1045],
       description: selected === "ithbat" ? "the stop on yunādi restores the yāʾ" : "the stop on yunādi follows the writing, without the yāʾ" });
@@ -185,7 +185,7 @@ function stopForm(reader: Transmitter, word: WordContext, site: string, position
   } else if (ruling?.id === STOPS.interrogativeMa.id && ruling.ways.length > 1) {
     const selected = chosen(reader, params, "interrogativeMaStop");
     if (selected === "ha") set([...positions, { ...long(end, HEH), sukun: true }]);
-    choice(end, { rule: "waqf-vowel", name: { arabic: "الوقف على ما الاستفهامية", transliteration: "al-waqf ʿalā mā al-istifhāmiyyah", english: "stop on the shortened interrogative mā" },
+    choice(end, { rule: "waqf-rasm", name: { arabic: "الوقف على ما الاستفهامية", transliteration: "al-waqf ʿalā mā al-istifhāmiyyah", english: "stop on the shortened interrogative mā" },
       selected, options: ["ha", "no-ha"], poemLines: ruling.poemLines, description: selected === "ha" ? "al-Bazzī adds a sākin hāʾ at the stop" : "the stop is on the sākin mīm" });
   }
 }

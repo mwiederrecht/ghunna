@@ -20,10 +20,10 @@ export const LENGTHS = {
 } as const;
 
 /** The stop on a final letter with a vowel of its own (370–373, 176). An
- * established final hamzah keeps its cause: four counts, or six for the added
- * sukūn. Rawm keeps the connected length. */
+ * established final hamzah keeps its cause: six counts with the added
+ * sukūn, or four without counting it (al-Nashr 1:360). Rawm keeps the connected length. */
 export function stoppedLengths(cause: "muttasil" | "arid", final: "fath" | "kasr" | "damm") {
-  const counts: readonly number[] = cause === "muttasil" ? [4, 6] : LENGTHS.arid.counts;
+  const counts: readonly number[] = cause === "muttasil" ? [6, 4] : LENGTHS.arid.counts;
   return {
     poemLines: [168, 176, 370, 371, 372, 373],
     sukun: counts,

@@ -27,6 +27,7 @@ export function explained(entry: Annotation, params: RiwayahParams): Annotation 
   if (option && wajh && wajh.options.length === 3) wajh = { ...wajh, options: waysOf("bazzi", option).map((way) => way === "qasr" ? 2 : Number(way))
     // The soft letter has the lengths that go with the chosen passing madd.
     .filter((way) => option === "maddArid" || way <= (params.maddArid ?? 6)).map((way) => `${way} ḥarakāt`) };
+  if (entry.rule === "madd-muttasil" && wajh?.options.join() === "4 ḥarakāt,6 ḥarakāt") wajh = { ...wajh, options: (params.maddArid === 2 ? [4] : [6, 4]).map((way) => `${way} ḥarakāt`) };
   return { ...entry, derivation, ...(wajh ? { wajh } : {}) };
 }
 

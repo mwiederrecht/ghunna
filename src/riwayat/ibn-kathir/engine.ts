@@ -13,14 +13,16 @@ import { withMergerPartners } from "../common/merger-reading.js";
 import { mimJamRules, withMimJam } from "../common/mim-jam.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
+import { openingMimRules } from "../common/opening-rules.js";
 import { raRules } from "../common/ra.js";
+import { rootHaStops } from "../common/root-ha-stop.js";
 import { silenceHaJunction } from "../common/silence-ha.js";
 import { waslRules } from "../common/wasl.js";
 import { withSpecialMergers } from "../common/special-mergers.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { taamannaReading } from "../common/taamanna.js";
 import { crossPolicy, inWordPolicy, joinedWaw } from "./hamzas.js";
-import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, joiningVowels, lamStart, MERGER_PAIRS, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
+import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, joiningVowels, ismuStart, MERGER_PAIRS, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
 import type { Transmitter } from "./lexical.js";
 import { explained, joinedWays } from "./explanations.js";
 import { checkOptions, linStop } from "./options.js";
@@ -28,15 +30,15 @@ import { ibnKathirReader } from "./reading.js";
 
 const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
   const output = recitationOutput(MERGER_PAIRS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, lexicalRules, doubledNunLinRules,
-    ibnKathirSurahJoin, (reading) => clearConsonantRules(reading, clearConsonants)]);
+    ibnKathirSurahJoin, openingMimRules, (reading) => clearConsonantRules(reading, clearConsonants)]);
   return {
     inputProfile: "kfgqpc",
     read: ibnKathirReader(reader, params),
     transforms: [
-      interrogativeWasl, namedTashil, wordEnd, lamStart(reader),
+      interrogativeWasl, namedTashil, wordEnd, ismuStart(reader),
       (reading, chosen) => withMimJam(reading, chosen, IBN_KATHIR_MIM),
       (reading, chosen) => withHaKinayah(reading, ibnKathirHaPolicy(reader)(chosen)),
-      withHadihiSila, withFeminineOpenTaStop, openTaStop(reader),
+      withHadihiSila, rootHaStops, withFeminineOpenTaStop, openTaStop(reader),
       stopPerformance, taamannaReading, silenceHaJunction,
       (reading, chosen) => withInWordHamzas(reading, chosen, inWordPolicy),
       joinedWaw(reader),

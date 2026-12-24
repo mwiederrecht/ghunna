@@ -28,7 +28,7 @@ const siteOf = (reader: Transmitter, reading: Reading, word: number) =>
  * ttalahhā it meets al-Bazzī's doubled tāʾ and stays (533). */
 export const ibnKathirHaPolicy = (reader: Transmitter) => (params: RiwayahParams): HaKinayahPolicy => ({
   linkAfterSakin: true, stopApproach: params.stopHaKinayah ?? "restricted",
-  isKinayah: (origin, reading) => isPronominalHa(origin, reading) && !isRadicalHa(reading, origin.word), isRootHa: isKnownRootHa,
+  isKinayah: isPronominalHa, isRootHa: isKnownRootHa,
   treatment: (origin, reading) => doubledTa(reader, siteOf(reader, reading, origin.word + 1) ?? "", false)?.keepsLink ? "sila" : "regular",
 });
 export const IBN_KATHIR_MIM: MimJamPolicy = { options: ["sila"], poemLines: [111],
@@ -38,40 +38,26 @@ export const IBN_KATHIR_MIM: MimJamPolicy = { options: ["sila"], poemLines: [111
 const lettersOf = (reading: Reading, word: number) => reading.items.flatMap((item): number[] => !("origin" in item) || item.origin.word !== word ? [] :
   item.kind === "hamzah" ? [HAMZA_KEY] : item.kind === "consonant" ? [item.sourceBase ?? item.base] : []);
 
-/** Words that end in a hāʾ of their root, 158 with al-Wāfī: nafqahu,
- * yantahi, tukrihu, wajhu, wujūhu, fawākihu, ilāhu. */
-const RADICAL_HA = [[NOON, FEH, QAF], [TEH, NOON, TEH], [YEH, NOON, TEH], [TEH, KAF, REH], [WAW, JEEM], [FEH, WAW, KAF], [HAMZA_KEY, LAM]].map((stem) => [...stem, HEH].join());
-export function isRadicalHa(reading: Reading, word: number): boolean {
-  const letters = lettersOf(reading, word), bare = letters[0] === WAW && letters.length > 3 ? letters.slice(1) : letters;
-  // Al-wujūhu has the article before the same root.
-  return [letters, bare, bare[0] === LAM ? bare.slice(1) : bare].some((form) => RADICAL_HA.includes(form.join()));
-}
-
-/** What a stop leaves of a word's end (168, 370–373): a wāw or yāʾ without
- * its fatḥah is a long vowel after ḍammah or kasrah of its own kind (huwa,
- * hiya, niʿmatiya), and a hāʾ of the root is a letter like any other. */
+/** 168: a wāw or yāʾ that loses its fatḥah at a stop is a long vowel after
+ * ḍammah or kasrah of its own kind (huwa, hiya, niʿmatiya). */
 export const wordEnd: ReadingPass = (reading) => ({ ...reading, items: reading.items.map((item, i): ReadingItem => {
   if (item.kind !== "consonant" || !item.stopTail) return item;
   const before = reading.items[i - 1];
   if (before?.kind === "vowel" && before.length === "short" && before.origin.word === item.origin.word && !item.geminated &&
       (item.base === WAW && before.vowel === "damma" || item.base === YEH && before.vowel === "kasra"))
     return { kind: "vowel", origin: item.origin, vowel: before.vowel, length: "long", carrier: item.base === WAW ? "waw" : "ya", stopTail: true };
-  return item.base === HEH && item.sourceBase === HEH && isRadicalHa(reading, item.origin.word) ? { ...item, radical: true } : item;
+  return item;
 }) });
 
 /** Biʾsa l-ismu: the lām of the article has a passing kasrah, so a start can
  * do without its hamzah. Al-Nashr 1:416 allows both and puts the hamzah
  * first. */
 export const ISMU_SITES = new Set(["49:11:29"]);
-/** How a fresh start sounds hamzat al-waṣl where the first letter after it is
- * a lām: with fatḥah for the article, with kasrah in the verbs iltaqā,
- * iltaqaṭa and iltaqaytum, whose lām is of the root (al-Jazariyyah 101–102). */
-export const lamStart = (reader: Transmitter): ReadingPass => (reading, params) => {
+export const ismuStart = (reader: Transmitter): ReadingPass => (reading, params) => {
   const choices: LexicalChoice[] = [];
   const items = reading.items.map((item, i): ReadingItem => {
     const lam = reading.items[i + 1];
-    if (item.kind !== "wasl" || item.state !== "realized" || lam?.kind !== "consonant" || lam.base !== LAM) return item;
-    if (lam.sakin) return lam.article ? item : { ...item, vowel: "kasra", startVowel: "kasra" };
+    if (item.kind !== "wasl" || item.state !== "realized" || lam?.kind !== "consonant" || lam.base !== LAM || lam.sakin) return item;
     if (!ISMU_SITES.has(siteOf(reader, reading, item.origin.word) ?? "")) return item;
     const selected = params.startOnNaqlArticle ?? "hamzat-wasl";
     choices.push({ origin: item.origin, rule: "hamzat-wasl", name: { arabic: "الابتداء بالاسم", transliteration: "al-ibtidāʾ bi-l-ismu", english: "start on al-ismu" }, selected, options: ["hamzat-wasl", "lam"], poemLines: [226],

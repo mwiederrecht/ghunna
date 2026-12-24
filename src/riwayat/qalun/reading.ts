@@ -41,8 +41,8 @@ const WORDS: readonly WordRule[] = [
     return items ? { items, farsh: { entry: QALUN_ASHHADU, option: w.params.ashhaduFasl ?? "fasl" } } : undefined;
   },
   (w) => {
-    const items = isAt(w, QALUN_AHABA) && qalunAhaba(w.positions, w.start, w.stop, w.params.liAhaba ?? "ya");
-    return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "ya" }, choices: [qalunAhabaChoice(w.positions, w.params.liAhaba ?? "ya")] } : undefined;
+    const items = isAt(w, QALUN_AHABA) && qalunAhaba(w.positions, w.start, w.stop, w.params.liAhaba ?? "hamza");
+    return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "hamza" }, choices: [qalunAhabaChoice(w.positions, w.params.liAhaba ?? "hamza")] } : undefined;
   },
   qalunUlaReading,
   qalunSuiReading,

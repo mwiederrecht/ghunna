@@ -203,8 +203,8 @@ describe("stops and lengths", () => {
     }
   });
   it("keeps the cause of a final hamzah at a stop (370–373)", () => {
-    expect(stoppedLengths("muttasil", "damm")).toMatchObject({ sukun: [4, 6], rawm: [4], ishmam: [4, 6] });
-    expect(stoppedLengths("muttasil", "fath")).toMatchObject({ sukun: [4, 6], rawm: [], ishmam: [] });
+    expect(stoppedLengths("muttasil", "damm")).toMatchObject({ sukun: [6, 4], rawm: [4], ishmam: [6, 4] });
+    expect(stoppedLengths("muttasil", "fath")).toMatchObject({ sukun: [6, 4], rawm: [], ishmam: [] });
     expect(stoppedLengths("arid", "kasr")).toMatchObject({ sukun: [6, 4, 2], rawm: [2], ishmam: [] });
   });
   it("never lengthens a separate long vowel, whatever stands beside it", () => {

@@ -12,7 +12,9 @@ const both = (ways: Allowed, poemLines: readonly number[], why: string): Option 
 export const OPTIONS = {
   maddMunfasil: both(LENGTHS.munfasil.counts, LENGTHS.munfasil.poemLines, "Ibn Kathīr shortens the separated madd, which has no other length"),
   maddMuttasil: both(LENGTHS.muttasil.counts, LENGTHS.muttasil.poemLines, "the connected madd has four counts"),
-  maddMuttasilStop: both([4, 6], [168, 176], "a final hamzah keeps four counts at a stop or takes six for the added sukūn"),
+  // Al-Nashr 1:360: six for who counts the sukūn of the stop and lengthens
+  // al-kitāb there, four for who does not and stops on it short.
+  maddMuttasilStop: both([6, 4], [168, 176], "a final hamzah takes six counts at a stop for the added sukūn, or keeps four"),
   maddLazim: both(LENGTHS.lazim.counts, LENGTHS.lazim.poemLines, "the madd before a fixed sukūn has six counts"),
   maddArid: both(LENGTHS.arid.counts, LENGTHS.arid.poemLines, "the madd before a sukūn of stopping has six, four or two counts"),
   maddLinStop: both([6, 4, "qasr"], LENGTHS.linAtStop.poemLines, "the soft letter before a sukūn of stopping has six, four or two counts"),
@@ -84,5 +86,6 @@ export function checkOptions(reader: Transmitter, params: RiwayahParams): void {
     throw new RangeError(`${name} cannot be ${JSON.stringify(value)}: ${OPTIONS[name].why} (Shāṭibiyyah ${OPTIONS[name].poemLines.join(", ")})`);
   }
   const soft = lin(params), arid = params.maddArid ?? 6;
+  if (params.maddMuttasilStop === 6 && arid === 2) throw new RangeError("maddMuttasilStop 6 does not go with maddArid 2: six counts the sukūn of the stop, two does not (al-Nashr 1:360)");
   if (soft !== undefined && soft > arid) throw new RangeError(`maddLinStop ${soft} does not go with maddArid ${arid}: at a stop the soft letter is never longer than the madd letter (al-Nashr 1:349–350)`);
 }

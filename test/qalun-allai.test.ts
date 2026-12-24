@@ -22,7 +22,7 @@ describe("Qālūn's al-lāʾī", () => {
         expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word)).toBe(false);
         expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "realized", origin: expect.objectContaining({ word: site.word }), ...(stop ? { stopTail: true } : {}) }));
         expect(reading.items).toContainEqual(expect.objectContaining({ kind: "omitted", base: 0x064a, reason: "silent-always", origin: expect.objectContaining({ word: site.word }) }));
-        expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4 }));
+        expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: stop ? 6 : 4 }));
       }
     }
   });

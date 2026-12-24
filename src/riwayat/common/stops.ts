@@ -12,11 +12,9 @@ import { isHadihiHa } from "./demonstrative-ha.js";
 export function haStopAvailable(reading: Reading, index: number): boolean {
   const current = reading.items[index];
   if (!current || !("origin" in current)) return false;
-  // A recitation has named this hāʾ as a letter of the root.
-  if (current.kind === "consonant" && current.radical) return true;
   // Tanwīn cannot attach to the suffixed pronoun: this hāʾ is a noun's
   // original final consonant and is outside the pronominal restriction.
-  if (current.kind === "consonant" && current.sourceTanwin) return true;
+  if (current.kind === "consonant" && (current.sourceTanwin || current.rootHa)) return true;
   const earlier: ReadingItem[] = [];
   for (let i = index - 1; i >= 0; i--) {
     const item = reading.items[i]!;
