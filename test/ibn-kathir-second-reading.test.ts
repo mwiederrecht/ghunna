@@ -4,8 +4,8 @@ import { annotateVerse, BAZZI, loadRiwayahCorpus, QUNBUL, type Annotation, type 
 
 /* A second reading of Ibn Kathīr. The rule was written down from the books
  * first and the library asked afterwards, over the whole text, from the
- * letters and vowels alone. `it.fails` marks what is still wrong; the title
- * gives the places and the source. Places are surah:verse:word, Meccan count,
+ * letters and vowels alone. What differed is held here; the title gives the
+ * places and the source. Places are surah:verse:word, Meccan count,
  * words from 0. Pages of al-Nashr, al-Taysīr and Ghayth are volume:page. */
 
 // Many of these ask at every word of the text.
@@ -228,7 +228,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: ways that go together"
 describe.skipIf(!present)("second reading of Ibn Kathīr: joins between words", () => {
   // 495 with al-Wāfī (maḥẓūran-u nẓur): Ibn Kathīr gives a sākin before such a
   // start ḍammah. On other letters the vowel is printed; on a tanwīn nothing
-  // shows it, and the output says nothing of it.
+  // shows it, so the output has to say it.
   it("says that a tanwīn takes ḍammah before a start with ḍammah, 12 places (495)", () => {
     for (const reader of READERS) for (const place of ["4:48:13", "6:66:20", "6:100:31", "7:48:6", "12:8:14", "14:28:4", "15:45:4", "17:20:11", "17:47:18", "25:8:16", "38:40:10", "50:33:6"]) {
       const word = wordsOf(reader, ...(place.split(":").map(Number) as [number, number, number]).slice(0, 2) as [number, number])[Number(place.split(":")[2])]!;
