@@ -38,6 +38,9 @@ export const MERGER_PAIRS: readonly MergerPair[] = [
   ...[[TEH, TAH], [TAH, TEH], [TEH, DAL], [DAL, TEH], [THAL, ZAH]].map(([first, second]): MergerPair => ({ first: first!, second: second!, rule: "idgham-mutajanisayn" })),
   { first: BEH, second: MEEM, rule: "idgham-mutajanisayn", poemLines: [284, 285],
     applies: (reading, first) => reading.verseRef?.surah === 11 && reading.verseRef.ayah === 42 && first.word === 13 },
+  // Yalhath dhālika meets this pair too, and the option holds it clear (284).
+  { first: THEH, second: THAL, rule: "idgham-mutajanisayn", poemLines: [284],
+    applies: (reading, first) => reading.verseRef?.surah === 7 && reading.verseRef.ayah === 176 && first.word === 19 },
   ...[[LAM, REH], [QAF, KAF]].map(([first, second]): MergerPair => ({ first: first!, second: second!, rule: "idgham-mutaqaribayn" })),
 ];
 const clear = { name: "iẓhār", option: "izhar" } as const, merged = { name: "idghām", option: "idgham" } as const;

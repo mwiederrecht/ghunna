@@ -35,7 +35,7 @@ export const joinedWaw = (reader: Transmitter): ReadingPass => (reading) => {
   const items: ReadingItem[] = [...reading.items];
   items.splice(at, 1, { ...first, state: "replaced" }, { kind: "consonant", origin: first.origin, base: WAW, geminated: false, article: false, sakin: false, sourceVowel: "fatha" });
   return { ...reading, items, inWordHamzas: (reading.inWordHamzas ?? []).map((pair) => pair.first.word !== first.origin.word ? pair :
-    { ...pair, selected: "ibdal-waw-tashil", options: ["ibdal-waw-tashil"], poemLines: surah === 7 ? [189, 190, 191] : [191, 1076], action: "soften-alif after the first hamzah, joined to the ḍammah before it, becomes a wāw with fatḥah" }) };
+    { ...pair, selected: "ibdal-waw-tashil", options: ["ibdal-waw-tashil"], poemLines: surah === 7 ? [189, 190, 191] : [191, 1076], action: "joined-waw" }) };
 };
 function joinedBefore(reading: Reading, at: number): boolean {
   const before = reading.items.slice(0, at).reverse().find((item) => item.kind !== "verse-boundary");
