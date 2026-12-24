@@ -81,13 +81,13 @@ const OPTION_WAYS: readonly { rules: readonly string[]; line: number; ways: Reco
   { rules: ["surah-boundary"], line: 101, ways: {
     sakt: { source: poem(101, 103), conditions: "without basmalah and without taking breath; the chosen way" },
     wasl: { source: poem(101), conditions: "without basmalah" },
-    basmalah: { source: poem(102, 107), conditions: "the basmalah is not joined to the end of a sūrah and then stopped on" } } },
+    basmalah: { source: poem(102, 107), conditions: "three ways: stop on the end and on the basmalah, stop on the end and join the basmalah to the next sūrah, or join all; never join it to the end and stop on it" } } },
   { rules: ["naql", "hamzat-wasl"], line: 233, ways: {
     "hamzat-wasl": { source: poem(233), conditions: "at a fresh start, not counting the transferred vowel" },
     lam: { source: poem(233), conditions: "at a fresh start, counting the transferred vowel" } } },
   { rules: ["hamzat-wasl"], line: 174, ways: { // al-ism, 49:11
-    "hamzat-wasl": { source: { work: "al-Budūr al-Zāhirah", location: "al-Ḥujurāt, 49:11" }, conditions: "at a fresh start" },
-    lam: { source: { work: "al-Budūr al-Zāhirah", location: "al-Ḥujurāt, 49:11" }, conditions: "at a fresh start" } } },
+    "hamzat-wasl": { source: { work: "al-Budūr al-Zāhirah", location: "al-Ḥujurāt, 49:11" }, conditions: "at a fresh start; a-lismu, preferred in al-Nashr I, p. 416" },
+    lam: { source: { work: "al-Budūr al-Zāhirah", location: "al-Ḥujurāt, 49:11" }, conditions: "at a fresh start; lismu" } } },
   { rules: ["waqf-vowel", "rawm", "ishmam"], line: 367, ways: {
     sukun: { source: poem(365) },
     rawm: { source: poem(368, 370), conditions: "on an original ḍammah or kasrah" },

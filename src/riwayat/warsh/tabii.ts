@@ -33,7 +33,10 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
     // at a stop and is heard as a long ū or ī. Al-Nashr I, p. 352: at the
     // stop on huwa and hiya the quality of a madd letter returns to them.
     // Rawm would keep part of a ḍammah or kasrah of its own instead.
-    const stopGlide = !next && !!madd.vowel && !madd.shadda &&
+    // So too yaʿfuwa and nadʿuwa, written with a silent alif after the wāw.
+    const verbalWaw = madd.base === WAW && next?.base === ALEF && i + 2 === word.letters.length &&
+      existing.some(a => a.rule === "silent" && a.range[0] === next.start);
+    const stopGlide = (!next || verbalWaw) && !!madd.vowel && !madd.shadda &&
       (madd.base === YEH && previous?.vowel === "kasra" || madd.base === WAW && previous?.vowel === "damma") &&
       !(opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word,opts.riwayah?.stopHaKinayah) !== null);
     if (stopGlide && stopped) {

@@ -39,13 +39,14 @@ it.skipIf(!existsSync(path))("substitutes a sākin first radical after the prece
   // This verse has no original first-radical hamzah after waṣl.
   const near = annotateVerse(1,1,{riwayah:WARSH_AZRAQ,corpus});
   expect(near.annotations.some(x => x.rule === "ibdal-hamzah")).toBe(false);
-  // Without the aligned original, the same written shape is not proof.
+  // Al-Wāfī on 171–175 names uʾtumina, iʾti and īdhan, so the word is known
+  // without an aligned original too.
   const sourceVerse=annotateVerse(2,282,{riwayah:WARSH_AZRAQ,corpus});
   const candidate=tokenize(sourceVerse.text,{profile:"kfgqpc"}).words[15]!;
   const raw=[...sourceVerse.text].slice(candidate.start,candidate.end).join("");
   const unaligned=annotate(raw,{riwayah:WARSH_AZRAQ,startFresh:true});
-  expect(unaligned.find(x=>x.rule==="ibdal-hamzah")?.confidence).toBe("flagged");
-  expect(unaligned.find(x=>x.rule==="madd-badal")?.confidence).toBe("flagged");
+  expect(unaligned.find(x=>x.rule==="ibdal-hamzah")?.confidence).toBe("certain");
+  expect(unaligned.find(x=>x.rule==="madd-badal")?.confidence).toBe("certain");
   // 174 fixes this badal to qaṣr even when ordinary badal is six.
   const isolated=annotate(raw,{riwayah:{...WARSH_AZRAQ,maddBadal:6},startFresh:true,mode:"stop"});
   expect(isolated.find(x=>x.rule==="madd-badal")).toMatchObject({counts:2,wajh:{options:["2 ḥarakāt"]}});

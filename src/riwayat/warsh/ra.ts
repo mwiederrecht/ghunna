@@ -218,7 +218,8 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
     result.push({ rule, name: meta.name, range: [ra.start, ra.end],
       trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
       derivation: qitr || misr ? `at a stop on ${qitr ? "qiṭr" : "Miṣr"}, either rāʾ weight is transmitted` : bishararin ? "the second rāʾ of bi-shararin remains light at a stop" :
-        light ? "the final rāʾ becomes sākin at the stop and is light after the preceding sound" : "the final rāʾ becomes sākin at the stop and is heavy after the preceding sound",
+        light ? "the final rāʾ becomes sākin at the stop and is light after the preceding sound" : `the final rāʾ becomes sākin at the stop and is heavy after the preceding sound${
+          (ra.vowel === "kasra" || ra.tanwin === "kasr") && originalStopVowel(word, opts.riwayah?.stopHaKinayah) ? "; a stop with rawm keeps its kasrah and is light, as in connection (357)" : ""}`,
       citation: { text: "shatibiyyah", lines: bishararin ? [347, 355] : [355, 356, 357] }, waqfDependent: true, confidence: "certain",
       ...(qitr || misr ? { wajh: { selected, options: qitr ? ["tarqiq", "tafkhim"] : ["tafkhim", "tarqiq"] } } : {}),
       ...(both ? { appliesIn: "waqf" as const } : {}) });

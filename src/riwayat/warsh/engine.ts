@@ -51,7 +51,7 @@ import { raaa } from "./raaa.js";
 import { crossHamza } from "./cross-hamza.js";
 import { crossVerseIqlab } from "./cross-iqlab.js";
 import { allai } from "./allai.js";
-import { waslIbdal } from "./wasl-ibdal.js";
+import { namedRootHamzaWasl, waslIbdal } from "./wasl-ibdal.js";
 import { changedBadal } from "./changed-badal.js";
 import { stopFeminineTa } from "./stop-ta.js";
 import { yaIdafahArticle } from "./ya-idafah.js";
@@ -296,7 +296,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const farshIttaba = bases === "اتبع" && second.shadda && !!verse.words[word.index + 1] &&
       tanwinSkeleton(verse.words[word.index + 1]!) === "سببا";
     const sourceWasl = opts.alignedSourceWords?.[word.index]?.letters[0]?.base === HAMZAT_WASL;
-    const certainWasl = sourceWasl || farshIttaba || !!extraWasl?.includes(765);
+    const certainWasl = sourceWasl || namedRootHamzaWasl(word) || farshIttaba || !!extraWasl?.includes(765);
     const nominal = /^(?:ابن|ابنه|امر|اثن|اسم)/u.test(bases);
     const incidentalDamm = weakPluralWasl(word);
     const vowel = !nominal && !incidentalDamm && (passiveWaslDamma(word) || word.letters[2]?.vowel === "damma") ? "ḍammah" : "kasrah";
@@ -920,7 +920,8 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const namedAyat=!source&&skeleton==="الايت"&&lam.vowel==="fatha"&&!!previous&&tanwinSkeleton(previous)==="نفصل";
     const sourceNaql=namedAkhirah || namedAyat || !!sourceLam&&sourceLam.base===LAM&&isSakin(sourceLam)&&!!sourceHamza&&
       HAMZA_FAMILY.has(sourceHamza.base)&&!!sourceHamza.vowel&&sourceHamza.vowel===lam.vowel;
-    const ism = sourceArticle>=0 && source?.[sourceArticle+1]?.base===LAM && source[sourceArticle+2]?.base===HAMZAT_WASL &&
+    // The spelling with a moving lām and sākin sīn has no other reading.
+    const ism = skeleton==="الاسم" && lam.vowel==="kasra" && !next.vowel && !!word.letters[i+3]?.sukun || sourceArticle>=0 && source?.[sourceArticle+1]?.base===LAM && source[sourceArticle+2]?.base===HAMZAT_WASL &&
       source[sourceArticle+3]?.base===SEEN && source[sourceArticle+4]?.base===MEEM;
     if(ism){
       const wasl=RULE_META["hamzat-wasl"];
