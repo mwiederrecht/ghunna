@@ -14,7 +14,7 @@ import type { RiwayahParams } from "./riwayah.js";
 import { annotateWarshPartial } from "./riwayat/warsh/engine.js";
 import { RULE_META } from "./rules/meta.js";
 import {
-  AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAH, HAMZA_FAMILY,
+  AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
   HAMZAT_WASL, HEH, IKHFA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON,
   QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS,
   DAD, IMALA, ISHMAM, ISTILA_LETTERS, SEEN_SUBST_HIGH, TAH, TEH, THEH, THAL,
@@ -441,7 +441,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       // preposition lām (لِلنَّاسِ; the first lām may carry a shaddah from a
       // preceding idghām: لِّلنَّاسِ).
       const isArticle =
-        prev.base === HAMZAT_WASL ||
+        (prev.base === HAMZAT_WASL && !isRootLam(w.letters, p.idx)) ||
         // alif-less forms: لِلنَّاسِ (li- prefix), وَلَلدَّارُ (emphatic la-),
         // and the istifhām contraction ءَآلذَّكَرَيْنِ (plain alif seat)
         (prev.base === LAM && (prev.vowel === "kasra" || prev.vowel === "fatha")) ||
@@ -762,6 +762,22 @@ function lastPronouncedIdx(w: Word): number {
 }
 
 /**
+ * Whether the sākin lām at `lam`, after a hamzat waṣl, is a letter of the verb
+ * and not the definite article. The article's lām merges into tāʾ, which then
+ * carries shaddah, so a tāʾ without it is the tāʾ of iftaʿala (ٱلْتَقَى،
+ * ٱلْتَمِسُوا۟). Two imperatives are known by their whole shape: ilʿan (33:68)
+ * and ilghaw (41:26); al-ʿankabūt and al-ghawr go on after the same letters.
+ */
+function isRootLam(L: readonly Letter[], lam: number): boolean {
+  const l = L[lam], next = L[lam + 1], third = L[lam + 2], fourth = L[lam + 3];
+  if (!l || l.base !== LAM || l.shadda || l.vowel !== null || !next || next.shadda) return false;
+  if (next.base === TEH) return true;
+  if (next.vowel !== "fatha" || !third || third.vowel !== null || third.shadda) return false;
+  if (next.base === AIN && third.base === NOON) return !fourth || fourth.base === HEH;
+  return next.base === GHAIN && third.base === WAW && fourth?.base === ALEF && L.length === lam + 4;
+}
+
+/**
  * The vowel used when starting at a word-initial hamzat waṣl
  * (jazariyyah:100–102): fatḥah for the definite article; kasrah for the seven
  * listed nouns; for verbs, ḍammah if the third letter carries an original
@@ -770,7 +786,7 @@ function lastPronouncedIdx(w: Word): number {
 function startWaslVowel(w: Word): { vowel: string; why: string; confidence: "certain" | "flagged" } {
   const L = w.letters;
   const bases = L.map((x) => x.base);
-  if (bases[1] === LAM) {
+  if (bases[1] === LAM && !isRootLam(L, 1)) {
     return { vowel: "fatḥah", why: "the lām of the definite article follows (jazariyyah:101 «غير اللام»)", confidence: "certain" };
   }
   // the seven nouns (jazariyyah:102): ابن ابنة امرئ امرأة اثنين اثنتين اسم
