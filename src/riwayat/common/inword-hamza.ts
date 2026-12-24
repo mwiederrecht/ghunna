@@ -21,14 +21,14 @@ export function withInWordHamzas(reading: Reading, params: RiwayahParams, policy
   const occupied = new Set<number>();
   reading.items.forEach((first, index) => {
     if (first.kind !== "hamzah" || first.state !== "realized" || first.vowel === null || occupied.has(index)) return;
-    let j = index + 1, existingSeparator = false, unread = 0;
+    let j = index + 1, existingSeparator = false, unread = 0, seat = -1;
     let separatorOrigin: SoundOrigin | undefined;
     while (j < reading.items.length) {
       const item = reading.items[j]!;
       if (item.kind === "vowel" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter && item.length === "short") { j++; continue; }
       if (item.kind === "vowel" && item.origin.word === first.origin.word && item.cause === "hamza-fasl" && !existingSeparator) { existingSeparator = true; separatorOrigin = item.origin; j++; continue; }
       // A written seat between the two that the reader found to be silent.
-      if (item.kind === "omitted" && item.origin.word === first.origin.word) { unread++; j++; continue; }
+      if (item.kind === "omitted" && item.origin.word === first.origin.word) { unread++; seat = j; j++; continue; }
       break;
     }
     const second = reading.items[j];
@@ -41,7 +41,12 @@ export function withInWordHamzas(reading: Reading, params: RiwayahParams, policy
     if (!decision) return;
     if (existingSeparator && !decision.insertAlif) return;
     if (!decision.options.includes(decision.selected) || !decision.poemLines.length) throw new RangeError("Invalid one-word hamzah decision");
-    if (decision.insertAlif && !existingSeparator) insertions.set(j, [{ kind: "vowel", origin: first.origin, vowel: "fatha", length: "long", cause: "hamza-fasl" }]);
+    if (decision.insertAlif && !existingSeparator) {
+      // The separating alif sounds on the seat written for it, if there is one.
+      const written = reading.items[seat];
+      if (written?.kind === "omitted") replacements.set(seat, { kind: "vowel", origin: written.origin, vowel: "fatha", length: "long", carrier: "alif", cause: "hamza-fasl" });
+      else insertions.set(j, [{ kind: "vowel", origin: first.origin, vowel: "fatha", length: "long", cause: "hamza-fasl" }]);
+    }
     if (decision.action !== "keep") {
       const state = decision.action === "omit" ? "omitted" : decision.action.startsWith("soften-") ? "softened" : "replaced";
       replacements.set(j, { ...second, state, ...(state === "omitted" ? { vowel: null } : {}) });

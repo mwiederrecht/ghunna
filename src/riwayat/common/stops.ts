@@ -45,6 +45,13 @@ export function stopRules(reading: Reading): Annotation[] {
       annotation.citation = { text: "shatibiyyah", lines: [376, 378] };
       out.push(annotation);
     }
+    if (item.kind === "consonant" && item.feminineOpenTaStop === "ha") {
+      const name = { arabic: "الوقف على التاء المفتوحة بالهاء", transliteration: "al-waqf bi-l-hāʾ", english: "stop with hāʾ on an open tāʾ" };
+      out.push({ rule: "waqf-ta-maftuha", name, range: [origin.range[0], origin.range[1]],
+        trigger: { letters: chars.slice(...origin.range).join(""), description: name.english },
+        derivation: "this feminine tāʾ is written open, and this reader still stops on it with hāʾ",
+        citation: { text: "shatibiyyah", lines: [378] }, waqfDependent: true, confidence: "certain", wajh: { selected: "ha", options: ["ha"] } });
+    }
     if (item.kind === "consonant" && item.sourceBase === TEH_MARBUTA) {
       const name = { arabic: "الوقف على هاء التأنيث", transliteration: "waqf ʿalā hāʾ al-taʾnīth", english: "stop on feminine hāʾ" };
       out.push({ rule: "waqf-ta-marbuta", name, range: [origin.range[0], origin.range[1]],

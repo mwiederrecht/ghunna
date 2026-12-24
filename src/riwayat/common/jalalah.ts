@@ -46,6 +46,7 @@ export function jalalahRules(reading: Reading, params?: Pick<RiwayahParams, "jal
     if (inclined) {
       const weight = params?.jalalahAfterImala ?? "tafkhim";
       out.push({ ...emitRule(reading, weight === "tarqiq" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim", origin, heh.sound.origin.range[1]),
+        derivation: weight === "tarqiq" ? "the lām of the Name is light here because the vowel before it is inclined" : "the lām of the Name stays heavy here: the vowel before it is an inclined fatḥah and no kasrah",
         otherCitations: [{ text: "shatibiyyah", lines: [335, 336] }], waqfDependent: true, wajh: { selected: weight, options: ["tafkhim", "tarqiq"] } });
       return;
     }
