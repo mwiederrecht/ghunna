@@ -33,7 +33,7 @@ describe.skipIf(!HERE)("the great merger (116-157)", () => {
     expect(rules(on("s", 3, 191, 20, {}, { greatMergerVowel: "rawm" }))).toContain("ra-tarqiq");
   });
   // A merger is not a stop: the reader joins (Nashr I 298, the letter made sakin for the merger).
-  it.fails("the length before a merged letter is explained by the merger, not by a stop", () => {
+  it("the length before a merged letter is explained by the merger, not by a stop", () => {
     const madd = pick(on("s", 2, 199, 2), "madd-arid-lissukun")!;
     expect(madd.derivation).not.toMatch(/stopped-on|pause/);
   });
@@ -53,11 +53,27 @@ describe.skipIf(!HERE)("the small mergers (255-290)", () => {
 });
 
 describe.skipIf(!HERE)("the lengths (168-182)", () => {
-  it.fails("the explanation of a munfasil of two counts does not say four or five", () => {
+  it("the explanation of a munfasil of two counts does not say four or five", () => {
     for (const who of BOTH) {
       const madd = pick(on(who, 2, 3, 2), "madd-munfasil")!;
       expect(madd.counts).toBe(2);
       expect(madd.derivation).not.toContain("4–5");
     }
+  });
+});
+
+describe.skipIf(!HERE)("stopping on the ends of words (365-386)", () => {
+  // Only the ha of the pronoun and of the feminine are held back (373-375). The ha of wajh and fakiha belongs to
+  // the word, so its vowel has the ways of any other letter (370; Nashr II 122-124).
+  it.fails("a ha of the root keeps rawm, and ishmam on a dammah", () => {
+    for (const who of BOTH) for (const [s, a, w, ways] of [[37, 42, 0, 3], [23, 19, 9, 3], [67, 27, 4, 3], [20, 108, 1, 3], [22, 70, 7, 2]] as const) {
+      const stop = pick(on(who, s, a, w, { stopAt: w }), "waqf-vowel");
+      expect(stop?.wajh?.options, `${who} ${s}:${a}`).toEqual(["sukun", "rawm", "ishmam"].slice(0, ways));
+    }
+  });
+  // 373 with Nashr II 122: a vowel lent by the join, and the mim of the plural, stop with sukun alone.
+  it("a vowel lent by the join has sukun alone", () => {
+    for (const who of BOTH) for (const [s, a, w] of [[2, 218, 13], [98, 1, 1], [2, 174, 2], [2, 166, 13], [2, 54, 10], [14, 51, 2]] as const)
+      expect(rules(on(who, s, a, w, { stopAt: w })), `${who} ${s}:${a}`).not.toContain("waqf-vowel");
   });
 });
