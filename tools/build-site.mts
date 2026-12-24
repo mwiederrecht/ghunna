@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, basename, dirname } from "node:path";
 import { RULE_META } from "../src/rules/meta.js";
-import type { RuleId } from "../src/annotation.js";
+import type { HafsRuleId, RuleId } from "../src/annotation.js";
 
 const SITE = "https://ghunna.com";
 const OUT = "site/public";
@@ -171,8 +171,10 @@ const EXTRA: Partial<Record<RuleId, Record<Lang, string>>> = {
     ar: "يُذكَر في أربعة مواضع: ١٨:١ و٣٦:٥٢ و٧٥:٢٧ و٨٣:١٤. فإن وُقِف عليها لم يُذكَر. والسكتُ في ٦٩:٢٨ جائزٌ في الرواية لا واجب، ولا تذكره المكتبة.",
   },
 };
+const isHafsRule = (id: RuleId): id is HafsRuleId => Object.hasOwn(RULE_META, id);
 function ruleCard(id: RuleId, lang: Lang): string {
-  const m = RULE_META[id as keyof typeof RULE_META];
+  if (!isHafsRule(id)) throw new Error("this rule is not part of the Ḥafṣ site catalog");
+  const m = RULE_META[id];
   const src = POEMS[m.citation.text as keyof typeof POEMS];
   const couplets = m.citation.lines.map((n) => {
     const t = src.lines.get(n);

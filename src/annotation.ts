@@ -30,6 +30,7 @@ export type RuleId =
   | "rawm"
   | "ishmam"
   | "waqf-ta-maftuha"
+  | "waqf-ta-marbuta"
   // adjacent-consonant idghām
   | "idgham-mithlayn"
   | "idgham-mutajanisayn"
@@ -44,20 +45,46 @@ export type RuleId =
   | "madd-munfasil"
   | "madd-arid-lissukun"
   | "madd-lin"
+  | "madd-lin-mahmuz"
   | "madd-lazim-kalimi-muthaqqal"
   | "madd-lazim-kalimi-mukhaffaf"
   | "madd-lazim-harfi-muthaqqal"
   | "madd-lazim-harfi-mukhaffaf"
   | "madd-iwad"
   // structural
+  | "naql"
+  | "taqlil"
+  | "lam-taghliz"
+  | "lam-tarqiq"
+  | "izhar-mutajanisayn"
+  | "ibdal-hamzah"
   | "tashil-hamzah"
+  // A hamzah kept where another transmitted way changes or drops it.
+  | "tahqiq-hamzah"
+  | "hamzatayn-kalima"
+  | "hamzatayn-kalimatayn"
+  | "dhawat-al-ya"
+  | "sila-mim-jam"
+  | "sila-ha-kinayah"
+  | "qasr-ha-kinayah"
+  | "fath-ra"
+  | "surah-boundary"
+  | "ya-idafah"
+  | "ya-zaidah"
+  | "ishmam-vowel"
+  | "taamanna"
   | "imala-kubra"
+  | "waqf-vowel"
+  | "idgham-riwayah"
+  | "ikhtilas"
+  | "waqf-rasm"
+  | "izhar-riwayah"
   | "hamzat-wasl"
   | "silent"
   | "sakt";
 
-/** Rule catalog of the Ḥafṣ engine and site (RULE_META). */
-export type HafsRuleId = Exclude<RuleId, "tashil-hamzah" | "imala-kubra">;
+/** Rule catalog used by the original Ḥafṣ engine and site. */
+export type HafsRuleId = Exclude<RuleId, "madd-lin-mahmuz" | "naql" | "taqlil" | "lam-taghliz" | "lam-tarqiq" | "izhar-mutajanisayn" | "ibdal-hamzah" | "tashil-hamzah" | "tahqiq-hamzah" | "hamzatayn-kalima" | "hamzatayn-kalimatayn" | "dhawat-al-ya" | "sila-mim-jam" | "sila-ha-kinayah" | "qasr-ha-kinayah" | "fath-ra" | "surah-boundary" | "ya-idafah" | "ya-zaidah" | "ishmam-vowel" | "taamanna" | "imala-kubra" | "waqf-vowel" | "waqf-ta-marbuta" | "idgham-riwayah" | "ikhtilas" | "waqf-rasm" | "izhar-riwayah">;
 
 export interface SourceRef {
   /** Which classical text: citation targets in docs/sources/. */
@@ -86,9 +113,22 @@ export interface Annotation {
   /** Human-readable why: "nūn sākinah followed by ب → iqlāb". */
   derivation: string;
   citation: SourceRef;
+  /** Additional primary-source references, when a rule combines topics. */
+  otherCitations?: SourceRef[];
   waqfDependent: boolean;
   confidence: "certain" | "flagged";
+  /** Selected madd duration in ḥarakāt, when a riwāyah pass supplies it. */
+  counts?: number;
+  /** Explicit transmitted alternatives where a choice is applicable. */
+  wajh?: { selected: string; options: string[] };
+  /** Source for any cross-rule restrictions applied to the listed options. */
+  tahrirat?: string;
+  /** Articulatory family of a riwāyah-specific consonant merger. */
+  idghamFamily?: "mithlayn" | "mutajanisayn" | "mutaqaribayn";
   /** In 'both' mode: which recitation mode this annotation belongs to.
    *  Absent = applies in both waṣl and waqf. */
   appliesIn?: "wasl" | "waqf";
+  /** In Warsh 'both' mode, a single rule and span may have different
+   * explanations or selections in connection and at a stop. */
+  contexts?: { wasl: Annotation; waqf: Annotation };
 }

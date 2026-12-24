@@ -1,0 +1,81 @@
+import type { Annotation } from "../../annotation.js";
+import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, HAH, HAMZA_FAMILY, KAF, LAM, MEEM, NOON, SMALL_WAW, TEH, TEH_MARBUTA, THAL, WAW, WAW_HAMZA, YEH } from "../../chars.js";
+import type { AnnotateOptions } from "../../engine.js";
+import { RULE_META } from "../../rules/meta.js";
+import { isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
+
+/** Source-identified orthographic alifs; no outcome signs are consulted. */
+export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+  const out: Annotation[] = [], chars = [...verse.text], meta = RULE_META.silent;
+  for (const word of verse.words) {
+    const letters = word.letters;
+    // The conventional alif in miʾah is a spelling seat, not a vowel.
+    for(let i=1;i+2<letters.length;i++){
+      const before=letters[i-1]!, alif=letters[i]!, hamza=letters[i+1]!, ending=letters[i+2]!;
+      if(before.base!==MEEM || before.vowel!=="kasra" || alif.base!==ALEF || alif.vowel ||
+        !HAMZA_FAMILY.has(hamza.base) || ![TEH,TEH_MARBUTA].includes(ending.base) ||
+        !letters.slice(0,i-1).every(l=>[WAW,0x0641,BEH,LAM,0x0643].includes(l.base)))continue;
+      out.push({rule:"silent",name:meta.name,range:[alif.start,alif.end],
+        trigger:{letters:chars.slice(alif.start,alif.end).join(""),description:meta.name.english},
+        derivation:"the historical alif in miʾah and its inflections is an unpronounced spelling seat",
+        citation:{text:"shatibiyyah",lines:[837]},waqfDependent:false,confidence:"certain"});
+    }
+    // A spelling alif inside the first-person aḏbaḥ verb is absent from the
+    // independently attested أذبح stem (al-Wāfī on 1000). The lexical shape
+    // itself is sufficient, including for a standalone text without a corpus.
+    for(let i=1;i+3<letters.length;i++){
+      const hamza=letters[i-1]!, alif=letters[i]!, first=letters[i+1]!, second=letters[i+2]!, third=letters[i+3]!;
+      if(hamza.base!==ALEF_HAMZA_ABOVE || hamza.vowel!=="fatha" || alif.base!==ALEF || alif.vowel ||
+        first.base!==THAL || !isSakin(first) || second.base!==BEH || third.base!==HAH)continue;
+      out.push({rule:"silent",name:meta.name,range:[alif.start,alif.end],
+        trigger:{letters:chars.slice(alif.start,alif.end).join(""),description:meta.name.english},
+        derivation:"the written alif is additional to the source-attested first-person aḏbaḥ stem and is not pronounced",
+        citation:{text:"shatibiyyah",lines:[1000]},waqfDependent:false,confidence:"certain"});
+    }
+    // In ūlū, ūlī, ūlāt and ulāʾika the first written wāw is a
+    // conventional separator; the following lām supplies the vowel.
+    for (let i = 0; i + 3 < letters.length; i++) {
+      const alif = letters[i]!, waw = letters[i + 1]!, lam = letters[i + 2]!, next = letters[i + 3]!, after = letters[i + 4];
+      if (![ALEF, ALEF_HAMZA_ABOVE].includes(alif.base) || (alif.vowel !== null && alif.vowel !== "damma") || waw.base !== WAW || !waw.sukun ||
+          lam.base !== LAM || !letters.slice(0,i).every(l => [WAW, 0x0641, 0x0628, LAM, 0x0643].includes(l.base))) continue;
+      const form = lam.vowel === "damma" && next.base === WAW || lam.vowel === "kasra" && next.base === YEH ||
+        lam.vowel === "fatha" && next.base === DAGGER_ALIF && !!after && (after.base === TEH || HAMZA_FAMILY.has(after.base));
+      if (!form) continue;
+      out.push({ rule: "silent", name: meta.name, range: [waw.start, waw.end],
+        trigger: { letters: chars.slice(waw.start,waw.end).join(""), description: meta.name.english },
+        derivation: "the first written wāw in this ulū/ulī/ulāt/ulāʾika form is an unpronounced orthographic letter",
+        citation: meta.citation, waqfDependent: false, confidence: "certain" });
+    }
+    const last = letters.at(-1), prev = letters.at(-2), before = letters.at(-3);
+    if (!last || last.base !== ALEF || !prev) continue;
+    const final = word.index === verse.words.length - 1;
+    const stopped = opts.stopAt === word.index || (final && opts.mode === "stop");
+    const both = final && opts.mode === "both" && opts.stopAt !== word.index;
+    const skeleton = letters.map(l => String.fromCodePoint(l.base)).join("");
+    const ana = /^(?:و|ف)?(?:أنا|انا)$/u.test(skeleton) && prev.base === NOON && prev.vowel === "fatha" && !prev.shadda;
+    const lakinna = skeleton.replaceAll(String.fromCodePoint(DAGGER_ALIF), "") === "لكنا" &&
+      before?.base === KAF && before.vowel === "kasra" && prev.base === NOON && prev.shadda && prev.vowel === "fatha";
+    const following = verse.words[word.index + 1]?.letters[0] ?? (final && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0]?.letters[0] : undefined);
+    const retainedAna = !!following && HAMZA_FAMILY.has(following.base) && (following.vowel === "fatha" || following.vowel === "damma");
+    const plural = prev.base === WAW && isSakin(prev) && before?.vowel === "damma";
+    const source = opts.alignedSourceWords?.[word.index]?.letters;
+    const alignedSeparator = prev.base === WAW && !prev.shadda && !prev.tanwin && !last.tanwin &&
+      source?.at(-1)?.base === ALEF && !source.at(-1)?.tanwin && source.at(-2)?.base === WAW &&
+      !source.at(-2)?.shadda && !source.at(-2)?.tanwin &&
+      (isSakin(source.at(-2)!) || source.at(-2)?.vowel === "damma" && last.sukun ||
+        source.at(-2)?.vowel === "fatha" && source.at(-3)?.vowel === "damma" && prev.vowel === "fatha");
+    const hamzaSeat = prev.base===WAW_HAMZA && (prev.vowel==="damma" || prev.tanwin==="damm") && !last.tanwin;
+    const smallSeparator = prev.base===SMALL_WAW && before?.base===WAW && before.vowel==="damma" && !last.tanwin;
+    const ribaSeparator = prev.base===DAGGER_ALIF && before?.base===WAW && skeleton.endsWith("الربوٰا") && !last.tanwin;
+    const separator = plural || alignedSeparator || hamzaSeat || smallSeparator || ribaSeparator;
+    if (!separator && (!ana || stopped || retainedAna) && (!lakinna || stopped)) continue;
+    out.push({ rule: "silent", name: meta.name, range: [last.start, last.end],
+      trigger: { letters: chars.slice(last.start, last.end).join(""), description: meta.name.english },
+      derivation: separator ? "this final alif is an unpronounced orthographic separator" : lakinna ?
+        "Warsh omits the final alif of lākinnā in connection and restores it at a stop" :
+        "the alif of anā is omitted in connection except before an open or ḍamm qaṭʿ hamzah; it returns at a stop",
+      citation: { text: "shatibiyyah", lines: [lakinna ? 839 : ana ? 521 : 174] }, waqfDependent: ana || lakinna, confidence: ana && !following ? "flagged" : "certain",
+      ...((ana || lakinna) && both ? { appliesIn: "wasl" as const } : {}) });
+  }
+  return out;
+}

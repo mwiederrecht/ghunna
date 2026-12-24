@@ -14,9 +14,11 @@ export type { Letter, Word, TokenizedVerse, Vowel, Tanwin } from "./tokenizer.js
 export type { Annotation, RuleId, RuleName, SourceRef } from "./annotation.js";
 export { RULE_META } from "./rules/meta.js";
 export type { RuleMeta } from "./rules/meta.js";
-export { HAFS_SHATIBIYYAH, HAFS_SAKT_SITES } from "./riwayah.js";
+export { HAFS_SHATIBIYYAH, HAFS_SAKT_SITES, WARSH_AZRAQ, QALUN } from "./riwayah.js";
 export type { RiwayahParams, SaktSite } from "./riwayah.js";
 export { getWaqfMarks } from "./waqf.js";
 export type { WaqfMark, WaqfMarkKind } from "./waqf.js";
 export { describeLetter, LETTER_PROFILES } from "./letters.js";
 export type { LetterProfile, SifaInfo, MakhrajInfo } from "./letters.js";
+export { loadRiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
+export type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";

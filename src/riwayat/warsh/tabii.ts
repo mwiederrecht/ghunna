@@ -1,0 +1,99 @@
+import type { Annotation } from "../../annotation.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, HEH, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import type { AnnotateOptions } from "../../engine.js";
+import { RULE_META } from "../../rules/meta.js";
+import { isMaddLetter, isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
+import { originalStopVowel } from "./stop-vowel.js";
+import { tanwinSkeleton } from "../common/tanwin-key.js";
+
+/** Conservative natural-madd cases whose stronger causes are already absent. */
+export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[], externalWasl = false): Annotation[] {
+  const out: Annotation[] = [], chars = [...verse.text];
+  const nextText = opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }) : undefined;
+  for (const word of verse.words) for (let i = 0; i < word.letters.length; i++) {
+    const madd = word.letters[i]!, previous = word.letters[i - 1], next = word.letters[i + 1];
+    const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
+    const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
+    // A final moving yāʾ after kasrah becomes a long ī when its own vowel
+    // is suppressed at a stop. Rawm preserves some of that vowel instead.
+    const stopYa = madd.base === YEH && !next && !!madd.vowel && !madd.shadda && previous?.vowel === "kasra" &&
+      !HAMZA_FAMILY.has(previous.base) && !(opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word,opts.riwayah?.stopHaKinayah) !== null);
+    if(stopYa && (stopped || both)) {
+      const meta=RULE_META["madd-tabii"];
+      out.push({rule:"madd-tabii",name:meta.name,range:[madd.start,madd.end],
+        trigger:{letters:chars.slice(madd.start,madd.end).join(""),description:meta.name.english},
+        derivation:"at the stop, the final yāʾ loses its vowel and forms a two-count long vowel after kasrah",
+        citation:{text:"shatibiyyah",lines:[168]},otherCitations:[{text:"tuhfah",lines:[35,36,37,39,40]}],
+        waqfDependent:true,confidence:"certain",counts:2,...(both?{appliesIn:"waqf" as const}:{})});
+      continue;
+    }
+    // In munādiyan and similar spellings, fatḥ-tanwīn is written on the
+    // following alif seat; the preceding yāʾ is the moving consonant, not ī.
+    const tanwinOnFollowingAlif = [YEH,WAW].includes(madd.base) && next?.base===ALEF && next.tanwin==="fath";
+    const lexicalSmall = madd.base === SMALL_YEH && previous?.base === YEH && previous.vowel === "kasra" ||
+      madd.base === SMALL_WAW && previous?.base === WAW && previous.vowel === "damma";
+    // In ṭuwā the unvocalized written wāw carries the vowel before the
+    // inclined alif; it is not the separate long ū of a word like Mūsā.
+    const inclinedConsonant=[WAW,YEH].includes(madd.base)&&existing.some(a=>
+      ["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule)&&a.range[0]===madd.start&&a.range[1]>madd.end);
+    // A yāʾ/wāw immediately carrying a written inclined alif is the
+    // consonant before that vowel, not a second, independent long vowel.
+    const glideBeforeInclinedAlif=[YEH,WAW].includes(madd.base)&&next?.base===ALEF&&existing.some(a=>
+      ["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule)&&a.range[0]===next.start);
+    const silentWaslOnly=both && existing.some(a=>a.rule==="silent"&&a.appliesIn==="wasl"&&a.range[0]<=madd.start&&madd.start<a.range[1]);
+    if (tanwinOnFollowingAlif || inclinedConsonant || glideBeforeInclinedAlif || ([SMALL_WAW, SMALL_YEH].includes(madd.base) && !lexicalSmall) ||
+        ([YEH, WAW].includes(madd.base) && next?.base === DAGGER_ALIF) || !isMaddLetter(word.letters, i) ||
+        existing.some(a => (a.rule === "hamzat-wasl" || a.rule === "silent" && !silentWaslOnly || a.rule === "naql") && a.range[0] <= madd.start && madd.start < a.range[1]) ||
+        (previous && HAMZA_FAMILY.has(previous.base)) ||
+        existing.some((a) => (a.rule.startsWith("madd-") || a.rule === "hamzatayn-kalima") &&
+          !(a.rule === "madd-arid-lissukun" && a.appliesIn === "waqf") && a.range[0] <= madd.start && madd.start < a.range[1])) continue;
+    if (word.letters.every((l) => !l.vowel && !l.tanwin && !l.shadda && !l.sukun)) continue;
+    const pluralSeat = next?.base === ALEF && i + 1 === word.letters.length - 1 &&
+      (madd.base === WAW && previous?.vowel === "damma" || madd.base === SMALL_WAW && previous?.base === WAW && previous.vowel === "damma" ||
+       madd.base === DAGGER_ALIF && previous?.base === WAW && tanwinSkeleton(word).endsWith("الربوا"));
+    const tanwinSeat = afterTanwinSeat(word.letters, i, existing);
+    const afterConsonant = word.letters[i + 2];
+    // Even when no verse reference is supplied, a bare consonant followed
+    // by the written maqṣūrah-plus-alif ending carries the vowel before it.
+    // This keeps the earlier ū/ī in a standalone Mūsā or ʿĪsā audible.
+    const implicitVowelBeforeEnding=!!next&&!next.vowel&&!next.tanwin&&!next.sukun&&!next.shadda&&
+      afterConsonant?.base===ALEF_MAKSURA&&word.letters[i+3]?.base===DAGGER_ALIF;
+    const inclinedNext = implicitVowelBeforeEnding || !!next && existing.some(a => ["dhawat-al-ya", "taqlil", "fath-ra"].includes(a.rule) &&
+      (a.range[0] <= next.start && a.range[1] > next.end ||
+       !!afterConsonant && [ALEF, DAGGER_ALIF].includes(afterConsonant.base) && a.range[0] === afterConsonant.start));
+    if (next && !pluralSeat && !tanwinSeat && (next.shadda || isSakin(next) && !inclinedNext || HAMZA_FAMILY.has(next.base))) continue;
+    const rawm = opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah) !== null;
+    const afterNext = word.letters[i + 2];
+    const deletedYa = afterNext?.base === SMALL_YEH && existing.some((a) => a.rule === "ya-zaidah" && a.range[0] === afterNext.start && a.wajh?.selected === "hadhf");
+    const nextIsLast = next && !pluralSeat && (i + 1 === word.letters.length - 1 || (deletedYa && i + 2 === word.letters.length - 1) ||
+      (next.base === HEH && i + 2 === word.letters.length - 1 && !!afterNext && [SMALL_WAW, SMALL_YEH].includes(afterNext.base))) && next.tanwin !== "fath";
+    if (nextIsLast && stopped && !rawm) continue; // stop-induced sukūn has a stronger rule
+    let stopOnly = silentWaslOnly;
+    if ((!next || pluralSeat) && !stopped) {
+      const followingWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 ? nextText?.words[0] : undefined);
+      const following = followingWord?.letters[0];
+      const internal = word.index + 1 < verse.words.length;
+      const wasl = !!following && (internal ? existing.some(a => a.rule === "hamzat-wasl" && a.range[0] === following.start) : externalWasl);
+      if (wasl || !following || following.base === ALEF || HAMZA_FAMILY.has(following.base)) {
+        if (!both) continue;
+        stopOnly = true;
+      }
+    }
+    const meta = RULE_META["madd-tabii"];
+    out.push({ rule: "madd-tabii", name: meta.name, range: [madd.start, madd.end],
+      trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: meta.name.english },
+      derivation: "this written madd letter has no identified hamzah or sukūn cause in the covered context → two counts",
+      citation: { text: "shatibiyyah", lines: [168] }, otherCitations: [{ text: "tuhfah", lines: [35, 36, 37, 39, 40] }],
+      waqfDependent: !!nextIsLast || !!pluralSeat || stopOnly, confidence: "certain", counts: 2,
+      ...(stopOnly ? { appliesIn: "waqf" as const } : both && nextIsLast && !rawm ? { appliesIn: "wasl" as const } : {}) });
+  }
+  return out;
+}
+
+/** A tanwīn-fatḥ seat belongs to the final consonant, not to its preceding madd. */
+function afterTanwinSeat(letters: readonly import("../../tokenizer.js").Letter[], index: number, annotations: readonly Annotation[]): boolean {
+  const consonant = letters[index + 1], seat = letters[index + 2];
+  return !!consonant && !!seat && index + 2 === letters.length - 1 && seat.base === ALEF &&
+    (seat.tanwin === "fath" || seat.vowel === "fatha" && annotations.some(a => a.rule === "iqlab" && a.range[0] === seat.start ||
+      a.rule === "madd-iwad" && a.range[0] === consonant.start && a.range[1] >= seat.end));
+}

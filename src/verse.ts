@@ -7,10 +7,22 @@
  */
 import type { Annotation } from "./annotation.js";
 import { CORPUS_LINES } from "./corpus-data.js";
-import { annotate, type AnnotateOptions } from "./engine.js";
+import { annotate, annotateTokens, type AnnotateOptions } from "./engine.js";
+import { withBasmalah, type BasmalahPerformance, type BasmalahResult } from "./riwayat/common/basmalah.js";
+import { usesSharedCore } from "./riwayat/registry.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
+import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
+import type { SharedAnnotateOptions, VerseReadings } from "./riwayat/common/core.js";
+import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
+import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
 let corpus: Map<string, string> | null = null;
+// Only the most recently requested verse is kept per caller-supplied corpus.
+// This bounded cache speeds repeated parameter choices without exposing the
+// mutable token objects or retaining an additional copy of the corpus.
+const lastWarshVerse = new WeakMap<RiwayahCorpus, {
+  text: string; precedingText: string | undefined; previousIndex: number; readings?: VerseReadings; tokens: TokenizedVerse;
+}>();
 
 function loadCorpus(): Map<string, string> {
   if (corpus !== null) return corpus;
@@ -31,10 +43,12 @@ export interface VerseAnnotationResult {
   text: string;
   annotations: Annotation[];
   riwayah: string;
+  basmalah?: BasmalahResult;
 }
 
 export interface AnnotateVerseOptions {
   riwayah?: RiwayahParams; // default Ḥafṣ/Shāṭibiyyah
+  corpus?: RiwayahCorpus;
   /** "continue" (default): flow into the next verse. "stop": waqf at verse
    *  end. "both": union with appliesIn labels. */
   mode?: "continue" | "stop" | "both";
@@ -42,6 +56,12 @@ export interface AnnotateVerseOptions {
   stopAt?: number;
   /** Treat the verse start as an utterance start (fresh recitation). */
   startFresh?: boolean;
+  basmalah?: BasmalahPerformance;
+  previousSurahWasl?: boolean;
+  /** Optional externally established split or joined word correspondences. */
+  alignedSourceGroups?: SharedAnnotateOptions["alignedSourceGroups"];
+  alignedFollowingGroups?: SharedAnnotateOptions["alignedFollowingGroups"];
+  alignedPrecedingGroups?: SharedAnnotateOptions["alignedPrecedingGroups"];
 }
 
 /** Number of ayat per surah (1-indexed surah). */
@@ -63,8 +83,54 @@ export function annotateVerse(
   opts: AnnotateVerseOptions = {}
 ): VerseAnnotationResult {
   const riwayah = opts.riwayah ?? HAFS_SHATIBIYYAH;
-  const text = getVerseText(surah, ayah);
-  const engineOpts: AnnotateOptions = {
+  if (riwayah.inputProfile === "kfgqpc" && opts.corpus === undefined) throw new TypeError("KFGQPC riwayah requires a caller-supplied corpus");
+  const text = opts.corpus === undefined ? getVerseText(surah, ayah) : opts.corpus.get(surah, ayah);
+  if (text === undefined) throw new RangeError(`No such verse: ${surah}:${ayah}`);
+  const nextInSurah = riwayah.inputProfile === "kfgqpc" ? opts.corpus?.get(surah, ayah + 1) : undefined;
+  const nextSurahText = riwayah.inputProfile === "kfgqpc" && nextInSurah === undefined ? opts.corpus?.get(surah + 1, 1) : undefined;
+  const boundaryChoice = surah + 1 === 9 ? (riwayah.beforeBaraa ?? "sakt") : (riwayah.surahBoundary ?? "sakt");
+  const followingText = nextInSurah ?? (nextSurahText !== undefined && boundaryChoice === "wasl" ? nextSurahText : undefined);
+  const shared = usesSharedCore(riwayah.id);
+  let previousLast = 0;
+  if (shared && opts.previousSurahWasl) {
+    if (ayah !== 1 || opts.startFresh || surah < 2 || (surah === 9 ? riwayah.beforeBaraa : riwayah.surahBoundary) !== "wasl" || !opts.corpus)
+      throw new RangeError("Direct waṣl requires a non-fresh first verse and an allowed waṣl boundary");
+    while (opts.corpus.get(surah - 1, previousLast + 1) !== undefined) previousLast++;
+    if (!previousLast) throw new RangeError("The previous sūrah is missing");
+  }
+  const precedingText = previousLast ? opts.corpus?.get(surah - 1, previousLast) : riwayah.inputProfile === "kfgqpc" && ayah > 1 ? opts.corpus?.get(surah, ayah - 1) : undefined;
+  let prepared: { text: string; precedingText: string | undefined; previousIndex: number; readings?: VerseReadings; tokens: TokenizedVerse } | undefined;
+  if (riwayah.inputProfile === "kfgqpc" && opts.corpus) {
+    prepared = lastWarshVerse.get(opts.corpus);
+    if (!prepared || prepared.text !== text || prepared.precedingText !== precedingText) {
+      prepared = { text, precedingText,
+        previousIndex: precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1,
+        tokens: tokenize(text, { profile: "kfgqpc" }) };
+      lastWarshVerse.set(opts.corpus,prepared);
+    }
+  }
+  const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah, shared) : undefined;
+  const previousAligned = aligned && opts.corpus && precedingText && (ayah > 1 || previousLast) ? alignedTanzilWords(opts.corpus, loadCorpus(), previousLast ? surah - 1 : surah, previousLast || ayah - 1, shared) : undefined;
+  const followingAligned = shared && aligned && opts.corpus && (followingText || opts.basmalah) ? alignedTanzilWords(opts.corpus, loadCorpus(),
+    nextInSurah !== undefined ? surah : surah + 1, nextInSurah !== undefined ? ayah + 1 : 1, shared) : undefined;
+  const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);
+  const alignedPrevious = previousAligned?.[previousIndex];
+  const engineOpts: AnnotateOptions & SharedAnnotateOptions = {
+    ...(shared && prepared && !opts.basmalah && !opts.alignedSourceGroups && !opts.alignedFollowingGroups && !opts.alignedPrecedingGroups
+      ? {readings: prepared.readings ??= {}} : {}),
+    ...(previousLast ? {precedingRef: {surah: surah - 1, ayah: previousLast}} : {}),
+    ...(shared && opts.alignedSourceGroups ? {alignedSourceGroups: opts.alignedSourceGroups} : {}),
+    ...(shared && opts.alignedFollowingGroups ? {alignedFollowingGroups: opts.alignedFollowingGroups} : {}),
+    ...(shared && opts.alignedPrecedingGroups ? {alignedPrecedingGroups: opts.alignedPrecedingGroups} : {}),
+    ...(alignedPrevious ? { alignedPreviousWord: alignedPrevious } : {}),
+    ...(aligned !== undefined ? { alignedSourceWords: aligned } : {}),
+    ...(followingAligned !== undefined ? { alignedFollowingWords: followingAligned } : {}),
+    ...(shared && previousAligned !== undefined ? { alignedPrecedingWords: previousAligned } : {}),
+    ...(riwayah.inputProfile === "kfgqpc" ? { riwayah } : {}),
+    ...(riwayah.inputProfile === "kfgqpc" ? { verseRef: { surah, ayah } } : {}),
+    ...(followingText !== undefined ? { followingText } : {}),
+    ...(precedingText !== undefined ? { precedingText } : {}),
+    ...(nextSurahText !== undefined ? { nextSurah: surah + 1 } : {}),
     saktAfterWord: riwayah.saktSites
       .filter((s) => s.surah === surah && s.ayah === ayah)
       .map((s) => s.afterWord),
@@ -72,11 +138,13 @@ export function annotateVerse(
     ...(opts.stopAt !== undefined ? { stopAt: opts.stopAt } : {}),
     ...(opts.startFresh !== undefined ? { startFresh: opts.startFresh } : {}),
   };
+  const edge = shared && opts.basmalah ? withBasmalah(opts.basmalah, text, nextSurahText, getVerseText(1, 1), engineOpts) : undefined;
   return {
+    ...(edge ? {basmalah: edge.basmalah} : {}),
     surah,
     ayah,
     text,
-    annotations: annotate(text, engineOpts),
+    annotations: prepared ? annotateTokens(prepared.tokens, edge?.current ?? engineOpts) : annotate(text, engineOpts),
     riwayah: riwayah.id,
   };
 }

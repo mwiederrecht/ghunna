@@ -28,6 +28,11 @@ A pure-TypeScript derivation engine for classical tajweed, riwāyat **Ḥafṣ �
 ʿĀṣim**, ṭarīq al-Shāṭibiyyah. Zero runtime dependencies; identical in browser
 and Node; ESM + CJS.
 
+An experimental Warsh al-Azraq pass accepts caller-supplied KFGQPC text through
+`WARSH_AZRAQ` and `loadRiwayahCorpus`. It is incomplete and must not yet be
+used for teaching or production; see [its documentation](docs/riwayat/warsh.md)
+and [unresolved cases](RESIDUE-WARSH.md). KFGQPC text is not bundled.
+
 ## Why this library is different
 
 **1. It derives every rule from letter and diacritic context alone.** The
@@ -102,6 +107,10 @@ the riwāyah parameter set (`HAFS_SHATIBIYYAH`, including the four transmitted
 sakt sites, which the engine applies as data; they are not derivable and not
 read from any hint).
 
+`RULE_META` is the original Ḥafṣ catalog. The experimental Warsh annotations
+carry their own names, derivations and citations on each result; Warsh-only
+rule IDs are not yet entries in that catalog.
+
 ## Input contract
 
 - Vocalized Uthmani Arabic in the **Tanzil Uthmani encoding** (bundled corpus
@@ -174,6 +183,5 @@ qalqalah ṣughrā and kubrā.
 
 ## Status
 
-Phase 1 (core rules) + Phase 2 (waqf model) complete and corpus-verified.
-Planned: Warsh ʿan Nāfiʿ as a parameter set + farsh table (the architecture
-separates uṣūl from farsh from day one).
+Phase 1 (core rules) + Phase 2 (waqf model) for Ḥafṣ are corpus-verified.
+Warsh remains experimental and incomplete, as described above.

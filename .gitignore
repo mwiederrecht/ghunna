@@ -1,6 +1,7 @@
-node_modules/
+node_modules
 dist/
 site/public/
 vendor/reference/
 paper/
+vendor/riwayat/
 reports/*.tsv

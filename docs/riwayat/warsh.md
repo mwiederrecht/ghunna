@@ -1,0 +1,130 @@
+# Warsh ʿan Nāfiʿ, al-Azraq via al-Shāṭibiyyah
+
+**Experimental and incomplete. Do not use this output for teaching or production.** The engine emits both `certain` and `flagged` annotations; `certain` records the implementation's present assessment, not independent certification. A missing annotation does not mean a rule is absent. The unresolved cases, mark comparisons and their limits are in [RESIDUE-WARSH.md](../../RESIDUE-WARSH.md).
+
+The input profile is KFGQPC Warsh v10, with Madani verse numbering. The caller supplies the licensed corpus: it is not part of the package. `npm run riwayat:fetch` is an optional development fetcher that checks the pinned hashes. See [the encoding notes](kfgqpc-encoding.md). Ranges are half-open Unicode codepoint offsets into the returned verse text, after removal of its verse-number suffix.
+
+```ts
+import { annotate, annotateVerse, loadRiwayahCorpus, WARSH_AZRAQ } from "ghunna";
+
+const corpus = loadRiwayahCorpus(yourKfgqpcJson);
+const result = annotateVerse(2, 5, { riwayah: WARSH_AZRAQ, corpus, mode: "both" });
+const fromText = annotate(yourVocalizedWarshText, { riwayah: WARSH_AZRAQ });
+```
+
+`mode` is `continue` (the default), `stop`, or `both`. `stopAt` stops after a zero-based word index, and `startFresh` starts the first word afresh. In `both`, readings limited to a particular context use `appliesIn`. When the same rule and span have different connected and stopped details, one annotation carries the complete readings in `contexts.wasl` and `contexts.waqf`; consult those fields for their respective selections and citations. Verse-level calls provide adjacent-verse context where available. A direct `annotate` call can provide `verseRef`, `precedingText`, `followingText`, and `nextSurah`; without a reference, reference-dependent rules such as the opening letters and verse-ending rules cannot be identified reliably. An annotation's `counts` is measured in ḥarakāt. `wajh.selected` names the applied reading and `wajh.options` gives alternatives compatible with the other choices held fixed. The taḥrīrāt source is separately recorded on affected annotations.
+
+At a known sūrah boundary, selected sakt is a brief stop without a breath, so the previous word receives its stop form even in `continue` mode (103–104; al-Wāfī c73). Selecting `wasl` uses the connected form instead.
+
+When the caller supplies the complete 6,214-verse Warsh corpus, verse annotation also uses a conservative word alignment with the bundled Tanzil text to identify some original hamzahs and final sukūn. The source tokenizer's hint, silent-sign and orthography fields are stripped before the Warsh rules examine those words. Ambiguous or missing correspondences are left unresolved, and source-derived inferences remain flagged where their proof is incomplete. Direct text annotation and incomplete supplied corpora do not have that alignment.
+
+For an aligned article, a source sākin lām followed by qaṭʿ whose vowel matches the written Warsh lām supports a `certain` naql annotation (226; al-Wāfī c142). The corpus comparison found 1,268 such agreements and 10,664 aligned non-transfers with no mixed cells; 431 candidate positions lack a comparable anchored article source and are listed separately in the [evidence audit](../../reports/warsh-evidence-audit.md). Fourteen unaligned *al-ākhirah* occurrences are established by al-Wāfī's separately named word and fresh-start options (230–233; c145); *al-āyāt* after *nufaṣṣil* is separately named in f204 on 742. The alignment comparison does not establish other unaligned naql.
+
+For the contracted article after *li-* or *la-*, the corresponding aligned comparison finds 22 transfers and 535 non-transfers with no mixed or differing-vowel cases; seven positions do not have a comparable source. The transfer and any following badal are annotated separately (171–172, 226; al-Wāfī c114, c142).
+
+When a written yāʾ or wāw follows the transferred hamzah, that letter carries the badal ruling; its preceding alif seat is not a second long vowel. In *lil-īmān* this leaves one badal on the yāʾ and a separate naql annotation (171–172, 226; c114, c142).
+
+For adjacent words within a verse, the aligned comparison finds 1,868 transfers and 10,618 non-transfers matching the source sākin/tanwīn and next hamzah. Four mixed cases have named farsh explanations; 11 differing vowels, two additional farsh differences, and 47 unaligned pairs are listed in the evidence audit. A separate same-sūrah verse-boundary comparison finds 329 matching transfers, 215 matching non-transfers and three incomparable pairs, with no mixed or differing-vowel cases. Matching transfers and the specifically sourced farsh cases are marked certain, while unproven inferences remain flagged (226; al-Wāfī c142, f141, f200, f223, f241, f412, f415, f458).
+
+For sākin first-radical ibdāl, the audit separately aligns KFGQPC's Ḥafṣ text, which is not an engine input. All 842 emitted annotations in the audited families have a corresponding source hamzah and preceding vowel. The wider four-cell table and 19 incomparable positions from other ibdāl families are in [the evidence report](../../reports/warsh-evidence-audit.md); this is corroboration of that class, not complete proof of the engine.
+
+For pronominal hāʾ before qaṭʿ, that separate comparison records 316 matching linkages and 444 matching non-linkages, with one reading difference: Warsh links *fa-alqihi* at 27:28, where Ḥafṣ has sukūn (161–163; al-Wāfī c110). The hāʾ of the feminine demonstrative *hādhihi* is not masculine pronominal hāʾ; its written long vowel retains its length ruling without a `sila-ha-kinayah` label (158–159; c109).
+
+The source-specific citations also cover *arjihī* in al-Aʿrāf and al-Shuʿarāʾ (166–167; c112) and *yattaqihī* in al-Nūr (161–162; c110). The linking vowel is omitted when stopping on that word.
+
+The four written alif seats before līn yāʾ in the *tayʾas* and *shayʾ* forms are silent: their separate-source comparison has four matches and 330 non-matches, without mixed or unaligned cases (179–181; al-Wāfī c117).
+
+The extra alif in *la-aḏbaḥannahu* at 27:21 is silent. Its independently audited Tanzil sign agrees with the source-attested verb stem; that sign is discarded before the engine examines source words (1000; al-Wāfī f397).
+
+In *al-diyār*, the yāʾ is a consonant before the inclined alif, not a second long vowel (321–326; al-Wāfī c183). A preceding long vowel in a standalone spelling such as *Mūsā*, however, remains long even when no verse reference is supplied.
+
+At 58:13, the transfer of the first interrogative hamzah is assessed separately from the following hamzah's selectable ibdāl or tashīl. The following alif on the ibdāl reading is not described as an original badal letter (183–184, 226; al-Wāfī c119, c142).
+
+In *aʿjamiyyun* at 41:43, the interaction between the general two-hamzah options (183–184; al-Wāfī c119) and the specific description of tashīl (185; c120) remains flagged. The supplied muṣḥaf writes a maddah there; the engine does not use that mark to decide the rule.
+
+## Rules covered and limitations
+
+Citations below are to the numbered [Shāṭibiyyah excerpts](../sources/shatibiyyah.md); the explanatory reference used in development is al-Wāfī on those verses. The rules are derived from written letters, vowels, word boundaries, and lexical or contextual tables, never from the outcome signs U+06EA, U+06EC, U+0653, U+06E2 or U+06DF. The source text's written small letters remain letters. Lexical tables derived from independent Tanzil material need review where flagged.
+
+- **Consonants and ghunnah:** nūn and tanwīn, mīm sākinah, doubled nūn and mīm, sun and moon lām, qalqalah, istiʿlāʾ, and selected idghām/iẓhār contexts (259–290, 1151, 1155, 1158). Opening-letter names include Yā Sīn and Nūn (281), the dāl of Ṣād before dhāl (282), and the nūn of Sīn in Ṭā-Sīn-Mīm and Ṭā-Sīn before *tilka* (283). Do not infer that every junction or assimilation has been modeled.
+- **Madd:** natural, connected and separated, fixed six-count lāzim, opening-letter names, ʿāriḍ and ʿiwaḍ, and selected ṣilah (112, 158–159, 168–182). The exception *yarḍahu lakum* has a short unlinked hāʾ for Nāfiʿ (164–165). The ʿiwaḍ at a stop is a shared rule; 385 provides a specific poetic example, not a general statement of every ʿiwaḍ case. Badal includes source-listed exceptions and some changed hamzahs (171–175, 226, 230–233). Līn before hamzah excludes *mawʾil*, *mawʾūdah*, and the separately handled *sawʾāt* (179–182). The engine does not establish every madd interaction or all stop forms.
+- **Hamzah:** selected naql, including the final wāw al-līn in *khalaw ilā* and exceptional within-word *ridʾan*, ibdāl, same-word and cross-word hamzah treatments, *al-ān*, *ʿādan al-ūlā*, *al-lāʾī*, *hāʾantum*, *aʾimmah*, *araʾayta*, and other sourced forms (183–234, 559–560, 965–966). Much of the lexical inference remains flagged; coverage and evidence limitations are recorded in RESIDUE-WARSH.md.
+- The independently derived `madd-lin-mahmuz` rule identifies līn before a hamzah within the word; `madd-lin` also covers the separate non-hamzah stop case. On the ibdāl wajh of two open hamzahs before original sukūn, the engine emits a separate six-count lāzim annotation (176, 183–184). The written alif in sourced forms such as *faʾtū*, *yaʾtiyannakum*, and *ataʾmurūna* can represent ibdāl of the sākin first-radical hamzah after fatḥah (214–215). In the 2:12 *alā* example, the hamzah belongs instead to the cross-word ḍamm/fatḥ treatment (209–212).
+- **Inclination:** lexical dhawāt al-yāʾ, selected endings in the eleven sūrahs, the rāʾ-alif chapter, the *raʾā* family, the opening letters, and the full inclination in Ṭā-Hā (291–315, 321–338, 646–649, 738–741). Recognition is incomplete for forms not in the transmitted or derived tables. At the eleven discussed sites, both the printed fatḥ and the selected taqlīl are transmitted readings; the *yaṣlā* family also couples the lām's weight to the vowel (315, 361–362; al-Wāfī c180, c202). The available options reflect the chosen badal setting.
+- **Rāʾ and lām:** al-Azraq's selected light-rāʾ patterns, blocking letters, names and stop choices (343–357), and heavy-lām conditions, optional separated/stop forms, and the lām–dhawāt coupling (359–362). The interaction of exceptions and stopping still needs a complete review.
+- **Stop and yāʾ:** the present stop pass handles selected original-vowel sukūn/rawm/ishmām, feminine endings and their written open-tāʾ forms (367–378). It rejects a requested rawm/ishmām when eligibility is unavailable or not established. The lexical yāʾ al-iḍāfah pass covers the fourteen before the article, four before bare hamzat al-waṣl, and selected qaṭʿ and consonant cases, including *bi-muṣrikhiyya* (390–419, 798–799). The additional-yāʾ pass covers the named cases in 420–438 and distinguishes retention in waṣl from deletion at a stop. Full yāʾ and stop coverage is not proven.
+
+## Options
+
+Construct a parameter set with `{ ...WARSH_AZRAQ, option: value }`. Defaults below describe the implementation, not a claim that all alternative readings have been exhaustively modeled.
+
+| Parameter | Values; default | Scope and source |
+| --- | --- | --- |
+| `maddBadal` | 2, **4**, 6 | Badal (171–175); restricted exceptions remain two. |
+| `maddLinMahmuz` | **4**, 6 | Līn before same-word hamzah (179–181). |
+| `maddLinStop` | `qasr`, 4, **6** | Līn before a non-hamzah stop (179–181); qaṣr means no additional extension. |
+| `dhawatAlYa` | `fath`, **`taqlil`** | Optional yāʾ-derived alifs (291–315). |
+| `sawatLin` | **`qasr`**, `tawassut` | *sawʾāt* (182); `tawassut` requires badal 4. |
+| `maddArid` | 2, 4, **6** | Covered stop-induced lengthening (176). |
+| `fawatihAyn` | 4, **6** | Letter-name ʿayn (177–178). |
+| `openingMimNaql` | 2, **6** | The opening mīm before *aḥasiba*, when joined (176, 226; al-Wāfī c142 presents six first). |
+| `doubleHamzaFath` | **`ibdal`**, `tashil` | Second open hamzah in one word (183–184). |
+| `doubleHamzaWords` | `ibdal`, `tashil`; omitted follows the written vowel form | Same-vowel hamzahs across words (206–208, 212). |
+| `haulaiIn` | `ibdal`, `tashil`, `ibdal-ya`; omitted follows `doubleHamzaWords` or the written form | Three readings of *hāʾulāʾi in* (207–208). |
+| `bighaiIn` | `tashil`, `ibdal-ya`, `ibdal-2`, `ibdal-6`; omitted follows the general choice | Four readings of *al-bighāʾi in aradna* (207–208, 226). |
+| `sameHamzaMovingSakin` | 2, **6** | Replacement length where the following original sākin acquires a temporary vowel (207–208, 226). |
+| `differentHamzaDammKasr` | **`tashil`**, `ibdal` | Ḍammah followed by kasrah (209–212). |
+| `jaaAlHamza` | `tashil`, **`ibdal-2`**, `ibdal-6` | *jāʾa āli*, with badal interaction (171–172, 206–208). |
+| `allaiWasl` | 2, **6** | *al-lāʾī* continuation (965–966). |
+| `allaiStop` | **`ibdal-6`**, `rawm-tashil-2`, `rawm-tashil-6` | *al-lāʾī* stop (965–966). |
+| `araayta` | **`ibdal`**, `tashil` | Interrogative *araʾayta* family (183–184). |
+| `araaytaStop` | **`tashil`**, `ibdal-dani` | Stop on singular *araʾayta* (183–184; al-Wāfī's report of al-Dānī). |
+| `haantum` | **`ibdal`**, `tashil` | *hāʾantum* (559–560). |
+| `interrogativeWasl` | **`ibdal`**, `tashil` | Interrogative hamzah with the following article (193–195). |
+| `alanIbdalLength` | **2**, 6 | Replacement in the interrogative *āl-ān* sites (174, 193–195). |
+| `alanBadal`, `ulaBadal` | **`qasr-only`**, `three-lengths` | Separate policies for the cited *āl-ān* and *ʿādan al-ūlā* cases (174, 230–233). |
+| `startOnNaqlArticle` | **`hamzat-wasl`**, `lam` | Fresh start after naql to article lām (226, 233). |
+| `jarJabbar` | `fath`, **`taqlil`** | Optional *al-jār* and *jabbārīn* (321–325). |
+| `arakahum` | `fath`, `taqlil`; omitted follows `dhawatAlYa` | *arākahum*, subject to the badal restriction (314–315). |
+| `lamAlifSeparated`, `lamStop` | **`taghliz`**, `tarqiq` | Alif-separated lām and lām made sākin at a stop (361–362). |
+| `mahyaya` | **`sukun`**, `fath` | Yāʾ of *maḥyāya* (413). |
+| `kitabiyahHa` | **`sukun`**, `naql` | *kitābiyah innī* (234); al-Wāfī prefers sukūn. |
+| `maliyahHa` | **`sakt`**, `idgham` | *māliyah halaka* (276, 234), coupled to the preceding choice as described below. |
+| `raTanwinFath`, `raHayran` | **`tafkhim`**, `tarqiq` | Specified rāʾ exceptions (346–347). |
+| `raMisrStop` | **`tafkhim`**, `tarqiq` | Stop on Miṣr (355–357). |
+| `raQitrStop`, `raFirq` | **`tarqiq`**, `tafkhim` | Stop on qiṭr; *firq* (349–351, 355–357). |
+| `noonQalam` | **`idgham`**, `izhar` | Nūn wa-l-qalam (281). |
+| `nakhluqkum` | **`complete`**, `partial` | The two assimilations in *nakhluqkum*; the first is the more widely used reading (139–140). |
+| `taamanna` | **`ishmam`**, `ikhtilas` | Nūns in *taʾmannā* (773–774). |
+| `surahBoundary` | `basmalah`, **`sakt`**, `wasl` | Consecutive sūrahs (100–103, 107). |
+| `beforeBaraa` | `waqf`, **`sakt`**, `wasl` | Before Barāʾah, without basmalah (105, 107). |
+| `stopVowel` | **`sukun`**, `rawm`, `ishmam` | Supported stop endings; non-eligible selections are rejected (367–370, 373). |
+| `stopHaKinayah` | **`restricted`**, `allow-all` | The two approaches to rawm/ishmām on the currently recognized pronominal hāʾ forms (374–375). |
+
+`maddMuttasil`, `maddMunfasil`, and `maddLazim` must each be 6 for this parameter set. Invalid values and the pairwise combinations below are rejected before annotation. The global default 4/4/taqlīl is a consistent combination. Al-Wāfī presents qaṣr of badal first, and the brief calls for that ordering where the text does not select a reading; reconciling that default policy with a global choice remains open. At the eleven inclination sites noted above, the displayed default is a valid transmitted alternative to the printed fatḥ.
+
+## Pairwise taḥrīrāt
+
+The following constraints were supplied by the project owner as the teaching rules from al-Mutawallī, *al-Rawḍ al-Naḍīr*, without page attribution. Al-Wāfī on 171–175 and 361–362 supplies the underlying badal and lām material; the pairwise restrictions themselves are attributed to the taḥrīrāt.
+
+| Badal | Dhawāt al-yāʾ | Līn mahmūz |
+| --- | --- | --- |
+| 2 | fatḥ | 4 |
+| 4 | taqlīl | 4 |
+| 6 | fatḥ or taqlīl | 4 or 6 |
+
+The six triples shown by expanding the last row are accepted in either order. An order-dependent refinement reducing a particular sequence to five readings is not verified and is not enforced. The compatible `wajh.options` are calculated with the other parameter selections fixed; switching to a different global combination requires changing the related parameters together. At *sawʾāt*, the separate tawassuṭ option additionally requires badal 4.
+
+Al-Wāfī on 234 also pairs sukūn in *kitābiyah innī* with sakt in *māliyah halaka*, and naql in the first with idghām in the second. The engine rejects the other two pairings and infers the corresponding value if only one is supplied. Its default follows the sukūn reading al-Wāfī calls stronger. The supplied muṣḥaf writes that sukūn at the first junction but shaddah at the second, so one globally coupled default cannot simultaneously reproduce both written choices; this is recorded in the audit. The latter sakt is the specific permitted hāʾ junction, not a Ḥafṣ sakt site.
+
+For the recognized pronominal hāʾ vocabulary, `restricted` follows the first approach described by al-Wāfī on 374–375: rawm and ishmām are unavailable after ḍammah, kasrah, or a sākin wāw or yāʾ. `allow-all` follows the second approach; the ordinary vowel conditions still apply. The hāʾ vocabulary is deliberately incomplete, so an unrecognized word can still reject a requested stop method.
+
+### Letter-level corrections in run 5
+
+The written article alif and the carrier following a naql lām are not themselves natural madd; the original long alif in *al-ākhirah* remains badal. The final alif of *anā* is omitted in connection except before an open or ḍamm qaṭʿ hamzah and returns at a stop (521; al-Wāfī f51). The alif after plural wāw is a silent separator. The long wāw is dropped in connection before the sākin after a following hamzat al-waṣl and returns at a stop; the same meeting-of-sākinayn principle applies to other final madd letters (171–175; al-Wāfī c114). A written separator also follows the moving wāw in the source-aligned subjunctive forms such as *yaʿfuwa*; the alif of the dual *dhawā* is pronounced. The interrogatives *a-alidu* and *a-amintum* have two-count ibdāl or tashīl (183–184; c119), rather than the usual badal lengths. The substitutions in *biʾr*, *biʾsa* and *al-dhiʾb* follow 222 (c139).
+
+The lām of the divine name and its unwritten long vowel are annotated in the covered spellings. The long vowel takes ʿāriḍ at a stop. The rāʾ of *ishraḥ* is heavy because the waṣl vowel is temporary, whereas the original kasrah transferred in *al-irbah* and *al-ikrām* can lighten rāʾ (343–344, 349; c189, c194). A deleted final additional yāʾ exposes the preceding qalqalah letter at a stop (420, 422, 423–438, 1158). The ṭāʾ in *basaṭta* and comparable forms merges partially into tāʾ with its iṭbāq retained (274–275).
+
+The [letter-level diagnostic](../../reports/warsh-letter-ledger.md) is provisional: it uses the engine's tokenizer and does not establish a full phonological classification. The separate [Warsh–Tanzil alignment diagnostic](../../reports/warsh-alignment-ledger.md) compares emitted length positions in aligned words; weak alignments and broad annotation-based categories still need individual adjudication.
+
+The stop-only pass restores the suppressed final alif for a limited list including *al-aʿlā*, *al-ashqā*, *hudā*, *ḍuḥā*, *musammā*, *qurā* and *muftarā* (314–315, 335–338). Its `wajh` is filtered by the chosen taḥrīrāt where the reading is optional; the sourced rāʾ and verse-ending cases are fixed to taqlīl. The list is not a complete treatment of all suppressed alifs.

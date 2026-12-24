@@ -10,6 +10,8 @@
  * letter classes live in chars.ts; this module is the pattern logic.
  */
 import type { Annotation, HafsRuleId, RuleId } from "./annotation.js";
+import type { RiwayahParams } from "./riwayah.js";
+import { riwayahPass } from "./riwayat/registry.js";
 import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
@@ -24,6 +26,20 @@ import {
 } from "./tokenizer.js";
 
 export interface AnnotateOptions {
+  /** Riwāyah selection. Warsh support is experimental and incomplete. */
+  riwayah?: RiwayahParams;
+  /** Verse context for rules that depend on the sūrah and verse ending. */
+  verseRef?: { surah: number; ayah: number };
+  /** Independently aligned source words, when supplied by a verse corpus caller. */
+  alignedSourceWords?: readonly (Word | undefined)[];
+  /** Original form of the supplied previous verse's final word, if aligned. */
+  alignedPreviousWord?: Word;
+  /** Following text, when known, for rules that cross the end of this text. */
+  followingText?: string;
+  /** Previous text, when known, for rules that cross the start of this text. */
+  precedingText?: string;
+  /** Next sūrah, if the supplied text ends a sūrah and recitation continues. */
+  nextSurah?: number;
   /** Word indices after which a transmitted sakt occurs (riwāyah data). */
   saktAfterWord?: readonly number[];
   /**
@@ -145,6 +161,12 @@ const sliceText = (verse: TokenizedVerse, start: number, end: number) =>
 // ---------- the annotator ----------
 
 export function annotateTokens(verse: TokenizedVerse, opts: AnnotateOptions = {}): Annotation[] {
+  const pass = riwayahPass(opts.riwayah?.id);
+  if (pass) {
+    if (opts.riwayah?.inputProfile !== "kfgqpc" || verse.profile !== "kfgqpc") throw new DerivationError("This riwayah requires the KFGQPC text profile");
+    return pass(verse, opts);
+  }
+  if (verse.profile === "kfgqpc" || opts.riwayah?.inputProfile === "kfgqpc") throw new DerivationError("Unsupported KFGQPC riwayah");
   const mode = opts.mode ?? "continue";
   const sakt = new Set(opts.saktAfterWord ?? []);
   const baseStops = new Set(opts.stopAt !== undefined ? [opts.stopAt] : []);
@@ -1100,7 +1122,7 @@ function emitTabiiOrBadal(
 // ---------- public API ----------
 
 export function annotate(text: string, opts: AnnotateOptions = {}): Annotation[] {
-  return annotateTokens(tokenize(text), opts);
+  return annotateTokens(tokenize(text, opts.riwayah?.inputProfile === "kfgqpc" ? { profile: "kfgqpc" } : {}), opts);
 }
 
 /**

@@ -1,0 +1,22 @@
+import { existsSync,readFileSync } from "node:fs";
+import { expect,it } from "vitest";
+import { annotateVerse } from "../src/verse.js";
+import { WARSH_AZRAQ } from "../src/riwayah.js";
+import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
+const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
+const corpus=existsSync(path)?loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8"))):undefined;
+it.skipIf(!corpus)("offers both mīm lengths when the opening receives naql",()=>{
+  const standard=annotateVerse(29,1,{riwayah:WARSH_AZRAQ,corpus:corpus!});
+  const short=annotateVerse(29,1,{riwayah:{...WARSH_AZRAQ,openingMimNaql:2},corpus:corpus!});
+  const stopped=annotateVerse(29,1,{riwayah:{...WARSH_AZRAQ,openingMimNaql:2},corpus:corpus!,stopAt:0});
+  const longMim=standard.annotations.find(a=>a.rule==="madd-lazim-harfi-mukhaffaf"&&a.citation.lines.includes(226));
+  const shortMim=short.annotations.find(a=>a.rule==="madd-tabii"&&a.citation.lines.includes(226));
+  expect(longMim?.counts).toBe(6);
+  expect(longMim?.wajh?.options).toEqual(["6 ḥarakāt","2 ḥarakāt"]);
+  expect(shortMim?.counts).toBe(2);
+  expect(standard.annotations.some(a=>a.rule==="naql"&&a.citation.lines.includes(226)&&a.range[0]===longMim?.range[0])).toBe(true);
+  expect(stopped.annotations.some(a=>a.rule==="naql"&&a.range[0]===longMim?.range[0])).toBe(false);
+  expect(stopped.annotations.some(a=>a.rule==="madd-lazim-harfi-mukhaffaf"&&a.range[0]===longMim?.range[0]&&a.counts===6)).toBe(true);
+  const other=annotateVerse(2,1,{riwayah:{...WARSH_AZRAQ,openingMimNaql:2},corpus:corpus!});
+  expect(other.annotations.some(a=>a.rule==="naql"&&a.citation.lines.includes(226)&&a.range[0]===longMim?.range[0])).toBe(false);
+});

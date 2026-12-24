@@ -30,6 +30,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "prebuild": "tsx tools/gen-corpus-module.ts",
+    "riwayat:fetch": "node tools/riwayat/fetch.mjs",
     "compare:fetch": "node tools/compare/fetch-reference.mjs",
     "compare": "tsx tools/compare/compare.ts && tsx tools/compare/compare.ts --stop",
     "compare:rows": "tsx tools/compare/differences.ts",
