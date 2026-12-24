@@ -21,13 +21,11 @@ import { qalunInWordHamzaPolicy } from "./inword-hamza.js";
 import { qalunCrossHamzaPolicy } from "./cross-hamza.js";
 import { qalunInclinationPolicy } from "./inclination.js";
 import { qalunHaPolicy } from "./ha-kinayah.js";
-import { QALUN_SPECIAL_MERGERS } from "./farsh.js";
+import { QALUN_MERGER_PAIRS, QALUN_SPECIAL_MERGERS, qalunClearConsonants } from "./mergers.js";
 import { qalunSurahJoin } from "./surah-join.js";
-import { QALUN_MERGER_PAIRS } from "./mergers.js";
 import { withHadihiSila } from "../common/demonstrative-ha.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
-import { qalunClearConsonants } from "./clear-consonants.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 
 /** Experimental composition; unsupported lexical readings remain explicit
