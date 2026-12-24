@@ -263,6 +263,8 @@ export function isLinLetter(letters: readonly Letter[], i: number): boolean {
   if (!sakin) return false;
   const next = i + 1 < letters.length ? letters[i + 1]! : null;
   if (next !== null && next.base === DAGGER_ALIF) return false; // seat, not līn
-  const prev = i > 0 ? letters[i - 1]! : null;
-  return prev !== null && prev.vowel === "fatha";
+  // the alif of لِشَا۟ىْءٍ (18:23) is written and never read
+  let j = i - 1;
+  while (j >= 0 && letters[j]!.silent === "always") j--;
+  return j >= 0 && letters[j]!.vowel === "fatha";
 }

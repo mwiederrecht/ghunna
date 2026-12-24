@@ -268,7 +268,8 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       }
       // assimilation between letter names (نْ + م → idghām bi-ghunnah, etc.)
       if (info.final === NOON) {
-        const nb = nextL ?? (wIdx + 1 < verse.words.length ? verse.words[wIdx + 1]!.letters[0]! : null);
+        // (a stop on the word cuts it off from the next: طسٓ, نٓ)
+        const nb = nextL ?? (wIdx + 1 < verse.words.length && !stops.has(wIdx) ? verse.words[wIdx + 1]!.letters[0]! : null);
         if (nb !== null) {
           if (YANMU.has(nb.base) && nextL !== null) {
             // within the fawātiḥ word (طسٓمٓ): idghām with ghunnah
@@ -559,6 +560,8 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
     let i = L.length - 1;
     while (i >= 0 && L[i]!.silent === "always") i--;
     if (i < 0) continue;
+    // the pronoun hāʾ loses its long vowel at a stop (حَوْلَهُۥ → ḥawlah)
+    if (isSilahLetter(L, i)) i--;
     const f = L[i]!;
 
     if (f.silent === "wasl") {
@@ -573,6 +576,25 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       i > 0 && L[i - 1]!.tanwin === "fath"
     ) {
       emit("madd-iwad", [L[i - 1]!.start, f.end], sliceText(verse, L[i - 1]!.start, f.end), null);
+      continue;
+    }
+    // the same after a hamzah, where the alif is not written (مَآءً، جَزَآءً)
+    if (HAMZA_FAMILY.has(f.base) && f.tanwin === "fath") {
+      emit("madd-iwad", [f.start, f.end], ch(f), null);
+      continue;
+    }
+    // A long alif that joining drops before hamzat al-waṣl is written without
+    // its small alif there (إِلَى ٱلسَّمَآءِ); a stop brings it back.
+    if (f.base === ALEF_MAKSURA && i > 0 && L[i - 1]!.vowel === "fatha" &&
+        f.vowel === null && f.tanwin === null && !f.shadda && !f.sukun) {
+      emitTabiiOrBadal(L, i, [f.start, f.end], ch(f), emit);
+      continue;
+    }
+    // هُوَ، هِىَ: the last letter falls still after its own vowel and is long
+    if (f.vowel === "fatha" && !f.shadda && i > 0 &&
+        ((f.base === WAW && L[i - 1]!.vowel === "damma") ||
+         ((f.base === YEH || f.base === ALEF_MAKSURA) && L[i - 1]!.vowel === "kasra"))) {
+      emitTabiiOrBadal(L, i, [f.start, f.end], ch(f), emit);
       continue;
     }
     // word ends in a madd letter itself (قَالُوا۟، فِى، عَلَىٰ): ṭabīʿī stands
@@ -630,7 +652,9 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       if (isMaddLetter(L, bIdx) && !strongerCause) {
         emit("madd-arid-lissukun", [before.start, f.end], ch(before), baseCh(f));
         aridMadds.add(before);
-      } else if (isLinLetter(L, bIdx) && !strongerCause) {
+      } else if (isLinLetter(L, bIdx) && !f.shadda) {
+        // a final hamzah does not lengthen a līn letter for Ḥafṣ: شَىْء and
+        // سَوْء take 2, 4 or 6 at a stop like any other
         emit("madd-lin", [before.start, f.end], ch(before), baseCh(f));
       }
     }
@@ -674,7 +698,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
 
     // rāʾ at the stopped word's final position: waqf ruling (below, tail pass)
     const isStoppedFinal =
-      stops.has(p.word) &&
+      stops.has(p.word) && !muqattaatWords.has(p.word) &&
       p.idx === lastPronouncedIdx(w) ;
     if (isStoppedFinal) continue;
 
@@ -756,6 +780,14 @@ function isOpenTaWord(w: Word): boolean {
   return OPEN_TA_SKELETONS.some(
     (s) => skel === s || (skel.length === s.length + 1 && skel.endsWith(s))
   );
+}
+
+/** The small wāw or yāʾ that lengthens the vowel of the pronoun hāʾ, at the end
+ *  of its word. The small yāʾ of يُحْىِۦ is the verb's own and stays at a stop. */
+function isSilahLetter(L: readonly Letter[], i: number): boolean {
+  const l = L[i]!;
+  return i > 0 && i === L.length - 1 && L[i - 1]!.base === HEH && l.vowel === null &&
+    (l.base === SMALL_WAW || l.base === SMALL_YEH);
 }
 
 /** Index of the last letter of the word that is pronounced at a stop
@@ -867,6 +899,7 @@ function annotateMadd(
     const l = p.letter;
     if (!isMaddLetter(letters, p.idx)) continue;
     if (aridMadds.has(l)) continue; // upgraded to madd ʿāriḍ at a stop
+    if (stops.has(p.word) && isSilahLetter(letters, p.idx)) continue; // dropped at a stop
     // fawātiḥ words handled separately
     if (letters.every((x) => x.vowel === null && x.tanwin === null && !x.shadda && !x.sukun && x.silent === null)) continue;
 
