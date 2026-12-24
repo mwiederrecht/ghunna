@@ -1,4 +1,4 @@
-import { ALEF, BEH, FEH, GHAIN, HAMZAT_WASL, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, QAF, QAMARI_LETTERS, SHAMSI_LETTERS, SEEN, TEH, WAW } from "../../chars.js";
+import { AIN, ALEF, BEH, FEH, GHAIN, HAMZAT_WASL, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, NOON, QAF, QAMARI_LETTERS, SHAMSI_LETTERS, SEEN, TEH, WAW } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
 
 /** Recognize the article from its lexical position and following letter.
@@ -35,6 +35,9 @@ export function isArticleLam(word: readonly ReadingPosition[], index: number): b
   }
   // Wa-lghaw (41:26), the plural imperative of l-gh-w.
   if (after.base === GHAIN && after.vowel === "fatha" && word[index + 2]?.base === WAW && !word[index + 2]!.vowel && (word.length === index + 3 || word.length === index + 4 && word[index + 3]!.base === ALEF)) return false;
+  // Wa-lʿanhum (33:68), the imperative of l-ʿ-n with its pronoun. Al-ʿanat has
+  // a vowel on the nūn, and al-ʿankabūt another letter after it.
+  if (after.base === AIN && after.vowel === "fatha" && word[index + 2]?.base === NOON && !word[index + 2]!.vowel && word[index + 3]?.base === HEH) return false;
   const articlePrefix = before?.base === HAMZAT_WASL || before?.base === LAM && (before.vowel === "kasra" || before.vowel === "fatha") ||
     before?.base === ALEF && !before.vowel && !before.tanwin && !before.shadda && !before.sukun;
   return !!articlePrefix && (QAMARI_LETTERS.has(after.base) || SHAMSI_LETTERS.has(after.base) || HAMZA_FAMILY.has(after.base));
