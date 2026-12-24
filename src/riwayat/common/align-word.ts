@@ -228,7 +228,7 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
         p.base === LAM && target[0]?.base === 0x0642 && target[1]?.base === ALEF)
       p = { ...p, vowel: original.vowel, sukun: false };
     if (i === 2 && target[0]?.base === BEH && target[1] && HAMZA_FAMILY.has(target[1].base) &&
-        p.base === YEH && original.base === YEH && target[3]?.base === YEH && target[4]?.base === DAL && n === 5) {
+        p.base === YEH && original.base === YEH && target[3]?.base === YEH && target[4]?.base === DAL && n === 5 && !(p.sukun && target[3].sukun)) {
       positions.push({ ...p, silent: "always", vowel: null }); continue;
     }
     if (i === 3 && n === 5 && positions[2]?.silent && p.base === YEH && original.base === YEH && target[4]?.base === DAL)

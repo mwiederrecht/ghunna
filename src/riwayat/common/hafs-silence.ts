@@ -48,9 +48,9 @@ export function hafsSilentCarrier(word: readonly ReadingPosition[], index: numbe
           stem.every((base, i) => word[i + 2]?.base === base))) return "wasl";
   }
   if (p.base === ALEF && before?.base === MEEM && before.vowel === "kasra" && next?.base === YEH_HAMZA) return "always";
-  if (p.base === ALEF && before?.base === JEEM && before.vowel === "kasra" && next?.base === ALEF_MAKSURA &&
+  if (p.base === ALEF && before?.base === JEEM && before.vowel === "kasra" && !!next && [ALEF_MAKSURA, YEH].includes(next.base) &&
       !!after && HAMZA_FAMILY.has(after.base)) return "always";
-  if (p.base === ALEF && before?.base === SHEEN && before.vowel === "fatha" && next?.base === ALEF_MAKSURA && next.sukun &&
+  if (p.base === ALEF && before?.base === SHEEN && before.vowel === "fatha" && !!next && [ALEF_MAKSURA, YEH].includes(next.base) && next.sukun &&
       !!after && HAMZA_FAMILY.has(after.base)) return "always";
   if (p.base === ALEF && before && HAMZA_FAMILY.has(before.base) && before.vowel === "fatha" && next?.base === THAL &&
       after?.base === BEH && word[index + 3]?.base === HAH) return "always";

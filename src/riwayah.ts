@@ -183,6 +183,19 @@ export interface RiwayahParams {
   feminineOpenTaStop?: "ta" | "ha";
   /** Two transmitted approaches to rawm/ishmām on pronominal hāʾ. */
   stopHaKinayah?: "restricted" | "allow-all";
+  /** Shuʿbah's two readings of innahā / annahā in al-Anʿām 109 (658). */
+  annaha?: "kasr" | "fath";
+  /** Shuʿbah's bayʾasin or baʾīsin in al-Aʿrāf 165 (704, 705). */
+  bais?: "bayas" | "bais";
+  /** Shuʿbah's ladnī in al-Kahf 76: still dāl with rounded lips, or a
+   * shortened ḍammah (847; al-Nashr II, 313–314). */
+  ladunni?: "ishmam" | "ikhtilas";
+  /** Shuʿbah's qāla ʾtūnī with a connecting hamzah, or ātūnī (856). */
+  atuni?: "wasl" | "qat";
+  /** Shuʿbah's al-munshiʾāt or al-munshaʾāt in al-Raḥmān 24 (1053, 1054). */
+  munshaat?: "kasr" | "fath";
+  /** Shuʿbah's unshuzū or inshizū, twice in al-Mujādilah 11 (1066). */
+  unshuzu?: "damm" | "kasr";
 }
 
 export const HAFS_SHATIBIYYAH: RiwayahParams = {
@@ -210,4 +223,14 @@ export const QALUN: RiwayahParams = {
   // 176 and 180–181: long and middle are the two known ways at a stop.
   maddArid: 6, maddLinStop: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
+};
+
+/** Experimental Shuʿbah implementation: see docs/riwayat/shubah.md. */
+export const SHUBAH: RiwayahParams = {
+  id: "shubah-shatibiyyah",
+  name: { arabic: "شعبة عن عاصم من طريق الشاطبية", english: "Shuʿbah ʿan ʿĀṣim (al-Shāṭibiyyah)" },
+  maddMunfasil: 4, maddMuttasil: 4, maddMuttasilStopOptions: [6, 4], maddLazim: 6, saktSites: [], inputProfile: "kfgqpc",
+  // 176 and 180–181, for all readers: long and middle first at a stop, then short.
+  maddArid: 6, maddLinStop: 6,
+  noonYasin: "idgham", noonQalam: "idgham", surahBoundary: "basmalah", feminineOpenTaStop: "ta",
 };
