@@ -164,7 +164,9 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: joins between sūrahs"
   it("ends al-Nās as every sūrah ends, with a stop before the basmalah: 114:7 (100–102)", () => {
     for (const reader of READERS) {
       const last = at(reader, "114:7:2");
-      expect(ways(last, "surah-boundary")).toEqual(["basmalah"]);
+      // The three ways with the basmalah (107), as at any other end.
+      expect(ways(last, "surah-boundary")).toHaveLength(3);
+      expect(ways(last, "surah-boundary")).toEqual(ways(at(reader, "1:7:8"), "surah-boundary"));
       expect(last.some((entry) => entry.rule === "madd-arid-lissukun")).toBe(true);
     }
   });

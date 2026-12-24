@@ -12,13 +12,14 @@ type Placed = Extract<ReadingItem, { origin: unknown }>;
 function contradiction(entry: Annotation, here: readonly Placed[]): string | undefined {
   const { rule, derivation } = entry, words = `${entry.name.english}; ${derivation}`;
   const hamzah = (state: string) => here.some((item) => item.kind === "hamzah" && item.state === state);
+  if (/undefined|NaN/u.test(words)) return "a broken text";
   if (/4–5/u.test(words)) return "a length of other readers";
-  const said = /(?:gives it|madd,|badal,|alif of|→|has) (two|four|six) counts/u.exec(derivation)?.[1];
-  if (said && entry.counts !== undefined && NUMBER[said] !== entry.counts) return `${said} counts for ${entry.counts}`;
+  const said = /(?:gives it|madd,|badal,|alif of|→|has|here|madd of) (two|four|six|[246]) counts/u.exec(derivation)?.[1];
+  if (said && entry.counts !== undefined && (NUMBER[said] ?? Number(said)) !== entry.counts) return `${said} counts for ${entry.counts}`;
   if (rule.startsWith("waqf-ta-") && (!here.some((item) => item.kind === "consonant" && item.base === 0x0647) || !/hāʾ/u.test(derivation) || /not hāʾ|with tāʾ/u.test(words))) return "the feminine tāʾ";
   if (rule === "tashil-hamzah" && !hamzah("softened") || rule === "tahqiq-hamzah" && (!hamzah("realized") || /ibdāl|becomes|replaced/u.test(words)) || rule === "ibdal-hamzah" && hamzah("realized")) return "the hamzah";
   if (rule === "silent" && here.some((item) => item.kind !== "omitted")) return "a sound";
-  if (/^ra-ta[rf]/u.test(rule) && /is (light|heavy)|read (light|heavy)/u.exec(derivation)?.slice(1).find(Boolean) !== (rule === "ra-tarqiq" ? "light" : "heavy")) return "the rāʾ";
+  if (/^ra-ta[rf]/u.test(rule) && /is (light|heavy)|read (light|heavy)|→ tar?f?.*?\((light|heavy)\)/u.exec(derivation)?.slice(1).find(Boolean) !== (rule === "ra-tarqiq" ? "light" : "heavy")) return "the rāʾ";
   if (rule === "ya-zaidah" && (entry.wajh?.selected === "ithbat") !== here.some((item) => item.kind === "vowel" && item.length === "long")) return "the yāʾ";
   return undefined;
 }
