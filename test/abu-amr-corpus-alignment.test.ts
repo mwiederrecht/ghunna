@@ -10,6 +10,15 @@ const paths = {
   hafs: "vendor/riwayat/kfgqpc/hafs/hafsData_v18.json",
 };
 type Row = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
+type PrintedLetter = { base: string; marks: string };
+function printedLetters(spelling: string): PrintedLetter[] {
+  const letters: PrintedLetter[] = [];
+  for (const char of spelling.normalize("NFD")) {
+    if (BASE_LETTERS.has(char.codePointAt(0)!)) letters.push({ base: char, marks: "" });
+    else if (letters.length) letters[letters.length - 1]!.marks += char;
+  }
+  return letters;
+}
 
 /** Test-only skeletal reader. It makes no pronunciation decisions and is not
  * an engine tokenizer; ignored marks cannot select a rule or prove a match. */
@@ -51,6 +60,10 @@ describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFG
     expect([d.surahs.size, s.surahs.size, h.surahs.size]).toEqual([114, 114, 114]);
     const counts = { duri: 0, susi: 0, hafs: 0, missingSusi: 0, susiOnly: 0, missingHafs: 0, hafsOnly: 0, weakSusi: 0, weakHafs: 0 };
     const printComparison = { exactDuriSusi: 0, exactDuriSusiDifferentPrint: 0, exactDuriHafs: 0, exactDuriHafsDifferentPrint: 0 };
+    const printMergeCandidates: Record<string, number> = {};
+    let printedMergeCandidates = 0, sourceSampleSeen = 0;
+    const sourceSample = JSON.parse(readFileSync("src/riwayat/abu-amr/source-phrase-idgham-audit.json", "utf8")) as { sites: { first: { surah: number; ayah: number; index: number } }[] };
+    const sampleRefs = new Set(sourceSample.sites.map(site => `${site.first.surah}:${site.first.ayah}:${site.first.index}`));
     type Ref = { surah: number; ayah: number; index: number };
     const ref = (word: ReferencedWord): Ref => ({ surah: word.surah, ayah: word.ayah, index: word.index });
     const refKey = (word: ReferencedWord) => `${word.surah}:${word.ayah}:${word.index}`;
@@ -87,6 +100,26 @@ describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFG
           if (dPrint !== other) printComparison.exactDuriHafsDifferentPrint++;
         }
       }
+      // Compare print conventions only, after the provisional alignment.
+      // These are not rule-selected sites: a mark may have another cause,
+      // absent marks may be editorial, and some sound letters are unwritten.
+      const sPositions = new Map(sw.map((word, index) => [refKey(word), index]));
+      for (let i = 0; i + 1 < ledger.pivot.length; i++) {
+        const first = ledger.pivot[i]!, next = ledger.pivot[i + 1]!;
+        if (!first.susi || !next.susi) continue;
+        const si = sPositions.get(refKey(first.susi.word)), ni = sPositions.get(refKey(next.susi.word));
+        if (si === undefined || ni !== si + 1) continue;
+        const dSpelling = d.spellings.get(refKey(first.word));
+        const sSpelling = s.spellings.get(refKey(first.susi.word));
+        const nextSpelling = s.spellings.get(refKey(next.susi.word));
+        if (dSpelling === undefined || sSpelling === undefined || nextSpelling === undefined) throw new Error("missing print for adjacent reference");
+        const dl = printedLetters(dSpelling).at(-1), sl = printedLetters(sSpelling).at(-1), sn = printedLetters(nextSpelling)[0];
+        if (!dl || !sl || !sn || dl.base !== sl.base || !/[\u064e\u064f\u0650]/u.test(dl.marks) ||
+            /[\u064e\u064f\u0650]/u.test(sl.marks) || !sn.marks.includes("\u0651")) continue;
+        printedMergeCandidates++;
+        printMergeCandidates[dl.base] = (printMergeCandidates[dl.base] ?? 0) + 1;
+        if (sampleRefs.has(refKey(first.word))) sourceSampleSeen++;
+      }
       if (process.env.ABU_AMR_WRITE_RESIDUALS === "1") {
         unresolved.duriSusi.susiOnly.push(...ledger.susiOnly.map(ref));
         unresolved.duriHafs.hafsOnly.push(...ledger.hafsOnly.map(ref));
@@ -100,9 +133,14 @@ describe.skipIf(Object.values(paths).some(path => !existsSync(path)))("three KFG
     }
     console.info("Skeletal alignment evidence (not explained differences):", counts);
     console.info("Exact skeletal matches with different normalized printed strings (not sound rules):", printComparison);
+    console.info("Print-only adjacent merger candidates (not rule-selected sites):", { printedMergeCandidates, sourceSampleSeen, printMergeCandidates });
     if (process.env.ABU_AMR_WRITE_PRINT_COMPARISON === "1") writeFileSync("src/riwayat/abu-amr/exact-print-comparison.json", JSON.stringify({
       status: "Raw normalized print comparison for provisional exact skeletal matches only; print differences include editorial and encoding differences, and identical print can still conceal sound differences. No rules are selected by these counts.",
       counts: printComparison,
+    }) + "\n");
+    if (process.env.ABU_AMR_WRITE_PRINT_MERGE_CANDIDATES === "1") writeFileSync("src/riwayat/abu-amr/print-merge-candidates.json", JSON.stringify({
+      status: "Print comparison only, not a great-idgham census. Provisional alignments and letter-position conventions can miss or add candidates; printed marks do not select a rule.",
+      printedMergeCandidates, countsByPrintedFirstLetter: printMergeCandidates, sourceSampleSites: sourceSample.sites.length, sourceSampleSeen,
     }) + "\n");
     if (process.env.ABU_AMR_WRITE_RESIDUALS === "1") {
       writeFileSync("src/riwayat/abu-amr/alignment-residuals.json", JSON.stringify({

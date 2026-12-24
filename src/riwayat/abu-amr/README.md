@@ -204,6 +204,12 @@ provisional exact skeletal matches. Of 76,751 Dūrī–Sūsī exact matches,
 These counts include editorial and encoding differences and are not counts
 of pronunciation variants. Conversely, identical print does not prove equal
 sounds. No rule is selected from this comparison.
+`print-merge-candidates.json` separately records 1,184 provisional adjacent
+printed-merger candidates, grouped by the printed first letter. It finds 246
+of the 247 source-selected sample sites; the remaining sample is the
+mīm-before-bāʾ case whose printing is ambiguous by this criterion. These
+are print observations, not a census: alignment and letter conventions can
+both add and miss candidates, and the printed signs do not select the rule.
 
 `reviewed-alignments.ts` records 160 source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
@@ -214,9 +220,12 @@ unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
 verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
 recite it at the start. `reviewed-spans.ts` records six additional
 source-checked correspondences where the editions split words differently,
-including two provisional weak pairs. With those overlays, the provisional
-Dūrī–Ḥafṣ ledger has no source-only words on either side and 84 weak pairs
-remain for review. This is not a complete reconciliation: exact skeletal
+including two provisional weak pairs. `reviewed-weak-families.ts` adds 46
+source-checked weak pairs in the *raʾūf*, Zakariyyāʾ, *huzuwan*, *aʾimmah*
+and interrogative-hamza families, as well as eleven same-vowel cross-word
+hamza sites; its five *aʾimmah* sites match al-Wāfī's count. With
+those overlays, the provisional Dūrī–Ḥafṣ ledger has no source-only words
+on either side and 38 weak pairs remain for review. This is not a complete reconciliation: exact skeletal
 matches can still conceal differences. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first

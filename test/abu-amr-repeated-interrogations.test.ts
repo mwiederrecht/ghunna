@@ -66,7 +66,7 @@ describe.skipIf(paths.some(path => !existsSync(path)))("repeated-interrogation p
     expect(newWeak).toBe(1);
     expect(ledger.unresolved.duriHafs.duriOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - REVIEWED_SPANS.flatMap(span => span.unmatchedDuri).length).toBe(0);
     expect(ledger.unresolved.duriHafs.hafsOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - EXPLAINED_HAFS_ONLY.length - REVIEWED_SPANS.flatMap(span => span.unmatchedHafs).length).toBe(0);
-    expect(ledger.unresolved.duriHafs.weak.length - REVIEWED_WEAK_ALIGNMENTS.length - newWeak - REVIEWED_SPANS.flatMap(span => span.weak).length - REVIEWED_WEAK_FAMILY_SITES.length).toBe(61);
+    expect(ledger.unresolved.duriHafs.weak.length - REVIEWED_WEAK_ALIGNMENTS.length - newWeak - REVIEWED_SPANS.flatMap(span => span.weak).length - REVIEWED_WEAK_FAMILY_SITES.length).toBe(38);
 
     // Reproduce the ledger's private, hint-free skeletal reader for this
     // surah only; the matching result is not a phonological decision.

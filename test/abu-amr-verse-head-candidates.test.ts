@@ -90,8 +90,12 @@ describe("eleven-surah verse heads: provisional lexical candidates", () => {
           classification = previous.base === "ر" ? "printed-alif-after-ra-needs-morphology" : "printed-alif-needs-morphology";
         }
       } else if (last.marks.includes("\u0670")) classification = "unclassified-final-small-alif";
+      const ref = { surah, ayah: row.aya_no, index: words.length - 1 };
+      // Source-identified positions are always checked, even if a print mark
+      // is missing. Printed discovery must not gate their rule selection.
+      if (!classification && (iwadByRef.has(refKey(ref)) || sourceIwad.has(refKey(ref)) || originalAlif.has(refKey(ref)) || refKey(ref) === pluralWawRef))
+        classification = "source-identified-needs-print-comparison";
       if (classification) {
-        const ref = { surah, ayah: row.aya_no, index: words.length - 1 };
         const stem = lastWord.map(letter => letter.base).join("").replace(/ى/gu, "ي");
         const reviewedIwad = iwadByRef.get(refKey(ref));
         if (reviewedIwad) {

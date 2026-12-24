@@ -13,15 +13,19 @@ export interface FarshEntry {
 }
 export const SELECTED_FARSH: readonly FarshEntry[] = [
   ...REVIEWED_WEAK_FAMILY_SITES.map(site => {
-    const shared = site.family === "rauf" ? "no-madd-after-hamza"
-      : site.family === "zakariyya" ? "final-hamza-after-alif"
-      : site.family === "huzuan" ? "zay-damma-moving-hamza" : "second-hamza-tashil-without-separator";
+    const shared = site.family === "rauf" ? ["no-madd-after-hamza"]
+      : site.family === "zakariyya" ? ["final-hamza-after-alif"]
+      : site.family === "huzuan" ? ["zay-damma-moving-hamza"]
+      : site.family === "aimma" ? ["second-hamza-tashil-without-separator"]
+      : site.family === "two-hamzas-a" || site.family === "two-hamzas-i" ? ["continuation-first-hamza-dropped-madd-2", "continuation-first-hamza-dropped-madd-4", "alternative-analysis-second-hamza-dropped-madd-4", "stop-first-hamza-pronounced"]
+      : site.family === "interrogative-u-lost" ? ["second-hamza-tashil-with-separator", "second-hamza-tashil-without-separator"]
+      : ["second-hamza-tashil-with-separator"];
     const hafs = site.family === "rauf" ? "long-waw-after-hamza"
       : site.family === "zakariyya" ? "no-final-hamza"
       : site.family === "huzuan" ? "zay-damma-waw-in-place-of-hamza" : "both-hamzas-pronounced";
     return { id: site.id, lines: site.lines, reference: { duri: [site.duri[0],site.duri[1]] as const,
       susi: [site.susi[0],site.susi[1]] as const, hafs: [site.hafs[0],site.hafs[1]] as const },
-      occurrence: 1, reading: { duri: [shared], susi: [shared], hafs: [hafs] } };
+      occurrence: 1, reading: { duri: shared, susi: shared, hafs: [hafs] } };
   }),
   { id: "nisyan-maryam", lines: [862], reference: { duri: [19,22], susi: [19,22], hafs: [19,23] }, occurrence: 1, reading: { duri: ["nun-kasra"], susi: ["nun-kasra"], hafs: ["nun-fatha"] } },
   { id: "sukara-hajj-first", lines: [893], reference: { duri: [22,2], susi: [22,2], hafs: [22,2] }, occurrence: 1, reading: { duri: ["sin-damma-kaf-fatha-alif"], susi: ["sin-damma-kaf-fatha-alif"], hafs: ["sin-damma-kaf-fatha-alif"] } },
