@@ -845,7 +845,7 @@ const JOINING_KASRAH: ReadonlySet<string> = new Set((
   "ءذ ءفمن ءقم ءم ءن ءنذر اترك ادخل اذكر ارجع استغفر اصفح اصنع اعبد اقصص بشر بل بمن تتبع تدخل تزد " +
   "تطرد تطع تعبد جهد حرض خذ ذر رتل سءل سبح عن قد قل قم لءن لقد لكن لمن ليتنافس ليتوكل ليحذر " +
   "ليستعفف ليعمل ليملل لينظر ممن من مهل نتبع نجعل نهلك هل يايءس يتبدل يتخذ يجد يجعل يحادد يدخل " +
-  "يذكر يرد يرسل يرفع يستغفر يستمع يسكن يشء يشاق يشاقق يضلل يطع يعلم يفتح يفسح يكن يلعن يهن يوفق"
+  "يذكر يرد يرسل يرفع يستغفر يستمع يسكن يشء يشاقق يضلل يطع يعلم يفتح يفسح يكن يلعن يهن يوفق"
 ).split(" "));
 
 /** May the vowel of the last letter be hinted at (rawm, ishmām) when one stops? */
@@ -875,7 +875,9 @@ function takesHints(L: readonly Letter[], i: number, next: Word | undefined): bo
   if ((f.base === WAW || f.base === YEH || f.base === ALEF_MAKSURA) && !f.shadda && prev.vowel === "fatha") return false;
   // the tāʾ of a verb: قَالَتِ
   if (f.base === TEH && prev.vowel === "fatha") return isOpenTaWord({ letters: L } as Word) || /(غيبت|ءبت)$/.test(skel);
-  if (f.shadda && !skel.endsWith("يشاق")) return true; // أُمِّ
+  // a doubled letter keeps its kasrah's cause at the stop: يُشَآقِّ (59:4, named by
+  // Abū Shāmah on shatibiyyah:373), and أُمِّ
+  if (f.shadda) return true;
   return !(JOINING_KASRAH.has(skel) || (/^[وف]/.test(skel) && JOINING_KASRAH.has(skel.slice(1))));
 }
 
