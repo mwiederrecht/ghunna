@@ -10,7 +10,7 @@ import { maddRules } from "../src/riwayat/common/madd.js";
 import { withInWordHamzas } from "../src/riwayat/common/inword-hamza.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
 import { qalunInWordHamzaPolicy } from "../src/riwayat/qalun/inword-hamza.js";
-import { QALUN_TRIPLE_HAMZA } from "../src/riwayat/qalun/triple-hamza.js";
+import { QALUN_TRIPLE_HAMZA } from "../src/riwayat/qalun/inword-hamza.js";
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
 const corpus = loadRiwayahCorpus(rows);

@@ -21,19 +21,22 @@ export function withInWordHamzas(reading: Reading, params: RiwayahParams, policy
   const occupied = new Set<number>();
   reading.items.forEach((first, index) => {
     if (first.kind !== "hamzah" || first.state !== "realized" || first.vowel === null || occupied.has(index)) return;
-    let j = index + 1, existingSeparator = false;
+    let j = index + 1, existingSeparator = false, unread = 0;
     let separatorOrigin: SoundOrigin | undefined;
     while (j < reading.items.length) {
       const item = reading.items[j]!;
       if (item.kind === "vowel" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter && item.length === "short") { j++; continue; }
       if (item.kind === "vowel" && item.origin.word === first.origin.word && item.cause === "hamza-fasl" && !existingSeparator) { existingSeparator = true; separatorOrigin = item.origin; j++; continue; }
+      // A written seat between the two that the reader found to be silent.
+      if (item.kind === "omitted" && item.origin.word === first.origin.word) { unread++; j++; continue; }
       break;
     }
     const second = reading.items[j];
     if (!second || second.kind !== "hamzah" || second.state !== "realized" || second.origin.word !== first.origin.word || occupied.has(j)) return;
     const coalesced = existingSeparator && second.origin.letter === first.origin.letter + 1 &&
       separatorOrigin?.word === second.origin.word && separatorOrigin.letter === second.origin.letter;
-    if (second.origin.letter !== first.origin.letter + (existingSeparator ? 2 : 1) && !coalesced) return;
+    // One written letter can stand for both, as in this edition's aʾunzila.
+    if (second.origin.letter !== first.origin.letter && second.origin.letter !== first.origin.letter + (existingSeparator ? 2 : 1) + unread && !coalesced) return;
     const decision = policy(first, second, reading, params);
     if (!decision) return;
     if (existingSeparator && !decision.insertAlif) return;

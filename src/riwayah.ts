@@ -32,16 +32,16 @@ export interface RiwayahParams {
   maddMuttasilStopOptions?: readonly (4 | 6)[];
   maddLazim: number;
   saktSites: readonly SaktSite[];
-  /** Vowel used by an ordinary sākin before a connecting hamzah. */
-  waslSakinVowel?: "kasra" | "follow-start";
+  /** Vowel used by an ordinary sākin before a connecting hamzah: always
+   * kasrah, the vowel of the start, or kasrah but in qul and aw (495–497). */
+  waslSakinVowel?: "kasra" | "follow-start" | "qul-aw-damma";
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
   anaKasra?: "ithbat" | "hadhf";
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
-  /** Qālūn's shortened vowel or sukūn in the named lexical families. */
-  /** Al-Ghayth at Āl ʿImrān 66 and 119. Short hā is also possible with four-count munfaṣil. */
+  /** Hā antum, Ghayth on Āl ʿImrān 66 and 119: never longer than munfaṣil. */
   haAntum?: 2 | 4;
   /** Al-Wāfī on 1017, in connection before inna. */
   rabbiFussilat?: "fath" | "sukun";
@@ -49,6 +49,8 @@ export interface RiwayahParams {
   daaiDaani?: "hadhf" | "ithbat";
   /** Qālūn at al-talāq and al-tanād in Ghāfir (435). */
   talaqTanad?: "hadhf" | "ithbat";
+  /** Qālūn's shortened vowel or sukūn in niʿimmā (536), taʿaddū (612),
+   * yahiddī (748) and yakhiṣṣimūn (988). */
   nimma?: "ikhtilas" | "sukun";
   taaddu?: "ikhtilas" | "sukun";
   yahiddi?: "ikhtilas" | "sukun";
@@ -73,6 +75,8 @@ export interface RiwayahParams {
   dhawatAlYa?: "fath" | "taqlil";
   /** Optional fatḥ or taqlīl in al-tawrāh. */
   tawrah?: "fath" | "taqlil";
+  /** Qālūn's hāʾ and yāʾ opening Maryam (741); the sources disagree. */
+  haYaMaryam?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Treatment of the final nūn in yā-sīn before wa-l-qurʾān. */
@@ -84,6 +88,8 @@ export interface RiwayahParams {
   /** The great merger: full sukūn, with ishmām, or rawm instead of merging
    * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
   greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The words of the great merger with two ways (127–148). */
+  greatMergerNamed?: "idgham" | "izhar";
   /** The final dāl of the opening ṣād before dhikr in Maryam (282). */
   saadDhikr?: "izhar" | "idgham";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
@@ -212,6 +218,8 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
+  // 176 and 180–181: long and middle are the two known ways at a stop.
+  maddArid: 6, maddLinStop: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };
 
@@ -220,5 +228,7 @@ export const SHUBAH: RiwayahParams = {
   id: "shubah-shatibiyyah",
   name: { arabic: "شعبة عن عاصم من طريق الشاطبية", english: "Shuʿbah ʿan ʿĀṣim (al-Shāṭibiyyah)" },
   maddMunfasil: 4, maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6, saktSites: [], inputProfile: "kfgqpc",
+  // 176 and 180–181, for all readers: long and middle first at a stop, then short.
+  maddArid: 6, maddLinStop: 6,
   noonYasin: "idgham", noonQalam: "idgham", surahBoundary: "basmalah", feminineOpenTaStop: "ta",
 };

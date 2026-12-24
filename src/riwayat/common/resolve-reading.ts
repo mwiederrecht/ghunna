@@ -1,10 +1,11 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, QAF, SEEN, SMALL_WAW, SMALL_YEH, TEH_MARBUTA, THEH, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "./reading-input.js";
 import { isOpeningLetters, openingReading } from "./opening-reading.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "./reading-exceptions.js";
+import { endsInUnwrittenYa, isJunctionVowel, isYawmaidhin } from "./junction-vowel.js";
 import { isLinkingSakinParticle } from "./linking-sakin.js";
 import { isArticleLam, isSunArticleLam } from "./article-reading.js";
 
@@ -44,6 +45,10 @@ function waslStartVowel(positions: readonly ReadingPosition[], exceptions: Readi
   return a === LAM ? "fatha" : "kasra";
 }
 
+/** Abū ʿAmr's two words with ḍammah among his kasrahs (495–497). */
+const isQulOrAw = (word: readonly ReadingPosition[], prefix: number) => word.length === prefix + 2 &&
+  (word[prefix]!.base === QAF && word[prefix + 1]!.base === LAM || word[prefix]!.base === ALEF_HAMZA_ABOVE && word[prefix + 1]!.base === WAW);
+
 /** Resolve a spelling using the supplied recitation's lexical policies.
  * Unestablished lexical cases remain explicit unresolved events. */
 export function resolveReading(text: string, input: readonly ReadingInputItem[], exceptions: ReadingExceptions = HAFS_READING_EXCEPTIONS,
@@ -67,9 +72,18 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       const starts = waslStartVowel(nextPositions, exceptions);
       const prefix = positions[0] && [WAW, FEH].includes(positions[0]!.base) && positions[0]!.vowel === "fatha" ? 1 : 0;
       const minArticle = positions[prefix]?.base === MEEM && positions[prefix]?.vowel === "kasra" && nextPositions[1]?.base === LAM;
-      const vowel = word.stop ? null : minArticle ? "fatha" : params?.waslSakinVowel === "follow-start" && starts === "damma" ? "damma" : "kasra";
+      const vowel = word.stop ? null : minArticle ? "fatha" : starts === "damma" && (params?.waslSakinVowel === "follow-start" || params?.waslSakinVowel === "qul-aw-damma" && isQulOrAw(positions, prefix)) ? "damma" : "kasra";
       const linkingUnresolved = !word.stop && !minArticle && params?.waslSakinVowel === "follow-start" && !starts;
       positions = positions.map((p, at) => at === i ? { ...original, vowel, underlyingSakin: true, ...(linkingUnresolved ? { linkingUnresolved } : {}) } : p);
+    }
+    if (word.stop) {
+      const final = positions.length - 1 - [...positions].reverse().findIndex((p) => !p.silent), sounded = positions.slice(0, final + 1);
+      if (isYawmaidhin(sounded)) positions = positions.map((p, at) => at === final ? { ...p, tanwin: null, underlyingSakin: true } : p);
+      else if (nextPositions?.[0]?.base === HAMZAT_WASL && isJunctionVowel(sounded)) {
+        const at = sounded.at(-1)!.base === ALEF ? final - 1 : final;
+        positions = positions.map((p, i) => i === at ? { ...p, underlyingSakin: true } : p);
+      } else if (endsInUnwrittenYa(sounded))
+        positions = [...positions.slice(0, final + 1), { ...positions[final]!, base: SMALL_YEH, vowel: null, sukun: false }, ...positions.slice(final + 1)];
     }
     let initialWaslVowel: Vowel | undefined;
     let last = positions.length - 1;
@@ -125,6 +139,11 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         items.push({ kind: "vowel", origin, vowel: "kasra", length: "long", carrier: "ya", stopTail: true });
         return;
       }
+      // The same for wāw after ḍammah (huwa, yaʿfuwa).
+      if (exceptions.longWawAtStop && stopped && p.base === WAW && p.vowel === "fatha" && !p.shadda && before?.vowel === "damma") {
+        items.push({ kind: "vowel", origin, vowel: "damma", length: "long", carrier: "waw", stopTail: true });
+        return;
+      }
       const tanwinSeat = (p.base === ALEF || p.base === ALEF_MAKSURA) && bare(p) && before?.tanwin === "fath";
       if (tanwinSeat) {
         items.push(stopped ? { kind: "vowel", origin, vowel: "fatha", length: "long", cause: "iwad",
@@ -169,13 +188,14 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       const inclined = exceptions.inclinedVowel(positions, i);
       const substitution = exceptions.consonantSubstitution?.(positions, i);
       if (HAMZA_FAMILY.has(p.base)) items.push({ kind: "hamzah", origin, state: "realized", vowel: iwadConsonant ? "fatha" : stopped ? null : p.vowel,
-        base: p.base, stopTail: stopped && !iwadConsonant, sourceVowel: p.vowel, sourceTanwin: p.tanwin });
+        base: p.base, stopTail: stopped && !iwadConsonant, sourceVowel: p.underlyingSakin ? null : p.vowel, sourceTanwin: p.tanwin });
       else items.push({ kind: "consonant", origin, base: substitution ?? (stopped && p.base === TEH_MARBUTA ? HEH : p.base === ALEF_MAKSURA ? YEH : p.base),
         geminated: p.shadda && !(i === 0 && word.start) || isSunArticleLam(positions, i - 1), article,
         ...(before && isSunArticleLam(positions, i - 1) ? { mergedFrom: [{ word: before.word, letter: before.letter, range: before.range }] } : {}),
         ...(exceptions.taamanna?.(positions, i) ? { lexeme: "taamanna" as const } : {}),
         sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !!p.underlyingSakin || !p.vowel && !inclined && !p.tanwin && !p.shadda,
-        lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda && before?.vowel === "fatha" && after?.base !== DAGGER_ALIF,
+        lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda &&
+          (before?.silent === "always" ? positions[i - 2] : before)?.vowel === "fatha" && after?.base !== DAGGER_ALIF,
         stopTail: stopped && !iwadConsonant, sourceBase: p.base, sourceVowel: p.underlyingSakin ? null : p.vowel, sourceTanwin: p.tanwin });
       if (!stopped && p.vowel) items.push({ kind: "vowel", origin, vowel: p.vowel, length: "short" });
       if (!stopped && inclined) items.push({ kind: "vowel", origin, vowel: "fatha", length: "short", quality: "imala" });

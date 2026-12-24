@@ -9,7 +9,10 @@ export function linRules(reading: Reading, params: RiwayahParams): Annotation[] 
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
     if (item.kind !== "consonant" || item.opening || !item.sakin || (item.base !== WAW && item.base !== YEH)) return;
-    const prev = reading.items[index - 1];
+    // A silent seat of the spelling (bi-aydin, 51:47) does not come between.
+    let at = index - 1;
+    while (reading.items[at]?.kind === "omitted") at--;
+    const prev = reading.items[at];
     if (!prev || prev.kind !== "vowel" || prev.vowel !== "fatha" || prev.origin.word !== item.origin.word) return;
     const next = nextConsonant(reading, index);
     if (!next || next.external || next.sound.origin.word !== item.origin.word ||
@@ -18,7 +21,7 @@ export function linRules(reading: Reading, params: RiwayahParams): Annotation[] 
     const choice = params.maddLinStop ?? "qasr";
     const counts = choice === "qasr" ? 2 : choice;
     annotation.counts = counts;
-    annotation.wajh = { selected: String(counts), options: ["2", "4", "6"] };
+    annotation.wajh = { selected: String(counts), options: ["6", "4", "2"] };
     out.push(annotation);
   });
   return out;

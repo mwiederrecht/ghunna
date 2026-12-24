@@ -198,6 +198,7 @@ export const FARSH: readonly WordReading[] = [
   reads("824", "وَرَجِلِكَ", "وَرَجۡلِكَ", "17:64:8"),
   reads("826", "خِلَٰفَكَ", "خَلۡفَكَ", "17:76:10"),
   reads("828", "كِسَفًا", "كِسۡفًا", "26:187:2 34:9:19"),
+  reads("830", "عِوَجَاۜ", "عِوَجًا", "18:1:10", { note: "Ḥafṣ pauses on the alif. Without the pause the tanwīn is heard before qayyiman." }),
   reads("832", "لَدُنۡهُ", "لَد۬نِهِۦ", "18:2:5", { ways: ["ishmam"], note: "The lips are rounded without a sound for the still dāl. No second way here (al-Nashr II 314)." }),
   reads("836", "بِوَرِقِكُمۡ", "بِوَرۡقِكُمۡ", "18:19:22"),
   reads("843", "لِمَهۡلِكِهِم", "لِمَهۡلَكِهِم", "18:59:6"),

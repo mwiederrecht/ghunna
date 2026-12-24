@@ -3,7 +3,7 @@ import { FARSH } from "../src/riwayat/shubah/farsh.js";
 import { shubahInclinations, type InclinedLetter } from "../src/riwayat/shubah/inclination.js";
 import { akhadhtuDhal } from "../src/riwayat/shubah/mergers.js";
 import type { WordReading } from "../src/riwayat/shubah/word-readings.js";
-import { extraYaAt, yaIdafahAt } from "../src/riwayat/common/ya-tables.js";
+import { yaIdafahAt } from "../src/riwayat/common/ya-tables.js";
 import { tokenize, type Letter } from "../src/tokenizer.js";
 import { sounds, soundsOf } from "./shubah-sounds.js";
 import type { Row } from "./shubah-text.js";
@@ -37,15 +37,11 @@ export function derive(row: Row): Derived {
     const ya = yaIdafahAt(row.at);
     if (ya) { // 387 to 419
       const open = ya.open.includes("B"), before = out;
-      out = open ? out.replace(/ī$/u, "iya").replace(/yāʿibādi$/u, "yāʿibādiya") : out.replace(/iya$/u, "ī");
+      out = open ? out.replace(/ī$/u, "iya") : out.replace(/iya$/u, "ī");
       if (out !== before) lines.push(...ya.lines);
     }
-    const extra = extraYaAt(row.at);
-    if (extra?.open?.includes("F") && !extra.open.includes("B")) { out = out.replace(/niya$/u, "ni"); lines.push(...extra.lines); } // 429
     const dhal = akhadhtuDhal(word);
     if (dhal >= 0) { out = out.replace("ḏt", "ḏtt"); lines.push(283); }
-    // Ḥafṣ pauses on the alif of ʿiwajā; joined, its tanwīn is there (830).
-    if (row.at === "18:1:10") { out = out.replace(/ā$/u, "an"); lines.push(830); }
     const here = shubahInclinations(word, { surah: row.surah, ayah: row.ayah, word: row.word, stop: false, beforeStill: beginsStill(row.next) });
     if (i === 0) { inclined = here; lines.push(...here.flatMap((x) => x.lines)); }
     return here.length ? incline(word, here) : out;

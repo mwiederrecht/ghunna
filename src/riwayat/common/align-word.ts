@@ -228,7 +228,7 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
         p.base === LAM && target[0]?.base === 0x0642 && target[1]?.base === ALEF)
       p = { ...p, vowel: original.vowel, sukun: false };
     if (i === 2 && target[0]?.base === BEH && target[1] && HAMZA_FAMILY.has(target[1].base) &&
-        p.base === YEH && original.base === YEH && target[3]?.base === YEH && target[4]?.base === DAL && n === 5) {
+        p.base === YEH && original.base === YEH && target[3]?.base === YEH && target[4]?.base === DAL && n === 5 && !(p.sukun && target[3].sukun)) {
       positions.push({ ...p, silent: "always", vowel: null }); continue;
     }
     if (i === 3 && n === 5 && positions[2]?.silent && p.base === YEH && original.base === YEH && target[4]?.base === DAL)
@@ -251,7 +251,11 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     const sameLongAlif = [ALEF, DAGGER_ALIF].includes(original.base) && [ALEF, DAGGER_ALIF].includes(p.base) &&
       !original.vowel && !original.tanwin && !original.shadda && !p.vowel && !p.tanwin && !p.shadda &&
       source.letters[i - 1]?.vowel === "fatha" && target[i - 1]?.vowel === "fatha";
-    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && edit?.base === undefined && !edit?.role && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
+    // The muṣḥafs differ in writing some feminine endings open or closed
+    // (376–378). Each edition's own writing decides the stop.
+    const sameFeminineTa = i === n - 1 && [TEH, TEH_MARBUTA].includes(p.base) && [TEH, TEH_MARBUTA].includes(original.base) &&
+      previous?.vowel === "fatha" && target[i - 1]?.vowel === "fatha";
+    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && !sameFeminineTa && edit?.base === undefined && !edit?.role && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
     // The written tāʾ's doubling in akhadhta is produced by the merger
     // policy after both consonants have been reconstructed.
     if (p.base === TEH && !original.shadda && target[i - 1]?.base === THAL &&

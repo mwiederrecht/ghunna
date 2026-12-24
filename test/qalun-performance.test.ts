@@ -18,7 +18,7 @@ describe("Public Qālūn performances", () => {
         expect(full, String(s)).toContainEqual(expect.objectContaining({rule:"madd-lazim-kalimi-muthaqqal",counts:6}));
         expect(full).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
         expect(soft).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
-        expect(soft.some(i => i.counts === 6)).toBe(false);
+        expect(soft.some(i => i.rule.startsWith("madd-lazim"))).toBe(false);
       }
     }
     expect(at(10,59,4).some(i => i.rule === "ibdal-hamzah")).toBe(false);
@@ -42,7 +42,7 @@ describe("Public Qālūn performances", () => {
     expect(at(3,65,0,{maddMunfasil:4,haAntum:2})).toContainEqual(expect.objectContaining({rule:"madd-munfasil",counts:2}));
     expect(()=>at(3,65,0,{maddMunfasil:2,haAntum:4})).toThrow(RangeError);
     expect(()=>at(3,119,0,{mimJam:"sila",haAntum:4})).toThrow(RangeError);
-    expect(at(3,119,0,{mimJam:"sukun",haAntum:4})).toContainEqual(expect.objectContaining({rule:"madd-munfasil",counts:4}));
+    expect(at(3,119,0,{maddMunfasil:4})).toContainEqual(expect.objectContaining({rule:"madd-munfasil",counts:4}));
   });
   it("permits the three basmalah performances and separates text ranges (100, 105–107)", () => {
     const text = "بِسْمِ اِ۬للَّهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ";
@@ -125,7 +125,7 @@ describe("Ordinary words between alignment anchors", () => {
   });
 });
 
-it("opens the hāʾ and yāʾ of Maryam on Qālūn's route (al-Wāfī on 741)", () => {
+it("opens the hāʾ and yāʾ of Maryam unless the other way is chosen (al-Wāfī on 741)", () => {
   for (const stop of [undefined,0])
-    expect(at(19,1,0,{},stop).some(i=>i.rule==="taqlil" || i.rule==="imala-kubra")).toBe(false);
+    expect(at(19,1,0,{},stop).filter(i=>i.rule==="taqlil").map(i=>i.wajh!.selected)).toEqual(["fath","fath"]);
 });

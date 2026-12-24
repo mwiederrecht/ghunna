@@ -118,6 +118,8 @@ export interface Inclination {
   readonly selected: "fath" | "taqlil" | "imala";
   readonly options: readonly ("fath" | "taqlil" | "imala")[];
   readonly poemLines: readonly number[];
+  /** Why the sources disagree, where the choice cannot be settled. */
+  readonly note?: string;
 }
 
 export interface InWordHamzaPair {
@@ -162,8 +164,9 @@ export interface GreatMerger {
   readonly first: SoundOrigin;
   readonly second: SoundOrigin;
   readonly rule: Merger["rule"] | "ikhfa-shafawi";
-  readonly selected: "sukun" | "ishmam" | "rawm";
-  readonly options: readonly ("sukun" | "ishmam" | "rawm")[];
+  /** `izhar` where the word is transmitted without the merger as well. */
+  readonly selected: "sukun" | "ishmam" | "rawm" | "izhar";
+  readonly options: readonly ("sukun" | "ishmam" | "rawm" | "izhar")[];
   readonly poemLines: readonly number[];
 }
 

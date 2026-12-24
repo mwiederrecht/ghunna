@@ -23,10 +23,10 @@ describe("Qālūn's stopped lengths", () => {
       }
     }
   });
-  it("names two as well as four and six for stopped līn", () => {
+  it("names six and four first for stopped līn, then two (180–181)", () => {
     for (const text of ["خَوْفٌ", "ٱلْبَيْتِ", "قُرَيْشٍ"]) {
-      expect(linRules(reading(text, "stop"), QALUN), text).toContainEqual(expect.objectContaining({ rule: "madd-lin", counts: 2,
-        wajh: { selected: "2", options: ["2", "4", "6"] } }));
+      expect(linRules(reading(text, "stop"), QALUN), text).toContainEqual(expect.objectContaining({ rule: "madd-lin", counts: 6,
+        wajh: { selected: "6", options: ["6", "4", "2"] } }));
       expect(linRules(reading(text, "continue"), QALUN), text).toEqual([]);
     }
     expect(linRules(reading("مِنْ", "stop"), QALUN)).toEqual([]);

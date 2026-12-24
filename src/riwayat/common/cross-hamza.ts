@@ -1,17 +1,21 @@
 import type { Annotation } from "../../annotation.js";
 import { HAMZA, WAW, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
-import type { CrossHamzaPair, Reading, ReadingItem } from "./phonology.js";
+import type { CrossHamzaPair, MaddOverride, Reading, ReadingItem } from "./phonology.js";
 
 type Hamzah = Extract<ReadingItem, { kind: "hamzah" }>;
 export type HamzaAction = "keep" | "omit" | "soften-alif" | "soften-ya" | "soften-waw" | "replace-alif" | "replace-ya" | "replace-waw";
 export interface CrossHamzaDecision {
   readonly first: HamzaAction;
-  readonly second: HamzaAction;
+  /** `replace-long`: a long vowel of the hamzah's own quality stands for the
+   * hamzah and its vowel together, as Qunbul reads jāʾa ajalu (206). */
+  readonly second: HamzaAction | "replace-long";
   readonly selected: string;
   readonly options: readonly string[];
   readonly poemLines: readonly number[];
   readonly precedingMadd?: { readonly rule: "madd-munfasil" | "madd-muttasil"; readonly selected: number; readonly options: readonly number[]; readonly through: "first" | "second" };
+  /** Transmitted lengths of that long vowel, where its context gives two. */
+  readonly replacementMadd?: { readonly selected: number; readonly options: readonly number[] };
 }
 export type CrossHamzaPolicy = (first: Hamzah, second: Hamzah, reading: Reading, params: RiwayahParams) => CrossHamzaDecision | undefined;
 
@@ -20,7 +24,7 @@ export type CrossHamzaPolicy = (first: Hamzah, second: Hamzah, reading: Reading,
 export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy: CrossHamzaPolicy): Reading {
   const replacements = new Map<number, ReadingItem>(), insertions = new Map<number, ReadingItem[]>(), suppressed = new Set<number>();
   const followingReplacements = new Map<number, ReadingItem>(), followingInsertions = new Map<number, ReadingItem[]>(), followingSuppressed = new Set<number>();
-  const pairs: CrossHamzaPair[] = [];
+  const pairs: CrossHamzaPair[] = [], overrides: MaddOverride[] = [], followingOverrides: MaddOverride[] = [];
   const occupied = new Set<number>();
   reading.items.forEach((first, index) => {
     if (first.kind !== "hamzah" || first.state !== "realized" || first.vowel === null || occupied.has(index)) return;
@@ -46,7 +50,7 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
     if (decision.first !== "keep" && decision.second !== "keep") throw new RangeError("A cross-hamzah decision cannot alter both hamzahs");
     if (decision.precedingMadd && !decision.precedingMadd.options.includes(decision.precedingMadd.selected))
       throw new RangeError("Selected preceding madd is not among its options");
-    const apply = (at: number, sound: Hamzah, action: HamzaAction, inFollowing = false) => {
+    const apply = (at: number, sound: Hamzah, action: HamzaAction | "replace-long", inFollowing = false) => {
       if (action === "keep") return;
       const target = inFollowing ? reading.following!.items : reading.items;
       const replace = inFollowing ? followingReplacements : replacements;
@@ -60,6 +64,19 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
           if (item.kind !== "vowel" || item.origin.word !== sound.origin.word || item.origin.letter !== sound.origin.letter) break;
           suppress.add(k);
         }
+      } else if (action === "replace-long" && sound.vowel) {
+        // Its own short vowel goes, and an alif that follows it (jāʾa āla)
+        // becomes one long vowel with it.
+        let k = at + 1;
+        for (; k < target.length; k++) {
+          const item = target[k]!;
+          if (item.kind !== "vowel" || item.origin.word !== sound.origin.word || item.origin.letter !== sound.origin.letter && !(item.length === "long" && item.vowel === sound.vowel)) break;
+          suppress.add(k);
+        }
+        insert.set(k, [{ kind: "vowel", origin: sound.origin, vowel: sound.vowel, length: "long", carrier: sound.vowel === "damma" ? "waw" : sound.vowel === "kasra" ? "ya" : "alif", cause: "hamza-replacement" }]);
+        const madd = decision.replacementMadd;
+        if (madd) (inFollowing ? followingOverrides : overrides).push({ origin: sound.origin, end: sound.origin.range[1], rule: madd.selected === 6 ? "madd-lazim-kalimi-mukhaffaf" : "madd-tabii",
+          selected: madd.selected, options: madd.options, poemLines: decision.poemLines, description: "the long vowel in place of the second hamzah has both lengths before what follows it" });
       } else if (state === "replaced") {
         if (action === "replace-alif") insert.set(at + 1, [{ kind: "vowel", origin: sound.origin, vowel: "fatha", length: "long", cause: "hamza-replacement" }]);
         else insert.set(at + 1, [{ kind: "consonant", origin: sound.origin, base: action === "replace-ya" ? YEH : WAW, geminated: false, article: false, sakin: false }]);
@@ -92,9 +109,9 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
       nextItems.push(...(followingInsertions.get(index) ?? []));
       if (!followingSuppressed.has(index)) nextItems.push(followingReplacements.get(index) ?? item);
     });
-    following = { ...following, items: nextItems };
+    following = { ...following, items: nextItems, ...(followingOverrides.length ? { maddOverrides: [...following.maddOverrides ?? [], ...followingOverrides] } : {}) };
   }
-  return { ...reading, items, ...(following ? { following } : {}), crossHamzas: [...(reading.crossHamzas ?? []), ...pairs] };
+  return { ...reading, items, ...(following ? { following } : {}), ...(overrides.length ? { maddOverrides: [...reading.maddOverrides ?? [], ...overrides] } : {}), crossHamzas: [...(reading.crossHamzas ?? []), ...pairs] };
 }
 
 export function crossHamzaRules(reading: Reading): Annotation[] {
