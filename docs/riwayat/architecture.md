@@ -126,7 +126,9 @@ poem lines, named readings and a parameter choice; the first reading is the
 default. A resolver can retain selected and available named lexical readings
 in `Reading.farshReadings`, including a source range and poem lines, without
 inventing a tajwīd rule id for an ordinary word change. Recitation-specific
-orthographic variants require separate keys. Qālūn's positional tables are
+orthographic variants require separate keys. `farshWordKey` ignores initial
+shaddah, which may merely mark a merger from the preceding word; internal
+doubling remains part of the key. Qālūn's positional tables are
 pre-indexed by its own `(surah, ayah)` in `qalun/word-index.ts`, including
 multiple entries for one verse. Its cited-word reader explicitly uses
 `QALUN_READING_EXCEPTIONS`, so it cannot inherit Ḥafṣ-only lexical imālah,

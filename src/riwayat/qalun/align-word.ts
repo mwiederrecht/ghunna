@@ -79,7 +79,8 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === TEH_MARBUTA ||
           target[i + 1]?.base === TEH && target[i + 1]?.tanwin === "kasr" && i + 2 === target.length ||
-          target[i + 1]?.base === MEEM && target[i + 1]?.vowel === "damma" && target[i + 2]?.base === REH && target[i + 3]?.base === NOON);
+          target[i + 1]?.base === MEEM && target[i + 1]?.vowel === "damma" && target[i + 2]?.base === REH && target[i + 3]?.base === NOON ||
+          target[i + 1]?.base === MEEM && target[i + 1]?.vowel === "fatha" && target[i + 2]?.base === NOON && i + 3 === target.length);
       if (p.base !== ALEF_HAMZA_ABOVE || p.vowel || p.tanwin || p.shadda || !family ||
           !first || !HAMZA_FAMILY.has(first.base) || first.vowel !== "fatha" || second?.base !== ALEF || second.vowel || second.tanwin || second.shadda) continue;
       const expanded = [...target.slice(0, i), { ...p, base: first.base, vowel: "fatha" as const },

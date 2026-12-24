@@ -1,4 +1,4 @@
-import { AIN, BEH, DAD, DAL, FEH, GHAIN, HAH, HEH, JEEM, KAF, KHAH, LAM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, YEH, ZAH, ZAIN } from "../../chars.js";
+import { AIN, BEH, DAD, DAL, FEH, GHAIN, HAH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, YEH, ZAH, ZAIN } from "../../chars.js";
 import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
 
 /** Clear readings of Nāfiʿ/Qālūn, al-Wāfī 259–269 and 279–280. The
@@ -18,7 +18,11 @@ export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, secon
   if (first.base === LAM && (is(BEH, LAM) || is(HEH, LAM)) && [TEH, THEH, ZAH, ZAIN, SEEN, NOON, TAH, DAD].includes(second.base))
     return { poemLines: [270, 271, 272, 273], description: "Nāfiʿ reads the lām of bal or hal clearly before this consonant" };
   const feminine = is(-1, NOON, BEH, TEH, TEH) || is(KAF, THAL, BEH, TEH) || is(HAH, SAD, REH, TEH) ||
-    is(KHAH, BEH, TEH) || is(KAF, NOON, TEH) || is(NOON, DAD, JEEM, TEH);
+    is(KHAH, BEH, TEH) || is(KAF, NOON, TEH) || is(NOON, DAD, JEEM, TEH) ||
+    is(-1, NOON, ZAIN, LAM, TEH) || is(JEEM, -1, TEH) || is(HAH, REH, MEEM, TEH) ||
+    is(HAH, MEEM, LAM, TEH) || is(-1, QAF, LAM, TEH) || is(MEEM, DAD, TEH) ||
+    is(REH, HAH, BEH, TEH) || is(BEH, AIN, DAL, TEH) || is(KHAH, LAM, TEH) ||
+    is(JEEM, BEH, TEH) || is(NOON, ZAIN, LAM, TEH);
   if (first.base === TEH && feminine && [SEEN, THEH, SAD, ZAIN, ZAH, JEEM].includes(second.base))
     return { poemLines: [266, 267, 268, 269], description: "Qālūn reads this feminine verbal tāʾ clearly before the following consonant" };
   if (first.base === REH && second.base === LAM && (suffix(GHAIN, FEH, REH) || suffix(SAD, BEH, REH)))
@@ -28,5 +32,13 @@ export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, secon
   if (first.base === BEH && second.base === FEH &&
       (is(YEH, GHAIN, LAM, BEH) || is(TEH, AIN, JEEM, BEH) || is(THAL, HEH, BEH) || is(YEH, TEH, BEH)))
     return { poemLines: [277, 278], description: "Qālūn reads this jussive bāʾ clearly before fāʾ" };
+  if (first.base === LAM && second.base === THAL && is(YEH, FEH, AIN, LAM))
+    return { poemLines: [277, 278], description: "Nāfiʿ reads the jussive lām of yafʿal clearly before dhāl" };
+  if (first.base === FEH && second.base === BEH && is(NOON, KHAH, SEEN, FEH))
+    return { poemLines: [277, 278], description: "Nāfiʿ reads the fāʾ of nakhsif clearly before bāʾ" };
+  if (first.base === THAL && second.base === TEH && (is(AIN, THAL, TEH) || is(NOON, BEH, THAL, TEH, HEH)))
+    return { poemLines: [279, 280], description: "Nāfiʿ reads dhāl clearly before tāʾ in this cited word" };
+  if (first.base === THEH && second.base === TEH && is(-1, REH, THEH, TEH, MEEM, HEH))
+    return { poemLines: [279, 280], description: "Nāfiʿ reads thāʾ clearly before tāʾ in ūrithtumūhā" };
   return undefined;
 };

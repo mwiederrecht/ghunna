@@ -16,6 +16,8 @@ type Site = Extract<FarshEntry<"fixed">, { readonly surah: number }> & {
   readonly soundBases?: readonly number[];
   readonly wasl?: readonly number[];
   readonly linkingFinal?: boolean;
+  /** A cited spelling can combine a moving hamzah and long alif at one origin. */
+  readonly expandHamzaAlif?: readonly number[];
 };
 /** Al-Wāfī on 445–446. Locations use Qālūn's own verse and word count. */
 export const QALUN_BAQARAH_FARSH: readonly Site[] = [
@@ -82,8 +84,10 @@ export function qalunBaqarahFarsh(site: Site, positions: readonly ReadingPositio
   const normalized = positions.map((p, i) => ({ ...p, base: site.wasl?.includes(i) ? HAMZAT_WASL : site.soundBases?.[i] ?? p.base,
     vowel: site.linkingFinal && stop && i === positions.length - 1 ? null : site.vowels[i]!, tanwin: site.tanwins?.[i] ?? null,
     shadda: site.doubled.includes(i), sukun: false, silent: null }));
+  const expanded: ReadingPosition[] = normalized.flatMap((position, index) => site.expandHamzaAlif?.includes(index) ?
+    [position, { ...position, base: ALEF, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null }] : [position]);
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
-    ...qalunSeparators(normalized).map((position): ReadingInputItem => ({ kind: "position", position })),
+    ...qalunSeparators(expanded).map((position): ReadingInputItem => ({ kind: "position", position })),
     { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
   return resolveReading("", input, QALUN_READING_EXCEPTIONS).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
 }

@@ -13,8 +13,7 @@ export function clearConsonantRules(reading: Reading, policy: ClearConsonantPoli
   reading.items.forEach((item, index) => {
     if (item.kind !== "consonant" || !item.sakin || item.geminated || item.opening || item.article) return;
     const next = nextConsonant(reading, index);
-    if (!next || next.crossedSakt || next.crossedWasl || next.sound.kind !== "consonant" ||
-        !next.external && next.sound.origin.word === item.origin.word) return;
+    if (!next || next.crossedSakt || next.crossedWasl || next.sound.kind !== "consonant") return;
     const treatment = policy(reading, item, next.sound);
     if (!treatment) return;
     const name = { arabic: "الإظهار", transliteration: "iẓhār", english: "clear consonant" };
@@ -22,7 +21,7 @@ export function clearConsonantRules(reading: Reading, policy: ClearConsonantPoli
     out.push({ rule: "izhar-riwayah", name, range: [origin.range[0], localEnd(origin, next)],
       trigger: { letters: [...reading.text].slice(...origin.range).join(""), description: name.english },
       derivation: treatment.description, citation: { text: "shatibiyyah", lines: [...treatment.poemLines] },
-      waqfDependent: true, confidence: "certain" });
+      waqfDependent: next.external || next.sound.origin.word !== origin.word, confidence: "certain" });
   });
   return out;
 }
