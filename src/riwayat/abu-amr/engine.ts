@@ -18,6 +18,8 @@ import { taamannaReading } from "../common/taamanna.js";
 import { abuAmrHaPolicy } from "./ha-policy.js";
 import { ABU_AMR_MERGERS, crossHamzas, interrogativeWasl, inWordHamzas, mimPolicy, raLamChoice, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
 import { abuAmrReading } from "./reading.js";
+import { explained } from "./explanations.js";
+import { scriptStops } from "./script-stops.js";
 import type { Transmitter } from "./word-readings.js";
 
 /** 100 to 107: a pause without breath, a direct join or the basmalah between
@@ -33,7 +35,7 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
       ...(who === "susi" ? [waslHamza] : []),
       (reading, params) => withMimJam(reading, params, mimPolicy),
       (reading, params) => withHaKinayah(reading, abuAmrHaPolicy(params)),
-      withHadihiSila, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
+      withHadihiSila, scriptStops, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
       // The merger looks at the word before the changes that follow, and the
       // inclination stays although the kasra behind it is lost (154).
       (reading, params) => withAbuAmrInclinations(who, reading, params),
@@ -43,7 +45,7 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
       (reading, params) => raLamChoice(who, reading, params),
       (reading, params) => withMergerPartners(reading, ABU_AMR_MERGERS, params),
     ],
-    ...recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin]),
+    ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin])),
   };
 }
 const FIXED = ["waslSakinVowel", "mimJam", "saadDhikr", "noonYasin", "noonQalam", "feminineOpenTaStop"] as const satisfies readonly (keyof RiwayahParams)[];

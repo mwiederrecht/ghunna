@@ -198,6 +198,10 @@ export interface RiwayahParams {
   raBeforeSakin?: "imala" | "fath";
   /** The lām of the divine Name after that inclined rāʾ. */
   jalalahAfterImala?: "tafkhim" | "tarqiq";
+  /** Stop on mā or on the lām in māli hādhā and its like (381). */
+  maLiStop?: "ma" | "lam";
+  /** Stop on the whole of waykaʾanna or on its kāf (384). */
+  waykaannaStop?: "whole" | "kaf";
   /** The two stop readings of tatrā (337–338) and of kiltā. */
   tatraStop?: "fath" | "imala";
   kiltaStop?: "fath" | "taqlil";

@@ -105,7 +105,7 @@ export function interrogativeWasl(reading: Reading, params: RiwayahParams): Read
   const items = reading.items.map((item): ReadingItem => {
     if (item.kind !== "vowel" || item.length !== "long" || targets.get(item.origin.word) !== item.origin.letter) return item;
     choices.push({ origin: item.origin, rule: "hamzatayn-kalima", name: { arabic: "همزة الوصل بعد الاستفهام", transliteration: "hamzat al-waṣl", english: "interrogative before the article" },
-      selected, options: ["ibdal", "tashil"], poemLines: [192, 193, 194], description: "The interrogative precedes the article. Replace waṣl with a six-count alif or soften the hamzah." });
+      selected, options: ["ibdal", "tashil"], poemLines: [192, 193, 194], description: selected === "ibdal" ? "the connecting hamzah of the article after the question hamzah becomes an alif of six counts" : "the connecting hamzah of the article after the question hamzah is softened between hamzah and alif, and there is no long vowel" });
     return selected === "ibdal" ? item : { kind: "hamzah", state: "softened", origin: item.origin, base: ALEF, vowel: "fatha" };
   });
   return { ...reading, items, lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] };
