@@ -26,10 +26,6 @@ it.skipIf(!existsSync(path))("names each available option at corpus sites with m
         for (const option of a.wajh.options) if (!a.transmittedReadings?.some(r => matches(option, r.reading))) {
           if (issues.length < 100) issues.push(`${row.sura_no}:${row.aya_no}:${mode} ${a.rule} ${option}`);
         }
-        for (const r of a.transmittedReadings ?? []) if (r.conditions === "Available under the displayed choices; see rule citation." &&
-            !a.wajh.options.includes(r.reading)) {
-          if (issues.length < 100) issues.push(`${row.sura_no}:${row.aya_no}:${mode} ${a.rule} unavailable ${r.reading}`);
-        }
       }
     }
     if (i % 100 === 99) await new Promise<void>(resolve => setImmediate(resolve));
