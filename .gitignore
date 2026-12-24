@@ -4,3 +4,4 @@ site/public/
 vendor/reference/
 paper/
 vendor/riwayat/
+reports/*.tsv

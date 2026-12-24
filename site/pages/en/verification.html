@@ -80,6 +80,8 @@
       letter names rather than written letters; annotation conventions structurally
       differ there (see group R-007 in <a href="/residue">the residue</a>).</li>
   </ul>
+  <p>Each span set aside in this way is tested on the letters of its own word, and one that
+  does not meet the definition fails the run.</p>
   <p>What remains after this classification is the honest disagreement: sites where the
   engine and the reference assert different rules over the same letters under the same
   assumptions. Each such site is then researched individually.</p>
@@ -89,21 +91,22 @@
   <h2>Results</h2>
   <div class="scroller"><table class="canon">
     <tr><th></th><th>continuation mode</th><th>stop mode</th></tr>
-    <tr><td>agreement over mapped categories</td><td class="mono">99.80%</td><td class="mono">99.82%</td></tr>
-    <tr><td>disagreement sites, whole Qurʾān</td><td class="mono">108</td><td class="mono">108</td></tr>
-    <tr><td>sites explained and documented</td><td class="mono">108 of 108</td><td class="mono">108 of 108</td></tr>
+    <tr><td>agreement over mapped categories</td><td class="mono">99.78%</td><td class="mono">99.80%</td></tr>
+    <tr><td>places of disagreement, whole Qurʾān</td><td class="mono">67</td><td class="mono">67</td></tr>
+    <tr><td>places explained and documented</td><td class="mono">67 of 67</td><td class="mono">67 of 67</td></tr>
   </table></div>
-  <p style="margin-top:1.2em">The 108 sites fall into six groups, catalogued in full in
+  <p style="margin-top:1.2em">The 67 places fall into six groups, catalogued in full in
   <a href="/residue">the residue</a>. The finding, stated plainly: in all six groups the
   published literature and, where it speaks, the printed page support the engine's
-  derivation over the datasets' annotation. No group required the engine to change to
-  match the data; one early divergence (2:72) turned out to be a defect in the engine's
-  own letter model, and is documented as such.</p>
+  derivation over the datasets' annotation. Checking has
+  also found the engine wrong: in the letter model at 2:72, in the lām of ٱللَّهْوِ (62:11)
+  and ٱللَّهَبِ (77:31), and in the pronoun's long vowel at a stop. All are corrected and
+  documented there.</p>
 </section>
 
 <section id="root-cause">
   <h2>The root cause of most of it</h2>
-  <p>Ninety of the 108 sites reduce to one defect in the reference dataset, and the
+  <p>Of the 67 places, 54 reduce to one defect in the reference dataset, and the
   defect is not inferred; it is visible in the dataset's own published source. cpfair
   ships the decision trees its classifier learned. The madd trees branch first on
   <code>0_has_maddah</code>, the printed maddah sign, and then distinguish muttaṣil from
@@ -118,7 +121,7 @@
   joined) points one way while the hamzah seat points the other. At exactly those sites
   the dataset misclassifies in one direction, and at تَبُوٓأَ, تَنُوٓأُ and ٱلسُّوٓأَىٰ,
   single words with an alif-seated hamzah, it misclassifies in the opposite direction.
-  The same criterion that reproduces its correct outputs reproduces all ninety errors.
+  The same criterion that reproduces its correct outputs reproduces all 54 errors.
   The full argument, with the literature on the munfaṣil ḥukmī category, is in
   <a href="/residue#r-003">residue group R-003</a>.</p>
 </section>
@@ -140,7 +143,7 @@
   <h2>What this verification does and does not establish</h2>
   <p>It establishes that over the whole Qurʾān, in both recitation framings, the
   engine's derivations coincide with the received annotation tradition everywhere the
-  two speak to the same question, except at 108 sites; and that at those sites the
+  two speak to the same question, except at 67 places; and that at those places the
   engine's position is the one the published literature and the printed page support.
   It does not establish correctness on questions none of the comparison materials
   address, and it is no substitute for talaqqī: the received, oral transmission of

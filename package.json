@@ -1,6 +1,6 @@
 {
   "name": "ghunna",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "ghunna — the tajweed library. Vocalized Uthmani text in, derived rule annotations out: every span with its trigger, derivation, and citation into Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah.",
   "license": "MIT",
   "type": "module",
@@ -33,6 +33,7 @@
     "riwayat:fetch": "node tools/riwayat/fetch.mjs",
     "compare:fetch": "node tools/compare/fetch-reference.mjs",
     "compare": "tsx tools/compare/compare.ts && tsx tools/compare/compare.ts --stop",
+    "compare:rows": "tsx tools/compare/differences.ts",
     "census": "tsx tools/compare/census.ts",
     "site": "tsx tools/build-site.mts",
     "deploy:site": "tsx tools/deploy-site.mts",

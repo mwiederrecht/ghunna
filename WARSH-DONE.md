@@ -67,6 +67,23 @@ Inside the verse and at fresh starts, these classes also changed.
 
 The [public option table](docs/riwayat/warsh.md#options) gives names, values, defaults and local restrictions. The default badal is four, optional inclination is taqlīl, līn before hamzah is four and ordinary ʿāriḍ is six. These are implementation choices within the transmission.
 
+## Points shared with Ḥafṣ
+
+Ten points were settled for Ḥafṣ. Each has its own answer for Warsh, held in `test/warsh-shared-points.test.ts` and `test/warsh-stop-every-word.test.ts`.
+
+| Point | Warsh | Source |
+| --- | --- | --- |
+| The Name is light after a dropped long ī and after tanwīn | Holds | 363, 495 |
+| *Ittaqū*, *imshū*, *iqḍū*, *iʾtū* start with kasrah, *uttubiʿū* with ḍammah | Holds. *Iʾtū* then has two counts | al-Jazariyyah 100–101, 174 |
+| *Yuḍlilhu* (6:39) has no article | Holds | *Tuḥfah* 24 |
+| Lengths at a stop | The pronoun loses its link. *Ilā*, *ʿalā*, *huwa* and *hiya* end long. Tanwīn of fatḥah on a hamzah becomes an alif. *Shayʾ* and *sawʾ* keep the līn before hamzah, four or six, and never two | 158–159, 168, 179–181, *al-Nashr* I, p. 352 |
+| *ʿAṣaw wa-kānū* merges | Holds | 276 |
+| Inclination at 11:41 and softening at 41:44 | Different. *Mujrāhā* has ḍammah and taqlīl. *Aʿjamiyyun* has ibdāl or tashīl | 314, 757, *Ghayth* on Fuṣṣilat |
+| No rawm or ishmām on tāʾ marbūṭah, the plural mīm or a passing vowel | Holds. The pronoun after ḍammah, kasrah, wāw or yāʾ has them only on the wider opinion | 373–375 |
+| The note on open tāʾ stays off verbs | Holds. Nāfiʿ stops with tāʾ on every one, never with hāʾ | 376, 378–380 |
+| Silences at 18:1, 36:52, 75:27 and 83:14 | None. Warsh joins them | al-Wāfī on 830 |
+| Joining kasrah, root hāʾ, *hādhihi* | Holds | 370–373, Abū Shāmah, p. 105 |
+
 ## Coverage and evidence
 
 - A count of whitespace fields containing Arabic base letters gives 77,427 words. The stop sweep compares remote annotations and checks the junction at each stop. No stop changes the selected reading, length or weight of a word on the other side of it. The letter ledger covers 677,618 letter records across the two separate modes. Since `ffea8af` 52 of them changed class, each for a reason in the table above.
@@ -75,8 +92,8 @@ The [public option table](docs/riwayat/warsh.md#options) gives names, values, de
 - [Alignment groups](docs/riwayat/alignment.md) preserve separate word and letter positions. Eight Warsh groups cover ten target words and 42 paired letters. In *yuʾdhī* at 33:53 the rule needs all four aligned positions before using the original hamzah. The Qālūn audit also exposes the three split conjunctions without importing their source vowels.
 - `test/warsh-stop-start-classes.test.ts` checks three classes over the whole text: the last glide at a stop, the first vowel at a start, and a named source for every reading that has another beside it.
 - `test/warsh-second-reading.test.ts` holds the findings of a separate reading of the sources, made without the engine’s output.
-- All 31,180 Ḥafṣ records are identical to `riwayat/base` at `0dd1d2f`. That baseline includes ghunna 0.1.2.
-- The full run with all corpora present has 195 test files and 1,064 tests. One is skipped and none fails. The skipped test needs the numbered poem and passes when it is supplied.
+- All 31,180 Ḥafṣ records are identical to `riwayat/base` at `c571115`, which includes ghunna 0.2.0. So are the 77,881 stops inside its verses.
+- The full run with all corpora and the numbered poem has 206 test files and 1,122 tests. None is skipped and none fails.
 
 ## Reproducing the checks
 

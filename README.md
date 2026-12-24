@@ -64,18 +64,24 @@ derived from the Dar al-Maarifah tajweed muṣḥaf):
 
 | | continuation mode | stop mode (oracle's pause frame) |
 |---|---|---|
-| agreement over mapped categories | **99.80 %** | **99.82 %** |
-| disagreement sites (whole Qur'an) | 108 | 108 |
+| agreement over mapped categories | **99.78 %** | **99.80 %** |
+| places where one side has a span the other lacks (whole Qur'an) | 67 | 67 |
+| such spans | 122 | 122 |
 
-Every disagreement site is classified into six groups in
-[RESIDUE.md](./RESIDUE.md), each **verified against the published tajweed
-literature**, and in all six, the evidence favors the rules-as-written over
-the dataset. 90 of the 108 sites reduce to a single defect in the dataset's
+Agreement means the same rule on overlapping letters; the two sides often mark a
+different stretch of letters for the same rule. Every difference, those included, is
+put in a group by a test on the letters of its own word (`npm run compare:rows`,
+summary in [reports/differences.md](./reports/differences.md)); a difference that fits
+no group fails the run. The 67 places fall into six groups in
+[RESIDUE.md](./RESIDUE.md), each checked against the published tajweed literature, and
+in all six the evidence favors the rules-as-written over the dataset. 108 of the
+122 spans reduce to a single defect in the dataset's
 madd classifier (it branches on the hamzah's seat glyph instead of word
 identity, so it misfiles هَٰٓؤُلَآءِ and يَٰٓـَٔادَمُ as muttaṣil and تَبُوٓأَ as
 munfaṣil); the rest are its missing ط→ت idghām nāqiṣ (بَسَطتَ), the اللهم lām,
-a ṣila-classifier undercount at 17:7, and unannotated fawātiḥ assimilation
-(طسٓمٓ with idghām). Adopted policies on open questions are logged in
+a ṣila-classifier undercount at 17:7, and the echo at the end of the letter name
+ṣād, which it does not mark. Checking has also found faults in this engine; they
+are recorded in the same file. Adopted policies on open questions are logged in
 [ASSUMPTIONS.md](./ASSUMPTIONS.md).
 
 ## Install & use
@@ -122,15 +128,48 @@ qalqalah ṣughrā/kubrā · madd ṭabīʿī, badal, muttaṣil, munfaṣil, ʿ
 līn, ʿiwaḍ, lāzim (kalimī/ḥarfī × muthaqqal/mukhaffaf, ʿayn wajhān flagged) with
 aqwā-al-maddayn precedence · fawātiḥ letter-name model incl. cross-name
 assimilation · hamzat al-waṣl (silent in flow; start-vowel rules when starting)
-· orthographic silence · sakt.
+· orthographic silence · sakt · imālah at 11:41, tashīl at 41:44.
+
+## What no outside data checks
+
+The dataset above has no label for these rules, so the figures say nothing about them.
+They rest on the cited lines and on this package's own tests:
+
+- iẓhār (ḥalqī, muṭlaq, shafawī), lām qamariyyah, idghām mithlayn
+- the lām of the Name, heavy and light
+- heavy and light letters: istiʿlāʾ, the rāʾ (tafkhīm, tarqīq, takrīr), ḍād beside ẓāʾ
+- the inclined vowel at 11:41 (imālah) and the softened hamzah at 41:44 (tashīl)
+- rawm, ishmām, madd ʿiwaḍ, tāʾ maftūḥah at a stop, sakt
+- which vowel a connecting hamzah starts with (the dataset marks only the hamzah)
+- how natural madd is read on letters the script writes in full, and at word ends
+- assimilation between the names of the opening letters
+- a stop anywhere except at the end of a verse
+
+For these the dataset has one label where the engine has several, so only the shared
+label is compared: the four kinds of madd lāzim, ʿāriḍ and līn, badal and ṭabīʿī,
+qalqalah ṣughrā and kubrā.
+
+## Known limits
+
+- The long a in the Name (ٱللَّه) is not written in the text and gets no madd label,
+  joined or stopped on.
+- Tāʾ marbūṭah is read as hāʾ at a stop; no label says so.
+- The doubled or still mīm inside the names of the opening letters (as in الٓمٓ) gets
+  no label of its own beyond the madd.
+- The labels at 11:41 and 41:44 cite al-Shāṭibiyyah and are not in `RULE_META`, which
+  holds the 41 rules drawn from the two poems above.
+- A call sees one verse, so what joining it to the next verse does is not labelled.
+- Where two ways of reading a word are transmitted the engine gives one: al-ism (49:11),
+  ātāni at a stop (27:36), the optional silence at 69:28, rawm beside ishmām at 12:11.
+- One riwāyah only: Ḥafṣ ʿan ʿĀṣim by the way of al-Shāṭibiyyah.
 
 ## Project documents
 
 - [docs/SPEC.md](./docs/SPEC.md): the rule specification with poem-line
   citations (the scholar-facing artifact; test-enforced sync with the engine)
 - [ASSUMPTIONS.md](./ASSUMPTIONS.md): every adopted policy on an open question
-- [RESIDUE.md](./RESIDUE.md): all 108 catalogued divergence sites, each resolved
-  against the published literature
+- [RESIDUE.md](./RESIDUE.md): all 67 places of disagreement, each examined
+  against the published literature, and the faults found in the engine itself
 
 ## Data & licenses
 
