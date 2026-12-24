@@ -1,4 +1,5 @@
 import type { Annotation, RuleId } from "../../annotation.js";
+import type { RiwayahParams } from "../../riwayah.js";
 import { waysOf } from "./options.js";
 
 /* The shared rule texts describe Ḥafṣ or all readers at once. A reader of
@@ -39,7 +40,7 @@ const WEIGHT: Partial<Record<RuleId, string>> = {
 };
 const LENGTH_OPTIONS = { "madd-arid-lissukun": "maddArid", "madd-lin": "maddLinStop" } as const;
 
-export function explained(entry: Annotation): Annotation {
+export function explained(entry: Annotation, params: RiwayahParams): Annotation {
   let { name, derivation, wajh } = entry;
   const length = LENGTHS[entry.rule];
   if (length && entry.counts !== undefined) name = { ...name, english: `${length} (${entry.counts} counts)` };
@@ -56,7 +57,9 @@ export function explained(entry: Annotation): Annotation {
     "the sākin yāʾ merges into its like: the way of Ibn al-Bādhish and Abū Shāmah, as the rule for any first sākin asks; the other way, from al-Dānī and al-Shāṭibī, keeps it clear; al-Nashr takes both";
   // The lengths before a sukūn of stopping, in this recitation's order.
   const option = LENGTH_OPTIONS[entry.rule as keyof typeof LENGTH_OPTIONS];
-  if (option && wajh && wajh.options.length === 3) wajh = { ...wajh, options: waysOf("bazzi", option).map((way) => `${way === "qasr" ? 2 : way} ḥarakāt`) };
+  if (option && wajh && wajh.options.length === 3) wajh = { ...wajh, options: waysOf("bazzi", option).map((way) => way === "qasr" ? 2 : Number(way))
+    // The soft letter has the lengths that go with the chosen passing madd.
+    .filter((way) => option === "maddArid" || way <= (params.maddArid ?? 6)).map((way) => `${way} ḥarakāt`) };
   return { ...entry, name, derivation, trigger: { ...entry.trigger, description: entry.trigger.description === entry.name.english ? name.english : entry.trigger.description }, ...(wajh ? { wajh } : {}) };
 }
 

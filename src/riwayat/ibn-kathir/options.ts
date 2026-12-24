@@ -72,10 +72,17 @@ export function chosen(reader: Transmitter, params: RiwayahParams, name: OptionN
   return String(params[name] ?? OPTIONS[name][reader][0]);
 }
 
+const lin = (params: RiwayahParams) => params.maddLinStop === "qasr" ? 2 : params.maddLinStop;
+/** The length of a soft letter at a stop: that of the passing madd unless
+ * the caller asks for a shorter one. */
+export const linStop = (params: RiwayahParams): "qasr" | 4 | 6 => params.maddLinStop ?? (params.maddArid === 2 ? "qasr" : params.maddArid ?? 6);
+
 export function checkOptions(reader: Transmitter, params: RiwayahParams): void {
   for (const name of Object.keys(OPTIONS) as OptionName[]) {
     const value = params[name], ways: Allowed = OPTIONS[name][reader];
     if (value === undefined || ways.includes(value as string | number)) continue;
     throw new RangeError(`${name} cannot be ${JSON.stringify(value)}: ${OPTIONS[name].why} (Shāṭibiyyah ${OPTIONS[name].poemLines.join(", ")})`);
   }
+  const soft = lin(params), arid = params.maddArid ?? 6;
+  if (soft !== undefined && soft > arid) throw new RangeError(`maddLinStop ${soft} does not go with maddArid ${arid}: at a stop the soft letter is never longer than the madd letter (al-Nashr 1:349–350)`);
 }

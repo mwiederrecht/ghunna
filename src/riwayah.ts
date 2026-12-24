@@ -237,7 +237,7 @@ export const QALUN: RiwayahParams = {
  * be, and which way comes first, is in src/riwayat/ibn-kathir/options.ts. */
 const IBN_KATHIR: Omit<RiwayahParams, "id" | "name"> = {
   // Shāṭibiyyah 111, 158–159, 168–170, 176, 378, 495–498.
-  maddMunfasil: 2, maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6, maddArid: 6, maddLinStop: 6, saktSites: [], inputProfile: "kfgqpc",
+  maddMunfasil: 2, maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6, maddArid: 6, saktSites: [], inputProfile: "kfgqpc",
   waslSakinVowel: "follow-start", mimJam: "sila", feminineOpenTaStop: "ha", surahBoundary: "basmalah", noonYasin: "izhar", noonQalam: "izhar", yalhath: "izhar",
 };
 export const BAZZI: RiwayahParams = { id: "bazzi-shatibiyyah", name: { arabic: "البزي عن ابن كثير من الشاطبية", english: "al-Bazzī ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "izhar" };
