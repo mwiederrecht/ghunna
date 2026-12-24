@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 import { isLinkingSakinParticle } from "../common/linking-sakin.js";
@@ -51,14 +51,35 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
       const before = target[i - 1];
       const family = target[i + 1]?.base === KHAH || target[i + 1]?.base === DAL && target[i + 2]?.base === MEEM ||
         target[i + 1]?.base === YEH && target[i + 1]?.vowel === "fatha" && [DAGGER_ALIF, TEH_MARBUTA].includes(target[i + 2]?.base ?? -1) ||
+        before?.base === LAM && target[i - 2]?.base === ALEF &&
+          (target[i + 1]?.base === THEH && target[i + 2]?.base === MEEM || target[i + 1]?.base === FEH && target[i + 2]?.base === LAM) ||
         before?.base === LAM && before.vowel === "fatha" && (
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "fatha" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
+          target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
           target[i + 1]?.base === MEEM && target[i + 1]?.vowel === "damma" && target[i + 2]?.base === REH && target[i + 3]?.base === NOON);
       if (p.base !== ALEF_HAMZA_ABOVE || p.vowel || p.tanwin || p.shadda || !family ||
           !first || !HAMZA_FAMILY.has(first.base) || first.vowel !== "fatha" || second?.base !== ALEF || second.vowel || second.tanwin || second.shadda) continue;
       const expanded = [...target.slice(0, i), { ...p, base: first.base, vowel: "fatha" as const },
         { ...p, base: ALEF, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null }, ...target.slice(i + 1)];
       const match = alignWord(expanded, source, ref, start, undefined, next, nextSource, previousSource);
+      if (match.positions) return match;
+    }
+  }
+  if (target.length === source.letters.length) {
+    // In some interrogatives the separating alif is written, but the
+    // softened second hamzah has no separate position. Reconstruct it only
+    // when the independent source supplies two moving hamzahs; the entire
+    // remaining word must still match in the recursive check.
+    for (let i = 1; i + 1 < target.length; i++) {
+      const separator = target[i]!, first = source.letters[i - 1], second = source.letters[i];
+      if (separator.base !== DAGGER_ALIF || separator.vowel || separator.tanwin || separator.shadda ||
+          !first || !HAMZA_FAMILY.has(first.base) || first.vowel !== "fatha" ||
+          !second || !HAMZA_FAMILY.has(second.base) || !second.vowel || target[i - 1]?.base !== first.base) continue;
+      const targetExpanded = [...target.slice(0, i), { ...separator, role: "hamza-fasl" as const },
+        { ...separator, base: second.base, vowel: second.vowel }, ...target.slice(i + 1)];
+      const placeholder = { ...first, base: DAGGER_ALIF, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null };
+      const sourceExpanded: Word = { ...source, letters: [...source.letters.slice(0, i), placeholder, ...source.letters.slice(i)] };
+      const match = alignWord(targetExpanded, sourceExpanded, ref, start, undefined, next, nextSource, previousSource);
       if (match.positions) return match;
     }
   }
@@ -75,14 +96,17 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
   const shiftedTanwin = !!final && !!penultimate && !!originalFinal && !!originalPrevious &&
     [ALEF, ALEF_MAKSURA].includes(final.base) && [ALEF, ALEF_MAKSURA].includes(originalFinal.base) &&
     final.tanwin === "fath" && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
-  const shiftedBeforeBa = !!final && !!penultimate && !!originalFinal && !!originalPrevious && next?.base === BEH &&
+  // The source establishes the tanwīn even at a verse boundary, where the
+  // next word may be supplied as a separate reading. A fatḥah written on
+  // this final alif is the same seat, not a vowel on a pronounced alif.
+  const shiftedSeatVowel = (!next || next.base === BEH) && !!final && !!penultimate && !!originalFinal && !!originalPrevious &&
     [ALEF, ALEF_MAKSURA].includes(final.base) && [ALEF, ALEF_MAKSURA].includes(originalFinal.base) &&
     final.vowel === "fatha" && !final.tanwin && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
   for (let i = 0; i < target.length; i++) {
     let p = target[i]!, original = source.letters[i]!;
-    if ((shiftedTanwin || shiftedBeforeBa) && i === n - 2) p = { ...p, tanwin: "fath" };
+    if ((shiftedTanwin || shiftedSeatVowel) && i === n - 2) p = { ...p, tanwin: "fath" };
     if (shiftedTanwin && i === n - 1) p = { ...p, tanwin: null };
-    if (shiftedBeforeBa && i === n - 1) p = { ...p, vowel: null };
+    if (shiftedSeatVowel && i === n - 1) p = { ...p, vowel: null };
     // Before bāʾ this edition writes a single vowel where the independent
     // aligned word has tanwīn. Restore its lexical vowel and nūn, without
     // using the small mīm (an outcome sign) as input to the rule.

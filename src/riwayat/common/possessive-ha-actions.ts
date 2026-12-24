@@ -1,4 +1,4 @@
-import { AIN, BEH, DAL, FEH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TEH, THAL, WAW, YEH, ZAIN } from "../../chars.js";
+import { AIN, BEH, DAD, DAL, FEH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TAH, TEH, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 
 /** Sounded possessed stems and verbal objects. -1 is a hamzah-family sound;
  * optional preceding conjunctions and prepositions are handled separately. */
@@ -16,8 +16,15 @@ export const POSSESSIVE_HA_ACTIONS: readonly { readonly bases: readonly number[]
   { bases: [QAF, DAL, REH] }, // qadr
   { bases: [TEH, -1, WAW, LAM] }, // taʾwīl
   { bases: [YEH, JEEM, AIN, LAM] }, // yajʿalu-hu
+  { bases: [YEH, DAD, AIN, FEH] }, // yuḍāʿifu-hu
   { bases: [HEH, WAW] }, // hawā-hu
   { bases: [MEEM, SEEN], doubled: [1] }, // massa-hu
   { bases: [-1, SHEEN, DAL], doubled: [2] }, // ashudda-hu
   { bases: [-1, MEEM], doubled: [1] }, // umm
+  { bases: [BEH, DAL, LAM], doubled: [1] }, // baddala
+  { bases: [SEEN, MEEM, AIN] }, // samiʿa
+  { bases: [YEH, AIN, REH, FEH, NOON] }, // yaʿrifūna
+  { bases: [YEH, BEH, DAL, LAM, NOON], doubled: [2] }, // yubaddilūna
+  { bases: [YEH, TAH, QAF, NOON] }, // yuṭīqūna
+  { bases: [ZAIN, DAL] }, // zāda
 ];

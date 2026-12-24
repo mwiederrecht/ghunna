@@ -1,0 +1,31 @@
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, BEH, DAL, FEH, GHAIN, HEH, JEEM, KAF, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TEH, TEH_MARBUTA, THAL, WAW, YEH, ZAIN } from "../../chars.js";
+
+/** Nāfiʿ's cited Sabaʾ, Yā-Sīn and al-Ṣāffāt forms, al-Wāfī 981–992, 995–1000. */
+export const QALUN_SABA_SAFFAT_FARSH = [
+  { surah: 34, ayah: 23, word: 6, parameter: "fixed", readings: [{ name: "adhina", option: "fixed" }], poemLines: [981],
+    bases: [ALEF_HAMZA_ABOVE, THAL, NOON], vowels: ["fatha", "kasra", "fatha"], doubled: [] },
+  { surah: 36, ayah: 4, word: 0, parameter: "fixed", readings: [{ name: "tanzīlu", option: "fixed" }], poemLines: [986],
+    bases: [TEH, NOON, ZAIN, YEH, LAM], vowels: ["fatha", null, "kasra", null, "damma"], doubled: [] },
+  { surah: 36, ayah: 5, word: 0, parameter: "fixed", readings: [{ name: "li-tundhira", option: "fixed" }], poemLines: [992],
+    bases: [LAM, TEH, NOON, THAL, REH], vowels: ["kasra", "damma", null, "kasra", "fatha"], doubled: [] },
+  { surah: 46, ayah: 11, word: 11, parameter: "fixed", readings: [{ name: "li-tundhira", option: "fixed" }], poemLines: [992],
+    bases: [LAM, TEH, NOON, THAL, REH], vowels: ["kasra", "damma", null, "kasra", "fatha"], doubled: [] },
+  { surah: 36, ayah: 34, word: 4, parameter: "fixed", readings: [{ name: "ʿamilathu", option: "fixed" }], poemLines: [987],
+    bases: [AIN, MEEM, LAM, TEH, HEH], vowels: ["fatha", "kasra", "fatha", null, "damma"], doubled: [] },
+  { surah: 36, ayah: 38, word: 0, parameter: "fixed", readings: [{ name: "wa-l-qamaru", option: "fixed" }], poemLines: [987],
+    bases: [WAW, ALEF, LAM, QAF, MEEM, REH], vowels: ["fatha", null, null, "fatha", "fatha", "damma"], doubled: [], wasl: [1] },
+  { surah: 36, ayah: 54, word: 5, parameter: "fixed", readings: [{ name: "shughl", option: "fixed" }], poemLines: [989],
+    bases: [SHEEN, GHAIN, LAM], vowels: ["damma", null, null], tanwins: [null, null, "kasr"], doubled: [] },
+  { surah: 36, ayah: 61, word: 3, parameter: "fixed", readings: [{ name: "jibillan", option: "fixed" }], poemLines: [990],
+    bases: [JEEM, BEH, LAM, ALEF], vowels: ["kasra", "kasra", null, null], tanwins: [null, null, "fath", null], doubled: [2] },
+  { surah: 36, ayah: 67, word: 2, parameter: "fixed", readings: [{ name: "nankus-hu", option: "fixed" }], poemLines: [991],
+    bases: [NOON, NOON, KAF, SEEN, HEH], vowels: ["fatha", null, "damma", null, "damma"], doubled: [] },
+  { surah: 37, ayah: 6, word: 4, parameter: "fixed", readings: [{ name: "bi-zīnati", option: "fixed" }], poemLines: [995, 996],
+    bases: [BEH, ZAIN, YEH, NOON, TEH_MARBUTA], vowels: ["kasra", "kasra", null, "fatha", "kasra"], doubled: [] },
+  { surah: 37, ayah: 126, word: 0, parameter: "fixed", readings: [{ name: "allāhu", option: "fixed" }], poemLines: [999, 1000],
+    bases: [ALEF, LAM, LAM, HEH], vowels: [null, null, "fatha", "damma"], doubled: [2], wasl: [0] },
+  { surah: 37, ayah: 126, word: 1, parameter: "fixed", readings: [{ name: "rabbukum", option: "fixed" }], poemLines: [999, 1000],
+    bases: [REH, BEH, KAF, MEEM], vowels: ["fatha", "damma", "damma", null], doubled: [1] },
+  { surah: 37, ayah: 126, word: 2, parameter: "fixed", readings: [{ name: "wa-rabbu", option: "fixed" }], poemLines: [999, 1000],
+    bases: [WAW, REH, BEH], vowels: ["fatha", "fatha", "damma"], doubled: [2] },
+] as const;

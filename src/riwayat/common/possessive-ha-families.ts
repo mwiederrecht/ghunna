@@ -1,4 +1,4 @@
-import { AIN, BEH, DAL, GHAIN, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TAH, TEH, THAL, WAW, YEH } from "../../chars.js";
+import { AIN, BEH, DAL, GHAIN, HAH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TAH, TEH, THEH, THAL, WAW, YEH } from "../../chars.js";
 
 /** Further sounded stems of possessed nouns and particles. Hamzah-family
  * sounds use -1; silent or long-vowel carriers are not stem consonants. */
@@ -21,4 +21,16 @@ export const POSSESSIVE_HA_FAMILIES: readonly { readonly bases: readonly number[
   { bases: [WAW, AIN, DAL] }, // waʿd
   { bases: [KAF, LAM], doubled: [1] }, // kull
   { bases: [THAL, REH, YEH, TEH], doubled: [1, 2] }, // dhurriyyat
+  { bases: [REH, SEEN, LAM, TEH] }, // risālat / risālāt
+  { bases: [HAH, BEH], doubled: [1] }, // ḥubb
+  { bases: [-1, THEH, MEEM] }, // ithm
+  { bases: [MEEM, HAH, LAM], doubled: [2] }, // maḥill
+  { bases: [REH, -1, SEEN] }, // raʾs
+  { bases: [QAF, WAW, LAM] }, // qawl
+  { bases: [HAH, SEEN, BEH] }, // ḥasb
+  { bases: [NOON, AIN, MEEM] }, // niʿam
+  { bases: [WAW, LAM, DAL] }, // walad
+  { bases: [-1, JEEM, LAM] }, // ajal
+  { bases: [YEH, DAL] }, // yad
+  { bases: [MEEM, LAM, KAF] }, // mulk
 ];

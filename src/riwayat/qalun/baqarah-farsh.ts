@@ -1,4 +1,4 @@
-import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAD, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZAT_WASL, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, SMALL_WAW, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH, YEH_HAMZA } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAD, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZAT_WASL, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, SMALL_WAW, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH, YEH_HAMZA } from "../../chars.js";
 import type { Tanwin, Vowel } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingItem } from "../common/phonology.js";
@@ -72,7 +72,13 @@ export const QALUN_BAQARAH_FARSH: readonly Site[] = [
 ];
 
 export function qalunBaqarahFarsh(site: Site, positions: readonly ReadingPosition[], start: boolean, stop: boolean): ReadingItem[] | undefined {
-  if (positions.length !== site.bases.length || positions.some((p, i) => p.base !== site.bases[i])) return undefined;
+  // A final small wāw/yāʾ after hāʾ is an outcome mark, not a condition
+  // for selecting the cited lexical word. Its sound is decided separately
+  // by the hāʾ policy and the neighboring sounds.
+  const last = site.bases.at(-1);
+  const optionalHaLink = (last === SMALL_WAW || last === SMALL_YEH) && site.bases.at(-2) === HEH;
+  if (positions.length !== site.bases.length && !(optionalHaLink && positions.length + 1 === site.bases.length) ||
+      positions.some((p, i) => p.base !== site.bases[i])) return undefined;
   const normalized = positions.map((p, i) => ({ ...p, base: site.wasl?.includes(i) ? HAMZAT_WASL : site.soundBases?.[i] ?? p.base,
     vowel: site.linkingFinal && stop && i === positions.length - 1 ? null : site.vowels[i]!, tanwin: site.tanwins?.[i] ?? null,
     shadda: site.doubled.includes(i), sukun: false, silent: null }));

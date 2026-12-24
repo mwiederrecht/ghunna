@@ -34,6 +34,18 @@ import { QALUN_YAJUJ_FARSH } from "./yajuj-farsh.js";
 import { QALUN_MARYAM_ANBIYA_FARSH } from "./maryam-anbiya-farsh.js";
 import { QALUN_MUMINUN_FARSH } from "./muminun-farsh.js";
 import { QALUN_SHUARA_FARSH } from "./shuara-farsh.js";
+import { QALUN_NISA_MAIDA_MORE } from "./nisa-maida-more.js";
+import { QALUN_INNA_FARSH } from "./inna-farsh.js";
+import { QALUN_REPEATED_DECLARATIVES } from "./repeated-interrogatives.js";
+import { QALUN_MAIDA_MESSAGES } from "./maida-messages.js";
+import { QALUN_NISA_VOWELS_FARSH } from "./nisa-vowels-farsh.js";
+import { QALUN_NISA_MORE_VOWELS } from "./nisa-more-vowels.js";
+import { QALUN_NAML_RUM_FARSH } from "./naml-rum-farsh.js";
+import { QALUN_LUQMAN_SABA_FARSH } from "./luqman-saba-farsh.js";
+import { QALUN_SABA_SAFFAT_FARSH } from "./saba-saffat-farsh.js";
+import { QALUN_NUZZILA_ANJAYTANA } from "./nuzzila-anjaytana.js";
+import { QALUN_NUSHUR_FARSH } from "./nushur-farsh.js";
+import { QALUN_SAD_SHURA_FARSH } from "./sad-shura-farsh.js";
 import { WordTableIndex } from "./word-index.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }> & {
@@ -75,6 +87,18 @@ tables.add(QALUN_YAJUJ_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_MARYAM_ANBIYA_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_MUMINUN_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_SHUARA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NISA_MAIDA_MORE, qalunBaqarahFarsh);
+tables.add(QALUN_INNA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_REPEATED_DECLARATIVES, qalunBaqarahFarsh);
+tables.add(QALUN_MAIDA_MESSAGES, qalunBaqarahFarsh);
+tables.add(QALUN_NISA_VOWELS_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NISA_MORE_VOWELS, qalunBaqarahFarsh);
+tables.add(QALUN_NAML_RUM_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_LUQMAN_SABA_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_SABA_SAFFAT_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NUZZILA_ANJAYTANA, qalunBaqarahFarsh);
+tables.add(QALUN_NUSHUR_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_SAD_SHURA_FARSH, qalunBaqarahFarsh);
 
 /** Resolve every table entry for a verse, including multiple entries in the
  * same verse, using this recitation's own word indices. */
