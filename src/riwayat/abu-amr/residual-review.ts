@@ -2,7 +2,8 @@ import { EXPLAINED_HAFS_ONLY, REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } fr
 import { REPEATED_INTERROGATION_PASSAGES } from "./selected-usul.js";
 import { REVIEWED_DURI_SUSI, REVIEWED_WASL_HAMZA_PAIRS } from "./reviewed-duri-susi.js";
 import { REVIEWED_SPANS } from "./reviewed-spans.js";
-import { REVIEWED_WEAK_FAMILY_SITES } from "./reviewed-weak-families.js";
+import { REVIEWED_MOVING_HAMZAS } from "./reviewed-moving-hamzas.js";
+import { REVIEWED_WEAK_FAMILY_SITES, WORD_CONTRASTS, SPELLING_ALIFS } from "./reviewed-weak-families.js";
 
 export interface ResidualRef { surah: number; ayah: number; index: number; }
 export interface ResidualWeak { duri: ResidualRef; hafs: ResidualRef; }
@@ -46,6 +47,13 @@ export function remainingResiduals(raw: RawResiduals) {
   for (const site of REVIEWED_ALIGNMENTS) addUnmatched(fromTuple(site.duri), fromTuple(site.hafs));
   for (const site of REVIEWED_WEAK_ALIGNMENTS) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
   for (const site of REVIEWED_WEAK_FAMILY_SITES) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
+  // Keep the positional overlay separate from phonetic verification.
+  // checkContrasts independently replays the edit on the entire word and
+  // asserts the same pairing in the three-way walk.
+  for (const site of REVIEWED_MOVING_HAMZAS) addWeak(fromTuple(site.duri),fromTuple(site.hafs));
+  for (const [,n,duri,index,hafs] of WORD_CONTRASTS)
+    addWeak(fromTuple([n,duri,index]),fromTuple([n,hafs,index]));
+  for (const ref of SPELLING_ALIFS) addWeak(fromTuple(ref),fromTuple(ref));
   for (const site of REVIEWED_SPANS) {
     for (const ref of site.unmatchedDuri) addDuriOnly(fromTuple(ref));
     for (const ref of site.unmatchedHafs) addHafsOnly(fromTuple(ref));
@@ -83,7 +91,7 @@ export function remainingResiduals(raw: RawResiduals) {
     weak: raw.unresolved.duriHafs.weak.filter(row => !w.has(`${key(row.duri)}|${key(row.hafs)}`)),
   };
   return {
-    status: "Provisional source-backed pair overlay; verify corpus-anchor tests. Exact skeletal matches can still conceal unexplained readings.",
+    status: "Pairwise matcher after positional anchors. See the independent span and sound checks in the census. An empty positional list does not establish phonetic coverage.",
     referenceIndex: "zero-based per verse among words with recognized base letters",
     counts: { duriSusiDuriOnly: duriSusi.duriOnly.length, susiOnly: duriSusi.susiOnly.length,
       duriSusiWeak: duriSusi.weak.length, duriHafsDuriOnly: duriHafs.duriOnly.length,

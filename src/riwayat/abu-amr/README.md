@@ -1,9 +1,53 @@
 # Abū ʿAmr: source-backed components in progress
 
-These modules are not connected to the annotation engine. The selected uṣūl
-entries are a small subset, not the requested full table; there is no exhaustive farsh
-ledger, whole-Qurʾān site census, or three-corpus reconciliation yet. These
-components cannot be used to claim exhaustive coverage.
+Part 1 is isolated from annotation. The tests distinguish positional
+alignment, comparison of written forms and proof of individual readings.
+The farsh citation inventory spans lines 445–1120. The shared-skeleton
+Ḥafṣ contrasts and the converse check from each source entry to every
+occurrence still need work.
+
+## Whole-text checks
+
+`greatIdghamSites` yields the two word references, two letter positions,
+resolved input, lines and ordered performances of each applicable site.
+In the private reader the references use Basran Dūrī numbers, with zero-based
+word indices. Iterate the generator once per sūrah, as in
+`test/abu-amr-census.test.ts`. The list is generated from the underlying
+words so it need not be stored as another edition-dependent snapshot.
+
+The census distinguishes 40 sites within words (2 kāf–kāf, 37 qāf–kāf
+before plural mīm and 1 ṭallaqakunna) from 749 identical and 515 near
+pairs between words. It includes 78 mīm–bāʾ concealments in the chapter,
+11 sites with an iẓhār option and the shared *bayyata ṭāʾifatun* (602).
+At a word stop the junction disappears. A merger within the word remains.
+
+The identical pairs between words are ب 57, ت 13, ث 3, ح 2, ر 35, س 3,
+ع 18, غ 1, ف 23, ق 5, ك 37, ل 220, م 140, ن 71, ه 95, و 18, ي 8.
+Al-Nashr I 280–295 gives ت 14, م 139, ن 70. Its kāf total of 36 precedes
+the disputed *yak kādhiban*. The comparison includes that site. The
+pairwise assertions give the independent near-letter counts.
+
+Ghayth al-Nafʿ I 663–664 includes all three possible inter-sūrah sites in
+1,307. Two are before basmala after 13 and 14. The third joins 97 to 98
+directly. They belong to different ways of reading. The earlier aggregate
+in al-Nashr I 295 is lower by one at sakt (1,303), direct joining (1,304)
+and basmala (1,305). Counting *bayyata* separately accounts numerically
+for that difference. Ghayth discusses the classification of that one
+junction at the end of al-Nisāʾ and in the final notes. This observation
+does not reconcile the three differing identical-letter subtotals.
+
+`test/abu-amr-editions.ts` aligns by sūrah and declared spans. It walks
+77,426 Dūrī words, 77,468 Sūsī words and 77,430 Ḥafṣ words including
+four separately numbered basmala words. `verifyPositions` tests the old
+residual references against that walk. `compareTransmitters` compares
+the body of each span after single-hamza and merger decisions. The
+comparison normalizes seats and separates junction shaddah and inclination
+from ordinary vowels. The test checks the second consonant independently.
+`hafsDifferences` yields the Dūrī and Ḥafṣ word references for each unequal
+normalized form. An absent explanation leaves both sides pending in this
+check, even if a different test covers the verse.
+
+## Integration
 
 Part 2 will need the shared reading stream and cross-verse handling from
 `wt-q1/src/riwayat/common/`, and the KFGQPC tokenizer and alignment work from
@@ -41,8 +85,8 @@ caller must provide the real word boundary, connection, vocalization,
 morphology, and one of the named lexical analyses. `ordinary` means the caller
 has ruled out the named cases; it is not a fallback for an unknown word. In
 particular `deleted-root-letter` means the three specific forms in al-Wāfī on
-123–124, and `jiti-shayan` means the feminine address in Maryam. The function
-has not yet been checked against a whole-Qurʾān reading stream. Its basic output lists articulation and preceding lengths separately; callers
+123–124, and `jiti-shayan` means the feminine address in Maryam. Its basic
+output lists articulation and preceding lengths separately. Callers
 must not multiply those lists. `greatIdghamCombinations` instead enumerates
 length–articulation combinations and marks the cited source disagreements.
 The named *bayyata ṭāʾifatun* junction is also assimilated by al-Dūrī, as
@@ -82,7 +126,7 @@ hamza; the latter orders short first for deletion and long first for tashīl.
 existing shared matcher. It aligns whole sūrahs so that verse boundaries can
 differ, retains both source-only and target-only words, and labels weak
 matches. A match is not proof of a reading or an explanation of a difference.
-The three editions have not yet been reconciled with this ledger.
+The independent walk above checks its pairings.
 
 The yāʾāt zawāʾid data identify the Abū ʿAmr forms named by al-Wāfī on
 423–439 by phrase and sūrah, with continuation and stop forms.
@@ -92,8 +136,9 @@ continuation and stop alternatives. For *fa-bashshir ʿibād* (line 439), the po
 al-Sūsī form and al-Wāfī's route-specific correction are recorded separately.
 Al-Taysīr (vol. 1, pp. 66 and 188) explicitly retains it; al-Nashr (vol. 2,
 pp. 188–189) attests both retention and omission and explains that the retained
-reading was transmitted through a route outside al-Taysīr's stated route. The
-route disagreement is not silently reduced to a single reading.
+reading was transmitted through a route outside al-Taysīr's stated route. For this route,
+`addedYa` applies al-Wāfī’s omission in both states and exposes the
+other attributions separately.
 
 The possessive-yāʾ data cover the fourteen cases before the article, the
 seven before a bare waṣl hamza (lines 407–412), all twelve named cases
@@ -225,8 +270,9 @@ source-checked weak pairs in the *raʾūf*, Zakariyyāʾ, *huzuwan*, *aʾimmah*
 and interrogative-hamza families, as well as eleven same-vowel cross-word
 hamza sites; its five *aʾimmah* sites match al-Wāfī's count. With
 those overlays, the provisional Dūrī–Ḥafṣ ledger has no source-only words
-on either side and 38 weak pairs remain for review. This is not a complete reconciliation: exact skeletal
-matches can still conceal differences. The raw unmatched and weak pairs in
+on either side. The last 38 weak pairs comprise 24 word contrasts, 11
+hamza encodings and three spelling alifs. The test replays the whole-word
+comparison for each. Exact skeletal matches can still conceal differences. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first
 al-ʿAnkabūt passage is a verified exact skeletal match despite being a
@@ -300,7 +346,13 @@ still have to be supplied by the eventual reading layer.
 cases. The former preserves al-Wāfī's reported differences over exceptional
 stops; the latter leaves following context unresolved when needed and records
 al-Wāfī's route-specific rejection of the poem's al-Sūsī alternatives in
-*raʾā* and *naʾā*. Neither function enumerates its sites.
+*raʾā* and *naʾā*. Al-Nashr II 44–47 lists seven occurrences before
+a moving word, nine with an attached object and six before a sākin. This
+also resolves an inconsistent example in the final paragraph of the
+al-Wāfī transcription on 646–649. Al-Nashr explicitly includes *raʾāhu*
+in al-Naml with the attached objects, as does the rule for moving pronouns
+at the start of that commentary. The fixed suffixes of *raʾat*, *raʾaw*
+and *raʾayta* belong outside that class.
 `openingInclination` adds the named opening-letter vowels on lines 738–741,
 and flags the poem/commentary disagreement about al-Sūsī's Maryam yāʾ.
 For *kiltā* at a stop, the inclination function records al-Nashr's fath and
@@ -312,18 +364,12 @@ The count-sensitive verse-head phrases in al-Nashr vol. 2 pp. 79–80 are
 listed by counting tradition; a qualifying ending and an actual verse head
 are still required. For *tatrā* the differing stop analyses are retained,
 with the fath preferred by the cited authorities first.
-`verse-head-candidates.json` records a provisional scan of the eleven
-surahs: 37 written-alif candidates, 227 further candidates supported by an
-exact Ḥafṣ alignment and its vowel, eight source-named original alifs, and
-eight source-named tanwīn-replacement alifs excluded from inclination.
-`verse-head-morphology.ts` additionally records 35 context-reviewed
-accusative tanwīn replacements and the silent plural alif in *waʿbudū*;
-all 36 have exact Sūsī alignment candidates. These decisions use fixed
-grammatical identities, with the printed signs checked only as evidence.
-The Ḥafṣ-supported
-words still need Abū ʿAmr source and morphological review. The scan does not
-account for every possible unwritten or differently encoded alif and is not a
-complete verse-head list.
+`basranHeadReading` uses the named endings in al-Budūr by Basran verse
+number. It covers 271 eligible heads in eleven sūrahs for each transmitter.
+The test supplies both a stop and a continuation. The six original alifs
+with tanwīn return at a stop. Attached hāʾ protects the preceding alif.
+At 53:11 the hamza of *raʾā* takes major imālah. Stop replacements of
+accusative tanwīn are outside the inventory (306–308).
 For *suwā* in Ṭā Hā and *sudā* in al-Qiyāmah, both transmitters have
 taqlīl at a stop as qualifying verse heads. The major imālah assigned to
 Shuʿbah, Ḥamzah and al-Kisāʾī in al-Wāfī on 309 is a separate reading;
@@ -383,8 +429,8 @@ does not remove its separately transmitted iẓhār. A separate scan of the
 independent moving-hāʾ *huwa* spelling and its interrogative spelling found
 13 junctions, all showing the merger in the Sūsī print; their references are
 in `huwa-moving-print-audit.json`. The scan is not a proof that every possible
-orthographic form of this family is recognized. The other unrestricted
-identical-letter families remain to be enumerated.
+orthographic form of this family is recognized. The unrestricted
+families are checked in the whole-text census.
 
 `yuadhdhib-print-audit.json` lists the five moving-bāʾ *yuʿadhdhibu man
 yashāʾ* sites counted by al-Wāfī on 153, with each edition's verse and word

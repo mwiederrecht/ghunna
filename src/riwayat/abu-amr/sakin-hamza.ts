@@ -92,9 +92,12 @@ export const SAKIN_HAMZA_EXCEPTION_FAMILIES = [
 
 /** Al-Wāfī 216–221. Use the lexical form before replacement, all seats
  * represented by ء. Only the indicated radical is excepted. The two
- * instances of يشأ before waṣl have a helping kasra in continuation. */
-export function hamzaException(key: string, index: number, surah: number) {
-  if (key[index] !== "ء" || key.lastIndexOf("ء") !== index) return undefined;
+ * instances of يشأ before waṣl have a helping kasra in continuation.
+ * Supply the underlying sukūn before that helping vowel or a stop.
+ * This prevents moving homographs such as nabbaʾanā from inheriting
+ * the treatment of the imperative nabbiʾnā. */
+export function hamzaException(key: string, index: number, surah: number, underlyingSukun: boolean) {
+  if (!underlyingSukun || key[index] !== "ء" || key.lastIndexOf("ء") !== index) return undefined;
   const family =
     /^تسء(?:هم|كم)$/u.test(key) ? "tasu" :
     key === "نشء" ? "nasha" :

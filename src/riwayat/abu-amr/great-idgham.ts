@@ -97,8 +97,8 @@ export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
       if (c === "bayyata-taifatun" && before !== "moving") return none("the named form requires its actual preceding moving sound", 602);
       lines = c === "bayyata-taifatun" ? [146, 147, 148, 602] : [146, 147, 148];
       optional = ["after-tawrat-thumma", "zakat-thumma", "ati-dha", "tati-taifatun", "jiti-shayan"].includes(c);
-    } else if (a === "ث" && (isOneOf(b, "تسش") || (b === "ذ" && c === "harth-dhalika") || (b === "ض" && c === "hadith-dayf"))) lines = [149];
-    else if (a === "ذ" && ((b === "س" && c === "ittakhadha-sabilahu") || (b === "ص" && c === "ittakhadha-sahibatan"))) lines = [149];
+    } else if (a === "ث" && isOneOf(b, "تسذشض")) lines = [149];
+    else if (a === "ذ" && isOneOf(b, "صس")) lines = [149];
     else if ((a === "ر" && b === "ل") || (a === "ل" && b === "ر")) {
       if (input.firstVowel === "a" && (before === "consonant-sukun" || before === "long-vowel" || before === "lin") && c !== "qala-ra") return none("open ra or lam after a sakin", 150, 151);
       lines = [150, 151];

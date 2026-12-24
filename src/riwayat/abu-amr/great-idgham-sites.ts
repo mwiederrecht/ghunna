@@ -109,7 +109,7 @@ export const ISOLATED_NEAR_SITES: readonly IsolatedNearSite[] = [
   near("nufus-zuwwijat", 143, "nufus-zuwwijat", "س", "ز", "u", "u", "long-vowel", [[81,7,1],[81,7,2]], [[81,7,1],[81,7,2]]),
   near("ras-shayban", 143, "ras-shayban", "س", "ش", "u", "a", "long-vowel", [[19,3,7],[19,3,8]], [[19,4,7],[19,4,8]], true),
   near("harth-dhalika", 149, "harth-dhalika", "ث", "ذ", "i", "a", "consonant-sukun", [[3,14,15],[3,14,16]], [[3,14,15],[3,14,16]]),
-  near("hadith-dayf", 149, "hadith-dayf", "ث", "ض", "i", "a", "long-vowel", [[51,24,2],[51,24,3]], [[51,24,2],[51,24,3]]),
+  near("hadith-dayf", 149, "hadith-dayf", "ث", "ض", "u", "a", "long-vowel", [[51,24,2],[51,24,3]], [[51,24,2],[51,24,3]]),
   near("ittakhadha-sabilahu-first", 149, "ittakhadha-sabilahu", "ذ", "س", "a", "a", "moving", [[18,60,6],[18,60,7]], [[18,61,6],[18,61,7]]),
   near("ittakhadha-sabilahu-second", 149, "ittakhadha-sabilahu", "ذ", "س", "a", "a", "moving", [[18,62,15],[18,62,16]], [[18,63,15],[18,63,16]]),
   near("ittakhadha-sahibatan", 149, "ittakhadha-sahibatan", "ذ", "ص", "a", "a", "moving", [[72,3,5],[72,3,6]], [[72,3,5],[72,3,6]]),

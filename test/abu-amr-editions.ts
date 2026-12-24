@@ -52,8 +52,16 @@ const vowel = (marks: string): Vowel => /َ/u.test(marks) ? "a" : /ُ/u.test(mar
 
 /** Use ordinary vowels of the unmerged reading. No Sūsī result, sukūn
  * glyph, link, added shaddah on the second word or madd sign is an input. */
-export function underlying({ref, text}: Token): MergerWord {
+export function underlying({ref, text}: Token, next?: Token): MergerWord {
   const raw = bases(text), name = raw.map(l => l.base).join("");
+  // A small mim can stand for tanwin before ba. Identify the indefinite
+  // nouns in this environment by morphology, independent of the sign.
+  // Other uses, e.g. a construct before a genitive, are not excluded.
+  // Ghayth, final mudgham list, expressly rules out makul li-ilaf.
+  // The two indefinite endings are also tanwin before a basmala.
+  const indefiniteBeforeBa = next ? next.text.startsWith("ب") &&
+    /^(?:كاتب|وسارب|قدم|ذهاب|حزب|كسراب|لازب|باب|بعذاب)$/u.test(name)
+    : /^(?:مءكول|مريب)$/u.test(name);
   const letters: MergerLetter[] = [];
   for (const [i, l] of raw.entries()) {
     const prev = letters.at(-1), prevVowel = letters.at(-2)?.vowel;
@@ -64,7 +72,7 @@ export function underlying({ref, text}: Token): MergerWord {
       || /(?:ءبرهم|النبين|الءمين)$/u.test(name) && i === raw.length - 1)) before = "long-vowel";
     if (name === "هذن" && l.base === "ن") before = "lin";
     if (prev?.vowel === "sukun") {
-      if (/^[اى]$/u.test(prev.base) || prev.base === "ء" && name !== "باريءكم") before = "long-vowel";
+      if (/^[اى]$/u.test(prev.base) || prev.base === "ء" && name !== "بارءكم") before = "long-vowel";
       if (/^[يو]$/u.test(prev.base)) before = prevVowel === "a" ? "lin" : "long-vowel";
     }
     const v = vowel(l.marks);
@@ -73,13 +81,13 @@ export function underlying({ref, text}: Token): MergerWord {
     const personalTa = (/^(?:ءوتيت|رءيت)$/u.test(name) || l.base === "ت" && i === raw.length-1 &&
       (before === "consonant-sukun" || /ءت$/u.test(name) && name !== "ولتءت") && !/[اة]ت$/u.test(name)) && i === raw.length-1;
     letters.push({ base: l.base, before, vowel: v, personalTa, tanwin: /[ًٌٍٖٗٞ]/u.test(l.marks) ||
-        (i === raw.length - 1 && /^(?:كاتب|وسارب|قدم|ذهاب|حزب|كسراب|لازب|باب|بعذاب)$/u.test(name)),
+        (i === raw.length - 1 && (indefiniteBeforeBa)),
       doubled: i > 0 && l.marks.includes("ّ") });
   }
   // 602 is already merged in both editions. Restore the verbal ending.
-  if (name === "بيت" && ref[0] === 4 && ref[1] === 80) letters.at(-1)!.vowel = "a";
+  if (name === "بيت" && next?.text.startsWith("ط")) letters.at(-1)!.vowel = "a";
   // The retained added ya intervenes (423). The second output of
   // a reader must carry this even when written as a miniature ya.
-  if (name === "يهدين" && ref[0] === 18) letters.push({base:"ي",vowel:"sukun",before:"moving"});
+  if (name === "يهدين" && ref[0] === 18 && next?.text.startsWith("ر")) letters.push({base:"ي",vowel:"sukun",before:"moving"});
   return { ref, letters, joinNext: true };
 }

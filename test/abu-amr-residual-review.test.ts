@@ -7,8 +7,8 @@ describe("source-reviewed residual references", () => {
     const raw = JSON.parse(readFileSync("src/riwayat/abu-amr/alignment-residuals.json", "utf8")) as RawResiduals;
     const result = remainingResiduals(raw);
     expect(result.counts).toEqual({ duriSusiDuriOnly: 6, susiOnly: 48, duriSusiWeak: 648,
-      duriHafsDuriOnly: 0, hafsOnly: 0, duriHafsWeak: 38 });
-    expect(result.examplesOfExactSoundDifferences).toHaveLength(5);
+      duriHafsDuriOnly: 0, hafsOnly: 0, duriHafsWeak: 0 });
+    expect(result.unresolved.duriHafs.weak).toEqual([]);
     expect(result.unresolved.duriHafs.duriOnly).toHaveLength(0);
     expect(result.unresolved.duriHafs.hafsOnly).toHaveLength(0);
     if (process.env.ABU_AMR_WRITE_REVIEWED_RESIDUALS === "1")

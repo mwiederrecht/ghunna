@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { REPEATED_INTERROGATION_PASSAGES } from "../src/riwayat/abu-amr/selected-usul.js";
 import { EXPLAINED_HAFS_ONLY, REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "../src/riwayat/abu-amr/reviewed-alignments.js";
 import { REVIEWED_SPANS } from "../src/riwayat/abu-amr/reviewed-spans.js";
-import { REVIEWED_WEAK_FAMILY_SITES } from "../src/riwayat/abu-amr/reviewed-weak-families.js";
+import { REVIEWED_MOVING_HAMZAS } from "../src/riwayat/abu-amr/reviewed-moving-hamzas.js";
+import { REVIEWED_WEAK_FAMILY_SITES, WORD_CONTRASTS, SPELLING_ALIFS } from "../src/riwayat/abu-amr/reviewed-weak-families.js";
 import { alignmentLedger, type ReferencedWord } from "../src/riwayat/abu-amr/alignment-ledger.js";
 import { ALEF, ALEF_HAMZA_ABOVE, BASE_LETTERS, YEH_HAMZA } from "../src/chars.js";
 import type { Letter, Word } from "../src/tokenizer.js";
@@ -66,7 +67,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("repeated-interrogation p
     expect(newWeak).toBe(1);
     expect(ledger.unresolved.duriHafs.duriOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - REVIEWED_SPANS.flatMap(span => span.unmatchedDuri).length).toBe(0);
     expect(ledger.unresolved.duriHafs.hafsOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - EXPLAINED_HAFS_ONLY.length - REVIEWED_SPANS.flatMap(span => span.unmatchedHafs).length).toBe(0);
-    expect(ledger.unresolved.duriHafs.weak.length - REVIEWED_WEAK_ALIGNMENTS.length - newWeak - REVIEWED_SPANS.flatMap(span => span.weak).length - REVIEWED_WEAK_FAMILY_SITES.length).toBe(38);
+    expect(ledger.unresolved.duriHafs.weak.length - REVIEWED_WEAK_ALIGNMENTS.length - newWeak - REVIEWED_SPANS.flatMap(span => span.weak).length - REVIEWED_WEAK_FAMILY_SITES.length)
+      .toBe(REVIEWED_MOVING_HAMZAS.length + WORD_CONTRASTS.length + SPELLING_ALIFS.length);
 
     // Reproduce the ledger's private, hint-free skeletal reader for this
     // surah only; the matching result is not a phonological decision.

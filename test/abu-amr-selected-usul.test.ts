@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SELECTED_YA_IDAFA_BEFORE_KASRA_HAMZA, NAMED_YA_IDAFA_BEFORE_FATHA_HAMZA_OPEN, YA_IDAFA_BEFORE_ARTICLE, YA_IDAFA_BEFORE_BARE_WASL, YA_IDAFA_BEFORE_DAMMA_HAMZA, YA_IDAFA_BEFORE_FATHA_HAMZA_SAKIN, YA_IDAFA_BEFORE_OTHER_SOUND, yaIdafaReading } from "../src/riwayat/abu-amr/selected-ya-idafa.js";
-import { DISPUTED_YA_ZAIDA, MUHTADI_SOURCE_DISAGREEMENT, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
+import { addedYa, DISPUTED_YA_ZAIDA, MUHTADI_SOURCE_DISAGREEMENT, SELECTED_YA_ZAIDA } from "../src/riwayat/abu-amr/selected-ya-zaida.js";
 import { selectedFarshAt, SELECTED_FARSH } from "../src/riwayat/abu-amr/selected-farsh.js";
 import { ALLAI_YAISNA, FEMININE_FULA_SOURCE_LIST, INCLINED_VERSE_END_SURAHS, REPEATED_INTERROGATION_PASSAGES, SELECTED_USUL, VERSE_HEAD_COUNT_DIFFERENCES } from "../src/riwayat/abu-amr/selected-usul.js";
 import { sakinHamza, SAKIN_HAMZA_EXCEPTION_FAMILIES } from "../src/riwayat/abu-amr/sakin-hamza.js";
@@ -201,6 +201,17 @@ describe("selected farsh against the supplied editions", () => {
 });
 
 describe("selected added yas", () => {
+  it("keeps the route correction on 439 separate from the alternative transmission", () => {
+    expect(addedYa("fa-bashshir-ibadi","susi")).toMatchObject({
+      readings:[{continuation:"omit",stop:"omit"}],disagreement:{poem:{continuation:"retain-open",stop:"retain-sakin"}},
+    });
+    expect(addedYa("fa-bashshir-ibadi","duri")).not.toHaveProperty("disagreement");
+    for (const entry of SELECTED_YA_ZAIDA) for (const t of entry.transmitters) {
+      const { readings } = addedYa(entry.id,t);
+      expect(readings[0]).toEqual({continuation:entry.continuation[0],stop:entry.stop[0]});
+      expect(readings).toHaveLength([428,429].includes(entry.line) ? 2 : 1);
+    }
+  });
   it("distinguishes the general stop rule from the cited exceptions", () => {
     expect(SELECTED_YA_ZAIDA).toHaveLength(36);
     expect(MUHTADI_SOURCE_DISAGREEMENT).toMatchObject({ line: 430, poem: { surahs: [17, 18] }, wafi: { surahs: [7, 18] } });

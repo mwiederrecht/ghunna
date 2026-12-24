@@ -38,7 +38,7 @@ export const SELECTED_YA_ZAIDA: readonly YaZaidaEntry[] = [
 ];
 
 /** The poem and al-Wāfī's route-specific correction do not agree here.
- * Keep both claims visible until the route treatment is reconciled. */
+ * Keep the competing attributions alongside the route chosen by addedYa. */
 export const DISPUTED_YA_ZAIDA = {
   id: "fa-bashshir-ibadi",
   surah: 39,

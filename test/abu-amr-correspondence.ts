@@ -1,3 +1,4 @@
+import { inclination } from "../src/riwayat/abu-amr/inclination.js";
 import { bases, type Span } from "./abu-amr-editions.js";
 import type { MergerSite } from "../src/riwayat/abu-amr/great-idgham-census.js";
 import { REVIEWED_WASL_HAMZA_CONTEXTS } from "../src/riwayat/abu-amr/wasl-hamza-context.js";
@@ -12,12 +13,12 @@ const short = (c: string): Vowel => /[َ۪ۭ]/u.test(c) ? "a" : /ُ/u.test(c) ? 
 // Only comparison evidence. Keep internal doubling, all vowels, links
 // and tanwin. Supralinear hamzas on carriers are separate from seats.
 function shape(raw: string) {
-  return raw.normalize("NFC").replace(/ـٔ/gu, "ء").replace(/[أإؤئٮ]/gu, "ء")
+  return raw.replace(/أ/gu, "أ").replace(/ـٔ/gu, "ء").replace(/[أإؤئٮ]/gu, "ء")
     .replace(/[ى]/gu, "ي").replace(/[۪ۭ]/gu, "َ")
     .replace(/[^ء-غف-يً-ّٰٕٖٔٗٞۥۦ]/gu, "").normalize("NFD");
 }
 
-export function compareTransmitters(span: Span, next: Span | undefined, sites: Map<string, MergerSite>, stats: Counts, exceptions: Counts) {
+export function compareTransmitters(span: Span, next: Span | undefined, sites: Map<string, MergerSite>, stats: Counts, exceptions: Counts, joinBasmala: boolean) {
   const {ref} = span.duri[0]!;
   const d = span.duri.map(x => x.text).join(""), s = span.susi.map(x => x.text).join("");
   const raw = bases(d), name = raw.map(l => l.base).join("");
@@ -30,7 +31,7 @@ export function compareTransmitters(span: Span, next: Span | undefined, sites: M
     // A single alif can represent hamza plus a long vowel, as in
     // li-Adam. Such a hamza is moving, not a candidate for 216.
     if (l.marks.includes("ٓ") && short(l.marks)==="sukun") continue;
-    const except = hamzaException(name,i,ref[0]);
+    const except = hamzaException(name,i,ref[0],short(l.marks)==="sukun" || name==="يشء" && nextKey?.startsWith("ا")===true);
     const prev = raw[i-1]!;
     const preceding = short(prev.marks);
     if (i === 1 && prev.base === "ا") {
@@ -48,7 +49,10 @@ export function compareTransmitters(span: Span, next: Span | undefined, sites: M
         continue;
       }
     }
-    if (except && (short(l.marks) === "sukun" || except.family === "yasha")) {
+    if (except) {
+      if (preceding === "sukun" || sakinHamza({transmitter:"susi",classification:except.classification,precedingVowel:preceding,
+        hamzaIsSakin:true,secondOfTwoHamzasInOneWord:false}).treatment!=="retain")
+        throw Error("lost exception "+ref);
       count(exceptions,except.family);
       continue;
     }
@@ -59,13 +63,13 @@ export function compareTransmitters(span: Span, next: Span | undefined, sites: M
     const repl = {alif:"ا", ya:"ي", waw:"و"}[rule.replacement];
     let pos = -1;
     for (let j=0;j<=i;j++) if (raw[j]!.base==="ء") pos = predicted.indexOf("ء",pos+1);
-    if (pos<0) continue;
+    if (pos<0) throw Error("Unmapped hamza " + ref + " " + name);
     const target = name.includes("رءي") && preceding==="u" ? "ۥ" : d.includes("ـٔ") ? "ٰ" : repl;
     predicted = predicted.slice(0,pos)+target+predicted.slice(pos+1);
     count(stats,"216");
   }
-  if (name === "فادرتم") predicted = predicted.replace("ٔ","");
-  if (/^و?ءرن[اي]$/u.test(name) && d.includes("ر۪")) predicted = predicted.replace("رَ","ر");
+  if (name === "فادءتم") predicted = predicted.replace("ٔ","");
+  if (/^و?ءرن[اي]$/u.test(name)) predicted = predicted.replace("رَ","ر");
   if (name==="يءته" && ref[0]===20) predicted=predicted.replace(/هِۦ$/u,"ه");
   if (name==="يرضه" && ref[0]===39) predicted=predicted.replace(/هُۥ$/u,"ه");
   if (site) {
@@ -78,9 +82,44 @@ export function compareTransmitters(span: Span, next: Span | undefined, sites: M
   // each following consonant for the selected merger.
   const body = (s: string) => s.replace(/^(.)([َُِ]?)ّ/u,"$1$2");
   if (body(predicted) === body(actual)) return;
-  if (next === undefined && [13,14,97].includes(ref[0]) && body(predicted).slice(0,-1) === body(actual)) {
+  if (next === undefined && joinBasmala && body(predicted).slice(0,-1) === body(actual)) {
     count(stats,"surah joins");
     return;
   }
   return { ref, d, s, predicted, actual, nextKey };
+}
+
+/** Compare the vowel quality separately from the vowel-bearing skeleton.
+ * Start from the verb and nominal case in the unmerged parallel reading.
+ * In particular, neither a waṣl sign at the start of the noun nor a
+ * following silent onset beyond an attached object determines imālah. */
+export function checkQuality(span: Span, next: Span | undefined, stats: Counts, differences: string[]) {
+  if (span.hafs.length!==1) return;
+  const token = span.hafs[0]!, letters = bases(token.text);
+  const name = letters.map(x=>x.base).join("");
+  const nas = /^(?:[وف]?[بك]?ال|[وف]?لل)ناس$/u.test(name);
+  const raa = /^[وف]?رء[اىي]?(?:ك|ه|ها|هم)?$/u.test(name);
+  if (!nas && !raa) return;
+  const genitive = nas && letters.at(-1)!.marks.includes("ِ");
+  const attached = raa && /[كه]$|ها$|هم$/u.test(name);
+  const sakin = next && bases(next.hafs[0]!.text)[0]!.base === "ا";
+  const category = nas ? genitive ? "nas-i" : "nas-other" :
+    attached ? "raa-object" : sakin ? "raa-sakin" : "raa-moving";
+  count(stats,category);
+  for (const transmitter of ["duri","susi"] as const) {
+    const {ref,text} = span[transmitter][0]!;
+    const raw = bases(text);
+    const at = nas ? raw.find(x=>x.base==="ن") : raw.find(x=>x.base==="ء");
+    const read = (connected: boolean) => inclination({
+      transmitter,connected,following:sakin?"sakin":"moving",lexicalCase:nas?"genitive-al-nas":"raa",
+      alifAfterRa:false,alifIsTanwinReplacement:false,alifFollowedByAttachedPronoun:attached,followingIsJalala:false,
+    });
+    const stopped=read(false), joined=read(true);
+    if (stopped.kind!=="reading" || joined.kind!=="reading") throw Error("undecided sound "+ref);
+    if (raa && (stopped.options[0]!.hamza !== "imala" || stopped.options[0]!.ra!=="fath"))
+      throw Error("incorrect stop "+ref);
+    const inclined = (raa || genitive) && joined.options[0]!.quality==="imala";
+    if (!at || at.marks.includes("۪")!==inclined || raa && raw.some(x=>x.base==="ر" && x.marks.includes("۪")))
+      differences.push(transmitter+" "+ref+" "+category+" "+name);
+  }
 }

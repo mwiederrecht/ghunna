@@ -71,6 +71,19 @@ describe("Abu Amr: selected inclination contexts", () => {
     expect(inclination(input({ lexicalCase: "jussive-ra-deleted-alif", following: "sakin" }))).toMatchObject({ options: [{ alif: "elided", ra: "fath" }] });
     expect(inclination(input({ lexicalCase: "jussive-ra-deleted-alif", connected: false }))).toMatchObject({ options: [{ alif: "elided", ra: "sukun" }] });
   });
+  it("distinguishes the two aʿma occurrences and the preferred reading of ya bushraya", () => {
+    for (const transmitter of ["duri","susi"] as const) for (const connected of [true,false]) {
+      const read=(lexicalCase: InclinationInput["lexicalCase"]) => inclination(input({transmitter,connected,lexicalCase}));
+      expect(read("ama-isra-first")).toMatchObject({options:[{quality:"imala"}]});
+      expect(read("ama-isra-second")).toMatchObject({options:[{quality:"fath"}]});
+      expect(read("bushraya")).toMatchObject({options:[{quality:"fath"},{quality:"imala"},{quality:"taqlil"}]});
+    }
+  });
+  it("retains the imala of raa before an attached pronoun, even when the next word starts with wasl", () => {
+    for (const transmitter of ["duri","susi"] as const)
+      expect(inclination(input({transmitter, lexicalCase:"raa", alifFollowedByAttachedPronoun:true, following:"sakin"})))
+        .toMatchObject({options:[{alif:"present",ra:"fath",hamza:"imala"}]});
+  });
   it("keeps raa separate and exposes the poem-commentary disagreement", () => {
     const moving = inclination(input({ lexicalCase: "raa" }));
     expect(moving).toMatchObject({ options: [{ alif: "present", ra: "fath", hamza: "imala" }] });

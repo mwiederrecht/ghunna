@@ -1,9 +1,11 @@
 import type { Transmitter } from "./great-idgham.js";
+import { yaBushraya } from "./yusuf-farsh.js";
 
 /** These categories are lexical/morphological analyses, not printed signs.
  * The caller must establish the conditions in al-Wāfī (including an original
  * final kasra where required), and must not classify an unknown word as one. */
 export type InclinationCase =
+  | "ama-isra-first" | "ama-isra-second" | "bushraya" | "adra"
   | "eligible-final-alif-after-ra" | "feminine-fula" | "eleven-surah-verse-end"
   | "alif-before-final-kasra-ra" | "kafirina" | "harin" | "genitive-al-nas"
   | "duri-four-words" | "tawrat" | "kilta" | "tatra" | "naa" | "raa" | "jussive-ra-deleted-alif";
@@ -29,7 +31,7 @@ export interface InclinationInput {
 export type InclinationOption = {
   alif: "present" | "elided" | "not-modeled";
   quality: "fath" | "taqlil" | "imala" | "not-applicable";
-  ra: "fath" | "imala" | "sukun" | "not-applicable";
+  ra: "fath" | "imala" | "taqlil" | "sukun" | "not-applicable";
   hamza: "fath" | "imala" | "not-applicable";
   jalala: "tafkhim" | "tarqiq" | "not-applicable";
 };
@@ -46,6 +48,18 @@ const option = (values: Partial<InclinationOption>): InclinationOption => ({
 /** Source-backed selected inclination cases, not a complete lexical resolver. */
 export function inclination(input: InclinationInput): InclinationResult {
   const { lexicalCase: c, transmitter: t } = input;
+  if (c === "ama-isra-first" || c === "ama-isra-second") return {
+    kind:"reading", options:[option({alif:"present", quality:c==="ama-isra-first" ? "imala" : "fath"})],
+    lines:[309,310], disagreements:[],
+  };
+  if (c === "bushraya") return {
+    kind:"reading", options:yaBushraya(input.connected)[t].map(quality =>
+      option({alif:"present", quality, ra:quality})), lines:[775,776], disagreements:[],
+  };
+  if (c === "adra") return {
+    kind:"reading", options:[option({alif:"present", quality:"imala", ra:"imala"})],
+    lines:[738,739,740,741], disagreements:[],
+  };
   if (c === "tatra") {
     const disagreements = [{ sources: ["al-Shatibiyyah 337–338", "al-Wafi on 337–338", "al-Nashr vol. 2 pp. 79–80", "al-Taysir as quoted by al-Nashr"],
       detail: "Al-Nashr describes the poem's implied inclined analysis and the opposite tanwin-replacement analysis; it reports that most authorities read fath for Abu Amr." }];
@@ -59,10 +73,11 @@ export function inclination(input: InclinationInput): InclinationResult {
     lines: [335, 336], disagreements: [],
   };
   if (c === "raa") {
-    if (input.connected && input.following === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines: [646, 647, 648, 649] };
-    const beforeSakin = input.connected && input.following === "sakin";
+    const following = input.alifFollowedByAttachedPronoun ? "moving" : input.following;
+    if (input.connected && following === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines: [646, 647, 648, 649] };
+    const beforeSakin = input.connected && following === "sakin";
     const disagreements = t === "susi" ? [{
-      sources: ["al-Shatibiyyah 646–649", "al-Wafi on 646–649"],
+      sources: ["al-Shatibiyyah 646–649", "al-Wafi on 646–649", "al-Nashr II 44–47"],
       detail: beforeSakin ? "The poem indicates alternatives in ra and hamza; al-Wafi rejects those alternatives for this route." : "The poem mentions a Susi ra inclination; al-Wafi rejects it for this route.",
     }] : [];
     return { kind: "reading", options: [option({ alif: beforeSakin ? "elided" : "present", quality: beforeSakin ? "not-applicable" : "imala", ra: "fath", hamza: beforeSakin ? "fath" : "imala" })],

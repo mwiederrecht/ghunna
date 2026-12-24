@@ -57,15 +57,19 @@ export function twoHamzasBetweenWords(input: {
  * is a lexical identity supplied by the caller, not inferred from a sign. */
 export function twoHamzasInWord(input: {
   secondVowel: MovingVowel;
-  lexicalCase: "ordinary" | "aimma" | "aalihatuna";
+  lexicalCase: "ordinary" | "aimma" | "aalihatuna" | "a-amantum";
 }): { second: "tashil"; separatorLengths: readonly (0 | 2)[]; lines: readonly number[]; thirdHamza?: "replace-with-alif" } {
   if (input.lexicalCase === "aimma") {
     if (input.secondVowel !== "i") throw new RangeError("aimma has kasra on its second hamza");
     return { second: "tashil", separatorLengths: [0], lines: [199] };
   }
+  if (input.lexicalCase === "a-amantum") {
+    if (input.secondVowel !== "a") throw new RangeError("a-amantum has fatha on the second hamza");
+    return { second: "tashil", separatorLengths: [0], thirdHamza: "replace-with-alif", lines: [189, 190, 191, 194, 225] };
+  }
   if (input.lexicalCase === "aalihatuna") {
     if (input.secondVowel !== "a") throw new RangeError("aalihatuna has fatha on its second hamza");
-    return { second: "tashil", separatorLengths: [0], thirdHamza: "replace-with-alif", lines: [225, 1026] };
+    return { second: "tashil", separatorLengths: [0], thirdHamza: "replace-with-alif", lines: [194, 225, 1026] };
   }
   if (input.secondVowel === "u") return { second: "tashil", separatorLengths: [2, 0], lines: [200, 201] };
   return { second: "tashil", separatorLengths: [2], lines: [196, 197, 198] };

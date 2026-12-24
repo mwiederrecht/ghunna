@@ -16,6 +16,13 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
     expect(greatIdgham(input({ connected: false })).kind).toBe("none");
     expect(greatIdgham(input({ firstVowel: "sukun" })).kind).toBe("none");
   });
+  it("requires contact in the written form and excludes the double hamza chapter", () => {
+    expect(greatIdgham(input({first:"ن",second:"ن",adjacentInScript:false}))).toMatchObject({kind:"none",lines:[116]});
+    expect(greatIdgham(input({first:"ء",second:"ء"})).kind).toBe("none");
+    expect(greatIdgham(input({first:"ت",second:"ش",firstIsPersonalTa:true,firstVowel:"a",lexicalCase:"jiti-shayan"})).kind).toBe("none");
+    for (const [first,targets] of [["ث","تسذشض"],["ذ","صس"]] as const)
+      for (const second of targets) expect(greatIdgham(input({first,second}))).toMatchObject({kind:"reading",lines:[149]});
+  });
   it("gives both transmitters the named bayyata taifatun junction", () => {
     const site = input({ transmitter: "duri", first: "ت", second: "ط", firstVowel: "a", secondVowel: "a", lexicalCase: "bayyata-taifatun" });
     expect(greatIdgham(site)).toMatchObject({ kind: "reading", readings: ["idgham"], lines: [146, 147, 148, 602] });
@@ -32,7 +39,7 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
   });
   it("covers named junctions through their underlying sound analysis", () => {
     // Āl Lūṭ, huwa wa-, and yā-qawmi mā: the normal rule applies.
-    for (const [first, second, before] of [["ل", "ل", "long-vowel"], ["و", "و", "moving"], ["م", "م", "consonant-sukun"]] as const)
+    for (const [first, second, before] of [["ل", "ل", "long-vowel"], ["و", "و", "moving"], ["م", "م", "lin"]] as const)
       expect(greatIdgham(input({ first, second, before }))).toMatchObject({ readings: ["idgham"] });
     for (const [first, second] of [["غ", "غ"], ["ك", "ك"], ["ل", "ل"]] as const)
       expect(greatIdgham(input({ first, second, lexicalCase: "deleted-root-letter" }))).toMatchObject({ readings: ["idgham", "izhar"] });
