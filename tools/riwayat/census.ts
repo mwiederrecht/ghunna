@@ -1,4 +1,4 @@
-/** Count only the experimental pass; marker coverage is not a correctness verdict. */
+/** Count only the Warsh pass; marker coverage is not a correctness verdict. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { annotateVerse } from "../../src/verse.js";
 import { WARSH_AZRAQ } from "../../src/riwayah.js";

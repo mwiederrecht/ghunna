@@ -3,7 +3,7 @@
  *
  * Ask for a verse, get its rules: every annotation carries the rule that
  * fired, the trigger characters, a human-readable derivation, and a citation
- * into Tuḥfat al-Aṭfāl / al-Muqaddimah al-Jazariyyah.
+ * into Tuḥfat al-Aṭfāl, al-Muqaddimah al-Jazariyyah or al-Shāṭibiyyah.
  */
 export { annotateVerse, getVerseText } from "./verse.js";
 export type { AnnotateVerseOptions, VerseAnnotationResult } from "./verse.js";

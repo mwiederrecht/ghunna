@@ -1,6 +1,6 @@
 # Warsh evidence and remaining questions
 
-This file uses the verse numbers of KFGQPC Warsh v10. Word indices and character offsets start at zero. The [display guide](docs/warsh-safe-rules.md) explains how to read the output.
+This file uses the verse numbers of KFGQPC Warsh v10. Word indices and character offsets start at zero. The [display guide](docs/warsh-safe-rules.md) explains how to read the output. What the output was compared with is told in [the page of all recitations](docs/riwayat/README.md#status).
 
 ## Flags with the default settings
 

@@ -173,7 +173,7 @@ const HAFS_PROFILE: SharedProfile = {
   passes: sharedRulePasses(HAFS_MERGER_PAIRS),
 };
 
-/** Experimental Ḥafṣ configuration, not a replacement for the Ḥafṣ engine. */
+/** Ḥafṣ on the shared core, for tests. The published Ḥafṣ engine is src/engine.ts. */
 export function annotateShared(verse: TokenizedVerse, opts: AnnotateOptions = {}): Annotation[] {
   if (opts.riwayah && opts.riwayah.id !== HAFS_SHATIBIYYAH.id)
     throw new RangeError("Use an explicitly configured shared profile for other recitations");

@@ -24,16 +24,10 @@ const { text, annotations } = annotateVerse(36, 52);
 // }
 ```
 
-A pure-TypeScript derivation engine for classical tajweed, riwāyat **Ḥafṣ ʿan
-ʿĀṣim**, ṭarīq al-Shāṭibiyyah. Zero runtime dependencies; identical in browser
+A pure-TypeScript derivation engine for classical tajweed: **Ḥafṣ ʿan ʿĀṣim** by
+al-Shāṭibiyyah, with the Qurʾān text included, and seven more transmitters for
+which [you supply the text](#recitations). Zero runtime dependencies; identical in browser
 and Node; ESM + CJS.
-
-An experimental Warsh al-Azraq pass accepts caller-supplied KFGQPC text through
-`WARSH_AZRAQ` and `loadRiwayahCorpus`. It is incomplete and must not yet be
-used for teaching or production; see [its documentation](docs/riwayat/warsh.md)
-and [unresolved cases](RESIDUE-WARSH.md). KFGQPC text is not bundled. Ibn Kathīr
-through al-Bazzī and Qunbul (`BAZZI`, `QUNBUL`) is experimental in the same way:
-[documentation](docs/riwayat/ibn-kathir.md).
 
 ## Why this library is different
 
@@ -87,6 +81,40 @@ a ṣila-classifier undercount at 17:7, and the echo at the end of the letter na
 are recorded in the same file. Adopted policies on open questions are logged in
 [ASSUMPTIONS.md](./ASSUMPTIONS.md).
 
+## Recitations
+
+| Recitation | Export | Documentation | Text it needs |
+| --- | --- | --- | --- |
+| Ḥafṣ ʿan ʿĀṣim (the default) | `HAFS_SHATIBIYYAH` | [SPEC](./docs/SPEC.md) | included (Tanzil) |
+| Warsh ʿan Nāfiʿ, by al-Azraq | `WARSH_AZRAQ` | [warsh.md](./docs/riwayat/warsh.md), [العربية](./docs/riwayat/warsh.ar.md) | KFGQPC Warsh v10 |
+| Qālūn ʿan Nāfiʿ, by Abū Nashīṭ | `QALUN` | [qalun.md](./docs/riwayat/qalun.md) | KFGQPC Qālūn v10 |
+| Shuʿbah ʿan ʿĀṣim | `SHUBAH` | [shubah.md](./docs/riwayat/shubah.md) | KFGQPC Shuʿbah v08 |
+| al-Bazzī ʿan Ibn Kathīr | `BAZZI` | [ibn-kathir.md](./docs/riwayat/ibn-kathir.md) | KFGQPC al-Bazzī v07 |
+| Qunbul ʿan Ibn Kathīr | `QUNBUL` | [ibn-kathir.md](./docs/riwayat/ibn-kathir.md) | KFGQPC Qunbul v07 |
+| al-Dūrī ʿan Abī ʿAmr | `DURI_ABU_AMR` | [abu-amr.md](./docs/riwayat/abu-amr.md) | KFGQPC al-Dūrī v09 |
+| al-Sūsī ʿan Abī ʿAmr | `SUSI` | [abu-amr.md](./docs/riwayat/abu-amr.md) | KFGQPC al-Sūsī v09 |
+
+All are read by the way of al-Shāṭibiyyah. **No qualified reader has reviewed the
+output of the seven that follow Ḥafṣ.** What it was compared with is told in one
+place: [status](./docs/riwayat/README.md#status).
+
+```ts
+import { readFileSync } from "node:fs";
+import { annotateVerse, loadRiwayahCorpus, WARSH_AZRAQ } from "ghunna";
+
+const corpus = loadRiwayahCorpus(readFileSync("warshData_v10.json", "utf8"));
+const { text, annotations } = annotateVerse(2, 3, { riwayah: WARSH_AZRAQ, corpus });
+// 21 annotations, among them madd-munfasil (counts: 6), naql, madd-badal (counts: 4), ra-tarqiq
+
+// another transmitted way:
+annotateVerse(2, 3, { riwayah: { ...WARSH_AZRAQ, maddBadal: 2, dhawatAlYa: "fath", maddArid: 2 }, corpus });
+```
+
+The KFGQPC text belongs to the King Fahd Glorious Qurʾān Printing Complex and is not
+in this package. We found no licence for the text files. Where to get them, and what
+is known of their terms: [the text](./docs/riwayat/README.md#the-text). Load the
+whole file, in the version named above, and use the verse numbers of that edition.
+
 ## Install & use
 
 ```sh
@@ -94,10 +122,10 @@ npm install ghunna
 ```
 
 ```ts
-// full package (bundled Qur'an text, ~1.5 MB ESM):
+// full package (bundled Qur'an text; 3.3 MB, 736 KB gzipped):
 import { annotateVerse, getVerseText } from "ghunna";
 
-// corpus-free core (~70 KB): bring your own Tanzil-Uthmani-encoded text
+// without the Qur'an text (1.8 MB, 412 KB gzipped): bring your own Tanzil-Uthmani-encoded text
 import { annotate, tokenize, RULE_META } from "ghunna/core";
 
 annotate("مِن رَّبِّهِمْ");  // → [{ rule: "idgham-bila-ghunnah", … }]
@@ -105,18 +133,19 @@ annotate("مِن رَّبِّهِمْ");  // → [{ rule: "idgham-bila-ghunnah",
 
 Also exported: the tokenizer (letters, words, codepoint-ranged spans), the full
 rule metadata table (`RULE_META`: names, citations, derivation templates), and
-the riwāyah parameter set (`HAFS_SHATIBIYYAH`, including the four transmitted
-sakt sites, which the engine applies as data; they are not derivable and not
-read from any hint).
+the riwāyah parameter sets. `HAFS_SHATIBIYYAH` includes the four transmitted sakt
+sites, which the engine applies as data; they are not derivable and not read from any
+hint.
 
-`RULE_META` is the original Ḥafṣ catalog. The Warsh annotations
-carry their own names, derivations and citations on each result; Warsh-only
-rule IDs are not yet entries in that catalog.
+`RULE_META` is the catalog of the 41 Ḥafṣ rules taken from the two poems.
+`RECITATION_RULE_META` holds two labels that Ḥafṣ does not use. Every annotation, in
+every recitation, carries its own name, derivation and citation.
 
 ## Input contract
 
-- Vocalized Uthmani Arabic in the **Tanzil Uthmani encoding** (bundled corpus
-  is exactly that). Combining-mark order is preserved; do **not** NFC-normalize.
+- For Ḥafṣ: vocalized Uthmani Arabic in the **Tanzil Uthmani encoding** (bundled corpus
+  is exactly that). For the other recitations: the KFGQPC files, through
+  `loadRiwayahCorpus`. Combining-mark order is preserved; do **not** NFC-normalize.
 - Unknown codepoints, marks without a base letter, or empty input **throw**
   (`TokenizeError`). This is the Qur'an; the engine never guesses silently.
   Ambiguous derivations are emitted with `confidence: "flagged"`.
@@ -152,7 +181,7 @@ For these the dataset has one label where the engine has several, so only the sh
 label is compared: the four kinds of madd lāzim, ʿāriḍ and līn, badal and ṭabīʿī,
 qalqalah ṣughrā and kubrā.
 
-## Known limits
+## Known limits (Ḥafṣ)
 
 - The long a in the Name (ٱللَّه) is not written in the text and gets no madd label,
   joined or stopped on.
@@ -164,10 +193,16 @@ qalqalah ṣughrā and kubrā.
 - A call sees one verse, so what joining it to the next verse does is not labelled.
 - Where two ways of reading a word are transmitted the engine gives one: al-ism (49:11),
   ātāni at a stop (27:36), the optional silence at 69:28, rawm beside ishmām at 12:11.
-- One riwāyah only: Ḥafṣ ʿan ʿĀṣim by the way of al-Shāṭibiyyah.
+- The note on the open tāʾ covers the nouns that al-Jazariyyah lists. Ghayābat (12:10,
+  12:15) is not among them and has no note, though it has one in Shuʿbah.
+
+The other recitations: [the limits they share](./docs/riwayat/README.md#limits-that-all-seven-share),
+and the limits of each on its own page.
 
 ## Project documents
 
+- [docs/riwayat](./docs/riwayat/README.md): the seven other recitations, their status,
+  text, limits and sources
 - [docs/SPEC.md](./docs/SPEC.md): the rule specification with poem-line
   citations (the scholar-facing artifact; test-enforced sync with the engine)
 - [ASSUMPTIONS.md](./ASSUMPTIONS.md): every adopted policy on an open question
@@ -181,9 +216,15 @@ qalqalah ṣughrā and kubrā.
   terms; attribution embedded in the corpus module).
 - Ground truth (test-time only, not shipped):
   [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed), CC-BY 4.0.
-- Poem texts: Arabic Wikisource (CC BY-SA).
+- Text of the other recitations: King Fahd Glorious Qurʾān Printing Complex. Not
+  included and not relicensed; [what is known of its terms](./docs/riwayat/README.md#the-text).
+- Poem texts (in the repository, not in the package): *Tuḥfat al-Aṭfāl* and
+  *al-Jazariyyah* from Arabic Wikisource (CC BY-SA); lines of *al-Shāṭibiyyah*, a poem in
+  the public domain. The books behind the seven recitations are
+  [listed with their status](./docs/riwayat/README.md#sources).
 
 ## Status
 
-Phase 1 (core rules) + Phase 2 (waqf model) for Ḥafṣ are corpus-verified.
-Warsh is a release candidate, as described above.
+Ḥafṣ is compared with an independent dataset, as told above. The seven other
+recitations are compared with a separate derivation made from the books, which was
+also made by an AI. [Details](./docs/riwayat/README.md#status).

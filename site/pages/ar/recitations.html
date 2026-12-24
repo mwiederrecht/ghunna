@@ -1,0 +1,67 @@
+<!-- title: الروايات -->
+<section style="padding-bottom: 8px">
+  <p class="label">الروايات</p>
+  <h1>حفص، وسبعةُ رواةٍ معه.</h1>
+  <p class="lede">روايةُ حفصٍ هي الافتراضية ولا تحتاج إلى شيءٍ آخر. ومنذ الإصدار 1.0.0 تقرأ المكتبةُ
+  أيضًا لورشٍ وقالونَ وشعبةَ والبزّيِّ وقنبلٍ والدوريِّ والسوسيّ، وكلُّها من طريق الشاطبية. وفي
+  هذه السبع تأتي أنت بالنص.</p>
+</section>
+
+<section id="which">
+  <h2>أيُّ الروايات، وأيُّ نصّ</h2>
+  <div class="scroller">{{recitations}}</div>
+  <p style="margin-top:1.2em">كلُّ اسمٍ في العمود الأول يقود إلى صفحةٍ تذكر ما يقرأ به الراوي، وخياراته بمصادرها،
+  والحدودَ المعروفة. وصفحةُ ورشٍ بالعربية، وسائرُ الصفحات بالإنجليزية.</p>
+</section>
+
+<section id="status">
+  <h2>بماذا قورنت المخرجات</h2>
+  <p>معنى <b>قورنت</b> أن المخرجات قورنت باستنباطٍ منفصلٍ مأخوذٍ من الكتب: كلُّ آيةٍ موصولةً بما
+  بعدها وموقوفًا على آخرها، وكلُّ كلمةٍ موقوفًا عليها ومبدوءًا بها. وفُحصت الفروقُ الباقية واحدًا
+  واحدًا. وذلك الاستنباطُ من عمل ذكاءٍ اصطناعيٍّ أيضًا، وليس في المستودع.</p>
+  <p><b>ولم يراجع قارئٌ مُجازٌ مخرجاتِ هذه الروايات السبع.</b> فاعرضها على معلّمٍ مُجازٍ قبل أن
+  تعلّم منها.</p>
+</section>
+
+<section id="call">
+  <h2>النداء</h2>
+  <pre><code><span class="k">import</span> { readFileSync } <span class="k">from</span> "node:fs";
+<span class="k">import</span> { annotateVerse, loadRiwayahCorpus, WARSH_AZRAQ } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> corpus = loadRiwayahCorpus(readFileSync("warshData_v10.json", "utf8"));
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 3, { riwayah: WARSH_AZRAQ, corpus });
+<span class="c">// 21 annotations, among them:</span>
+<span class="c">// madd-munfasil  counts: 6</span>
+<span class="c">// naql</span>
+<span class="c">// madd-badal     counts: 4   wajh.options: 4 or 6, as the other choices stand</span>
+<span class="c">// ra-tarqiq</span>
+
+<span class="c">// another transmitted way</span>
+annotateVerse(2, 3, { riwayah: { ...WARSH_AZRAQ, maddBadal: 2, dhawatAlYa: "fath", maddArid: 2 }, corpus });</code></pre>
+  <p>قد يحمل الموضعُ <code>counts</code>، وهو الطولُ بالحركات، و<code>wajh</code>، وهو الوجهُ المختار
+  والأوجهُ الجائزةُ معه. وتُرفَض القيمةُ التي لا يقرأ بها الراوي مع ذكر السبب.</p>
+</section>
+
+<section id="text">
+  <h2>النص</h2>
+  <p>النصُّ القرآنيُّ لهذه الروايات من عمل مجمع الملك فهد لطباعة المصحف الشريف، وليس في الحزمة.
+  وكان المجمعُ يتيح الملفات في صفحة المطوّرين؛ وفي ٢٤ ديسمبر ٢٠٢٦ لم تعد الصفحةُ تستجيب، وبقيت منها
+  <a href="https://web.archive.org/web/20250901042942/https://qurancomplex.gov.sa/techquran/dev/">نسخةٌ
+  مؤرشفة</a>. وقد بُنيت المكتبةُ على النسخ التي في
+  <a href="https://github.com/thetruetruth/quran-data-kfgqpc">مستودعٍ لطرفٍ ثالث</a>. فخذ الإصدارات
+  المذكورة أعلاه، فقد لا تُحمَّل إصداراتٌ أحدث.</p>
+  <p>ولم نجد رخصةً لملفات النص، وفي صفحة المجمع أن جميع الحقوق محفوظة. فإن أردت نشر النص فاستأذن
+  المجمع.</p>
+</section>
+
+<section id="limits">
+  <h2>حدودٌ تشترك فيها الروايات السبع</h2>
+  <ul>
+    <li>أرقامُ الآيات هي أرقامُ المصحف المستعمل. فالآيةُ ٢:٢ عند حفصٍ هي ٢:١ عند ورش.</li>
+    <li>حمِّل الملفَّ كاملًا. فإن كان ناقصًا أرجعت الرواياتُ كلُّها إلا ورشًا قائمةً فارغةً بلا
+      خطأ.</li>
+    <li>لا تتحقّق المكتبةُ من أن النصَّ للرواية المطلوبة. فإن مُرِّر ملفُّ راوٍ آخر كانت المواضعُ
+      خطأً ولم يظهر تنبيه.</li>
+    <li>الكلماتُ التي طُبعت في الملف بلا حركةٍ أو شدّةٍ تُعاد كما هي.</li>
+  </ul>
+</section>

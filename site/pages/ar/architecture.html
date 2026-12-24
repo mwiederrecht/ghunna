@@ -24,7 +24,8 @@
       تُطلِق استثناءً. وحيث تنقل المصادر وجهين جائزين، يُخرَج الموضع بـ
       <code>confidence: "flagged"</code> بدل الاختيار الصامت.</li>
     <li><b>الرواية معطًى.</b> حفصٌ من طريق الشاطبية معطًى افتراضيٌّ لا افتراضٌ مُثبَّتٌ
-      في الكود. والبنية تفصل الأصول عن الفرش لتُضاف رواياتٌ أخرى معطياتٍ.</li>
+      في الكود. والبنية تفصل الأصول عن الفرش. و<a href="/ar/recitations">الرواةُ السبعةُ
+      الآخرون</a> معطياتٌ لكلٍّ منهم جداولُه: ستةٌ على نواةٍ مشتركة، ولورشٍ مسارٌ خاصٌّ به.</li>
   </ul>
 </section>
 
@@ -72,12 +73,13 @@
   <h2>النِّسَب</h2>
   <div class="scroller"><table class="canon">
     <tr><th>المكوّن</th><th>الأسطر</th><th>الدور</th></tr>
-    <tr><td class="mono">engine.ts</td><td class="mono">1,114</td><td>المفسِّر: شروط الأحكام كلها</td></tr>
-    <tr><td class="mono">rules/meta.ts</td><td class="mono">307</td><td>جدول الأحكام: الأسماء والإحالات والاستنباط</td></tr>
-    <tr><td class="mono">tokenizer.ts</td><td class="mono">270</td><td>نموذج الحروف</td></tr>
+    <tr><td class="mono">engine.ts</td><td class="mono">1,143</td><td>مفسِّر رواية حفص: شروط الأحكام كلها</td></tr>
+    <tr><td class="mono">rules/meta.ts</td><td class="mono">325</td><td>جدول الأحكام: الأسماء والإحالات والاستنباط</td></tr>
+    <tr><td class="mono">tokenizer.ts</td><td class="mono">274</td><td>نموذج الحروف</td></tr>
     <tr><td class="mono">chars.ts, letters.ts</td><td class="mono">290</td><td>جداول النقاط الرمزية؛ بطاقات الحروف بالمخارج والصفات</td></tr>
-    <tr><td class="mono">البقية</td><td class="mono">~300</td><td>الواجهة، وطلب الآية، وعلامات الوقف، وبيانات الرواية</td></tr>
-    <tr><td class="mono">الاختبارات</td><td class="mono">1,086</td><td>188 اختبارًا، منها تطابق المواصفة والمحرّك</td></tr>
+    <tr><td class="mono">البقية</td><td class="mono">~700</td><td>الواجهة، وطلب الآية، وعلامات الوقف، ومعطيات الروايات</td></tr>
+    <tr><td class="mono">riwayat/</td><td class="mono">~39,000</td><td>الروايات السبع الأخرى: مساراتها، وجداول الكلمات بمصادرها</td></tr>
+    <tr><td class="mono">الاختبارات</td><td class="mono">409</td><td>ملفات اختبار، منها تطابق المواصفة والمحرّك</td></tr>
   </table></div>
   <p style="margin-top:1.2em">وأدواتُ المقارنة وتقاريرُها في المستودع، تحت
   <code>tools/compare</code> و<code>reports</code>. وحزمةُ npm لا تُشحن إلا بما يُشغِّله

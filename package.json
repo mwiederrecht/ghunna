@@ -1,7 +1,7 @@
 {
   "name": "ghunna",
-  "version": "0.2.0",
-  "description": "ghunna — the tajweed library. Vocalized Uthmani text in, derived rule annotations out: every span with its trigger, derivation, and citation into Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah.",
+  "version": "1.0.0",
+  "description": "The tajweed library. Vocalized Qurʾān text in, derived rule annotations out, each with its letters, derivation and citation. Ḥafṣ with bundled text; Warsh, Qālūn, Shuʿbah, al-Bazzī, Qunbul, al-Dūrī and al-Sūsī with a text you supply.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -51,6 +51,11 @@
     "quran",
     "arabic",
     "hafs",
+    "warsh",
+    "qalun",
+    "shubah",
+    "qiraat",
+    "riwayah",
     "recitation"
   ],
   "author": "Melissa Wiederrecht",

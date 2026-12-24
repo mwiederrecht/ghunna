@@ -1,12 +1,12 @@
 # Shuʿbah ʿan ʿĀṣim via al-Shāṭibiyyah
 
-**Experimental. Do not use this output for teaching or production.** The
-engine marks an entry `flagged` where the sources disagree on it; `certain`
-is the present assessment of this implementation and no certification.
+Its status is in one place for all seven recitations: [what was compared, and with what](README.md#status). No qualified reader has reviewed the output.
+
+The engine marks an entry `flagged` where the sources disagree on it. `certain`
+says that the sources used here settle it.
 
 The input is the KFGQPC text of Shuʿbah (v08), in the Kūfan verse count. The
-caller supplies it, it is not part of the package. `npm run riwayat:fetch`
-fetches it for development and checks the pinned hashes. Ranges are half-open
+caller supplies it, it is not part of the package: see [the text](README.md#the-text). Ranges are half-open
 Unicode codepoint offsets into the returned verse text.
 
 ```ts
@@ -125,6 +125,16 @@ basmalah is refused, as the poem does.
 Where al-Wāfī's printed text contradicts itself the poem and al-Taysīr decide:
 44:26 *maqām* has fatḥah for all (al-Nashr II, 371), 17:68 *yakhsifa* has yāʾ
 for him (825), and *ayaʾmurukum* in 3:80 has ḍammah (Ghayth al-Nafʿ).
+
+## Known limits
+
+- With the default options no entry is `flagged`. The disputes above are told on
+  this page and in the entry, not by a flag.
+- Five counts for the madd before a hamzah are refused (`RangeError`).
+- *Raʾā* before a still letter is given with the rāʾ alone inclined, and the other
+  report is not offered.
+- *Ladnihī* 18:2 has one entry for the lips and does not say when they are rounded.
+- The [limits that all seven share](README.md#limits-that-all-seven-share).
 
 ## How it is checked
 

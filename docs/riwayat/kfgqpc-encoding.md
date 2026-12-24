@@ -49,11 +49,12 @@ non-phonological.
 An initial alif's printed vowel must be interpreted in context. It should not
 be assumed universally to be the vowel used for a fresh start: a connecting
 alif can have a different starting vowel from the written junction context.
-The present lexical classification and fresh-start treatment are incomplete.
+How the Warsh pass names the vowel of a fresh start is told in [warsh.md](warsh.md#known-limits).
 
 The separate KFGQPC tokenizer records U+06EA, U+06EC, U+0653, U+06E2 and
 U+06DF as hints, and its rule pass does not consult them. The reproducible
-mark-to-derivation and selected reverse checks are in `RESIDUE-WARSH.md`.
+mark-to-derivation and selected reverse checks are in
+`reports/warsh-mark-audit.md`.
 An overlap between a sign and an annotation does not prove that the annotation
 is linguistically correct or that every unmarked site has been checked.
 

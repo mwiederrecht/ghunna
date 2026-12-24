@@ -30,8 +30,8 @@ import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 
-/** Experimental composition; unsupported lexical readings remain explicit
- * in the reader and must not be treated as established. */
+/** Qālūn on the shared core. A word that no rule or table establishes stays
+ * unresolved in the reader. Status: docs/riwayat/README.md. */
 export const QALUN_PROFILE: SharedProfile = {
   inputProfile: "kfgqpc",
   read: qalunReading,

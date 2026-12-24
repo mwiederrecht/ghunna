@@ -112,7 +112,7 @@ function check(params: RiwayahParams): void {
   }
 }
 
-/** Experimental: see docs/riwayat/shubah.md. */
+/** Limits: docs/riwayat/shubah.md; status: docs/riwayat/README.md. */
 export function annotateShubah(verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] {
   const params = opts.riwayah ?? SHUBAH;
   check(params);

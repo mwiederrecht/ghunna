@@ -61,6 +61,6 @@ const annotator = (reader: Transmitter, own: RiwayahParams, shared: SharedProfil
     if (opts.verseRef?.surah === 114 && opts.verseRef.ayah === 7 && opts.nextSurah === undefined) opts = { ...opts, nextSurah: 1 };
     return annotateWithProfile(verse, { ...opts, riwayah: { ...params, maddLinStop: linStop(params) } }, shared);
   };
-/** Experimental, as the other recitations on the shared core. */
+/** Status of all recitations: docs/riwayat/README.md. */
 export const annotateBazziPartial = annotator("bazzi", BAZZI, BAZZI_PROFILE);
 export const annotateQunbulPartial = annotator("qunbul", QUNBUL, QUNBUL_PROFILE);

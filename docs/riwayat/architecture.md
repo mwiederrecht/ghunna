@@ -1,8 +1,8 @@
 # Shared recitation core
 
 `annotateVerse(surah, ayah, { corpus, riwayah: QALUN })` reads a verse of a
-KFGQPC corpus in the recitation's own verse count. Qālūn
-([his page](qalun.md)) runs on this core.
+KFGQPC corpus in the recitation's own verse count. Qālūn,
+Shuʿbah, al-Bazzī, Qunbul, al-Dūrī and al-Sūsī run on this core ([all pages](README.md)).
 Ḥafṣ and Warsh keep their own passes. A caller can choose `mode`, `startFresh`,
 a zero-based `stopAt` word and the recitation's named parameters. A range is
 half-open in Unicode codepoints of the returned text. Never index that text

@@ -69,7 +69,7 @@ const cases: { key: string; value: string | number; mode: "continue" | "stop"; v
   {"key": "allaiStop","value": "rawm-tashil-6","mode": "stop","verses": 0,"ranges": 0,"rules": {},"errors": 0},
   {"key": "araaytaStop","value": "ibdal-dani","mode": "stop","verses": 0,"ranges": 0,"rules": {},"errors": 0},
   // The 17 added final hāʾs and the 25 newly available ishmām sites are
-  // enumerated with their vowel classes in warsh-stop-inventory.md (372–375).
+  // enumerated with their vowel classes in docs/riwayat/warsh.md (372–375).
   {"key": "stopHaKinayah","value": "allow-all","mode": "stop","verses": 18,"ranges": 18,"rules": {"waqf-vowel": 18},"errors": 0,"refs": ["69:24","69:30","69:31","69:32","70:11","70:12","70:13","70:14","80:24","80:34","80:35","80:36","80:37","84:6","84:7","84:10","101:5","101:7"]},
   {"key": "stopVowel","value": "rawm","mode": "stop","verses": 1923,"ranges": 5389,"rules": {"madd-arid-lissukun": 1729,"waqf-vowel": 1923,"madd-tabii": 1721,"rawm": 1923,"ra-tarqiq": 340,"qalqalah-kubra": 385,"ra-tafkhim": 149,"madd-badal": 8,"madd-lin": 8},"errors": 4291},
   {"key": "stopVowel","value": "ishmam","mode": "stop","verses": 911,"ranges": 911,"rules": {"waqf-vowel": 911,"ishmam": 911},"errors": 5303},
