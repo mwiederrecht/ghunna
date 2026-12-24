@@ -1,6 +1,20 @@
 import { AIN, ALEF, BEH, FEH, GHAIN, HAMZAT_WASL, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, NOON, QAF, QAMARI_LETTERS, SHAMSI_LETTERS, SEEN, TEH, WAW } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
 
+/** A lām after hamzat al-waṣl which is the first letter of the verb's root, in
+ * twelve words of the text: iltaqā, iltaqaṭa, iltaqama, iltamasa, iltaffa,
+ * ilghaw and ilʿan. The letters and vowels of the root tell them from nouns
+ * with the article: al-taqwā doubles its tāʾ, al-ʿanat opens its nūn and
+ * al-ʿankabūt goes on with kāf. */
+export function isVerbLam(word: readonly ReadingPosition[], index: number): boolean {
+  const first = word[index + 1], second = word[index + 2], third = word[index + 3];
+  if (word[index]?.base !== LAM || word[index]!.shadda || !first || !second || first.vowel !== "fatha" || first.shadda) return false;
+  if (first.base === TEH) return second.base === QAF && second.vowel === "fatha" || second.base === FEH && second.vowel === "fatha" && second.shadda ||
+    second.base === MEEM && second.vowel === "kasra" && third?.base === SEEN;
+  if (first.base === GHAIN) return second.base === WAW && !second.vowel && (!third || third.base === ALEF && index + 4 === word.length);
+  return first.base === AIN && second.base === NOON && !second.vowel && !second.shadda && (!third || third.base === HEH);
+}
+
 /** Recognize the article from its lexical position and following letter.
  * Neither a printed sukūn nor a printed assimilation shaddah is needed. */
 export function isArticleLam(word: readonly ReadingPosition[], index: number): boolean {
@@ -24,19 +38,7 @@ export function isArticleLam(word: readonly ReadingPosition[], index: number): b
     conjunction(prefix[0]) && oath(prefix[1]));
   const threePrefixes = prefix.length === 3 && interrogative(prefix[0]) && conjunction(prefix[1]) && preposition(prefix[2]);
   if (prefix.length !== 0 && !singlePrefix && !twoPrefixes && !threePrefixes) return false;
-  // Form VIII verbs beginning iltaqā/iltaqaṭa/iltaqama, iltamasa, or
-  // iltaffa have a root lām; it is not the definite article. The root and
-  // lexical vowels, not the presence of a printed sukūn, identify them.
-  if (after.base === TEH && after.vowel === "fatha") {
-    const root = word[index + 2];
-    if (root?.base === QAF && root.vowel === "fatha" ||
-        root?.base === MEEM && root.vowel === "kasra" && word[index + 3]?.base === SEEN ||
-        root?.base === FEH && root.vowel === "fatha" && root.shadda) return false;
-  }
-  // Wa-lʿanhum (33:68), the imperative of l-ʿ-n with its pronoun.
-  if (after.base === AIN && after.vowel === "fatha" && word[index + 2]?.base === NOON && !word[index + 2]!.vowel && !word[index + 2]!.shadda && word[index + 3]?.base === HEH) return false;
-  // Wa-lghaw (41:26), the plural imperative of l-gh-w.
-  if (after.base === GHAIN && after.vowel === "fatha" && word[index + 2]?.base === WAW && !word[index + 2]!.vowel && (word.length === index + 3 || word.length === index + 4 && word[index + 3]!.base === ALEF)) return false;
+  if (isVerbLam(word, index)) return false;
   const articlePrefix = before?.base === HAMZAT_WASL || before?.base === LAM && (before.vowel === "kasra" || before.vowel === "fatha") ||
     before?.base === ALEF && !before.vowel && !before.tanwin && !before.shadda && !before.sukun;
   return !!articlePrefix && (QAMARI_LETTERS.has(after.base) || SHAMSI_LETTERS.has(after.base) || HAMZA_FAMILY.has(after.base));
