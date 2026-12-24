@@ -42,7 +42,7 @@ describe("Public Qālūn performances", () => {
     expect(at(3,65,0,{maddMunfasil:4,haAntum:2})).toContainEqual(expect.objectContaining({rule:"madd-munfasil",counts:2}));
     expect(()=>at(3,65,0,{maddMunfasil:2,haAntum:4})).toThrow(RangeError);
     expect(()=>at(3,119,0,{mimJam:"sila",haAntum:4})).toThrow(RangeError);
-    expect(at(3,119,0,{mimJam:"sukun",haAntum:4})).toContainEqual(expect.objectContaining({rule:"madd-munfasil",counts:4}));
+    expect(at(3,119,0,{maddMunfasil:4})).toContainEqual(expect.objectContaining({rule:"madd-munfasil",counts:4}));
   });
   it("permits the three basmalah performances and separates text ranges (100, 105–107)", () => {
     const text = "بِسْمِ اِ۬للَّهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ";

@@ -41,7 +41,7 @@ export interface RiwayahParams {
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
   /** Qālūn's shortened vowel or sukūn in the named lexical families. */
-  /** Al-Ghayth at Āl ʿImrān 66 and 119. Short hā is also possible with four-count munfaṣil. */
+  /** Hā antum, Ghayth on Āl ʿImrān 66 and 119: never longer than munfaṣil. */
   haAntum?: 2 | 4;
   /** Al-Wāfī on 1017, in connection before inna. */
   rabbiFussilat?: "fath" | "sukun";

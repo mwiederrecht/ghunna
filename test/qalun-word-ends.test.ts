@@ -52,3 +52,9 @@ it("does not take the verb's mīm in taktumū for a plural mīm", () => {
     expect(at(s, a, w, true)).toContainEqual(expect.objectContaining({ rule: "madd-tabii" }));
   }
 });
+it("lengthens the līn yāʾ of bi-aydin at a stop", () => {
+  expect(at(51, 47, 2, true)).toContainEqual(expect.objectContaining({ rule: "madd-lin" }));
+});
+it("merges yuʿadhdhib man by the poem's own line (285)", () => {
+  expect(at(2, 283, 20)).toContainEqual(expect.objectContaining({ rule: "idgham-riwayah", citation: { text: "shatibiyyah", lines: [285] } }));
+});
