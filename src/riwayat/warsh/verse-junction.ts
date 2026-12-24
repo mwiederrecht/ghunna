@@ -8,6 +8,7 @@ import { openingWords } from "./fawatih.js";
 import { NAQL_META } from "./naql.js";
 import { crossHamza } from "./cross-hamza.js";
 import { kitabiyahJunction } from "./ha-sakt.js";
+import { identicalConsonants } from "./mithlayn.js";
 
 // Outcome signs never choose whether the consonant is sākin.
 const sakin = (letter: Letter) => letter.sukun || (!letter.vowel && !letter.tanwin && !letter.shadda);
@@ -18,6 +19,19 @@ export interface WarshJunctionOptions extends AnnotateOptions {
   openingMimAllah?: 2 | 6;
   basmalahAfterSurah?: "stop" | "join";
   junctionStart?: boolean;
+}
+
+/** The edition writes a sūrah's last word for a join to the next sūrah. The
+ * basmalah begins with a moving bāʾ, which gives no vowel by naql (226) and
+ * no ṣilah to the plural mīm (112): both endings are sākin before it. */
+export function endingBeforeBasmalah(verse: TokenizedVerse, source: Word | undefined): TokenizedVerse {
+  const word = verse.words.at(-1), last = word?.letters.at(-1), before = word?.letters.at(-2);
+  if (!word || !last) return verse;
+  const linkedMim = last.base === SMALL_WAW && before?.base === MEEM && before.vowel === "damma";
+  const carrier = linkedMim ? before : last, original = source?.letters.at(-1);
+  if (!linkedMim && !(last.vowel && original?.base === last.base && sakin(original))) return verse;
+  const letters = [...word.letters.slice(0, linkedMim ? -2 : -1), { ...carrier, vowel: null, sukun: true }];
+  return { ...verse, words: [...verse.words.slice(0, -1), { ...word, letters }] };
 }
 
 /** Nāfiʿ has no tanwīn on the proper name Ṭuwā in either sūrah.
@@ -280,8 +294,9 @@ export function verseFinalMim(verse: TokenizedVerse, opts: WarshJunctionOptions,
 export function verseInitialJunction(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): Annotation[] {
   if (!opts.precedingText || opts.startFresh || (!opts.verseRef && !opts.junctionStart)) return [];
   const first = verse.words[0]?.letters[0];
-  const previous = tokenize(opts.precedingText, { profile: "kfgqpc" });
-  if (!first || !previous.words.length) return [];
+  const written = tokenize(opts.precedingText, { profile: "kfgqpc" });
+  if (!first || !written.words.length) return [];
+  const previous = opts.junctionStart ? endingBeforeBasmalah(written, opts.alignedPreviousWord) : written;
   const currentRef = opts.verseRef;
   const previousRef = currentRef && currentRef.ayah > 1 ? { surah: currentRef.surah, ayah: currentRef.ayah - 1 } :
     { surah: currentRef ? currentRef.surah - 1 : 0, ayah: 0 };
@@ -299,7 +314,8 @@ export function verseInitialJunction(verse: TokenizedVerse, opts: WarshJunctionO
   const specific = kitabiyahJunction(previous, junctionOpts).filter(a => a.range[0] >= previousLast.start && a.range[0] < previousLast.end);
   const rules = [...verseFinalNoon(previous, junctionOpts, []), ...verseFinalConsonantNaql(previous, junctionOpts, specific),
     ...specific.filter(a => a.rule === "naql"),
-    ...verseFinalConsonantBeforeWasl(previous, junctionOpts, []), ...verseFinalMim(previous, junctionOpts, [])];
+    ...verseFinalConsonantBeforeWasl(previous, junctionOpts, []), ...verseFinalMim(previous, junctionOpts, []),
+    ...identicalConsonants(previous, junctionOpts, specific).filter(a => a.rule === "idgham-mithlayn" && a.range[1] === previousLast.letters.at(-1)?.end)];
   const opening = openingWords(verse, opts).length > 0;
   const result: Annotation[] = [], letters = [...verse.text].slice(first.start, first.end).join("");
   for (const a of rules) {

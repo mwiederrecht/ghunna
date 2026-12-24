@@ -96,3 +96,28 @@ describe.skipIf(!corpus)("sounds restored or dropped at a stop or a start", () =
       expect(on(s, a, i, { stopAt: i }).all.find(x => x.rule === "waqf-ta-maftuha")?.confidence).toBe("certain");
   });
 });
+
+describe.skipIf(!corpus)("a sūrah's last word joined to the basmalah", () => {
+  const joined = (surah: number, ayah: number) => {
+    const result = annotateVerse(surah, ayah, { corpus: corpus!, riwayah: { ...WARSH_AZRAQ, surahBoundary: "basmalah" },
+      basmalah: { text: corpus!.get(1, 1)!.startsWith("بِسْمِ") ? corpus!.get(1, 1)! : "بِسْمِ اِ۬للَّهِ اِ۬لرَّحْمَٰنِ اِ۬لرَّحِيمِ", afterSurah: "join", afterBasmalah: "join" } });
+    const word = tokenize(result.text, { profile: "kfgqpc" }).words.at(-1)!;
+    return { word, last: result.annotations.filter(x => x.range[1] > word.start).map(x => x.rule), first: result.basmalah!.annotations.filter(x => x.range[0] === 0).map(x => x.rule) };
+  };
+  it("sounds the inclined alif of ihtadā, since the bāʾ is moving (306, 335)", () => {
+    expect(joined(20, 134).last).toEqual(expect.arrayContaining(["taqlil", "madd-tabii"]));
+  });
+  it("conceals the unlinked plural mīm before the bāʾ (112, 1151)", () => {
+    const { last, first } = joined(47, 39);
+    expect(last).toEqual(expect.arrayContaining(["ikhfa-shafawi", "silent"]));
+    expect(last).not.toContain("sila-mim-jam");
+    expect(first).toContain("ikhfa-shafawi");
+  });
+  it("merges the sākin bāʾ of iqtarib and irghab into the bāʾ of the basmalah (276)", () => {
+    for (const [s, a] of [[96, 20], [94, 8]] as const) {
+      expect(joined(s, a).last).toContain("idgham-mithlayn");
+      expect(joined(s, a).last).not.toContain("naql");
+      expect(joined(s, a).first).toContain("idgham-mithlayn");
+    }
+  });
+});

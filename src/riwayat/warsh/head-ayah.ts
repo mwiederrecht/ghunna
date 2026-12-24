@@ -2,6 +2,7 @@ import type { Annotation } from "../../annotation.js";
 import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HEH, WAW, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
+import type { WarshJunctionOptions } from "./verse-junction.js";
 import { RHYME_SURAHS } from "./dhawat.js";
 import { inclinationContext } from "../common/inclination-context.js";
 
@@ -24,11 +25,13 @@ export function headAyahTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): An
   const restored = [ALEF_MAKSURA, YEH].includes(last.base) && !last.vowel && !last.shadda && !last.sukun && prev.vowel === "fatha";
   const stopped = opts.stopAt === word.index || opts.mode === "stop";
   const both = opts.mode === "both" && opts.stopAt !== word.index;
-  if (!(seat || last.base === ALEF || restored) || (restored && !stopped && !both)) return [];
+  // The basmalah begins with a moving consonant, so the alif is sounded there.
+  const beforeBasmalah = (opts as WarshJunctionOptions).basmalahAfterSurah === "join";
+  if (!(seat || last.base === ALEF || restored) || (restored && !stopped && !both && !beforeBasmalah)) return [];
   // A written bare seat represents an alif suppressed in connection. Its
   // inclination exists only when the alif returns at a stop, including when
   // the caller requests the stop directly rather than mode "both".
-  const context = restored ? "waqf" : inclinationContext(verse, word, opts);
+  const context = restored && !beforeBasmalah ? "waqf" : inclinationContext(verse, word, opts);
   if (context === "none") return [];
   const start = seat ? before?.start ?? prev.start : prev.start;
   const chars = [...verse.text];

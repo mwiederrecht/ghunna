@@ -10,7 +10,7 @@ import { CORPUS_LINES } from "./corpus-data.js";
 import { annotate, annotateTokens } from "./engine.js";
 import { HAFS_SHATIBIYYAH, WARSH_AZRAQ, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
-import type { WarshJunctionOptions } from "./riwayat/warsh/verse-junction.js";
+import { endingBeforeBasmalah, type WarshJunctionOptions } from "./riwayat/warsh/verse-junction.js";
 import { annotateBasmalahJunction, validateBasmalahPerformance, type BasmalahPerformance, type BasmalahResult } from "./riwayat/warsh/basmalah.js";
 import { alignedTanzilGroups, alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
 import { NAFI_ALIGNMENT_POLICY } from "./riwayat/warsh/aligned-farsh.js";
@@ -157,7 +157,9 @@ export function annotateVerse(
     ...(opts.stopAt !== undefined ? { stopAt: opts.stopAt } : {}),
     ...(opts.startFresh !== undefined ? { startFresh: opts.startFresh } : {}),
   };
-  const annotations = prepared ? annotateTokens(prepared.tokens, engineOpts) : annotate(text, engineOpts);
+  const performed = prepared && (opts.basmalah?.afterSurah === "join" && opts.mode !== "stop" ?
+    endingBeforeBasmalah(prepared.tokens, aligned?.[prepared.tokens.words.length - 1]) : prepared.tokens);
+  const annotations = performed ? annotateTokens(performed, engineOpts) : annotate(text, engineOpts);
   const result: VerseAnnotationResult = { surah, ayah, text, annotations, riwayah: riwayah.id };
   if (opts.basmalah && opts.corpus && nextSurahText && opts.mode !== "stop") {
     const lastAligned = aligned?.at(-1);

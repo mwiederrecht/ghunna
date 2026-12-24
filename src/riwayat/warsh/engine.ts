@@ -499,7 +499,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const vowel = openingIndexes.has(word.index) ? null :
       originalStopVowel(word, haApproach, dropAddedYa, nextWord) ?? (h && stopVowel === "sukun" ? h.vowel : null);
     if (!vowel) {
-      if (stopVowel !== "sukun") throw new RangeError(`stopVowel ${stopVowel} is unavailable or not established for word ${word.index}`);
+      if (stopVowel !== "sukun") throw new RangeError(`stopVowel ${stopVowel} is unavailable or not established for word ${word.index}. Use stopVowel sukun for this stop`);
       continue;
     }
     const restrictHa = h?.restricted && haApproach === "restricted";
@@ -638,6 +638,12 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         }
       }
     }
+  }
+  // Joined to the basmalah the plural mīm has no ṣilah; its written wāw stays silent.
+  const lastWord = verse.words.at(-1), written = lastWord && chars.slice(lastWord.start, lastWord.end);
+  if ((opts as WarshJunctionOptions).basmalahAfterSurah === "join" && lastWord && written && lastWord.letters.at(-1)?.base === MEEM) {
+    const at = written.findIndex(c => c.codePointAt(0) === SMALL_WAW && lastWord.letters.every(l => l.start !== lastWord.start + written.indexOf(c)));
+    if (at >= 0) out.push(droppedLink(verse, { ...lastWord.letters.at(-1)!, start: lastWord.start + at, end: lastWord.start + at + 1 }, [111, 112]));
   }
   // A small wāw or yāʾ following a pronominal hāʾ is a written ṣilah letter.
   // The hamzah-followed cases above carry munfaṣil; these are the ordinary
