@@ -15,7 +15,7 @@ import { QALUN_HUWA_HIYA } from "./huwa-hiya.js";
 import { QALUN_HUZN, qalunHuzn } from "./huzn-farsh.js";
 import { QALUN_HUZUWAN_FAMILIES } from "./huzuwan.js";
 import { QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunNabi, qalunNabiJunction } from "./nabi.js";
-import { qalunOpening } from "./opening.js";
+import { openingWord } from "../common/opening-words.js";
 import { qalunPlainAlan } from "./plain-alan.js";
 import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
 import { QALUN_REDUCED_VOWELS, qalunReducedVowel } from "./reduced-vowels.js";
@@ -99,7 +99,7 @@ const WORDS: readonly WordRule[] = [
     return items && { items };
   },
   ({ ref, index, positions }) => {
-    const items = ref?.ayah === 1 ? qalunOpening(ref.surah, index, positions) : undefined;
+    const items = ref ? openingWord(ref.surah, ref.ayah, index, positions) : undefined;
     return items && { items };
   },
 ];
