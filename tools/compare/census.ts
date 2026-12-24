@@ -20,7 +20,7 @@ type Pattern = keyof typeof PATTERNS;
 const names = Object.keys(PATTERNS) as Pattern[];
 
 const counts = new Map<RuleId, Record<Pattern, number>>();
-for (const rule of Object.keys(RULE_META) as RuleId[])
+for (const rule of [...Object.keys(RULE_META), "imala-kubra", "tashil-hamzah"] as RuleId[])
   counts.set(rule, Object.fromEntries(names.map((n) => [n, 0])) as Record<Pattern, number>);
 const totals = Object.fromEntries(names.map((n) => [n, 0])) as Record<Pattern, number>;
 const flagged = Object.fromEntries(names.map((n) => [n, 0])) as Record<Pattern, number>;

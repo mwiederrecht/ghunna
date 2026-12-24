@@ -8,8 +8,9 @@
   the verdict with its basis.</p>
   <p>Method note. Each group was researched against the published tajweed literature
   twice, in two independent passes (2026-07-11 and 2026-07-12), and checked against
-  both datasets and, where decisive, against page photographs of the printed Dar
-  al-Maarifah tajweed muṣḥaf. The engine is never changed merely to match a dataset;
+  both datasets. Earlier versions of this page also cited photographs of a printed
+  muṣḥaf; an AI model had read them and no person had checked them, so they have been
+  removed. The engine is never changed merely to match a dataset;
   it is changed when the evidence shows the engine wrong, which has happened three times (R-002,
   R-006 and R-009 below). The canonical record is
   <a href="https://github.com/mwiederrecht/ghunna/blob/main/RESIDUE.md">RESIDUE.md</a>
@@ -32,15 +33,12 @@
   gap, not a position.</p>
   <p><b>The literature.</b> The nāqiṣ doctrine at these exact words is standard. Al-Mīzān
   fī Aḥkām Tajwīd al-Qurʾān names them in its chapter on the small mutajānis (p. 141);
-  al-Nuwayrī's Sharḥ Ṭayyibat al-Nashr carries the verse line "وبين الإطباق من أحطت مع
-  بسطت", which names two of the four sites in the poem itself; the teaching literature
+  al-Jazariyyah 45, "وبين الإطباق من أحطت مع
+  بسطت", tells the reader to make the iṭbāq clear in two of these very words; the teaching literature
   (Ayman Suwayd's lessons among others) uses بسطت and أحطت as the canonical examples of
   al-idghām al-nāqiṣ.</p>
-  <p><b>The print.</b> Page 112 of the Dar al-Maarifah muṣḥaf prints the ṭāʾ of بَسَطتَ
-  in blue, its retained-tafkhīm class: the idghām nāqiṣ doctrine rendered in color. The
-  datasets missed it because neither ever digitized the blue class.</p>
-  <p><b>Verdict.</b> The print annotates it, the literature names it, both datasets
-  dropped it. The engine's derivation stands.</p>
+  <p><b>Verdict.</b> The engine's derivation stands, on Tuḥfah 32 and 33 and al-Jazariyyah
+  45. Both datasets are silent here.</p>
 </section>
 
 <section id="r-002">
@@ -57,21 +55,16 @@
   ḍammah, tarqīq after a kasrah, exactly as in the unsuffixed lafẓ al-jalālah.</p>
   <p><b>The datasets say.</b> Both annotate the first lām of ٱللَّهُمَّ as
   lām shamsiyyah, while carrying no lām annotation on the unsuffixed lafẓ al-jalālah
-  anywhere. The asymmetry is the tell: the same lām in the same word is treated
+  anywhere. That is not consistent: the same lām in the same word is treated
   differently depending only on whether a mīm follows.</p>
   <p><b>The literature.</b> Current references state the jalālah-lām rule for the
   unsuffixed and suffixed forms of lafẓ al-jalālah together, and one gives وَإِذْ قَالُوا۟ ٱللَّهُمَّ, which is 8:32, one of these five
   sites, as its textbook example of the tafkhīm case.</p>
-  <p><b>The print.</b> The page images resolve the asymmetry completely. At 3:26 (a
-  tarqīq context) the first lām of ٱللَّهُمَّ is printed gray, the print's
-  assimilated-letter class, with the rest black. At 10:10 (tafkhīm contexts) the
-  jalālah lām of both ٱللَّهُمَّ and وَإِلَى ٱللَّهِ is printed blue, the tafkhīm
-  class. The print gives ٱللَّهُمَّ exactly the treatment it gives the unsuffixed lafẓ
-  al-jalālah. The datasets digitized the gray as
-  lām shamsiyyah and dropped the blue class entirely; their asymmetry is a
-  digitization artifact, not a scholarly position.</p>
-  <p><b>Verdict.</b> The engine's jalālah tafkhīm and tarqīq output matches the print's
-  actual color distinction better than either dataset does.</p>
+  <p><b>Verdict.</b> The engine's label stands on al-Jazariyyah 43: the lām of the Name is
+  heavy or light by the vowel before it. <b>Open:</b> whether the first lām of ٱللَّهُمَّ
+  may also be called a sun lām. The cited lines do not settle it. The datasets say so here
+  and not on ٱللَّه, which is inconsistent, but that does not show which of the two is
+  wrong.</p>
 </section>
 
 <section id="r-003">
@@ -134,11 +127,9 @@
   and contradicts itself in doing so, since at 30:10 it marks the identical
   pattern (wāw with maddah followed by hamzah, in ٱلسُّوٓأَ) as obligatory length. Only
   the glyph differs between the two sites.</p>
-  <p><b>The print.</b> Decisive here. Page 282 prints the small wāw and its maddah in
-  red, the legend's obligatory madd of four or five counts. The muṣḥaf also prints the
-  maddah sign itself on this wāw, which is the printed hint for a long madd; both
-  datasets' two-count classification contradicts the very page they claim to encode.</p>
-  <p><b>Verdict.</b> Print-confirmed; the engine's derivation stands, and both datasets
+  <p><b>The text.</b> The Tanzil text itself writes the maddah sign, the hint for a long
+  madd, on this wāw. The engine does not read it.</p>
+  <p><b>Verdict.</b> The engine's derivation stands on Tuḥfah 43, and both datasets
   carry a glyph-keyed undercount at this site.</p>
 </section>
 
@@ -181,10 +172,9 @@
   Abū Jaʿfar (Ḥafṣ reads full idghām with ghunnah), and they note it explicitly as the
   exception to the same-word restriction on idghām; the ikhfāʾ across كهيعص and عسق is
   standard.</p>
-  <p><b>The print.</b> Page 367 shows طسٓمٓ carrying only the lāzim-madd coloring, and
-  necessarily so: the assimilating nūn exists in the letter name سين, which has no
-  glyph on the page to color. Print-style annotation is structurally unable to express
-  this rule. Only an engine that models letter names can annotate it.</p>
+  <p><b>Why the datasets are silent.</b> The assimilating nūn exists only in the letter
+  name سين and has no glyph on the page, so a scheme that marks written letters cannot
+  express this rule.</p>
   <p><b>Verdict.</b> An annotation-scope gap in both datasets, and an unavoidable one.
   These six sites are classified as a scope difference rather than as dataset errors;
   they are recorded because the underlying phenomenon, rules applying to letter names
@@ -218,13 +208,13 @@
   <h2>Summary table</h2>
   <div class="scroller"><table class="canon">
     <tr><th>group</th><th>sites</th><th>nature</th><th>decisive evidence</th><th>verdict</th></tr>
-    <tr><td class="mono">R-001</td><td class="mono">4</td><td>idghām nāqiṣ dropped</td><td>print blue class; Ṭayyibah verse line</td><td>engine stands</td></tr>
-    <tr><td class="mono">R-002</td><td class="mono">5</td><td>ٱللَّهُمَّ lām asymmetry</td><td>print blue and gray classes</td><td>engine stands</td></tr>
+    <tr><td class="mono">R-001</td><td class="mono">4</td><td>idghām nāqiṣ dropped</td><td>Tuḥfah 32 and 33; al-Jazariyyah 45</td><td>engine stands</td></tr>
+    <tr><td class="mono">R-002</td><td class="mono">5</td><td>ٱللَّهُمَّ lām asymmetry</td><td>al-Jazariyyah 43</td><td>engine's label stands; a label for the first lām is open</td></tr>
     <tr><td class="mono">R-003</td><td class="mono">51</td><td>munfaṣil ḥukmī called muttaṣil</td><td>literature by name; qaṣr test; reference's own trees</td><td>engine stands</td></tr>
     <tr><td class="mono">R-004</td><td class="mono">3</td><td>muttaṣil called munfaṣil</td><td>morphology; muttaṣil definition</td><td>engine stands</td></tr>
-    <tr><td class="mono">R-005</td><td class="mono">1</td><td>muttaṣil undercounted at 2</td><td>print red class and printed maddah</td><td>engine stands</td></tr>
+    <tr><td class="mono">R-005</td><td class="mono">1</td><td>muttaṣil undercounted at 2</td><td>Tuḥfah 43; maddah sign in the text</td><td>engine stands</td></tr>
     <tr><td class="mono">R-006</td><td class="mono">1</td><td>spurious madd at 2:72</td><td>tafsīr and iʿrāb vocalization</td><td>engine was wrong; fixed</td></tr>
-    <tr><td class="mono">R-007</td><td class="mono">6</td><td>fawātiḥ assimilation absent</td><td>qirāʾāt literature; structural limits of print annotation</td><td>scope gap, both datasets</td></tr>
+    <tr><td class="mono">R-007</td><td class="mono">6</td><td>fawātiḥ assimilation absent</td><td>qirāʾāt literature; the nūn has no written letter</td><td>scope gap, both datasets</td></tr>
     <tr><td class="mono">R-008</td><td class="mono">3</td><td>echo of the name ṣād absent</td><td>the name ends in a still dāl</td><td>engine stands</td></tr>
     <tr><td class="mono">R-009</td><td class="mono">28</td><td>pronoun's long vowel kept at a stop</td><td>rule of the pronoun hāʾ at a stop</td><td>engine was wrong; fixed</td></tr>
   </table></div>
