@@ -117,6 +117,37 @@ describe.skipIf(!present)("endings before a connecting hamzah", () => {
   });
 });
 
+describe.skipIf(!present)("an open ending before a connecting hamzah", () => {
+  // 411–412: Nāfiʿ opens dhikriya before idhhabā, as he opens li-nafsiya.
+  // The yāʾ is then a sounded consonant with fatḥah and cannot be silent.
+  it.fails("never silences a letter which carries its own vowel", () => {
+    const wrong: string[] = [];
+    for (const { sura_no: s, aya_no: a } of raw) {
+      const v = read(s, a);
+      for (const x of v.annotations) if (x.rule === "silent" && /^[يوے][\u064e-\u0650]/u.test(plain(v.chars.slice(...x.range).join("")))) {
+        // bi-ayyidin (51:47) is written with one yāʾ more than is read.
+        if (s === 51 && a === 47) continue;
+        wrong.push(`${s}:${a}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+  // 495–496: the first of the two sākins takes ḍammah for Nāfiʿ when the
+  // third letter has a lasting ḍammah (maḥẓūran unẓur), kasrah otherwise.
+  // The library says so between verses and is silent inside a verse.
+  it.fails("names the vowel of the tanwīn inside a verse as it does between verses", () => {
+    const says = (s: number, a: number, letters: string) => {
+      const v = read(s, a), at = indexOf(s, a, letters), end = v.words[at]!.end;
+      return v.annotations.filter(x => x.range[0] < end + 2 && x.range[1] >= end - 1).map(x => x.derivation).join(" ");
+    };
+    expect(says(17, 20, "مَحْظُوراً")).toMatch(/takes ḍammah/u);
+    for (const [s, a, letters] of [[6, 66, "بَعْضٍ"], [6, 100, "مُتَشَٰبِهٍ"], [7, 48, "بِرَحْمَةٍ"], [14, 28, "خَبِيثَةٍ"]] as const)
+      expect(says(s, a, letters), `${s}:${a}`).toMatch(/ḍammah/u);
+    for (const [s, a, letters] of [[2, 60, "خَيْرٌ"], [7, 158, "جَمِيعاً"], [11, 42, "نُوحٌ"]] as const)
+      expect(says(s, a, letters), `${s}:${a}`).toMatch(/kasrah/u);
+  });
+});
+
 describe.skipIf(!present)("the seven elevated letters", () => {
   // 1155: the seven are elevated by nature, whatever vowel they carry. The
   // Ḥafṣ output labels them with sukūn and with tanwīn as well.
