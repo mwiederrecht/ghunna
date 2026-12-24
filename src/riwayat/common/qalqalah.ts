@@ -7,12 +7,18 @@ export function qalqalah(reading: Reading, consumed: ReadonlySet<string>): Annot
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
     if (item.kind !== "consonant" || !QALQALAH_LETTERS.has(item.base)) return;
+    const emit = (rule: "qalqalah-kubra" | "qalqalah-sughra") => {
+      const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
+      // The written letter is ṣād; what echoes is the end of its name.
+      if (item.opening) annotation.derivation = `the dāl that ends the name ṣād is one of quṭb jad and sākin ${rule === "qalqalah-kubra" ? "at this stop → strong" : "in connection → light"} qalqalah bounce`;
+      out.push(annotation);
+    };
     // The dāl that ends the name ṣād, inside the openings and at a stop.
     if (item.opening && reading.items[index + 1]?.kind === "word-boundary" && (reading.items[index + 1] as { stop: boolean }).stop)
-      out.push(emitRule(reading, "qalqalah-kubra", item.origin, item.origin.range[1]));
-    else if (item.stopTail && item.stopMethod !== "rawm") out.push(emitRule(reading, "qalqalah-kubra", item.origin, item.origin.range[1]));
+      emit("qalqalah-kubra");
+    else if (item.stopTail && item.stopMethod !== "rawm") emit("qalqalah-kubra");
     else if (item.sakin && !item.geminated && !consumed.has(`${item.origin.word}:${item.origin.letter}`) && nextConsonant(reading, index))
-      out.push(emitRule(reading, "qalqalah-sughra", item.origin, item.origin.range[1]));
+      emit("qalqalah-sughra");
   });
   return out;
 }
