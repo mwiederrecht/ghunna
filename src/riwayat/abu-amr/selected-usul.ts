@@ -77,6 +77,8 @@ export const JINN_TWELVE_HAMZAS = {
 } as const;
 
 export const SELECTED_USUL: readonly UsulEntry[] = [
+  { id: "haulai-alihatan", lines: [209,210,211,212], duri: ["second-hamza-ya-in-connection"], susi: ["second-hamza-ya-in-connection"], scope: "haula'i alihatan in al-Anbiya, kasra then fatha. Retain initial hamza at a fresh start." },
+  { id: "sayyi-nominative", lines: [985], duri: ["final-hamza-damma"], susi: ["final-hamza-damma"], scope: "the second al-sayyi in Fatir, with al-makru. Al-Wafi distinguishes the first, genitive occurrence." },
   { id: "faqadarna-mursalat", lines: [1097], duri: ["dal-unshaddened"], susi: ["dal-unshaddened"], scope: "fa-qadarna faniama al-qadirun in al-Mursalat; Hafs reads dal unshaddened" },
   { id: "khitamuhu-misk-mutaffifin", lines: [1105], duri: ["kha-kasra-ta-fatha-alif-after-ta"], susi: ["kha-kasra-ta-fatha-alif-after-ta"], scope: "khitamuhu miskun in al-Mutaffifin; Hafs has the same reading" },
   { id: "la-yuadhdhibu-wa-la-yuthiqu-fajr", lines: [1112], duri: ["dhal-kasra-tha-kasra"], susi: ["dhal-kasra-tha-kasra"], scope: "la yuadhdhibu adhabahu ahad wa-la yuthiqu wathaqahu ahad in al-Fajr; Hafs reads kasra at both" },

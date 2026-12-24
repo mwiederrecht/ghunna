@@ -49,7 +49,7 @@ export interface IsolatedNearSite {
   second: string;
   firstVowel: "a" | "i" | "u";
   secondVowel: "a" | "i" | "u";
-  before: "moving" | "consonant-sukun" | "long-vowel";
+  before: "moving" | "consonant-sukun" | "long-vowel" | "lin";
   readings: readonly ("idgham" | "izhar")[];
   /** Each tuple is [surah, ayah, zero-based word index]. */
   reference: { duri: readonly [readonly [number, number, number], readonly [number, number, number]];
@@ -65,7 +65,7 @@ export interface NamedIdenticalSite {
   second: string;
   firstVowel: "a" | "i" | "u";
   secondVowel: "a" | "i" | "u";
-  before: "moving" | "consonant-sukun" | "long-vowel";
+  before: "moving" | "consonant-sukun" | "long-vowel" | "lin";
   lexicalCase: "ordinary" | "deleted-root-letter" | "yahzunka-kufruhu";
   readings: readonly ("idgham" | "izhar")[];
   reference: { duri: RefPair; susi: RefPair; hafs: RefPair };
@@ -83,8 +83,8 @@ export const NAMED_IDENTICAL_SITES: readonly NamedIdenticalSite[] = [
   identical("yabtaghi-ghayra", [123,124], "غ", "i", "a", "moving", "deleted-root-letter", [[3,84,1],[3,84,2]], [[3,85,1],[3,85,2]]),
   identical("yaku-kadhiban", [123,124], "ك", "u", "a", "moving", "deleted-root-letter", [[40,28,20],[40,28,21]], [[40,28,20],[40,28,21]]),
   identical("yakhlu-lakum", [123,124], "ل", "u", "a", "consonant-sukun", "deleted-root-letter", [[12,9,5],[12,9,6]], [[12,9,5],[12,9,6]]),
-  identical("ya-qawmi-mali", [125], "م", "i", "a", "consonant-sukun", "ordinary", [[40,41,0],[40,41,1]], [[40,41,0],[40,41,1]]),
-  identical("ya-qawmi-man", [125], "م", "i", "a", "consonant-sukun", "ordinary", [[11,30,0],[11,30,1]], [[11,30,0],[11,30,1]]),
+  identical("ya-qawmi-mali", [125], "م", "i", "a", "lin", "ordinary", [[40,41,0],[40,41,1]], [[40,41,0],[40,41,1]]),
+  identical("ya-qawmi-man", [125], "م", "i", "a", "lin", "ordinary", [[11,30,0],[11,30,1]], [[11,30,0],[11,30,1]]),
   identical("al-lut-hijr-first", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[15,59,1],[15,59,2]], [[15,59,1],[15,59,2]]),
   identical("al-lut-hijr-second", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[15,61,2],[15,61,3]], [[15,61,2],[15,61,3]]),
   identical("al-lut-naml", [126,127], "ل", "a", "u", "long-vowel", "ordinary", [[27,58,8],[27,58,9]], [[27,56,8],[27,56,9]]),

@@ -59,3 +59,19 @@ export const MUHTADI_SOURCE_DISAGREEMENT = {
   corroboration: ["Abu Shama vol. 1 pp. 309–310", "al-Nashr vol. 2 p. 183", "al-Taysir in al-Isra and al-Kahf"],
   note: "Abu Shama says the al-Araf form has a written ya agreed by all; this flags the differing al-Wafi transcription rather than treating it as a third omitted-ya site.",
 } as const;
+
+/** 421–422, 439. The connected and stopped forms belong to one
+ * transmission. A route correction is not an extra independent choice
+ * of stop. Al-Taysīr explicitly gives Abū Shuʿayb retention in both
+ * states and quotes Abū Ḥamdūn separately at al-Zumar. */
+export function addedYa(id: string, transmitter: "duri" | "susi") {
+  if (id === DISPUTED_YA_ZAIDA.id) {
+    const omission = { continuation: "omit", stop: "omit" } as const;
+    return { lines: [421, 422, 439], readings: [omission],
+      ...(transmitter === "susi" ? { disagreement: DISPUTED_YA_ZAIDA } : {}) };
+  }
+  const entry = SELECTED_YA_ZAIDA.find(x => x.id === id);
+  if (!entry) throw new RangeError("unknown added ya");
+  return { lines: [421, 422, entry.line], readings: entry.continuation.flatMap(continuation =>
+    entry.stop.map(stop => ({ continuation, stop }))) };
+}

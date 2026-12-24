@@ -27,6 +27,9 @@ export interface GreatIdghamInput {
   boundary: "within-word" | "between-words";
   /** False at a stop; cross-verse junctions must be supplied explicitly. */
   connected: boolean;
+  /** Al-Wāfī 116 requires contact in the rasm as well as in sound.
+   * Set false if a written intervening letter was dropped in connection. */
+  adjacentInScript?: boolean;
   first: string;
   second: string;
   firstVowel: Vowel;
@@ -56,6 +59,8 @@ export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
   if (input.transmitter !== "susi" && !(c === "bayyata-taifatun" && input.boundary === "between-words" && a === "ت" && b === "ط"))
     return none("al-Duri reads izhar except in the named farsh case", 116);
   if (input.boundary === "between-words" && !input.connected) return none("a stop separates the sounds", 118);
+  if (input.adjacentInScript === false) return none("an intervening written letter prevents contact", 116);
+  if (a === "ء" || b === "ء" || a === "ا" || b === "ا") return none("hamza and alif are outside this chapter", 116, 202);
   if (input.firstVowel === "sukun" || input.secondVowel === "sukun") return none("both underlying sounds must be moving", 116, 118);
   if (c === "bayyata-taifatun" && (input.firstVowel !== "a" || input.secondVowel !== "a"))
     return none("the named form has fatha on both letters", 602);
@@ -69,6 +74,8 @@ export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
     else return none("no cited within-word case", 117, 132, 133, 134, 135);
   } else {
     if (c === "yahzunka-kufruhu") return none("the kaf in yahzunka is shown", 122);
+    if (c === "jiti-shayan" && (a !== "ت" || b !== "ش" || input.firstVowel !== "i"))
+      return none("only the kasra of feminine address is excepted", 148);
     // The exceptional feminine address in Maryam has two narrated readings.
     if (input.firstHasTanwin || input.firstHasShaddah || (input.firstIsPersonalTa && c !== "jiti-shayan"))
       return none("tanwin, shaddah, or personal ta prevents assimilation", 120, 121, 138);
@@ -107,7 +114,7 @@ export function greatIdgham(input: GreatIdghamInput): GreatIdghamResult {
   const articulation: ("complete" | "rawm" | "ishmam" | "ikhtilas" | "ikhfa")[] = a === "م" && b === "ب" ? ["ikhfa"] : ["complete"];
   const labialException = (a === "ب" || a === "م") && (b === "ب" || b === "م");
   if (!labialException && input.firstVowel !== "a") {
-    articulation.push("rawm");
+    if (before !== "consonant-sukun") articulation.push("rawm");
     if (input.firstVowel === "u") articulation.push("ishmam");
   }
   if (before === "consonant-sukun") articulation.unshift("ikhtilas");

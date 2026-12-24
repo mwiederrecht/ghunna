@@ -89,3 +89,29 @@ export const SAKIN_HAMZA_EXCEPTION_FAMILIES = [
   { family: "musada", classification: "musada", occurrences: 2, lines: [220] },
   { family: "barikum", classification: "barikum", occurrences: 2, lines: [221] },
 ] as const satisfies readonly { family: string; classification: SakinHamzaClass; occurrences: number; lines: readonly number[] }[];
+
+/** Al-Wāfī 216–221. Use the lexical form before replacement, all seats
+ * represented by ء. Only the indicated radical is excepted. The two
+ * instances of يشأ before waṣl have a helping kasra in continuation. */
+export function hamzaException(key: string, index: number, surah: number) {
+  if (key[index] !== "ء" || key.lastIndexOf("ء") !== index) return undefined;
+  const family =
+    /^تسء(?:هم|كم)$/u.test(key) ? "tasu" :
+    key === "نشء" ? "nasha" :
+    key === "يشء" ? "yasha" :
+    key === "ويهيء" ? "yuhayyi" :
+    key === "ننسءها" ? "nansaha" :
+    key === "ينبء" ? "yunabba" :
+    key === "وهيء" ? "hayyi" :
+    key === "ءنبءهم" ? "anbihum" :
+    key === "نبءنا" ? "nabbina" :
+    key === "نبء" && surah === 15 ? "nabbi-ibadi" :
+    /^و?نبءهم$/u.test(key) ? "nabbihum" :
+    key === "ءرجءه" ? "arjih" :
+    key === "اقرء" ? "iqra" :
+    /^(?:وتءوي|تءويه)$/u.test(key) ? "tuwi" :
+    key === "ورءيا" && surah === 19 ? "riyan" :
+    key === "مءصدة" ? "musada" :
+    key === "بارءكم" ? "barikum" : undefined;
+  return SAKIN_HAMZA_EXCEPTION_FAMILIES.find(x => x.family === family);
+}

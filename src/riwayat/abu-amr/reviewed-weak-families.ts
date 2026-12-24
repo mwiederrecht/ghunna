@@ -45,3 +45,36 @@ export const REVIEWED_WEAK_FAMILY_SITES: readonly ReviewedWeakFamilySite[] = [
   site("two-hamzas-i", [34,40,6], [34,40,6]), site("two-hamzas-i", [38,14,2], [38,15,2]),
   site("two-hamzas-i", [43,84,3], [43,84,3]),
 ];
+
+/** Connected readings for the remaining lexical contrasts. These are
+ * occurrence anchors for existing rules, not a second copy of those rules.
+ * The three redundant alifs concern spelling only (no claim of a variant
+ * reading). Verse numbers follow the two different counting traditions. */
+export const WORD_CONTRASTS = [
+  ["dakkan-araf-kahf", 18,94,10,98],
+  ["qul-rabbi-anbiya-two", 21,4,0,4],
+  ["haulai-alihatan", 21,98,3,99],
+  ["lu-luin-hajj-fatir", 22,21,18,23],
+  ["sayaquluna-allahu-two", 23,88,1,87],
+  ["sayaquluna-allahu-two", 23,90,1,89],
+  ["dirriun-nur", 24,35,15,35],
+  ["wa-kullun-atuhu", 27,89,16,87],
+  ["al-nashaa-three", 29,19,11,20],
+  ["athari-rahmati-allah", 30,49,2,50],
+  ["al-tanaush", 34,52,5,52],
+  ["lu-luin-hajj-fatir", 35,33,9,33],
+  ["sayyi-nominative", 35,43,8,43],
+  ["wa-ukharu-min-shaklihi", 38,57,0,58],
+  ["ibadi-la-khawf-zukhruf", 43,68,0,68],
+  ["husnan-ahqaf", 46,14,3,15],
+  ["al-nashaa-three", 53,46,2,47],
+  ["al-nashaa-three", 56,65,2,62],
+  ["ataakum-hadid", 57,22,8,23],
+  ["ansaran-lillah-saff", 61,14,4,14],
+  ["ansaran-lillah-saff", 61,14,5,14],
+  ["qala-innama-adu-jinn", 72,20,0,20],
+  ["idha-dabara-muddaththir", 74,33,2,33],
+  ["huzuan-kufuan", 112,4,3,4],
+] as const;
+
+export const SPELLING_ALIFS = [[9,47,7], [37,68,3], [59,13,0]] as const;
