@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, basename, dirname } from "node:path";
 import { RULE_META } from "../src/rules/meta.js";
-import type { RuleId } from "../src/annotation.js";
+import type { HafsRuleId, RuleId } from "../src/annotation.js";
 
 const SITE = "https://ghunna.com";
 const OUT = "site/public";
@@ -152,9 +152,9 @@ const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; i
   if (missing.length) throw new Error(`rules page missing: ${missing.join(", ")}`);
   if (covered.size !== all.length) throw new Error("rules page lists unknown rules");
 }
+const isHafsRule = (id: RuleId): id is HafsRuleId => Object.hasOwn(RULE_META, id);
 function ruleCard(id: RuleId, lang: Lang): string {
-  if (id === "madd-lin-mahmuz") throw new Error("Warsh metadata is not part of the Ḥafṣ site catalog");
-  if (id === "naql" || id === "taqlil" || id === "lam-taghliz" || id === "lam-tarqiq" || id === "izhar-mutajanisayn" || id === "ibdal-hamzah" || id === "tashil-hamzah" || id === "hamzatayn-kalima" || id === "hamzatayn-kalimatayn" || id === "dhawat-al-ya" || id === "sila-mim-jam" || id === "sila-ha-kinayah" || id === "qasr-ha-kinayah" || id === "fath-ra" || id === "surah-boundary" || id === "ya-idafah" || id === "ya-zaidah" || id === "ishmam-vowel" || id === "taamanna" || id === "imala-kubra" || id === "waqf-vowel" || id === "waqf-ta-marbuta" || id === "idgham-riwayah" || id === "izhar-riwayah" || id === "ikhtilas" || id === "waqf-rasm" || id === "tahqiq-hamzah") throw new Error("Warsh metadata is not part of the Ḥafṣ site catalog");
+  if (!isHafsRule(id)) throw new Error("this rule is not part of the Ḥafṣ site catalog");
   const m = RULE_META[id];
   const src = POEMS[m.citation.text as keyof typeof POEMS];
   const couplets = m.citation.lines.map((n) => {
