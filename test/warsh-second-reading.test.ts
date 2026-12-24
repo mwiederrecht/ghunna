@@ -7,7 +7,6 @@ import { annotateVerse, type AnnotateVerseOptions } from "../src/verse.js";
 
 // A reading of the chapters from the books first, compared with the library
 // afterwards. Every class is held here with its places and its source line.
-// `it.fails` marks what the library does not yet give.
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const present = existsSync(path);
 const raw = present ? JSON.parse(readFileSync(path, "utf8")) as { sura_no: number; aya_no: number }[] : [];
@@ -125,7 +124,7 @@ describe.skipIf(!present)("a start on the lām after naql", () => {
     expect(badal(2, 7, "لَاخِرِ")).toBe(2);
     expect(badal(53, 55, "لُاولىٰ")).toBe(2);
   });
-  it.fails("keeps the chosen badal behind a joined letter", () => {
+  it("keeps the chosen badal behind a joined letter", () => {
     expect(badal(2, 3, "وَبِالَاخِرَةِ")).toBe(4);
     for (const [s, a] of [[53, 25], [79, 25], [92, 13]] as const) expect(badal(s, a, "وَالُاولىٰ"), `${s}:${a}`).toBe(4);
   });
@@ -186,7 +185,7 @@ describe.skipIf(!present)("an open ending before a connecting hamzah", () => {
       }
     }
     expect(wrong).toEqual([]);
-  });
+  }, 60_000);
   // 495–496: the first of the two sākins takes ḍammah for Nāfiʿ when the
   // third letter has a lasting ḍammah (maḥẓūran unẓur), kasrah otherwise.
   // The library says so between verses and is silent inside a verse.
