@@ -114,7 +114,7 @@ export function wordRule(reader: Transmitter): WordRule {
       if (zaida.poemLines[0] === 429 && end.base !== 0x0646) positions = positions.slice(0, -1);
       if (selected === "ithbat") positions = [...positions, { ...long(end, YEH), range: (written ?? end).range }];
       if (zaida.bazzi.connected[0] === "retained" || zaida.qunbul.connected[0] === "retained")
-        choice(end, { rule: "ya-zaidah", name: YA_ZAIDAH, selected, options: ways.map(name), poemLines: zaida.poemLines,
+        choice(written ?? end, { rule: "ya-zaidah", name: YA_ZAIDAH, selected, options: ways.map(name), poemLines: zaida.poemLines,
           description: selected === "ithbat" ? "the yāʾ that is not written is read here" : "the yāʾ is left out here, as it is written" });
     }
     stopForm(reader, word, site, positions, choice, (changed) => { positions = changed; });

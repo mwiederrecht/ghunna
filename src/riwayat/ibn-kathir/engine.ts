@@ -18,7 +18,7 @@ import { taamannaReading } from "../common/taamanna.js";
 import { crossPolicy, inWordPolicy, joinedWaw } from "./hamzas.js";
 import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, interrogativeArticle, MERGER_PAIRS, nakhluqkum, namedTashil, openTaStop, specialMergers } from "./junctions.js";
 import type { Transmitter } from "./lexical.js";
-import { checkOptions } from "./options.js";
+import { checkOptions, waysOf } from "./options.js";
 import { ibnKathirReader } from "./reading.js";
 
 const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
@@ -41,10 +41,18 @@ const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
       allaiYaisna(reader), nakhluqkum,
       (reading, chosen) => withMergerPartners(reading, MERGER_PAIRS, chosen),
     ],
-    ...output, label: (annotations, chosen) => joinedWays(output.label!(annotations, chosen)),
+    ...output, label: (annotations, chosen) => joinedWays(output.label!(annotations, chosen)).map(preferredFirst),
   };
 };
 export const BAZZI_PROFILE = profile("bazzi", BAZZI), QUNBUL_PROFILE = profile("qunbul", QUNBUL);
+
+const LENGTH_OPTIONS = { "madd-arid-lissukun": "maddArid", "madd-lin": "maddLinStop" } as const;
+/** The lengths before a sukūn of stopping, in this recitation's order. */
+function preferredFirst(entry: Annotation): Annotation {
+  const option = LENGTH_OPTIONS[entry.rule as keyof typeof LENGTH_OPTIONS];
+  if (!option || !entry.wajh || entry.wajh.options.length < 3) return entry;
+  return { ...entry, wajh: { selected: entry.wajh.selected, options: waysOf("bazzi", option).map((way) => `${way === "qasr" ? 2 : way} ḥarakāt`) } };
+}
 
 /** The alif of lā in 744 has one entry, which gives its length and its ways. */
 function joinedWays(annotations: readonly Annotation[]): Annotation[] {

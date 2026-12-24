@@ -54,7 +54,9 @@ export const OPTIONS = {
   yunadiStop: both(["ithbat", "hadhf"], [1045], "the stop on yunādi has the yāʾ or leaves it out"),
   wadiStop: { bazzi: ["ithbat"], qunbul: ["ithbat", "hadhf"], poemLines: [427], why: "Qunbul stops on bi-l-wādi with or without the yāʾ, al-Bazzī with it" },
   salsilaStop: { bazzi: ["qasr", "madd"], qunbul: ["qasr"], poemLines: [1093, 1094], why: "al-Bazzī stops on salāsila with the lām or an alif, Qunbul with the lām" },
-  raFirq: both(["tafkhim", "tarqiq"], [350, 351], "the rāʾ of firq has both weights"),
+  // Al-Nashr 2:103: both are sound, the texts for the thin rāʾ are many, and
+  // al-Dānī calls it the accepted one.
+  raFirq: both(["tarqiq", "tafkhim"], [350, 351], "the rāʾ of firq has both weights"),
   raMisrStop: both(["tafkhim", "tarqiq"], [355, 356, 357], "the rāʾ of Miṣr has both weights at a stop"),
   raQitrStop: both(["tarqiq", "tafkhim"], [355, 356, 357], "the rāʾ of al-qiṭr has both weights at a stop"),
   stopVowel: both(["sukun", "rawm", "ishmam"], [365, 367, 368, 369], "a stop is made with sukūn, rawm or ishmām"),

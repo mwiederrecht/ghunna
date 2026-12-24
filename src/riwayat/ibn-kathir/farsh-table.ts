@@ -940,7 +940,7 @@ export const FARSH: readonly FarshRuling[] = [
     ] },
   { id: "mubayyin", poemLines: [595],
     note: "Mubayyina and mubayyinatin in the cited singular and plural forms: ya fath.",
-    everywhere: { from: /^(مُبَي)ِّن(?=َ(?:ةٖ|ٰتٖ)$)/u, to: "$1َّن" },
+    everywhere: { from: /^(مُبَي)ِّن(?=َ(?:ة[\u0656\u064d]|ٰت[\u0656\u064d])$)/u, to: "$1َّن" },
     words: [] },
   { id: "muhsanat", poemLines: [596],
     note: "Every plural muhsanat, including the first wa-l-muhsanatu mina al-nisa: sad fath.",

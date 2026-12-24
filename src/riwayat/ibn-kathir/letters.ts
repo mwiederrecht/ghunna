@@ -27,7 +27,7 @@ export const spelled = (word: Word): string => word.letters.map((letter) => Stri
 const CLASSES = [new Set([...HAMZA_FAMILY, ALEF, HAMZAT_WASL]), new Set([ALEF, DAGGER_ALIF, HAMZAT_WASL, ALEF_MAKSURA]),
   new Set([YEH, ALEF_MAKSURA, SMALL_YEH, YEH_HAMZA]), new Set([WAW, SMALL_WAW, WAW_HAMZA])];
 const distance = (letter: Pick<Letter, "base">, printed: ReadingPosition) => letter.base === printed.base ? 0 :
-  CLASSES.some((same) => same.has(letter.base) && same.has(printed.base)) ? 0.4 : 1.9;
+  HAMZA_FAMILY.has(letter.base) && HAMZA_FAMILY.has(printed.base) ? 0.2 : CLASSES.some((same) => same.has(letter.base) && same.has(printed.base)) ? 0.4 : 1.9;
 
 /** Pair the letters in order at the least distance. A pair is an index into
  * each list, or undefined where one side has no such letter. */
@@ -62,12 +62,14 @@ export function place(letters: readonly Letter[], printed: readonly ReadingPosit
     const at = { word, letter: out.length, range };
     if (i !== undefined) {
       const { base, vowel, tanwin, shadda, sukun } = sounds[i]!;
-      out.push({ ...at, base, vowel, tanwin, shadda: i > 0 && shadda, sukun, silent: null });
+      // Inside a word the small letter is an ordinary long vowel, no link.
+      const letter = i < sounds.length - 1 ? base === SMALL_WAW ? WAW : base === SMALL_YEH ? YEH : base : base;
+      out.push({ ...at, base: letter, vowel, tanwin, shadda: i > 0 && shadda, sukun, silent: null });
     } else if (own) {
       // A small letter is a long vowel that the lexical form leaves out. Any
       // other letter without a sound in the reading is a silent carrier.
       const long = own.base === SMALL_WAW && out.at(-1)?.vowel === "damma" || own.base === SMALL_YEH && out.at(-1)?.vowel === "kasra";
-      out.push({ ...at, base: own.base, vowel: null, tanwin: null, shadda: false, sukun: false, silent: long ? null : "always" });
+      out.push({ ...at, base: !long || j === written.length - 1 ? own.base : own.base === SMALL_WAW ? WAW : YEH, vowel: null, tanwin: null, shadda: false, sukun: false, silent: long ? null : "always" });
     }
   }
   if (link) out.push({ ...link, letter: out.length, vowel: null, tanwin: null, shadda: false, sukun: false, silent: link.base === SMALL_WAW && out.at(-1)?.base === MEEM ? "link" : null });
