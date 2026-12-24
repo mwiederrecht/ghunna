@@ -320,8 +320,8 @@ function rail(lang: Lang, current: string): string {
 <aside class="rail">
   <a class="wordmark" href="${lang === "en" ? "/" : "/ar/"}">ghunna<span class="dot" aria-hidden="true"></span></a>
   <div class="tag">${L.tag}</div>
-  <a class="langswitch" href="${otherHref}" hreflang="${lang === "en" ? "ar" : "en"}">${L.switchLabel}</a>
-  <nav>
+  <a class="langswitch" href="${otherHref}" hreflang="${lang === "en" ? "ar" : "en"}" lang="${lang === "en" ? "ar" : "en"}">${L.switchLabel}</a>
+  <nav aria-label="${lang === "en" ? "Pages" : "الصفحات"}">
   ${NAV.map((g) => `<h5>${g.group[lang]}</h5>
   ${g.items.map((it) =>
     `<a class="nav" href="${relHref(lang, it.id)}"${it.id === current ? ' aria-current="page"' : ""}>${it.label[lang]}</a>`).join("\n  ")}`).join("\n  ")}
@@ -368,16 +368,53 @@ function shell(lang: Lang, id: string, titleText: string, body: string): string 
 <style>${css}</style>
 </head>
 <body>
+<a class="skip" href="#main">${lang === "en" ? "Skip to the text" : "تخطَّ إلى النص"}</a>
 ${rail(lang, id)}
-<main><div class="content">
+<main id="main" tabindex="-1"><div class="content">
 ${body}
 <footer class="page-foot">
   <div class="rule-acc"></div>
-  <p style="max-width:none">${L.footer}</p>
+  <p style="max-width:none">${reach(L.footer, lang)}</p>
 </footer>
 </div></main>
 </body>
 </html>`;
+}
+
+/**
+ * What a keyboard and a screen reader need, added to every page in one place:
+ * code blocks and wide tables can be reached with Tab (then the arrow keys scroll
+ * them), an empty corner cell is not a heading, and text in the other script says
+ * which language it is, so it is read with the right voice.
+ */
+function reach(body: string, lang: Lang): string {
+  let code = 0;
+  body = body
+    .replace(/<pre>/g, () => `<pre tabindex="0" role="group" aria-label="${lang === "en" ? "Code" : "شيفرة"} ${++code}">`)
+    .replace(/<div class="scroller">/g, `<div class="scroller" tabindex="0" role="group" aria-label="${lang === "en" ? "Table" : "جدول"}">`)
+    .replace(/<th([^>]*)>\s*<\/th>/g, "<td$1></td>");
+  // an Arabic page: elements with only Latin letters in them (transliteration, the English reason)
+  if (lang !== "en") return body.replace(/<(span|div|p)((?:\s[^<>]*)?)>([^<]*)(?=<\/\1>)/g, (all, tag, attrs, text) =>
+    (text.match(/[A-Za-z]/g) ?? []).length > 3 * (text.match(/[\u0600-\u06ff]/g) ?? []).length + 2 && !/\slang=/.test(attrs) && !/class="c"/.test(attrs) ? `<${tag}${attrs} lang="en">${text}` : all);
+  const AR = "\\u0600-\\u06ff\\u0750-\\u077f\\ufb50-\\ufdff\\ufe70-\\ufeff";
+  const run = new RegExp(`[${AR}](?:[${AR}\\u200c-\\u200f\\u25cc\\s،؛.,:…()«»ۖ-۩]*[${AR}])?`, "g");
+  // an element that opens straight into Arabic with no Latin letters before its end
+  body = body.replace(/<(span|p|td|div|h2|h3|li|strong|b)((?:\s[^<>]*)?)>([^<]*)(?=<\/\1>)/g, (all, tag, attrs, text) =>
+    new RegExp(`[${AR}]`).test(text) && !/[A-Za-z]{2}/.test(text) && !/\slang=/.test(attrs) ? `<${tag}${attrs} lang="ar">${text}` : all);
+  // Arabic inside an English sentence
+  let skip = 0;
+  const open: boolean[] = [];
+  return body.replace(/<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>|[^<]+/g, (t, close, tag, attrs, self) => {
+    if (t.startsWith("<!--")) return t;
+    if (tag) {
+      if (/^(br|hr|img|input|meta|link|wbr|col|source)$/i.test(tag) || self) return t;
+      if (close) { if (open.pop()) skip--; return t; }
+      const off = /^(pre|svg|script|style|title|option|textarea)$/i.test(tag) || /\slang="ar"/.test(attrs);
+      open.push(off); if (off) skip++;
+      return t;
+    }
+    return skip ? t : t.replace(run, (r) => `<span lang="ar">${r}</span>`);
+  });
 }
 
 // ============ build ============
@@ -400,7 +437,7 @@ for (const lang of ["en", "ar"] as Lang[]) {
       ? join(OUT, id + ".html")
       : join(OUT, "ar", id === "index" ? "index.html" : id + ".html");
     mkdirSync(dirname(outPath), { recursive: true });
-    writeFileSync(outPath, shell(lang, id, titleText, body));
+    writeFileSync(outPath, shell(lang, id, titleText, reach(body, lang)));
     routesBuilt.push({ route: relHref(lang, id), lang });
     n++;
   }
