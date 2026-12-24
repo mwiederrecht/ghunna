@@ -21,7 +21,7 @@ export function linRules(reading: Reading, params: RiwayahParams): Annotation[] 
     const choice = params.maddLinStop ?? "qasr";
     const counts = choice === "qasr" ? 2 : choice;
     annotation.counts = counts;
-    annotation.wajh = { selected: String(counts), options: ["2", "4", "6"] };
+    annotation.wajh = { selected: String(counts), options: ["6", "4", "2"] };
     out.push(annotation);
   });
   return out;

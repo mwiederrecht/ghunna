@@ -36,7 +36,7 @@ export function divineNameMaddRules(reading: Reading, params: RiwayahParams): An
     annotation.derivation = `the Name has a long alif after its lām, which is not written${stopped ? "; the hāʾ after it is sākin at this stop" : ""}`;
     annotation.waqfDependent = true;
     annotation.counts = stopped ? params.maddArid ?? 2 : 2;
-    if (stopped) annotation.wajh = { selected: String(annotation.counts), options: ["2", "4", "6"] };
+    if (stopped) annotation.wajh = { selected: String(annotation.counts), options: ["6", "4", "2"] };
     return [annotation];
   });
 }
