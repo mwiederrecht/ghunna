@@ -29,11 +29,11 @@ export interface RiwayahParams {
   saktSites: readonly SaktSite[];
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
-  /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
+  /** Warsh līn-mahmūz choice in ḥarakāt. */
   maddLinMahmuz?: 4 | 6;
   /** Līn before a non-hamzah stop: qaṣr means no added extension. */
   maddLinStop?: "qasr" | 4 | 6;
-  /** Experimental Warsh badal choice in ḥarakāt. */
+  /** Warsh badal choice in ḥarakāt. */
   maddBadal?: 2 | 4 | 6;
   /** Dhawāt al-yāʾ reading. */
   dhawatAlYa?: "fath" | "taqlil";
@@ -134,7 +134,7 @@ export const HAFS_SHATIBIYYAH: RiwayahParams = {
   saktSites: HAFS_SAKT_SITES,
 };
 
-/** Experimental partial implementation: see docs/riwayat/warsh.md. */
+/** Its coverage and limits: docs/riwayat/warsh.md. */
 export const WARSH_AZRAQ: RiwayahParams = {
   id: "warsh-azraq-shatibiyyah",
   name: { arabic: "ورش عن نافع من طريق الأزرق من الشاطبية", english: "Warsh ʿan Nāfiʿ, al-Azraq (al-Shāṭibiyyah)" },

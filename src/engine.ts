@@ -27,7 +27,7 @@ import {
 import type { AlignmentWordGroup } from "./riwayat/common/alignment-groups.js";
 
 export interface AnnotateOptions {
-  /** Riwāyah selection. Warsh support is experimental and incomplete. */
+  /** Riwāyah selection. Warsh: see docs/riwayat/warsh.md. */
   riwayah?: RiwayahParams;
   /** Verse context for rules that depend on the sūrah and verse ending. */
   verseRef?: { surah: number; ayah: number };

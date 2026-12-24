@@ -28,10 +28,10 @@ A pure-TypeScript derivation engine for classical tajweed, riwāyat **Ḥafṣ �
 ʿĀṣim**, ṭarīq al-Shāṭibiyyah. Zero runtime dependencies; identical in browser
 and Node; ESM + CJS.
 
-An experimental Warsh al-Azraq pass accepts caller-supplied KFGQPC text through
-`WARSH_AZRAQ` and `loadRiwayahCorpus`. It is incomplete and must not yet be
-used for teaching or production; see [its documentation](docs/riwayat/warsh.md)
-and [unresolved cases](RESIDUE-WARSH.md). KFGQPC text is not bundled.
+A Warsh al-Azraq pass accepts caller-supplied KFGQPC text through
+`WARSH_AZRAQ` and `loadRiwayahCorpus`. It is a release candidate. Read
+[its documentation](docs/riwayat/warsh.md) and [open questions](RESIDUE-WARSH.md)
+before teaching from it. KFGQPC text is not bundled.
 
 ## Why this library is different
 
@@ -100,7 +100,7 @@ the riwāyah parameter set (`HAFS_SHATIBIYYAH`, including the four transmitted
 sakt sites, which the engine applies as data; they are not derivable and not
 read from any hint).
 
-`RULE_META` is the original Ḥafṣ catalog. The experimental Warsh annotations
+`RULE_META` is the original Ḥafṣ catalog. The Warsh annotations
 carry their own names, derivations and citations on each result; Warsh-only
 rule IDs are not yet entries in that catalog.
 
@@ -144,4 +144,4 @@ assimilation · hamzat al-waṣl (silent in flow; start-vowel rules when startin
 ## Status
 
 Phase 1 (core rules) + Phase 2 (waqf model) for Ḥafṣ are corpus-verified.
-Warsh remains experimental and incomplete, as described above.
+Warsh is a release candidate, as described above.

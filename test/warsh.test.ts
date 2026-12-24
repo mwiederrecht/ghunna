@@ -10,7 +10,7 @@ import { renderWarshMarkAudit } from "../tools/riwayat/mark-audit.js";
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const opts = { riwayah: WARSH_AZRAQ };
 
-describe("experimental Warsh nūn pass", () => {
+describe("Warsh pass", () => {
   it("recognizes the five explicitly implemented cases", () => {
     const examples = [
       ["مِنْ خَيْرٍ", "izhar-halqi"],

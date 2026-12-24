@@ -17,7 +17,7 @@ function word(s: number, a: number, part: string, mode: "continue" | "stop" = "c
   return { word: found!, annotations: verse.annotations.filter(x => x.range[0] >= found!.start && x.range[0] < found!.end) };
 }
 const has = (annotations: Annotation[], rule: RuleId) => annotations.some(a => a.rule === rule);
-describe.skipIf(!corpus)("run 5 letter-level regressions", () => {
+describe.skipIf(!corpus)("letter-level readings", () => {
   it("does not make the article carrier or naql seat into an extra long vowel", () => {
     for (const [s, a, part] of [[2,32,"وَالَارْضِ"],[3,133,"وَالَارْضُ"],[55,25,"وَالِاكْرَامِ"]] as const) {
       const x = word(s,a,part); expect(has(x.annotations,"naql")).toBe(true);

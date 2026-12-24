@@ -1,4 +1,5 @@
-/** Experimental partial Warsh pass: see docs/riwayat/warsh.md for omissions. */
+/** The Warsh pass: every rule for one performance, in the order they depend
+ * on each other. Coverage and limits: docs/riwayat/warsh.md. */
 import type { Annotation, HafsRuleId, RuleId } from "../../annotation.js";
 import { mergeWarshModes } from "./both.js";
 import { openingMimAllahWeight, openingMimBeforeAllah } from "./opening-mim-wasl.js";

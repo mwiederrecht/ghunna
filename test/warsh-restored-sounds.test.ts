@@ -99,6 +99,12 @@ describe.skipIf(!corpus)("sounds restored or dropped at a stop or a start", () =
     }
   });
 
+  it("offers no rawm where the kasrah only separates two sākin letters (373)", () => {
+    // Imperative jāhid and feminine past iltaffat, both before the article.
+    for (const [s, a, i] of [[9,74,2],[66,9,2],[75,28,0]] as const)
+      expect(rules(on(s, a, i, { stopAt: i }).all), `${s}:${a}`).not.toContain("waqf-vowel");
+  });
+
   it("names both rāʾ weights at a stop on fa-sri, light first (al-Nashr II, 110–111)", () => {
     for (const [s, a, i] of [[11,80,8],[15,65,0],[44,22,0]] as const) {
       const at = (riwayah = WARSH_AZRAQ as typeof WARSH_AZRAQ) => on(s, a, i, { stopAt: i, riwayah }).all.filter(x => x.rule.startsWith("ra-"));
