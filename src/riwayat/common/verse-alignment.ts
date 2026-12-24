@@ -7,6 +7,10 @@ import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WA
 type Indexed = { ayah: number; index: number; word: Word };
 const cache = new WeakMap<RiwayahCorpus, Map<number, Map<number, Array<Word | undefined>>>>();
 
+const places = new WeakMap<Word, string>();
+/** Where the aligned lexical word stands: sūrah:āyah:word, Kūfan count. */
+export const lexicalPlace = (word: Word | undefined): string | undefined => word && places.get(word);
+
 /** Match a source sākin/tanwīn predecessor to the written transfer. This
  * deliberately ignores source and target outcome-sign fields. */
 export function naqlPredecessorMatches(target:Word,source:Word,targetNext:Word,sourceNext:Word):boolean {
@@ -66,7 +70,10 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
     }
     for (let a = 1; ; a++) {
       const text = tanzil.get(`${surah}|${a}`); if (text === undefined) break;
-      for (const word of tokenize(text).words) source.push({ ayah: a, index: word.index, word });
+      for (const word of tokenize(text).words) {
+        source.push({ ayah: a, index: word.index, word });
+        places.set(word, `${surah}:${a}:${word.index}`);
+      }
     }
     const pairs = alignWords(warsh.map(x => x.word), source.map(x => x.word));
     byAyah = new Map();

@@ -47,6 +47,8 @@ export interface RiwayahParams {
   rabbiFussilat?: "fath" | "sukun";
   /** The two added yāʾs of al-dāʿi idhā daʿāni share a reading (436). */
   daaiDaani?: "hadhf" | "ithbat";
+  /** Qālūn at al-talāq and al-tanād in Ghāfir (435). */
+  talaqTanad?: "hadhf" | "ithbat";
   nimma?: "ikhtilas" | "sukun";
   taaddu?: "ikhtilas" | "sukun";
   yahiddi?: "ikhtilas" | "sukun";

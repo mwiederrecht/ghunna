@@ -1,5 +1,6 @@
 import { QALUN } from "../../riwayah.js";
 import { farshTable } from "../common/farsh-table.js";
+import { extraYa, possessiveYa } from "../common/possessive-ya.js";
 import { wordReader, type ReaderTables, type WordContext, type WordFamily, type WordRule } from "../common/word-reader.js";
 import { qalunAhaba, QALUN_AHABA } from "./ahaba.js";
 import { qalunAimmahHamzah } from "./aimmah.js";
@@ -7,7 +8,6 @@ import { qalunAlan, QALUN_ALAN } from "./alan.js";
 import { qalunAllai } from "./allai.js";
 import { qalunAraayta } from "./araayta.js";
 import { qalunAshhadu, QALUN_ASHHADU } from "./ashhadu.js";
-import { qalunAtani, QALUN_ATANI } from "./atani.js";
 import { QALUN_FARSH } from "./farsh-readings.js";
 import { qalunHaAntum } from "./ha-antum.js";
 import { qalunHaPolicy, qalunHaWord, QALUN_HA_WORDS, QALUN_YARAHU, qalunYarahuWord } from "./ha-kinayah.js";
@@ -17,7 +17,6 @@ import { QALUN_HUZUWAN_FAMILIES } from "./huzuwan.js";
 import { QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunNabi, qalunNabiJunction } from "./nabi.js";
 import { qalunOpening } from "./opening.js";
 import { qalunPlainAlan } from "./plain-alan.js";
-import { qalunOpenYa } from "./possessive-ya.js";
 import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
 import { QALUN_REDUCED_VOWELS, qalunReducedVowel } from "./reduced-vowels.js";
 import { qalunRiyan } from "./riyan.js";
@@ -26,9 +25,7 @@ import { QALUN_TADHAKKAR, qalunTadhakkar } from "./tadhakkar.js";
 import { QALUN_TRIPLE_HAMZA, qalunTripleHamza } from "./triple-hamza.js";
 import { qalunUlaReading } from "./ula.js";
 import { QALUN_VOWEL_FAMILIES } from "./vowel-farsh.js";
-import { qalunMahyaya } from "./yaat.js";
 import { QALUN_ZAKARIYYA, qalunZakariyya } from "./zakariyya.js";
-import { QALUN_ZIYADA, qalunZiyada } from "./ziyada.js";
 
 type Place = { readonly surah?: number; readonly ayah?: number; readonly word?: number };
 const isAt = ({ ref, index }: WordContext, place: Place) => ref?.surah === place.surah && ref?.ayah === place.ayah && index === place.word;
@@ -36,10 +33,24 @@ const isAt = ({ ref, index }: WordContext, place: Place) => ref?.surah === place
 const withChoice = <C, M>(result: { items: NonNullable<ReturnType<WordRule>>["items"]; choice?: C; madd?: M } | undefined) =>
   result && { ...(result.items ? { items: result.items } : {}), ...(result.choice ? { choices: [result.choice] } : {}), ...(result.madd ? { maddOverrides: [result.madd] } : {}) };
 
+const FAMILIES: readonly WordFamily[] = [
+  QALUN_HUWA_HIYA, ...QALUN_VOWEL_FAMILIES, ...QALUN_HUZUWAN_FAMILIES, { entry: QALUN_HUZN, edits: qalunHuzn }, { edits: qalunAimmahHamzah },
+];
+
+/** 427–429, 435–436. Where both ways are transmitted, al-Wāfī names the one
+ * that is read; the other stays available and named. */
+const extra = extraYa("Q", FAMILIES, ({ params, stop }, { lines }) => {
+  if (stop) return { selected: params.ataniStop };
+  if (lines.includes(436)) return { selected: params.daaiDaani };
+  if (lines.includes(435)) return { selected: params.talaqTanad, note: "the poem gives Qālūn both ways (435), al-Wāfī reports that the verifiers read only its omission for him" };
+  return {};
+});
+
 /** Words whose sounds need a hamzah treatment, an option or a junction of
  * their own. Each rule recognizes its word and its source is cited there. */
 const WORDS: readonly WordRule[] = [
   farshTable(QALUN_FARSH),
+  extra,
   (w) => {
     const items = isAt(w, QALUN_ASHHADU) && qalunAshhadu(w.positions, w.start, w.stop, w.params.ashhaduFasl ?? "fasl");
     return items ? { items, farsh: { entry: QALUN_ASHHADU, option: w.params.ashhaduFasl ?? "fasl" } } : undefined;
@@ -48,13 +59,8 @@ const WORDS: readonly WordRule[] = [
     const items = isAt(w, QALUN_AHABA) && qalunAhaba(w.positions, w.start, w.stop, w.params.liAhaba ?? "ya");
     return items ? { items, farsh: { entry: QALUN_AHABA, option: w.params.liAhaba ?? "ya" } } : undefined;
   },
-  (w) => {
-    const result = isAt(w, QALUN_ATANI) ? qalunAtani(w.positions, w.start, w.stop, w.params.ataniStop ?? "ithbat") : undefined;
-    return result && { ...withChoice(result), farsh: { entry: QALUN_ATANI, option: w.params.ataniStop ?? "ithbat" } };
-  },
   qalunUlaReading,
   qalunSuiReading,
-  (w) => isAt(w, { surah: 6, ayah: 164, word: 4 }) ? withChoice(qalunMahyaya(w.positions, w.start, w.stop, w.params)) : undefined,
   (w) => {
     const site = QALUN_REDUCED_VOWELS.find((place) => isAt(w, place));
     const result = site && qalunReducedVowel(site, w.positions, w.start, w.stop, w.params);
@@ -67,10 +73,6 @@ const WORDS: readonly WordRule[] = [
   ({ positions, start, stop }) => {
     const items = qalunZakariyya(positions, start, stop);
     return items && { items, farsh: { entry: QALUN_ZAKARIYYA } };
-  },
-  (w) => {
-    const site = QALUN_ZIYADA.find((place) => isAt(w, place));
-    return site && withChoice(qalunZiyada(site, w.positions, w.start, w.stop, w.params.daaiDaani));
   },
   ({ positions, source, start, stop }) => {
     const items = qalunPlainAlan(positions, source, start, stop);
@@ -102,12 +104,13 @@ const WORDS: readonly WordRule[] = [
   },
 ];
 
-const FAMILIES: readonly WordFamily[] = [
-  QALUN_HUWA_HIYA, ...QALUN_VOWEL_FAMILIES, ...QALUN_HUZUWAN_FAMILIES, { entry: QALUN_HUZN, edits: qalunHuzn }, { edits: qalunAimmahHamzah },
-];
+/** Al-Wāfī on 1017: rabbī before inna in Fuṣṣilat has both ways. */
+const ya = possessiveYa("Q", (place, params) => place === "41:50:18" ?
+  { selected: params.rabbiFussilat ?? "fath", options: ["fath", "sukun"], lines: [400, 1017] } : undefined);
+
 
 export const QALUN_READER: ReaderTables = {
-  params: QALUN, words: WORDS, families: FAMILIES, openYa: qalunOpenYa, exceptions: QALUN_READING_EXCEPTIONS, haPolicy: qalunHaPolicy,
+  params: QALUN, words: WORDS, families: FAMILIES, possessiveYa: ya, exceptions: QALUN_READING_EXCEPTIONS, haPolicy: qalunHaPolicy,
 };
 
 export const qalunReading = wordReader(QALUN_READER);

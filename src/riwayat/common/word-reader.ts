@@ -1,15 +1,17 @@
-import { HAMZAT_WASL } from "../../chars.js";
+import { HAMZAT_WASL, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Word } from "../../tokenizer.js";
-import { alignWord, unalignedWord, type LetterEdit, type LetterContext } from "./align-word.js";
+import { alignWord, unalignedWord, type LetterContext, type LetterEdit, type LetterFamily } from "./align-word.js";
 import type { FarshEntry } from "./farsh.js";
 import type { HaKinayahPolicy } from "./ha-kinayah.js";
 import { prepareHaLinks } from "./ha-link-evidence.js";
 import type { CrossHamzaPair, FarshOutcome, LexicalChoice, MaddOverride, Reading, ReadingItem, SoundOrigin, VowelChoice } from "./phonology.js";
+import type { PossessiveYa } from "./possessive-ya.js";
 import type { ReadingExceptions } from "./reading-exceptions.js";
 import type { ReadingInputItem, ReadingPosition } from "./reading-input.js";
 import { resolveReading } from "./resolve-reading.js";
+import { lexicalPlace } from "./verse-alignment.js";
 import { crossVerseJunction } from "./verse-junction.js";
 
 /** Everything a rule may use to read one word. Positions are the printed
@@ -17,6 +19,8 @@ import { crossVerseJunction } from "./verse-junction.js";
 export interface WordContext extends LetterContext {
   readonly ref?: { readonly surah: number; readonly ayah: number };
   readonly index: number;
+  /** The aligned word's place in the lexical text, for tables common to all. */
+  readonly place?: string;
   readonly positions: readonly ReadingPosition[];
   readonly source?: Word;
   readonly next?: readonly ReadingPosition[];
@@ -25,12 +29,6 @@ export interface WordContext extends LetterContext {
   readonly stop: boolean;
   readonly params: RiwayahParams;
 }
-export interface OpenedYa {
-  readonly index: number;
-  readonly lines: readonly number[];
-  /** Transmitted ways of this yāʾ in connection; fatḥ alone if omitted. */
-  readonly ways?: { readonly selected: "fath" | "sukun"; readonly options: readonly ("fath" | "sukun")[] };
-}
 /** A word as the recitation reads it. Give `positions` when letters and
  * vowels say it all: the junctions are then resolved with the neighbours.
  * Give `items` when the sounds need a changed hamzah or another state. */
@@ -38,7 +36,6 @@ export interface WordReading {
   readonly positions?: readonly ReadingPosition[];
   readonly items?: readonly ReadingItem[];
   readonly farsh?: { readonly entry: FarshEntry; readonly option?: string };
-  readonly openedYa?: OpenedYa;
   readonly choices?: readonly LexicalChoice[];
   readonly vowelChoices?: readonly VowelChoice[];
   readonly maddOverrides?: readonly MaddOverride[];
@@ -57,8 +54,8 @@ export interface ReaderTables {
   /** Whole-word readings. The first rule that knows the word decides it. */
   readonly words: readonly WordRule[];
   readonly families: readonly WordFamily[];
-  /** The possessive yāʾ this recitation opens at the word's junction. */
-  readonly openYa?: (word: WordContext) => OpenedYa | undefined;
+  /** The possessive yāʾs of this recitation (`possessive-ya.ts`). */
+  readonly possessiveYa?: (word: WordContext) => PossessiveYa | undefined;
   readonly exceptions: ReadingExceptions;
   readonly haPolicy: (params: RiwayahParams) => HaKinayahPolicy;
 }
@@ -66,11 +63,11 @@ export interface ReaderTables {
 const YA_IDAFAH = { arabic: "ياء الإضافة", transliteration: "yāʾ al-iḍāfah", english: "possessive yāʾ" };
 const originOf = (p: ReadingPosition): SoundOrigin => ({ word: p.word, letter: p.letter, range: p.range });
 
-function openedYaChoice(word: WordContext, ya: OpenedYa): LexicalChoice {
-  const selected = word.stop ? "sukun" : ya.ways?.selected ?? "fath", options = word.stop ? ["sukun"] : ya.ways?.options ?? ["fath"];
-  return { origin: originOf(word.positions[ya.index]!), rule: "ya-idafah", name: YA_IDAFAH, selected, options, poemLines: ya.lines,
-    description: word.stop ? "the possessive yāʾ is sākin at the stop" : options.length > 1 ? "the possessive yāʾ is transmitted here both with fatḥah and with sukūn" :
-      "the possessive yāʾ is opened with fatḥah in connection" };
+function possessiveYaChoice({ positions, stop }: WordContext, ya: PossessiveYa): LexicalChoice {
+  const selected = stop ? "sukun" : ya.selected, options = stop ? ["sukun"] : ya.options;
+  return { origin: originOf(positions[ya.index]!), rule: "ya-idafah", name: YA_IDAFAH, selected, options, poemLines: ya.lines,
+    description: stop ? "the possessive yāʾ is sākin at the stop" : options.length > 1 ? "the possessive yāʾ is transmitted here both with fatḥah and with sukūn" :
+      selected === "fath" ? "the possessive yāʾ is opened with fatḥah in connection" : "the possessive yāʾ is read sākin here" };
 }
 
 function outcome(word: WordContext, entry: FarshEntry, option?: string): FarshOutcome {
@@ -94,7 +91,7 @@ export function wordReader(tables: ReaderTables) {
       else if (item.kind === "word-end" && item.stop) stops.add(item.word);
     }
     const sources = opts.alignedSourceWords;
-    const contexts = words.map((positions, index): WordContext => ({ index, positions, params, start: starts.has(index), stop: stops.has(index),
+    const contexts = words.map((positions, index): WordContext => ({ index, positions, ...(lexicalPlace(sources?.[index]) ? { place: lexicalPlace(sources?.[index])! } : {}), params, start: starts.has(index), stop: stops.has(index),
       ...(opts.verseRef ? { ref: opts.verseRef } : {}), ...(sources?.[index] ? { source: sources[index]! } : {}),
       ...(words[index + 1] ? { next: words[index + 1]! } : {}), ...(sources?.[index + 1] ? { nextSource: sources[index + 1]! } : {}),
       ...(words[index - 1] ? { previousWord: words[index - 1]! } : {}), ...(sources?.[index - 1] ? { previousSource: sources[index - 1]! } : {}) }));
@@ -104,9 +101,9 @@ export function wordReader(tables: ReaderTables) {
     const maddOverrides: MaddOverride[] = [], crossHamzas: CrossHamzaPair[] = [];
     const lexical = (word: WordContext): readonly ReadingPosition[] => {
       const { source, positions } = word;
-      const open = source && tables.openYa?.(word), matched: FarshEntry[] = [];
+      const ya = source && tables.possessiveYa?.(word), open = ya?.selected === "fath" ? ya : undefined, matched: FarshEntry[] = [];
       const own = !source && opts.verseRef && sources ? unalignedWord(positions) : undefined;
-      const families = tables.families.map((family) => (target: readonly ReadingPosition[], lexicalWord: Word, context: LetterContext) => {
+      const families: LetterFamily[] = tables.families.map((family) => (target: readonly ReadingPosition[], lexicalWord: Word, context: LetterContext) => {
         const edits = family.edits(target, lexicalWord, context);
         if (edits && family.entry && target === positions) {
           matched.push(family.entry);
@@ -117,6 +114,7 @@ export function wordReader(tables: ReaderTables) {
         }
         return edits;
       });
+      if (ya && !open) families.push(() => [{ index: ya.index, base: YEH, vowel: null }]);
       const match = own ? { positions: own } : alignWord(positions, source, { start: word.start, families,
         ...(word.previousWord ? { previousWord: word.previousWord } : {}), ...(open ? { openYa: open.index } : {}),
         ...(word.next?.[0] ? { next: word.next[0] } : {}), ...(word.nextSource ? { nextSource: word.nextSource } : {}),
@@ -126,10 +124,8 @@ export function wordReader(tables: ReaderTables) {
         return positions;
       }
       for (const entry of matched) farsh.push(outcome(word, entry));
-      if (!open) return match.positions;
-      const choice = openedYaChoice(word, open);
-      choices.push(choice);
-      return choice.selected === "sukun" && !word.stop ? match.positions.map((p) => p.letter === open.index ? { ...p, vowel: null } : p) : match.positions;
+      if (ya) choices.push(possessiveYaChoice(word, ya));
+      return match.positions;
     };
     for (const word of contexts) {
       let reading: WordReading | undefined;
@@ -140,7 +136,8 @@ export function wordReader(tables: ReaderTables) {
       normalized[word.index] = reading.positions ?? word.positions.map((p, i) => i === 0 && wasl ? { ...p, base: HAMZAT_WASL, vowel: null } : p);
       if (reading.items) replaced.set(word.index, reading.items);
       if (reading.farsh) farsh.push(outcome(word, reading.farsh.entry, reading.farsh.option));
-      if (reading.openedYa) choices.push(openedYaChoice(word, reading.openedYa));
+      const ya = tables.possessiveYa?.(word);
+      if (ya) choices.push(possessiveYaChoice(word, ya));
       choices.push(...reading.choices ?? []);
       vowelChoices.push(...reading.vowelChoices ?? []);
       maddOverrides.push(...reading.maddOverrides ?? []);
