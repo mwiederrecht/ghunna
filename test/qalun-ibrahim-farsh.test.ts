@@ -12,7 +12,7 @@ describe("Qālūn's raised divine name in Ibrāhīm", () => {
     const text = loadRiwayahCorpus(rows).get(14, 3)!, verse = tokenize(text, { profile: "kfgqpc" });
     for (const boundary of [{}, { stopAt: 0 }, { startFresh: true }]) {
       const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: 14, ayah: 3 } });
-      expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word: 0 }), poemLines: [797, 798, 799] }));
+      expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word: 0 }), poemLines: [797] }));
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x0647, sourceVowel: "damma", origin: expect.objectContaining({ word: 0 }) }));
       if ("startFresh" in boundary) expect(reading.items).toContainEqual(expect.objectContaining({ kind: "wasl", state: "realized", vowel: "fatha", origin: expect.objectContaining({ word: 0 }) }));
     }

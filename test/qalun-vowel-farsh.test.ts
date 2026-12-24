@@ -48,3 +48,16 @@ describe("Qālūn's khutuwāt", () => {
     }
   });
 });
+
+it("selects each family from the underlying stem even when given the other reading's vowel", () => {
+  for (const [text, letter, expected, line] of [
+    ["يَحْسَبُ",2,"kasra",538],["بُيُوتٌ",0,"kasra",503],["خُطُوَٰتِ",1,null,494],
+    ["أُكُلٍ",1,null,524],["رَبْوَةٍ",0,"damma",525],["غُرْفَةً",0,"fatha",518],
+    ["مُتُّمْ",0,"kasra",574],["أُذُنٌ",1,null,617]
+  ] as const) {
+    const verse = tokenize(text);
+    const result = qalunReading(text,readingInput(verse,boundariesFor(verse,{},"continue")),{alignedSourceWords:verse.words});
+    expect(result.farshReadings?.some(f=>f.poemLines.includes(line)),text).toBe(true);
+    expect(result.items,text).toContainEqual(expect.objectContaining({kind:"consonant",origin:expect.objectContaining({letter}),sourceVowel:expected}));
+  }
+});

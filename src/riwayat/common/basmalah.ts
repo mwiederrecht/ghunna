@@ -32,9 +32,12 @@ export function withBasmalah(performance: BasmalahPerformance, precedingText: st
   const ref = {surah: nextSurah, ayah: 0};
   const middleOpts: SharedAnnotateOptions = {riwayah, verseRef: ref, startFresh: !joining, alignedSourceWords: words,
     mode: next ? "continue" : "stop",
+    ...(joining && opts.alignedSourceGroups ? {alignedPrecedingGroups: opts.alignedSourceGroups} : {}),
+    ...(next && opts.alignedFollowingGroups ? {alignedFollowingGroups: opts.alignedFollowingGroups} : {}),
     ...(joining ? {precedingText, precedingRef: verseRef, ...(opts.alignedSourceWords ? {alignedPrecedingWords: opts.alignedSourceWords} : {})} : {}),
     ...(next ? {followingText, ...(opts.alignedFollowingWords ? {alignedFollowingWords: opts.alignedFollowingWords} : {})} : {})};
   const nextOpts: SharedAnnotateOptions = {riwayah, verseRef: {surah: nextSurah, ayah: 1}, startFresh: !next,
+    ...(opts.alignedFollowingGroups ? {alignedSourceGroups: opts.alignedFollowingGroups} : {}),
     ...(opts.alignedFollowingWords ? {alignedSourceWords: opts.alignedFollowingWords} : {}),
     ...(next ? {precedingText: text, precedingRef: ref, alignedPrecedingWords: words} : {})};
   return {

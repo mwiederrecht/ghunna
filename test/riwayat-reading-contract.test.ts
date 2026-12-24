@@ -1,3 +1,4 @@
+import { annotateWithProfile } from "../src/riwayat/common/core.js";
 import { describe, expect, it } from "vitest";
 import { tokenize } from "../src/tokenizer.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
@@ -69,4 +70,22 @@ describe("Unwritten substitute alif, Ghayth on al-Baqarah 22", () => {
     }
     expect(read("ٱلسَّمَآءِ",0).items.some(i=>i.kind==="vowel"&&i.cause==="iwad")).toBe(false);
   });
+});
+
+it("looks up incoming aligned words using the actual previous sūrah's final verse", () => {
+  const verse = tokenize("مَا"), word = verse.words[0]!;
+  const target = [{ayah: 75, index: 0, word}];
+  let seen: number | undefined;
+  annotateWithProfile(tokenize("لَكَ"), {
+    verseRef: {surah: 9, ayah: 1}, precedingRef: {surah: 8, ayah: 75}, precedingText: verse.text,
+    alignedPrecedingGroups: [{target, source: target, letterPairs: [[0,0,0,0],[0,1,0,1]]}]
+  }, {
+    inputProfile: "tanzil", passes: [],
+    read: (text, input) => resolveReading(text, input),
+    readPreceding: (text, input, opts) => {
+      seen = opts.alignedSourceWords?.[0]?.letters.length;
+      return resolveReading(text, input);
+    }
+  });
+  expect(seen).toBe(2);
 });

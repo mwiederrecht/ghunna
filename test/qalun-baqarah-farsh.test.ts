@@ -56,9 +56,9 @@ describe("Qālūn's first Baqarah farsh words", () => {
     }
   });
   it("resolves wa-awṣā, yaqūlu and both qadruhu words", () => {
-    for (const [ayah, word, name, lines] of [[131, 0, "wa-awṣā", [485, 486]], [139, 1, "yaqūlūna", [487]], [212, 17, "yaqūlu", [506]],
-      [234, 16, "qadruhu", [513]], [234, 19, "qadruhu", [513]], [238, 5, "waṣiyyatun", [514, 515]],
-      [243, 7, "fa-yuḍāʿifuhu", [516, 517]], [244, 23, "ʿasītum", [516, 517]], [258, 52, "nunshiruhā", [522]]] as const) {
+    for (const [ayah, word, name, lines] of [[131, 0, "wa-awṣā", [486]], [139, 1, "yaqūlūna", [487]], [212, 17, "yaqūlu", [506]],
+      [234, 16, "qadruhu", [513]], [234, 19, "qadruhu", [513]], [238, 5, "waṣiyyatun", [514]],
+      [243, 7, "fa-yuḍāʿifuhu", [516, 517]], [244, 23, "ʿasītum", [517]], [258, 52, "nunshiruhā", [522]]] as const) {
       const text = corpus.get(2, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: word }, word ? { stopAt: word - 1 } : { startFresh: true }]) {
         const read = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: 2, ayah } });

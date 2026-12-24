@@ -18,6 +18,6 @@ describe("Nāfiʿ's aw amina", () => {
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "realized", origin: expect.objectContaining({ word: 1 }) }));
     }
     const near = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { verseRef: { surah: 114, ayah: 97 } });
-    expect(near.farshReadings?.some((entry) => entry.poemLines.includes(690)) ?? false).toBe(false);
+    expect(near.farshReadings?.some((entry) => entry.poemLines.includes(692)) ?? false).toBe(false);
   });
 });

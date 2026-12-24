@@ -107,3 +107,25 @@ it("links the final hāʾ of al-Bayyinah and al-Zalzalah only when joining to th
     }
   }
 });
+
+describe("Ordinary words between alignment anchors", () => {
+  it("stops on the closed feminine ending of kalimatu, following Nāfiʿ's rasm (376–378)", () => {
+    expect(at(7,136,12,{},12)).toContainEqual(expect.objectContaining({rule:"waqf-ta-marbuta"}));
+    expect(at(7,136,12).some(a=>a.rule==="waqf-ta-marbuta")).toBe(false);
+  });
+  it("keeps long ī before the hamzah of wa-jīʾa without a support alif (168–170)", () => {
+    for (const stop of [undefined,5,6])
+      expect(at(39,66,6,{},stop)).toContainEqual(expect.objectContaining({rule:"madd-muttasil",counts:4}));
+  });
+  it("treats wa-an law as two words and prevents a merger across a stop (286–288)", () => {
+    for (const [s,a,w,rule] of [[72,16,0,"idgham-bila-ghunnah"],[20,62,5,"idgham-bighunnah"]] as const) {
+      expect(at(s,a,w)).toContainEqual(expect.objectContaining({rule}));
+      expect(at(s,a,w,{},w).some(i=>i.rule===rule)).toBe(false);
+    }
+  });
+});
+
+it("opens the hāʾ and yāʾ of Maryam on Qālūn's route (al-Wāfī on 741)", () => {
+  for (const stop of [undefined,0])
+    expect(at(19,1,0,{},stop).some(i=>i.rule==="taqlil" || i.rule==="imala-kubra")).toBe(false);
+});

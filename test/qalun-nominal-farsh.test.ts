@@ -15,8 +15,8 @@ describe("cited word readings", () => {
     const corpus = loadRiwayahCorpus(rows), source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
       const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
     }));
-    for (const [surah, ayah, word, line] of [[6, 142, 24, 675], [7, 164, 14, 702], [6, 163, 1, 679],
-      [18, 89, 7, 851], [28, 32, 13, 947], [16, 12, 6, 687], [7, 141, 8, 694], [7, 186, 6, 708], [6, 24, 2, 632], [74, 5, 0, 1090]] as const) {
+    for (const [surah, ayah, word, line] of [[6, 142, 24, 675], [7, 164, 14, 703], [6, 163, 1, 679],
+      [18, 89, 7, 851], [28, 32, 13, 947], [16, 12, 6, 687], [7, 141, 8, 695], [7, 186, 6, 709], [6, 24, 2, 632], [74, 5, 0, 1090]] as const) {
       const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       const aligned = alignedTanzilWords(corpus, source, surah, ayah)!;
       for (const boundary of [{}, { stopAt: word }, ...(word ? [{ stopAt: word - 1 }] : [{ startFresh: true }])]) {

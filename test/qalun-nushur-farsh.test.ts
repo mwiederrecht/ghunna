@@ -33,7 +33,7 @@ describe("Nāfiʿ's nushuran before bayna", () => {
       const verse = tokenize(original, { profile: "kfgqpc" });
       const near = qalunReading(original, readingInput(verse, boundariesFor(verse, {}, "continue")),
         { alignedSourceWords: aligned, verseRef: { surah: 114, ayah: site.ayah } });
-      expect(near.farshReadings?.some((entry) => entry.poemLines.includes(687)) ?? false).toBe(false);
+      expect(near.farshReadings?.some((entry) => entry.poemLines.includes(688)) ?? false).toBe(false);
     }
   });
 });

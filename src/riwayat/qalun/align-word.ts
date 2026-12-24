@@ -176,6 +176,8 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     if (i === n - 1 && (!next || next.base === BEH) && original.tanwin && p.vowel === tanwinVowel && !p.tanwin)
       p = { ...p, vowel: null, tanwin: original.tanwin };
     if (i === inniYah) p = { ...p, base: YEH, vowel: "fatha", sukun: false };
+    if (i === huzn?.head || i === huzn?.zay)
+      p = { ...p, vowel: i === huzn.head ? "damma" : "kasra", sukun: false };
     if (i === vowelFarsh?.index) p = { ...p, vowel: vowelFarsh.selected === "sukun" ? null : vowelFarsh.selected,
       sukun: vowelFarsh.selected === "sukun" };
     p = qalunAimmahHamzah(target, source, i) ?? p;

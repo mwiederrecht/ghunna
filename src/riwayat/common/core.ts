@@ -49,8 +49,6 @@ export interface SharedProfile {
   readonly passes: readonly RulePass[];
 }
 
-/** Optional neighbour alignments belong to those verses, not the current
- * verse. Corpus adapters can provide them without changing sound origins. */
 /** The verse API owns this small cache alongside its private tokens.
  * Reuse concrete sound streams across repeat calls and mode "both".
  * Each pass emits fresh annotations. No caller-owned result is cached. */
@@ -60,6 +58,8 @@ export interface VerseReadings {
   continue?: Reading;
   stop?: Reading;
 }
+/** Optional neighbour alignments belong to those verses, not the current
+ * verse. Corpus adapters can provide them without changing sound origins. */
 export interface SharedAnnotateOptions extends AnnotateOptions {
   readonly readings?: VerseReadings;
   readonly precedingRef?: {surah: number; ayah: number};
@@ -77,8 +77,8 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateO
   if (opts.verseRef) {
     const { ayah } = opts.verseRef;
     const current = spanSources(ayah, opts.alignedSourceWords, opts.alignedSourceGroups);
-    const following = spanSources(opts.nextSurah ? 1 : ayah + 1, opts.alignedFollowingWords, opts.alignedFollowingGroups);
-    const preceding = spanSources(ayah - 1, opts.alignedPrecedingWords, opts.alignedPrecedingGroups);
+    const following = spanSources(opts.followingRef?.ayah ?? (opts.nextSurah ? 1 : ayah + 1), opts.alignedFollowingWords, opts.alignedFollowingGroups);
+    const preceding = spanSources(opts.precedingRef?.ayah ?? ayah - 1, opts.alignedPrecedingWords, opts.alignedPrecedingGroups);
     opts = { ...opts, ...(current ? {alignedSourceWords: current} : {}), ...(following ? {alignedFollowingWords: following} : {}),
       ...(preceding ? {alignedPrecedingWords: preceding} : {}) };
   }

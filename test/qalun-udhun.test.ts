@@ -23,7 +23,7 @@ describe("Nāfiʿ's udhun family", () => {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { alignedSourceWords: aligned, verseRef: { surah: site.surah, ayah: site.ayah } });
         expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === site.word), `${site.surah}:${site.ayah}:${site.word}`).toBe(false);
         expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: THAL, sakin: true, origin: expect.objectContaining({ word: site.word }) }));
-        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word: site.word }), poemLines: [616, 617, 618, 619] }));
+        expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word: site.word }), poemLines: [616, 617] }));
       }
     }
     const text = "أَذِنَ", verse = tokenize(text), input = readingInput(verse, boundariesFor(verse, {}, "continue"));

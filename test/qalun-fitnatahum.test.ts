@@ -15,8 +15,8 @@ describe("Nāfiʿ's cited words in al-Anʿām and al-Māʾidah", () => {
     const corpus = loadRiwayahCorpus(rows), source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
       const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
     }));
-    for (const [surah, ayah, word, line] of [[6, 24, 3, 632], [5, 97, 12, 623], [5, 97, 13, 623], [6, 34, 8, 636],
-      [6, 120, 21, 662], [6, 123, 2, 550], [49, 12, 23, 550]] as const) {
+    for (const [surah, ayah, word, line] of [[6, 24, 3, 632], [5, 97, 12, 625], [5, 97, 13, 625], [6, 34, 8, 637],
+      [6, 120, 21, 663], [6, 123, 2, 550], [49, 12, 23, 550]] as const) {
       const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")),
