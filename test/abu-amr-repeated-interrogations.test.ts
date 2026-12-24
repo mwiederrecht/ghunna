@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { REPEATED_INTERROGATION_PASSAGES } from "../src/riwayat/abu-amr/selected-usul.js";
 import { EXPLAINED_HAFS_ONLY, REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "../src/riwayat/abu-amr/reviewed-alignments.js";
+import { REVIEWED_SPANS } from "../src/riwayat/abu-amr/reviewed-spans.js";
 import { alignmentLedger, type ReferencedWord } from "../src/riwayat/abu-amr/alignment-ledger.js";
 import { ALEF, ALEF_HAMZA_ABOVE, BASE_LETTERS, YEH_HAMZA } from "../src/chars.js";
 import type { Letter, Word } from "../src/tokenizer.js";
@@ -62,8 +63,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("repeated-interrogation p
     }
     expect(newUnmatched).toBe(16);
     expect(newWeak).toBe(1);
-    expect(ledger.unresolved.duriHafs.duriOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched).toBe(7);
-    expect(ledger.unresolved.duriHafs.hafsOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - EXPLAINED_HAFS_ONLY.length).toBe(7);
+    expect(ledger.unresolved.duriHafs.duriOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - REVIEWED_SPANS.flatMap(span => span.unmatchedDuri).length).toBe(0);
+    expect(ledger.unresolved.duriHafs.hafsOnly.length - REVIEWED_ALIGNMENTS.length - newUnmatched - EXPLAINED_HAFS_ONLY.length - REVIEWED_SPANS.flatMap(span => span.unmatchedHafs).length).toBe(0);
     expect(ledger.unresolved.duriHafs.weak.length - REVIEWED_WEAK_ALIGNMENTS.length - newWeak).toBe(86);
 
     // Reproduce the ledger's private, hint-free skeletal reader for this

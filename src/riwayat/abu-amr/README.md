@@ -146,6 +146,9 @@ sākin before tāʾ match al-Wāfī's explicit count of two. This is not a compl
 source-selected examples against edition-specific references and written
 letter contrasts. They are samples of those source ranges, not a claim that
 every entry or every word in the ranges has been reconciled.
+`early-source-readings-audit.json` locates 28 further source-selected early
+readings in all three editions, including the eight named shaddened
+*yubashshiru* forms; it does not exhaust their general word families.
 `tur-dhurriyya-audit.json` separately checks both plural descendant forms in
 al-Ṭūr and their singular Ḥafṣ counterparts, including the case vowels.
 `farsh-ya-inventories.ts` records 42 chapter-end possessive-yāʾ phrase lists.
@@ -195,15 +198,19 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records 153 source-explained Dūrī–Ḥafṣ pairs,
+`reviewed-alignments.ts` records 160 source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
 unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
 ledgers. The eleven repeated-interrogation passages account for sixteen more
 unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
-153. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
+160. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
 verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
-recite it at the start. After these explanations, 14 Dūrī-only, 14 Ḥafṣ-only,
-and 86 weak pairs remain for review. The raw unmatched and weak pairs in
+recite it at the start. `reviewed-spans.ts` records six additional
+source-checked correspondences where the editions split words differently,
+including two provisional weak pairs. With those overlays, the provisional
+Dūrī–Ḥafṣ ledger has no source-only words on either side and 84 weak pairs
+remain for review. This is not a complete reconciliation: exact skeletal
+matches can still conceal differences. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first
 al-ʿAnkabūt passage is a verified exact skeletal match despite being a
@@ -243,8 +250,9 @@ ledger: identical printing cannot rule out an unwritten or contextual sound.
 candidates in the Dūrī–Sūsī ledger, covering six of its 27 Dūrī-only and 48
 of its 69 Sūsī-only references. These candidates preserve the original rows;
 their sound readings and lexical identities still require source review.
-`interrogative-segmentation-audit.json` identifies the moving *a-wa* prefix
-in 41 of those 44 candidates; it checks the split and prefix only, and does
+`interrogative-segmentation-audit.json` checks 41 independently identified
+interrogative *a-wa* prefixes among those 44; printed fatḥa is comparison
+evidence and does not select the rule. It checks the split and prefix only, and does
 not certify the remainder of each word. `named-segmentation.ts` identifies
 the remaining three candidates, *mā laka*, *law-mā* and *mā liya*, without
 turning their printing boundaries into permitted stops.

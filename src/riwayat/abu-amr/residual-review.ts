@@ -1,6 +1,7 @@
 import { EXPLAINED_HAFS_ONLY, REVIEWED_ALIGNMENTS, REVIEWED_WEAK_ALIGNMENTS } from "./reviewed-alignments.js";
 import { REPEATED_INTERROGATION_PASSAGES } from "./selected-usul.js";
 import { REVIEWED_DURI_SUSI, REVIEWED_WASL_HAMZA_PAIRS } from "./reviewed-duri-susi.js";
+import { REVIEWED_SPANS } from "./reviewed-spans.js";
 
 export interface ResidualRef { surah: number; ayah: number; index: number; }
 export interface ResidualWeak { duri: ResidualRef; hafs: ResidualRef; }
@@ -19,12 +20,20 @@ const key = (ref: ResidualRef) => `${ref.surah}:${ref.ayah}:${ref.index}`;
 export function remainingResiduals(raw: RawResiduals) {
   const d = new Set<string>(), h = new Set<string>(), w = new Set<string>();
   const dsDuri = new Set<string>(), dsSusi = new Set<string>();
+  const addDuriOnly = (ref: ResidualRef) => {
+    const k = key(ref);
+    if (!raw.unresolved.duriHafs.duriOnly.some(candidate => key(candidate) === k)) throw new Error("reviewed Duri word is absent from the raw ledger");
+    if (d.has(k)) throw new Error("reviewed Duri word overlaps another");
+    d.add(k);
+  };
+  const addHafsOnly = (ref: ResidualRef) => {
+    const k = key(ref);
+    if (!raw.unresolved.duriHafs.hafsOnly.some(candidate => key(candidate) === k)) throw new Error("reviewed Hafs word is absent from the raw ledger");
+    if (h.has(k)) throw new Error("reviewed Hafs word overlaps another");
+    h.add(k);
+  };
   const addUnmatched = (duri: ResidualRef, hafs: ResidualRef) => {
-    const dk = key(duri), hk = key(hafs);
-    if (!raw.unresolved.duriHafs.duriOnly.some(ref => key(ref) === dk) || !raw.unresolved.duriHafs.hafsOnly.some(ref => key(ref) === hk))
-      throw new Error("reviewed unmatched pair is absent from the raw ledger");
-    if (d.has(dk) || h.has(hk)) throw new Error("reviewed unmatched pair overlaps another");
-    d.add(dk); h.add(hk);
+    addDuriOnly(duri); addHafsOnly(hafs);
   };
   const addWeak = (duri: ResidualRef, hafs: ResidualRef) => {
     const wk = `${key(duri)}|${key(hafs)}`;
@@ -35,6 +44,11 @@ export function remainingResiduals(raw: RawResiduals) {
   };
   for (const site of REVIEWED_ALIGNMENTS) addUnmatched(fromTuple(site.duri), fromTuple(site.hafs));
   for (const site of REVIEWED_WEAK_ALIGNMENTS) addWeak(fromTuple(site.duri), fromTuple(site.hafs));
+  for (const site of REVIEWED_SPANS) {
+    for (const ref of site.unmatchedDuri) addDuriOnly(fromTuple(ref));
+    for (const ref of site.unmatchedHafs) addHafsOnly(fromTuple(ref));
+    for (const pair of site.weak) addWeak(fromTuple(pair.duri), fromTuple(pair.hafs));
+  }
   for (const site of [...REVIEWED_DURI_SUSI, ...REVIEWED_WASL_HAMZA_PAIRS]) {
     const dk = key(fromTuple(site.duri)), sk = key(fromTuple(site.susi));
     if (!raw.unresolved.duriSusi.duriOnly.some(candidate => key(candidate) === dk) ||
