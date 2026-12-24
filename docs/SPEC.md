@@ -230,8 +230,7 @@ alif; three rulings.
 
 ## 4b. Tafkhīm & tarqīq — التفخيم والترقيق
 
-The printed tajweed muṣḥaf carries this family as its blue color class; no
-digital dataset has ever encoded it (RESIDUE, third-source findings). Two
+Neither comparison dataset has a label for this family. Two
 algorithmic members ship (the jalālah lām is §4.4):
 
 ### 4b.1 `tafkhim-istila` — تفخيم حروف الاستعلاء

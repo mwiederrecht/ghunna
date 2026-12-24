@@ -17,10 +17,10 @@
   <p>Die wichtigste maschinenlesbare Referenz ist <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), eine Tabelle von Tajweed-Spans für den ganzen Koran, die nach eigener Angabe auf den farbigen Tajweed-Mushaf von Dar al-Maarifah zurückgeht. Sie umfasst die Familien von Nun sakina und Mim sakina, Ghunna, Qalqalah, die Lam-Regeln, Hamzat al-Wasl, stumme Buchstaben und eine Klassifizierung der Madd. Ihre Span-Indizes sind an einen Snapshot des Tanzil-Textes von 2017 gebunden. Der aktuelle Tanzil-Snapshot, den die Bibliothek mitliefert, weicht leicht davon ab, deshalb überbrückt eine explizite Schicht, die die Indizes Vers für Vers zuordnet, den Unterschied. Jede verbliebene Verschiebung würde als Schein-Diff auftauchen, und es gibt keine.</p>
   <h3>Datensatz 2: die Tajweed-Ausgabe von Quran.com</h3>
   <p>Der zweite Datensatz ist der Tajweed-Text v4 von Quran.com (die Annotationskonvention des KFGQPC als Inline-Markup). Er ist stellenweise gröber: Er fasst die Madd-Klassen Muttasil und Munfasil zu einer einzigen Klasse mit Pflichtlänge zusammen und ist darum bei manchen Streitfällen neutral. Wo er etwas aussagt, ist seine Aussage Stelle für Stelle festgehalten. Er wurde an jeder abweichenden Stelle herangezogen, und die strittigen Verse liegen im privaten Verifikations-Workspace.</p>
-  <h3>Letzte Instanz: die gedruckte Seite</h3>
-  <p>Beide Datensätze berufen sich auf Konventionen gedruckter Mushafs. Wo sie von der Engine oder voneinander abweichen, wurde der gedruckte Tajweed-Mushaf von Dar al-Maarifah selbst herangezogen: Er liegt als Scan auf archive.org, und die strittigen Stellen wurden direkt in den Seitenbildern geprüft, mit archivierten Bildausschnitten im Verifikations-Workspace. Das ist wichtig, weil ein Datensatz selbst eine Digitalisierung ist, mit Digitalisierungsfehlern. Die gedruckte Seite ist das, was beide Datensätze zu kodieren beanspruchen.</p>
+  <h3>Nicht verwendet: die gedruckte Seite</h3>
+  <p>Noch kein Mensch hat die strittigen Stellen in einem gedruckten Mushaf geprüft. Deshalb stützt sich hier kein Ergebnis auf die gedruckte Seite.</p>
   <h3>Die Literatur</h3>
-  <p>Über allen dreien steht die veröffentlichte Tajweed-Literatur: die beiden Lehrgedichte, ihre Kommentare und die modernen Standardwerke (al-Mizan fi Ahkam Tajwid al-Qur’an, Hidayat al-Qari, Ghayat al-Murid, Scharh Tayyibat al-Naschr sowie Fatwas und Unterrichtsliteratur). Jede Gruppe von Abweichungen wurde zweimal daran untersucht, am 2026-07-11 und noch einmal unabhängig davon am 2026-07-12. Die Engine folgt den Büchern. Weichen ein Datensatz und die Bücher voneinander ab, gelten die Bücher.</p>
+  <p>Über beiden steht die veröffentlichte Tajweed-Literatur: die beiden Lehrgedichte, ihre Kommentare und die modernen Standardwerke (al-Mizan fi Ahkam Tajwid al-Qur’an, Hidayat al-Qari, Ghayat al-Murid, Scharh Tayyibat al-Naschr sowie Fatwas und Unterrichtsliteratur). Jede Gruppe von Abweichungen wurde zweimal daran untersucht, am 2026-07-11 und noch einmal unabhängig davon am 2026-07-12. Die Engine folgt den Büchern. Weichen ein Datensatz und die Bücher voneinander ab, gelten die Bücher.</p>
 </section>
 
 <section id="procedure">
@@ -43,7 +43,7 @@
     <tr><td>abweichende Stellen, ganzer Koran</td><td class="mono">108</td><td class="mono">108</td></tr>
     <tr><td>erklärte und dokumentierte Stellen</td><td class="mono">108 von 108</td><td class="mono">108 von 108</td></tr>
   </table></div>
-  <p style="margin-top:1.2em">Die 108 Stellen verteilen sich auf sechs Gruppen, die in den <a href="/de/residue">Restfällen</a> vollständig aufgeführt sind. Der Befund in klaren Worten: In allen sechs Gruppen stützen die veröffentlichte Literatur und, wo sie etwas aussagt, die gedruckte Seite die Herleitung der Engine gegen die Annotation der Datensätze. In keiner Gruppe musste die Engine an die Daten angepasst werden. Eine frühe Abweichung (2:72) erwies sich als Fehler im Buchstabenmodell der Engine selbst und ist als solcher dokumentiert.</p>
+  <p style="margin-top:1.2em">Die 108 Stellen verteilen sich auf sechs Gruppen, die in den <a href="/de/residue">Restfällen</a> vollständig aufgeführt sind. Der Befund in klaren Worten: In allen sechs Gruppen stützt die veröffentlichte Literatur die Herleitung der Engine gegen die Annotation der Datensätze. In keiner Gruppe musste die Engine an die Daten angepasst werden. Eine frühe Abweichung (2:72) erwies sich als Fehler im Buchstabenmodell der Engine selbst und ist als solcher dokumentiert. Offen ist, ob das erste Lam von ٱللَّهُمَّ auch Lam schamsiyya heißen darf.</p>
 </section>
 
 <section id="root-cause">
@@ -53,12 +53,12 @@
 </section>
 
 <section id="tafkhim">
-  <h2>Die blaue Klasse, die in den Datensätzen nie vorkam</h2>
-  <p>Die Prüfung der gedruckten Seiten brachte einen Befund, der mehrere Gruppen auf einmal in neues Licht rückt. Der Druck von Dar al-Maarifah verwendet eine Farbklasse, Blau, für Tafkhim: für das Lam im Namen Allahs an Tafkhim-Stellen, für die Istila-Buchstaben und für den erhaltenen Itbaq des teilweise assimilierten Ta (بَسَطتَ und verwandte Wörter). Keiner der beiden Datensätze enthält diese Klasse überhaupt. Allein diese Auslassung erklärt mit einem Schlag, warum den Datensätzen die Annotationen für das Lam im Namen Allahs fehlen, warum ihnen die Stellen mit Idgham naqis fehlen und warum sie ٱللَّهُمَّ ungleich behandeln. Die Engine leitet die ganze Familie her. Unseres Wissens ist diese Bibliothek die erste digitale Implementierung der Regeln von Tafkhim und Tarqiq, und sie wurde stichprobenartig direkt an der blauen Klasse des Drucks überprüft.</p>
+  <h2>Tafkhim und Tarqiq</h2>
+  <p>Keiner der beiden Vergleichsdatensätze kennzeichnet schwere und leichte Buchstaben, daher sagt der Vergleich nichts über diese Regeln. Die Engine leitet sie aus den Buchstaben und Vokalzeichen her, und jedes Ergebnis nennt seine Verszeile.</p>
 </section>
 
 <section id="limits">
   <h2>Was diese Verifikation zeigt und was nicht</h2>
-  <p>Sie zeigt, dass die Herleitungen der Engine über den ganzen Koran, in beiden Rezitationsrahmen, überall mit der überlieferten Annotationstradition zusammenfallen, wo beide dieselbe Frage beantworten, außer an 108 Stellen, und dass dort die Position der Engine diejenige ist, die von der veröffentlichten Literatur und der gedruckten Seite gestützt wird. Sie zeigt keine Richtigkeit bei Fragen, zu denen kein Vergleichsmaterial etwas sagt, und sie ersetzt nicht den Talaqqi: Die mündliche Überlieferung der Rezitation durch eine qualifizierte Lehrkraft bleibt die einzige Autorität für die Ausführung. Die Bibliothek dokumentiert Regeln. Sie bescheinigt keine Rezitation.</p>
+  <p>Sie zeigt, dass die Herleitungen der Engine über den ganzen Koran, in beiden Rezitationsrahmen, überall mit der überlieferten Annotationstradition zusammenfallen, wo beide dieselbe Frage beantworten, außer an 108 Stellen, und dass dort die Position der Engine diejenige ist, die von der veröffentlichten Literatur gestützt wird. Sie zeigt keine Richtigkeit bei Fragen, zu denen kein Vergleichsmaterial etwas sagt, und sie ersetzt nicht den Talaqqi: Die mündliche Überlieferung der Rezitation durch eine qualifizierte Lehrkraft bleibt die einzige Autorität für die Ausführung. Die Bibliothek dokumentiert Regeln. Sie bescheinigt keine Rezitation.</p>
   <p>Offene technische und gelehrte Fragen sind mit ihren erwarteten Diff-Signaturen in den <a href="/de/assumptions">Annahmen</a> protokolliert.</p>
 </section>

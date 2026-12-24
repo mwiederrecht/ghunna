@@ -39,7 +39,7 @@ teaching poems, cited down to the line:
 - *Tuḥfat al-Aṭfāl* (al-Jamzūrī, 1198 AH): `docs/sources/tuhfah.md`
 - *al-Muqaddimah al-Jazariyyah* (Ibn al-Jazarī, d. 833 AH): `docs/sources/jazariyyah.md`
 
-**2. It models stopping (waqf); no existing tool does.** Some rules exist only
+**2. It models stopping (waqf).** Some rules exist only
 at a pause (madd ʿāriḍ lil-sukūn, qalqalah kubrā, madd ʿiwaḍ); others die
 across one (idghām, madd munfaṣil). Precomputed tajweed datasets bake in one
 pause assumption; this engine makes it a parameter:
@@ -51,7 +51,7 @@ annotateVerse(36, 52, { stopAt: 5 });           // recitation-tutor: stop after 
 annotateVerse(1, 2, { startFresh: true });      // starting here: hamzat al-waṣl start-vowel derived
 ```
 
-**3. It is verified against the annotated-mushaf tradition, and the
+**3. It is compared with an independent dataset, and the
 disagreements are catalogued, not hidden.** The engine's output is compared
 over all 6,236 verses against
 [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed) (CC-BY 4.0,
@@ -64,8 +64,8 @@ derived from the Dar al-Maarifah tajweed muṣḥaf):
 
 Every disagreement site is classified into six groups in
 [RESIDUE.md](./RESIDUE.md), each **verified against the published tajweed
-literature**, and in all six, the evidence favors the rules-as-written over
-the dataset. 90 of the 108 sites reduce to a single defect in the dataset's
+literature**, and in all six the engine's label is the one the cited lines give
+(whether the first lām of ٱللَّهُمَّ may also be called a sun lām is left open). 90 of the 108 sites reduce to a single defect in the dataset's
 madd classifier (it branches on the hamzah's seat glyph instead of word
 identity, so it misfiles هَٰٓؤُلَآءِ and يَٰٓـَٔادَمُ as muttaṣil and تَبُوٓأَ as
 munfaṣil); the rest are its missing ط→ت idghām nāqiṣ (بَسَطتَ), the اللهم lām,

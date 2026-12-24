@@ -17,10 +17,10 @@
   <p>La principal referencia legible por máquina es <a href="https://github.com/cpfair/quran-tajweed">cpfair/quran-tajweed</a> (CC-BY 4.0), una tabla de tramos de tajwid de todo el Corán que declara proceder del mushaf de tajwid en color de Dar al-Maarifah. Cubre las familias de la nun sakina y la mim sakina, la ghunna, la qalqala, las reglas de la lam, la hamzat al-wasl, las letras mudas y una clasificación del madd. Los índices de sus tramos están fijados a una instantánea de 2017 del texto de Tanzil; la instantánea actual de Tanzil que incorpora la biblioteca difiere un poco, así que una capa explícita de mapeo de índices, aleya por aleya, enlaza las dos. Cualquier desalineación residual aparecería como diffs espurios, y no aparece ninguno.</p>
   <h3>Conjunto de datos 2: la edición de tajwid de Quran.com</h3>
   <p>El segundo conjunto de datos es el texto de tajwid de Quran.com v4 (la convención de anotación de KFGQPC como marcado en línea). Es menos fino en algunos puntos: une las clases de madd muttasil y munfasil en una sola clase de alargamiento obligatorio, así que en algunas disputas es neutral; donde se pronuncia, su testimonio queda registrado lugar por lugar. Se consultó en todos los lugares de desacuerdo, y las aleyas en disputa están guardadas en el espacio de trabajo privado de verificación.</p>
-  <h3>Fuente de última instancia: la página impresa</h3>
-  <p>Los dos conjuntos de datos dicen proceder de convenciones de mushafs impresos. Donde no coinciden con el motor, o entre sí, se consultó el propio mushaf de tajwid impreso de Dar al-Maarifah: está escaneado en archive.org, y los lugares en disputa se examinaron directamente en las imágenes de las páginas, con los recortes archivados en el espacio de trabajo de verificación. Esto importa porque un conjunto de datos es a su vez una digitalización, con errores de digitalización; la página impresa es lo que ambos conjuntos dicen codificar.</p>
+  <h3>No se usó: la página impresa</h3>
+  <p>Ninguna persona ha comprobado todavía los lugares en disputa en un mushaf impreso, así que ningún veredicto de aquí se apoya en la página impresa.</p>
   <h3>La literatura</h3>
-  <p>Por encima de los tres está la literatura publicada sobre tajwid: los dos poemas fuente, sus comentarios y las obras modernas de referencia (al-Mizan fi Ahkam Tajwid al-Quran, Hidayat al-Qari, Ghayat al-Murid, Sharh Tayyibat al-Nashr y la literatura de fatuas y de enseñanza). Cada grupo de desacuerdos se investigó en ella dos veces, el 2026-07-11 y de nuevo, de forma independiente, el 2026-07-12. El motor sigue a los libros; donde un conjunto de datos y los libros no coinciden, ganan los libros.</p>
+  <p>Por encima de los dos está la literatura publicada sobre tajwid: los dos poemas fuente, sus comentarios y las obras modernas de referencia (al-Mizan fi Ahkam Tajwid al-Quran, Hidayat al-Qari, Ghayat al-Murid, Sharh Tayyibat al-Nashr y la literatura de fatuas y de enseñanza). Cada grupo de desacuerdos se investigó en ella dos veces, el 2026-07-11 y de nuevo, de forma independiente, el 2026-07-12. El motor sigue a los libros; donde un conjunto de datos y los libros no coinciden, ganan los libros.</p>
 </section>
 
 <section id="procedure">
@@ -43,7 +43,7 @@
     <tr><td>lugares de desacuerdo, todo el Corán</td><td class="mono">108</td><td class="mono">108</td></tr>
     <tr><td>lugares explicados y documentados</td><td class="mono">108 de 108</td><td class="mono">108 de 108</td></tr>
   </table></div>
-  <p style="margin-top:1.2em">Los 108 lugares se reparten en seis grupos, catalogados por completo en <a href="/es/residue">el residuo</a>. El hallazgo, dicho con claridad: en los seis grupos, la literatura publicada y, donde se pronuncia, la página impresa respaldan la derivación del motor frente a la anotación de los conjuntos de datos. Ningún grupo obligó a cambiar el motor para ajustarlo a los datos; una divergencia temprana (2:72) resultó ser un defecto del propio modelo de letras del motor, y está documentada como tal.</p>
+  <p style="margin-top:1.2em">Los 108 lugares se reparten en seis grupos, catalogados por completo en <a href="/es/residue">el residuo</a>. El hallazgo, dicho con claridad: en los seis grupos, la literatura publicada respalda la derivación del motor frente a la anotación de los conjuntos de datos. Ningún grupo obligó a cambiar el motor para ajustarlo a los datos; una divergencia temprana (2:72) resultó ser un defecto del propio modelo de letras del motor, y está documentada como tal. Queda abierto si la primera lam de ٱللَّهُمَّ puede llamarse también lam shamsiyya.</p>
 </section>
 
 <section id="root-cause">
@@ -53,12 +53,12 @@
 </section>
 
 <section id="tafkhim">
-  <h2>La clase azul que los conjuntos de datos nunca llevaron</h2>
-  <p>El examen de las páginas impresas dio un hallazgo que cambia la lectura de varios grupos a la vez. La edición de Dar al-Maarifah usa una clase de color, el azul, para el tafkhim: la lam del nombre divino en los lugares de tafkhim, las letras de istila y el itbaq conservado de la ta parcialmente asimilada en بَسَطتَ y su familia. Ninguno de los dos conjuntos de datos lleva esa clase. Esa única omisión explica de una vez las anotaciones de la lam de al-jalala que les faltan, los lugares de idgham naqis que les faltan y su trato asimétrico de ٱللَّهُمَّ. El motor deriva la familia completa; hasta donde sabemos, esta biblioteca es la primera implementación digital de las reglas de tafkhim y tarqiq, y se comprobó directamente, por muestreo, con la clase azul de la edición impresa.</p>
+  <h2>Tafkhim y tarqiq</h2>
+  <p>Ninguno de los dos conjuntos de datos de comparación marca las letras gruesas y finas, así que la comparación no dice nada sobre estas reglas. El motor las deriva de las letras y las vocales, y cada resultado indica su verso.</p>
 </section>
 
 <section id="limits">
   <h2>Qué establece esta verificación y qué no</h2>
-  <p>Establece que, en todo el Corán y en los dos marcos de recitación, las derivaciones del motor coinciden con la tradición recibida de anotación en todos los puntos en que ambas responden a la misma cuestión, salvo en 108 lugares; y que en esos lugares la posición del motor es la que respaldan la literatura publicada y la página impresa. No establece que sea correcto en cuestiones que ninguno de los materiales de comparación trata, y no sustituye al talaqqi: la transmisión oral de la recitación, recibida de un profesor cualificado, sigue siendo la única autoridad sobre la ejecución. La biblioteca documenta reglas; no certifica recitaciones.</p>
+  <p>Establece que, en todo el Corán y en los dos marcos de recitación, las derivaciones del motor coinciden con la tradición recibida de anotación en todos los puntos en que ambas responden a la misma cuestión, salvo en 108 lugares; y que en esos lugares la posición del motor es la que respalda la literatura publicada. No establece que sea correcto en cuestiones que ninguno de los materiales de comparación trata, y no sustituye al talaqqi: la transmisión oral de la recitación, recibida de un profesor cualificado, sigue siendo la única autoridad sobre la ejecución. La biblioteca documenta reglas; no certifica recitaciones.</p>
   <p>Las cuestiones abiertas, técnicas y de erudición, se registran con las señales de diff que cabría esperar en <a href="/es/assumptions">supuestos</a>.</p>
 </section>
