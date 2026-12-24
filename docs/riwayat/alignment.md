@@ -51,3 +51,11 @@ No group establishes source vowels for another reading merely because its
 words occur in the same position. Full letter projections at the split/join
 boundaries remain to be established case by case, and stop forms remain with
 the stop/start package.
+
+The remaining *aligned-ibdāl* exclusions are individually identified in the
+full evidence audit: 4:151@111 and 48:10@206 have a person-prefix farsh
+change (611–612 and 1041); 9:37@19 has the separately stated *al-nasīʾ*
+treatment (224); and 90:20@20 and 104:8@22 retain the disputed hamzah versus
+wāw etymology (220, 1114). The compact report gives counts; omit `--summary`
+to inspect each reason. Those exclusions do not license source vowels to be
+copied into a different reading.
