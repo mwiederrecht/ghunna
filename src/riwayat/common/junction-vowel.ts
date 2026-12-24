@@ -29,9 +29,11 @@ const PARTICLES: readonly (readonly number[])[] = [
  * before the mīm belong to the root. */
 function isMovedPluralMim(word: readonly ReadingPosition[]): boolean {
   const mim = word.at(-1)!, suffix = word.at(-2)!, before = word.at(-3);
-  if (mim.base !== MEEM || mim.shadda || suffix.shadda && suffix.base !== TEH) return false;
+  if (mim.base !== MEEM || mim.shadda || suffix.shadda && ![TEH, KAF].includes(suffix.base)) return false;
   if (suffix.base === HEH) return suffix.vowel === "damma" || suffix.vowel === "kasra";
   if (suffix.vowel !== "damma" || !before) return false;
+  // Hāʾumu qraʾū (69:19).
+  if (HAMZA_FAMILY.has(suffix.base)) return [ALEF, DAGGER_ALIF].includes(before.base) && word.at(-4)?.base === HEH;
   if (suffix.base === KAF) return !(before.base === HAH && !before.vowel);
   const ktm = before.base === KAF && !before.vowel && [YEH, TEH, NOON].includes(word.at(-4)?.base ?? 0);
   return suffix.base === TEH && !ktm;

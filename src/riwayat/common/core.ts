@@ -34,6 +34,7 @@ import { crossVerseJunction } from "./verse-junction.js";
 import { openingMimJunction } from "./opening-junction.js";
 import { withMimJam } from "./mim-jam.js";
 import { PRONOMINAL_MIM } from "./plural-mim.js";
+import { rootHaStops } from "./root-ha-stop.js";
 import { withFeminineOpenTaStop } from "./open-ta.js";
 import { hafsSalasilStop } from "./salasil-stop.js";
 import { RECITATION_PASSES, recitationLabels } from "./recitation-labels.js";
@@ -168,7 +169,7 @@ const HAFS_PROFILE: SharedProfile = {
   inputProfile: "tanzil", read: (text, input) => resolveReading(text, input),
   transforms: [hafsSalasilStop, (reading) => withHaKinayah(reading, HAFS_HA_POLICY),
     (reading, params) => withMimJam(reading, { ...params, mimJam: "sukun" }, PRONOMINAL_MIM),
-    withFeminineOpenTaStop, stopPerformance, taamannaReading, (reading) => withMergerPartners(reading, HAFS_MERGER_PAIRS)],
+    rootHaStops, withFeminineOpenTaStop, stopPerformance, taamannaReading, (reading) => withMergerPartners(reading, HAFS_MERGER_PAIRS)],
   passes: sharedRulePasses(HAFS_MERGER_PAIRS),
 };
 

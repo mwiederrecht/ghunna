@@ -135,7 +135,7 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       }
       // A final moving yāʾ after kasrah becomes a long ī when its fatḥah
       // is dropped at a stop; it is not a separate sākin consonant.
-      if (stopped && p.base === YEH && p.vowel === "fatha" && !p.shadda && before?.vowel === "kasra") {
+      if (stopped && [YEH, ALEF_MAKSURA].includes(p.base) && p.vowel === "fatha" && !p.shadda && before?.vowel === "kasra") {
         items.push({ kind: "vowel", origin, vowel: "kasra", length: "long", carrier: "ya", stopTail: true });
         return;
       }
@@ -182,6 +182,8 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       }
       if (p.base === ALEF && bare(p)) { items.push({ kind: "omitted", origin, reason: "bare-alif-seat" }); return; }
       const article = isArticleLam(positions, i);
+      // Al-aykah (26:176, 38:13) without its alif: a start still sounds it.
+      if (article && i === 0 && word.start) items.push({ kind: "wasl", origin, state: "realized", vowel: "fatha", startVowel: "fatha" });
       if (article && after && isSunArticleLam(positions, i)) {
         items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM,
           mergedInto: { word: after.word, letter: after.letter, range: after.range } }); return;

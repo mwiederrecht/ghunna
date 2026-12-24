@@ -282,15 +282,19 @@ every ẓāʾ-word in the Qurʾān — is explanation material, not a trigger ru
 Jazariyyah:93–99 inventories the feminine words whose tāʾ the rasm writes open
 (ت, not ة): رحمت، نعمت، امرأت، سنت، لعنت، معصيت، كلمت، بقيت، قرت، فطرت، شجرت،
 جنت، ابنت. Stopping on them keeps the **tāʾ** sound (رَحْمَتْ, not رَحْمَه). The
-rasm itself selects the sites — the engine matches the word skeletons (guarding
-against ordinary verb tāʾs) and emits the note in stop mode. Our-only.
+rasm itself selects the sites — the engine matches the word skeletons, with at
+most a particle before them and never on a sākin tāʾ (so not أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ), and emits the note in stop mode. Our-only.
 
 ## 4d. `rawm` / `ishmam` — الروم والإشمام (stop-mode options)
 
 Jazariyyah:103–104: stopping with the full vowel is prohibited; the transmitted
 options are rawm (a weakened third of the vowel — permitted at ḍammah and
 kasrah) and ishmām (soundless lip-rounding after the sukūn — ḍammah only);
-neither at fatḥah. Emitted in stop mode on the stopped-upon letter as
+neither at fatḥah. Neither on a tāʾ marbūṭah, on a plural mīm, or on a vowel that
+is there only to reach hamzat al-waṣl or the tanwīn (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). On the
+pronoun hāʾ there are three transmitted views (shatibiyyah:374–375); the engine
+takes the one Ibn al-Jazarī calls the most balanced (al-Nashr 2/124): not after
+ḍammah, kasrah, wāw or yāʾ. Emitted in stop mode on the stopped-upon letter as
 *permitted options*, waqf-dependent. The unique in-flow ishmām site تَأْمَ۫نَّا
 (12:11, marked ۫ in the text) is emitted in all modes. Our-only.
 
