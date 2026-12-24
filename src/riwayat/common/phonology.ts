@@ -100,6 +100,8 @@ export interface LexicalChoice {
   readonly options: readonly string[];
   readonly description: string;
   readonly poemLines: readonly number[];
+  /** The sources disagree on this; the description says who says what. */
+  readonly flagged?: boolean;
 }
 
 export interface AnaReading {
