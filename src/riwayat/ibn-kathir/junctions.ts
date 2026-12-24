@@ -3,6 +3,7 @@ import type { Annotation } from "../../annotation.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
 import { clearInDispute } from "../common/disputed-mergers.js";
+import { isHadihiHa } from "../common/demonstrative-ha.js";
 import type { HaKinayahPolicy } from "../common/ha-kinayah.js";
 import type { MergerPair } from "../common/mergers.js";
 import type { LexicalChoice, Reading, ReadingItem, ReadingPass, RulePass } from "../common/phonology.js";
@@ -150,6 +151,25 @@ export const openTaStop = (reader: Transmitter): ReadingPass => (reading) => ({ 
     return word.length === ABAT.length && ABAT.every((base, i) => base === word[i]) && item.sourceVowel === "kasra"; };
   return OPEN_TA_SITES.has(site) || reader === "bazzi" && HAYHAT_SITES.has(site) || abat() ? { ...item, base: HEH, feminineOpenTaStop: "ha" } : item;
 }) });
+
+/** The kasrah of yushāqqi llāha (59:4) also comes from two sākins that meet,
+ * but the first is the merged qāf, which stays with it stopped and joined, so
+ * it keeps rawm (Abū Shāmah on 373, 1:271). A doubled letter that the shared
+ * reader calls sākin by itself can only be of this kind. */
+export const mergedSakinStop: ReadingPass = (reading) => ({ ...reading, items: reading.items.map((item): ReadingItem =>
+  item.kind === "consonant" && item.stopTail && item.geminated && item.originalSakin && !item.sourceVowel && !item.sourceTanwin ? { ...item, originalSakin: false, sourceVowel: "kasra" } : item) });
+
+/** Hādhihi is no pronoun, though its hāʾ goes with that of the pronoun, so its
+ * entry at a stop says so (Abū Shāmah on 158, 1:105). */
+export const hadhihiStop = (general: RulePass): RulePass => (reading, params) => {
+  const starts = new Set(reading.items.flatMap((item, i) => item.kind === "consonant" && item.stopTail && isHadihiHa(reading, i) ? [item.origin.range[0]] : []));
+  return general(reading, params).map((entry) => {
+    if (entry.rule !== "waqf-vowel" || !starts.has(entry.range[0])) return entry;
+    const name = { arabic: "الروم في هاء هذه", transliteration: "rawm fī hāʾ hādhihi", english: "stop approaches for the hāʾ of hādhihi" };
+    return { ...entry, name, trigger: { ...entry.trigger, description: name.english }, citation: { text: "shatibiyyah" as const, lines: [158, 374, 375] },
+      derivation: "the hāʾ of hādhihi is treated like the pronoun: after a kasrah the restricted approach excludes rawm, and the other approach permits it" };
+  });
+};
 
 const softened = (item: Extract<ReadingItem, { kind: "hamzah" }>): ReadingItem => ({ ...item, state: "softened" });
 /** Hamzahs that a word reading softens (509, 965). At a stop al-lāʾī keeps a

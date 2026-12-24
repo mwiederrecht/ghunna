@@ -22,14 +22,14 @@ import { withSpecialMergers } from "../common/special-mergers.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { taamannaReading } from "../common/taamanna.js";
 import { crossPolicy, inWordPolicy, joinedWaw } from "./hamzas.js";
-import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, joiningVowels, ismuStart, MERGER_PAIRS, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
+import { allaiYaisna, clearConsonants, doubledNunLinRules, hadhihiStop, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, joiningVowels, ismuStart, MERGER_PAIRS, mergedSakinStop, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
 import type { Transmitter } from "./lexical.js";
 import { explained, joinedWays } from "./explanations.js";
 import { checkOptions, linStop } from "./options.js";
 import { ibnKathirReader } from "./reading.js";
 
 const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
-  const output = recitationOutput(MERGER_PAIRS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, lexicalRules, doubledNunLinRules,
+  const output = recitationOutput(MERGER_PAIRS, [mimJamRules, hadhihiStop(haKinayahRules), inWordHamzaRules, crossHamzaRules, lexicalRules, doubledNunLinRules,
     ibnKathirSurahJoin, openingMimRules, (reading) => clearConsonantRules(reading, clearConsonants)]);
   return {
     inputProfile: "kfgqpc",
@@ -39,7 +39,7 @@ const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
       (reading, chosen) => withMimJam(reading, chosen, IBN_KATHIR_MIM),
       (reading, chosen) => withHaKinayah(reading, ibnKathirHaPolicy(reader)(chosen)),
       withHadihiSila, rootHaStops, withFeminineOpenTaStop, openTaStop(reader),
-      stopPerformance, taamannaReading, silenceHaJunction,
+      mergedSakinStop, stopPerformance, taamannaReading, silenceHaJunction,
       (reading, chosen) => withInWordHamzas(reading, chosen, inWordPolicy),
       joinedWaw(reader),
       (reading, chosen) => withCrossHamzas(reading, chosen, crossPolicy(reader)),

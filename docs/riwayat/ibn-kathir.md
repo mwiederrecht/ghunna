@@ -134,9 +134,15 @@ to the basmalah and stopping there is refused (107).
   it outside this road, so it is left out.
 - **28:78 ʿindī.** The poem gives Ibn Kathīr both ways (399). Al-Wāfī gives al-Bazzī
   the sukūn and Qunbul the fatḥah.
-- **The stop on hādhihi.** Its hāʾ is linked like that of the pronoun, but it is
-  no pronoun. The sources here do not say whether the dispute of 374–375 on
-  rawm reaches it. The entry offers rawm, as 370 gives it to any final kasrah.
+- **The stop on hādhihi.** Abū Shāmah (1:105) lets its hāʾ follow that of the
+  pronoun. He says so of the link, and no source here names the word at a stop.
+  It goes with the pronoun there too: no rawm first, and `allow-all` permits it
+  (374–375).
+- **The linked plural mīm at a stop.** It has neither rawm nor ishmām (373;
+  al-Wāfī says it of those who link it; al-Nashr 2:122). Makkī allowed both, and
+  al-Dānī and al-Nashr reject that, so it is not offered.
+- **59:4 yushāqqi.** Its kasrah comes from two sākins that meet, but the merged
+  qāf stays at the stop. Abū Shāmah (1:271) gives it rawm, and so does the entry.
 - **The takbīr** at the end of the Qurʾan (1126–1133) is a choice of the
   session and stands in no entry.
 
