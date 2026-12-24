@@ -188,7 +188,9 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     const edit = edits.get(i);
     if (edit) {
       const { index: _index, ...sound } = edit;
-      p = { ...p, ...sound, ...(edit.vowel === undefined ? {} : { sukun: edit.vowel === null }) };
+      // Wāw and yāʾ without a vowel may be madd letters; the vowel before
+      // them decides, so they are not marked as consonants with sukūn.
+      p = { ...p, ...sound, ...(edit.vowel === undefined ? {} : { sukun: edit.vowel === null && ![WAW, YEH].includes(edit.base ?? p.base) }) };
       if (edit.silent || edit.shadda !== undefined) { positions.push(p); continue; }
     }
     if (i === 0 && p.base === WAW && !p.vowel && original.base === WAW && original.vowel === "fatha" &&

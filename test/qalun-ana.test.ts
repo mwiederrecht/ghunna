@@ -18,19 +18,19 @@ describe("Qālūn's anā before hamzah", () => {
   it("retains the alif before fatḥ and ḍamm hamzahs", () => {
     for (const [text, source] of [["أَنَا أَخُوكَ", "أَنَا۠ أَخُوكَ"], ["أَنَا أُحْيِي", "أَنَا۠ أُحْيِي"], ["وَأَنَا أَوَّلُ", "وَأَنَا۠ أَوَّلُ"]] as const) {
       const reading = read(text, source);
-      expect(qalunAnaRules(reading)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 2 }));
+      expect(qalunAnaRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-munfasil", counts: 2 }));
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "vowel", lexeme: "ana", length: "long" }));
     }
   });
   it("names both readings before kasrah and avoids a duplicate madd", () => {
     const text = "أَنَا إِلَّا", source = "أَنَا۠ إِلَّا", reading = read(text, source);
-    expect(qalunAnaRules(reading)).toContainEqual(expect.objectContaining({ wajh: { selected: "madd", options: ["madd", "qasr"] } }));
+    expect(qalunAnaRules(reading, QALUN)).toContainEqual(expect.objectContaining({ wajh: { selected: "ithbat", options: ["ithbat", "hadhf"] } }));
     expect(maddRules(reading, QALUN).some((a) => a.range[0] === reading.anaReadings?.[0]?.origin.range[0])).toBe(false);
-    const qasr = { ...QALUN, anaKasra: "qasr" as const };
-    expect(qalunAnaRules(read(text, source, qasr))).toContainEqual(expect.objectContaining({ rule: "silent", wajh: { selected: "qasr", options: ["madd", "qasr"] } }));
+    const qasr = { ...QALUN, anaKasra: "hadhf" as const };
+    expect(qalunAnaRules(read(text, source, qasr), qasr)).toContainEqual(expect.objectContaining({ rule: "silent", wajh: { selected: "hadhf", options: ["ithbat", "hadhf"] } }));
   });
   it("does not link before a non-hamzah or across a stop", () => {
-    expect(qalunAnaRules(read("أَنَا نَذِيرٌ", "أَنَا۠ نَذِيرٌ"))).toEqual([]);
-    expect(qalunAnaRules(read("أَنَا أَخُوكَ", "أَنَا۠ أَخُوكَ", QALUN, 0))).toEqual([]);
+    expect(qalunAnaRules(read("أَنَا نَذِيرٌ", "أَنَا۠ نَذِيرٌ"), QALUN)).toEqual([]);
+    expect(qalunAnaRules(read("أَنَا أَخُوكَ", "أَنَا۠ أَخُوكَ", QALUN, 0), QALUN)).toEqual([]);
   });
 });

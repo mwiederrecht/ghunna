@@ -31,7 +31,12 @@ const UNPAIRED: Readonly<Record<string, string>> = {
  * the row. */
 const FORM_OPTIONS: Readonly<Record<string, OptionName>> = {
   "la-adraakum-and-la-uqsim": "laQasam", "yais-forms": "yayas", suq: "suqHamza", "raahu-istaghna": "raahuAlaq" };
-const HAMZA_FORMS = new Set<string>(["yayas", "suqHamza", "raahuAlaq"]);
+/** What each way of these words sounds like. */
+const HAMZA_WAYS: Readonly<Partial<Record<OptionName, Readonly<Record<string, string>>>>> = {
+  yayas: { ibdal: "the hamzah becomes an alif, which stands before the yāʾ with fatḥah", tahqiq: "the sākin yāʾ comes first and the hamzah after it is kept" },
+  suqHamza: { hamz: "Qunbul reads a sākin hamzah in place of the wāw", "hamz-waw": "Qunbul's second way reads a hamzah with ḍammah and a long wāw after it" },
+  raahuAlaq: { qasr: "Qunbul reads the hamzah with a short fatḥah, without the alif after it", madd: "Qunbul's second way reads the alif after the hamzah" },
+};
 
 const originOf = (p: ReadingPosition): SoundOrigin => ({ word: p.word, letter: p.letter, range: p.range });
 const YA_IDAFAH = { arabic: "ياء الإضافة", transliteration: "yāʾ al-iḍāfah", english: "possessive yāʾ" };
@@ -128,16 +133,16 @@ export function wordRule(reader: Transmitter): WordRule {
         selected: "idgham", options: ["idgham"], poemLines: doubled.poemLines,
         description: "al-Bazzī merges the first of the verb's two tāʾs into the second; a start on this word has a single tāʾ" });
     }
-    if (found.id === "la-anatakum") {
-      const selected = chosen(reader, params, "laanatakum");
-      if (waysOf(reader, "laanatakum").length > 1) choice(positions[1]!, { rule: "tashil-hamzah", name: { arabic: "لأعنتكم", transliteration: "la-aʿnatakum", english: "hamzah of la-aʿnatakum" },
-        selected, options: ["tashil", "tahqiq"], poemLines: found.poemLines!, description: selected === "tashil" ? "al-Bazzī softens this hamzah" : "al-Bazzī's second way keeps this hamzah" });
+    if (found.id === "la-anatakum" && waysOf(reader, "laanatakum").length > 1) {
+      const selected = chosen(reader, params, "laanatakum"), soft = selected === "tashil";
+      choice(positions[1]!, { rule: soft ? "tashil-hamzah" : "tahqiq-hamzah", name: { arabic: "لأعنتكم", transliteration: "la-aʿnatakum", english: "hamzah of la-aʿnatakum" },
+        selected, options: ["tashil", "tahqiq"], poemLines: found.poemLines!, description: soft ? "al-Bazzī softens this hamzah" : "al-Bazzī's second way keeps this hamzah" });
     }
-    if (found.option && HAMZA_FORMS.has(found.option) && waysOf(reader, found.option).length > 1) {
-      const selected = chosen(reader, params, found.option), at = Math.max(1, positions.findIndex((p) => HAMZA_FAMILY.has(p.base) && p.letter > 0));
-      choice(positions[found.option === "yayas" && selected === "ibdal" ? positions.findIndex((p) => p.base === ALEF && p.letter > 0) : at]!, { rule: "ibdal-hamzah",
-        name: { arabic: "الهمز في الكلمة", transliteration: "al-hamz fī l-kalimah", english: "hamzah of this word" }, selected, options: waysOf(reader, found.option).map(String),
-        poemLines: found.poemLines!, description: `the transmitted ways of this word; the selected one is ${selected}` });
+    if (found.option && found.option in HAMZA_WAYS && waysOf(reader, found.option).length > 1) {
+      const selected = chosen(reader, params, found.option), replaced = selected === "ibdal";
+      const at = positions.find((p) => p.letter > 0 && (replaced ? p.base === ALEF : HAMZA_FAMILY.has(p.base)))!;
+      choice(at, { rule: replaced ? "ibdal-hamzah" : "tahqiq-hamzah", name: { arabic: "الهمز في الكلمة", transliteration: "al-hamz fī l-kalimah", english: "hamzah of this word" },
+        selected, options: waysOf(reader, found.option).map(String), poemLines: found.poemLines!, description: HAMZA_WAYS[found.option]![selected]! });
     }
     if (found.option === "laQasam" && waysOf(reader, "laQasam").length > 1) {
       const selected = chosen(reader, params, "laQasam"), lam = positions.findIndex((p) => p.base === LAM);

@@ -27,5 +27,9 @@ describe("a second hamzah replaced by a long vowel", () => {
 });
 it("names the stop on an open tāʾ that a recitation marks itself", () => {
   const reading: Reading = { text: "ت", items: [{ kind: "consonant", origin: origin(0, 0), base: 0x0647, geminated: false, article: false, sakin: true, stopTail: true, sourceBase: 0x062a, sourceVowel: "kasra", feminineOpenTaStop: "ha" }] };
-  expect(stopRules(reading).map((entry) => entry.rule)).toEqual(["waqf-ta-maftuha"]);
+  const [entry, ...more] = stopRules(reading);
+  expect([entry!.rule, more.length]).toEqual(["waqf-ta-maftuha", 0]);
+  // The text and the name say what is heard (378).
+  expect(entry!.derivation).toMatch(/reads it as a sākin hāʾ/u);
+  expect(entry!.name.english).toBe("stop with hāʾ on a tāʾ written open");
 });

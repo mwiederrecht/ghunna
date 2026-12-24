@@ -51,7 +51,8 @@ export const PRONOMINAL_MIM: MimJamPolicy = {
       if (!("origin" in item) || item.origin.word !== origin.word) break;
       if (item.origin.letter === origin.letter && item.kind === "vowel") continue;
       if (item.kind === "vowel" && item.length === "long" && item.cause === "sila-mim") continue;
-      if (item.kind !== "omitted") return false;
+      // The wāw of a verb's plural (taktumū l-ḥaqqa) is a letter of its own.
+      if (item.kind !== "omitted" || item.reason === "madd-before-wasl") return false;
     }
     // A moving root-final mīm, as in yaḥkumu, is not a plural suffix.
     // The suffix can move before waṣl or before its explicit ṣilah wāw.

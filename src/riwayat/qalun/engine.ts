@@ -29,8 +29,6 @@ import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
 import { qalunClearConsonants } from "./clear-consonants.js";
 import { withQalunNakhluqkum } from "./nakhluqkum.js";
-import { withYaat } from "../common/yaat.js";
-import { qalunMaiYaPolicy, qalunOrdinaryPossessiveYa } from "./ordinary-possessive-ya.js";
 
 /** Experimental composition; unsupported lexical readings remain explicit
  * in the reader and must not be treated as established. */
@@ -43,8 +41,6 @@ export const QALUN_PROFILE: SharedProfile = {
     (reading, params) => withHaKinayah(reading, qalunHaPolicy(params)),
     withHadihiSila,
     withFeminineOpenTaStop,
-    (reading, params) => withYaat(reading, params, qalunMaiYaPolicy),
-    (reading, params) => withYaat(reading, params, qalunOrdinaryPossessiveYa),
     stopPerformance, taamannaReading, silenceHaJunction,
     (reading, params) => withInWordHamzas(reading, params, qalunInWordHamzaPolicy),
     (reading, params) => withCrossHamzas(reading, params, qalunCrossHamzaPolicy),

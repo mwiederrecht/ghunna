@@ -13,8 +13,9 @@ export interface ReadingPosition {
   readonly tanwin: Tanwin | null;
   readonly shadda: boolean;
   readonly sukun: boolean;
-  /** `link` is a written ṣilah letter: a policy, not the print, decides it. */
-  readonly silent: "always" | "wasl" | "link" | null;
+  /** `link` is a written ṣilah letter: a policy, not the print, decides it.
+   * `ya` is an extra yāʾ which this reading leaves out. */
+  readonly silent: "always" | "wasl" | "link" | "ya" | null;
   /** A lexical classifier has identified a temporary junction vowel. */
   readonly underlyingSakin?: boolean;
   readonly linkingUnresolved?: boolean;
