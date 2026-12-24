@@ -69,10 +69,6 @@ export function raAlifTaqlil(verse: TokenizedVerse, opts: AnnotateOptions): Anno
         citation: { text: "shatibiyyah", lines: context === "waqf" ? [314, 315, 335, 336] : [314, 315] }, waqfDependent: context === "waqf", confidence: "certain",
         wajh: { selected: choice, options: exception ? ["fath", "taqlil"] : ["taqlil"] }, ...(exception ? {
           tahrirat: TAHRIRAT_SOURCE,
-          transmittedReadings: [
-            { reading: "fath", source: { work: "shatibiyyah", lines: [314, 315] }, conditions: "the passages inspected do not state a separate badal-pairing table for arākahum" },
-            { reading: "taqlil", source: { work: "shatibiyyah", lines: [314, 315] }, conditions: "the passages inspected do not state a separate badal-pairing table for arākahum" },
-          ],
         } : {}),
         ...(context === "waqf" ? { appliesIn: "waqf" as const } : {}) });
     }

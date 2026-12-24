@@ -165,8 +165,10 @@ export function verseFinalLongBeforeWasl(verse: TokenizedVerse, opts: WarshJunct
     if (target?.base !== ALEF_MAKSURA && target?.base !== YEH && target?.base !== DAGGER_ALIF) return [];
   } else if (last.base === ALEF && prior?.vowel === "fatha") {
     if (target?.base !== ALEF) return [];
-  } else if (last.base === WAW && !last.vowel && prior?.vowel === "damma" || last.base === YEH && !last.vowel && prior?.vowel === "kasra") {
-    if (target?.base !== last.base) return [];
+  } else if (last.base === WAW && !last.vowel && prior?.vowel === "damma") {
+    if (target?.base !== WAW) return [];
+  } else if ([YEH, ALEF_MAKSURA].includes(last.base) && !last.vowel && prior?.vowel === "kasra") {
+    if (target?.base !== YEH) return []; // the aligned text writes final ī without dots
   } else return [];
   if (!target || existing.some(a => a.rule === "silent" && a.range[0] <= target!.start && target!.start < a.range[1])) return [];
   const meta = RULE_META.silent;

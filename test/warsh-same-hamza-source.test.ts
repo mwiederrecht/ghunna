@@ -25,7 +25,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
   });
 
 it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
-  "confirms both aʿjamiyyun readings from Gháyth al-Nafʿ",()=>{
+  "confirms both aʿjamiyyun readings from Ghayth al-Nafʿ",()=>{
     const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
     for(const doubleHamzaFath of ["ibdal","tashil"] as const){
       for(const mode of ["continue","stop","both"] as const){
@@ -33,7 +33,7 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
         const a=anns.find(x=>x.rule==="hamzatayn-kalima"&&x.range[0]===89);
         expect(a?.wajh).toEqual({selected:doubleHamzaFath,options:["ibdal","tashil"]});
         expect(a?.citation.lines).toEqual([183,184,185]);
-        expect(a?.derivation).toContain("Gháyth");
+        expect(a?.derivation).toContain("Ghayth");
         expect(a?.confidence).toBe("certain");
         expect(anns.some(x=>x.rule==="ibdal-hamzah"&&x.range[0]===89&&x.confidence==="certain")).toBe(doubleHamzaFath==="ibdal");
         expect(anns.some(x=>x.rule==="madd-lazim-kalimi-mukhaffaf"&&x.range[0]===89&&x.confidence==="certain")).toBe(doubleHamzaFath==="ibdal");

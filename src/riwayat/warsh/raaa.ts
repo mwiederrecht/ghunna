@@ -22,7 +22,7 @@ export function raaa(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choi
     const name = { arabic: "ذوات الياء", transliteration: "dhawāt al-yāʾ", english: "alif of yāʾ origin" };
     out.push({ rule: "dhawat-al-ya", name, range: [hamza.start, alif.end],
       trigger: { letters: chars.slice(hamza.start, alif.end).join(""), description: "fatḥ or taqlīl of the final alif" },
-      derivation: "at a stop on tarāʾā, the final yāʾ-derived alif has fatḥ or taqlīl; its rāʾ remains open. Al-Budūr and Gháyth give the badal–inclination pairs 2/fatḥ, 4/taqlīl, 6/fatḥ and 6/taqlīl",
+      derivation: "at a stop on tarāʾā, the final yāʾ-derived alif has fatḥ or taqlīl; its rāʾ remains open. Al-Budūr and Ghayth give the badal–inclination pairs 2/fatḥ, 4/taqlīl, 6/fatḥ and 6/taqlīl",
       citation: { text: "shatibiyyah", lines: [171, 172, 291, 292, 314] }, waqfDependent: true, confidence: "certain",
       wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE });
   }

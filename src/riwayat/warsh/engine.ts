@@ -181,7 +181,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...waslIbdal(verse, opts));
   out.push(...changedBadal(verse, opts, choices));
   out.push(...stopFeminineTa(verse, opts));
-  out.push(...yaIdafahArticle(verse, opts, choices));
+  out.push(...yaIdafahArticle(verse, opts));
   out.push(...yaZaidah(verse, opts));
   out.push(...qasrHaKinayah(verse, opts));
   out.push(...riwayahConsonants(verse, opts));
@@ -518,7 +518,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       trigger: { letters: trigger, description: name.english },
       derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : repeatedEvidence ? `; the independently vocalized form also occurs before a sounded onset (${repeatedEvidence}, independent text numbering)` : waslEvidence ? "; the aligned connective onset rules out naql, and the written ḍammah is not a two-sukūn kasrah" : biEvidence ? "; the independently aligned bi- form is a genitive noun before a connective onset" : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
       citation: { text: "shatibiyyah", lines: h || unrestrictedHa ? [367, 368, 369, 370, 372, 374, 375] :
-        [...(/^(?:و|ف)?النسي$/u.test(tanwinSkeleton(word)) ? [224] : []), 367, 368, 369, 370, 372, 373, ...(readingEvidence?.lines ?? [])] }, waqfDependent: true, confidence: stopConfidence,
+        [...new Set([...(/^(?:و|ف)?النسي$/u.test(tanwinSkeleton(word)) ? [224] : []), 367, 368, 369, 370, 372, 373, ...(readingEvidence?.lines ?? [])])] }, waqfDependent: true, confidence: stopConfidence,
       wajh: { selected: stopVowel, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
     if (stopVowel !== "sukun") {
       const meta = RULE_META[stopVowel];

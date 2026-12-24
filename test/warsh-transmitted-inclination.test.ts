@@ -18,9 +18,9 @@ it.skipIf(!corpus)("lists both transmitted inclinations independently of the fil
     if (s !== 8) {
       expect(annotation.wajh?.options).toEqual(["taqlil"]);
       expect(annotation.transmittedReadings?.map(x => x.conditions)).toEqual([
-        expect.stringContaining("badal 2 or 6"), expect.stringContaining("badal 4 or 6"),
+        expect.stringContaining("badal of 2 or 6"), expect.stringContaining("badal of 4 or 6"),
       ]);
-    } else expect(annotation.transmittedReadings?.every(x => x.conditions?.includes("do not state"))).toBe(true);
+    } else expect(annotation.transmittedReadings?.every(x => x.conditions?.includes("arākahum"))).toBe(true);
   }
 });
 

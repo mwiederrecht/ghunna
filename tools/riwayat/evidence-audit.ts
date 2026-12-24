@@ -410,6 +410,8 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
             if(independentNext?.base===HAMZAT_WASL && tanzilNext?.base===HAMZAT_WASL)
               return "both independently aligned source editions identify the following waṣl; al-Wāfī on 335–336 explains omission of the final alif before its sākin";
           }
+          if(a.derivation.startsWith("the linking vowel of this ending is omitted at a stop") && letter===words.at(-1)?.letters.at(-1))
+            return "the sūrah ends here and sakt, the chosen way between two sūrahs, ends the word as a stop does (al-Wāfī on 101–103 and 111); the sign shows the ending joined to what follows";
           if(ref==="7:97@4" && a.citation.lines.includes(692) && a.derivation.startsWith("the hamzah following aw") &&
              tanwinSkeleton(word)==="اوامن" && annotations.some(x=>x.rule==="naql"&&x.range[0]===word.letters[1]?.start&&x.range[1]===letter.end))
             return "al-Wāfī on 692 and al-Budūr on al-Aʿrāf name Nāfiʿ's sākin wāw in aw-amina and Warsh's transfer of the following hamzah";

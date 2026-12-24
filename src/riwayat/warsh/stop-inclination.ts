@@ -23,7 +23,9 @@ export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions
         trigger: { letters: chars.slice(before.start, seat.end).join(""), description: kilta.english },
         derivation: "the alif of kiltā is a dual ending for the reciters, hence fatḥ, and a feminine ending for others, hence taqlīl. Al-Nashr, vol. 2 p. 79, accepts both and leans to fatḥ; Ghayth on al-Kahf calls fatḥ better known",
         citation: { text: "shatibiyyah", lines: [291, 292, 293, 335, 336] }, waqfDependent: true, confidence: "certain",
-        wajh: { selected: "fath", options: ["fath"] } });
+        wajh: { selected: "fath", options: ["fath"] }, transmittedReadings: [
+          { reading: "fath", source: { work: "al-Nashr", location: "II, p. 79" }, conditions: "at a stop; preferred there and in Ghayth" },
+          { reading: "taqlil", source: { work: "al-Nashr", location: "II, p. 79" }, conditions: "at a stop, taking the alif as a feminine ending" }] });
       continue;
     }
     if (!(seat.base === ALEF_MAKSURA && inclinableMaqsura(word)) &&

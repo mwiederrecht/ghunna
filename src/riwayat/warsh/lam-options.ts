@@ -77,7 +77,7 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     if (stopped || both) emit(lam, atStop, "at a stop the originally open lām after ṣād, ṭāʾ or ẓāʾ has both transmitted weights", true, ["taghliz", "tarqiq"], both ? "waqf" : undefined);
-    if (!stopped) emit(lam, "taghliz", "the open lām directly follows open or sākin ṣād, ṭāʾ or ẓāʾ in connected recitation", true, ["taghliz"], both ? "wasl" : undefined);
+    if (!stopped) emit(lam, "taghliz", "the open lām directly follows open or sākin ṣād, ṭāʾ or ẓāʾ in connected recitation", true, ["taghliz"], both ? "wasl" : undefined, [359, 360]);
   }
   return out;
 }

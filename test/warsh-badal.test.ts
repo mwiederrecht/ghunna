@@ -96,7 +96,7 @@ describe("Warsh fixed-hamzah badal subset", () => {
       expect(a.counts).toBe(2);
       expect(a.confidence).toBe("certain");
       expect(a.derivation).toContain("2, 4 or 6");
-      expect(a.derivation).toContain("Al-Wāfī");
+      expect(a.derivation).toContain("al-Wāfī");
     }
     expect(badal("يُوَافِقُ").some((a) => a.citation.lines.includes(174))).toBe(false); // different root
   });
