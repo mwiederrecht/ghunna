@@ -117,3 +117,22 @@ describe.skipIf(!HERE)("what goes with what", () => {
     expect(() => on("s", 2, 3, 2, {}, { maddMunfasil: 4 })).toThrow(RangeError);
   });
 });
+
+describe.skipIf(!HERE)("fresh starts", () => {
+  const started = (who: Who, s: number, a: number, w: number) => on(who, s, a, w, { stopAt: w - 1 });
+  // Nashr II 336: Abu Amr is among those who read a joining alif, a still lam and an open hamzah at 26:176 and 38:12,
+  // though all codices leave out the alif. A still lam cannot be started on, so the start sounds the alif with fathah.
+  it.fails("ashabu l-aykah, written without its alif, has its article", () => {
+    for (const who of BOTH) for (const [s, a, w] of [[26, 176, 2], [38, 12, 4]] as const) {
+      expect(rules(on(who, s, a, w)), `${who} ${s}:${a}`).toContain("lam-qamariyyah");
+      expect(pick(started(who, s, a, w), "hamzat-wasl")?.derivation, `${who} ${s}:${a}`).toMatch(/start/);
+    }
+  });
+  // Nashr I 415: a start on al-ismu at 49:11 sounds the first alif, and leaving it out is allowed too.
+  it.fails("the first alif of bi-sa l-ismu is a joining alif, sounded at a start", () => {
+    for (const who of BOTH) {
+      expect(rules(on(who, 49, 11, 29)), who).not.toContain("silent");
+      expect(started(who, 49, 11, 29).some((x) => x.rule === "hamzat-wasl" && /start/.test(x.derivation)), who).toBe(true);
+    }
+  });
+});
