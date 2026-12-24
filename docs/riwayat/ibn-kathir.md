@@ -60,7 +60,7 @@ not have is refused, with the reason and the line.
 | --- | --- | --- | --- |
 | `maddMuttasilStop` | 4, 6 | 4, 6 | Stop on a final hamzah (168, 176) |
 | `maddArid` | 6, 4, 2 | 6, 4, 2 | Before the sukūn of a stop (176) |
-| `maddLinStop` | 6, 4, `qasr` | 6, 4, `qasr` | Līn at a stop (179–182) |
+| `maddLinStop` | 6, 4, `qasr` | 6, 4, `qasr` | Līn at a stop (179–182); left out: as `maddArid` |
 | `fawatihAyn` | 6, 4 | 6, 4 | The letter ʿayn at 19:1 and 42:1 (177) |
 | `openingMimNaql` | 6, 2 | 6, 2 | Mīm before the divine Name at 3:1 (177) |
 | `doubledNunLin` | 6, 4, 2 | 6, 4, 2 | 28:27 *hātaynni*, 41:28 *alladhaynni* (177, 593) |
@@ -101,7 +101,9 @@ One value only: `maddMunfasil` 2, `maddMuttasil` 4, `maddLazim` 6,
 `maddBadal` 2, `mimJam` `sila`, `feminineOpenTaStop` `ha`, `surahBoundary`
 `basmalah`, `noonYasin`, `noonQalam`, `saadDhikr` and `yalhath` `izhar`.
 
-**Which go together.** `maddBeforeChangedHamza` holds for all of al-Bazzī's
+**Which go together.** The soft letter at a stop is never longer than the
+passing madd: `maddLinStop` 6 only with `maddArid` 6, 4 with 6 or 4 (al-Nashr
+1:349–350). A longer one is refused. `maddBeforeChangedHamza` holds for all of al-Bazzī's
 changed hamzahs at once, and never lengthens the separated madd before them
 (al-Wāfī on 208; Ghayth al-Nafʿ 1:67–68 on 2:30). The six counts of `ibdal-6`
 and the four or two of `tashil` belong to their hamzah and cannot be mixed,

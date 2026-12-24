@@ -81,6 +81,24 @@ export const lamStart = (reader: Transmitter): ReadingPass => (reading, params) 
   return { ...reading, items, ...(choices.length ? { lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] } : {}) };
 };
 
+/** 495–498. The vowel that joins a tanwīn or another final sākin to hamzat
+ * al-waṣl is not in the writing of a tanwīn, so the entry of that hamzah
+ * says it: ḍammah where the next word would start with ḍammah. */
+export const joiningVowels = (general: RulePass): RulePass => (reading, params) => {
+  const said = new Map<number, string>();
+  const note = (item: ReadingItem | undefined, wasl: ReadingItem | undefined) => {
+    if (wasl?.kind === "wasl" && wasl.state === "omitted" && item?.kind === "tanwin" && item.linkingVowel) said.set(wasl.origin.range[0], item.linkingVowel);
+  };
+  const sounding = (items: readonly ReadingItem[]) => items.filter((item) => item.kind !== "omitted" && item.kind !== "word-boundary" && item.kind !== "verse-boundary");
+  const own = sounding(reading.items), earlier = sounding(reading.preceding?.items ?? []);
+  own.forEach((item, i) => note(i ? own[i - 1] : earlier.at(-1), item));
+  return general(reading, params).map((entry) => {
+    const vowel = said.get(entry.range[0]);
+    return !vowel ? entry : { ...entry, waqfDependent: true, citation: { text: "shatibiyyah" as const, lines: [495, 496, 497, 498] },
+      derivation: `this connecting hamzah is silent in connection, and the tanwīn before it is joined with ${vowel === "damma" ? "ḍammah, because a start here has ḍammah" : "kasrah"}` };
+  });
+};
+
 /** The rāʾ of the named verbs at a stop (al-Nashr 2:110–111). */
 export const raStops = (reader: Transmitter, general: RulePass): RulePass => (reading, params) => general(reading, params).map((entry) => {
   const ra = reading.items.find((item) => item.kind === "consonant" && item.base === REH && item.stopTail && !item.stopMethod && item.origin.range[0] === entry.range[0]);

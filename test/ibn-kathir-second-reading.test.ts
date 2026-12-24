@@ -211,7 +211,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: ways that go together"
       expect(counts(at(reader, "1:5:3", "stop", { maddArid, maddLinStop }))).toEqual([maddArid]);
     }
   });
-  it.fails("never gives the soft letter more than the passing madd (al-Nashr 1:350)", () => {
+  it("never gives the soft letter more than the passing madd (al-Nashr 1:350)", () => {
     // Refusing the pair and shortening the soft letter are both right.
     const length = (reader: Reader, options: Options): number | "refused" => {
       try { return counts(at(reader, "106:3:3", "stop", options))[0]!; } catch (error) { if (error instanceof RangeError) return "refused"; throw error; }
@@ -229,7 +229,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: joins between words", 
   // 495 with al-Wāfī (maḥẓūran-u nẓur): Ibn Kathīr gives a sākin before such a
   // start ḍammah. On other letters the vowel is printed; on a tanwīn nothing
   // shows it, and the output says nothing of it.
-  it.fails("says that a tanwīn takes ḍammah before a start with ḍammah, 12 places (495)", () => {
+  it("says that a tanwīn takes ḍammah before a start with ḍammah, 12 places (495)", () => {
     for (const reader of READERS) for (const place of ["4:48:13", "6:66:20", "6:100:31", "7:48:6", "12:8:14", "14:28:4", "15:45:4", "17:20:11", "17:47:18", "25:8:16", "38:40:10", "50:33:6"]) {
       const word = wordsOf(reader, ...(place.split(":").map(Number) as [number, number, number]).slice(0, 2) as [number, number])[Number(place.split(":")[2])]!;
       const next = wordsOf(reader, word.surah, word.ayah)[word.index + 1] ?? wordsOf(reader, word.surah, word.ayah + 1)[0]!;
