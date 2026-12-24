@@ -113,12 +113,13 @@ function tableRule(who: Transmitter, ya: ReaderTables["possessiveYa"]): WordRule
     const positions = separatorAlifs(fitted.map((p, i): FittedLetter => {
       // The alif of ana returns at a stop, but not the three of al-Ahzab, which
       // he reads without alif in both states (969).
-      if (p.silent && p.base === ALEF && i === fitted.length - 1 && returningAlif.test(form)) return { ...p, silent: "wasl" };
+      if (p.silent && p.base === ALEF && i === fitted.length - 1 && returningAlif.test(form) && !found.row?.lines.includes(1095)) return { ...p, silent: "wasl" };
       const hamza = replaced.find((r) => r.at === p.sound);
       if (!hamza) return p;
       choices.push(ibdal(originOf(p), hamza.lines));
       return { ...p, role: "hamza-replaced" };
     })) as FittedLetter[];
+    choices.push(...lostHamza(found, positions));
     choices.push(...wayOfVowel(found, positions, who));
     if (!positions.some((p) => p.shortened)) return { positions, ...(choices.length ? { choices } : {}) };
     const shortened = new Set(positions.flatMap((p) => p.shortened ? [p.letter] : []));
@@ -131,6 +132,22 @@ function tableRule(who: Transmitter, ya: ReaderTables["possessiveYa"]): WordRule
 /** Ana, lakinna (846), and the first qawarira and salasila of al-Insan (1093
  * to 1095): an alif is written that is heard at a stop only. */
 const returningAlif = /^(?:(?:wa|fa)?ʾana|lākinna|salāsila|qawārīra)$/u;
+
+/** Words in which Hafs has a hamza and Abu Amr the letter that replaced it. */
+const REPLACED: Readonly<Record<number, readonly [sound: RegExp, text: string]>> = {
+  852: [/ā(?=jūj)/u, "Abū ʿAmr reads an alif for the hamzah that ʿĀṣim has in yaʾjūj and maʾjūj"],
+  977: [/ā(?=tahū)/u, "Abū ʿAmr reads an alif for the hamzah of minsaʾatahu"],
+  862: [/y(?=ahaba)/u, "Abū ʿAmr reads a yāʾ for the hamzah of li-ahaba"],
+  1097: [/w(?=uqqitat)/u, "Abū ʿAmr reads a wāw for the hamzah of uqqitat"],
+};
+function lostHamza({ row, word }: Found, positions: readonly FittedLetter[]): LexicalChoice[] {
+  const line = row?.lines.find((l) => l in REPLACED), entry = line === undefined ? undefined : REPLACED[line]!, at = entry && word.search(entry[0]);
+  if (!entry || at === undefined || at < 0) return [];
+  // A long vowel is carried by the letter after its consonant.
+  const own = positions.findIndex((p) => p.sound === at), before = positions.findIndex((p) => p.sound === at - 1), target = positions[own >= 0 ? own : before + 1];
+  return target ? [{ origin: originOf(target), rule: "ibdal-hamzah", name: { arabic: "إبدال الهمز", transliteration: "ibdāl al-hamz", english: "substitution of a hamzah" },
+    selected: "ibdal", options: ["ibdal"], poemLines: [line!], description: entry[1] }] : [];
+}
 
 /** Names the choice between a still letter and a shortened vowel. */
 function wayOfVowel({ row, options, word }: Found, positions: readonly FittedLetter[], who: Transmitter): LexicalChoice[] {

@@ -5,6 +5,7 @@ import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "./reading-input.js";
 import { isOpeningLetters, openingReading } from "./opening-reading.js";
 import { HAFS_READING_EXCEPTIONS, type ReadingExceptions } from "./reading-exceptions.js";
+import { endsInUnwrittenYa, isJunctionVowel, isYawmaidhin } from "./junction-vowel.js";
 import { isLinkingSakinParticle } from "./linking-sakin.js";
 import { isArticleLam, isSunArticleLam } from "./article-reading.js";
 
@@ -74,6 +75,15 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       const vowel = word.stop ? null : minArticle ? "fatha" : starts === "damma" && (params?.waslSakinVowel === "follow-start" || params?.waslSakinVowel === "qul-aw-damma" && isQulOrAw(positions, prefix)) ? "damma" : "kasra";
       const linkingUnresolved = !word.stop && !minArticle && params?.waslSakinVowel === "follow-start" && !starts;
       positions = positions.map((p, at) => at === i ? { ...original, vowel, underlyingSakin: true, ...(linkingUnresolved ? { linkingUnresolved } : {}) } : p);
+    }
+    if (word.stop) {
+      const final = positions.length - 1 - [...positions].reverse().findIndex((p) => !p.silent), sounded = positions.slice(0, final + 1);
+      if (isYawmaidhin(sounded)) positions = positions.map((p, at) => at === final ? { ...p, tanwin: null, underlyingSakin: true } : p);
+      else if (nextPositions?.[0]?.base === HAMZAT_WASL && isJunctionVowel(sounded)) {
+        const at = sounded.at(-1)!.base === ALEF ? final - 1 : final;
+        positions = positions.map((p, i) => i === at ? { ...p, underlyingSakin: true } : p);
+      } else if (endsInUnwrittenYa(sounded))
+        positions = [...positions.slice(0, final + 1), { ...positions[final]!, base: SMALL_YEH, vowel: null, sukun: false }, ...positions.slice(final + 1)];
     }
     let initialWaslVowel: Vowel | undefined;
     let last = positions.length - 1;
@@ -173,13 +183,14 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       const inclined = exceptions.inclinedVowel(positions, i);
       const substitution = exceptions.consonantSubstitution?.(positions, i);
       if (HAMZA_FAMILY.has(p.base)) items.push({ kind: "hamzah", origin, state: "realized", vowel: iwadConsonant ? "fatha" : stopped ? null : p.vowel,
-        base: p.base, stopTail: stopped && !iwadConsonant, sourceVowel: p.vowel, sourceTanwin: p.tanwin });
+        base: p.base, stopTail: stopped && !iwadConsonant, sourceVowel: p.underlyingSakin ? null : p.vowel, sourceTanwin: p.tanwin });
       else items.push({ kind: "consonant", origin, base: substitution ?? (stopped && p.base === TEH_MARBUTA ? HEH : p.base === ALEF_MAKSURA ? YEH : p.base),
         geminated: p.shadda && !(i === 0 && word.start) || isSunArticleLam(positions, i - 1), article,
         ...(before && isSunArticleLam(positions, i - 1) ? { mergedFrom: [{ word: before.word, letter: before.letter, range: before.range }] } : {}),
         ...(exceptions.taamanna?.(positions, i) ? { lexeme: "taamanna" as const } : {}),
         sakin: (stopped && !iwadConsonant) || (!stopped && !p.vowel && !inclined && !p.tanwin && !p.shadda), originalSakin: !!p.underlyingSakin || !p.vowel && !inclined && !p.tanwin && !p.shadda,
-        lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda && before?.vowel === "fatha" && after?.base !== DAGGER_ALIF,
+        lin: [WAW, YEH, ALEF_MAKSURA].includes(p.base) && !p.vowel && !p.tanwin && !p.shadda &&
+          (before?.silent === "always" ? positions[i - 2] : before)?.vowel === "fatha" && after?.base !== DAGGER_ALIF,
         stopTail: stopped && !iwadConsonant, sourceBase: p.base, sourceVowel: p.underlyingSakin ? null : p.vowel, sourceTanwin: p.tanwin });
       if (!stopped && p.vowel) items.push({ kind: "vowel", origin, vowel: p.vowel, length: "short" });
       if (!stopped && inclined) items.push({ kind: "vowel", origin, vowel: "fatha", length: "short", quality: "imala" });

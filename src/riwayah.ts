@@ -38,11 +38,11 @@ export interface RiwayahParams {
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
-  anaKasra?: "madd" | "qasr";
+  anaKasra?: "ithbat" | "hadhf";
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
   /** Qālūn's shortened vowel or sukūn in the named lexical families. */
-  /** Al-Ghayth at Āl ʿImrān 66 and 119. Short hā is also possible with four-count munfaṣil. */
+  /** Hā antum, Ghayth on Āl ʿImrān 66 and 119: never longer than munfaṣil. */
   haAntum?: 2 | 4;
   /** Al-Wāfī on 1017, in connection before inna. */
   rabbiFussilat?: "fath" | "sukun";
@@ -198,6 +198,10 @@ export interface RiwayahParams {
   raBeforeSakin?: "imala" | "fath";
   /** The lām of the divine Name after that inclined rāʾ. */
   jalalahAfterImala?: "tafkhim" | "tarqiq";
+  /** Stop on mā or on the lām in māli hādhā and its like (381). */
+  maLiStop?: "ma" | "lam";
+  /** Stop on the whole of waykaʾanna or on its kāf (384). */
+  waykaannaStop?: "whole" | "kaf";
   /** The two stop readings of tatrā (337–338) and of kiltā. */
   tatraStop?: "fath" | "imala";
   kiltaStop?: "fath" | "taqlil";
@@ -227,7 +231,7 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
-  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
+  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };
 
 /** Experimental. Al-Dūrī joins at the pace of two or four counts (168–170). */

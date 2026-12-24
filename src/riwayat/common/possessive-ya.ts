@@ -34,10 +34,10 @@ export function extraYa(code: Transmitter, families: readonly WordFamily[], choo
   return (word) => {
     const { place, positions, source, start, stop } = word, row = place === undefined ? undefined : extraYaAt(place);
     if (!row || !source) return undefined;
-    const open = !!row.open?.includes(code), always = row.always.includes(code), joined = open || always || row.joined.includes(code), both = !!row.both?.includes(code);
+    const open = !!row.open?.includes(code), always = row.always.includes(code), joined = always || row.joined.includes(code), both = !!row.both?.includes(code);
     if (!joined && !both) return undefined;
     const twoWays = stop ? !!row.stops?.includes(code) : both;
-    const usual: ExtraWay = (stop ? always || open && twoWays : joined) ? "ithbat" : "hadhf";
+    const usual: ExtraWay = (stop ? always || joined && twoWays : joined) ? "ithbat" : "hadhf";
     const options: readonly ExtraWay[] = twoWays ? [usual, usual === "ithbat" ? "hadhf" : "ithbat"] : [usual];
     const choice = choose(word, row), selected = twoWays ? choice.selected ?? usual : usual;
     if (!options.includes(selected)) throw new RangeError("This yāʾ is not transmitted so");

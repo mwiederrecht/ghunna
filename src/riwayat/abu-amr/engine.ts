@@ -15,10 +15,11 @@ import { silenceHaJunction } from "../common/silence-ha.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { surahJoinPass } from "../common/surah-join.js";
 import { taamannaReading } from "../common/taamanna.js";
-import { interrogativeWasl } from "../qalun/performance.js";
 import { abuAmrHaPolicy } from "./ha-policy.js";
-import { ABU_AMR_MERGERS, crossHamzas, inWordHamzas, mimPolicy, raLamChoice, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
+import { ABU_AMR_MERGERS, crossHamzas, interrogativeWasl, inWordHamzas, mimPolicy, raLamChoice, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
 import { abuAmrReading } from "./reading.js";
+import { explained } from "./explanations.js";
+import { scriptStops } from "./script-stops.js";
 import type { Transmitter } from "./word-readings.js";
 
 /** 100 to 107: a pause without breath, a direct join or the basmalah between
@@ -34,7 +35,7 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
       ...(who === "susi" ? [waslHamza] : []),
       (reading, params) => withMimJam(reading, params, mimPolicy),
       (reading, params) => withHaKinayah(reading, abuAmrHaPolicy(params)),
-      withHadihiSila, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
+      withHadihiSila, scriptStops, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
       // The merger looks at the word before the changes that follow, and the
       // inclination stays although the kasra behind it is lost (154).
       (reading, params) => withAbuAmrInclinations(who, reading, params),
@@ -44,14 +45,17 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
       (reading, params) => raLamChoice(who, reading, params),
       (reading, params) => withMergerPartners(reading, ABU_AMR_MERGERS, params),
     ],
-    ...recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin]),
+    ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin])),
   };
 }
+const FIXED = ["waslSakinVowel", "mimJam", "saadDhikr", "noonYasin", "noonQalam", "feminineOpenTaStop"] as const satisfies readonly (keyof RiwayahParams)[];
 const PROFILES = { duri: profile("duri", DURI_ABU_AMR), susi: profile("susi", SUSI) };
 
 function check(params: RiwayahParams, own: RiwayahParams, who: Transmitter): void {
   const name = who === "duri" ? "Al-Dūrī" : "Al-Sūsī", munfasil = who === "duri" ? [2, 4] : [2];
   if (params.id !== own.id) throw new RangeError(`${name}'s profile requires ${name}'s parameters`);
+  // What Abu Amr reads in one way only is not open to choice.
+  for (const key of FIXED) if (params[key] !== own[key]) throw new RangeError(`${name} has only one way for ${key}: ${String(own[key])}`);
   if (!munfasil.includes(params.maddMunfasil) || params.maddMuttasil !== 4 || params.maddLazim !== 6)
     throw new RangeError(`${name} requires munfaṣil ${munfasil.join(" or ")}, muttaṣil 4 and lāzim 6 (168–170)`);
 }

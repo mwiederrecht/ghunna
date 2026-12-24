@@ -6,7 +6,7 @@ import { annotateShared } from "../../src/riwayat/common/core.js";
 import type { Annotation } from "../../src/annotation.js";
 import { ALEF, ALEF_MAKSURA, AIN, DAD, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, REH, SAD, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../src/chars.js";
 import { HAFS_SAKT_SITES } from "../../src/riwayah.js";
-import { isLinkingSakinParticle } from "../../src/riwayat/common/linking-sakin.js";
+import { endsInUnwrittenYa, isJunctionVowel, isYawmaidhin } from "../../src/riwayat/common/junction-vowel.js";
 import { boundariesFor } from "../../src/riwayat/common/boundaries.js";
 import { readingInput } from "../../src/riwayat/common/reading-input.js";
 import { resolveReading } from "../../src/riwayat/common/resolve-reading.js";
@@ -106,12 +106,22 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       letters[offset]!.vowel === "fatha" && letters[offset + 1]?.base === NOON && letters[offset + 1]?.vowel === "fatha" &&
       !letters[offset + 1]?.shadda && verse.words[target.word.index + 1]?.letters[0]?.base === HAMZAT_WASL;
   };
-  const particleWithTemporaryVowel = (a: Annotation) => {
+  const wordEnd = (a: Annotation) => {
     const target = at(a.range[0]);
-    if (!target || target.index !== target.word.letters.length - 1 || verse.words[target.word.index + 1]?.letters[0]?.base !== HAMZAT_WASL) return false;
+    if (!target) return undefined;
     const positions = target.word.letters.map((letter, index) => ({ word: target.word.index, letter: index, range: [letter.start, letter.end] as const,
-      base: letter.base, vowel: letter.vowel, tanwin: letter.tanwin, shadda: letter.shadda, sukun: letter.sukun, silent: null }));
-    return isLinkingSakinParticle(positions);
+      base: letter.base, vowel: letter.vowel, tanwin: letter.tanwin, shadda: letter.shadda, sukun: letter.sukun, silent: letter.silent ? "always" as const : null }));
+    return { positions: positions.filter(p => !p.silent), wasl: verse.words[target.word.index + 1]?.letters[0]?.base === HAMZAT_WASL };
+  };
+  // Shāṭibiyyah 373: no rawm on a vowel of the junction, nor on yawmaʾidhin.
+  const particleWithTemporaryVowel = (a: Annotation) => {
+    const end = wordEnd(a);
+    return !!end && (end.wasl && isJunctionVowel(end.positions) || isYawmaidhin(end.positions));
+  };
+  // Al-Nashr on stopping by the writing: all stop with yāʾ on yuḥyī.
+  const yaRestored = (a: Annotation) => {
+    const end = wordEnd(a);
+    return !!end && endsInUnwrittenYa(end.positions);
   };
   const pluralMimStop = (a: Annotation) => {
     const target = at(a.range[0]);
@@ -165,6 +175,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       [YEH, DAD, LAM, LAM, HEH].every((base, index) => source.word.letters[index]?.base === base) &&
       source.word.letters.length === 5 && source.word.letters[2]?.vowel === "kasra")
       why = "engine-mislabels-root-lam-as-article";
+    else if (a.rule === "rawm" && yaRestored(a)) why = "unwritten-ya-restored-at-stop";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && particleWithTemporaryVowel(a)) why = "engine-stops-on-junction-vowel";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && pluralMimStop(a)) why = "engine-offers-stop-vowels-on-plural-mim";
     else if ((a.rule === "ikhfa-haqiqi" || a.rule === "izhar-mutlaq") && source && stopAt === source.word.index &&
@@ -203,6 +214,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     else if (a.rule === "idgham-mithlayn" && linWawMerger(a)) why = "lin-waw-before-waw";
     // The bare maqṣūrah is sounded ā when the preceding word is stopped;
     // the older engine instead treats it as yāʾ and emits no natural madd.
+    else if (a.rule === "madd-tabii" && yaRestored(a)) why = "unwritten-ya-restored-at-stop";
     else if (a.rule === "madd-tabii" && stoppedMaqsurahBeforeWasl(a)) why = "maqsurah-restored-at-stop-before-wasl";
     else if (a.rule === "madd-tabii" && verseFinalBareMaqsurah(a)) why = "bare-verse-final-maqsurah";
     else if (a.rule === "lam-shamsiyyah" && coalescedSunLam(a)) why = "article-of-layl-in-one-written-lam";

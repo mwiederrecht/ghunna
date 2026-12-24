@@ -103,10 +103,10 @@ export interface ExtraYaRow {
   /** Who sounds the unwritten yāʾ in connection only, and who in both states. */
   readonly joined: string;
   readonly always: string;
-  /** Who also has the other way in connection. The way named first in
-   * `joined` or its absence there is the one al-Wāfī has read. */
+  /** Who has both ways in connection. Presence in `joined` or `always` makes
+   * sounding it the way al-Wāfī puts first; absence makes it omission. */
   readonly both?: string;
-  /** Who opens it with fatḥah in connection instead of a long vowel. */
+  /** Whose yāʾ, when sounded, has fatḥah in connection, not a long vowel. */
   readonly open?: string;
   /** Who has two ways at a stop. */
   readonly stops?: string;
@@ -124,8 +124,8 @@ export const YA_ZAWAID: readonly ExtraYaRow[] = [
   extra([421, 426], NAFI + ABU_AMR, "ZPM", "27:36:4"),
   extra([426], "WDS", "Z", "54:6:4"),
   extra([427], "W", "ZP", "89:9:4", { stops: "P" }),
-  extra([428], NAFI + ABU_AMR, "Z", "89:15:10 89:16:9", { both: ABU_AMR }),
-  extra([429], "", "", "27:36:7", { open: NAFI + ABU_AMR + "F", stops: "QDSF" }),
+  extra([428], NAFI, "Z", "89:15:10 89:16:9", { both: ABU_AMR }),
+  extra([429], NAFI + ABU_AMR + "F", "", "27:36:7", { open: NAFI + ABU_AMR + "F", stops: "QDSF" }),
   extra([430], "WDS", "ZP", "34:13:8 22:25:15"),
   extra([430, 431], NAFI + ABU_AMR, "", "17:97:4 18:17:26 3:20:7"),
   extra([431, 432], "DS", "H", "7:195:23", { both: "H", stops: "H" }),
@@ -138,8 +138,7 @@ export const YA_ZAWAID: readonly ExtraYaRow[] = [
   extra([436], "WDS", "", "2:186:8 2:186:10", { both: "Q" }),
   extra([437, 438], "W", "", `67:17:11 37:56:4 44:20:5 44:21:4 54:16:3 54:18:5 54:21:3 54:30:3 54:37:8 54:39:2 14:14:9 50:14:8 50:45:12
     36:23:14 28:34:13 22:44:10 34:45:13 35:26:6 67:18:7`),
-  // The poem opens it for al-Sūsī; al-Wāfī, after al-Nashr, holds him to leave it out.
-  extra([439], "", "S", "39:17:11", { open: "S", both: "S", stops: "S" }),
+  extra([439], "", "", "39:17:11", { open: "S", both: "S", stops: "S" }),
   extra([439], "DS", "", "43:61:6"),
   extra([441], "", "P", "12:12:3", { both: "P" }),
 ];

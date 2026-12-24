@@ -12,28 +12,25 @@ export const QALUN_HA_ANTUM: FarshEntry<"tashil"> = {
   parameter: "fixed", readings: [{ name: "tashīl with alif", option: "tashil" }], poemLines: [559, 560],
 };
 
-export function qalunHaAntum(positions: readonly ReadingPosition[], start: boolean, stop: boolean, params: RiwayahParams,
-  next?: readonly ReadingPosition[]):
+export function qalunHaAntum(positions: readonly ReadingPosition[], start: boolean, stop: boolean, params: RiwayahParams):
   { items: ReadingItem[]; choice: LexicalChoice; madd: MaddOverride } | undefined {
   const bases = [HEH, DAGGER_ALIF, ALEF, NOON, TEH, MEEM];
   if (positions.length !== bases.length || positions.some((p, i) => p.base !== bases[i])) return undefined;
   if (params.maddMunfasil !== 2 && params.maddMunfasil !== 4) throw new RangeError("Qālūn munfaṣil must be 2 or 4");
-  // Ghayth, Āl ʿImrān 66 and 119. The two hāʾs can be short/short,
-  // short/medium or medium/medium. A linked mīm follows munfaṣil.
+  // Ghayth on Āl ʿImrān 66 and 119, al-Nashr on hāntum hāʾulāʾi: with a
+  // separated madd of 4 this alif may be 2 or 4, because the hamzah after it
+  // is softened. With a separated madd of 2 it is 2; it is never the longer.
   const length = params.haAntum ?? params.maddMunfasil;
   if (length !== 2 && length !== 4) throw new RangeError("Invalid length for hā antum");
   const normalized = positions.map((p, i) => i === 0 ? { ...p, vowel: "fatha" as const } :
     i === 2 ? { ...p, base: ALEF_HAMZA_ABOVE, vowel: "fatha" as const, sukun: false, silent: null } : p);
   const items = resolveWord(normalized, { start, stop })
     .map((item): ReadingItem => item.kind === "hamzah" && item.origin.letter === 2 ? { ...item, state: "softened" } : item);
-  // A short munfaṣil after the word also shortens hā antum itself: it
-  // cannot be longer than the hāʾ of hāʾulāʾi or a linked mīm beside it.
-  const shortNeighbour = !stop && params.maddMunfasil === 2 && (next?.[0]?.base === HEH || params.mimJam === "sila" && next?.[0]?.base === ALEF_HAMZA_ABOVE);
-  if (shortNeighbour && length === 4) throw new RangeError("Medium hā antum cannot precede short hāʾulāʾi or short linked mīm");
+  if (length > params.maddMunfasil) throw new RangeError("Hā antum cannot be longer than the separated madd");
   const h = positions[2]!, a = positions[1]!;
   return { items, choice: { origin: { word: h.word, letter: h.letter, range: h.range }, rule: "hamzatayn-kalima",
     name: { arabic: "همز هأنتم", transliteration: "hamz ha-antum", english: "the hamzah of hā antum" },
     selected: "tashil", options: ["tashil"], description: "the hamzah of hā antum is softened after the retained alif", poemLines: [559, 560] },
     madd: { origin: { word: a.word, letter: a.letter, range: a.range }, end: h.range[1], rule: "madd-munfasil", selected: length,
-      options: shortNeighbour ? [2] : [2, 4], poemLines: [559, 560], description: "the alif of hā antum is retained before the softened hamzah" } };
+      options: params.maddMunfasil === 2 ? [2] : [2, 4], poemLines: [559, 560], description: "the alif of hā antum is retained before the softened hamzah: 2 counts with a separated madd of 2, and 2 or 4 with a separated madd of 4" } };
 }

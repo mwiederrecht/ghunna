@@ -90,7 +90,7 @@ const WORDS: readonly WordRule[] = [
   (w) => QALUN_ALAN.some((place) => isAt(w, place)) ? qalunAlan(w.positions, w.start, w.stop, w.params) : undefined,
   (w) => isAt(w, { surah: 19, ayah: 74, word: 8 }) ? withChoice(qalunRiyan(w.positions, w.start, w.stop)) : undefined,
   ({ positions, start, stop }) => withChoice(qalunAraayta(positions, start, stop)),
-  ({ positions, start, stop, params, next }) => withChoice(qalunHaAntum(positions, start, stop, params, next)),
+  ({ positions, start, stop, params }) => withChoice(qalunHaAntum(positions, start, stop, params)),
   ({ positions, start, stop }) => withChoice(qalunAllai(positions, start, stop)),
   (w) => {
     const site = QALUN_HA_WORDS.find((place) => isAt(w, place));
