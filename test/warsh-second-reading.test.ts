@@ -110,7 +110,7 @@ describe.skipIf(!present)("the weight of a final rāʾ", () => {
 describe.skipIf(!present)("endings before a connecting hamzah", () => {
   // 411 opens akhī before ushdud for Ibn Kathīr and Abū ʿAmr only. For Nāfiʿ
   // the yāʾ is sākin and falls before the shīn, as in fī l-arḍ.
-  it.fails("drops the yāʾ of akhī into ushdud (411)", () => {
+  it("drops the yāʾ of akhī into ushdud (411)", () => {
     const v = read(20, 29), at = v.words.length - 1;
     expect(v.words[at]!.text).toBe("أَخِے");
     expect(v.on(at, "silent").length).toBe(1);
