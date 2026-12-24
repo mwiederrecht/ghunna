@@ -1,0 +1,64 @@
+import type { Annotation } from "../../annotation.js";
+import { DURI_ABU_AMR, SUSI, type RiwayahParams } from "../../riwayah.js";
+import type { TokenizedVerse } from "../../tokenizer.js";
+import { annotateWithProfile, recitationOutput, type SharedAnnotateOptions, type SharedProfile } from "../common/core.js";
+import { crossHamzaRules, withCrossHamzas } from "../common/cross-hamza.js";
+import { withHadihiSila } from "../common/demonstrative-ha.js";
+import { haKinayahRules, withHaKinayah } from "../common/ha-kinayah.js";
+import { inclinationRules } from "../common/inclination.js";
+import { inWordHamzaRules, withInWordHamzas } from "../common/inword-hamza.js";
+import { lexicalRules } from "../common/lexical-readings.js";
+import { withMergerPartners } from "../common/merger-reading.js";
+import { mimJamRules, withMimJam } from "../common/mim-jam.js";
+import { withFeminineOpenTaStop } from "../common/open-ta.js";
+import { silenceHaJunction } from "../common/silence-ha.js";
+import { stopPerformance } from "../common/stop-performance.js";
+import { surahJoinPass } from "../common/surah-join.js";
+import { taamannaReading } from "../common/taamanna.js";
+import { interrogativeWasl } from "../qalun/performance.js";
+import { abuAmrHaPolicy } from "./ha-policy.js";
+import { ABU_AMR_MERGERS, crossHamzas, inWordHamzas, mimPolicy, raLamChoice, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
+import { abuAmrReading } from "./reading.js";
+import type { Transmitter } from "./word-readings.js";
+
+/** 100 to 107: a pause without breath, a direct join or the basmalah between
+ * two surahs, and never the basmalah before al-Tawbah. */
+const surahJoin = surahJoinPass({ regular: ["sakt", "wasl", "basmalah"], beforeBaraa: ["waqf", "sakt", "wasl"], poemLines: [100, 101, 102] });
+
+function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
+  return {
+    inputProfile: "kfgqpc",
+    read: abuAmrReading(who, own),
+    transforms: [
+      interrogativeWasl,
+      ...(who === "susi" ? [waslHamza] : []),
+      (reading, params) => withMimJam(reading, params, mimPolicy),
+      (reading, params) => withHaKinayah(reading, abuAmrHaPolicy(params)),
+      withHadihiSila, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
+      // The merger looks at the word before the changes that follow, and the
+      // inclination stays although the kasra behind it is lost (154).
+      (reading, params) => withAbuAmrInclinations(who, reading, params),
+      (reading, params) => withInWordHamzas(reading, params, inWordHamzas),
+      (reading, params) => withCrossHamzas(reading, params, crossHamzas(who)),
+      (reading, params) => withAbuAmrGreatMergers(who, reading, params),
+      (reading, params) => raLamChoice(who, reading, params),
+      (reading, params) => withMergerPartners(reading, ABU_AMR_MERGERS, params),
+    ],
+    ...recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin]),
+  };
+}
+const PROFILES = { duri: profile("duri", DURI_ABU_AMR), susi: profile("susi", SUSI) };
+
+function check(params: RiwayahParams, own: RiwayahParams, who: Transmitter): void {
+  const name = who === "duri" ? "Al-Dūrī" : "Al-Sūsī", munfasil = who === "duri" ? [2, 4] : [2];
+  if (params.id !== own.id) throw new RangeError(`${name}'s profile requires ${name}'s parameters`);
+  if (!munfasil.includes(params.maddMunfasil) || params.maddMuttasil !== 4 || params.maddLazim !== 6)
+    throw new RangeError(`${name} requires munfaṣil ${munfasil.join(" or ")}, muttaṣil 4 and lāzim 6 (168–170)`);
+}
+const run = (who: Transmitter, own: RiwayahParams) => (verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] => {
+  const params = opts.riwayah ?? own;
+  check(params, own, who);
+  return annotateWithProfile(verse, { ...opts, riwayah: params }, PROFILES[who]);
+};
+export const annotateDuri = run("duri", DURI_ABU_AMR);
+export const annotateSusi = run("susi", SUSI);

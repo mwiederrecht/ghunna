@@ -14,7 +14,7 @@ export type { Letter, Word, TokenizedVerse, Vowel, Tanwin } from "./tokenizer.js
 export type { Annotation, RuleId, RuleName, SourceRef } from "./annotation.js";
 export { RULE_META } from "./rules/meta.js";
 export type { RuleMeta } from "./rules/meta.js";
-export { HAFS_SHATIBIYYAH, HAFS_SAKT_SITES, WARSH_AZRAQ, QALUN } from "./riwayah.js";
+export { HAFS_SHATIBIYYAH, HAFS_SAKT_SITES, WARSH_AZRAQ, QALUN, DURI_ABU_AMR, SUSI } from "./riwayah.js";
 export type { RiwayahParams, SaktSite } from "./riwayah.js";
 export { getWaqfMarks } from "./waqf.js";
 export type { WaqfMark, WaqfMarkKind } from "./waqf.js";
