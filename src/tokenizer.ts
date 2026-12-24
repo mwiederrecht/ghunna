@@ -62,7 +62,7 @@ export interface TokenizedVerse {
   signs: Array<{ cp: number; afterWord: number; at: number }>;
   text: string;
   /** Present only for the separate KFGQPC profile. */
-  profile?: "kfgqpc" | "kfgqpc-uthmani";
+  profile?: "kfgqpc";
 }
 
 export class TokenizeError extends Error {

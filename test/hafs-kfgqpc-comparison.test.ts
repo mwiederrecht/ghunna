@@ -2,7 +2,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, HAMZA, SEEN, SMALL_WAW, SMALL_YEH, WAW_HAMZA, YEH, YEH_HAMZA } from "../src/chars.js";
 import { tokenize, type Letter, type Word } from "../src/tokenizer.js";
-import { tokenizeKfgqpcUthmani } from "../src/riwayat/common/kfgqpc-uthmani-tokenizer.js";
 import { getVerseText } from "../src/verse.js";
 
 // This is an evidence-only comparison. It may inspect the source's printed
@@ -44,7 +43,7 @@ it.skipIf(!existsSync(path))("compares every Ḥafṣ word against Tanzil under 
   for (const row of rows) {
     const ref = `${row.sora}:${row.aya_no}`;
     const text = row.aya_text.replace(/[ \u00a0][\u0660-\u0669]+$/u, "");
-    const a = tokenizeKfgqpcUthmani(text).words.map((word) => word.letters);
+    const a = tokenize(text, { profile: "kfgqpc" }).words.map((word) => word.letters);
     const b = tokenize(getVerseText(row.sora, row.aya_no)).words;
     if (row.aya_no === 1 && row.sora > 1 && row.sora !== 9) b.splice(0, 4);
     const source = joinedWords(b, ref);
@@ -59,6 +58,8 @@ it.skipIf(!existsSync(path))("compares every Ḥafṣ word against Tanzil under 
         if (at < 0) mismatches.push(`${ref}:${index + 1}:expected-small-waw-missing`);
         else right.splice(at, 1);
       }
+      // Here the KFGQPC spelling writes a small alif as the seat of the hamzah.
+      if (ref === "2:72" && index === 3) left.splice(5, 1);
       if (JSON.stringify(left) !== JSON.stringify(right)) mismatches.push(`${ref}:${index + 1} ${JSON.stringify(left)} != ${JSON.stringify(right)}`);
     }
   }
