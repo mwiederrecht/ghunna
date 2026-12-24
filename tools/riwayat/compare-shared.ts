@@ -211,6 +211,9 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     else if (a.rule === "lam-jalalah-tafkhim" && engineSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && freshNameAfterStop(a)) why = "divine-name-fresh-start-after-stop";
     else if (a.rule === "madd-badal" && source && stopAt !== undefined && source.word.index === stopAt + 1 && source.index === 1 &&
       source.word.letters[0]?.base === HAMZAT_WASL && HAMZA_FAMILY.has(source.letter.base) && !source.letter.vowel) why = "restored-second-hamzah-on-fresh-start";
+    // 180–181: at a stop on shayʾ and the like every reader has the lengths
+    // of līn; the original engine has no entry where the last letter is hamzah.
+    else if (a.rule === "madd-lin" && source && stopAt === source.word.index && HAMZA_FAMILY.has(source.word.letters[source.index + 1]?.base ?? 0)) why = "lin-before-final-hamzah-at-stop";
     else if (a.rule === "madd-lin" && source && source.word.letters.slice(source.index + 1).some((letter) => letter.silent === "always")) why = "lin-across-silent-carrier-at-stop";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && source?.letter.base === HEH &&
       (stopAt === source.word.index || mode === "stop" && stopAt === undefined && source.word.index === verse.words.length - 1) &&

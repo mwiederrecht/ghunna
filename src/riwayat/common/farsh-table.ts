@@ -12,7 +12,6 @@ interface Spelling {
   readonly silentFinal?: boolean;
   readonly expandHamzaAlif?: readonly number[];
   readonly expandHamzaYa?: readonly number[];
-  readonly yaIdafah?: { readonly letter: number; readonly nextBases: readonly number[]; readonly lines: readonly number[] };
 }
 export type FarshSite = Extract<FarshEntry<"fixed">, { readonly surah: number }> & Spelling & {
   readonly bases: readonly number[];
@@ -70,11 +69,8 @@ export function farshTable(rows: readonly FarshSite[]): WordRule {
     if (sites.has(key)) throw new Error(`Two farsh rows for ${key}`);
     sites.set(key, row);
   }
-  return ({ ref, index, positions, next, stop }) => {
+  return ({ ref, index, positions, stop }) => {
     const site = ref && sites.get(`${ref.surah}:${ref.ayah}:${index}`), sounds = site && farshPositions(site, positions, stop);
-    if (!sounds) return undefined;
-    const ya = site.yaIdafah, y = ya && positions[ya.letter];
-    return { positions: sounds, farsh: { entry: site },
-      ...(y && ya.nextBases.every((base, i) => next?.[i]?.base === base) ? { openedYa: { index: ya.letter, lines: ya.lines } } : {}) };
+    return sounds && { positions: sounds, farsh: { entry: site } };
   };
 }

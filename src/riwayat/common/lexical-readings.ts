@@ -8,5 +8,5 @@ export function lexicalRules(reading: Reading): Annotation[] {
     range: [choice.origin.range[0], choice.origin.range[1]],
     trigger: { letters: chars.slice(...choice.origin.range).join(""), description: choice.name.english },
     derivation: choice.description, citation: { text: "shatibiyyah", lines: [...choice.poemLines] },
-    waqfDependent: true, confidence: "certain", wajh: { selected: choice.selected, options: [...choice.options] } }));
+    waqfDependent: true, confidence: choice.flagged ? "flagged" : "certain", wajh: { selected: choice.selected, options: [...choice.options] } }));
 }
