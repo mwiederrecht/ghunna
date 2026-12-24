@@ -157,8 +157,8 @@ function waysOf(a: Annotation, verse: TokenizedVerse, opts: AnnotateOptions): Tr
     return [way("2 ḥarakāt", nashr("I, p. 340"), "al-Dānī and al-Wāfī report consensus for qaṣr")];
   if (a.rule === "madd-badal" && a.tahrirat) return [2, 4, 6].map(n => way(`${n} ḥarakāt`, poem(171, 172), BADAL[n]));
   if (a.rule === "madd-arid-lissukun") return [
-    way("2 ḥarakāt", wafi("176"), "at a stop with sukūn; not after a joined badal of four or six counts, in al-Qāḍī's pairing"),
-    way("4 ḥarakāt", poem(176), "at a stop with sukūn; not after a joined badal of six counts, in al-Qāḍī's pairing"),
+    way("2 ḥarakāt", wafi("176"), "at a stop with sukūn; not on or after a joined badal of four or six counts (al-Nashr I, p. 361; al-Qāḍī)"),
+    way("4 ḥarakāt", poem(176), "at a stop with sukūn; not on or after a joined badal of six counts (al-Nashr I, p. 361; al-Qāḍī)"),
     way("6 ḥarakāt", poem(176), "at a stop with sukūn")];
   if (a.rule === "madd-lin-mahmuz" && lines.includes(182)) return [
     way("qasr", poem(182)), way("tawassut", poem(182), "requires badal tawassuṭ")];

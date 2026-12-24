@@ -224,7 +224,10 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
   stoppedAddedYaRa(verse, opts, priorAnnotations, result);
-  return result;
+  // With an inclined alif the rāʾ has one weight, stated with the alif (315).
+  const withAlif = (a: Annotation) => a.citation.lines.includes(315);
+  return result.filter(a => withAlif(a) || !result.some(b => withAlif(b) && b.rule === a.rule &&
+    b.range[0] === a.range[0] && b.range[1] === a.range[1] && b.appliesIn === a.appliesIn));
 }
 
 /** Rāʾ whose following yāʾ is dropped: an additional yāʾ omitted at the stop,
@@ -237,9 +240,12 @@ function stoppedAddedYaRa(verse: TokenizedVerse, opts: AnnotateOptions, prior: r
   if (preferred !== undefined && preferred !== "tafkhim" && preferred !== "tarqiq") throw new RangeError("raZaidahStop must be tafkhim or tarqiq");
   for (const word of verse.words) {
     const imperative = tanwinSkeleton(word) === "فاسر" && word.letters.at(-1)?.vowel === "kasra";
-    const end = imperative ? word.letters.length : word.letters.length - 1;
+    // Al-jawār before hamzat al-waṣl (55:24, 81:16) is written without any yāʾ.
+    // Al-Nashr II, p. 105 counts it with yasr and the same word in al-Shūrā.
+    const jawar = tanwinSkeleton(word) === "الجوار" && word.letters.at(-1)?.vowel === "kasra";
+    const end = imperative || jawar ? word.letters.length : word.letters.length - 1;
     const ya = word.letters[end], ra = word.letters[end - 1], before = word.letters[end - 2], earlier = word.letters[end - 3];
-    if (ra?.base !== REH || !before || !imperative && (ya?.base !== SMALL_YEH ||
+    if (ra?.base !== REH || !before || !imperative && !jawar && (ya?.base !== SMALL_YEH ||
         !prior.some(a => a.rule === "ya-zaidah" && a.range[0] === ya.start && a.wajh?.selected === "hadhf"))) continue;
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     if (!stopped) continue;

@@ -41,7 +41,7 @@ function indexOf(surah: number, ayah: number, letters: string, nth = 0): number 
 describe.skipIf(!present)("stops on the ends of words", () => {
   // 176: the two ways at a stop are for a madd letter "before" the consonant
   // which the stop makes sākin. In these three a moving letter precedes it.
-  it.fails("adds no stop lengthening where no madd letter precedes the last consonant (176)", () => {
+  it("adds no stop lengthening where no madd letter precedes the last consonant (176)", () => {
     for (const [s, a, letters] of [[2, 258, "حِمارِكَ"], [28, 81, "وَبِدارِهِ"], [2, 282, "فَلْيُوَدِّ"]] as const) {
       const at = indexOf(s, a, letters);
       expect(read(s, a, { stopAt: at }).on(at, "madd-arid-lissukun"), `${s}:${a}`).toEqual([]);
@@ -53,7 +53,7 @@ describe.skipIf(!present)("stops on the ends of words", () => {
   });
   // 370: rawm belongs to every ḍammah and kasrah. The stop asked for is on
   // the named word; the fatḥah which ends the sūrah is another matter.
-  it.fails("allows rawm inside a verse which happens to close a sūrah (367–370)", () => {
+  it("allows rawm inside a verse which happens to close a sūrah (367–370)", () => {
     for (const [s, a, letters] of [[62, 11, "خَيْر"], [68, 52, "ذِكْر"], [18, 105, "بَشَر"], [12, 111, "شَےْء"]] as const) {
       const at = indexOf(s, a, letters);
       expect(read(s, a, { stopAt: at }, { stopVowel: "rawm" }).on(at, "rawm").length, `${s}:${a}`).toBe(1);
@@ -73,7 +73,7 @@ describe.skipIf(!present)("stops on the ends of words", () => {
       expect(read(s, a, { stopAt: at }, { stopVowel: "rawm" }).on(at, "rawm").length, `${s}:${a}`).toBe(1);
     }
   });
-  it.fails("gives one weight entry for the rāʾ of dhikrā at a stop (335)", () => {
+  it("gives one weight entry for the rāʾ of dhikrā at a stop (335)", () => {
     const at = indexOf(38, 45, "ذِكْرَى");
     expect(read(38, 45, { stopAt: at }).on(at, "ra-tarqiq").length).toBe(1);
   });
@@ -85,7 +85,7 @@ describe.skipIf(!present)("one word with a badal and a stop", () => {
   // stops with it or longer; only the short one opens all three. Ghayth
   // p. 58 says the same on mustahziʾūn, before any other badal is joined to it.
   const sites = [[15, 11, "يَسْتَهْزِءُونَ"], [15, 95, "اَلْمُسْتَهْزِءِينَ"], [38, 39, "مَـَٔابٖ"], [2, 142, "لَرَءُوفٞ"]] as const;
-  it.fails("never stops shorter than the badal chosen for the same word", () => {
+  it("never stops shorter than the badal chosen for the same word", () => {
     for (const [s, a, letters] of sites) for (const badal of [4, 6] as const) {
       const at = indexOf(s, a, letters);
       const [madd] = read(s, a, { stopAt: at }, { maddBadal: badal, maddArid: 6 }).on(at, "madd-arid-lissukun");
@@ -93,7 +93,13 @@ describe.skipIf(!present)("one word with a badal and a stop", () => {
       expect(Math.min(...lengths), `${s}:${a} badal ${badal}`).toBe(badal);
     }
   });
-  it.fails("refuses the shorter stop by default", () => {
+  it("counts the badal of raʾāhu and al-āna in the same way", () => {
+    for (const [s, a, i] of [[53, 13, 1], [81, 23, 1], [96, 7, 1], [72, 9, 8]] as const) {
+      const madd = read(s, a, { stopAt: i }).on(i, "madd-arid-lissukun")[0]!;
+      expect(madd.wajh!.options, `${s}:${a}`).not.toContain("2 ḥarakāt");
+    }
+  });
+  it("refuses the shorter stop by default", () => {
     expect(() => read(15, 11, { mode: "stop" }, { maddBadal: 4, maddArid: 2 })).toThrow(RangeError);
     expect(() => read(15, 11, { mode: "stop" }, { maddBadal: 6, maddArid: 4 })).toThrow(RangeError);
   });
@@ -124,7 +130,7 @@ describe.skipIf(!present)("the weight of a final rāʾ", () => {
   // al-Nashr II, p. 105 sets al-jawār of al-Shūrā, al-Raḥmān and al-Takwīr
   // side by side with yasr: one class, a kasrah inside the word after which
   // the yāʾ has gone. Whatever 42:30 names must be named in the other two.
-  it.fails("names the same two weights in all three places of al-jawār", () => {
+  it("names the same two weights in all three places of al-jawār", () => {
     const first = indexOf(42, 30, "جَوَارِ");
     const model = read(42, 30, { stopAt: first }).on(first).find(x => x.rule === "ra-tafkhim")!.wajh!.options;
     for (const [s, a] of [[55, 22], [81, 16]] as const) {
@@ -181,7 +187,7 @@ describe.skipIf(!present)("an open ending before a connecting hamzah", () => {
 describe.skipIf(!present)("the seven elevated letters", () => {
   // 1155: the seven are elevated by nature, whatever vowel they carry. The
   // Ḥafṣ output labels them with sukūn and with tanwīn as well.
-  it.fails("labels them when sākin and when carrying tanwīn", () => {
+  it("labels them when sākin and when carrying tanwīn", () => {
     for (const [s, a, letters, letter] of [
       [1, 7, "مَغْضُوبِ", "غ"], [2, 10, "مُصْلِحُونَ", "ص"], [2, 2, "رَزَقْنَٰهُمْ", "ق"], [2, 24, "رِّزْقاٗ", "ق"], [2, 40, "مُصَدِّقاٗ", "ق"],
     ] as const) {

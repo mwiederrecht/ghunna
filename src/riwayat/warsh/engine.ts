@@ -499,15 +499,19 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     // An opening letter is recited as its name, whose last consonant is sākin.
     const vowel = openingIndexes.has(word.index) ? null :
       originalStopVowel(word, haApproach, dropAddedYa, nextWord) ?? (h && stopVowel === "sukun" ? h.vowel : null);
+    // Only the stop asked for is refused. A sūrah's last word, which sakt stops
+    // as well, falls back to sukūn when it has no vowel for rawm or ishmām.
+    const requested = opts.stopAt === undefined || opts.stopAt === word.index;
     if (!vowel) {
-      if (stopVowel !== "sukun") throw new RangeError(`stopVowel ${stopVowel} is unavailable or not established for word ${word.index}. Use stopVowel sukun for this stop`);
+      if (stopVowel !== "sukun" && requested) throw new RangeError(`stopVowel ${stopVowel} is unavailable or not established for word ${word.index}. Use stopVowel sukun for this stop`);
       continue;
     }
     const restrictHa = h?.restricted && haApproach === "restricted";
     const choices = restrictHa ? (vowel === "damma" ? ["sukun", "rawm (allow-all)", "ishmam (allow-all)"] : ["sukun", "rawm (allow-all)"]) :
       vowel === "damma" ? ["sukun", "rawm", "ishmam"] : ["sukun", "rawm"];
     const trigger = chars.slice(last.start, last.end).join("");
-    if (!choices.includes(stopVowel)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
+    const applied = choices.includes(stopVowel) || requested ? stopVowel : "sukun";
+    if (!choices.includes(applied)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
     const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord, dropAddedYa, opts.alignedSourceWords?.[word.index + 1]);
     const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa, nextWord);
     const repeatedEvidence = repeatedOriginalVowelEvidence(word, opts.alignedSourceWords?.[word.index]);
@@ -519,14 +523,14 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       derivation: `the original final vowel permits the listed stop methods${readingEvidence ? `; ${readingEvidence.description}` : last.tanwin === "damm" || last.tanwin === "kasr" ? "; the written tanwīn establishes the grammatical vowel" : soundedFollowingOnset(nextWord) ? "; the following sounded onset cannot introduce a naql or junction vowel" : repeatedEvidence ? `; the independently vocalized form also occurs before a sounded onset (${repeatedEvidence}, independent text numbering)` : waslEvidence ? "; the aligned connective onset rules out naql, and the written ḍammah is not a two-sukūn kasrah" : biEvidence ? "; the independently aligned bi- form is a genitive noun before a connective onset" : ""}${unrestrictedHa && !h ? "; both hāʾ opinions permit these methods after the preceding sound" : ""}`,
       citation: { text: "shatibiyyah", lines: h || unrestrictedHa ? [367, 368, 369, 370, 372, 374, 375] :
         [...new Set([...(/^(?:و|ف)?النسي$/u.test(tanwinSkeleton(word)) ? [224] : []), 367, 368, 369, 370, 372, 373, ...(readingEvidence?.lines ?? [])])] }, waqfDependent: true, confidence: stopConfidence,
-      wajh: { selected: stopVowel, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
-    if (stopVowel !== "sukun") {
-      const meta = RULE_META[stopVowel];
-      out.push({ rule: stopVowel, name: meta.name, range: [last.start, last.end],
+      wajh: { selected: applied, options: choices }, ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
+    if (applied !== "sukun") {
+      const meta = RULE_META[applied];
+      out.push({ rule: applied, name: meta.name, range: [last.start, last.end],
         trigger: { letters: trigger, description: meta.name.english },
-        derivation: stopVowel === "rawm" ? "at the stop, a reduced audible portion of the original vowel is selected" : "at the stop, silent lip-rounding after sukūn is selected",
-        citation: { text: "shatibiyyah", lines: h ? [367, 368, 369, 370, 374, 375] : stopVowel === "rawm" ? [367, 368, 370] : [367, 369, 370] },
-        waqfDependent: true, confidence: stopConfidence, wajh: { selected: stopVowel, options: choices },
+        derivation: applied === "rawm" ? "at the stop, a reduced audible portion of the original vowel is selected" : "at the stop, silent lip-rounding after sukūn is selected",
+        citation: { text: "shatibiyyah", lines: h ? [367, 368, 369, 370, 374, 375] : applied === "rawm" ? [367, 368, 370] : [367, 369, 370] },
+        waqfDependent: true, confidence: stopConfidence, wajh: { selected: applied, options: choices },
         ...(bothFinal ? { appliesIn: "waqf" as const } : {}) });
     }
   }
@@ -1141,13 +1145,14 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       wajh: { selected: `${linCounts} ḥarakāt`, options: availableLin(choices).map((v) => `${v} ḥarakāt`) }, tahrirat: TAHRIRAT_SOURCE,
     });
   }
-  // Conservatively handle explicit internal sukūn and clearly vocalized
-  // istiʿlāʾ letters. Ambiguous idghām and orthographic silence are omitted.
+  // The seven elevated letters keep their weight under every vowel and with
+  // sukūn (1155). A qāf merged completely, as in nakhluqkum, is not heard.
   for (const word of verse.words) for (let i = 0; i < word.letters.length; i++) {
     const letter = word.letters[i]!;
     const next = word.letters[i + 1];
     const trigger = chars.slice(letter.start, letter.end).join("");
-    if (ISTILA_LETTERS.has(letter.base) && (letter.vowel || letter.tanwin)) {
+    if (ISTILA_LETTERS.has(letter.base) && !out.some(a => a.range[0] === letter.start &&
+        (a.rule === "silent" || a.rule === "idgham-mithlayn" || a.rule === "idgham-riwayah" && a.wajh?.selected === "complete"))) {
       const meta = RULE_META["tafkhim-istila"];
       out.push({ rule: "tafkhim-istila", name: meta.name, range: [letter.start, letter.end],
         trigger: { letters: trigger, description: meta.name.english },

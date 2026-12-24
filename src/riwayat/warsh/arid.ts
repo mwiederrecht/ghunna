@@ -72,7 +72,9 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
     const lexicalSmall = madd && (madd.base === SMALL_WAW && beforeMadd?.base === WAW && beforeMadd.vowel === "damma" ||
       madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra" || nabiHamzaMadd);
     const substitutedMadd = !!madd && existing.some(a => a.rule === "ibdal-hamzah" && a.range[0] === madd.start && a.range[1] === madd.end);
-    const validMadd = !!madd && (![SMALL_WAW, SMALL_YEH].includes(madd.base) || !!lexicalSmall) &&
+    // A moving letter is never the madd letter, even where an inclination
+    // (ḥimārika) or a substitution (fal-yuwaddi) also covers it.
+    const validMadd = !!madd && !madd.vowel && !madd.shadda && madd.base !== REH && (![SMALL_WAW, SMALL_YEH].includes(madd.base) || !!lexicalSmall) &&
       (isMaddLetter(word.letters, index) || !!inclinedAlif || !!inclinedAfterHamza || implicitAlif || substitutedMadd);
     const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
       tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
