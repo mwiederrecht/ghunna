@@ -153,6 +153,11 @@ export function wordReader(tables: ReaderTables) {
       const own = "origin" in item ? replaced.get(item.origin.word) : undefined;
       if (!own || !("origin" in item)) { items.push(item); continue; }
       if (!done.has(item.origin.word)) { items.push(...own); done.add(item.origin.word); }
+      // Nor has it seen, at a stop, that its last vowel is only the junction's
+      // (373): a-fa-raʾaytumu n-nāra, 56:71.
+      if (item.kind !== "consonant" || !item.stopTail || item.sourceVowel || !normalized[item.origin.word]!.some((p) => p.letter === item.origin.letter && p.vowel)) continue;
+      items = items.map((kept) => kept.kind === "consonant" && kept.stopTail && kept.origin.word === item.origin.word && kept.origin.letter === item.origin.letter ?
+        { ...kept, sourceVowel: null, ...(item.originalSakin !== undefined ? { originalSakin: item.originalSakin } : {}) } : kept);
     }
     // A word resolved on its own has not met the connecting hamzah after it.
     for (const word of done) {

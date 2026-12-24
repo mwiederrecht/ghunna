@@ -20,6 +20,9 @@ export function isVerbLam(word: readonly ReadingPosition[], index: number): bool
 export function isArticleLam(word: readonly ReadingPosition[], index: number): boolean {
   const p = word[index], before = word[index - 1], after = word[index + 1];
   if (!p || p.base !== LAM || p.shadda || p.vowel || p.tanwin || !after) return false;
+  // No other word begins with a still lām: the article of al-aykah, whose
+  // alif the muṣḥafs leave out in al-Shuʿarāʾ and Ṣād.
+  if (index === 0) return HAMZA_FAMILY.has(after.base) && !!after.vowel;
   // A preceding lām can be a preposition, but an interior lām is also
   // common in verb roots such as ẓallalnā. Only recognized combinations of
   // attached conjunctions, interrogatives, prepositions and oath prefixes

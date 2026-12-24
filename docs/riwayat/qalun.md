@@ -65,7 +65,14 @@ tests compare with them afterwards.
   and the word families read alike everywhere.
 - **Stops:** sukūn, rawm and ishmām on a vowel of the word's own. A vowel that
   only joins two words has none (373), nor has *yawmaʾidhin*. Where rawm is
-  open on a rāʾ the entry says which weight it keeps (357).
+  open on a rāʾ the entry says which weight it keeps (357). The hāʾ of
+  *hādhihi* was treated like the pronoun (Abū Shāma on 158), so a stop on it
+  has the same two approaches (374–375; al-Nashr II, 124); a hāʾ of the root,
+  as in *fawākihu* and *wujūhu*, takes both ways (370).
+- **Not his:** the four silences at 18:1, 36:52, 75:27 and 83:14 (Kūfan
+  count) are Ḥafṣ's alone, and he joins there (830–831); *mujrāhā* has no
+  imālah; *aʿjamiyyun* at 41:44 has an alif before its softened hamzah
+  (183, 196).
 
 ## Options
 

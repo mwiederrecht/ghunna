@@ -33,7 +33,8 @@ tokenizer as `hints` and select nothing. They are outside evidence in tests.
    sounds can share one written origin. A stop and the following start are one
    fact (`boundaries.ts`), so any word can be stopped on or started from. At a
    stop `junction-vowel.ts` takes away a vowel that only joined the next word
-   (373) and gives *yuḥyī* back its yāʾ.
+   (373), also from a word read by a rule of its own, and gives *yuḥyī* back
+   its yāʾ.
 5. **Transforms** change the stream in the order the profile gives: links of
    hāʾ and mīm, yāʾ, stops, changed hamzahs, inclinations, mergers.
 6. **Neighbours.** `core.ts` reads the verse before and after with their own

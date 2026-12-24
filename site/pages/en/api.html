@@ -62,10 +62,12 @@ export { type AnnotateVerseOptions, Annotation, RiwayahParams, type VerseAnnotat
   <h2>The corpus-free entry: <code>ghunna/core</code></h2>
   <p>The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.</p>
   <pre><code>/** Public annotation types (API sketch in README / project brief). */
-type RuleId = "izhar-halqi" | "idgham-bighunnah" | "izhar-mutlaq" | "idgham-bila-ghunnah" | "iqlab" | "ikhfa-haqiqi" | "ghunnah-mushaddadah" | "ikhfa-shafawi" | "idgham-shafawi" | "izhar-shafawi" | "lam-qamariyyah" | "lam-shamsiyyah" | "lam-jalalah-tafkhim" | "lam-jalalah-tarqiq" | "tafkhim-istila" | "ra-tafkhim" | "ra-tarqiq" | "ra-takrir" | "bayan-dad-zha" | "rawm" | "ishmam" | "waqf-ta-maftuha" | "idgham-mithlayn" | "idgham-mutajanisayn" | "idgham-mutaqaribayn" | "qalqalah-sughra" | "qalqalah-kubra" | "madd-tabii" | "madd-badal" | "madd-muttasil" | "madd-munfasil" | "madd-arid-lissukun" | "madd-lin" | "madd-lazim-kalimi-muthaqqal" | "madd-lazim-kalimi-mukhaffaf" | "madd-lazim-harfi-muthaqqal" | "madd-lazim-harfi-mukhaffaf" | "madd-iwad" | "hamzat-wasl" | "silent" | "sakt";
+type RuleId = "izhar-halqi" | "idgham-bighunnah" | "izhar-mutlaq" | "idgham-bila-ghunnah" | "iqlab" | "ikhfa-haqiqi" | "ghunnah-mushaddadah" | "ikhfa-shafawi" | "idgham-shafawi" | "izhar-shafawi" | "lam-qamariyyah" | "lam-shamsiyyah" | "lam-jalalah-tafkhim" | "lam-jalalah-tarqiq" | "tafkhim-istila" | "ra-tafkhim" | "ra-tarqiq" | "ra-takrir" | "bayan-dad-zha" | "rawm" | "ishmam" | "waqf-ta-maftuha" | "idgham-mithlayn" | "idgham-mutajanisayn" | "idgham-mutaqaribayn" | "qalqalah-sughra" | "qalqalah-kubra" | "madd-tabii" | "madd-badal" | "madd-muttasil" | "madd-munfasil" | "madd-arid-lissukun" | "madd-lin" | "madd-lazim-kalimi-muthaqqal" | "madd-lazim-kalimi-mukhaffaf" | "madd-lazim-harfi-muthaqqal" | "madd-lazim-harfi-mukhaffaf" | "madd-iwad" | "tashil-hamzah" | "imala-kubra" | "hamzat-wasl" | "silent" | "sakt";
+/** Rule catalog of the Ḥafṣ engine and site (RULE_META). */
+type HafsRuleId = Exclude&lt;RuleId, "tashil-hamzah" | "imala-kubra"&gt;;
 interface SourceRef {
     /** Which classical text: citation targets in docs/sources/. */
-    text: "tuhfah" | "jazariyyah";
+    text: "tuhfah" | "jazariyyah" | "shatibiyyah";
     /** Line number(s) in the numbered source file. */
     lines: number[];
 }
@@ -210,12 +212,14 @@ declare function annotationsAt(annotations: readonly Annotation[], index: number
 
 interface RuleMeta {
     name: RuleName;
-    citation: SourceRef;
+    citation: SourceRef &amp; {
+        text: "tuhfah" | "jazariyyah";
+    };
     waqfDependent: boolean;
     derivation: string;
     derivationAr: string;
 }
-declare const RULE_META: Record&lt;RuleId, RuleMeta&gt;;
+declare const RULE_META: Record&lt;HafsRuleId, RuleMeta&gt;;
 
 /**
  * Riwāyah/ṭarīq parameter sets. Ḥafṣ ʿan ʿĀṣim via al-Shāṭibiyyah is the
