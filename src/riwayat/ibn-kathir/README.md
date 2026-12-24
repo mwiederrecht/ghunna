@@ -75,6 +75,11 @@ two-count length. This is a restricted subset of ha sites.
 pronouns followed within the verse by an initial waw or fa, which is a moving
 consonant. The six preposition stems and the following consonant select these
 sites; the connected sila follows from lines 158–159.
+`ha-extra-sites.json` checks the same prepositions before other written initial
+consonants, with the shared *fihi muhanan* reading checked separately.
+`ha-neighbor-sites.json` and `ha-overlap-sites.json` resolve its two differing
+neighbors and its merger or doubled-ta overlaps, including the six-count
+al-Bazzi link and doubled ta in Abasa.
 `mim-moving-sites.json` adds 183 pairs per transmitter for the five selected
 pronouns followed within the verse by an initial waw or fa.
 `mim-extra-sites.json` checks further unambiguous function-word pronouns before
@@ -96,9 +101,15 @@ named vowel readings. The intermediate inventories retain their conservative
 `mim-noun-sites.json` checks possessive suffixes on a fixed set of noun stems:
 524 fully accounted pairs per transmitter and 82 with other print differences;
 its two differing following words are checked in `mim-neighbor-sites.json`.
-`mim-verb-sites.json` checks plural objects on fixed verb stems: 128 exact
-pairs per transmitter are fully accounted for, 46 retain other differences,
-and *wa-nadharuhum* is checked against its sourced non-exact alignment.
+`mim-more-sites.json` checks further fixed particle, adverb and noun-stem
+spellings: 617 pairs per transmitter have no other print difference, while
+156 retain additional differences for review.
+`mim-verb-sites.json` checks plural suffixes on fixed verb-stem spellings:
+128 exact pairs per transmitter are directly accounted for. The other 46 are
+checked in `mim-verb-meeting-sites.json`, which also accounts for 28 following
+words; *wa-nadharuhum* is checked against its sourced non-exact alignment.
+Some coordinates also match the noun-stem lists and their junction checks;
+the aggregate ledger verifies these overlaps and counts each word once.
 The selector excludes the adjective *bukm* after *summ* by lexical context.
 The *buyut*, mim-before-hamza, and ha-before-waw-or-fa inventories record
 respectively 10, 2, and 1 pairs per transmitter with additional differences.

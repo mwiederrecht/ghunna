@@ -7,8 +7,8 @@ import { REVIEWED_QUNBUL_HAFS_ARAF } from "../src/riwayat/ibn-kathir/reviewed-ha
 type Verse = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
 type Word = { surah: number; ayah: number; word: number; print: string };
 const ref = (x: Word) => `${x.surah}:${x.ayah}:${x.word}`;
-// Fixed verb stems with plural object suffixes; lexical letters, not
-// printed linking or vowel signs, select the candidates.
+// Fixed verb-stem spellings with plural suffixes; some spellings are also
+// nouns. Lexical letters, not printed linking or vowel signs, select sites.
 function isSelectedPronoun(s: string, _preceding?: string): boolean {
   const letters = [...s.normalize("NFKD")].filter(c => /\p{L}/u.test(c) && !/[\u06e5-\u06e8]/u.test(c)).join("");
   return /^(?:و|ف)?(?:ل|س)?(?:ي|ت|ن|ا)?(?:خلق|رزق|جعل|كتب|علم|كذب|قتل|نصر|عبد|نذر|غفر|سمع|حفظ|اتبع|عذب|اهلك|اغرق|هدى|نجى|انجى|اختار|ارسل|اظهر|حكم|انعم|امن|ملك|ظلم|زكى|دعا|امر|اتا|انزل|بعث|قدر|فصل|وعد|توفى|رحم|بشر)(?:كم|هم)$/u.test(letters);

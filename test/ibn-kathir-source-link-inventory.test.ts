@@ -42,6 +42,10 @@ it("indexes source entries that have explicit reviewed word or span links", () =
   for (const [surah, ayah, word] of mimNoun.pairs["qunbul-hafs"]!) {
     links.push({ surah: surah!, qunbul: { ayah, word }, entry: "mim-jam-moving", lines: [111] });
   }
+  const mimMore = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-more-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of mimMore.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "mim-jam-moving", lines: [111] });
+  }
   const mimVerb = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-verb-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
   for (const [surah, ayah, word] of mimVerb.pairs["qunbul-hafs"]!) {
     links.push({ surah: surah!, qunbul: { ayah, word }, entry: "mim-jam-moving", lines: [111] });
@@ -61,6 +65,10 @@ it("indexes source entries that have explicit reviewed word or span links", () =
   }
   const haMoving = JSON.parse(readFileSync("src/riwayat/ibn-kathir/ha-moving-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
   for (const [surah, ayah, word] of haMoving.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "ha-kinaya-before-moving", lines: [158, 159] });
+  }
+  const haExtra = JSON.parse(readFileSync("src/riwayat/ibn-kathir/ha-extra-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of haExtra.pairs["qunbul-hafs"]!) {
     links.push({ surah: surah!, qunbul: { ayah, word }, entry: "ha-kinaya-before-moving", lines: [158, 159] });
   }
   const sirat = JSON.parse(readFileSync("src/riwayat/ibn-kathir/sirat-sites.json", "utf8")) as { entry: string; lines: number[]; pairs: number[][] };

@@ -5,8 +5,8 @@ import { SELECTED_USUL } from "../src/riwayat/ibn-kathir/selected-usul.js";
 type Verse = { sura_no?: number; sora?: number; aya_no: number; aya_text: string };
 type Word = { surah: number; ayah: number; word: number; print: string };
 const ref = (x: Word) => `${x.surah}:${x.ayah}:${x.word}`;
-// A fixed list of noun stems with a plural possessive suffix; neither
-// the linking sign nor the vowel marks are used to select a site.
+// Fixed noun-stem spellings with a plural suffix; some are also verb
+// spellings. Neither linking nor vowel marks are used to select sites.
 function isSelectedPronoun(s: string, _preceding?: string): boolean {
   const letters = [...s.normalize("NFKD")].filter(c => /\p{L}/u.test(c) && !/[\u06e5-\u06e8]/u.test(c)).join("");
   return /^(?:و|ف)?(?:ب|ل|ك)?(?:رب|قلوب|انفس|ابصار|اذان|وجوه|اعمال|اموال|ايدي|ابناء|ازواج|ارجل|دين|سبيل|قوم|ارض|اولياء|ذرية|اباء|امهات|امر|قول|شركاء|اسماء)(?:كم|هم)$/u.test(letters);
