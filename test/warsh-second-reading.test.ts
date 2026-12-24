@@ -59,6 +59,20 @@ describe.skipIf(!present)("stops on the ends of words", () => {
       expect(read(s, a, { stopAt: at }, { stopVowel: "rawm" }).on(at, "rawm").length, `${s}:${a}`).toBe(1);
     }
   });
+  // 370 again: the hamzah of al-malaʾu, al-ʿulamāʾu and tilqāʾi is the last
+  // sounded letter, with ḍammah or kasrah of its own. The alif or yāʾ written
+  // after it is only its carrier and does not take the choice away.
+  it.fails("offers rawm and ishmām on a final hamzah with a silent carrier (370)", () => {
+    for (const [s, a, letters, choices] of [
+      [23, 24, "لْمَلَؤُاْ", 3], [35, 28, "لْعُلَمَٰؤُاْ", 3], [38, 66, "نَبَؤٌاْ", 3], [4, 175, "اِمْرُؤٌاْ", 3],
+      [10, 15, "تِلْقَاءِےْ", 2], [42, 48, "وَّرَاءِےْ", 2], [6, 35, "بَإِےْ", 2],
+    ] as const) {
+      const at = indexOf(s, a, letters);
+      const named = read(s, a, { stopAt: at }).on(at, "waqf-vowel");
+      expect(named[0]?.wajh?.options.length, `${s}:${a}`).toBe(choices);
+      expect(read(s, a, { stopAt: at }, { stopVowel: "rawm" }).on(at, "rawm").length, `${s}:${a}`).toBe(1);
+    }
+  });
   it.fails("gives one weight entry for the rāʾ of dhikrā at a stop (335)", () => {
     const at = indexOf(38, 45, "ذِكْرَى");
     expect(read(38, 45, { stopAt: at }).on(at, "ra-tarqiq").length).toBe(1);
@@ -92,6 +106,20 @@ describe.skipIf(!present)("one word with a badal and a stop", () => {
   });
 });
 
+describe.skipIf(!present)("the connecting hamzah after the interrogative one", () => {
+  // 193: "whoever softens it for them all shortens it". On tashīl no madd
+  // letter is left there, so neither badal nor any other length can stand.
+  it.fails("has no length when it is softened", () => {
+    for (const [s, a, letters] of [[6, 144, "كَرَيْنِ"], [6, 145, "كَرَيْنِ"], [10, 59, "اٰللَّهُ"], [27, 61, "ءَاللَّهُ"]] as const) {
+      const at = indexOf(s, a, letters), v = read(s, a, {}, { interrogativeWasl: "tashil" });
+      const hamzah = v.on(at, "hamzatayn-kalima")[0]!;
+      expect(hamzah.wajh!.selected).toBe("tashil");
+      const madd = v.on(at).filter(x => x.rule.startsWith("madd-") && x.range[0] < hamzah.range[1] && x.range[1] > hamzah.range[0]);
+      expect(madd.map(x => x.rule), `${s}:${a}`).toEqual([]);
+    }
+  });
+});
+
 describe.skipIf(!present)("the weight of a final rāʾ", () => {
   // al-Nashr II, p. 105 sets al-jawār of al-Shūrā, al-Raḥmān and al-Takwīr
   // side by side with yasr: one class, a kasrah inside the word after which
@@ -122,7 +150,9 @@ describe.skipIf(!present)("an open ending before a connecting hamzah", () => {
   // The yāʾ is then a sounded consonant with fatḥah and cannot be silent.
   it.fails("never silences a letter which carries its own vowel", () => {
     const wrong: string[] = [];
+    const open = /[يوے]\u064e[^\s\u0621-\u064a]*(?:\s+ا|$)/u;
     for (const { sura_no: s, aya_no: a } of raw) {
+      if (!open.test(corpus.get(s, a)!.trim())) continue;
       const v = read(s, a);
       for (const x of v.annotations) if (x.rule === "silent" && /^[يوے][\u064e-\u0650]/u.test(plain(v.chars.slice(...x.range).join("")))) {
         // bi-ayyidin (51:47) is written with one yāʾ more than is read.
