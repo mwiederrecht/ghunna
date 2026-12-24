@@ -282,6 +282,15 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
           }
         }
       }
+      // The name ṣād ends in a sākin dāl, which echoes: 7:1, 19:1, 38:1. It is
+      // always the last name of its word and Ḥafṣ merges it into nothing
+      // (jazariyyah:23, 38).
+      if (info.final === DAL && nextL === null) {
+        const stop = stops.has(wIdx);
+        emit(stop ? "qalqalah-kubra" : "qalqalah-sughra", range, ch(l), null);
+        anns[anns.length - 1]!.derivation =
+          `the dāl that ends the name ṣād is one of quṭb jad and sākin ${stop ? "at this stop → strong" : "in connection → light"} qalqalah bounce`;
+      }
     }
   }
 
@@ -311,6 +320,20 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       } else {
         emit("hamzat-wasl", [l.start, l.end], ch(l), null);
       }
+    }
+    // لْـَٔيْكَةِ (26:176, 38:13): the article written without its alif. No other
+    // word begins with a sākin lām. A start on it still has the waṣl hamzah,
+    // with the article's fatḥah (jazariyyah:101).
+    const alifLessArticle = p.idx === 0 && l.base === LAM && l.sukun &&
+      w.letters[1] !== undefined && HAMZA_FAMILY.has(w.letters[1].base);
+    if (alifLessArticle) {
+      if (isUtteranceStart(p.word)) {
+        emit("hamzat-wasl", [l.start, l.end], ch(l), null);
+        anns[anns.length - 1]!.derivation =
+          "starting on the article, written here without its alif: hamzat al-waṣl is pronounced with fatḥah (jazariyyah:101)";
+      }
+      emit("lam-qamariyyah", [l.start, l.end], ch(l), baseCh(w.letters[1]!));
+      articleLams.add(l);
     }
     if (l.silent === "always") {
       emit("silent", [l.start, l.end], ch(l), null);
