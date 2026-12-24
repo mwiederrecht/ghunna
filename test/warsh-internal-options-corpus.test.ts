@@ -47,7 +47,7 @@ const expected = {
     ]
   },
   "madd-arid-lissukun": {
-    "sites": 18330,
+    "sites": 18480,
     "examples": [
       "1:1@1",
       "1:1@3",
@@ -64,7 +64,7 @@ const expected = {
     ]
   },
   "madd-lin": {
-    "sites": 2350,
+    "sites": 2349,
     "examples": [
       "1:3@1",
       "1:7@0",

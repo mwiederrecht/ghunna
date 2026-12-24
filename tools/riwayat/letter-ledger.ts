@@ -33,7 +33,7 @@ export function lengthAppliesToLetter(a: Annotation, start: number, end: number)
 }
 /** Kept separate so that the ledger's actual failure conditions can be tested
  * with fixtures containing deliberate contradictions. */
-export function letterViolations(state: {madd:boolean; silent:boolean; sounding?:boolean; dropped:boolean; deleted?:boolean; changed:boolean; lengths:number; seatWithLength?:boolean; maddRules?:number; lengthCounts?:number[]; raWeights:string[]; noonRules?:string[]; mimRules?:string[]; mergerActions?:string[]; initialWasl:number; initialNaql:boolean}): string[] {
+export function letterViolations(state: {madd:boolean; silent:boolean; sounding?:boolean; dropped:boolean; deleted?:boolean; changed:boolean; substitutedMadd?:boolean; lengths:number; seatWithLength?:boolean; maddRules?:number; lengthCounts?:number[]; raWeights:string[]; noonRules?:string[]; mimRules?:string[]; mergerActions?:string[]; initialWasl:number; initialNaql:boolean}): string[] {
   const issues: string[] = [];
   if (state.madd && !state.silent && !state.dropped && !state.changed && !state.lengths) issues.push("madd-candidate-without-length");
   // An inclination or ṣilah description may cover the vowel without saying
@@ -41,6 +41,8 @@ export function letterViolations(state: {madd:boolean; silent:boolean; sounding?
   // coverage check; the other rules remain relevant to contradiction checks.
   if (state.madd && !state.silent && !state.dropped && !state.changed && state.lengths &&
       state.lengthCounts !== undefined && state.lengthCounts.length === 0) issues.push("madd-candidate-without-count");
+  if (state.substitutedMadd && !state.silent && !state.dropped && state.lengthCounts !== undefined &&
+      state.lengthCounts.length === 0) issues.push("madd-candidate-without-count");
   if ((state.silent || state.dropped) && state.lengths) issues.push(state.dropped ? "dropped-madd-with-length" : "silent-with-length");
   if (state.silent && state.sounding) issues.push("silent-with-sounding-rule");
   if (state.deleted && state.lengths) issues.push("deleted-ya-with-length");
@@ -156,7 +158,8 @@ export async function letterLedger(riwayah: RiwayahParams = WARSH_AZRAQ): Promis
           // Include rulings whose ranges begin on the governing hamzah or
           // on a split vowel's seat: both can cover the sounded letter.
           const coveringLengths = madd ? length : directLength;
-          for (const violation of letterViolations({madd,silent,sounding,dropped,deleted:deletedZaidah,changed,lengths:silent || dropped ? directLength.length : length.length,seatWithLength,maddRules:madd?length.filter(a=>a.rule.startsWith("madd-")).length:0,lengthCounts:coveringLengths.flatMap(a=>typeof a.counts==="number"?[a.counts]:[]),raWeights:ra.map(a=>a.rule),noonRules,mimRules,mergerActions,initialWasl:wasl.length,initialNaql:naql})) issue(violation,letter.start);
+          const substitutedMadd=isMaddLetter(word.letters,i)&&covering.some(a=>a.rule==="ibdal-hamzah"&&a.range[0]===letter.start);
+          for (const violation of letterViolations({madd,silent,sounding,dropped,deleted:deletedZaidah,changed,substitutedMadd,lengths:silent || dropped ? directLength.length : length.length,seatWithLength,maddRules:madd?length.filter(a=>a.rule.startsWith("madd-")).length:0,lengthCounts:coveringLengths.flatMap(a=>typeof a.counts==="number"?[a.counts]:[]),raWeights:ra.map(a=>a.rule),noonRules,mimRules,mergerActions,initialWasl:wasl.length,initialNaql:naql})) issue(violation,letter.start);
           const merged=!madd&&covering.some(a=>(a.rule.startsWith("idgham-")||a.rule==="lam-shamsiyyah")&&a.range[0]===letter.start);
           // A transferred hamzah after wāw (aw-amina) is silent, but is
           // not the separator alif written after a plural wāw.

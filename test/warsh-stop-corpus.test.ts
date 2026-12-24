@@ -46,7 +46,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   let firstWordQatChecked = 0, firstWordQatUnwritten = 0, firstWordQatRecovered = 0, firstWordQatUnresolved = 0;
   let unalignedInitialWords = 0, variantInitialWords = 0;
   let compressedQatChecked = 0;
-  let stops = 0, finalYaSeats = 0, replacedBeforeFinal = 0, publicQatVowels = 0;
+  let stops = 0, finalYaSeats = 0, replacedBeforeFinal = 0, publicQatVowels = 0, inclinedStopVowels = 0;
   const classFailures: string[] = [];
   const crossJunctionRules = new Set(["naql", "iqlab", "madd-munfasil", "hamzatayn-kalimatayn", "tashil-hamzah", "ibdal-hamzah",
     "ikhfa-haqiqi", "izhar-halqi", "ikhfa-shafawi", "izhar-shafawi", "sila-ha-kinayah", "sila-mim-jam", "qalqalah-sughra"]);
@@ -114,6 +114,17 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       const ref = `${surah}:${ayah}:${index}`;
       const stopWord = words[index]!;
       const maq = stopWord.letters.at(-1), nextWord = words[index + 1], originalWord = source?.[index];
+      for (const inclination of stopped.annotations.filter(a=>["taqlil","dhawat-al-ya","fath-ra"].includes(a.rule) &&
+        a.range[0]>=stopWord.start && a.range[1]<=stopWord.end && a.appliesIn!=="wasl")) {
+        const vowel=stopWord.letters.filter(l=>[ALEF,ALEF_MAKSURA,DAGGER_ALIF].includes(l.base) &&
+          inclination.range[0]<=l.start && inclination.range[1]>=l.end && !l.vowel && !l.tanwin && !l.shadda).at(-1);
+        if (!vowel) continue;
+        inclinedStopVowels++;
+        const counts=stopped.annotations.filter(a=>a.counts!==undefined && (a.rule.startsWith("madd-") || a.rule==="hamzatayn-kalima") &&
+          a.range[0]<=vowel.start && a.range[1]>=vowel.end);
+        if (counts.length!==1 || stopped.annotations.some(a=>a.rule==="silent" && a.range[0]===vowel.start))
+          classFailures.push(`${ref}: inclined sounded vowel has ${counts.length} counted lengths or a silence label`);
+      }
       const beforeSeat = stopWord.letters.at(-2);
       if (maq && [YEH, ALEF_MAKSURA].includes(maq.base)) {
         finalYaSeats++;
@@ -289,7 +300,8 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       if (crosses.length && failures.length < 20) failures.push(`${ref}: ${crosses.map(a => a.rule).join(", ")} crosses the stop`);
     }
   }
-  console.log("Stop-class audit:", { finalYaSeats, replacedBeforeFinal, publicQatVowels, classFailures: classFailures.slice(0,30) });
+  console.log("Stop-class audit:", { finalYaSeats, replacedBeforeFinal, publicQatVowels, inclinedStopVowels, classFailures: classFailures.slice(0,30) });
+  expect(inclinedStopVowels).toBeGreaterThan(0);
   expect(classFailures).toEqual([]);
   console.log("Fresh-start audit:", { freshMissing, leakedNaql, firstWordWaslChecked, restoredQatChecked, qatVowelDifferenceCount,
     recoveredQatEvidence, visibleQatVariants, unresolvedQatEvidence, firstWordQatChecked, firstWordQatUnwritten, firstWordQatRecovered, firstWordQatUnresolved, compressedQatChecked,

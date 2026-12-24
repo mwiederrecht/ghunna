@@ -1,2 +1,0 @@
-import {readFileSync,writeFileSync} from 'node:fs';import {alignmentLedger} from './tools/riwayat/alignment-ledger.js';
-const source=readFileSync('test/warsh-alignment-ledger.test.ts','utf8'),refs=[...new Set(source.match(/\d+:\d+:\d+:(?:continue|stop)/g)??[])],r=await alignmentLedger(),out=Object.fromEntries(refs.map(ref=>[ref,r.differences.find(d=>d.ref===ref)??null]));writeFileSync('/private/tmp/ghunna-intb-ledger-sites.json',JSON.stringify(out,null,2));console.log(`${refs.length} checked references`);

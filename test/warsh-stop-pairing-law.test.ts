@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { WARSH_AZRAQ } from '../src/riwayah.js';
 import { loadRiwayahCorpus } from '../src/riwayat/common/kfgqpc-corpus.js';
 import { annotateVerse } from '../src/verse.js';
+import { tokenize } from '../src/tokenizer.js';
 const path='vendor/riwayat/kfgqpc/warsh/warshData_v10.json';
 const corpus=existsSync(path)?loadRiwayahCorpus(JSON.parse(readFileSync(path,'utf8'))):undefined;
 it.skipIf(!corpus)('keeps selected distant readings while a stop separates al-Qāḍī pairings',()=>{
@@ -18,4 +19,18 @@ it.skipIf(!corpus)('keeps selected distant readings while a stop separates al-Q�
   expect(connectedMadd.counts).toBe(6);expect(stoppedMadd.counts).toBe(6);
   expect(connectedMadd.wajh).toEqual({selected:'6 ḥarakāt',options:['4 ḥarakāt','6 ḥarakāt']});
   expect(stoppedMadd.wajh).toEqual({selected:'6 ḥarakāt',options:['2 ḥarakāt','4 ḥarakāt','6 ḥarakāt']});
+});
+it.skipIf(!corpus)('offers ʿāriḍ on the three source-identified restored or substituted vowels',()=>{
+  // 176 and 214–215: a substituted vowel before the stopped consonant
+  // takes the stop length. The specific sāla reading is given at 1081.
+  for(const [surah,ayah,index] of [[2,282,13],[10,15,10],[70,1,0]] as const){
+    const text=corpus!.get(surah,ayah)!,word=tokenize(text,{profile:'kfgqpc'}).words[index]!;
+    for(const maddArid of [4,6] as const){
+      const annotations=annotateVerse(surah,ayah,{corpus:corpus!,stopAt:index,
+        riwayah:{...WARSH_AZRAQ,maddBadal:6,stricterTahrirat:false,maddArid}}).annotations;
+      const arid=annotations.filter(a=>a.rule==='madd-arid-lissukun'&&a.range[0]>=word.start&&a.range[1]<=word.end);
+      expect(arid.map(a=>a.counts),`${surah}:${ayah}:${index}`).toEqual([maddArid]);
+      if(surah===10) expect(annotations.some(a=>a.rule==='madd-lin'&&a.range[0]>=word.start&&a.range[1]<=word.end)).toBe(false);
+    }
+  }
 });

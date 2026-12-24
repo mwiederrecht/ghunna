@@ -11,6 +11,7 @@ it("detects missing lengths and contradictory letter rulings", () => {
   expect(letterViolations({ ...base, lengths: 1 })).toEqual([]);
   expect(letterViolations({ ...base, lengths: 1, lengthCounts: [] })).toContain("madd-candidate-without-count");
   expect(letterViolations({ ...base, lengths: 1, lengthCounts: [2] })).not.toContain("madd-candidate-without-count");
+  expect(letterViolations({ ...base, changed: true, substitutedMadd: true, lengthCounts: [] })).toContain("madd-candidate-without-count");
   expect(letterViolations({ ...base, silent: true, lengths: 1 })).toContain("silent-with-length");
   expect(letterViolations({ ...base, silent: true, sounding: true, lengths: 1 })).toContain("silent-with-sounding-rule");
   expect(letterViolations({ ...base, dropped: true, lengths: 1 })).toContain("dropped-madd-with-length");

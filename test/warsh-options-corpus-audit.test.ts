@@ -68,9 +68,11 @@ const cases: { key: string; value: string | number; mode: "continue" | "stop"; v
   {"key": "allaiStop","value": "rawm-tashil-2","mode": "stop","verses": 0,"ranges": 0,"rules": {},"errors": 0},
   {"key": "allaiStop","value": "rawm-tashil-6","mode": "stop","verses": 0,"ranges": 0,"rules": {},"errors": 0},
   {"key": "araaytaStop","value": "ibdal-dani","mode": "stop","verses": 0,"ranges": 0,"rules": {},"errors": 0},
-  {"key": "stopHaKinayah","value": "allow-all","mode": "stop","verses": 1,"ranges": 1,"rules": {"waqf-vowel": 1},"errors": 0,"refs": ["80:34"]},
-  {"key": "stopVowel","value": "rawm","mode": "stop","verses": 1870,"ranges": 5245,"rules": {"madd-arid-lissukun": 1710,"waqf-vowel": 1870,"madd-tabii": 1650,"rawm": 1870,"ra-tarqiq": 334,"qalqalah-kubra": 380,"ra-tafkhim": 144,"madd-badal": 7,"madd-lin": 8},"errors": 4344},
-  {"key": "stopVowel","value": "ishmam","mode": "stop","verses": 886,"ranges": 886,"rules": {"waqf-vowel": 886,"ishmam": 886},"errors": 5328},
+  // The 17 added final hāʾs and the 25 newly available ishmām sites are
+  // enumerated with their vowel classes in warsh-stop-inventory.md (372–375).
+  {"key": "stopHaKinayah","value": "allow-all","mode": "stop","verses": 18,"ranges": 18,"rules": {"waqf-vowel": 18},"errors": 0,"refs": ["69:24","69:30","69:31","69:32","70:11","70:12","70:13","70:14","80:24","80:34","80:35","80:36","80:37","84:6","84:7","84:10","101:5","101:7"]},
+  {"key": "stopVowel","value": "rawm","mode": "stop","verses": 1921,"ranges": 5383,"rules": {"madd-arid-lissukun": 1727,"waqf-vowel": 1921,"madd-tabii": 1720,"rawm": 1921,"ra-tarqiq": 340,"qalqalah-kubra": 385,"ra-tafkhim": 149,"madd-badal": 7,"madd-lin": 8},"errors": 4293},
+  {"key": "stopVowel","value": "ishmam","mode": "stop","verses": 911,"ranges": 911,"rules": {"waqf-vowel": 911,"ishmam": 911},"errors": 5303},
 ];
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 function keyed(annotations: readonly Annotation[]): Map<string, Annotation> {
@@ -102,7 +104,7 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
         if(b?.wajh&&!b.wajh.options.includes(b.wajh.selected)&&invalidOptions.length<20)
           invalidOptions.push(`${spec.key}=${spec.value} ${ref} ${key}: ${b.wajh.selected}`);
       }
-      if(changed){actual.verses++;actual.ranges+=ranges.size;if(actual.refs.length<5)actual.refs.push(ref);}
+      if(changed){actual.verses++;actual.ranges+=ranges.size;if(actual.refs.length<5||spec.key==="stopHaKinayah")actual.refs.push(ref);}
     }
     if(rowIndex%100===99)await new Promise<void>(resolve=>setImmediate(resolve));
   }
