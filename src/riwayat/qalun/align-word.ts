@@ -1,4 +1,4 @@
-import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SAD, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 import { isLinkingSakinParticle } from "../common/linking-sakin.js";
@@ -11,6 +11,7 @@ import { qalunSeparators } from "./separators.js";
 import { qalunHuzn } from "./huzn-farsh.js";
 import { qalunAyyamSeats } from "./ayyam.js";
 import { qalunAyyikumSeat } from "./ayyikum.js";
+import { qalunMalaihiSilentYa } from "./malaihi.js";
 
 export function alignWord(target: readonly ReadingPosition[], source: Word | undefined, ref: { surah: number; ayah: number } | undefined,
   start: boolean, inniYah?: number, next?: ReadingPosition, nextSource?: Word, previousSource?: Word): { positions?: ReadingPosition[]; reason?: string } {
@@ -54,7 +55,8 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
       const family = target[i + 1]?.base === KHAH || target[i + 1]?.base === DAL && target[i + 2]?.base === MEEM ||
         target[i + 1]?.base === YEH && target[i + 1]?.vowel === "fatha" && [DAGGER_ALIF, TEH_MARBUTA].includes(target[i + 2]?.base ?? -1) ||
         before?.base === LAM && target[i - 2]?.base === ALEF &&
-          (target[i + 1]?.base === THEH && target[i + 2]?.base === MEEM || target[i + 1]?.base === FEH && target[i + 2]?.base === LAM) ||
+          (target[i + 1]?.base === THEH && target[i + 2]?.base === MEEM || target[i + 1]?.base === FEH && target[i + 2]?.base === LAM ||
+            target[i + 1]?.base === SAD && target[i + 2]?.base === ALEF && target[i + 3]?.base === LAM) ||
         before?.base === LAM && before.vowel === "fatha" && (
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "fatha" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
@@ -110,6 +112,10 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     final.vowel === "fatha" && !final.tanwin && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
   for (let i = 0; i < target.length; i++) {
     let p = target[i]!, original = source.letters[i]!;
+    // A word-initial shaddah can record a preceding merger in either
+    // edition. The merger pass reconstructs it at the actual junction.
+    if (i === 0) { p = { ...p, shadda: false }; original = { ...original, shadda: false }; }
+    if (qalunMalaihiSilentYa(target, source, i)) { positions.push({ ...p, silent: "always" }); continue; }
     if (i === ayyam || i === ayyikum) { positions.push({ ...p, silent: "always" }); continue; }
     if (ayyam !== undefined && i === ayyam + 1) {
       positions.push({ ...p, vowel: "fatha", shadda: true, silent: null }); continue;

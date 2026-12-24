@@ -9,6 +9,7 @@ import { readingInput } from "../../src/riwayat/common/reading-input.js";
 import { loadRiwayahCorpus } from "../../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
 import { withHaKinayah } from "../../src/riwayat/common/ha-kinayah.js";
+import { withHadihiSila } from "../../src/riwayat/common/demonstrative-ha.js";
 import { qalunHaPolicy } from "../../src/riwayat/qalun/ha-kinayah.js";
 import { qalunReading } from "../../src/riwayat/qalun/reading.js";
 
@@ -27,7 +28,8 @@ for (const row of rows) {
   const aligned = alignedTanzilWords(corpus, source, row.sura_no, row.aya_no);
   const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")),
     { ...(aligned ? { alignedSourceWords: aligned } : {}), verseRef: { surah: row.sura_no, ayah: row.aya_no }, riwayah: QALUN });
-  const derived = withHaKinayah(reading, qalunHaPolicy(QALUN));
+  // Both kinds of hāʾ have independently derived links in the profile.
+  const derived = withHadihiSila(withHaKinayah(reading, qalunHaPolicy(QALUN)));
   const classified = new Set<string>();
   for (const item of derived.items) {
     if (item.kind !== "consonant" || !item.haKinayah) continue;

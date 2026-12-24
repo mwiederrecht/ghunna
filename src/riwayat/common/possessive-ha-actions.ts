@@ -1,4 +1,4 @@
-import { AIN, BEH, DAD, DAL, FEH, HAH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, YEH, ZAIN } from "../../chars.js";
+import { AIN, BEH, DAD, DAL, FEH, HAH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, YEH, ZAIN } from "../../chars.js";
 
 /** Sounded possessed stems and verbal objects. -1 is a hamzah-family sound;
  * optional preceding conjunctions and prepositions are handled separately. */
@@ -36,4 +36,7 @@ export const POSSESSIVE_HA_ACTIONS: readonly { readonly bases: readonly number[]
   { bases: [TEH, REH, KAF] }, // taraka
   { bases: [HAH, MEEM, LAM, TEH] }, // ḥamalta
   { bases: [DAL, KHAH, LAM] }, // dakhala
+  { bases: [LAM, TEH, NOON, SAD, REH, NOON], doubled: [5] }, // la-tanṣurunna
+  { bases: [LAM, TEH, BEH, YEH, NOON, NOON], doubled: [3, 5] }, // la-tubayyinunna
+  { bases: [-1, KHAH, ZAIN, YEH, TEH] }, // akhzayta
 ];
