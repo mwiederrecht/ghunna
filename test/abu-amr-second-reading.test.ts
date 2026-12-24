@@ -53,6 +53,18 @@ describe.skipIf(!HERE)("the small mergers (255-290)", () => {
 });
 
 describe.skipIf(!HERE)("the lengths (168-182)", () => {
+  // 176: "at the sukun of a stop two ways are established", which al-Wafi reads as six and four; two counts is a third
+  // way that is not so established. 180-181 say the same of a lin letter, and Nashr I 298 puts the long before the short
+  // where the great merger stills the letter.
+  it.fails("before a letter stilled by the stop or by the merger the long comes first and the short last", () => {
+    const order = (xs: Annotation[], rule: string) => pick(xs, rule)?.wajh?.options.map((x) => parseInt(x, 10));
+    for (const who of BOTH) {
+      expect(order(on(who, 1, 3, 2, { stopAt: 2 }), "madd-arid-lissukun"), who).toEqual([6, 4, 2]);
+      expect(order(on(who, 2, 2, 2, { stopAt: 2 }), "madd-lin"), who).toEqual([6, 4, 2]);
+      expect(pick(on(who, 1, 3, 2, { stopAt: 2 }), "madd-arid-lissukun")!.counts, who).toBe(6);
+    }
+    expect(order(on("s", 2, 199, 2), "madd-arid-lissukun")).toEqual([6, 4, 2]);
+  });
   it("the explanation of a munfasil of two counts does not say four or five", () => {
     for (const who of BOTH) {
       const madd = pick(on(who, 2, 3, 2), "madd-munfasil")!;
