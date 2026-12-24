@@ -48,6 +48,8 @@ export function explained(entry: Annotation): Annotation {
   if (general) derivation = entry.wajh && WEIGHT[entry.rule] ? `both weights of this rāʾ are transmitted; here it is read ${entry.wajh.selected === "tarqiq" ? "light" : "heavy"}` :
     LENGTH_TEXT[entry.rule]?.(entry) ?? WEIGHT[entry.rule] ?? derivation;
   if (entry.rule === "hamzatayn-kalima" || entry.rule === "hamzatayn-kalimatayn") derivation = pairText(derivation) ?? derivation;
+  if (name.english === "interrogative before the article") derivation = wajh?.selected === "tashil" ? "the connecting hamzah after the question is softened between hamzah and alif" :
+    "the connecting hamzah after the question becomes an alif of six counts";
   // The lengths before a sukūn of stopping, in this recitation's order.
   const option = LENGTH_OPTIONS[entry.rule as keyof typeof LENGTH_OPTIONS];
   if (option && wajh && wajh.options.length === 3) wajh = { ...wajh, options: waysOf("bazzi", option).map((way) => `${way === "qasr" ? 2 : way} ḥarakāt`) };

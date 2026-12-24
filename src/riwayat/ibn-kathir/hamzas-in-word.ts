@@ -14,7 +14,7 @@ export interface InWordHamzas {
 
 /** Qunbul turns the first hamzah into wāw when Firʿawnu or al-nushūru is
  * joined to it (190–191, 1076). */
-const JOINED_WAW: ReadonlyMap<string, readonly number[]> = new Map([["7:123:2", [189, 190, 191]], ["67:16:0", [191, 1076]]]);
+export const JOINED_WAW = new Map<string, readonly number[]>([["7:123:2", [189, 190, 191]], ["67:16:0", [191, 1076]]]);
 
 /** `word` is the lexical reading. The site is Kūfan surah:verse:word. */
 export function inWordHamzas(reader: Transmitter, site: string, word: string, fresh: boolean): InWordHamzas | undefined {

@@ -44,28 +44,41 @@ export function lexicalStop(reader: Transmitter, word: string, feminineOpenTa = 
   return undefined;
 }
 
-/** Words whose final letter differs between connection and stop. Forms are
- * lexical, preferred first, sites Kūfan. */
+/** Words that change at a stop in more than the last vowel. In connection
+ * the farsh table gives them. Forms are lexical, preferred first, sites Kūfan. A stop form still has its last
+ * vowel or tanwīn: the ordinary stop drops the one and makes the other an
+ * alif. */
 export interface StopForm {
   readonly sites: string;
   readonly poemLines: readonly number[];
-  readonly joined: string;
   readonly bazzi: readonly string[];
   readonly qunbul: readonly string[];
+  /** Which option chooses, where a transmitter has two ways. */
+  readonly option?: "salsilaStop" | "yunadiStop";
 }
-const form = (sites: string, poemLines: readonly number[], joined: string, bazzi: readonly string[], qunbul = bazzi): StopForm => ({ sites, poemLines, joined, bazzi, qunbul });
+const form = (sites: string, poemLines: readonly number[], bazzi: readonly string[], qunbul: readonly string[] = bazzi, option?: StopForm["option"]): StopForm =>
+  ({ sites, poemLines, bazzi, qunbul, ...(option ? { option } : {}) });
 export const STOP_FORMS: readonly StopForm[] = [
-  form("18:38:0", [839], "لَٰكِنَّ", ["لَٰكِنَّا"]),
-  form("33:10:15", [969], "ٱلظُّنُونَ", ["ٱلظُّنُونَا"]),
-  form("33:66:10", [969], "ٱلرَّسُولَ", ["ٱلرَّسُولَا"]),
-  form("33:67:7", [969], "ٱلسَّبِيلَ", ["ٱلسَّبِيلَا"]),
-  form("76:4:3", [1093, 1094], "سَلَٰسِلَ", ["سَلَٰسِل", "سَلَٰسِلَا"], ["سَلَٰسِل"]),
-  form("76:15:7", [1094], "قَوَارِيرٗا", ["قَوَارِيرَا"]),
-  form("76:16:0", [1095], "قَوَارِيرَ", ["قَوَارِير"]),
-  form("27:81:2", [942], "بِهَٰدِي", ["بِهَٰدِي"]),
-  form("30:53:2", [942], "بِهَٰدِ", ["بِهَٰد"]),
-  form("50:41:2", [1045], "يُنَادِ", ["يُنَادِي", "يُنَاد"]),
+  form("18:38:0", [839], ["لَٰكِنَّا"]),
+  form("33:10:15", [969], ["ٱلظُّنُونَا"]),
+  form("33:66:10", [969], ["ٱلرَّسُولَا"]),
+  form("33:67:7", [969], ["ٱلسَّبِيلَا"]),
+  form("76:4:3", [1093, 1094], ["سَلَٰسِلَ", "سَلَٰسِلَا"], ["سَلَٰسِلَ"], "salsilaStop"),
+  form("76:15:7", [1094], ["قَوَارِيرٗا"]),
+  form("76:16:0", [1095], ["قَوَارِيرَ"]),
+  form("27:81:2", [942], ["بِهَٰدِي"]),
+  form("30:53:2", [942], ["بِهَٰدِ"]),
+  form("50:41:2", [1045], ["يُنَادِي", "يُنَادِ"], undefined, "yunadiStop"),
 ];
+const stopSites = new Map(STOP_FORMS.flatMap((entry) => entry.sites.split(" ").map((site) => [site, entry] as const)));
+/** Looked up by the engine. The test on idle rows takes entries out. */
+export const STOP_SITES = stopSites;
+/** 378 and 380: feminine tāʾs written open that the shared list does not
+ * hold, because the singular there is a word reading, and ghayābat. */
+export const OPEN_TA_SITES = new Set(["12:7:5", "12:10:8", "12:15:7", "29:50:4", "35:40:23", "41:47:7"]);
+/** 379: al-Bazzī alone stops on hayhāt as hāʾ. */
+export const HAYHAT_SITES = new Set(["23:36:0", "23:36:1"]);
+
 /** 521: the final alif of anā is silent in connection before every hamzah of
  * separation and sounds at a stop. */
 export const ANA = { poemLines: [521], joined: "no-alif", stop: "alif" } as const;

@@ -40,7 +40,7 @@ export const DOUBLED_TA: readonly DoubledTa[] = [
   ta("49:11:26", 534, "long", "wa-la tanabazu bil-alqab"),
   ta("49:12:12", 534, "long", "wa-la tajassasu"),
 ];
-const indexed = new Map(DOUBLED_TA.map(entry => [entry.site, entry]));
+export const DOUBLED_TA_SITES = new Map(DOUBLED_TA.map(entry => [entry.site, entry]));
 
 /** The doubling belongs to connection: a start on the tāʾ itself is single.
  * An attached fāʾ or lām is a connection of its own, so fa-ttafarraqa and
@@ -50,12 +50,14 @@ const indexed = new Map(DOUBLED_TA.map(entry => [entry.site, entry]));
  * Al-Wāfī on 526–535. Al-Nashr 2:232 reports al-Jaʿbarī's kasrah on that
  * sākin and rejects it. */
 export function doubledTa(reader: Transmitter, site: string, fresh: boolean) {
-  const entry = indexed.get(site);
+  const entry = DOUBLED_TA_SITES.get(site);
   if (reader !== "bazzi" || !entry) return;
   const attached = entry.before === "fa" || entry.before === "lam";
   if (fresh && !attached) return;
   return {
     poemLines: entry.poemLines,
+    /** The tāʾ is the second letter where fāʾ or lām is attached. */
+    letter: attached ? 1 : 0,
     precedingCounts: entry.before === "long" || entry.before === "sila" ? 6 : undefined,
     keepsSukun: entry.before === "sakin" || entry.before === "tanwin",
     keepsLink: entry.before === "sila",

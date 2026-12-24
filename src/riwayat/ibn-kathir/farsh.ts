@@ -21,7 +21,10 @@ export interface FarshRuling {
   readonly words: readonly WordReading[];
 }
 
-const sites = new Map<string, { ruling: FarshRuling; word: WordReading }>();
+/** The named places, looked up by the engine. The test on idle rows takes
+ * entries out. */
+export const FARSH_SITES = new Map<string, { ruling: FarshRuling; word: WordReading }>();
+const sites = FARSH_SITES;
 for (const ruling of FARSH) for (const word of ruling.words) for (const site of word.sites.split(" ")) {
   if (sites.has(site)) throw new Error(`Two farsh readings at ${site}`);
   sites.set(site, { ruling, word });
