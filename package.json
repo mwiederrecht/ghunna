@@ -33,6 +33,7 @@
     "riwayat:fetch": "node tools/riwayat/fetch.mjs",
     "compare:fetch": "node tools/compare/fetch-reference.mjs",
     "compare": "tsx tools/compare/compare.ts && tsx tools/compare/compare.ts --stop",
+    "compare:rows": "tsx tools/compare/differences.ts",
     "census": "tsx tools/compare/census.ts",
     "site": "tsx tools/build-site.mts",
     "deploy:site": "tsx tools/deploy-site.mts",
