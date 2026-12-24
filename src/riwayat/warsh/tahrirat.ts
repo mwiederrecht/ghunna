@@ -1,7 +1,9 @@
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Annotation } from "../../annotation.js";
 import type { AnnotateOptions } from "../../engine.js";
-import type { TokenizedVerse } from "../../tokenizer.js";
+import { isLinLetter, isMaddLetter, type TokenizedVerse } from "../../tokenizer.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, WAW, YEH } from "../../chars.js";
+import { tanwinSkeleton } from "../common/tanwin-key.js";
 
 export type Badal = 2 | 4 | 6;
 export type Lin = 4 | 6;
@@ -50,6 +52,22 @@ export function availableLin(c: Choices): Lin[] {
 }
 export function availableDhawat(c: Choices): Dhawat[] {
   return (["fath", "taqlil"] as const).filter((n) => !c.stricter || badalDhawat(c.badal, n));
+}
+
+/** Whether the long vowel of a stopped word is itself a badal with the three
+ * lengths: after a hamzah, fixed or transferred, outside the excepted words (173). */
+export function stoppedBadal(word: TokenizedVerse["words"][number], maddStart: number): boolean {
+  const letters = word.letters, i = letters.findIndex(l => l.start === maddStart);
+  const seat = letters[i], hamza = letters[i - 1], before = letters[i - 2], skeleton = tanwinSkeleton(word);
+  if (!seat) return false;
+  if (HAMZA_FAMILY.has(seat.base)) return true; // the alif is written within the hamzah, as in la-ātin
+  if (/^(?:و|ف|ب|ل)?الا?ن$/u.test(skeleton)) return true; // al-āna after naql
+  if (!hamza) return false;
+  if (i === 1 && hamza.base === ALEF && !hamza.shadda) return seat.base === DAGGER_ALIF || seat.base === WAW; // an initial hamzah lost by naql
+  if (!HAMZA_FAMILY.has(hamza.base) || hamza.sukun || /اسراايل$/u.test(skeleton)) return false;
+  const sound = !!before?.sukun && !isMaddLetter(letters, i - 2) && !isLinLetter(letters, i - 2) &&
+    ![ALEF, ALEF_MAKSURA, WAW, YEH, DAGGER_ALIF].includes(before.base);
+  return !sound;
 }
 
 /** Filter the actual readings after all stop and restart rules have run.
@@ -163,11 +181,13 @@ export function applyQadiPassageChoices(
       }
     }
     const earlier = badals.filter(b => b.range[0] < a.range[0] && passageIsJoined(b.range[0], a.range[0]));
-    if (!earlier.length || a.counts === undefined || !a.wajh) continue;
+    const own = !!word && stoppedBadal(word, a.range[0]);
+    if (!own && !earlier.length || a.counts === undefined || !a.wajh) continue;
     const conflict = a.counts < choices.badal;
     const disputed = opts.verseRef?.surah === 2 && opts.verseRef.ayah === 30;
     if (!choices.stricter && !(disputed && conflict)) continue;
     const source = disputed ? "al-Qāḍī, al-Budūr al-zāhirah, al-Baqarah on ṣādiqīn; al-Ṣafāqusī, Ghayth al-nafʿ, al-Baqarah on ṣādiqīn (different combinations)" :
+      own && !earlier.length ? "al-Nashr I, p. 361, on yastahziʾūn, muttakiʾīn and al-maʾāb; al-Ṣafāqusī, Ghayth al-nafʿ, p. 58, on mustahziʾūn" :
       "al-Qāḍī, al-Budūr al-zāhirah, al-Raʿd on maʾāb; al-Ṣafāqusī, Ghayth al-nafʿ, al-Baqarah on mustahziʾūn";
     if (choices.stricter && conflict) {
       const aridOptions = [2, 4, 6].filter(n => n >= choices.badal).join(" or ");
@@ -175,7 +195,7 @@ export function applyQadiPassageChoices(
         "maddBadal 2 with dhawatAlYa fath, maddLinMahmuz 4 and sawatLin qasr" : n === 4 ?
           "maddBadal 4 with dhawatAlYa taqlil and maddLinMahmuz 4" :
           "maddBadal 6 with sawatLin qasr").join("; or ");
-      throw new RangeError(`al-Qāḍī, al-Budūr: stopped ʿāriḍ cannot be shorter than the earlier badal (maddArid ${a.counts}, maddBadal ${choices.badal}); use maddArid ${aridOptions}, or ${badalOptions}; stricterTahrirat: false lifts this pairing${disputed ? "; al-Ṣafāqusī permits this at 2:30" : ""}`);
+      throw new RangeError(`${own && !earlier.length ? "al-Nashr I, p. 361: a stop on a badal cannot be shorter than the badal itself" : "al-Qāḍī, al-Budūr: stopped ʿāriḍ cannot be shorter than the earlier badal"} (maddArid ${a.counts}, maddBadal ${choices.badal}); use maddArid ${aridOptions}, or ${badalOptions}; stricterTahrirat: false lifts this pairing${disputed ? "; al-Ṣafāqusī permits this at 2:30" : ""}`);
     }
     if (choices.stricter) {
       a.wajh = { ...a.wajh, options: a.wajh.options.filter(x => Number.parseInt(x, 10) >= choices.badal) };
