@@ -16,7 +16,7 @@ describe("Qālūn's two readings of li-ahaba", () => {
         { verseRef: { surah: 19, ayah: 18 }, riwayah: { ...QALUN, liAhaba: selected } });
       expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word: 5 }),
         parameter: "liAhaba", selected: expect.objectContaining({ option: selected }),
-        readings: [expect.objectContaining({ option: "ya" }), expect.objectContaining({ option: "hamza" })], poemLines: [862] }));
+        readings: [expect.objectContaining({ option: "hamza" }), expect.objectContaining({ option: "ya" })], poemLines: [862] }));
       expect(reading.items.some((item) => "origin" in item && item.origin.word === 5 && (selected === "ya" ? item.kind === "consonant" && item.base === 0x064a : item.kind === "hamzah"))).toBe(true);
     }
     const near = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { verseRef: { surah: 19, ayah: 19 } });

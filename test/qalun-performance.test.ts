@@ -115,7 +115,7 @@ describe("Ordinary words between alignment anchors", () => {
   });
   it("keeps long ī before the hamzah of wa-jīʾa without a support alif (168–170)", () => {
     for (const stop of [undefined,5,6])
-      expect(at(39,66,6,{},stop)).toContainEqual(expect.objectContaining({rule:"madd-muttasil",counts:4}));
+      expect(at(39,66,6,{},stop)).toContainEqual(expect.objectContaining({rule:"madd-muttasil",counts:stop===6?6:4}));
   });
   it("treats wa-an law as two words and prevents a merger across a stop (286–288)", () => {
     for (const [s,a,w,rule] of [[72,16,0,"idgham-bila-ghunnah"],[20,62,5,"idgham-bighunnah"]] as const) {

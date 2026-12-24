@@ -109,7 +109,7 @@ refused.
 | `maLiStop` | **`ma`**, `lam` | Stop inside *māli hādhā* and its three like (381). |
 | `waykaannaStop` | **`whole`**, `kaf` | Stop on *waykaʾanna* (384). |
 | `maddArid`, `maddLinStop` | **6**, 4, 2 (`qasr` for līn) | A long and a līn vowel before a letter stilled by a stop or by the great merger (176). |
-| `maddMuttasilStop` | **4**, 6 | Stop on a hamzah after a long vowel (176). |
+| `maddMuttasilStop` | **6**, 4 | Stop on a hamzah after a long vowel. It goes with `maddArid`: 6 where the stop is counted, 4 with `maddArid` 2, where 6 is refused (176; al-Nashr I 360). |
 | `fawatihAyn`, `openingMimNaql` | **6**, 4; **6**, 2 | ʿAyn in the openings; the mīm before the Name in Āl ʿImrān (177–178). |
 | `raFirq`, `raQitrStop`, `raZaidahStop` | **`tarqiq`**, `tafkhim` | *firq*; at a stop *al-qiṭr*, and *yasr*, *asr*, *fa-asr* without their yāʾ (349–357; al-Nashr II 110–111). |
 | `raMisrStop` | **`tafkhim`**, `tarqiq` | Stop on *Miṣr* (355–357). |
@@ -124,6 +124,7 @@ Combinations that no source gives are refused with the reason:
 - a separated madd of 4 with a changed hamzah's alif of 2 (208);
 - hā antum of 4 beside a separated madd of 2;
 - a līn letter longer at a stop than a long vowel (al-Nashr I 350);
+- a stop of 6 on a final hamzah beside a short stop on *al-kitāb* (al-Nashr I 360);
 - `waslSakinVowel`, `mimJam`, `saadDhikr`, `noonYasin`, `noonQalam` and
   `feminineOpenTaStop`, which have one way.
 

@@ -8,10 +8,7 @@ import { HAFS_MERGER_PAIRS, type MergerPair } from "../common/mergers.js";
 import type { MimJamPolicy } from "../common/mim-jam.js";
 import type { LexicalChoice, MergerChoice, Reading, ReadingItem, SoundOrigin } from "../common/phonology.js";
 import { PRONOMINAL_MIM } from "../common/plural-mim.js";
-import { isJalalahHeh } from "../common/article.js";
 import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
-import { isHadihiHa } from "../common/demonstrative-ha.js";
-import { isPronominalHa } from "../common/pronominal-ha.js";
 import { nextConsonant } from "../common/reading-rules.js";
 import { greatIdghamSites, type MergerSite, type MergerWord } from "./great-idgham-sites.js";
 import { inclinedReading } from "./inclined-words.js";
@@ -113,14 +110,6 @@ export function interrogativeWasl(reading: Reading, params: RiwayahParams): Read
     return selected === "ibdal" ? item : { kind: "hamzah", state: "softened", origin: item.origin, base: ALEF, vowel: "fatha" };
   });
   return { ...reading, items, lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] };
-}
-
-/** A ha of the word itself, as in wujuh and fawakih, is no pronoun: a stop on
- * it has the ways of any other letter (370, 373 to 375). */
-export function rootHaStops(reading: Reading): Reading {
-  const items = reading.items.map((item, index): ReadingItem => item.kind === "consonant" && item.stopTail && item.base === HEH && item.sourceBase === HEH && !item.haKinayahStop &&
-    item.sourceVowel && !isJalalahHeh(reading, index) && !isHadihiHa(reading, index) && !isPronominalHa(item.origin, reading) ? { ...item, haKinayahStop: "allow" } : item);
-  return { ...reading, items };
 }
 
 /** At a stop the alif of hudan, musamman and riban is the word's own, which

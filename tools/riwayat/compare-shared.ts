@@ -175,6 +175,9 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       [YEH, DAD, LAM, LAM, HEH].every((base, index) => source.word.letters[index]?.base === base) &&
       source.word.letters.length === 5 && source.word.letters[2]?.vowel === "kasra")
       why = "engine-mislabels-root-lam-as-article";
+    // Wa-lghaw (41:26) is a verb, l-gh-w.
+    else if (a.rule === "lam-qamariyyah" && source && source.word.letters[source.index + 1]?.base === 0x063a && source.word.letters[source.index + 2]?.base === WAW &&
+      !source.word.letters[source.index + 2]!.vowel && source.word.letters.length <= source.index + 4) why = "engine-mislabels-root-lam-as-article";
     else if (a.rule === "rawm" && yaRestored(a)) why = "unwritten-ya-restored-at-stop";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && particleWithTemporaryVowel(a)) why = "engine-stops-on-junction-vowel";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && pluralMimStop(a)) why = "engine-offers-stop-vowels-on-plural-mim";

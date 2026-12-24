@@ -161,10 +161,12 @@ export function qalunRiyan(positions: readonly ReadingPosition[], start: boolean
 }
 
 export type AhabaReading = "ya" | "hamza";
-/** Al-Wāfī 862 gives Qālūn yāʾ and hamzah; yāʾ follows its cited order. */
+/** 862 gives Qālūn both. The hamzah stands first: al-Taysīr has the yāʾ from
+ * al-Ḥulwānī, and al-Nashr says it names only the hamzah for Abū Nashīṭ, with
+ * which al-Dānī read (Jāmiʿ al-bayān). */
 export const QALUN_AHABA: FarshEntry<AhabaReading> = {
   surah: 19, ayah: 18, word: 5, parameter: "liAhaba",
-  readings: [{ name: "li-yahaba", option: "ya" }, { name: "li-ʾahaba", option: "hamza" }], poemLines: [862],
+  readings: [{ name: "li-ʾahaba", option: "hamza" }, { name: "li-yahaba", option: "ya" }], poemLines: [862],
 };
 
 export function qalunAhaba(positions: readonly ReadingPosition[], start: boolean, stop: boolean, selected: AhabaReading): ReadingItem[] | undefined {
@@ -179,5 +181,5 @@ export function qalunAhabaChoice(positions: readonly ReadingPosition[], selected
   const { word, letter, range } = positions[1]!;
   return { origin: { word, letter, range }, rule: "ibdal-hamzah",
     name: { arabic: "إبدال همز لأهب", transliteration: "ibdāl hamz li-ahaba", english: "substitution in li-ahaba" },
-    selected, options: ["ya", "hamza"], description: selected === "ya" ? "the hamzah of li-ahaba is read as a moving yāʾ" : "li-ahaba is read with its hamzah", poemLines: [862] };
+    selected, options: ["hamza", "ya"], description: selected === "ya" ? "the hamzah of li-ahaba is read as a moving yāʾ" : "li-ahaba is read with its hamzah", poemLines: [862] };
 }

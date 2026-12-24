@@ -14,7 +14,7 @@ export function haStopAvailable(reading: Reading, index: number): boolean {
   if (!current || !("origin" in current)) return false;
   // Tanwīn cannot attach to the suffixed pronoun: this hāʾ is a noun's
   // original final consonant and is outside the pronominal restriction.
-  if (current.kind === "consonant" && current.sourceTanwin) return true;
+  if (current.kind === "consonant" && (current.sourceTanwin || current.rootHa)) return true;
   const earlier: ReadingItem[] = [];
   for (let i = index - 1; i >= 0; i--) {
     const item = reading.items[i]!;
@@ -43,6 +43,11 @@ export function stopRules(reading: Reading): Annotation[] {
     if (item.kind === "consonant" && item.feminineOpenTaStop !== "ha" && isKnownFeminineOpenTa(reading, origin.word, origin.letter)) {
       const annotation = emitRule(reading, "waqf-ta-maftuha", origin, origin.range[1]);
       annotation.citation = { text: "shatibiyyah", lines: [376, 378] };
+      if (item.feminineOpenTaStop === "ha") {
+        annotation.name = { arabic: "الوقف بالهاء على التاء المرسومة مفتوحة", transliteration: "al-waqf bi-l-hāʾ ʿalā al-tāʾ al-maftūḥah", english: "stop with hāʾ on a tāʾ written open" };
+        annotation.trigger = { ...annotation.trigger, description: annotation.name.english };
+        annotation.derivation = `this feminine tāʾ is written open (${annotation.trigger.letters}): stopping here reads it as a sākin hāʾ`;
+      }
       out.push(annotation);
     }
     if (item.kind === "consonant" && item.feminineOpenTaStop === "ha") {

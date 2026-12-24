@@ -15,10 +15,11 @@ import { silenceHaJunction } from "../common/silence-ha.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { surahJoinPass } from "../common/surah-join.js";
 import { taamannaReading } from "../common/taamanna.js";
+import { rootHaStops } from "../common/root-ha-stop.js";
 import { abuAmrHaPolicy } from "./ha-policy.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
-import { ABU_AMR_MERGERS, clearConsonants, crossHamzas, interrogativeWasl, inWordHamzas, mimPolicy, ownAlifAtStop, raLamChoice, rootHaStops, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
+import { ABU_AMR_MERGERS, clearConsonants, crossHamzas, interrogativeWasl, inWordHamzas, mimPolicy, ownAlifAtStop, raLamChoice, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
 import { abuAmrReading } from "./reading.js";
 import { explained } from "./explanations.js";
 import { scriptStops } from "./script-stops.js";
@@ -61,7 +62,7 @@ export const ABU_AMR_OPTIONS = {
     allai: ["ibdal", "tashil"], laiYaisna: ["izhar", "idgham"], ulaStart: ["original", "wasl-naql", "lam-naql"], bushraya: ["fath", "imala", "taqlil"],
     nimma: ["ikhtilas", "sukun"], taamanna: ["ishmam", "ikhtilas"], akramani: ["hadhf", "ithbat"], ataniStop: ["ithbat", "hadhf"], maliyahHa: ["sakt", "idgham"],
     manTagha: ["fath", "taqlil"], tatraStop: ["fath", "imala"], kiltaStop: ["fath", "taqlil"], maLiStop: ["ma", "lam"], waykaannaStop: ["whole", "kaf"],
-    maddArid: [6, 4, 2], maddLinStop: [6, 4, "qasr"], maddMuttasilStop: [4, 6], fawatihAyn: [6, 4], openingMimNaql: [6, 2],
+    maddArid: [6, 4, 2], maddLinStop: [6, 4, "qasr"], maddMuttasilStop: [6, 4], fawatihAyn: [6, 4], openingMimNaql: [6, 2],
     raFirq: ["tarqiq", "tafkhim"], raMisrStop: ["tafkhim", "tarqiq"], raQitrStop: ["tarqiq", "tafkhim"], raZaidahStop: ["tarqiq", "tafkhim"],
     stopVowel: ["sukun", "rawm", "ishmam"], stopHaKinayah: ["restricted", "allow-all"], surahBoundary: ["sakt", "wasl", "basmalah"], beforeBaraa: ["waqf", "sakt", "wasl"],
   },

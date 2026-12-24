@@ -28,7 +28,7 @@ describe("Qālūn's bi-s-sūʾi illā", () => {
   it("models softening with its available madd lengths", () => {
     const reading = read("tashil");
     expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", origin: expect.objectContaining({ word: 6 }) }));
-    expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4, wajh: { selected: "4", options: ["2", "4"] } }));
+    expect(maddRules(reading, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-muttasil", counts: 4, wajh: { selected: "4", options: ["4", "2"] } }));
   });
   it("restores the hamzah at a stop and does not match another verse", () => {
     const reading = read("ibdal-idgham", true);

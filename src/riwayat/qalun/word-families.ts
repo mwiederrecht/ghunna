@@ -63,7 +63,8 @@ function vowelFarsh(word: readonly ReadingPosition[], source: Word):
   // Mittum, mittu and mitnā: identify the moving mīm and the rest of the
   // independently aligned verb, including forms where Ḥafṣ also has kasrah.
   const mim = word[offset], ta = word[offset + 1], suffix = word[offset + 2];
-  if (mim?.base === MEEM && source.letters[offset]?.base === MEEM &&
+  // The simple verb alone: amattanā (40:11), "You made us die", has fatḥah.
+  if (mim?.base === MEEM && source.letters[offset]?.base === MEEM && source.letters[offset]?.vowel !== "fatha" &&
       ta?.base === TEH && source.letters[offset + 1]?.base === TEH &&
       (source.letters[offset + 1]?.shadda && (word.length === offset + 2 || suffix?.base === MEEM && word.length === offset + 3) ||
        suffix?.base === NOON && word[offset + 3]?.base === ALEF && word.length === offset + 4))
