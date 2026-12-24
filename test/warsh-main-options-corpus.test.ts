@@ -17,7 +17,7 @@ const tests: { key: keyof RiwayahParams; value: string | number | boolean; rules
   { key: "maddLinMahmuz", value: 6, rules: ["madd-lin-mahmuz"], counted: "madd-lin-mahmuz", expected: 297 },
   { key: "dhawatAlYa", value: "fath", rules: ["dhawat-al-ya", "taqlil", "fath-ra", "ra-tarqiq", "ra-tafkhim", "lam-tarqiq", "lam-taghliz"], counted: "dhawat-al-ya", expected: 1102 /* alif after rāʾ (usārā, asrā) has taqlīl alone, 314 */ },
   { key: "sawatLin", value: "tawassut", rules: ["madd-lin-mahmuz", "madd-badal", "hamzatayn-kalimatayn"], counted: "madd-lin-mahmuz", expected: 5 },
-  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "madd-arid-lissukun", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3202 },
+  { key: "stricterTahrirat", value: true, rules: ["madd-badal", "dhawat-al-ya", "madd-lin-mahmuz", "madd-arid-lissukun", "hamzatayn-kalimatayn", "hamzatayn-kalima", "lam-tarqiq", "ra-tafkhim"], counted: "ranges", expected: 3199 /* as above, 314 */ },
 ];
 function keyed(annotations: readonly Annotation[]): Map<string, Annotation> {
   return new Map(annotations.map(a => [`${a.rule}:${a.range[0]}:${a.range[1]}`, a]));

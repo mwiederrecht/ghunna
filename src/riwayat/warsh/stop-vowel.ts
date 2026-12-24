@@ -257,6 +257,9 @@ export function stopVowelConfidence(word: Word, source?: Word, next?: Word, drop
   // cannot supply a transferred vowel or force two sukūns to be resolved.
   if (soundedFollowingOnset(next)) return "certain";
   const last=originalStopLetter(word, dropAddedYa), original=source && originalStopLetter(source);
+  // The carrier is written for the hamzah's own vowel, not for a junction
+  // (al-Nashr I, pp. 448, 451–452), as in min nabaʾi l-mursalīn.
+  if (last && HAMZA_FAMILY.has(last.base) && last !== word.letters.at(-1)) return "certain";
   if (last?.base === WAW && lexicalLaghw(tanwinSkeleton(word)) && (last.vowel === "damma" || last.vowel === "kasra")) return "certain";
   if (last?.base === YEH && lexicalFinalYa(tanwinSkeleton(word)) && (last.vowel === "damma" || last.vowel === "kasra")) return "certain";
   // Both are declinable nouns. The latter is Nāfiʿ's specifically named

@@ -26,7 +26,8 @@ The next table lists every class that changed in these modes.
 | The link of a plural mīm or a pronoun is `silent` where the word is stopped on | 41 at verse ends | 111–112, 158–159. |
 | A stop on a word whose long vowel is itself a badal no longer offers a shorter length | 24 at verse ends | *Al-Nashr* I, p. 361; *Ghayth*, p. 58. |
 | Full-yāʾ endings at 87:1, 87:11, 92:15 and 92:17 have two counts at a stop | 4 | 168–170, 335–336. |
-| Citations corrected: heavy lām in connection, inclination restored at a stop, repeated line numbers | 9, 6 and about 120 | 359–360, 296 and 367–373. The reading is unchanged. |
+| *Sudan* (75:35) regains its inclined alif at the stop | 1 | 296, 337–338. |
+| Citations corrected: heavy lām in connection, inclination restored at a stop, repeated line numbers | 9, 5 and about 120 | 359–360, 296 and 367–373. The reading is unchanged. |
 
 Inside the verse and at fresh starts, these classes also changed.
 

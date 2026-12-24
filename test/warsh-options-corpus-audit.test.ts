@@ -21,9 +21,9 @@ const cases: { key: string; value: string | number; mode: "continue" | "stop"; v
   // settings (Ghayth pp. 293–294); only 10:51 retains another changed badal.
   {"key": "maddBadal","value": 4,"mode": "continue","verses": 1436,"ranges": 1780,"rules": {"madd-badal": 1773,"madd-lin-mahmuz": 5,"hamzatayn-kalimatayn": 2},"errors": 0},
   {"key": "maddLinMahmuz","value": 6,"mode": "continue","verses": 277,"ranges": 297,"rules": {"madd-lin-mahmuz": 297},"errors": 0},
-  {"key": "dhawatAlYa","value": "fath","mode": "continue","verses": 950,"ranges": 1112,"rules": {"dhawat-al-ya": 1105,"taqlil": 1,"ra-tarqiq": 1,"fath-ra": 1,"ra-tafkhim": 1,"lam-tarqiq": 5,"lam-taghliz": 5},"errors": 0},
+  {"key": "dhawatAlYa","value": "fath","mode": "continue","verses": 949,"ranges": 1109,"rules": {"dhawat-al-ya": 1102,"taqlil": 1,"ra-tarqiq": 1,"fath-ra": 1,"ra-tafkhim": 1,"lam-tarqiq": 5,"lam-taghliz": 5},"errors": 0},
   {"key": "noonQalam","value": "izhar","mode": "continue","verses": 1,"ranges": 2,"rules": {"madd-lazim-harfi-muthaqqal": 1,"idgham-bighunnah": 1,"madd-lazim-harfi-mukhaffaf": 1,"izhar-mutlaq": 1},"errors": 0,"refs": ["68:1"]},
-  {"key": "nakhluqkum","value": "partial","mode": "continue","verses": 1,"ranges": 1,"rules": {"idgham-riwayah": 1},"errors": 0,"refs": ["77:20"]},
+  {"key": "nakhluqkum","value": "partial","mode": "continue","verses": 1,"ranges": 2,"rules": {"idgham-riwayah": 1,"tafkhim-istila": 1},"errors": 0,"refs": ["77:20"]},
   {"key": "doubleHamzaFath","value": "tashil","mode": "continue","verses": 21,"ranges": 40,"rules": {"hamzatayn-kalima": 21,"madd-lazim-kalimi-mukhaffaf": 18,"ibdal-hamzah": 19,"tashil-hamzah": 19,"madd-lazim-kalimi-muthaqqal": 1},"errors": 0},
   {"key": "doubleHamzaWords","value": "ibdal","mode": "continue","verses": 0,"ranges": 0,"rules": {},"errors": 0},
   {"key": "doubleHamzaWords","value": "tashil","mode": "continue","verses": 45,"ranges": 90,"rules": {"hamzatayn-kalimatayn": 45,"madd-lazim-kalimi-mukhaffaf": 25,"madd-lazim-kalimi-muthaqqal": 8,"madd-tabii": 12},"errors": 0},
@@ -41,7 +41,7 @@ const cases: { key: string; value: string | number; mode: "continue" | "stop"; v
   // At both āl-āna sites, Ghayth pp. 293–294 permits the six-count
   // second vowel with tashīl or a long first vowel, but not a short one.
   // The second annotation's options therefore change as well.
-  {"key": "interrogativeWasl","value": "tashil","mode": "continue","verses": 6,"ranges": 12,"rules": {"hamzatayn-kalima": 6,"madd-lazim-kalimi-mukhaffaf": 4,"madd-badal": 5},"errors": 0},
+  {"key": "interrogativeWasl","value": "tashil","mode": "continue","verses": 6,"ranges": 12,"rules": {"hamzatayn-kalima": 6,"madd-lazim-kalimi-muthaqqal": 4,"madd-badal": 2},"errors": 0},
   {"key": "alanIbdalLength","value": 6,"mode": "continue","verses": 2,"ranges": 4,"rules": {"hamzatayn-kalima": 2,"madd-badal": 2},"errors": 0,"refs": ["10:51","10:91"]},
   {"key": "alanIbdalLength","value": 4,"mode": "continue","verses": 2,"ranges": 2,"rules": {"hamzatayn-kalima": 2},"errors": 0,"refs": ["10:51","10:91"]},
   {"key": "alanBadal","value": "three-lengths","mode": "continue","verses": 0,"ranges": 0,"rules": {},"errors": 2,"refs": []},
@@ -52,8 +52,8 @@ const cases: { key: string; value: string | number; mode: "continue" | "stop"; v
   {"key": "arakahum","value": "fath","mode": "continue","verses": 1,"ranges": 2,"rules": {"taqlil": 1,"ra-tarqiq": 1,"fath-ra": 1,"ra-tafkhim": 1},"errors": 0,"refs": ["8:44"]},
   {"key": "lamAlifSeparated","value": "tarqiq","mode": "continue","verses": 5,"ranges": 5,"rules": {"lam-taghliz": 5,"lam-tarqiq": 5},"errors": 0,"refs": ["2:231","4:127","20:85","21:44","57:15"]},
   {"key": "mahyaya","value": "fath","mode": "continue","verses": 1,"ranges": 2,"rules": {"madd-lazim-kalimi-mukhaffaf": 1,"ya-idafah": 1,"madd-tabii": 1},"errors": 0,"refs": ["6:164"]},
-  {"key": "kitabiyahHa","value": "naql","mode": "continue","verses": 3,"ranges": 3,"rules": {"izhar-riwayah": 1,"naql": 2,"silent": 1,"sakt": 1,"idgham-mithlayn": 1},"errors": 0,"refs": ["69:18","69:19","69:28"]},
-  {"key": "maliyahHa","value": "idgham","mode": "continue","verses": 3,"ranges": 3,"rules": {"izhar-riwayah": 1,"naql": 2,"silent": 1,"sakt": 1,"idgham-mithlayn": 1},"errors": 0,"refs": ["69:18","69:19","69:28"]},
+  {"key": "kitabiyahHa","value": "naql","mode": "continue","verses": 4,"ranges": 4,"rules": {"izhar-riwayah": 1,"naql": 2,"silent": 1,"sakt": 1,"idgham-mithlayn": 2},"errors": 0,"refs": ["69:18","69:19","69:28","69:29"]},
+  {"key": "maliyahHa","value": "idgham","mode": "continue","verses": 4,"ranges": 4,"rules": {"izhar-riwayah": 1,"naql": 2,"silent": 1,"sakt": 1,"idgham-mithlayn": 2},"errors": 0,"refs": ["69:18","69:19","69:28","69:29"]},
   {"key": "raTanwinFath","value": "tarqiq","mode": "continue","verses": 17,"ranges": 17,"rules": {"ra-tafkhim": 17,"ra-tarqiq": 17},"errors": 0},
   {"key": "raHayran","value": "tarqiq","mode": "continue","verses": 1,"ranges": 1,"rules": {"ra-tafkhim": 1,"ra-tarqiq": 1},"errors": 0,"refs": ["6:71"]},
   {"key": "raFirq","value": "tafkhim","mode": "continue","verses": 1,"ranges": 1,"rules": {"ra-tarqiq": 1,"ra-tafkhim": 1},"errors": 0,"refs": ["26:63"]},
@@ -115,6 +115,10 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
   // Tuḥfah 24–28. Farsh and spelling corrections are separately checked
   // against 460, 704–705 and al-Nashr I:452–457. The interrogative alifs no longer acquire an
   // extra ordinary badal label (al-Budūr, Yūnus; Ghayth pp. 293–294).
+  // The other changed totals: a partial nakhluqkum keeps the weight of its
+  // qāf (139–140); softened interrogatives have no length (193) and the
+  // replaced ones precede a doubled letter; idghām of māliyah halaka also
+  // appears at the start of 69:29 (234, 276).
   // Soft assertions report every mismatch without changing pass/fail.
   // The merged stop package and the source-backed natural, naql and silent
   // classes account for these totals. The natural alifs follow al-Wāfī on
@@ -125,7 +129,13 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
   // At 79:16, silent replaces hamzat-wasl one for one (335–336).
   // 87:1,11 and 92:15,17 each restore one inclined alif of two counts
   // at a stop (168–170, 307, 315, 335–336), also present in both.
-  expect.soft(defaultTotals).toEqual({continue:153437-2,stop:154549-1+4,both:161391-2+4});
+  // 1155: 2,636 elevated letters with sukūn or tanwīn are labelled too.
+  // 314: usārā (2:84) and asrā (8:68, 17:1) keep one inclination label.
+  // 111–112, 158–159, 335–336, 411: a stop silences 41 linking letters at
+  // verse ends, three of them also in continue before the next sūrah, and
+  // the yāʾ of akhī drops at 20:29 in connection. Sudan (75:35) regains its
+  // inclined alif at the stop (296, 337–338).
+  expect.soft(defaultTotals).toEqual({continue:153437-2+2636-3+3+1,stop:154549-1+4+2636-3+41+1,both:161391-2+4+2636-3+41+1+1});
   for(const [i,spec] of cases.entries()){
     const actual=found[i]!;const label=`${spec.key}=${spec.value} (${spec.mode})`;
     expect.soft(actual.verses,label).toBe(spec.verses);expect.soft(actual.ranges,label).toBe(spec.ranges);

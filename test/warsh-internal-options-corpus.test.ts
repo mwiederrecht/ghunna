@@ -11,9 +11,13 @@ const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 // separate passage tests exercise al-Qāḍī's stricter combinations. The
 // changed stop-vowel classes and seven al-īmān starts are accounted for in
 // docs/riwayat/warsh-stop-inventory.md, with al-Wāfī 372–375 and 230–233.
+// Rawm: 49 hamzahs on a silent carrier are added (44 of them with ishmām).
+// The opening letters and the junction vowels of jāhid and iltaffat drop
+// out: 15 with rawm, one with ishmām. Stop length drops out on seven opening
+// letters, ḥimārika, wa-bi-dārihi and fal-yuwaddi.
 const expected = {
   "available:rawm": {
-    "sites": 17566,
+    "sites": 17600,
     "examples": [
       "1:1@0",
       "1:1@1",
@@ -30,7 +34,7 @@ const expected = {
     ]
   },
   "available:ishmam": {
-    "sites": 9067,
+    "sites": 9110,
     "examples": [
       "1:1@0",
       "1:4@1",
@@ -47,7 +51,7 @@ const expected = {
     ]
   },
   "madd-arid-lissukun": {
-    "sites": 18480,
+    "sites": 18470,
     "examples": [
       "1:1@1",
       "1:1@3",
