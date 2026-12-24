@@ -33,7 +33,7 @@ describe("Qālūn's options", () => {
     expect(read()).toBe(read(values[0]));
     expect(new Set(values.map(read)).size).toBe(values.length);
     // The output itself names every way, whichever is selected.
-    const LABEL: Record<string, string> = { "differentHamzaDammKasr:ibdal": "ibdal-waw", "ashhaduFasl:fasl": "tashil-fasl", "ashhaduFasl:no-fasl": "tashil-no-fasl" };
+    const LABEL: Record<string, string> = { "differentHamzaDammKasr:ibdal": "ibdal-waw", "anaKasra:ithbat": "ithbat-2", "ashhaduFasl:fasl": "tashil-fasl", "ashhaduFasl:no-fasl": "tashil-no-fasl" };
     const ways = (value: unknown) => LABEL[`${option}:${value}`] ?? (option === "maddLinStop" && value === "qasr" ? "2 ḥarakāt" : typeof value === "number" ? `${value} ḥarakāt` : String(value));
     for (const value of values) expect(read(value)).toMatch(new RegExp(`"wajh":\\{"selected":"${ways(value)}","options":\\[[^\\]]*"${ways(values.find(other => other !== value))}"`, "u"));
   });

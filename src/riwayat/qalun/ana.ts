@@ -35,8 +35,8 @@ export function qalunAnaRules(reading: Reading, params: RiwayahParams): Annotati
     return { rule: sounded ? "madd-munfasil" : "silent", name,
       range: [choice.origin.range[0], sounded && choice.followingHamza.source !== "following" ? choice.followingHamza.range[1] : choice.origin.range[1]],
       trigger: { letters: chars.slice(...choice.origin.range).join(""), description: name.english },
-      derivation: sounded ? "the final alif of anā is kept in connection before this hamzah, as a separated madd" : "the final alif of anā is left out before this hamzah with kasrah",
+      derivation: sounded ? `the final alif of anā is kept in connection before this hamzah, as a separated madd with that madd's length${optional ? "; it is also transmitted without the alif" : ""}` : "the final alif of anā is left out before this hamzah with kasrah",
       citation: { text: "shatibiyyah", lines: [521] }, waqfDependent: true, confidence: "certain", ...(sounded ? { counts: choice.counts } : {}),
-      ...(optional ? { wajh: { selected: choice.selected, options: [...choice.options] } } : sounded && lengths ? { wajh: { selected: String(choice.counts), options: lengths.map(String) } } : {}) };
+      ...(optional ? { wajh: { selected: sounded ? `ithbat-${choice.counts}` : "hadhf", options: [...(lengths ?? [choice.counts]).map((n) => `ithbat-${n}`), "hadhf"] } } : sounded && lengths ? { wajh: { selected: String(choice.counts), options: lengths.map(String) } } : {}) };
   });
 }

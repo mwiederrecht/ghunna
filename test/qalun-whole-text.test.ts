@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { QALUN } from "../src/riwayah.js";
-import { MEEM, NOON } from "../src/chars.js";
+import { ALEF, MEEM, NOON, WAW, YEH } from "../src/chars.js";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
@@ -43,5 +43,34 @@ describe("every still nūn, tanwīn and still mīm of the text", () => {
       });
     });
     expect(lost.concat(wrong).join("\n")).toBe("");
+  }, 60_000);
+});
+
+describe("every written letter of the text", () => {
+  // These carry no entry of their own: the seat of a dagger alif is that ā
+  // (mūsā), the alif of tanwīn belongs to the tanwīn's entry, the small
+  // letters of a link are signs, and the Name's lām is one with its double.
+  const BELONGS = new Set(["madd-seat", "tanwin-seat", "sila-at-stop", "written-link", "sun-article-lam", "ya-omitted"]);
+  for (const mode of ["continue", "stop"] as const) it(`is heard or named: ${mode}`, () => {
+    const wrong: string[] = [];
+    for (const row of rows) {
+      const { text, annotations } = annotateVerse(row.sura_no, row.aya_no, { corpus, riwayah: QALUN, mode });
+      for (const word of tokenize(text, { profile: "kfgqpc" }).words) word.letters.forEach((letter, li) => {
+        const items = reading.items.filter(i => "origin" in i && i.origin.word === word.index && i.origin.letter === li && i.origin.source !== "following");
+        const where = `${row.sura_no}:${row.aya_no}:${word.index}:${li}`, rules = annotations.filter(a => a.range[0] === letter.start).map(a => a.rule);
+        const heard = items.some(i => i.kind === "vowel" || i.kind === "tanwin" || i.kind === "consonant" || i.kind === "hamzah" && i.state !== "omitted" || i.kind === "wasl" && i.state === "realized");
+        // A bare alif is a long vowel, a hamzah or nothing, never a consonant.
+        if (items.some(i => i.kind === "consonant" && i.base === ALEF)) wrong.push(`${where} alif as a consonant`);
+        // Nor is a still wāw after ḍammah or a still yāʾ after kasrah one.
+        const at = reading.items.indexOf(items[0]!), prior = reading.items[at - 1], own = items[0];
+        if (own?.kind === "consonant" && own.sakin && !own.geminated && !own.opening && !own.mergedInto && prior?.kind === "vowel" && prior.length === "short" && prior.origin.word === word.index &&
+          (own.base === WAW && prior.vowel === "damma" || own.base === YEH && prior.vowel === "kasra")) wrong.push(`${where} madd letter as a consonant`);
+        if (items.some(i => i.kind === "wasl") && !rules.includes("hamzat-wasl")) wrong.push(`${where} hamzat al-waṣl`);
+        if (rules.includes("silent") && heard && !items.some(i => i.kind === "consonant" && i.base !== i.sourceBase)) wrong.push(`${where} heard and called silent`);
+        if (!heard && !items.some(i => i.kind === "wasl") && !rules.includes("silent") && !items.some(i => i.kind === "hamzah") &&
+          !items.some(i => i.kind === "omitted" && BELONGS.has(i.reason))) wrong.push(`${where} no sound and no name`);
+      });
+    }
+    expect(wrong.join("\n")).toBe("");
   }, 60_000);
 });

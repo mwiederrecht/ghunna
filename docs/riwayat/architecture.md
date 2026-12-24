@@ -57,12 +57,17 @@ follows Warsh's published names.
 | Clear where another reader merges | `izhar-riwayah` |
 | Link of hāʾ or mīm | `sila-ha-kinayah`, `sila-mim-jam` |
 | Its absence | named only where the poem names an exception or gives a choice (`qasr-ha-kinayah`; `sila-mim-jam` with `sukun` selected) |
-| Possessive yāʾ | `ya-idafah` at the 212 disputed places (387–419) and the fifteen named as agreed, open or still, joined and stopped; no other yāʾ |
+| Possessive yāʾ | `ya-idafah` at the 212 disputed places (387–419), open or still, joined and stopped; none where all readers agree |
+| Written, not heard | `silent`. No entry of its own: the seat of a dagger alif, the alif of tanwīn, a small link letter |
+| End of a sūrah | `surah-boundary`; with basmalah the three ways of 107 |
 | Two hamzahs | `hamzatayn-kalima`, `hamzatayn-kalimatayn`, on the hamzah that changes |
 | Long vowel dropped before *waṣl* | `silent` |
 | Unwritten alif of the divine Name | `madd-tabii`, at a stop `madd-arid-lissukun` |
 | Merger from the end of the last verse | its merger label on the first letter; ikhfāʾ, iqlāb and iẓhār are named in the verse that ends |
 | Lengths with a choice | `wajh` options written `2 ḥarakāt` and so on |
+
+An explanation names the cause and the lengths of this place in this
+recitation. `recitation-labels.ts` replaces the ranges of the Ḥafṣ catalogue.
 
 No second ghunnah label stands where a merger already carries it. The relatives
 *alladhī*, *allatī* have no article, so they have no `lam-shamsiyyah`;

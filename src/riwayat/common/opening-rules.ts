@@ -26,6 +26,7 @@ export function openingRules(reading: Reading, params: RiwayahParams): Annotatio
       const rule = TWO.has(name.base) ? "madd-tabii" : merged ? "madd-lazim-harfi-muthaqqal" : "madd-lazim-harfi-mukhaffaf";
       const annotation = emitRule(reading, rule, name.origin, name.origin.range[1]);
       annotation.counts = TWO.has(name.base) ? 2 : name.base === AIN ? (params.fawatihAyn ?? 6) : params.maddLazim;
+      if (name.base === AIN) annotation.derivation = "the name ʿayn has a still yāʾ after fatḥah before its sākin nūn → long or middle, the long preferred";
       if (name.base === AIN) annotation.wajh = { selected: String(annotation.counts), options: ["6", "4"] };
       const junction = reading.openingJunctions?.find((choice) => choice.origin.word === name.origin.word && choice.origin.letter === name.origin.letter);
       if (junction) {

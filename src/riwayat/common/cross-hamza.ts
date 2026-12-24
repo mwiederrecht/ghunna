@@ -5,6 +5,12 @@ import type { CrossHamzaPair, MaddOverride, Reading, ReadingItem } from "./phono
 
 type Hamzah = Extract<ReadingItem, { kind: "hamzah" }>;
 export type HamzaAction = "keep" | "omit" | "soften-alif" | "soften-ya" | "soften-waw" | "replace-alif" | "replace-ya" | "replace-waw";
+/** What happens to a hamzah, in words. */
+export const HAMZA_TEXT: Readonly<Record<HamzaAction | "replace-long", string>> = {
+  keep: "is kept", omit: "is dropped", "soften-alif": "is softened, between hamzah and alif", "soften-ya": "is softened, between hamzah and yāʾ",
+  "soften-waw": "is softened, between hamzah and wāw", "replace-alif": "becomes an alif", "replace-ya": "becomes a yāʾ", "replace-waw": "becomes a wāw",
+  "replace-long": "becomes a long vowel with its own vowel",
+};
 export interface CrossHamzaDecision {
   readonly first: HamzaAction;
   /** `replace-long`: a long vowel of the hamzah's own quality stands for the
@@ -92,7 +98,7 @@ export function withCrossHamzas(reading: Reading, params: RiwayahParams, policy:
     const through = spec?.through === "second" ? second : first;
     pairs.push({ first: first.origin, second: external ? { ...second.origin, source: "following" } : second.origin,
       changed: decision.first === "keep" ? "second" : "first", selected: decision.selected, options: decision.options,
-      poemLines: decision.poemLines, description: `${decision.first} / ${decision.second}`,
+      poemLines: decision.poemLines, description: `the first hamzah ${HAMZA_TEXT[decision.first]}, the second ${HAMZA_TEXT[decision.second]}`,
       ...(spec && preceding?.kind === "vowel" && preceding.length === "long" && preceding.origin.word === first.origin.word ?
         { precedingMadd: { origin: preceding.origin, end: external && through === second ? first.origin.range[1] : through.origin.range[1], nextBase: through.base ?? HAMZA,
           rule: spec.rule, selected: spec.selected, options: spec.options } } : {}) });
@@ -124,7 +130,7 @@ export function crossHamzaRules(reading: Reading): Annotation[] {
     const end = pair.changed === "second" ? pair.second.range[1] : pair.second.source === "following" ? pair.first.range[1] : pair.second.range[1];
     return { rule: "hamzatayn-kalimatayn", name, range: [origin.range[0], end],
       trigger: { letters: chars.slice(origin.range[0], end).join(""), description: name.english },
-      derivation: `the selected connected reading treats the two hamzahs as ${pair.description}`,
+      derivation: `in connection ${pair.description}`,
       citation: { text: "shatibiyyah", lines: [...pair.poemLines] }, waqfDependent: true, confidence: "certain",
       wajh: { selected: pair.selected, options: [...pair.options] } };
   });

@@ -139,7 +139,7 @@ export const qalunSuiReading: WordRule = ({ ref, index, positions, next: followi
   const counts = params.maddBeforeChangedHamza ?? 4;
   if (selected === "tashil" && ((counts !== 2 && counts !== 4) || params.maddMunfasil === 4 && counts === 2)) throw new RangeError("Unsupported Qālūn changed-hamzah length");
   return { items, crossHamzas: [{ first: origin, second: { word: next.word, letter: next.letter, range: next.range },
-    selected, options: ["ibdal-idgham", "tashil"], poemLines: [204, 205], description: selected === "tashil" ? "softened first hamzah" : "first hamzah replaced by wāw and merged",
+    selected, options: ["ibdal-idgham", "tashil"], poemLines: [204, 205], description: selected === "tashil" ? "the first hamzah is softened, between hamzah and yāʾ" : "the first hamzah becomes a wāw and the wāw before it merges into it",
     ...(selected === "tashil" ? { precedingMadd: { origin, end: origin.range[1], nextBase: HAMZA, rule: "madd-muttasil" as const,
       selected: counts, options: params.maddMunfasil === 4 ? [4] : [2, 4] } } : {}) }] };
 };

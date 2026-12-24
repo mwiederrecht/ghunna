@@ -139,6 +139,12 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         items.push({ kind: "vowel", origin, vowel: "kasra", length: "long", carrier: "ya", stopTail: true });
         return;
       }
+      // So too huwa and yaʿfuwa end in a long ū (al-Nashr on madd before a
+      // changed hamzah: "like huwa and hiya at a stop").
+      if (stopped && p.base === WAW && p.vowel === "fatha" && !p.shadda && before?.vowel === "damma") {
+        items.push({ kind: "vowel", origin, vowel: "damma", length: "long", carrier: "waw", stopTail: true });
+        return;
+      }
       const tanwinSeat = (p.base === ALEF || p.base === ALEF_MAKSURA) && bare(p) && before?.tanwin === "fath";
       if (tanwinSeat) {
         items.push(stopped ? { kind: "vowel", origin, vowel: "fatha", length: "long", cause: "iwad",

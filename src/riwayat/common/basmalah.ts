@@ -41,7 +41,7 @@ export function withBasmalah(performance: BasmalahPerformance, precedingText: st
     ...(opts.alignedFollowingWords ? {alignedSourceWords: opts.alignedFollowingWords} : {}),
     ...(next ? {precedingText: text, precedingRef: ref, alignedPrecedingWords: words} : {})};
   return {
-    current: joining ? {...opts, followingText: text, followingRef: ref, alignedFollowingWords: words, joinBasmalah: true} : opts,
+    current: joining ? {...opts, basmalahWay: "basmalah-wasl-wasl", followingText: text, followingRef: ref, alignedFollowingWords: words, joinBasmalah: true} : {...opts, basmalahWay: next ? "basmalah-waqf-wasl" : "basmalah-waqf-waqf"},
     basmalah: {...performance, annotations: annotateTokens(middle, middleOpts),
       followingVerse: {text: followingText, surah: nextSurah, ayah: 1, riwayah: riwayah.id, annotations: annotateTokens(following, nextOpts)}}
   };

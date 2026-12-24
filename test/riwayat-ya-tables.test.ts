@@ -9,7 +9,7 @@ import { tokenize, type Word } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords, lexicalPlace } from "../src/riwayat/common/verse-alignment.js";
-import { extraYaAt, YA_IDAFAH, YA_IDAFAH_AGREED, YA_ZAWAID, yaIdafahAt, type Transmitter } from "../src/riwayat/common/ya-tables.js";
+import { extraYaAt, YA_IDAFAH, YA_ZAWAID, yaIdafahAt, type Transmitter } from "../src/riwayat/common/ya-tables.js";
 
 const load = (name: string) => JSON.parse(readFileSync(`vendor/riwayat/kfgqpc/${name}.json`, "utf8")) as { sura_no: number; aya_no: number }[];
 const source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
@@ -21,7 +21,7 @@ describe("the poem's totals", () => {
   it("has 212 disputed possessive yāʾs in the classes of 389–413", () => {
     expect(Object.fromEntries(Object.entries(YA_IDAFAH).map(([name, rows]) => [name, count(rows)])))
       .toEqual({ fatha: 99, kasra: 52, damma: 10, article: 14, wasl: 7, other: 30 });
-    expect(new Set([...Object.values(YA_IDAFAH).flat(), ...YA_IDAFAH_AGREED].flatMap((entry) => entry.places)).size).toBe(212 + 4 + 9 + 2);
+    expect(new Set(Object.values(YA_IDAFAH).flat().flatMap((entry) => entry.places)).size).toBe(212);
   });
   it("has sixty-two extra yāʾs (422)", () => {
     expect(count(YA_ZAWAID)).toBe(62);
@@ -55,7 +55,7 @@ describe.each(EDITIONS)("the printed yāʾ of transmitter %s", (code, name) => {
       });
     }
     expect(different).toEqual([]);
-    expect(seen.size).toBeGreaterThan(275);
+    expect(seen.size).toBeGreaterThan(260);
   }, 30000);
 });
 
