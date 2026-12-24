@@ -199,3 +199,42 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: starts", () => {
     }
   });
 });
+
+describe.skipIf(!present)("second reading of Ibn Kathīr: ways that go together", () => {
+  // Al-Nashr 1:349–350: the soft letter before the sākin of a stop has six only
+  // for who gives the madd letters six there; who gives them four has four or
+  // two; who shortens them has two alone.
+  const pairs = [[6, 6], [6, 4], [6, "qasr"], [4, 4], [4, "qasr"], [2, "qasr"]] as const;
+  it("takes every allowed pair of the passing madd and the soft letter (al-Nashr 1:350)", () => {
+    for (const reader of READERS) for (const [maddArid, maddLinStop] of pairs) {
+      expect(counts(at(reader, "106:3:3", "stop", { maddArid, maddLinStop }))).toEqual([maddLinStop === "qasr" ? 2 : maddLinStop]);
+      expect(counts(at(reader, "1:5:3", "stop", { maddArid, maddLinStop }))).toEqual([maddArid]);
+    }
+  });
+  it.fails("never gives the soft letter more than the passing madd (al-Nashr 1:350)", () => {
+    // Refusing the pair and shortening the soft letter are both right.
+    const length = (reader: Reader, options: Options): number | "refused" => {
+      try { return counts(at(reader, "106:3:3", "stop", options))[0]!; } catch (error) { if (error instanceof RangeError) return "refused"; throw error; }
+    };
+    for (const reader of READERS) {
+      for (const [maddArid, maddLinStop] of [[4, 6], [2, 6], [2, 4]] as const) expect([maddArid === 2 ? 2 : 4, "refused"], `${maddArid} with ${maddLinStop}`).toContain(length(reader, { maddArid, maddLinStop }));
+      // Asking for the passing madd alone must not leave the soft letter at six.
+      expect(length(reader, { maddArid: 2 })).toBe(2);
+      expect(ways(at(reader, "106:3:3", "stop", { maddArid: 2, maddLinStop: "qasr" }), "madd-lin")).not.toContain("6 ḥarakāt");
+    }
+  });
+});
+
+describe.skipIf(!present)("second reading of Ibn Kathīr: joins between words", () => {
+  // 495 with al-Wāfī (maḥẓūran-u nẓur): Ibn Kathīr gives a sākin before such a
+  // start ḍammah. On other letters the vowel is printed; on a tanwīn nothing
+  // shows it, and the output says nothing of it.
+  it.fails("says that a tanwīn takes ḍammah before a start with ḍammah, 12 places (495)", () => {
+    for (const reader of READERS) for (const place of ["4:48:13", "6:66:20", "6:100:31", "7:48:6", "12:8:14", "14:28:4", "15:45:4", "17:20:11", "17:47:18", "25:8:16", "38:40:10", "50:33:6"]) {
+      const word = wordsOf(reader, ...(place.split(":").map(Number) as [number, number, number]).slice(0, 2) as [number, number])[Number(place.split(":")[2])]!;
+      const next = wordsOf(reader, word.surah, word.ayah)[word.index + 1] ?? wordsOf(reader, word.surah, word.ayah + 1)[0]!;
+      const said = [...at(reader, word), ...at(reader, next)].filter((entry) => /tanw/u.test(entry.derivation) && /ḍamm|damma/u.test(entry.derivation));
+      expect(said.length, place).toBeGreaterThan(0);
+    }
+  });
+});
