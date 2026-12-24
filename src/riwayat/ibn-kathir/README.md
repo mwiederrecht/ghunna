@@ -36,6 +36,8 @@ Sites are Kūfan `surah:verse:word`, the word counted from zero.
   the hamzahs that a word reading changes.
 - `junctions.ts`, `hamzas.ts`: links, mergers, stops and two hamzahs, as
   policies and passes of the core.
+  Two stops are decided here: the rawm of *yushāqqi* (59:4) and the entry of
+  *hādhihi*.
 - `options.ts`: each option, its ways for each transmitter, and the reason a
   way is refused. `explanations.ts`: the texts a reader sees.
 
