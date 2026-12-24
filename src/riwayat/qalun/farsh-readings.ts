@@ -315,6 +315,7 @@ export const QALUN_FARSH: readonly FarshSite[] = [
   ...form([949], [[28, 48, 20]], "سٰحرٰن", "a.ia.i", "sāḥirān"),
   ...form([950], [[28, 57, 13]], "تجبىٰ", "u.a..", "tujbā"),
   ...form([950], [[28, 82, 20]], "لخسف", "auia", "la-khusifa"),
+  ...form([953], [[29, 24, 7]], "مودة", "aa*aA", "mawaddatan"),
   ...form([953], [[29, 24, 8]], "بينكم", "a.au.", "baynakum"),
   ...form([954], [[29, 42, 4], [40, 20, 4]], "تدعون", "a.u.a", "tadʿūna"),
   ...form([957], [[29, 66, 3]], "وليتمتعوا", "a.aaa*au..", "wa-l-yatamattaʿū"),

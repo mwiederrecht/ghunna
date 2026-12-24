@@ -1,5 +1,5 @@
 import type { Annotation, HafsRuleId } from "../../annotation.js";
-import { ISTILA_LETTERS, QAF, REH, YEH } from "../../chars.js";
+import { ISTILA_LETTERS, QAF, REH, SEEN, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, ReadingItem } from "./phonology.js";
 import { emitRule, nextConsonant } from "./reading-rules.js";
@@ -72,22 +72,22 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
     // Al-Nashr, chapter on rāʾ, cases 1 and 7. A still emphatic can
     // intervene between kasrah and rāʾ. The preferred stop follows waṣl.
     if (item.stopTail && params?.inputProfile === "kfgqpc") {
-      const key = reading.items.flatMap(i => i.kind === "consonant" && i.origin.word === item.origin.word
-        ? [String.fromCodePoint(i.base)] : []).join("");
-      const misr = key.endsWith("مصر") && !item.sourceTanwin;
-      const qitr = key.endsWith("قطر") && item.sourceVowel === "kasra";
-      const yasr = key === "يسر" && reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" &&
-        c.origin.word === item.origin.word && c.selected === "hadhf");
-      const omittedYa = yasr || key === "ونذر" && item.sourceVowel === "kasra";
-      if (misr || qitr || omittedYa) {
+      const previous = previousSound(reading, index, item.origin.word);
+      const emphatic = previous?.item.kind === "consonant" && previous.item.sakin && ISTILA_LETTERS.has(previous.item.base) ? previous : null;
+      const vowelBefore = emphatic ? previousSound(reading, emphatic.index, item.origin.word) : null;
+      const intervenes = vowelBefore?.item.kind === "vowel" && vowelBefore.item.vowel === "kasra";
+      const qitr = intervenes && item.sourceVowel === "kasra", misr = intervenes && !qitr;
+      const yasr = !!reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word &&
+        c.selected === "hadhf") && previous?.item.kind === "consonant" && previous.item.base === SEEN;
+      if (misr || qitr || yasr) {
         const preferred = misr ? params.raMisrStop : qitr ? params.raQitrStop : params.raZaidahStop;
-        const normal = qitr || yasr ? "tarqiq" : "tafkhim";
+        const normal = misr ? "tafkhim" : "tarqiq";
         const rawm = item.stopMethod === "rawm";
         const selected = rawm ? item.sourceVowel === "kasra" ? "tarqiq" : "tafkhim" : preferred ?? normal;
         const result = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
         result.wajh = {selected, options: rawm ? [selected] : normal === "tarqiq" ? ["tarqiq","tafkhim"] : ["tafkhim","tarqiq"]};
         result.derivation = rawm ? "Rawm preserves the connected vowel and its weight." :
-          omittedYa ? "Both weights are transmitted when the final yāʾ is omitted at a stop (al-Nashr II, 109–110)." :
+          yasr ? "Both weights are transmitted when the final yāʾ is omitted at a stop (al-Nashr II, 109–110)." :
           "Both weights are transmitted when a still emphatic intervenes between kasrah and the stopped rāʾ (al-Nashr, chapter on rāʾ).";
         out.push(result);
         return;
