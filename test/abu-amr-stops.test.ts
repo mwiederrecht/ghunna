@@ -99,7 +99,7 @@ describe.skipIf(!corpusPresent).each(["duri", "susi"] as const)("every stop by t
     }
     expect(wrong).toEqual([]);
     // Ha: the 41 places of al-Jazariyyah 94 to 99 (raḥmat 7, niʿmat 11, sunnat 5, imraʾat 7, laʿnat 2, maʿṣiyat 2,
-    // and one each of six others), and seven he reads in the singular: kalimat 3, ghayābat 2, bayyinat, thamarat.
+    // and one each of seven others), and seven he reads in the singular: kalimat 3, ghayābat 2, bayyinat, thamarat.
     // Ta: yā abati 8, marḍāt 4, hayhāt 2, al-lāt, dhāta bahja, wa-lāta (379, 380).
     expect(seen).toEqual({ ha: 48, ta: 17, ya: 7, alif: 3, ma: 4 });
   }, 60_000);

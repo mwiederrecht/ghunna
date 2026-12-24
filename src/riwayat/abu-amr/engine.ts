@@ -7,6 +7,7 @@ import { withHadihiSila } from "../common/demonstrative-ha.js";
 import { haKinayahRules, withHaKinayah } from "../common/ha-kinayah.js";
 import { inclinationRules } from "../common/inclination.js";
 import { inWordHamzaRules, withInWordHamzas } from "../common/inword-hamza.js";
+import { openingMimRules } from "../common/opening-rules.js";
 import { lexicalRules } from "../common/lexical-readings.js";
 import { withMergerPartners } from "../common/merger-reading.js";
 import { mimJamRules, withMimJam } from "../common/mim-jam.js";
@@ -51,7 +52,7 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
       (reading, params) => raLamChoice(who, reading, params),
       (reading, params) => withMergerPartners(reading, ABU_AMR_MERGERS, params),
     ],
-    ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin, (reading) => clearConsonantRules(reading, clearConsonants)])),
+    ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin, openingMimRules, (reading) => clearConsonantRules(reading, clearConsonants)])),
   };
 }
 /** Every choice that is open to a caller, the preferred way first where the

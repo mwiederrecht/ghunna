@@ -130,6 +130,39 @@ Combinations that no source gives are refused with the reason:
 
 The defaults stand together in every verse.
 
+## Stops, beside the frozen Ḥafṣ baseline
+
+What was mended in Ḥafṣ was asked again for both transmitters. They agree in
+every row.
+
+| Point | Abū ʿAmr | Source |
+| --- | --- | --- |
+| The Name after a dropped long ī and after tanwīn | light, as in Ḥafṣ | 363–364 |
+| Starting on *ittaqi*, *imshū*, *iqḍū*; *uttubiʿū* | kasrah; ḍammah | al-Jazariyyah 100–101 |
+| *yuḍlilhu*, 6:40 | no article | – |
+| The pronoun's length; *ilā*, *ʿalā*, *huwa*, *hiya*; *shayʾ*, *sawʾ*; tanwīn on a final hamzah; the opening letters | as in Ḥafṣ. *Wahwa* with his still hāʾ (449) keeps its wāw as a consonant | 180–181; al-Jazariyyah 103 |
+| *ʿaṣaw wa-kānū* | merges | 276 |
+| *mujrēhā*, 11:41 | `imala-kubra`, with a ḍammah on its mīm | 311, 757 |
+| *aʾaʿjamiyyun*, 41:43 | an alif before the softened hamzah: `hamzatayn-kalima`, not `tashil-hamzah` | 183, 196 |
+| Rawm and ishmām on tāʾ marbūṭah, on a passing vowel, on the plural mīm | none. The mīm has a vowel only before a connecting hamzah, *ʿalayhimi l-*, *humu l-*; checked in every place, *hāʾumu* too | 373 |
+| On the pronoun after ḍammah, kasrah, wāw or yāʾ | `restricted` first, `allow-all` | 374–375 |
+| On the pronoun after a sound sākin, as in his *arjiʾhu* | sukūn, rawm, ishmām | al-Nashr II 123 |
+| *hādhihi* | like the pronoun | 374–375; Abū Shāma on 158 |
+| A hāʾ of the word itself, *fawākihu*, *wujūhu* | like any letter | 370 |
+| The silences at 18:1, 36:51, 75:26, 83:14 | none; he joins, and merges in *man rāqin* and *bal rāna* | 830–831 |
+
+**Stopped on with hāʾ, though written with an open tāʾ (378; al-Nashr II
+128–130), 48 places, the same for al-Dūrī and al-Sūsī:** *niʿmat* 11, *raḥmat*
+7, *imraʾat* 7, *sunnat* 5, *laʿnat* 2, *maʿṣiyat* 2; *kalimat* in al-Aʿrāf, twice in
+Yūnus and in Ghāfir; *ghayābat* 2; one each of *baqiyyat*, *qurrat*, *fiṭrat*,
+*shajarat*, *jannat*, *ibnat*, *bayyinat* and *thamarat*. The last two, *ghayābat* and
+the *kalimat* of Yūnus and Ghāfir are plural for others; he reads them in the
+singular. With hāʾ there is neither rawm nor ishmām (373).
+
+**With tāʾ:** *yā abati* 8, *marḍāt* 4, *hayhāt* 2, *al-lāt*, *dhāta bahjah*, *walāta*
+(379–380), and what he reads as a plural, as *kalimāt* in al-Anʿām and *jimālāt*.
+A verb's tāʾ has no note.
+
 ## Undecided, and who says what
 
 | Place | The sources | Here |
@@ -170,5 +203,7 @@ skipped without them.
   against entry, each difference with its reason.
 - `abu-amr-whole-text`: every word stopped on and started from has a reading,
   one length on each long vowel, and no sounded letter called silent.
+- `abu-amr-hafs-baseline`: the points of the frozen Ḥafṣ baseline, and every
+  plural mīm and every Name in the text.
 - `abu-amr-teacher`, `abu-amr-stops`, `abu-amr-labels`, `abu-amr-second-reading`: the rules in three places with a near
   miss, the options and the refused combinations.
