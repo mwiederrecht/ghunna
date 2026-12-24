@@ -6,14 +6,28 @@ a printed muṣḥaf chooses a rule.
 | Subject | Module | Lines |
 | --- | --- | --- |
 | Words of the farsh, in the order of the poem | `farsh.ts` | 445 to 1120 |
-| Pronoun hāʾ, two hamzahs, *luʾluʾ* | `general-words.ts` | 159 to 162, 185 to 190, 223 |
+| Pronoun hāʾ, two hamzahs, *luʾluʾ*, two yāʾs | `general-words.ts` | 159 to 162, 185 to 190, 223, 418, 429 |
 | Inclination | `inclination.ts` | 309 to 323, 646 to 649, 738 to 740, 875 |
 | Mergers of a still letter | `mergers.ts` | 255 to 285, 831 |
 | Possessive and extra yāʾ, letter B | `../common/ya-tables.ts` | 387 to 441 |
 
+| The tables laid on the printed letters | `reading.ts` | |
+| Order of the passes, options, refusals | `engine.ts` | |
+
 A row of `word-readings.ts` holds the form of Ḥafṣ, the form or forms of
 Shuʿbah with the preferred one first, the poem lines and every place (Kūfan
-count, words from 0). Words he shares with Ḥafṣ have no row.
+count, words from 0). Words he shares with Ḥafṣ have no row. Where there are
+two forms, `choice` names the parameter and `ways` its values.
+
+## What the core gives, and what this folder asks of it
+
+The shared core reads the other words, and gives madd, stops, the pronoun
+hāʾ, plural mīm, the letters in dispute and the basmalah. Four things in it
+were added for this recitation: a place for each word of a text in the Kūfan
+count, the label `farsh` for a word with two ways (`word-choices.ts`), a long
+ū for *huwa* and *yaʿfuwa* at a stop (`longWawAtStop`, given only to profiles
+that ask for it), and both weights of rāʾ in *yasr* and *asr* for those who
+never sound their yāʾ. The user's page is `docs/riwayat/shubah.md`.
 
 ## What a stop and a following still letter do
 
@@ -28,7 +42,7 @@ count, words from 0). Words he shares with Ḥafṣ have no row.
 - *yuʾaddih*, *nuʾtih*, *nuwallih*, *nuṣlih*, *yattaqih*: a still hāʾ in both.
   *fīhi muhānan*: short kasra, no link.
 - *ladnihī* (18:2): the kasra of the hāʾ is linked with a long yāʾ in
-  connection, since a moving letter follows on both sides. A stop drops it.
+  connection. A stop drops it.
 - *ladnī* (18:76), *iʾtūnī* (18:96): a fresh start on *iʾtūnī* begins with a
   connecting hamzah and a long yāʾ, *ītūnī*. Before it, *radman* takes a
   kasra on its tanwīn, and *qāla* keeps its fatḥa.

@@ -8,7 +8,7 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import type { Reading } from "../src/riwayat/common/phonology.js";
 import { QALUN_PROFILE } from "../src/riwayat/qalun/engine.js";
 import { usesSharedCore } from "../src/riwayat/registry.js";
-import { SHUBAH_PROFILE } from "../src/riwayat/shubah/engine.js";
+import { SHUBAH_OPTIONS, SHUBAH_PROFILE } from "../src/riwayat/shubah/engine.js";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 
@@ -17,6 +17,8 @@ const RECITATIONS: readonly { params: RiwayahParams; profile: SharedProfile; fil
   { params: QALUN, profile: QALUN_PROFILE, file: "qaloon/QaloonData_v10" },
   { params: SHUBAH, profile: SHUBAH_PROFILE, file: "shouba/ShoubaData08" },
 ];
+/** The last way of every choice at once, for a recitation with a list. */
+const LAST_WAYS = { ...SHUBAH, ...Object.fromEntries(Object.entries(SHUBAH_OPTIONS).map(([key, ways]) => [key, ways!.at(-1)])) } as RiwayahParams;
 const NASAL = new Set(["izhar-halqi", "idgham-bighunnah", "izhar-mutlaq", "idgham-bila-ghunnah", "iqlab", "ikhfa-haqiqi",
   "ikhfa-shafawi", "idgham-shafawi", "izhar-shafawi"]);
 
@@ -56,9 +58,9 @@ it("knows every registered recitation of the core", () => {
   for (const { params } of RECITATIONS) expect(usesSharedCore(params.id)).toBe(true);
   expect(readFileSync("src/riwayat/registry.ts", "utf8").match(/^ {2}"[a-z-]+": annotate/gmu)).toHaveLength(RECITATIONS.length + 1); // and Warsh
 });
-for (const { params, profile, file } of RECITATIONS) {
+for (const { params, profile, file, name = params.id } of [...RECITATIONS, { params: LAST_WAYS, profile: SHUBAH_PROFILE, file: "shouba/ShoubaData08", name: "Shuʿbah, the last way of every choice" }] as (typeof RECITATIONS[number] & { name?: string })[]) {
   const path = `vendor/riwayat/kfgqpc/${file}.json`;
-  describe.skipIf(!existsSync(path))(params.id, () => {
+  describe.skipIf(!existsSync(path))(name, () => {
     it.each(["continue", "stop"] as const)("names the rule of every sound on its own word: %s", (mode) => {
       const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no: number; aya_no: number }[], corpus = loadRiwayahCorpus(rows);
       let reading: Reading | undefined;
