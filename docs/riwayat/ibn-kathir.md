@@ -134,6 +134,9 @@ to the basmalah and stopping there is refused (107).
   it outside this road, so it is left out.
 - **28:78 ʿindī.** The poem gives Ibn Kathīr both ways (399). Al-Wāfī gives al-Bazzī
   the sukūn and Qunbul the fatḥah.
+- **The stop on hādhihi.** Its hāʾ is linked like that of the pronoun, but it is
+  no pronoun. The sources here do not say whether the dispute of 374–375 on
+  rawm reaches it. The entry offers rawm, as 370 gives it to any final kasrah.
 - **The takbīr** at the end of the Qurʾan (1126–1133) is a choice of the
   session and stands in no entry.
 

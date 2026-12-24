@@ -2563,7 +2563,7 @@ export const FARSH: readonly FarshRuling[] = [
       same("ٱستَخلَفَ", "24:55:11"),
     ] },
   { id: "thalathu-awrat", poemLines: [919],
-    note: "Thalathu awratin lakum in al-Nur has nominative tha; the supplied al-Wafi transcription erroneously says accusative for both groups, while its grammatical discussion, Siraj al-Qari on 919 and al-Budur agree on nominative for Ibn Kathir.",
+    note: "Thalathu awratin lakum in al-Nur has nominative tha; the supplied al-Wafi transcription erroneously says accusative for both groups, while its grammatical discussion, Siraj al-Qari on 919 and al-Nashr 2:333 agree on nominative for Ibn Kathir.",
     words: [
       same("ثَلَٰثُ", "24:58:27"),
     ] },
@@ -2822,7 +2822,7 @@ export const FARSH: readonly FarshRuling[] = [
       same("مَقَامٍ", "44:51:3"),
     ] },
   { id: "iswa-nudaif-aladhaba", poemLines: [971, 972],
-    note: "Iswatun in al-Ahzab and both al-Mumtahana passages has hamza kasra. Nudaif laha al-adhaba in al-Ahzab has initial nun damma, doubled ayn kasra with no preceding alif and accusative ba of al-adhaba. Al-Wafi's supplied transcription contradicts itself on the final vowel; al-Budur on al-Ahzab confirms accusative.",
+    note: "Iswatun in al-Ahzab and both al-Mumtahana passages has hamza kasra. Nudaif laha al-adhaba in al-Ahzab has initial nun damma, doubled ayn kasra with no preceding alif and accusative ba of al-adhaba. Al-Wafi's supplied transcription contradicts itself on the final vowel; al-Nashr 2:348 confirms the accusative.",
     words: [
       both("أُسوَةٌ", "إِسوَةٌ", "33:21:6 60:4:3 60:6:4"),
       both("يُضَٰعَف", "نُضَعِّف", "33:30:7"),

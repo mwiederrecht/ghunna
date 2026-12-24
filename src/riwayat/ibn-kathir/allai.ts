@@ -15,14 +15,14 @@ export const ALLAI = {
   },
   qunbul: {
     connected: [{ hamza: "realised", precedingCounts: [4] }],
-    // The hamza here is kasra, so there is no ish mam. Al-Wafi on 965–966
-    // sends this stop to al-sama; al-Budur, Surat al-Baqara at "bima unzila",
-    // specifies 4 and 6 with pure sukun and 4 with rawm when connected is 4.
+    // The hamza here has kasra, so there is no ishmam. Al-Wafi on 965–966
+    // sends this stop to its chapter. Al-Nashr 1:360: six counts with the
+    // sukun of the stop, four without counting it; rawm keeps the four.
     stopped: [
       { hamza: "realised", performance: "sukun", precedingCounts: [6, 4] },
       { hamza: "realised", performance: "rawm", precedingCounts: [4] },
     ],
-    stoppedSource: "al-Wafi on 965–966 and 370–371; al-Budur, Surat al-Baqara at bima unzila (muttasil stopped)",
+    stoppedSource: "al-Wafi on 965–966 and 370–371; al-Nashr 1:360",
   },
 } as const;
 

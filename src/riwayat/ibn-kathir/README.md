@@ -54,11 +54,4 @@ and the six where it contradicts the poem. It needs the KFGQPC files, which
 are fetched and never committed. `test/ibn-kathir-tables.test.ts` runs without
 them.
 
-## Where the sources differ
-
-- 28:27 hātaynni and 41:29 alladhaynni: al-Wāfī has six and four counts,
-  Ghayth al-Nafʿ adds two and calls it the way of the majority.
-- 65:4 with the sākin yāʾ: al-Wāfī accepts a clear and a merged yāʾ,
-  al-Budūr only the clear one.
-- The long vowel before al-Bazzī's omitted hamzah: al-Wāfī prefers two counts,
-  al-Taysīr four.
+Where the sources differ is told in `docs/riwayat/ibn-kathir.md`.
