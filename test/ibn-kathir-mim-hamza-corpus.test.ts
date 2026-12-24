@@ -42,6 +42,8 @@ it("anchors selected unambiguous plural-mim pronouns before qat hamza", () => {
   const hafsFollowing = new Map(corpora[2]!.slice(0, -1).map((x, i) => [ref(x), corpora[2]![i + 1]!]));
   const inventory = JSON.parse(readFileSync("src/riwayat/ibn-kathir/unreviewed-exact-hafs.json", "utf8")) as { pairs: Record<string, Record<string, number[][]>> };
   const output: Record<string, number[][]> = {};
+  const fullyExplained: Record<string, number[][]> = {};
+  const otherDifferences: Record<string, number[][]> = {};
   for (const [index, name] of ["bazzi-hafs", "qunbul-hafs"].entries()) {
     const all = corpora[index]!;
     const selected = new Map<string, { current: Word; next: Word }>();
@@ -53,7 +55,7 @@ it("anchors selected unambiguous plural-mim pronouns before qat hamza", () => {
       }
     }
     const matched = new Set<string>();
-    const pairs: number[][] = [];
+    const pairs: number[][] = [], complete: number[][] = [], other: number[][] = [];
     for (const [surahText, rows] of Object.entries(inventory.pairs[name]!)) {
       const surah = Number(surahText);
       for (const [ta, tw, ha, hw] of rows) {
@@ -68,6 +70,8 @@ it("anchors selected unambiguous plural-mim pronouns before qat hamza", () => {
         expect(comparableLetters(hNext!.print)).toBe(comparableLetters(site.next.print));
         expect(site.current.print).toContain("مُۥ");
         expect(h!.print).not.toContain("مُۥ");
+        const pair = [surah, ta!, tw!, ha!, hw!, site.next.word];
+        (site.current.print.replace(/مُۥٓ?/gu, "مۡ") === h!.print ? complete : other).push(pair);
         matched.add(targetRef);
         pairs.push([surah, ta!, tw!, ha!, hw!, site.next.word]);
       }
@@ -75,11 +79,15 @@ it("anchors selected unambiguous plural-mim pronouns before qat hamza", () => {
     expect(matched.size).toBe(selected.size);
     expect(selected.size).toBeGreaterThan(0);
     output[name] = pairs;
+    fullyExplained[name] = complete;
+    otherDifferences[name] = other;
+    expect(complete.length + other.length).toBe(pairs.length);
+    console.log(`${name}: ${complete.length} fully accounted, ${other.length} have further printed differences`);
     console.log(`${name}: ${pairs.length} selected pronoun–hamza joins`);
   }
   if (process.env.IBN_KATHIR_WRITE_MIM_HAMZA_SITES === "1") {
     writeFileSync("src/riwayat/ibn-kathir/mim-hamza-sites.json", JSON.stringify({ entries: ["mim-jam-moving", "munfasil"], lines: [111, 168, 169, 170],
-      fields: ["surah", "targetAyah", "targetWord", "hafsAyah", "hafsWord", "followingTargetWord"], pairs: output }) + "\n");
+      fields: ["surah", "targetAyah", "targetWord", "hafsAyah", "hafsWord", "followingTargetWord"], pairs: output, fullyExplained, otherDifferences }) + "\n");
   }
 }, 180000);
 

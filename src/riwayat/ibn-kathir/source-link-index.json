@@ -33,8 +33,10 @@
     "fattaliu-udkhulu-yatadhakkarun",
     "ghafilin-amma-yamalun",
     "ghayabat-nartai-nalab",
+    "ha-kinaya-before-moving",
     "ibrahim",
     "ilayhi-turjaun-tabghun",
+    "illa-imraatuka-hud",
     "in-yufa-tuadhdhab-taifatun",
     "inna-nasa-inna-dammarnahum-tushrikun",
     "irkab-maana",
@@ -65,6 +67,7 @@
     "mimma-tajmaun",
     "min-tahtiha-sabiqun",
     "muajjizin-taduna",
+    "munfasil",
     "nahshuruhum-named",
     "nakhsifa-nursila-nuidakum",
     "naktal-nashau-hifzan",
@@ -88,6 +91,7 @@
     "saqayha",
     "sayyiatan",
     "shamsa-qamara-nujuma-nushuran",
+    "sirat",
     "suq",
     "taduna-ayatun",
     "tafalu-tukfaruhu",
@@ -178,13 +182,6 @@
       ]
     },
     {
-      "id": "ha-kinaya-before-moving",
-      "lines": [
-        158,
-        159
-      ]
-    },
-    {
       "id": "ha-kinaya-stop",
       "lines": [
         158,
@@ -227,14 +224,6 @@
       "lines": [
         166,
         167
-      ]
-    },
-    {
-      "id": "munfasil",
-      "lines": [
-        168,
-        169,
-        170
       ]
     },
     {
@@ -325,13 +314,6 @@
       "id": "two-hamzas-second-sakin",
       "lines": [
         225
-      ]
-    },
-    {
-      "id": "sirat",
-      "lines": [
-        108,
-        109
       ]
     },
     {
@@ -2606,6 +2588,12 @@
       "lines": [
         981,
         982
+      ]
+    },
+    {
+      "id": "hal-min-khaliqin-ghayru",
+      "lines": [
+        983
       ]
     },
     {

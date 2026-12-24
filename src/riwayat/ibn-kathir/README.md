@@ -15,8 +15,9 @@ using the present shared matcher. The corpus test supplies coarse letter-only
 skeletons and retains the original whitespace-delimited words as evidence.
 It preserves every word reference, including unmatched words. A skeleton match is provisional, and even an exact skeleton
 can hide a vowel, length, or reading change. Print inequality includes spelling
-and performance marks, not only reading differences. One-to-many segmentation
-and the source explanation of each observed difference remain open. No
+and performance marks, not only reading differences. Reviewed one-to-many
+spans account for the structural residuals, but their sound-level encoding
+and the source explanation of every observed difference remain open. No
 alignment is itself proof of a reading. No text is embedded in this package.
 
 Still needed: proof that the usul and farsh tables cover every source clause,
@@ -48,7 +49,7 @@ of the selected signs. It deliberately includes already reviewed words:
 the flag is a textual observation, not a classification of a reading.
 Regenerate it with `IBN_KATHIR_WRITE_EXACT_REFS=1` and
 `test/ibn-kathir-alignment.test.ts` through `bin/heavy`.
-`reviewed-exact-sites.ts` identifies ten additional lexical pairs concealed
+`reviewed-exact-sites.ts` identifies eleven additional lexical pairs concealed
 by exact-skeleton matches. `buyut-sites.json` records all 37 pairs per
 transmitter for the line 503 rule: `test/ibn-kathir-buyut-corpus.test.ts`
 selects the written base letters, checks the independently sourced reading
@@ -62,6 +63,29 @@ restricted subset, not a complete plural-mim inventory. `sirat-sites.json`
 records all 45 Qunbul–Hafs pairs for the transmitter split in lines 108–109;
 the same corpus check witnesses the corresponding Bazzi words. The written
 base letters select the lexical sites, and the poem selects the reading.
+`ha-hamza-sites.json` records 52 pairs per transmitter for six selected
+prepositions with pronominal ha after a sakin, followed within the verse by
+written qat hamza. Lines 158–159 and 168–170 supply the connected sila and
+two-count length. This is a restricted subset of ha sites.
+`ha-moving-sites.json` adds 114 pairs per transmitter for the same selected
+pronouns followed within the verse by an initial waw or fa, which is a moving
+consonant. The six preposition stems and the following consonant select these
+sites; the connected sila follows from lines 158–159.
+`mim-moving-sites.json` adds 183 pairs per transmitter for the five selected
+pronouns followed within the verse by an initial waw or fa. The *buyut*, mim
+before hamza, and ha-before-waw-or-fa inventories separately list pairs with
+further printed differences: respectively 10, 2, and 1 per transmitter. Those
+pairs remain in the exact-difference residual even though the named reading is
+attested there.
+`munfasil-sites.json` records 462 pairs per transmitter for five lexical
+long-vowel particles followed within the verse by written qat hamza. The
+source gives Ibn Kathir two counts; 450 pairs per transmitter have no other
+printed difference after the specific Hafs maddah is removed. Twelve pairs
+per transmitter retain further differences and remain in the residual.
+`remaining-exact-hafs.json` records the conservative exact-skeleton residual
+after only those fully checked pairs are subtracted; regenerate it with
+`IBN_KATHIR_WRITE_EXACT_REMAINDER=1` and
+`test/ibn-kathir-exact-sites.test.ts` through `bin/heavy`.
 
 `ya-idafa.ts` gives the cited general contexts and named exceptions as
 continuation readings; `ya-zawaid.ts` separates continuation from stop. They

@@ -30,6 +30,31 @@ it("indexes source entries that have explicit reviewed word or span links", () =
     links.push({ surah: surah!, qunbul: { ayah, word }, entry: "mim-jam-moving", lines: [111] });
     links.push({ surah: surah!, qunbul: { ayah, word }, entry: "munfasil", lines: [168, 169, 170] });
   }
+  const mimMoving = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-moving-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of mimMoving.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "mim-jam-moving", lines: [111] });
+  }
+  const mimExtra = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-extra-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of mimExtra.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "mim-jam-moving", lines: [111] });
+  }
+  const munfasil = JSON.parse(readFileSync("src/riwayat/ibn-kathir/munfasil-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of munfasil.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "munfasil", lines: [168, 169, 170] });
+  }
+  const ha = JSON.parse(readFileSync("src/riwayat/ibn-kathir/ha-hamza-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of ha.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "ha-kinaya-before-moving", lines: [158, 159] });
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "munfasil", lines: [168, 169, 170] });
+  }
+  const haMoving = JSON.parse(readFileSync("src/riwayat/ibn-kathir/ha-moving-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  for (const [surah, ayah, word] of haMoving.pairs["qunbul-hafs"]!) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: "ha-kinaya-before-moving", lines: [158, 159] });
+  }
+  const sirat = JSON.parse(readFileSync("src/riwayat/ibn-kathir/sirat-sites.json", "utf8")) as { entry: string; lines: number[]; pairs: number[][] };
+  for (const [surah, ayah, word] of sirat.pairs) {
+    links.push({ surah: surah!, qunbul: { ayah, word }, entry: sirat.entry, lines: sirat.lines });
+  }
   const all = [...SELECTED_USUL, ...SELECTED_FARSH];
   const indexed = new Map(all.map(entry => [entry.id, entry]));
   const linked = new Set<string>();

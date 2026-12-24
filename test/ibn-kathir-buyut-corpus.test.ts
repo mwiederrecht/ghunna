@@ -29,11 +29,13 @@ it("finds every written buyut form in both Ibn Kathir prints and aligns it to Ha
   const hafsByKey = new Map(hafs.map(x => [key(x.surah, x.ayah, x.word), x]));
   const inventory = JSON.parse(readFileSync("src/riwayat/ibn-kathir/unreviewed-exact-hafs.json", "utf8")) as { pairs: Record<string, Record<string, number[][]>> };
   const output: Record<string, number[][]> = {};
+  const fullyExplained: Record<string, number[][]> = {};
+  const otherDifferences: Record<string, number[][]> = {};
   for (const [index, name] of ["bazzi-hafs", "qunbul-hafs"].entries()) {
     const target = corpora[index]!.filter(x => isBuyut(x.printed));
     const byKey = new Map(target.map(x => [key(x.surah, x.ayah, x.word), x]));
     const matchedTarget = new Set<string>(), matchedHafs = new Set<string>();
-    const pairs: number[][] = [];
+    const pairs: number[][] = [], complete: number[][] = [], other: number[][] = [];
     for (const [surahText, rows] of Object.entries(inventory.pairs[name]!)) {
       const surah = Number(surahText);
       for (const [ta, tw, ha, hw] of rows) {
@@ -43,6 +45,8 @@ it("finds every written buyut form in both Ibn Kathir prints and aligns it to Ha
         expect(h).toBeDefined();
         expect(t.printed).toContain("بِيُوت");
         expect(h!.printed).toContain("بُيُوت");
+        const pair = [surah, ta!, tw!, ha!, hw!];
+        (t.printed.replace("بِيُوت", "بُيُوت") === h!.printed ? complete : other).push(pair);
         matchedTarget.add(key(surah, ta!, tw!)); matchedHafs.add(key(surah, ha!, hw!));
         pairs.push([surah, ta!, tw!, ha!, hw!]);
       }
@@ -51,10 +55,14 @@ it("finds every written buyut form in both Ibn Kathir prints and aligns it to Ha
     expect(matchedHafs.size).toBe(hafs.length);
     expect(target.length).toBeGreaterThan(0);
     output[name] = pairs;
+    fullyExplained[name] = complete;
+    otherDifferences[name] = other;
+    expect(complete.length + other.length).toBe(pairs.length);
+    console.log(`${name}: ${complete.length} fully accounted, ${other.length} have further printed differences`);
     console.log(`${name}: ${pairs.length} source-identified buyut word pairs`);
   }
   if (process.env.IBN_KATHIR_WRITE_BUYUT_SITES === "1") {
     writeFileSync("src/riwayat/ibn-kathir/buyut-sites.json", JSON.stringify({ entry: "buyut", lines: [503],
-      fields: ["surah", "targetAyah", "targetWord", "hafsAyah", "hafsWord"], pairs: output }) + "\n");
+      fields: ["surah", "targetAyah", "targetWord", "hafsAyah", "hafsWord"], pairs: output, fullyExplained, otherDifferences }) + "\n");
   }
 }, 180000);

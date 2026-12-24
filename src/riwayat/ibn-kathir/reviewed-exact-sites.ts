@@ -9,6 +9,7 @@ export const REVIEWED_EXACT_LEXICAL_SITES = [
   { surah: 2, qunbul: { ayah: 105, word: 5 }, hafs: { ayah: 106, word: 5 }, entry: "nansaha", lines: [475] },
   { surah: 8, qunbul: { ayah: 11, word: 1 }, hafs: { ayah: 11, word: 1 }, entry: "yaghshakumu-al-nuas", lines: [715] },
   { surah: 8, qunbul: { ayah: 11, word: 2 }, hafs: { ayah: 11, word: 2 }, entry: "yaghshakumu-al-nuas", lines: [715] },
+  { surah: 11, qunbul: { ayah: 80, word: 18 }, hafs: { ayah: 81, word: 18 }, entry: "illa-imraatuka-hud", lines: [765] },
   { surah: 66, qunbul: { ayah: 4, word: 8 }, hafs: { ayah: 4, word: 8 }, entry: "tazzaharuna-tazzahara", lines: [465] },
   { surah: 66, qunbul: { ayah: 4, word: 14 }, hafs: { ayah: 4, word: 14 }, entry: "jibril", lines: [471, 472] },
 ] as const;

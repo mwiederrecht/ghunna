@@ -57,6 +57,7 @@ it("anchors selected pronominal ha after a sakin before qat hamza", () => {
         expect(comparableLetters(next!.print)).toBe(comparableLetters(site.next.print));
         expect(site.current.print).toMatch(/ه[ُِ][ۦۥ]/u);
         expect(h!.print).not.toMatch(/ه[ُِ][ۦۥ]/u);
+        expect(site.current.print.replace(/[ۦۥ]ٓ?/gu, "")).toBe(h!.print);
         matched.add(targetRef);
         pairs.push([surah, ta!, tw!, haAyah!, haWord!, site.next.word]);
       }

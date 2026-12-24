@@ -43,6 +43,7 @@ it("finds every written sirat form and checks the sourced transmitter split", ()
       expect(b).toBeDefined(); expect(h).toBeDefined();
       expect(q.print).toContain("ۜ");
       expect(b!.print).not.toContain("ۜ");
+      expect(q.print.replace(/ۜ/gu, "")).toBe(h!.print);
       matchedQ.add(qkey); matchedH.add(hkey);
       pairs.push([surah, qa!, qw!, ha!, hw!]);
     }
