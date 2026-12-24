@@ -222,7 +222,7 @@ describe("Warsh pass", () => {
   it("requires the caller's corpus for Warsh verse references", () => {
     expect(() => annotateVerse(1, 1, opts)).toThrow(/corpus/);
     const corpus = loadRiwayahCorpus([{ sura_no: 1, aya_no: 1, aya_text: "مِن قَبْلِ ١" }]);
-    expect(annotateVerse(1, 1, { ...opts, corpus }).annotations[0]!.rule).toBe("ikhfa-haqiqi");
+    expect(() => annotateVerse(1, 1, { ...opts, corpus })).toThrow(/complete text/);
   });
 
   it("does not silently route another profile through the Ḥafṣ engine", () => {

@@ -73,7 +73,7 @@ export const ABU_AMR_OPTIONS = {
 } as const satisfies Record<string, Partial<{ readonly [K in keyof RiwayahParams]: readonly NonNullable<RiwayahParams[K]>[] }>>;
 
 const FIXED = ["waslSakinVowel", "mimJam", "saadDhikr", "noonYasin", "noonQalam", "feminineOpenTaStop"] as const satisfies readonly (keyof RiwayahParams)[];
-const PROFILES = { duri: profile("duri", DURI_ABU_AMR), susi: profile("susi", SUSI) };
+export const PROFILES = { duri: profile("duri", DURI_ABU_AMR), susi: profile("susi", SUSI) };
 
 function check(params: RiwayahParams, own: RiwayahParams, who: Transmitter): void {
   const name = who === "duri" ? "Al-Dūrī" : "Al-Sūsī", munfasil = who === "duri" ? [2, 4] : [2];

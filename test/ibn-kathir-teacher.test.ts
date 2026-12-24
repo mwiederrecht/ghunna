@@ -99,8 +99,8 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
     expect(word(Q, "89:9:4", "stop", { wadiStop: "hadhf" })).toContain("ya-zaidah hadhf");
   });
   it("stops as the poem says (376–386, 794, 839, 969, 1045, 1093)", () => {
-    for (const [reader, place] of all("12:4:4 12:7:5 12:10:8")) { expect(word(reader, place, "stop")).toContain("waqf-ta-maftuha"); expect(word(reader, place).join()).not.toMatch(/waqf-ta/u); }
-    expect(word(B, "23:36:0", "stop")).toContain("waqf-ta-maftuha");
+    for (const [reader, place] of all("12:4:4 12:7:5 12:10:8")) { expect(word(reader, place, "stop")).toContain("waqf-ta-maftuha ha"); expect(word(reader, place).join()).not.toMatch(/waqf-ta/u); }
+    expect(word(B, "23:36:0", "stop")).toContain("waqf-ta-maftuha ha");
     expect(word(Q, "23:36:0", "stop").join()).not.toMatch(/waqf-ta/u);
     for (const place of ["4:96:7", "78:1:0", "27:36:5"]) {
       expect(word(B, place, "stop")).toContain("waqf-rasm ha");

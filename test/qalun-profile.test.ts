@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { annotate } from "../src/engine.js";
 import { QALUN } from "../src/riwayah.js";
 import { QALUN as fullExport } from "../src/index.js";
+import { annotateQalunPartial } from "../src/riwayat/qalun/engine.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { tokenize } from "../src/tokenizer.js";
 
@@ -13,7 +14,8 @@ describe("Qālūn descriptor and input profile", () => {
     expect(fullExport).toBe(QALUN);
     expect(QALUN).toMatchObject({ inputProfile: "kfgqpc", maddMunfasil: 2, maddMuttasil: 4,
       maddLazim: 6, mimJam: "sukun", surahBoundary: "basmalah" });
-    expect(annotate("هَٰا۬نتُمْ", { riwayah: QALUN })).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
+    expect(annotateQalunPartial(tokenize("هَٰا۬نتُمْ", { profile: "kfgqpc" }))).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
+    expect(() => annotate("هَٰا۬نتُمْ", { riwayah: QALUN })).toThrow(/use annotateVerse/);
   });
 
   it.skipIf(!existsSync(path))("tokenizes the supplied corpus with valid source ranges", () => {

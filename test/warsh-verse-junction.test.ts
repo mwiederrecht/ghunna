@@ -4,7 +4,8 @@ import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { annotate } from "../src/engine.js";
 import { tokenize } from "../src/tokenizer.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
-import { annotateVerse } from "../src/verse.js";
+import { annotateWarshVerse } from "../src/riwayat/warsh/verse.js";
+import { annotateVerse, type AnnotateVerseOptions } from "../src/verse.js";
 
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8"))) : undefined;
@@ -147,16 +148,19 @@ describe.skipIf(!corpus)("Warsh verse and sūrah junctions", () => {
   it("retains both lengths when Āl ʿImrān's opening and the divine name are in separate records", () => {
     const verses = new Map([["3:1", "أَلَٓمِّٓ"], ["3:2", "اَ۬للَّهُ"], ["2:1", "أَلَٓمِّٓ"], ["2:2", "اَ۬للَّهُ"]]);
     const split = { size: verses.size, get: (surah: number, ayah: number) => verses.get(`${surah}:${ayah}`) };
+    // The public function asks for the whole text; this division is no edition's.
+    const read = (surah: number, ayah: number, opts: AnnotateVerseOptions) =>
+      annotateWarshVerse(surah, ayah, split.get(surah, ayah)!, WARSH_AZRAQ, { ...opts, corpus: split }, new Map());
     for (const count of [2, 6] as const) {
-      const joined = annotateVerse(3, 1, { corpus: split, riwayah: WARSH_AZRAQ, openingMimAllah: count });
+      const joined = read(3, 1, { openingMimAllah: count });
       expect(joined.annotations.find(a => a.derivation.includes("final mīm of the opening"))?.counts).toBe(count);
     }
-    const next = annotateVerse(3, 2, { corpus: split, riwayah: WARSH_AZRAQ });
+    const next = read(3, 2, {});
     expect(next.annotations.some(a => a.rule === "lam-jalalah-tafkhim")).toBe(true);
     expect(next.annotations.some(a => a.rule === "lam-jalalah-tarqiq")).toBe(false);
-    const stopped = annotateVerse(3, 1, { corpus: split, riwayah: WARSH_AZRAQ, mode: "stop", openingMimAllah: 2 });
+    const stopped = read(3, 1, { mode: "stop", openingMimAllah: 2 });
     expect(stopped.annotations.some(a => a.derivation.includes("final mīm of the opening"))).toBe(false);
-    const nearMiss = annotateVerse(2, 1, { corpus: split, riwayah: WARSH_AZRAQ, openingMimAllah: 2 });
+    const nearMiss = read(2, 1, { openingMimAllah: 2 });
     expect(nearMiss.annotations.some(a => a.derivation.includes("final mīm of the opening"))).toBe(false);
   });
   it("selects both lengths of the opening mīm before Allāh independently", () => {

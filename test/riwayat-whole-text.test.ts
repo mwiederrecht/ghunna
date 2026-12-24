@@ -2,10 +2,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Annotation } from "../src/annotation.js";
 import { MEEM, NOON, REH } from "../src/chars.js";
-import { QALUN, SHUBAH, type RiwayahParams } from "../src/riwayah.js";
+import { BAZZI, DURI_ABU_AMR, QALUN, QUNBUL, SHUBAH, SUSI, type RiwayahParams } from "../src/riwayah.js";
+import { PROFILES } from "../src/riwayat/abu-amr/engine.js";
 import type { SharedProfile } from "../src/riwayat/common/core.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import type { Reading } from "../src/riwayat/common/phonology.js";
+import { BAZZI_PROFILE, QUNBUL_PROFILE } from "../src/riwayat/ibn-kathir/engine.js";
 import { QALUN_PROFILE } from "../src/riwayat/qalun/engine.js";
 import { usesSharedCore } from "../src/riwayat/registry.js";
 import { SHUBAH_OPTIONS, SHUBAH_PROFILE } from "../src/riwayat/shubah/engine.js";
@@ -16,6 +18,10 @@ import { annotateVerse } from "../src/verse.js";
 const RECITATIONS: readonly { params: RiwayahParams; profile: SharedProfile; file: string }[] = [
   { params: QALUN, profile: QALUN_PROFILE, file: "qaloon/QaloonData_v10" },
   { params: SHUBAH, profile: SHUBAH_PROFILE, file: "shouba/ShoubaData08" },
+  { params: BAZZI, profile: BAZZI_PROFILE, file: "bazzi/BazziData_v07" },
+  { params: QUNBUL, profile: QUNBUL_PROFILE, file: "qumbul/QumbulData_v07" },
+  { params: DURI_ABU_AMR, profile: PROFILES.duri, file: "doori/DooriData_v09" },
+  { params: SUSI, profile: PROFILES.susi, file: "soosi/SoosiData09" },
 ];
 /** The last way of every choice at once, for a recitation with a list. */
 const LAST_WAYS = { ...SHUBAH, ...Object.fromEntries(Object.entries(SHUBAH_OPTIONS).map(([key, ways]) => [key, ways!.at(-1)])) } as RiwayahParams;
@@ -48,7 +54,7 @@ function gaps(reading: Reading, annotations: readonly Annotation[], text: string
       const last = !items.slice(i + 1).some((x) => x.kind !== "omitted");
       const pause = reading.items.some((x) => x.kind === "word-boundary" && x.afterWord === word.index && x.stop);
       const next = items[i + 1], still = item.kind === "consonant" && (item.base === NOON || item.base === MEEM) && !(next?.kind === "vowel" || next?.kind === "tanwin");
-      if ((still && !(last && pause) || item.kind === "tanwin" && !item.linkingVowel) && !own.some((a) => NASAL.has(a.rule))) miss("still nūn, mīm or tanwīn");
+      if ((still && !(last && pause) || item.kind === "tanwin" && !item.linkingVowel) && !own.some((a) => NASAL.has(a.rule)) && !on(item.origin, /^(?:sila-mim-jam|idgham-mithlayn|idgham-riwayah)$/u)) miss("still nūn, mīm or tanwīn");
     });
   }
   return out;
@@ -56,7 +62,7 @@ function gaps(reading: Reading, annotations: readonly Annotation[], text: string
 
 it("knows every registered recitation of the core", () => {
   for (const { params } of RECITATIONS) expect(usesSharedCore(params.id)).toBe(true);
-  expect(readFileSync("src/riwayat/registry.ts", "utf8").match(/^ {2}"[a-z-]+": annotate/gmu)).toHaveLength(RECITATIONS.length + 1); // and Warsh
+  expect(readFileSync("src/riwayat/registry.ts", "utf8").match(/^ {2}"[a-z-]+": annotate/gmu)).toHaveLength(RECITATIONS.length);
 });
 for (const { params, profile, file, name = params.id } of [...RECITATIONS, { params: LAST_WAYS, profile: SHUBAH_PROFILE, file: "shouba/ShoubaData08", name: "Shuʿbah, the last way of every choice" }] as (typeof RECITATIONS[number] & { name?: string })[]) {
   const path = `vendor/riwayat/kfgqpc/${file}.json`;
