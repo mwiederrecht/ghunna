@@ -62,12 +62,25 @@ const WAQF = { arabic: "أوجه الوقف", transliteration: "awjuh al-waqf", 
 const FAMILY: Partial<Record<RuleId, NonNullable<Annotation["idghamFamily"]>>> = {
   "idgham-mutajanisayn": "mutajanisayn", "idgham-mutaqaribayn": "mutaqaribayn" };
 
+/** Madd texts speak of the lengths this entry has, not of every recitation. */
+function withLengths(a: Annotation): Annotation {
+  if (!a.rule.startsWith("madd-") || a.counts === undefined) return a;
+  const plain = (text: string) => text.replace(/ \((?:4–5|6) counts\)$/u, "");
+  const others = (a.wajh?.options ?? []).filter((option) => /^\d$/u.test(option) && option !== String(a.counts));
+  const lengths = `${a.counts} counts${others.length ? `, also transmitted with ${others.join(" and ")}` : ""}`;
+  const ranged = a.rule === "madd-muttasil" || a.rule === "madd-munfasil", choice = a.rule.startsWith("madd-lazim") && others.length > 0;
+  if (!ranged && !choice) return a;
+  return { ...a, name: { ...a.name, english: plain(a.name.english) }, trigger: { ...a.trigger, description: plain(a.trigger.description) },
+    derivation: a.derivation.includes("(4–5 counts)") ? a.derivation.replace("(4–5 counts)", `of ${lengths}`) : `${a.derivation}; here ${lengths}` };
+}
+
 /** Give shared annotations the recitations' common names: the three ways of
  * stopping on one letter in one entry, mergers of different letters under
  * `idgham-riwayah` with their family, and lengths written with their unit. */
 export function recitationLabels(annotations: readonly Annotation[], params: RiwayahParams): Annotation[] {
   const out: Annotation[] = [], stops = new Map<string, Annotation>();
-  for (const a of annotations) {
+  for (const given of annotations) {
+    const a = withLengths(given);
     if (a.rule === "rawm" || a.rule === "ishmam") {
       const key = a.range.join(":"), known = stops.get(key);
       if (known) { known.wajh!.options.push(a.rule); continue; }

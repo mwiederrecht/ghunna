@@ -214,6 +214,9 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     else if (a.rule === "idgham-mithlayn" && linWawMerger(a)) why = "lin-waw-before-waw";
     // The bare maqṣūrah is sounded ā when the preceding word is stopped;
     // the older engine instead treats it as yāʾ and emits no natural madd.
+    // Huwa and yaʿfuwa end in ū at a stop, as hiya ends in ī (al-Nashr).
+    else if (a.rule === "madd-tabii" && mode === "stop" && source?.letter.base === WAW && source.letter.vowel === "fatha" &&
+      source.word.letters[source.index - 1]?.vowel === "damma") why = "final-waw-after-dammah-at-stop";
     else if (a.rule === "madd-tabii" && yaRestored(a)) why = "unwritten-ya-restored-at-stop";
     else if (a.rule === "madd-tabii" && stoppedMaqsurahBeforeWasl(a)) why = "maqsurah-restored-at-stop-before-wasl";
     else if (a.rule === "madd-tabii" && verseFinalBareMaqsurah(a)) why = "bare-verse-final-maqsurah";
@@ -225,6 +228,8 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       source.word.letters[0]?.base === HAMZAT_WASL && HAMZA_FAMILY.has(source.letter.base) && !source.letter.vowel) why = "restored-second-hamzah-on-fresh-start";
     // 180–181: at a stop on shayʾ and the like every reader has the lengths
     // of līn; the original engine has no entry where the last letter is hamzah.
+    // The finished engine leaves the dāl of ṣād, an opening letter, unnamed.
+    else if (a.rule.startsWith("qalqalah") && source?.letter.base === SAD && source.word.letters.every((letter) => !letter.vowel && !letter.tanwin)) why = "opening-sad-ends-in-dal";
     else if (a.rule === "madd-lin" && source && stopAt === source.word.index && HAMZA_FAMILY.has(source.word.letters[source.index + 1]?.base ?? 0)) why = "lin-before-final-hamzah-at-stop";
     else if (a.rule === "madd-lin" && source && source.word.letters.slice(source.index + 1).some((letter) => letter.silent === "always")) why = "lin-across-silent-carrier-at-stop";
     else if ((a.rule === "rawm" || a.rule === "ishmam") && source?.letter.base === HEH &&

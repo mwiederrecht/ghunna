@@ -28,6 +28,40 @@ function previousSound(reading: Reading, from: number, word: number): { item: Re
   return undefined;
 }
 
+const VOWEL = { fatha: "fatḥah", damma: "ḍammah", kasra: "kasrah" } as const;
+const LONG = { fatha: "a long ā", damma: "a long ū", kasra: "a long ī" } as const;
+
+/** What this rāʾ stands on, as the ear meets it here. */
+function cause(reading: Reading, index: number, own: "fatha" | "damma" | "kasra" | undefined, heavyLetterAfter: boolean): string {
+  const item = reading.items[index]!;
+  if (item.kind !== "consonant") return "";
+  if (own) {
+    const vowel = reading.items.slice(index + 1).find((x) => x.kind === "vowel" && sameOrigin(item.origin, x.origin));
+    if (vowel?.kind === "vowel" && (vowel.quality === "imala" || vowel.quality === "taqlil")) return "its vowel inclines";
+    return `it has ${VOWEL[own]}`;
+  }
+  const still = item.stopTail ? "sākin at this stop" : "sākin", previous = previousSound(reading, index, item.origin.word);
+  if (!previous) return still;
+  if (previous.item.kind === "wasl") return `${still} after a connecting hamzah, whose kasrah is not the word's own`;
+  if (previous.item.kind === "vowel") {
+    const { vowel, length, quality } = previous.item;
+    return `${still} after ${quality === "imala" || quality === "taqlil" ? "an inclined alif" : length === "long" ? LONG[vowel] : VOWEL[vowel]}${heavyLetterAfter ? ", but before a heavy letter" : ""}`;
+  }
+  if (previous.item.kind === "consonant" && previous.item.base === YEH) return `${still} after a still yāʾ`;
+  const before = previousSound(reading, previous.index, item.origin.word)?.item;
+  return `${still} after a still letter${before?.kind === "vowel" ? ` with ${VOWEL[before.vowel]} before it` : before?.kind === "wasl" ? " at the head of the word" : ""}`;
+}
+
+/** 357: a stop with rawm keeps the vowel, and with it the weight in connection. */
+function withRawmWeight(annotation: Annotation, item: ReadingItem): Annotation {
+  if (item.kind !== "consonant" || !item.stopTail || item.stopMethod === "rawm") return annotation;
+  const vowel = item.sourceVowel ?? (item.sourceTanwin === "kasr" ? "kasra" : item.sourceTanwin === "damm" ? "damma" : undefined);
+  if (vowel !== "kasra" && vowel !== "damma") return annotation;
+  annotation.derivation += `; a stop with rawm keeps its ${VOWEL[vowel]} and its weight in connection, ${vowel === "kasra" ? "light" : "heavy"}`;
+  annotation.otherCitations = [...annotation.otherCitations ?? [], { text: "shatibiyyah", lines: [357] }];
+  return annotation;
+}
+
 /** Basic rāʾ weight; recitation-specific options can replace this pass. */
 export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] {
   const out: Annotation[] = [];
@@ -40,6 +74,7 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
     const ownVowel = vowelAfter(reading, index);
     let rule: HafsRuleId = ownVowel === "kasra" ? "ra-tarqiq" : "ra-tafkhim";
     let flagged = false;
+    let heavyLetterAfter = false;
     let firqChoice: "tarqiq" | "tafkhim" | undefined;
     if (!ownVowel) {
       const previous = previousSound(reading, index, item.origin.word);
@@ -54,7 +89,7 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
               firqChoice = params?.raFirq ?? "tarqiq";
               rule = firqChoice === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim";
             } else if (nextVowel === "kasra") flagged = true;
-            else rule = "ra-tafkhim";
+            else { rule = "ra-tafkhim"; heavyLetterAfter = true; }
           }
         }
       } else if (item.stopTail && previous?.item.kind === "consonant" && previous.item.sakin) {
@@ -86,14 +121,15 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
         const selected = rawm ? item.sourceVowel === "kasra" ? "tarqiq" : "tafkhim" : preferred ?? normal;
         const result = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
         result.wajh = {selected, options: rawm ? [selected] : normal === "tarqiq" ? ["tarqiq","tafkhim"] : ["tafkhim","tarqiq"]};
-        result.derivation = rawm ? "Rawm preserves the connected vowel and its weight." :
-          yasr ? "Both weights are transmitted when the final yāʾ is omitted at a stop (al-Nashr II, 109–110)." :
-          "Both weights are transmitted when a still emphatic intervenes between kasrah and the stopped rāʾ (al-Nashr, chapter on rāʾ).";
-        out.push(result);
+        result.derivation = rawm ? "rawm keeps the vowel of connection and with it the weight (357)" :
+          yasr ? "both weights are transmitted where the final yāʾ is left out at a stop (al-Nashr II, 109–110)" :
+          "both weights are transmitted where a still heavy letter stands between kasrah and the stopped rāʾ (al-Wāfī on 355–357, al-Nashr on the rāʾ)";
+        out.push(withRawmWeight(result, item));
         return;
       }
     }
     const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
+    annotation.derivation = `rāʾ ${annotation.trigger.letters}: ${cause(reading, index, ownVowel, heavyLetterAfter)} → ${rule === "ra-tarqiq" ? "tarqīq (light)" : "tafkhīm (heavy)"}`;
     const followingInclination = reading.inclinations?.find((choice) => choice.rule === "taqlil" &&
       choice.origin.word === item.origin.word && choice.origin.letter > item.origin.letter &&
       !reading.items.some((x) => (x.kind === "consonant" || x.kind === "hamzah") && x.origin.word === item.origin.word &&
@@ -113,7 +149,7 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       annotation.citation = { text: "shatibiyyah", lines: [350, 351] };
     }
     if (flagged) annotation.confidence = "flagged";
-    out.push(annotation);
+    out.push(withRawmWeight(annotation, item));
   });
   return out;
 }

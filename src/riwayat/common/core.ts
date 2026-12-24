@@ -1,3 +1,4 @@
+import type { BasmalahWay } from "./surah-join.js";
 import { spanSources, type WordSpan } from "./word-spans.js";
 import type { Annotation } from "../../annotation.js";
 import type { AnnotateOptions } from "../../engine.js";
@@ -68,6 +69,8 @@ export interface SharedAnnotateOptions extends AnnotateOptions {
   readonly precedingRef?: {surah: number; ayah: number};
   readonly followingRef?: {surah: number; ayah: number};
   readonly joinBasmalah?: boolean;
+  /** How the basmalah stands between the two sūrahs, when it is read. */
+  readonly basmalahWay?: BasmalahWay;
   readonly alignedSourceGroups?: readonly WordSpan[];
   readonly alignedFollowingGroups?: readonly WordSpan[];
   readonly alignedPrecedingGroups?: readonly WordSpan[];
@@ -124,7 +127,7 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateO
     })() : undefined;
     const initial = { ...profile.read(verse.text, readingInput(verse, boundaries), opts),
       ...(opts.verseRef ? { verseRef: opts.verseRef } : {}), ...(opts.nextSurah !== undefined ? { nextSurah: opts.nextSurah } : {}),
-      ...(following ? { following } : {}), ...(surahPerformance ? {surahPerformance} : {}), saktAfterWord: new Set(sakt) };
+      ...(following ? { following } : {}), ...(surahPerformance ? {surahPerformance} : {}), ...(opts.basmalahWay ? { basmalahWay: opts.basmalahWay } : {}), saktAfterWord: new Set(sakt) };
     const preceding = opts.precedingText && !opts.startFresh && (opts.precedingRef || opts.verseRef?.ayah !== 1) ? (() => {
       const previousVerse = tokenize(opts.precedingText!, { profile: profile.inputProfile });
       const { alignedSourceGroups: _groups, nextSurah: _nextSurah, alignedSourceWords: _aligned, alignedFollowingWords: _next, alignedPrecedingWords, followingText: _following, precedingText: _preceding, stopAt: _stop, verseRef: _ref, ...remaining } = opts;

@@ -24,10 +24,10 @@ describe("Qālūn's anā before hamzah", () => {
   });
   it("names both readings before kasrah and avoids a duplicate madd", () => {
     const text = "أَنَا إِلَّا", source = "أَنَا۠ إِلَّا", reading = read(text, source);
-    expect(qalunAnaRules(reading, QALUN)).toContainEqual(expect.objectContaining({ wajh: { selected: "ithbat", options: ["ithbat", "hadhf"] } }));
+    expect(qalunAnaRules(reading, QALUN)).toContainEqual(expect.objectContaining({ wajh: { selected: "ithbat-2", options: ["ithbat-2", "ithbat-4", "hadhf"] } }));
     expect(maddRules(reading, QALUN).some((a) => a.range[0] === reading.anaReadings?.[0]?.origin.range[0])).toBe(false);
     const qasr = { ...QALUN, anaKasra: "hadhf" as const };
-    expect(qalunAnaRules(read(text, source, qasr), qasr)).toContainEqual(expect.objectContaining({ rule: "silent", wajh: { selected: "hadhf", options: ["ithbat", "hadhf"] } }));
+    expect(qalunAnaRules(read(text, source, qasr), qasr)).toContainEqual(expect.objectContaining({ rule: "silent", wajh: { selected: "hadhf", options: ["ithbat-2", "ithbat-4", "hadhf"] } }));
   });
   it("does not link before a non-hamzah or across a stop", () => {
     expect(qalunAnaRules(read("أَنَا نَذِيرٌ", "أَنَا۠ نَذِيرٌ"), QALUN)).toEqual([]);
