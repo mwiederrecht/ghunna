@@ -36,13 +36,14 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
       const dagger = letters[index + 2];
       if (lam && seat && [YEH, ALEF_MAKSURA].includes(seat.base) &&
           (lam.vowel === "fatha" || (lam.vowel === null && lam.shadda))) {
-        const stopOnly = seat.tanwin === "fath" || dagger?.base !== DAGGER_ALIF;
+        const tanwin = seat.tanwin === "fath" || lam.tanwin === "fath"; // written on either letter
+        const stopOnly = tanwin || dagger?.base !== DAGGER_ALIF;
         const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
         const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
         const lastWord = word.index === verse.words.length - 1;
-        const head = lastWord && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah) && !seat.tanwin;
+        const head = lastWord && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah) && !tanwin;
         if (stopOnly && !stopped) emit(lam, "taghliz", "in connection the alif is omitted before tanwīn or the next sākin; the open lām after ṣād is heavy", true, ["taghliz"], both ? "wasl" : undefined, [359, 360]);
-        if ((!stopOnly || stopped || both) && (!lastWord || !!opts.verseRef || seat.tanwin)) {
+        if ((!stopOnly || stopped || both) && (!lastWord || !!opts.verseRef || tanwin)) {
           const selected = head || choices.dhawat === "taqlil" ? "tarqiq" : "taghliz";
           const options = head ? ["tarqiq"] : availableDhawat(choices).map((x) => x === "fath" ? "taghliz" : "tarqiq");
           const context = stopOnly && both ? "waqf" as const : undefined;

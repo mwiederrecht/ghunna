@@ -327,6 +327,6 @@ describe("Warsh pass", () => {
   }, 180_000);
 
   it.skipIf(!existsSync(path))("records every uncovered mark in the reproducible corpus audit", async () => {
-    expect(readFileSync("RESIDUE-WARSH.md", "utf8")).toBe(await renderWarshMarkAudit());
+    expect(readFileSync("reports/warsh-mark-audit.md", "utf8")).toBe(await renderWarshMarkAudit());
   }, 180_000);
 });

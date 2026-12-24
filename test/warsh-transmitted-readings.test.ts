@@ -38,7 +38,7 @@ describe("transmitted readings alongside choices valid under current settings", 
         const a = annotations.find(x => x.rule === "madd-badal" && x.derivation.includes("Ibn Barrī 79"))!;
         expect(a.counts).toBe(2);
         expect(a.transmittedReadings?.map(r => r.reading)).toEqual(["2 ḥarakāt"]);
-        expect(a.derivation).toContain("disputes the longer transmission");
+        expect(a.derivation).toContain("consensus for qaṣr");
       }
   });
   it("names both ordinary līn lengths even when taḥrīrāt filters wajh", () => {

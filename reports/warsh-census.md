@@ -66,4 +66,4 @@ Sanity checks identify opening-letter annotations in all 29 sūrahs with fawāti
 | ya-idafah | 195 | 195 |
 | ya-zaidah | 47 | 47 |
 
-The text contains 6335 maddah signs and 575 small mīm signs. Among continuation annotations, 2034 are marked as muttaṣil (2029 overlap a maddah), and 590 are iqlāb (574 overlap a small mīm). These overlap figures are diagnostics, not precision or recall. The full mark audit and limitations are in [RESIDUE-WARSH.md](../RESIDUE-WARSH.md).
+The text contains 6335 maddah signs and 575 small mīm signs. Among continuation annotations, 2034 are marked as muttaṣil (2029 overlap a maddah), and 590 are iqlāb (574 overlap a small mīm). These overlap figures are diagnostics, not precision or recall. The full comparison is in [the mark audit](warsh-mark-audit.md).

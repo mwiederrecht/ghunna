@@ -59,6 +59,6 @@ const report = `# Warsh annotation census\n\n` +
   `| Rule | Continue | Stop at verse end |\n| --- | ---: | ---: |\n` +
   rules.map((r) => `| ${r} | ${totals[r] ?? 0} | ${stopTotals[r] ?? 0} |`).join("\n") +
   `\n\nThe text contains ${allMaddah} maddah signs and ${allMeem} small mīm signs. Among continuation annotations, ${maddAnnotated} are marked as muttaṣil (${maddMarked} overlap a maddah), and ${iqlabAnnotated} are iqlāb (${iqlabMarked} overlap a small mīm). ` +
-  `These overlap figures are diagnostics, not precision or recall. The full mark audit and limitations are in [RESIDUE-WARSH.md](../RESIDUE-WARSH.md).\n`;
+  `These overlap figures are diagnostics, not precision or recall. The full comparison is in [the mark audit](warsh-mark-audit.md).\n`;
 if (process.argv.includes("--write")) writeFileSync("reports/warsh-census.md", report);
 console.log(JSON.stringify({ verses: corpus.size, openingSurahs: recognized, articleYaSites, nudhurSites, nakirSites, totals, stopTotals, maddAnnotated, maddMarked, allMaddah, iqlabAnnotated, iqlabMarked, allMeem }, null, 2));

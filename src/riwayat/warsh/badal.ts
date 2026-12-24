@@ -115,7 +115,7 @@ export function fixedHamzaBadal(verse: TokenizedVerse, opts: AnnotateOptions, ch
       const name = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
       out.push({ rule: "madd-badal", name, range: [waw.start, madd.end],
         trigger: { letters: chars.slice(madd.start, madd.end).join(""), description: name.english },
-        derivation: "the selected alif in the yuʾākhidh family is qaṣr (2 counts); the poem’s wording and Ibn Barrī 79 report disagreement; the poem’s ordinary badal lengths are 2, 4 or 6. Al-Wāfī on 171–175 disputes the longer transmission and reports consensus for qaṣr",
+        derivation: "the selected alif in the yuʾākhidh family is qaṣr (2 counts); the poem’s wording and Ibn Barrī 79 report disagreement; the poem’s ordinary badal lengths are 2, 4 or 6. Al-Dānī (quoted in al-Nashr I, p. 340) and al-Wāfī on 171–175 report consensus for qaṣr",
         citation: { text: "shatibiyyah", lines: [171, 172, 174] }, waqfDependent: false, confidence: "certain", counts: 2 });
     }
     for (let i = 0; i + 3 < letters.length; i++) {

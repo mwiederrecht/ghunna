@@ -47,7 +47,7 @@ export function transmittedReadings(annotations: Annotation[], verse: TokenizedV
       // The rule deliberately implements only qaṣr. Its derivation records
       // the contrary report and al-Wāfī's objection without advertising an
       // alternative that no engine setting can select.
-      readings = [poem("2 ḥarakāt", [174], "al-Wāfī reports consensus for qaṣr")];
+      readings = [poem("2 ḥarakāt", [174], "al-Dānī and al-Wāfī report consensus for qaṣr")];
     } else if (a.rule === "madd-badal" && a.tahrirat && !lines.includes(193)) {
       readings = [2, 4, 6].map(n => poem(`${n} ḥarakāt`, [171, 172], "subject to the combination rules"));
     } else if (a.rule === "madd-lin-mahmuz" && lines.includes(182)) {
