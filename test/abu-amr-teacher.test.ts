@@ -217,7 +217,7 @@ describe.skipIf(!corpusPresent).each(BOTH)("from surah to surah (100 to 107), %s
     for (let s = 1; s < 114; s++) for (const way of s === 8 ? ["waqf", "sakt", "wasl"] as const : ["sakt", "wasl", "basmalah"] as const) {
       const change: Change = s === 8 ? { beforeBaraa: way as "waqf" } : { surahBoundary: way as "sakt" }, p: Place = [s, last(s), 0];
       expect(annotated(who, p, {}, change).annotations.find((a) => a.rule === "surah-boundary")?.wajh, `${s} ${way}`)
-        .toEqual({ selected: way, options: s === 8 ? ["waqf", "sakt", "wasl"] : ["sakt", "wasl", "basmalah"] });
+        .toEqual({ selected: way === "basmalah" ? "basmalah-waqf-waqf" : way, options: s === 8 ? ["waqf", "sakt", "wasl"] : ["sakt", "wasl", "basmalah-waqf-waqf", "basmalah-waqf-wasl", "basmalah-wasl-wasl"] });
       if (way === "basmalah") for (const [afterSurah, afterBasmalah] of [["stop", "stop"], ["stop", "join"], ["join", "join"]] as const)
         expect(annotated(who, p, { basmalah: { text: BASMALAH, afterSurah, afterBasmalah } }, change).basmalah?.annotations.length).toBeGreaterThan(5);
       if (way === "wasl") expect(annotated(who, [s + 1, 1, 0], { previousSurahWasl: true }, change).annotations.length).toBeGreaterThan(0);

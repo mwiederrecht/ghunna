@@ -117,7 +117,10 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       const qitr = intervenes && item.sourceVowel === "kasra", misr = intervenes && !qitr;
       const yasr = !!reading.lexicalChoices?.some(c => c.rule === "ya-zaidah" && c.origin.word === item.origin.word &&
         c.selected === "hadhf") && previous?.item.kind === "consonant" && previous.item.base === SEEN;
-      if (misr || qitr || yasr) {
+      // Asri and fa-asri with a cut hamzah lost their final yāʾ in the word itself.
+      const sin = previous?.item.kind === "consonant" && previous.item.base === SEEN && previous.item.sakin ? previousSound(reading, previous.index, item.origin.word) : null;
+      const asri = item.sourceVowel === "kasra" && sin?.item.kind === "vowel" && sin.item.vowel === "fatha" && reading.items.slice(0, sin.index).reverse().find((i) => i.kind !== "omitted")?.kind === "hamzah";
+      if (misr || qitr || yasr || asri) {
         const preferred = misr ? params.raMisrStop : qitr ? params.raQitrStop : params.raZaidahStop;
         const normal = misr ? "tafkhim" : "tarqiq";
         const rawm = item.stopMethod === "rawm";
@@ -125,7 +128,7 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
         const result = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
         result.wajh = {selected, options: rawm ? [selected] : normal === "tarqiq" ? ["tarqiq","tafkhim"] : ["tafkhim","tarqiq"]};
         result.derivation = rawm ? "rawm keeps the vowel of connection and with it the weight (357)" :
-          yasr ? "both weights are transmitted where the final yāʾ is left out at a stop (al-Nashr II, 109–110)" :
+          yasr || asri ? "both weights are transmitted where the final yāʾ is left out at a stop (al-Nashr II, 109–110)" :
           "both weights are transmitted where a still heavy letter stands between kasrah and the stopped rāʾ (al-Wāfī on 355–357, al-Nashr on the rāʾ)";
         out.push(withRawmWeight(result, item));
         return;

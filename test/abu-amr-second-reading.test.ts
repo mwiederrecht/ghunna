@@ -55,6 +55,18 @@ describe.skipIf(!HERE)("the small mergers (255-290)", () => {
 });
 
 describe.skipIf(!HERE)("the lengths (168-182)", () => {
+  // 176: "at the sukun of a stop two ways are established", which al-Wafi reads as six and four; two counts is a third
+  // way that is not so established. 180-181 say the same of a lin letter, and Nashr I 298 puts the long before the short
+  // where the great merger stills the letter.
+  it("before a letter stilled by the stop or by the merger the long comes first and the short last", () => {
+    const order = (xs: Annotation[], rule: string) => pick(xs, rule)?.wajh?.options.map((x) => parseInt(x, 10));
+    for (const who of BOTH) {
+      expect(order(on(who, 1, 3, 2, { stopAt: 2 }), "madd-arid-lissukun"), who).toEqual([6, 4, 2]);
+      expect(order(on(who, 2, 2, 2, { stopAt: 2 }), "madd-lin"), who).toEqual([6, 4, 2]);
+      expect(pick(on(who, 1, 3, 2, { stopAt: 2 }), "madd-arid-lissukun")!.counts, who).toBe(6);
+    }
+    expect(order(on("s", 2, 199, 2), "madd-arid-lissukun")).toEqual([6, 4, 2]);
+  });
   it("the explanation of a munfasil of two counts does not say four or five", () => {
     for (const who of BOTH) {
       const madd = pick(on(who, 2, 3, 2), "madd-munfasil")!;
@@ -91,11 +103,24 @@ describe.skipIf(!HERE)("stopping on the ends of words (365-386)", () => {
 
 describe.skipIf(!HERE)("inclination (291-338)", () => {
   // Al-Nashr II 80 takes the count of al-Basrah for Abu Amr, where this is a verse head, and so inclines it a little
-  // (316); al-Dani takes the first count of al-Madinah, where it is none (Ghayth on Ta Ha and al-Naziat gives both).
+  // (316); al-Dani takes the first count of al-Madinah, where it is none (Ghayth on al-Naziat gives both, and says the Maghribi teachers leave it open).
   it("fa-amma man tagha names both ways, by the two counts", () => {
     for (const who of BOTH) {
       const inclined = pick(on(who, 79, 37, 2), "taqlil");
       expect([...(inclined?.wajh?.options ?? [])].sort(), who).toEqual(["fath", "taqlil"]);
+    }
+  });
+});
+
+const ASRI = [[11, 80, 8], [15, 65, 0], [20, 76, 5], [26, 52, 4], [44, 22, 0]] as const;
+describe.skipIf(!HERE)("the weight of ra (343-358)", () => {
+  // Nashr II 110-111, after "an asri": so too "fa-asri" for who cuts the hamzah. Who does not count the passing sukun makes
+  // the ra light; who counts it may make it heavy, or light to show the ya that was dropped. The same is said of yasri,
+  // where the library already names both.
+  it("asri and fa-asri have both weights at a stop, like yasri", () => {
+    for (const who of BOTH) for (const [s, a, w] of ASRI) {
+      const ra = on(who, s, a, w, { stopAt: w }).find((x) => x.rule === "ra-tarqiq" || x.rule === "ra-tafkhim");
+      expect([...(ra?.wajh?.options ?? [])].sort(), `${who} ${s}:${a}`).toEqual(["tafkhim", "tarqiq"]);
     }
   });
 });

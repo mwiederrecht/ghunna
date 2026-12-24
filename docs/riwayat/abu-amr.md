@@ -111,7 +111,7 @@ refused.
 | `maddArid`, `maddLinStop` | **6**, 4, 2 (`qasr` for līn) | A long and a līn vowel before a letter stilled by a stop or by the great merger (176). |
 | `maddMuttasilStop` | **4**, 6 | Stop on a hamzah after a long vowel (176). |
 | `fawatihAyn`, `openingMimNaql` | **6**, 4; **6**, 2 | ʿAyn in the openings; the mīm before the Name in Āl ʿImrān (177–178). |
-| `raFirq`, `raQitrStop`, `raZaidahStop` | **`tarqiq`**, `tafkhim` | *firq*, *al-qiṭr*, and *yasr* at a stop (349–357). |
+| `raFirq`, `raQitrStop`, `raZaidahStop` | **`tarqiq`**, `tafkhim` | *firq*; at a stop *al-qiṭr*, and *yasr*, *asr*, *fa-asr* without their yāʾ (349–357; al-Nashr II 110–111). |
 | `raMisrStop` | **`tafkhim`**, `tarqiq` | Stop on *Miṣr* (355–357). |
 | `stopVowel` | **`sukun`**, `rawm`, `ishmam` | Where the letter allows it (365–373). |
 | `stopHaKinayah` | **`restricted`**, `allow-all` | Rawm and ishmām on the pronoun (374–375). |
