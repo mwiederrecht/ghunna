@@ -173,4 +173,3 @@ The four muttaṣil candidates have source-confirmed fatḥ tanwīn; the opening
 ## Flagged stop-dependent annotations at verse endings
 
 These are emitted by the default verse-end stop. Arbitrary internal `stopAt` positions are not enumerated here; the original-vowel and lexical stop classifications still require review.
-

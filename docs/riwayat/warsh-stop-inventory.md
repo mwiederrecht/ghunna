@@ -15,6 +15,23 @@ exceptional `allow-all` approach named explicitly. Al-Wāfī on Shāṭibiyyah
 The spelling identifies a candidate; the pronominal form and its vowel must
 also be established.
 
+The ordinary rawm inventory moves from 14,286 to 17,566: 3,610 sites are
+added and 330 removed. The ordinary ishmām inventory moves from 6,842 to
+9,067: 2,248 are added and 23 removed. The additions include independently
+identified lexical and pronominal hāʾs and original doubled-yāʾ endings;
+the removals are junction vowels or other endings that the stop analysis
+does not establish as original. Al-Wāfī on 372–375 distinguishes original
+case/building vowels, pronominal hāʾ and vowels introduced at a junction.
+There are also 402 new `ishmam (allow-all)` sites, all ḍammah pronominal
+hāʾs in the restricted preceding-sound classes above (17 → 419).
+
+Seven additional fresh-start badal comparisons are all *al-īmān*: 9:23:12,
+40:9:13, 42:49:12, 49:7:16, 49:11:32, 49:14:11 and 58:21:25. Starting on
+its moving article lām changes the badal analysis; starting on hamzat
+al-waṣl preserves the other way (171–172, 230–233). The additional article
+start is *al-ism* at 49:11:29, whose two starts are also specified in the
+stop/start tests.
+
 Seventeen of the additions are verse-final: 69:24, 69:30–32, 70:11–14,
 80:24, 80:35–37, 84:6–7, 84:10 and 101:5,7. With the previously covered
 80:34, that gives 18 sites affected by `stopHaKinayah: allow-all` in the

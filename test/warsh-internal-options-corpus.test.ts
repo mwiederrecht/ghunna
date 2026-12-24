@@ -8,12 +8,15 @@ import {loadRiwayahCorpus} from '../src/riwayat/common/kfgqpc-corpus.js';
 const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 // Shāṭibiyyah 176, 179–181, 183–184, 226, 233, 355–357, 361–362,
 // 374–375, 965–966. Values compare permitted individual readings; the
-// separate passage tests exercise al-Qāḍī's stricter combinations.
+// separate passage tests exercise al-Qāḍī's stricter combinations. The
+// changed stop-vowel classes and seven al-īmān starts are accounted for in
+// docs/riwayat/warsh-stop-inventory.md, with al-Wāfī 372–375 and 230–233.
 const expected = {
   "available:rawm": {
-    "sites": 14286,
+    "sites": 17566,
     "examples": [
       "1:1@0",
+      "1:1@1",
       "1:1@2",
       "1:2@0",
       "1:2@1",
@@ -23,25 +26,24 @@ const expected = {
       "1:4@1",
       "1:4@3",
       "1:7@0",
-      "1:7@1",
-      "2:1@0"
+      "1:7@1"
     ]
   },
   "available:ishmam": {
-    "sites": 6842,
+    "sites": 9067,
     "examples": [
       "1:1@0",
       "1:4@1",
       "1:4@3",
       "2:1@2",
       "2:5@3",
+      "2:6@1",
       "2:6@10",
       "2:6@11",
       "2:7@3",
       "2:9@2",
-      "2:9@7",
-      "2:9@8",
-      "2:10@9"
+      "2:9@4",
+      "2:9@7"
     ]
   },
   "madd-arid-lissukun": {
@@ -79,41 +81,41 @@ const expected = {
     ]
   },
   "available:rawm (allow-all)": {
-    "sites": 673,
+    "sites": 1879,
     "examples": [
       "2:1@5",
       "2:18@4",
       "2:19@8",
       "2:21@12",
+      "2:22@11",
       "2:24@25",
       "2:25@29",
       "2:25@32",
       "2:25@36",
+      "2:26@6",
       "2:26@11",
-      "2:35@6",
-      "2:36@3",
-      "2:36@6"
+      "2:27@11"
     ]
   },
   "waqf-vowel": {
-    "sites": 673,
+    "sites": 1879,
     "examples": [
       "2:1@5",
       "2:18@4",
       "2:19@8",
       "2:21@12",
+      "2:22@11",
       "2:24@25",
       "2:25@29",
       "2:25@32",
       "2:25@36",
+      "2:26@6",
       "2:26@11",
-      "2:35@6",
-      "2:36@3",
-      "2:36@6"
+      "2:27@11"
     ]
   },
   "fresh:hamzat-wasl": {
-    "sites": 955,
+    "sites": 956,
     "examples": [
       "2:7@7",
       "2:10@6",
@@ -147,7 +149,7 @@ const expected = {
     ]
   },
   "fresh:madd-badal": {
-    "sites": 172,
+    "sites": 179,
     "examples": [
       "2:7@7",
       "2:61@11",
@@ -192,20 +194,20 @@ const expected = {
     ]
   },
   "available:ishmam (allow-all)": {
-    "sites": 17,
+    "sites": 419,
     "examples": [
+      "2:63@9",
+      "2:72@1",
+      "2:74@16",
+      "2:80@6",
+      "2:94@1",
+      "2:109@9",
+      "2:111@8",
+      "2:113@9",
       "2:123@3",
-      "2:130@3",
-      "2:269@10",
-      "2:282@27",
-      "4:156@10",
-      "4:156@12",
-      "4:156@32",
-      "7:52@9",
-      "7:143@5",
-      "7:143@25",
-      "12:34@2",
-      "16:103@5"
+      "2:125@21",
+      "2:125@24",
+      "2:130@3"
     ]
   },
   "ra-tafkhim": {

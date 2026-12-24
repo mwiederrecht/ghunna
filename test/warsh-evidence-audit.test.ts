@@ -22,6 +22,11 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     }
     expect(result.families.silent.mixed.some(x=>x.reason.includes("marks the final alif after wāw"))).toBe(true);
     expect(result.families.silent.mixed.some(x=>x.reason.includes("and its predecessor confirm the original qaṭʿ"))).toBe(true);
+    // All 568 final maqṣūrah alifs are followed by independently aligned
+    // waṣl in both source editions; 7:97 is the separately cited farsh.
+    expect(result.families.silent.mixed.filter(x=>x.reason.startsWith("both independently aligned source editions identify the following waṣl"))).toHaveLength(568);
+    for(const family of ["silent","naql-carrier"] as const)
+      expect(result.families[family].mixed.find(x=>x.ref==="7:97@4")?.reason).toContain("al-Wāfī on 692");
     expect(result.families["naql-carrier"].mixed.some(x=>x.reason.includes("confirms a sākin article lām"))).toBe(true);
     if(existsSync("vendor/riwayat/kfgqpc/hafs/hafsData_v18.json")){
       for(const ref of ["2:3@80","3:167@215"])

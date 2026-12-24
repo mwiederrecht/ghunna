@@ -26,7 +26,7 @@ function choices(a: Annotation, reading: string): Partial<RiwayahParams> {
   }
   if (a.rule === "dhawat-al-ya") return { dhawatAlYa: reading as "fath" | "taqlil" };
   if (a.rule === "taqlil" || a.rule === "ra-tarqiq" && ["fath", "taqlil"].includes(reading)) return { jarJabbar: reading as "fath" | "taqlil", arakahum: reading as "fath" | "taqlil" };
-  if (a.rule === "ra-tarqiq" || a.rule === "ra-tafkhim") return { raTanwinFath: reading as "tafkhim" | "tarqiq", raHayran: reading as "tafkhim" | "tarqiq", raMisrStop: reading as "tafkhim" | "tarqiq", raQitrStop: reading as "tafkhim" | "tarqiq", raFirq: reading as "tafkhim" | "tarqiq" };
+  if (a.rule === "ra-tarqiq" || a.rule === "ra-tafkhim") return { raTanwinFath: reading as "tafkhim" | "tarqiq", raHayran: reading as "tafkhim" | "tarqiq", raMisrStop: reading as "tafkhim" | "tarqiq", raQitrStop: reading as "tafkhim" | "tarqiq", raFirq: reading as "tafkhim" | "tarqiq", raZaidahStop: reading as "tafkhim" | "tarqiq" };
   if (a.rule === "lam-tarqiq" || a.rule === "lam-taghliz") return { lamAlifSeparated: reading as "taghliz" | "tarqiq", lamStop: reading as "taghliz" | "tarqiq", dhawatAlYa: reading === "taghliz" ? "fath" : "taqlil" };
   if (a.rule === "ya-idafah") return { mahyaya: reading as "sukun" | "fath" };
   if (a.rule === "taamanna") return { taamanna: reading as "ishmam" | "ikhtilas" };

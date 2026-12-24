@@ -114,9 +114,11 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
   // against 460, 704–705 and al-Nashr I:452–457. The interrogative alifs no longer acquire an
   // extra ordinary badal label (al-Budūr, Yūnus; Ghayth pp. 293–294).
   // Soft assertions report every mismatch without changing pass/fail.
-  // Four final yāʾ seats add one always-silent label per mode; the
-  // hamzah remains pronounced (al-Nashr I:451, corpus seat test).
-  expect.soft(defaultTotals).toEqual({continue:151254,stop:152302,both:159085});
+  // The merged stop package and the source-backed natural, naql and silent
+  // classes account for these totals. The natural alifs follow al-Wāfī on
+  // 168–170; the 568 dropped maqṣūrah alifs follow 335–336, and aw-amina
+  // follows 226 and 692. The comparison covers all verses and three modes.
+  expect.soft(defaultTotals).toEqual({continue:153437,stop:154549,both:161391});
   for(const [i,spec] of cases.entries()){
     const actual=found[i]!;const label=`${spec.key}=${spec.value} (${spec.mode})`;
     expect.soft(actual.verses,label).toBe(spec.verses);expect.soft(actual.ranges,label).toBe(spec.ranges);

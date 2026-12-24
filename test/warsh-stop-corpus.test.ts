@@ -268,11 +268,14 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
         return JSON.stringify({ ...rest, ...(wajh ? { wajh: { selected: wajh.selected } } : {}) });
       };
       const beforeRemote=remote(connected.annotations), afterRemote=remote(stopped.annotations);
-      const beforeCore=beforeRemote.map(core).sort(), afterCore=afterRemote.map(core).sort();
+      const beforeEntries=beforeRemote.map(a=>({key:core(a),annotation:a}));
+      const afterEntries=afterRemote.map(a=>({key:core(a),annotation:a}));
+      const afterByCore=new Map(afterEntries.map(entry=>[entry.key,entry.annotation]));
+      const beforeCore=beforeEntries.map(entry=>entry.key).sort(), afterCore=afterEntries.map(entry=>entry.key).sort();
       if (JSON.stringify(beforeCore)!==JSON.stringify(afterCore) && failures.length<20)
         failures.push(`${ref}: remote rule, selection or count changed`);
-      else for (const before of beforeRemote) {
-        const after=afterRemote.find(a=>core(a)===core(before));
+      else for (const {key,annotation:before} of beforeEntries) {
+        const after=afterByCore.get(key);
         if (!after) continue;
         const alternativesChanged=JSON.stringify(before.wajh?.options)!==JSON.stringify(after.wajh?.options);
         const metadataChanged=before.tahrirat!==after.tahrirat || JSON.stringify(before.transmittedReadings)!==JSON.stringify(after.transmittedReadings);

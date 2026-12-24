@@ -1,8 +1,11 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { expect,it } from "vitest";
 import { tokenize } from "../src/tokenizer.js";
 import { alignmentLedger,compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
 import { weakAlignmentAudit } from "../tools/riwayat/weak-alignment-audit.js";
+import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
+import { annotateVerse } from "../src/verse.js";
+import { WARSH_AZRAQ } from "../src/riwayah.js";
 
 it("uses source-only signs to explain Ḥafṣ spelling conventions",()=>{
   const t=(s:string)=>tokenize(s).words[0]!,k=(s:string)=>tokenize(s,{profile:"kfgqpc"}).words[0]!;
@@ -26,14 +29,26 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       // editions; neither a changed spelling nor an unavailable source is hidden.
       // The two āl-āna words each contribute a continuation and stop row:
       // the corrected first alif is no longer counted as ordinary badal.
-      expect(result.weakSource.counts).toEqual({exact:1297,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
+      // Five previously missing natural alifs now agree in each mode; two
+      // other words gain that alif in addition to ṣilah or ibdāl evidence.
+      // The resulting net change is -6 exact weak rows (al-Wāfī 168–170,
+      // 291–294; mīm ṣilah 112 and sākin-hamzah ibdāl 214–215).
+      expect(result.weakSource.counts).toEqual({exact:1291,"iqlab-sign":4,"maddah-sign":2,"both-signs":0,different:0,unavailable:0});
       const verified=new Set(weakAlignmentAudit(true).verified.map(x=>x.ref));
       const weakRows=result.differences.filter(x=>x.evidence.startsWith("weak alignment"));
-      expect(weakRows).toHaveLength(1303);
+      expect(weakRows).toHaveLength(1297);
       for (const ref of ["10:51:6:continue", "10:51:6:stop", "10:91:0:continue", "10:91:0:stop"]) {
         const row = weakRows.find(x => x.ref === ref);
         expect(row && [row.target, row.hafs, row.source], ref).toEqual([1, 2, ref.replace(/:(?:continue|stop)$/u, "")]);
       }
+      for (const word of ["2:27:5","2:257:9","4:46:17","5:23:11","9:76:5"]) for (const mode of ["continue","stop"])
+        expect(weakRows.some(row=>row.ref===`${word}:${mode}`),`${word}:${mode}`).toBe(false);
+      for (const [word,evidence] of [["2:241:16","mīm ṣilah"],["6:125:7","sākin first-radical hamzah"]] as const)
+        for (const mode of ["continue","stop"]) {
+          const row=weakRows.find(x=>x.ref===`${word}:${mode}`);
+          expect(row && [row.target,row.hafs],`${word}:${mode}`).toEqual([2,1]);
+          expect(row?.evidence).toContain(evidence);
+        }
       expect(weakRows.map(x=>x.ref.replace(/:(?:continue|stop)$/u,"")).filter(ref=>!verified.has(ref))).toEqual([]);
       expect(result.weakSource.exceptions.map(x=>`${x.ref}:${x.kind}`)).toEqual([
         "3:48:25:continue:iqlab-sign","3:48:25:stop:iqlab-sign",
@@ -50,7 +65,9 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     for(const ref of ["2:5:5:continue","2:66:6:continue"])
       expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("changed hamzah and mīm ṣilah");
     for(const ref of ["12:36:7:continue","12:36:13:continue"])
-      expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("inclination and opened possessive yāʾ");
+      // The alif now has an explicit two-count label in both readings; the
+      // remaining difference is the opened possessive yāʾ before qaṭʿ.
+      expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("opened possessive yāʾ");
     for(const ref of ["3:51:7:continue","6:15:13:continue","61:14:13:continue"])
       expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("opened possessive yāʾ");
     expect(result.differences.find(d=>d.ref==="43:23:0:continue")?.evidence).toContain("1023");
@@ -68,10 +85,22 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.differences.find(d=>d.ref==="46:31:14:continue")?.evidence).toContain("before a silent wāw");
     for(const ref of ["3:20:13:continue","3:80:20:continue","5:118:6:continue","36:22:0:continue"])
       expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("second same-word hamzah replaced");
-    for(const ref of ["2:6:7:continue","2:15:4:continue","2:18:18:continue","2:23:12:continue","2:57:17:continue","8:26:11:continue","20:72:5:continue"])
-      expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("same long vowel, represented by an inclination-family annotation");
-    for(const ref of ["20:11:8:stop","79:16:5:stop"])
-      expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("872–873");
+    const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
+    for(const [surah,ayah,index] of [[2,6,7],[2,15,4],[2,18,18],[2,23,12],[2,57,17],[8,26,11],[12,36,7],[12,36,13],[20,72,5]] as const) {
+      const text=corpus.get(surah,ayah)!,word=tokenize(text,{profile:"kfgqpc"}).words[index]!;
+      const annotations=annotateVerse(surah,ayah,{corpus,riwayah:WARSH_AZRAQ}).annotations;
+      const inclination=annotations.find(a=>["taqlil","dhawat-al-ya","fath-ra"].includes(a.rule)&&a.range[0]>=word.start&&a.range[1]<=word.end)!;
+      const vowel=word.letters.filter(l=>[0x0627,0x0649,0x0670].includes(l.base)&&inclination.range[0]<=l.start&&inclination.range[1]>=l.end).at(-1)!;
+      expect(annotations.filter(a=>a.rule==="madd-tabii"&&a.counts===2&&a.range[0]<=vowel.start&&a.range[1]>=vowel.end),`${surah}:${ayah}:${index}`).toHaveLength(1);
+    }
+    for(const [surah,ayah,index] of [[20,11,8],[79,16,5]] as const) {
+      // Ṭuwā's final alif has a natural two-count label at the stop as
+      // well; its wāw is consonantal (872–873; al-Wāfī on those lines).
+      const text=corpus.get(surah,ayah)!,word=tokenize(text,{profile:"kfgqpc"}).words[index]!,vowel=word.letters.at(-1)!;
+      const stopped=annotateVerse(surah,ayah,{corpus,riwayah:WARSH_AZRAQ,mode:"stop"}).annotations;
+      expect(stopped.filter(a=>a.rule==="madd-tabii"&&a.counts===2&&a.range[0]<=vowel.start&&a.range[1]>=vowel.end),`${surah}:${ayah}`).toHaveLength(1);
+      expect(result.differences.some(d=>d.ref===`${surah}:${ayah}:${index}:stop`)).toBe(false);
+    }
     for(const ref of ["2:139:13:continue","4:161:23:continue"])
       expect(result.differences.find(d=>d.ref===ref)?.evidence).toContain("candidate changed hamzah and mīm ṣilah");
     for(const ref of ["2:245:2:continue","2:246:2:continue"])

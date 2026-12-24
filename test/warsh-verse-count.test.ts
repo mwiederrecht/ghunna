@@ -19,8 +19,8 @@ it.skipIf(!corpus)('does not incline the true yāʾ of qarrī at 19:25',()=>{
  expect(w).toBeDefined();
  expect(v.annotations.filter(a=>['taqlil','dhawat-al-ya','fath-ra'].includes(a.rule)&&a.range[0]<w!.end&&a.range[1]>w!.start)).toEqual([]);
 });
-// Known stop-package defect: restoredInclination conflates qarrī with qurā.
-it.skipIf(!corpus).fails('does not incline the true yāʾ of qarrī when stopping on the word',()=>{
+// Qarrī ends in true long ī, not the alif restored in qurā (335–336).
+it.skipIf(!corpus)('does not incline the true yāʾ of qarrī when stopping on the word',()=>{
  const connected=annotateVerse(19,25,{riwayah:WARSH_AZRAQ,corpus:corpus!});
  const w=tokenize(connected.text,{profile:'kfgqpc'}).words.find(x=>tanwinSkeleton(x).endsWith('قري'))!;
  const stopped=annotateVerse(19,25,{riwayah:WARSH_AZRAQ,corpus:corpus!,stopAt:w.index});
@@ -63,8 +63,9 @@ it.skipIf(!corpus)('inventories true long-yāʾ candidates at internal stops',as
   }
   if(i%100===99)await new Promise<void>(resolve=>setImmediate(resolve));
  }
- // Known stop-module false positive, tracked by the preceding regression.
- expect(candidates).toBe(3361);expect(falseSites).toEqual(['19:25@2']);
+ // A true long ī or ū is not a restored alif of yāʾ origin (al-Wāfī
+ // on 291–294 and 335–336); this includes qarrī and the dhikrī class.
+ expect(candidates).toBe(3361);expect(falseSites).toEqual([]);
 },180_000);
 it.skipIf(!corpus)('marks restored verse-ending alifs as stop-dependent',()=>{
  // Shāṭibiyyah 314–315, 335–336; al-Wāfī on those lines.

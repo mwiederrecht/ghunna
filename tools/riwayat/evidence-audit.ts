@@ -401,6 +401,18 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
         const sourceBackedSilence=(a:typeof annotations[number]):string|undefined=>{
           const independentLettersForSilence=independentWord?.letters;
           const sourceRef=independentPosition?`${row.sura_no}:${independentPosition.ayah}:${independentPosition.word.index}`:undefined;
+          if(a.derivation.startsWith("this final alif, written as maqṣūrah") && letter===word.letters.at(-1) &&
+            letter.base===ALEF_MAKSURA && word.letters.at(-2)?.vowel==="fatha" &&
+            a.citation.lines.includes(335) && a.citation.lines.includes(336)) {
+            const next=words[word.index+1];
+            const independentNext=next&&independent?.get(`${row.sura_no}:${row.aya_no}`)?.[next.index]?.letters[0];
+            const tanzilNext=next&&aligned?.[next.index]?.letters[0];
+            if(independentNext?.base===HAMZAT_WASL && tanzilNext?.base===HAMZAT_WASL)
+              return "both independently aligned source editions identify the following waṣl; al-Wāfī on 335–336 explains omission of the final alif before its sākin";
+          }
+          if(ref==="7:97@4" && a.citation.lines.includes(692) && a.derivation.startsWith("the hamzah following aw") &&
+             tanwinSkeleton(word)==="اوامن" && annotations.some(x=>x.rule==="naql"&&x.range[0]===word.letters[1]?.start&&x.range[1]===letter.end))
+            return "al-Wāfī on 692 and al-Budūr on al-Aʿrāf name Nāfiʿ's sākin wāw in aw-amina and Warsh's transfer of the following hamzah";
           if(a.derivation.startsWith("this word-final long vowel is omitted before the following connecting hamzah") &&
             a.citation.lines.includes(168) && a.citation.lines.includes(226))
             return "al-Wāfī on 168 and 226 and al-Budūr on qālū al-āna describe omission of a final long vowel before a connecting hamzah, including after naql";
@@ -472,6 +484,8 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
           const paired=companion&&sourceBackedSilence(companion);
           if(paired)return paired;
           const naqlAnnotation=annotations.find(x=>x.rule==="naql"&&x.range[0]<=letter.start&&letter.start<x.range[1]);
+          if(ref==="7:97@4" && naqlAnnotation?.citation.lines.includes(692) && tanwinSkeleton(word)==="اوامن")
+            return "al-Wāfī on 692 and al-Budūr on al-Aʿrāf name Nāfiʿ's sākin wāw in aw-amina and Warsh's transfer of the following hamzah";
           if(naqlAnnotation?.derivation.startsWith("the following verse begins with qaṭʿ hamzah; its vowel transfers to the preceding tanwīn") &&
             naqlAnnotation.citation.lines.includes(226) && independentWord && originalSakinEvidence(independentWord)) {
             const next=independent?.get(`${row.sura_no}:${row.aya_no+1}`)?.[0]?.letters[0];
