@@ -2,7 +2,7 @@ import { tokenize, type Word } from "../../tokenizer.js";
 import type { RiwayahCorpus } from "./kfgqpc-corpus.js";
 import { alignWords } from "./word-alignment.js";
 import { tanwinSkeleton } from "./tanwin-key.js";
-import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 
 type Indexed = { ayah: number; index: number; word: Word };
 const cache = new WeakMap<RiwayahCorpus, Map<number, Map<number, Array<Word | undefined>>>>();
@@ -91,7 +91,11 @@ function closeGaps(target: readonly Indexed[], source: readonly Indexed[], rows:
         if (place) places.set(both, place);
         pairs.push([i + a, both]); b++; joined++; continue;
       }
-      pairs.push([i + a, own]);
+      // Whether a feminine tāʾ is written closed or open is the edition's own.
+      const closed = word.letters.at(-1)?.base === TEH_MARBUTA && own.letters.at(-1)?.base === TEH, place = places.get(own);
+      const lexicalWord = closed ? { ...own, letters: own.letters.map((l, k) => k === own.letters.length - 1 ? { ...l, base: TEH_MARBUTA } : l) } : own;
+      if (closed && place) places.set(lexicalWord, place);
+      pairs.push([i + a, lexicalWord]);
     }
     if (words.length - split === lexical.length - joined) for (const [k, word] of pairs) set(k, word);
     i = end - 1;

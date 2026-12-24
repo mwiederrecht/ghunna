@@ -43,6 +43,7 @@ export function stopRules(reading: Reading): Annotation[] {
         annotation.name = { arabic: "الوقف بالهاء على التاء المرسومة مفتوحة", transliteration: "al-waqf bi-l-hāʾ ʿalā al-tāʾ al-maftūḥah", english: "stop with hāʾ on a tāʾ written open" };
         annotation.trigger = { ...annotation.trigger, description: annotation.name.english };
         annotation.derivation = `this feminine tāʾ is written open (${annotation.trigger.letters}): stopping here reads it as a sākin hāʾ`;
+        annotation.wajh = { selected: "ha", options: ["ha"] };
       }
       out.push(annotation);
     }

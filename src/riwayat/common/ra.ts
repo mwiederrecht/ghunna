@@ -79,6 +79,9 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
     // Merged into another letter (yaghfir lakum) the rāʾ is not heard.
     const target = item.mergedInto && nextConsonant(reading, index)?.sound;
     if (target && (target.kind !== "consonant" || target.base !== REH)) return;
+    // In a full great merger only the second rāʾ sounds, with its own weight
+    // (118). With rawm the first keeps part of its vowel and is weighed by it.
+    if (item.greatMerger === "merged") return;
     if (item.geminated) out.push(emitRule(reading, "ra-takrir", item.origin, item.origin.range[1]));
     const ownVowel = vowelAfter(reading, index);
     let rule: HafsRuleId = ownVowel === "kasra" ? "ra-tarqiq" : "ra-tafkhim";

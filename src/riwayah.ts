@@ -204,6 +204,35 @@ export interface RiwayahParams {
   salsilaStop?: "qasr" | "madd";
   /** Stop realization of feminine words written with an open tāʾ. */
   feminineOpenTaStop?: "ta" | "ha";
+  /** Al-Dūrī's hāʾ in yarḍahu (164). */
+  yardahuHa?: "sukun" | "sila";
+  /** Al-Dūrī in bāriʾkum, yaʾmurkum, yanṣurkum and yushʿirkum (454–455). */
+  barikum?: "sukun" | "ikhtilas";
+  /** The added yāʾ of akramani and ahānani in connection (428). */
+  akramani?: "hadhf" | "ithbat";
+  /** Al-Sūsī's added yāʾ in fa-bashshir ʿibādi (439). */
+  bashshirIbad?: "hadhf" | "fath";
+  /** Abū ʿAmr's separating alif before a second hamzah with ḍammah (200). */
+  dammaHamzaFasl?: "no-fasl" | "fasl";
+  /** Al-lāʾī with a sākin yāʾ for the hamzah, or with the hamzah softened (965). */
+  allai?: "ibdal" | "tashil";
+  /** That yāʾ before yaʾisna: kept apart or merged (131). */
+  laiYaisna?: "izhar" | "idgham";
+  /** Abū ʿAmr's yā bushrāya in Yūsuf (775–776). */
+  bushraya?: "fath" | "imala" | "taqlil";
+  /** Al-Dūrī's sākin rāʾ before lām (279–280). */
+  raLam?: "idgham" | "izhar";
+  /** Al-Sūsī's rāʾ whose inclined alif drops before a sākin (335). */
+  raBeforeSakin?: "imala" | "fath";
+  /** Stop on mā or on the lām in māli hādhā and its like (381). */
+  maLiStop?: "ma" | "lam";
+  /** Stop on the whole of waykaʾanna or on its kāf (384). */
+  waykaannaStop?: "whole" | "kaf";
+  /** Fa-ammā man ṭaghā for Abū ʿAmr (79:37), a verse head in one count only. */
+  manTagha?: "fath" | "taqlil";
+  /** The two stop readings of tatrā (337–338) and of kiltā. */
+  tatraStop?: "fath" | "imala";
+  kiltaStop?: "fath" | "taqlil";
   /** Two transmitted approaches to rawm/ishmām on pronominal hāʾ. */
   stopHaKinayah?: "restricted" | "allow-all";
   /** Shuʿbah's two readings of innahā / annahā in al-Anʿām 109 (658). */
@@ -266,3 +295,21 @@ const IBN_KATHIR: Omit<RiwayahParams, "id" | "name"> = {
 };
 export const BAZZI: RiwayahParams = { id: "bazzi-shatibiyyah", name: { arabic: "البزي عن ابن كثير من الشاطبية", english: "al-Bazzī ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "izhar" };
 export const QUNBUL: RiwayahParams = { id: "qunbul-shatibiyyah", name: { arabic: "قنبل عن ابن كثير من الشاطبية", english: "Qunbul ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "idgham" };
+/** Experimental. Al-Dūrī joins at the pace of two or four counts (168–170). */
+export const DURI_ABU_AMR: RiwayahParams = {
+  id: "duri-abu-amr-shatibiyyah",
+  name: { arabic: "الدوري عن أبي عمرو من طريق الشاطبية", english: "al-Dūrī ʿan Abī ʿAmr (al-Shāṭibiyyah)" },
+  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [6, 4], maddLazim: 6,
+  // 176 and 180–181: long and middle are the two known ways at a stop.
+  maddArid: 6, maddLinStop: 6,
+  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "qul-aw-damma", mimJam: "sukun", saadDhikr: "idgham", noonYasin: "izhar", noonQalam: "izhar",
+  surahBoundary: "sakt", feminineOpenTaStop: "ha",
+};
+
+/** Experimental. Al-Sūsī has the great merger and two counts only. */
+const { maddMunfasilOptions: _alDuriHasTwo, ...SHARED_BY_BOTH } = DURI_ABU_AMR;
+export const SUSI: RiwayahParams = {
+  ...SHARED_BY_BOTH,
+  id: "susi-abu-amr-shatibiyyah",
+  name: { arabic: "السوسي عن أبي عمرو من طريق الشاطبية", english: "al-Sūsī ʿan Abī ʿAmr (al-Shāṭibiyyah)" },
+};

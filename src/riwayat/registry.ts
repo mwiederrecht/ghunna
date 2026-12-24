@@ -17,6 +17,7 @@ const SLIPS: Readonly<Record<string, readonly TextSlip[]>> = {
   "bazzi-shatibiyyah": TEXT_SLIPS.bazzi, "qunbul-shatibiyyah": TEXT_SLIPS.qunbul,
 };
 export const textSlips = (id: string): readonly TextSlip[] | undefined => Object.hasOwn(SLIPS, id) ? SLIPS[id] : undefined;
+import { annotateDuri, annotateSusi } from "./abu-amr/engine.js";
 
 export type RiwayahPass = (verse: TokenizedVerse, opts: AnnotateOptions) => Annotation[];
 
@@ -25,6 +26,8 @@ const SHARED: Readonly<Record<string, RiwayahPass>> = {
   "shubah-shatibiyyah": annotateShubah,
   "bazzi-shatibiyyah": annotateBazziPartial,
   "qunbul-shatibiyyah": annotateQunbulPartial,
+  "duri-abu-amr-shatibiyyah": annotateDuri,
+  "susi-abu-amr-shatibiyyah": annotateSusi,
 };
 
 export const usesSharedCore = (id: string) => Object.hasOwn(SHARED, id);

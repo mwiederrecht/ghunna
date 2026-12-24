@@ -56,6 +56,9 @@ follows Warsh's published names.
 | Merger of a letter into its like | `idgham-mithlayn`; plural and root mīm, `idgham-shafawi` |
 | Merger into a near letter | `idgham-riwayah` with `idghamFamily` |
 | Clear where another reader merges | `izhar-riwayah` |
+| Vowel shortened where no merger follows | `ikhtilas` |
+| Stop on an open tāʾ | `waqf-ta-maftuha`, with `ha` selected for those who change it |
+| Any other stop that differs from the writing | `waqf-rasm` |
 | Link of hāʾ or mīm | `sila-ha-kinayah`, `sila-mim-jam` |
 | Its absence | named only where the poem names an exception or gives a choice (`qasr-ha-kinayah`; `sila-mim-jam` with `sukun` selected) |
 | Possessive yāʾ | `ya-idafah` at the 212 disputed places (387–419), open or still, joined and stopped; none where all readers agree |
