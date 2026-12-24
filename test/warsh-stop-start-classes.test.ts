@@ -120,4 +120,25 @@ describe.skipIf(!corpus)("starts and stops of particular words", () => {
       expect(found.some(x => x.rule === "silent" && x.range[0] === letters.at(-1)!.start)).toBe(true);
     }
   });
+
+  // Al-Jazariyyah 101: a verb whose third letter has no lasting ḍammah starts
+  // with kasrah. The lām of these twelve words is a root letter, so the
+  // rules of the article's lām do not apply to it.
+  it("keeps the article's labels off the twelve verbs whose root begins with lām", () => {
+    const VERBS = [[3,13,6],[3,155,5],[3,166,3],[8,41,26],[8,45,3],[28,7,0],[33,68,5],[37,142,0],[41,25,7],[54,12,3],[57,13,13],[75,28,0]] as const;
+    for (const [s, a, i] of VERBS) {
+      const words = tokenize(corpus!.get(s, a)!, { profile: "kfgqpc" }).words, word = words[i]!;
+      const lam = word.letters.findIndex(l => l.base === 0x0644), prefixed = lam === 2;
+      const alif = word.letters[lam - 1]!, passage = cut(s, a, i);
+      const runs = [annotateVerse(s, a, { corpus: corpus!, riwayah }), annotateVerse(s, a, { corpus: corpus!, riwayah, stopAt: i }),
+        annotateVerse(s, a, { corpus: corpus!, riwayah, ...(i ? { stopAt: i - 1 } : { startFresh: true }) })].map(x => ({ found: x.annotations, from: 0 }));
+      runs.push({ found: annotate(passage, { riwayah, startFresh: true }), from: word.start });
+      for (const [n, { found, from }] of runs.entries()) {
+        expect(found.filter(x => ["lam-qamariyyah", "lam-shamsiyyah"].includes(x.rule) && x.range[0] >= word.start - from && x.range[1] <= word.end - from), `${s}:${a} ${n}`).toEqual([]);
+        const wasl = found.filter(x => x.rule === "hamzat-wasl" && x.range[0] === alif.start - from);
+        expect(wasl.map(x => x.confidence), `${s}:${a} ${n}`).toEqual(["certain"]);
+        if (!prefixed && n >= 2) expect(wasl[0]!.derivation).toContain("kasrah");
+      }
+    }
+  });
 });

@@ -21,8 +21,7 @@ function precedingVowel(word: Word | undefined): Vowel | undefined {
   return undefined;
 }
 
-/** Iʾti with its endings, īdhan and uʾtumina, which al-Wāfī names on 171–175
- * and 214–215. No word beginning with qaṭʿ has these letters and a sākin second. */
+/** Iʾti with its endings, īdhan and uʾtumina, which al-Wāfī names on 171–175. No word beginning with qaṭʿ has these letters and a sākin second. */
 export function namedRootHamzaWasl(word: Word): boolean {
   const second = word.letters[1];
   return !!second && isSakin(second) && /^(?:ايت(?:نا|وني|وا|يا)?|ايذن|اوتمن)$/u.test(tanwinSkeleton(word));

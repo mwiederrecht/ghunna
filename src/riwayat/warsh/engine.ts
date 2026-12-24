@@ -94,6 +94,10 @@ function droppedLink(verse: TokenizedVerse, link: Letter, lines: number[]): Anno
     citation: { text: "shatibiyyah", lines }, waqfDependent: true, confidence: "certain" };
 }
 
+/** Iltaqā, iltaqaṭa, iltaqama, iltaffa, iltamasa, ilʿan and ilghaw: the lām
+ * after hamzat al-waṣl begins the root and is not the article. */
+const ROOT_LAM_VERB = /^(?:التق(?:[يى]|تا|يتم|طه|مه)|التفت|التمسوا|العنهم|الغوا)$/u;
+
 /**
  * Evaluate each performance separately so that an ending, its junction
  * and its reading choices always come from the same performance.
@@ -233,6 +237,15 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     // resembles an article after naql.
     const nonArticle = /^(?:الق|القى|القي|القوا|القيا|الحقنا|الف|الفافا|الهىكم|الهيكم|الوان|الون)(?:ه|هم|ها|هما|هن|كم|ك|نا)?$/u.test(lexical);
     if (nonArticle) continue;
+    if (ROOT_LAM_VERB.test(lexical)) {
+      // At the head of the word the start vowel is given with the other verbs below.
+      const wasl = RULE_META["hamzat-wasl"];
+      if (i > 0) out.push({ rule: "hamzat-wasl", name: wasl.name, range: [alif.start, alif.end],
+        trigger: { letters: sounding(alif.start, alif.end), description: wasl.name.english },
+        derivation: "the connecting hamzah of this verb is omitted after the letter joined before it; the lām is a root letter, not the article",
+        citation: { text: "shatibiyyah", lines: [174] }, otherCitations: [{ text: "jazariyyah", lines: [100, 101] }], waqfDependent: false, confidence: "certain" });
+      continue;
+    }
     const relative = ["الذي", "الذين", "التي", "الي"].includes(lexical);
     // The encoding writes the doubled article/root lām of al-layl once;
     // it also omits the expected shadda in this shafāʿah form.
@@ -296,7 +309,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const farshIttaba = bases === "اتبع" && second.shadda && !!verse.words[word.index + 1] &&
       tanwinSkeleton(verse.words[word.index + 1]!) === "سببا";
     const sourceWasl = opts.alignedSourceWords?.[word.index]?.letters[0]?.base === HAMZAT_WASL;
-    const certainWasl = sourceWasl || namedRootHamzaWasl(word) || farshIttaba || !!extraWasl?.includes(765);
+    const certainWasl = sourceWasl || ROOT_LAM_VERB.test(bases) || namedRootHamzaWasl(word) || farshIttaba || !!extraWasl?.includes(765);
     const nominal = /^(?:ابن|ابنه|امر|اثن|اسم)/u.test(bases);
     const incidentalDamm = weakPluralWasl(word);
     const vowel = !nominal && !incidentalDamm && (passiveWaslDamma(word) || word.letters[2]?.vowel === "damma") ? "ḍammah" : "kasrah";

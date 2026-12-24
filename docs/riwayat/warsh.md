@@ -167,6 +167,10 @@ For the recognized pronominal hāʾ vocabulary, `restricted` follows the first a
 
 ### Starts and vowel length
 
+In twelve verbs the lām after hamzat al-waṣl begins the root, as in *iltaqā*, *iltaffat* and *ilʿan*. They start with kasrah (al-Jazariyyah 101) and take no label of the article’s lām.
+
+The imperatives *iʾti* and *īdhan* with their endings, and *uʾtumina*, start with a long vowel of two counts alone (174). They are recognized in a passage cut out of its verse too. A start on *al-ism* (49:11) has two ways, *a-lismu* and *lismu*. Al-Wāfī on 233 allows both to every reader and *al-Nashr* I, p. 416 prefers the first. `startOnNaqlArticle` selects between them.
+
 At 2:282, stopping after word 14 starts word 15 afresh. The opening hamzat al-waṣl takes ḍammah. The replacement receives `ibdal-hamzah` and `madd-badal` fixed at two (174, 214–215). In connection the preceding kasrah determines the substitute, with `madd-tabii` of two. Stopping on the word itself leaves that initial length intact. A substitution immediately before a consonant made sākin by the stop follows 176.
 
 Ṭuwā has no tanwīn for Nāfiʿ (872–873). Its alif sounds before the wāw in 20:12 and drops before the connecting hamzah in 79:17. Both stops restore the long vowel. The wāw of the name is consonantal.
@@ -181,7 +185,7 @@ The [letter-level diagnostic](../../reports/warsh-letter-ledger.md) is provision
 
 A stop restores every final alif dropped before tanwīn or a connecting hamzah. If it is written as yāʾ it takes fatḥ or taqlīl, except in the five words of 296: *ʿalā*, *ilā*, *ḥattā*, *ladā* and *mā zakā*. *Al-aqṣā*, *aqṣā* and *ṭaghā* are written with alif and belong with them (291, 335–338). The choice is filtered by al-Qāḍī’s table under the default practice. After rāʾ and at the verse endings of the eleven sūrahs taqlīl is fixed. At *kiltā* (18:33) the grammarians differ over the alif. *Al-Nashr* II, p. 79 accepts both readings and leans to fatḥ. The engine selects fatḥ and names both.
 
-A stop makes a last moving wāw after ḍammah, or yāʾ after kasrah, a long vowel of two counts. *Huwa*, *hiya* and *yaʿfuwa* all follow this (*al-Nashr* I, p. 352). After hamzah the restored yāʾ is a badal with its three lengths, as in *ābāʾī* (12:38), *duʿāʾī* (71:6) and *shurakāʾī* (18:52) (*al-Nashr* I, pp. 343–344, by analogy). With rawm the letter keeps part of its vowel and has no length.
+A stop makes a last moving wāw after ḍammah, or yāʾ after kasrah, a long vowel of two counts. *Huwa*, *hiya* and the six verbs like *yaʿfuwa*, written with a silent alif, all follow this (*al-Nashr* I, p. 352). After hamzah the restored yāʾ is a badal with its three lengths, as in *ābāʾī* (12:38), *duʿāʾī* (71:6) and *shurakāʾī* (18:52) (*al-Nashr* I, pp. 343–344, by analogy). With rawm the letter keeps part of its vowel and has no length.
 
 A stop also silences the small wāw or yāʾ which links a pronoun or plural mīm. An opening letter is recited as its name, so a stop on it offers neither rawm nor a second length.
 

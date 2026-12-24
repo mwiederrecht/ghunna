@@ -8,9 +8,9 @@ These are annotation counts across 6,214 verses with `WARSH_AZRAQ`. The comparis
 
 | Mode | Before | After |
 | --- | ---: | ---: |
-| `continue` | 153,437 | 156,072 |
-| `stop` | 154,549 | 157,227 |
-| `both` | 161,391 | 164,069 |
+| `continue` | 153,437 | 156,070 |
+| `stop` | 154,549 | 157,225 |
+| `both` | 161,391 | 164,067 |
 
 The next table lists every class that changed in these modes.
 
@@ -26,18 +26,20 @@ The next table lists every class that changed in these modes.
 | The link of a plural mīm or a pronoun is `silent` where the word is stopped on | 41 at verse ends | 111–112, 158–159. |
 | A stop on a word whose long vowel is itself a badal no longer offers a shorter length | 24 at verse ends | *Al-Nashr* I, p. 361; *Ghayth*, p. 58. |
 | Full-yāʾ endings at 87:1, 87:11, 92:15 and 92:17 have two counts at a stop | 4 | 168–170, 335–336. |
+| The lām of *wa-lʿanhum* (33:68) and *wa-lghaw* (41:25) loses `lam-qamariyyah` | 2 | It is a root letter, not the article. |
 | *Sudan* (75:35) regains its inclined alif at the stop | 1 | 296, 337–338. |
 | Citations corrected: heavy lām in connection, inclination restored at a stop, repeated line numbers | 9, 5 and about 120 | 359–360, 296 and 367–373. The reading is unchanged. |
 
 Inside the verse and at fresh starts, these classes also changed.
 
-- A last moving wāw after ḍammah or yāʾ after kasrah is a long vowel of two counts at a stop, as in *huwa* and *hiya* (*al-Nashr* I, p. 352). After hamzah it has the three badal lengths (I, pp. 343–344).
+- A last moving wāw after ḍammah or yāʾ after kasrah is a long vowel of two counts at a stop, as in *huwa*, *hiya* and *yaʿfuwa* (*al-Nashr* I, p. 352). After hamzah it has the three badal lengths (I, pp. 343–344).
 - Every alif written as yāʾ regains its inclination at a stop, except in the five words of 296. *Al-aqṣā*, *aqṣā* and *ṭaghā* belong with them. *Kiltā* names both readings.
 - A stop on an opening letter offers neither rawm nor a second length.
 - No stop lengthening where a moving letter stands before the last one: *ḥimārika*, *wa-bi-dārihi* and *fal-yuwaddi* (176).
 - Both weights of rāʾ at a stop on *fa-sri*, and on *al-jawār* in all three sūrahs (*al-Nashr* II, pp. 105, 110–111).
 - No rawm on the vowel which only joins two words in *jāhid* (9:74, 66:9) and *iltaffat* (75:28) (373).
 - A fresh start names the vowel wherever the first letter is printed without one (360 starts).
+- *Iʾti*, *īdhan*, *uʾtumina* (174) and *al-ism* (233; *al-Nashr* I, p. 416) start with certain labels in a passage cut out of its verse as well.
 - A sūrah joined to the basmalah ends as it sounds before bāʾ (20:134, 47:39, 93:11, 94:8, 96:20).
 - Rawm and ishmām are offered on a final hamzah whose written carrier is silent, as in *al-malaʾu* and *tilqāʾi* (370).
 - With tashīl, the interrogative *āl-dhakarayn* and *āllāhu* have no length on the softened hamzah (193).
