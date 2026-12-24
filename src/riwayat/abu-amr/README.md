@@ -64,35 +64,24 @@ with `npm run riwayat:fetch`. Without them these tests are skipped.
 - Before a merger, after a still consonant (156, 157): the shortened vowel
   first, as the poem prefers. The full merger is the older school.
 
-## For the connection to the core
+## On the shared core
 
-1. Text. The base is the text of al-Duri, with `inputProfile: "kfgqpc"`, the
-   Basran verse count (6217 verses) and an alignment to Hafs where shared
-   tables need one. For al-Susi read the underlying word from al-Duri, or undo
-   his printed mergers first: his text leaves out the vowels that merge.
-2. Words. Place rows fit `indexFarsh`: `at` is surah, verse and word of the
-   text of al-Duri. A `"word"` or `"stem"` row needs a key by sound, not by
-   spelling. A row with several forms needs a parameter. These are the
-   choices: `yardahu` (al-Duri), `bari'kum`, `ya'murkum` and its family
-   (al-Duri), `ni'imma`, `akramani` and `ahanani`, `al-la'i`, the three words
-   with a second hamza on damma, `bushraya`, `ta'manna`, `fa-bashshir ibad`
-   (al-Susi), the still ra before lam (280, al-Duri), stop on `ataniya`,
-   munfasil 2 or 4 (al-Duri) with the ha of `ha-antum`
-   (`haAntumMaddPairs`), a joined surah.
-3. Order of the links: word readings; the hamza of `sakin-hamza.ts` for
-   al-Susi; the great merger; then small mergers, two hamzas, inclination.
-   The merger looks at the sound after the hamza has changed (*rasu shayban*),
-   and inclination stays although the kasra is lost (154).
-4. `withGreatMergers` takes a policy per pair. `greatIdghamSites` needs whole
-   words and the next word, since the named words decide (122 to 153). It also
-   needs to know that a silent letter is written between the two (*ana*). Its
-   sites carry the paired options of length, rawm and ishmam. Do not multiply
-   the lists. Mim before ba is hidden, not merged.
-5. New output: a merger of a moving letter with ishmam or rawm, taqlil beside
-   imalah, a shortened vowel (ikhtilas), a dropped first hamza with its two
-   lengths (208), a softened hamza after the separating alif.
-6. A verse end can join: 47 mergers of al-Susi and two changed hamzas lie across
-   two verses, and two mergers meet a basmala (13 and 14).
+`engine.ts` composes the profile and registers nothing itself; the page for
+users is `docs/riwayat/abu-amr.md`.
+
+1. `reading.ts` finds the row of a word by its place, its sounds or its stem,
+   and `letters.ts` writes those sounds on the bare printed letters. Words
+   without a row take the sounds of the aligned lexical word.
+2. `stream.ts` writes a reading back as sounds, so that the rules of this
+   folder, which work on whole words, serve as policies of the core
+   (`policies.ts`). `heard` gives a word as it sounds in the given state.
+3. Order: the question before the article; al-Susi's hamza after a connecting
+   hamza; mim and ha; stops by the script; inclination; two hamzas; the great
+   merger; the small mergers. The great merger looks at the sound after the
+   still hamza has changed, and inclination stays although the kasra is lost
+   (154).
+4. `explanations.ts` puts the lengths and causes of this reading in place of
+   the general ones.
 
 ## Open
 
