@@ -32,8 +32,9 @@ export interface RiwayahParams {
   maddMuttasilStopOptions?: readonly (4 | 6)[];
   maddLazim: number;
   saktSites: readonly SaktSite[];
-  /** Vowel used by an ordinary sākin before a connecting hamzah. */
-  waslSakinVowel?: "kasra" | "follow-start";
+  /** Vowel used by an ordinary sākin before a connecting hamzah: always
+   * kasrah, the vowel of the start, or kasrah but in qul and aw (495–497). */
+  waslSakinVowel?: "kasra" | "follow-start" | "qul-aw-damma";
   /** Qālūn's optional connection of plural mīm before a vowelled letter. */
   mimJam?: "sukun" | "sila";
   /** Qālūn's anā before a following hamzah with kasrah. */
@@ -84,6 +85,8 @@ export interface RiwayahParams {
   /** The great merger: full sukūn, with ishmām, or rawm instead of merging
    * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
   greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The words of the great merger with two ways (127–148). */
+  greatMergerNamed?: "idgham" | "izhar";
   /** The final dāl of the opening ṣād before dhikr in Maryam (282). */
   saadDhikr?: "izhar" | "idgham";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
