@@ -24,9 +24,43 @@ export interface RiwayahParams {
   name: { arabic: string; english: string };
   /** madd lengths in counts (ḥarakāt) */
   maddMunfasil: number;
+  /** Allowed durations, in preferred order, when the road offers a choice. */
+  maddMunfasilOptions?: readonly number[];
   maddMuttasil: number;
+  /** A final hamzah may offer a longer muttaṣil reading at a full stop. */
+  maddMuttasilStop?: 4 | 6;
+  maddMuttasilStopOptions?: readonly (4 | 6)[];
   maddLazim: number;
   saktSites: readonly SaktSite[];
+  /** Vowel used by an ordinary sākin before a connecting hamzah. */
+  waslSakinVowel?: "kasra" | "follow-start";
+  /** Qālūn's optional connection of plural mīm before a vowelled letter. */
+  mimJam?: "sukun" | "sila";
+  /** Qālūn's anā before a following hamzah with kasrah. */
+  anaKasra?: "madd" | "qasr";
+  /** Two Qālūn readings of bi-s-sūʾi illā. */
+  suiIlla?: "ibdal-idgham" | "tashil";
+  /** Qālūn's shortened vowel or sukūn in the named lexical families. */
+  /** Al-Ghayth at Āl ʿImrān 66 and 119. Short hā is also possible with four-count munfaṣil. */
+  haAntum?: 2 | 4;
+  /** Al-Wāfī on 1017, in connection before inna. */
+  rabbiFussilat?: "fath" | "sukun";
+  /** The two added yāʾs of al-dāʿi idhā daʿāni share a reading (436). */
+  daaiDaani?: "hadhf" | "ithbat";
+  /** Qālūn at al-talāq and al-tanād in Ghāfir (435). */
+  talaqTanad?: "hadhf" | "ithbat";
+  nimma?: "ikhtilas" | "sukun";
+  taaddu?: "ikhtilas" | "sukun";
+  yahiddi?: "ikhtilas" | "sukun";
+  yakhissimun?: "ikhtilas" | "sukun";
+  /** Qālūn's two hāʾ readings in yaʾtihi muʾminan. */
+  yatihiHa?: "qasr" | "sila";
+  /** Qālūn's two stop readings of ātāniya in al-Naml. */
+  ataniStop?: "ithbat" | "hadhf";
+  /** Qālūn's two readings of li-ahaba in Maryam. */
+  liAhaba?: "ya" | "hamza";
+  /** Qālūn's separating alif in a-ushhidū (43:18). */
+  ashhaduFasl?: "fasl" | "no-fasl";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
@@ -37,14 +71,29 @@ export interface RiwayahParams {
   maddBadal?: 2 | 4 | 6;
   /** Dhawāt al-yāʾ reading, subject to al-Azraq's taḥrīrāt. */
   dhawatAlYa?: "fath" | "taqlil";
+  /** Optional fatḥ or taqlīl in al-tawrāh. */
+  tawrah?: "fath" | "taqlil";
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
+  /** Treatment of the final nūn in yā-sīn before wa-l-qurʾān. */
+  noonYasin?: "idgham" | "izhar";
+  /** Qālūn's two transmitted readings at yalhath dhālika. */
+  yalhath?: "izhar" | "idgham";
+  /** Qālūn's two transmitted readings at irkab maʿanā. */
+  irkab?: "izhar" | "idgham";
+  /** The great merger: full sukūn, with ishmām, or rawm instead of merging
+   * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
+  greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The final dāl of the opening ṣād before dhikr in Maryam (282). */
+  saadDhikr?: "izhar" | "idgham";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
   nakhluqkum?: "complete" | "partial";
   /** Treatment of the second open hamzah in one word. */
   doubleHamzaFath?: "ibdal" | "tashil";
   /** Matching vowels in two words: omit to follow the written form. */
   doubleHamzaWords?: "ibdal" | "tashil";
+  /** Length before a changed cross-word hamzah, where both are transmitted. */
+  maddBeforeChangedHamza?: 2 | 4;
   /** Special third reading in hāʾulāʾi in at 2:30 (Madani count). */
   haulaiIn?: "ibdal" | "tashil" | "ibdal-ya";
   /** Special readings of al-bighāʾi in aradna (24:33). */
@@ -74,6 +123,8 @@ export interface RiwayahParams {
   alanBadal?: "qasr-only" | "three-lengths";
   /** The first madd of ʿādan al-ūlā: two transmitted badal policies. */
   ulaBadal?: "qasr-only" | "three-lengths";
+  /** Qālūn's three fresh-start readings at ʿādan al-ūlā. */
+  ulaStart?: "original" | "wasl-naql" | "lam-naql";
   /** Starting an article whose lām has received naql. */
   startOnNaqlArticle?: "hamzat-wasl" | "lam";
   /** Special treatment of the wāw of sawʾāt. */
@@ -110,12 +161,18 @@ export interface RiwayahParams {
   raMisrStop?: "tafkhim" | "tarqiq";
   /** The two stop weights in al-qiṭr. */
   raQitrStop?: "tafkhim" | "tarqiq";
+  /** Rāʾ before an additional yāʾ omitted at a stop, al-Nashr II, 109–110. */
+  raZaidahStop?: "tafkhim" | "tarqiq";
   /** The two weights of the sākin rāʾ in firq. */
   raFirq?: "tafkhim" | "tarqiq";
   /** The two transmissions in taʾmannā, Yūsuf 12:11. */
   taamanna?: "ishmam" | "ikhtilas";
   /** Stop method for the currently supported original-vowel endings. */
   stopVowel?: "sukun" | "rawm" | "ishmam";
+  /** Ḥafṣ's two stop readings of salāsila (Shāṭibiyyah 1093–1095). */
+  salsilaStop?: "qasr" | "madd";
+  /** Stop realization of feminine words written with an open tāʾ. */
+  feminineOpenTaStop?: "ta" | "ha";
   /** Two transmitted approaches to rawm/ishmām on pronominal hāʾ. */
   stopHaKinayah?: "restricted" | "allow-all";
 }
@@ -134,4 +191,13 @@ export const WARSH_AZRAQ: RiwayahParams = {
   id: "warsh-azraq-shatibiyyah",
   name: { arabic: "ورش عن نافع من طريق الأزرق من الشاطبية", english: "Warsh ʿan Nāfiʿ, al-Azraq (al-Shāṭibiyyah)" },
   maddMunfasil: 6, maddMuttasil: 6, maddLazim: 6, saktSites: [], inputProfile: "kfgqpc", maddLinMahmuz: 4, maddBadal: 4, dhawatAlYa: "taqlil", noonQalam: "idgham", doubleHamzaFath: "ibdal", sawatLin: "qasr", maddArid: 6, fawatihAyn: 6, jarJabbar: "taqlil", surahBoundary: "sakt",
+};
+
+/** Experimental partial Qālūn implementation. */
+export const QALUN: RiwayahParams = {
+  id: "qalun-abu-nashit-shatibiyyah",
+  name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
+  // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
+  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
+  saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };
