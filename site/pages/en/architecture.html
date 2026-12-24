@@ -68,11 +68,13 @@
 
 <section id="data">
   <h2>Layer 3: the rule data</h2>
-  <p><code>RULE_META</code> carries, for each of the 41 rules: canonical Arabic name,
+  <p><code>RULE_META</code> carries, for each of the 41 rules taken from the two poems: canonical Arabic name,
   transliteration, English gloss, derivation templates in English and Arabic, the source
   citation with line numbers, and the waqf-dependence flag. The poem transcriptions in
   <code>docs/sources/</code> are the citation targets; the
-  <a href="/rules">rule catalog</a> on this site is generated from this table, and a
+  <a href="/rules">rule catalog</a> on this site is generated from this table. The two
+  labels that belong to one word each (11:41 and 41:44) carry their name on the
+  annotation itself and have no entry in the table. A
   test suite enforces that the specification, the table and the engine agree.</p>
 </section>
 
@@ -80,14 +82,14 @@
   <h2>Proportions</h2>
   <div class="scroller"><table class="canon">
     <tr><th>component</th><th>lines</th><th>role</th></tr>
-    <tr><td>engine.ts</td><td class="mono">917</td><td>the interpreter: all rule conditions</td></tr>
+    <tr><td>engine.ts</td><td class="mono">1,114</td><td>the interpreter: all rule conditions</td></tr>
     <tr><td>rules/meta.ts</td><td class="mono">307</td><td>rule table: names, citations, derivations</td></tr>
-    <tr><td>tokenizer.ts</td><td class="mono">268</td><td>the letter model</td></tr>
+    <tr><td>tokenizer.ts</td><td class="mono">270</td><td>the letter model</td></tr>
     <tr><td>chars.ts, letters.ts</td><td class="mono">290</td><td>codepoint tables; letter profiles with makhraj and ṣifāt</td></tr>
     <tr><td>remainder</td><td class="mono">~300</td><td>public API, verse lookup, waqf marks, riwāyah data</td></tr>
-    <tr><td>tests</td><td class="mono">692</td><td>110 tests, including spec-engine sync</td></tr>
+    <tr><td>tests</td><td class="mono">1,086</td><td>188 tests, including spec-engine sync</td></tr>
   </table></div>
-  <p style="margin-top:1.2em">The verification apparatus (diff harness, oracle mapping,
-  drift reports) is larger than the library itself and lives in the private verification
-  workspace; the library ships only what a consumer runs.</p>
+  <p style="margin-top:1.2em">The comparison scripts and their reports are in the
+  repository under <code>tools/compare</code> and <code>reports</code>. The npm package
+  ships only what a consumer runs.</p>
 </section>

@@ -10,7 +10,7 @@ A row that fits no group makes the script fail. "Joined" is reading on past the 
 | group | spans | different words | who is right | what differs | source |
 |---|---|---|---|---|---|
 | R-001 incomplete merging | 4 | 4 | ghunna | still ṭāʾ before tāʾ in one word: merged, the heaviness kept; the reference has nothing | tuhfah 32-33; al-Mizan p. 141 |
-| R-002 allahumma | 5 | 1 | ghunna | the reference calls the lām of the Name a sun lām, in this word only | jazariyyah 43 |
+| R-002 allahumma | 5 | 1 | open | the reference calls the lām of the Name a sun lām, in this word only; the cited line gives our heavy or light label and does not settle this one | jazariyyah 43 |
 | R-003 particle hā or yā | 102 | 5 | ghunna | hā and yā are words of their own: separated madd; the reference says joined madd | tuhfah 44 |
 | R-004 long wāw and hamzah in one word | 6 | 3 | ghunna | one word: joined madd; the reference says separated madd | tuhfah 43 |
 | R-005 li-yasūʾū | 2 | 1 | ghunna | the small wāw is the word's own and a hamzah follows it: joined madd; the reference gives two counts | tuhfah 43 |
@@ -41,7 +41,7 @@ A row that fits no group makes the script fail. "Joined" is reading on past the 
 | group | spans | different words | who is right | what differs | source |
 |---|---|---|---|---|---|
 | R-001 incomplete merging | 4 | 4 | ghunna | still ṭāʾ before tāʾ in one word: merged, the heaviness kept; the reference has nothing | tuhfah 32-33; al-Mizan p. 141 |
-| R-002 allahumma | 5 | 1 | ghunna | the reference calls the lām of the Name a sun lām, in this word only | jazariyyah 43 |
+| R-002 allahumma | 5 | 1 | open | the reference calls the lām of the Name a sun lām, in this word only; the cited line gives our heavy or light label and does not settle this one | jazariyyah 43 |
 | R-003 particle hā or yā | 102 | 5 | ghunna | hā and yā are words of their own: separated madd; the reference says joined madd | tuhfah 44 |
 | R-004 long wāw and hamzah in one word | 6 | 3 | ghunna | one word: joined madd; the reference says separated madd | tuhfah 43 |
 | R-005 li-yasūʾū | 2 | 1 | ghunna | the small wāw is the word's own and a hamzah follows it: joined madd; the reference gives two counts | tuhfah 43 |
@@ -81,7 +81,7 @@ Taken from the stopped reading.
 | 2:35 | يَٰٓـَٔادَمُ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 2:85 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 2:85 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
-| 3:26 | ٱللَّهُمَّ | lam_shamsiyyah | not this | ghunna | R-002 allahumma | jazariyyah 43 |
+| 3:26 | ٱللَّهُمَّ | lam_shamsiyyah | not this | open | R-002 allahumma | jazariyyah 43 |
 | 3:66 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 3:66 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 4:41 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
@@ -101,7 +101,7 @@ Taken from the stopped reading.
 | 5:29 | تَبُوٓأَ | nothing under this name | madd_muttasil | ghunna | R-004 long wāw and hamzah in one word | tuhfah 43 |
 | 5:53 | أَهَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 5:53 | أَهَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
-| 5:114 | ٱللَّهُمَّ | lam_shamsiyyah | not this | ghunna | R-002 allahumma | jazariyyah 43 |
+| 5:114 | ٱللَّهُمَّ | lam_shamsiyyah | not this | open | R-002 allahumma | jazariyyah 43 |
 | 6:53 | أَهَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 6:53 | أَهَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 6:89 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
@@ -115,10 +115,10 @@ Taken from the stopped reading.
 | 7:49 | أَهَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 7:139 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 7:139 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
-| 8:32 | ٱللَّهُمَّ | lam_shamsiyyah | not this | ghunna | R-002 allahumma | jazariyyah 43 |
+| 8:32 | ٱللَّهُمَّ | lam_shamsiyyah | not this | open | R-002 allahumma | jazariyyah 43 |
 | 8:49 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 8:49 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
-| 10:10 | ٱللَّهُمَّ | lam_shamsiyyah | not this | ghunna | R-002 allahumma | jazariyyah 43 |
+| 10:10 | ٱللَّهُمَّ | lam_shamsiyyah | not this | open | R-002 allahumma | jazariyyah 43 |
 | 10:18 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 10:18 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 11:18 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
@@ -177,7 +177,7 @@ Taken from the stopped reading.
 | 38:1 | صٓ | nothing under this name | qalqalah | ghunna | R-008 the name ṣād | jazariyyah 23, 38 |
 | 38:15 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 38:15 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
-| 39:46 | ٱللَّهُمَّ | lam_shamsiyyah | not this | ghunna | R-002 allahumma | jazariyyah 43 |
+| 39:46 | ٱللَّهُمَّ | lam_shamsiyyah | not this | open | R-002 allahumma | jazariyyah 43 |
 | 39:51 | هَٰٓؤُلَآءِ | madd_muttasil | not this | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 39:51 | هَٰٓؤُلَآءِ | nothing under this name | madd_munfasil | ghunna | R-003 particle hā or yā | tuhfah 44 |
 | 39:56 | فَرَّطتُ | nothing under this name | idghaam_mutajanisayn | ghunna | R-001 incomplete merging | tuhfah 32-33; al-Mizan p. 141 |

@@ -124,6 +124,16 @@ describe.skipIf(!corpusPresent).each(["duri", "susi"] as const)("the points of t
     for (const place of [[2, 112, 0], [2, 24, 0]] as const) { expect(ways(place), place.join()).toBeUndefined(); expect(stopping(place)).toBeUndefined(); }
     for (const place of [[33, 1, 2], [4, 14, 1]] as const) expect(ways(place), place.join()).toEqual(["sukun", "rawm"]);
   });
+  it("gives rawm and no ishmam to yushaqqi (59:4), whose kasrah meets a sakin merged inside the word (Abu Shama on 373; al-Nashr II 122)", () => {
+    expect(ways([59, 4, 6])).toEqual(["sukun", "rawm"]);
+    expect(stopping([59, 4, 6])?.wajh?.selected).toBe("sukun");
+    expect(stopping([59, 4, 6], { stopVowel: "rawm" })?.wajh?.selected).toBe("rawm");
+    expect(ways([59, 4, 6], {})).not.toContain("ishmam");
+    expect(rules([59, 4, 6])).not.toContain("waqf-vowel");
+    // Yushaqiqi, written with both qafs, has its kasrah from the next word alone.
+    const [s, a] = [8, 13], w = soundedWords(readingOf(who, s, a)).find((x) => x.text === "yušāqiqi")!.index;
+    expect(ways([s, a, w])).toBeUndefined();
+  });
   it("10 holds: a ha of the word itself is like any letter (370), and hadhihi is like the pronoun (374, 375; Abu Shama on 158)", () => {
     for (const place of [[23, 19, 9], [37, 42, 0]] as const) expect(ways(place), place.join()).toEqual(["sukun", "rawm", "ishmam"]);
     expect(stopping([2, 34, 13])).toMatchObject({ wajh: { selected: "restricted", options: ["restricted", "allow-all"] }, citation: { lines: [374, 375] } });
