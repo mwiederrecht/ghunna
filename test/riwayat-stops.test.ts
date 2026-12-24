@@ -78,7 +78,8 @@ describe("shared stop treatments", () => {
       expect(result.some((a) => a.rule === "ishmam")).toBe(true);
       expect(annotateShared(tokenize(text)).some((a) => a.rule === "rawm" || a.rule === "ishmam")).toBe(false);
     }
-    expect(annotateShared(tokenize("هَٰذِهِ"), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(true);
+    // Abū Shāma on 158: the hāʾ of hādhihi was treated like the pronoun.
+    expect(annotateShared(tokenize("هَٰذِهِ"), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(false);
     for (const text of ["فَٰكِهٌ", "وُجُوهٌ", "وَجِيهٌ"])
       expect(annotateShared(tokenize(text), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(true);
     expect(annotateShared(tokenize("فِيهِ"), { mode: "stop" }).some((a) => a.rule === "rawm")).toBe(false);

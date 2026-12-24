@@ -21,8 +21,10 @@ export interface HaKinayahPolicy {
 export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Reading {
   const replacements = new Map<number, ReadingItem>(), insertions = new Map<number, ReadingItem>();
   reading.items.forEach((item, index) => {
-    if (item.kind !== "consonant" || item.base !== HEH ||
-        (item.sourceVowel !== "damma" && item.sourceVowel !== "kasra") || !policy.isKinayah(item.origin, reading)) return;
+    // The hāʾ of hādhihi is treated like the pronoun (Abū Shāma on 158), so a
+    // stop on it is under 374–375 too. `withHadihiSila` gives it its link.
+    if (item.kind !== "consonant" || item.base !== HEH || (item.sourceVowel !== "damma" && item.sourceVowel !== "kasra") ||
+        !policy.isKinayah(item.origin, reading) && !(item.stopTail && isHadihiHa(reading, index))) return;
     let previous: ReadingItem | undefined;
     for (let j = index - 1; j >= 0; j--) {
       const candidate = reading.items[j]!;

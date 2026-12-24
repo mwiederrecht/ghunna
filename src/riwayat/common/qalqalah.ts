@@ -14,8 +14,12 @@ export function qalqalah(reading: Reading, consumed: ReadonlySet<string>): Annot
       out.push(annotation);
     };
     // The dāl that ends the name ṣād, inside the openings and at a stop.
-    if (item.opening && reading.items[index + 1]?.kind === "word-boundary" && (reading.items[index + 1] as { stop: boolean }).stop)
-      emit("qalqalah-kubra");
+    if (item.opening) {
+      const boundary = reading.items[index + 1];
+      // The qāf and ṭāʾ that begin a name move; a merged dāl is not heard (282).
+      if (!item.sakin || item.mergedInto) return;
+      emit(boundary?.kind === "word-boundary" && boundary.stop ? "qalqalah-kubra" : "qalqalah-sughra");
+    }
     else if (item.stopTail && item.stopMethod !== "rawm") emit("qalqalah-kubra");
     else if (item.sakin && !item.geminated && !consumed.has(`${item.origin.word}:${item.origin.letter}`) && nextConsonant(reading, index))
       emit("qalqalah-sughra");

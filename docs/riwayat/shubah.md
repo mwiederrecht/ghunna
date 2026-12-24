@@ -91,6 +91,24 @@ text, afterSurah, afterBasmalah }` for its three ways: stop and stop, stop and
 join, join and join. To join the end of the sūrah and then stop on the
 basmalah is refused, as the poem does.
 
+## At a stop
+
+- Rawm and ishmām belong to a vowel of the word's own. Tāʾ marbūṭah, the plural
+  mīm (*yudrikkumu* 4:78 and *hāʾumu* 69:19 too) and a vowel that only joins
+  have sukūn alone (373).
+- The pronoun hāʾ after ḍammah, kasrah, wāw or yāʾ is in dispute (374, 375):
+  `stopHaKinayah`. That goes by his own reading: *ladnihī* 18:2, *ansānīhi*
+  18:63, *ʿalayhi* 48:10. *Hādhihi* is treated like the pronoun (Abū Shāma on
+  158). The five words with a still hāʾ (160, 161) have sukūn alone, and a hāʾ
+  of the root has every way (370).
+- Every open tāʾ stays a tāʾ (376, 378). Besides the words that all read alike,
+  these are *kalimat*, *ghayābat* 12:10 and 12:15, *āyatun* 29:50 and
+  *thamaratin* 41:47, singulars in his reading (al-Nashr II, 129–130;
+  al-Jazariyyah 99).
+- The four silences are Ḥafṣ's alone (830, 831): he joins at 18:1, 36:52,
+  75:27 and 83:14. *Mujrāhā* 11:41 is open (311, 757), and both hamzahs of
+  41:44 sound (185).
+
 ## Decided against, or open
 
 - *Raʾā* before a still letter (6:77, 6:78, 16:85, 16:86, 18:53, 33:22): only
