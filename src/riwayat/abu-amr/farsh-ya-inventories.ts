@@ -28,7 +28,7 @@ export const FARSH_YA_IDAFA_INVENTORIES = [
     "layahzununi-an", "ikhwati-inna", "huzni-ila", "sabili-adu", "bi-idh", "li-abi", "laalli-arjiu", "abai-ibrahima", "abi-aw",
   ] },
   { surah: 14, lines: [801], phrases: ["ma-kana-li-alaykum", "inni-askantu", "ibadi-alladhina"] },
-  { surah: 15, lines: [807], phrases: ["ibadi-anni", "banati-in", "inni-ana"] },
+  { surah: 15, lines: [807], phrases: ["ibadi-anni", "anni-ana-al-ghafur", "banati-in", "inni-ana"] },
   { surah: 17, lines: [829], phrases: ["rabbi-idhan"] },
   { surah: 18, lines: [858, 859], phrases: ["maiya-sabran-first", "maiya-sabran-second", "maiya-sabran-third", "min-duni-awliya", "rabbi-alamu", "birabbi-ahadan-first", "asa-rabbi-an", "birabbi-ahadan-second", "satajiduni-in-shaa"] },
   { surah: 20, lines: [885, 886], phrases: ["laalli-atikum", "akhi-ishdud", "dhikri-inna", "dhikri-idhhaba", "inni-anastu", "inni-ana", "waliya-fiha", "li-amri", "hashartani-ama", "ayni-idh", "nafsi-idhhab", "innani-ana", "birasi-inni"] },

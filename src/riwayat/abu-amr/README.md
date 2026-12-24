@@ -130,12 +130,14 @@ genitive reading of *wa-qawmi Nūḥ*. The poem's ḥāʾ code, al-Taysīr on
 al-Dhāriyāt, and Ghayth al-Nafl vol. 1 p. 556 all include him; the table
 uses kasra for both transmitters and retains this source discrepancy here.
 
-`source-phrase-idgham-audit.json` records 85 source-selected great-idghām
-sites in eleven phrase families named by al-Budūr: 55 first lām, 12 dāl,
-10 nūn, three mīm, two hāʾ, two kāf and one bāʾ. The source rules select the
-sites; the Sūsī print shows a merger at all 85. The four *naḥnu lahu* sites
-in the relevant al-Baqarah section agree with al-Budūr's explicit count.
-These are a subset, not a complete census.
+`source-phrase-idgham-audit.json` records 141 source-selected great-idghām
+sites in 34 phrase families named by al-Budūr and al-Wāfī: 77 first lām,
+21 mīm, 14 dāl, 12 nūn, six thāʾ, four kāf, four bāʾ, two hāʾ and one tāʾ. The source
+rules select the sites; 140 show a merger in the Sūsī print. The remaining
+site is source-described as mīm-before-bāʾ *ikhfāʾ*, for which this comparison is
+ambiguous. The four *naḥnu lahu* sites in the relevant al-Baqarah section
+agree with al-Budūr's explicit count. The two sites with an open dāl after a
+sākin before tāʾ match al-Wāfī's explicit count of two. This is not a complete census.
 
 `farsh-1047-1083-audit.json` and `farsh-1088-1120-audit.json` check 34
 source-selected examples against edition-specific references and written
@@ -149,8 +151,24 @@ mapping and edition-specific word locations still need review. In the Maryam
 phrase *min warāʾī*, the possessive yāʾ belongs to
 *warāʾī*, not the preceding *al-mawālī*. The Yūsuf inventory treats
 al-Wāfī's two descriptions of *innahu rabbī aḥsana* as one occurrence,
-consistent with the poem's four *rabbī* positions; its corpus anchor remains
-to be checked.
+consistent with the poem's four *rabbī* positions. The four locations and
+the adjacent words are checked in `yusuf-rabbi-ya-audit.json`: all three
+editions locate them at 12:23, 12:37, 12:53 and 12:98; the two Abū ʿAmr
+editions print the yāʾ open and Ḥafṣ prints it sākin.
+The al-Māʾidah and al-Anʿām inventories have likewise been anchored in all
+three editions; `maida-ya-audit.json` and `anam-ya-audit.json` record their
+edition-specific verse and word references and printed yāʾ marks.
+`surahs-8-10-ya-audit.json` checks the nine corresponding al-Anfāl,
+al-Tawbah and Yūnus inventory entries. `arina-print-audit.json` locates the
+five named *arinā/arini* forms; its print observations do not decide whether
+al-Dūrī's partial vowel is audible.
+`surahs-2-3-ya-audit.json` and `surahs-7-17-ya-audit.json` anchor 29 further
+entries. In al-Ḥijr the source phrase *ʿibādī annī anā al-ghafūr* contains
+two distinct possessive yāʾs; both are in the inventory, as is the later
+*innī anā al-nadhīr*.
+`hud-ya-audit.json` and `ta-ha-ya-audit.json` anchor 18 and 13 more entries.
+The latter preserves the next word's reference when the phrase crosses an
+edition's verse boundary, including *akhī ishdud* and *dhikrī idhhabā*.
 
 `alignment-residuals.json` records the provisional unmatched and weak pairs
 from the supplied three editions, with zero-based per-verse skeletal word
@@ -159,14 +177,14 @@ still hide vocalization or reading differences, so this inventory is not the
 full unexplained-differences ledger. Regenerate it by running the corpus test
 through `bin/heavy` with `ABU_AMR_WRITE_RESIDUALS=1`.
 
-`reviewed-alignments.ts` records sixty-one source-explained Dūrī–Ḥafṣ pairs,
+`reviewed-alignments.ts` records ninety-one source-explained Dūrī–Ḥafṣ pairs,
 with their Sūsī anchors and adjacent-word checks. They account for every
 unmatched word on both sides of the current al-Anʿām and al-Isrāʾ skeletal
 ledgers. The eleven repeated-interrogation passages account for sixteen more
 unmatched pairs and one weak pair; their four al-Isrāʾ pairs overlap the
-sixty-one. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
+ninety-one. Four Ḥafṣ-only words are the basmala counted in its first Fātiḥa
 verse; the supplied Abū ʿAmr texts omit it there, although both transmitters
-recite it at the start. After these explanations, 106 Dūrī-only, 106 Ḥafṣ-only,
+recite it at the start. After these explanations, 76 Dūrī-only, 76 Ḥafṣ-only,
 and 86 weak pairs remain for review. The raw unmatched and weak pairs in
 al-Baqara, Āl ʿImrān, al-Nisāʾ, al-Māʾidah, al-Anʿām, al-Aʿrāf and al-Isrāʾ are covered by these overlays;
 that does not review their exact skeletal matches. The first

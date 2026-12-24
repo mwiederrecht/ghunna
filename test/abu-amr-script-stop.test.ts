@@ -25,4 +25,10 @@ describe("Abu Amr: selected stops and script", () => {
     expect(scriptStop({ case: "waykaanna", atStop: true })).toMatchObject({ readings: ["complete-word", "kaf"], lines: [384] });
     expect(scriptStop({ case: "ayyan-ma", atStop: true })).toMatchObject({ readings: ["ma", "ayyan"], lines: [385] });
   });
+  it("keeps the testing stops for the joined alla yasjudu reading", () => {
+    expect(scriptStop({ case: "alla-yasjudu-naml", atStop: true })).toMatchObject({
+      readings: ["alla", "yasjudu"], lines: [934, 935, 936], restriction: "testing-or-necessity",
+    });
+    expect(scriptStop({ case: "alla-yasjudu-naml", atStop: false }).kind).toBe("none");
+  });
 });

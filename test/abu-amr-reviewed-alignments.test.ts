@@ -18,7 +18,7 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(row).toBeDefined();
       return row!.aya_text.trim().split(/\s+/u).filter(w => /[\u0621-\u064a]/u.test(w)).map(key);
     };
-    expect(REVIEWED_ALIGNMENTS).toHaveLength(61);
+    expect(REVIEWED_ALIGNMENTS).toHaveLength(91);
     for (const site of REVIEWED_ALIGNMENTS) {
       expect(SELECTED_FARSH.find(entry => entry.id === site.farshId)?.lines).toContain(site.lines[0]);
       const d = words(0, site.duri), s = words(1, site.susi), h = words(2, site.hafs);
@@ -32,8 +32,12 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
         expect(d[di]).toBe("يقض");
         expect(h[hi]).toBe("يقص");
       } else if (site.analysis === "two-hamzas-omission") {
-        expect(d[di]).toBe("جا");
-        expect(h[hi]).toBe("جاء");
+        expect(d[di]).toMatch(/^[وف]?جا$/u);
+        expect(h[hi]).toBe(d[di] + "ء");
+      } else if (site.analysis === "wara-two-hamzas-omission") {
+        expect([d[di], h[hi]]).toEqual(["ورا", "وراء"]);
+      } else if (site.analysis === "yuha-vs-nuhi") {
+        expect([d[di], h[hi]]).toEqual(["يوحي", "نوحي"]);
       } else if (site.analysis === "nunshir-vs-nunshiz") {
         expect(d[di]).toBe("ننشرها");
         expect(h[hi]).toBe("ننشزها");
@@ -59,9 +63,10 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
         expect(d[di]!.endsWith("ة")).toBe(true);
         expect(h[hi]!.endsWith("ه")).toBe(true);
       } else {
-        const prefix = /^[فول]/u.test(d[di]!) ? 1 : 0;
+        let prefix = 0;
+        while (prefix < d[di]!.length && prefix < h[hi]!.length && d[di]![prefix] === h[hi]![prefix]) prefix++;
         expect(d[di]![prefix]).toBe(site.analysis === "nun-vs-ya" ? "ن" : site.analysis === "ya-vs-ta" || site.analysis === "ya-vs-nun" ? "ي" : "ت");
-        expect(h[hi]![prefix]).toBe(site.analysis === "ya-vs-ta" ? "ت" : site.analysis === "ya-vs-nun" ? "ن" : "ي");
+        expect(h[hi]![prefix]).toBe(site.analysis === "ya-vs-ta" ? "ت" : site.analysis === "ya-vs-nun" || site.analysis === "ta-vs-nun" ? "ن" : "ي");
         expect(d[di]!.slice(0, prefix)).toBe(h[hi]!.slice(0, prefix));
         expect(d[di]!.slice(prefix + 1)).toBe(h[hi]!.slice(prefix + 1));
       }
@@ -91,8 +96,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(contains(duriOnly, site.duri)).toBe(true);
       expect(contains(hafsOnly, site.hafs)).toBe(true);
     }
-    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(122);
-    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(126);
+    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(92);
+    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(96);
     for (const surah of [2, 3, 4, 5, 6, 7, 17]) {
       expect(duriOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toBe(true);
       expect(hafsOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toBe(true);

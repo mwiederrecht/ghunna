@@ -91,6 +91,7 @@ export const FARSH_YA_IDAFA_READINGS = [
   { surah: 14, phrase: "inni-askantu", lines: [390, 391, 801], duri: "open", susi: "open" },
   { surah: 14, phrase: "ibadi-alladhina", lines: [408, 409, 801], duri: "open", susi: "open" },
   { surah: 15, phrase: "ibadi-anni", lines: [390, 391, 807], duri: "open", susi: "open" },
+  { surah: 15, phrase: "anni-ana-al-ghafur", lines: [390, 391, 807], duri: "open", susi: "open" },
   { surah: 15, phrase: "banati-in", lines: [401, 807], duri: "sakin", susi: "sakin" },
   { surah: 15, phrase: "inni-ana", lines: [390, 391, 807], duri: "open", susi: "open" },
   { surah: 17, phrase: "rabbi-idhan", lines: [400, 829], duri: "open", susi: "open" },

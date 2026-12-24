@@ -3,10 +3,10 @@
  * feminine case excludes the specifically cited open-tāʾ exceptions (379). */
 export type ScriptStopCase =
   | "feminine-ta" | "poem-open-ta-exception" | "ya-abati" | "kaayyin"
-  | "separated-ma-li" | "three-ayyuh-forms" | "waykaanna" | "ayyan-ma" | "interrogative-ma-with-preposition" | "yaqdi-al-haqq" | "final-alif-elided-before-wasl";
+  | "separated-ma-li" | "three-ayyuh-forms" | "waykaanna" | "ayyan-ma" | "interrogative-ma-with-preposition" | "yaqdi-al-haqq" | "final-alif-elided-before-wasl" | "alla-yasjudu-naml";
 export type ScriptStopForm =
   | "ha" | "ta" | "ya-without-nun" | "ma" | "lam" | "ha-with-alif"
-  | "complete-word" | "kaf" | "ayyan" | "without-sakt-ha" | "without-final-ya" | "restored-final-alif";
+  | "complete-word" | "kaf" | "ayyan" | "alla" | "yasjudu" | "without-sakt-ha" | "without-final-ya" | "restored-final-alif";
 export type ScriptStopResult =
   | { kind: "none"; lines: readonly number[] }
   | { kind: "stop"; readings: readonly ScriptStopForm[]; lines: readonly number[];
@@ -23,7 +23,7 @@ export const OPEN_TA_STOP_CASES = [
   { id: "hayhata", surahs: [23], lines: [379], occurrences: 2 },
 ] as const;
 
-/** Al-Shāṭibiyyah 335–336, 376–386, 641–643 and al-Wāfī there. The caller must supply the
+/** Al-Shāṭibiyyah 335–336, 376–386, 641–643, 934–936 and al-Wāfī there. The caller must supply the
  * specified word or morphology and explicit stop; no script hint selects it. */
 export function scriptStop(input: { case: ScriptStopCase; atStop: boolean }): ScriptStopResult {
   if (!input.atStop) return { kind: "none", lines: [376, 377] };
@@ -46,6 +46,7 @@ export function scriptStop(input: { case: ScriptStopCase; atStop: boolean }): Sc
     case "interrogative-ma-with-preposition": return { kind: "stop", readings: ["without-sakt-ha"], lines: [386], restriction: "ordinary" };
     case "yaqdi-al-haqq": return { kind: "stop", readings: ["without-final-ya"], lines: [641, 642, 643], restriction: "ordinary" };
     case "final-alif-elided-before-wasl": return { kind: "stop", readings: ["restored-final-alif"], lines: [335, 336], restriction: "ordinary" };
+    case "alla-yasjudu-naml": return { kind: "stop", readings: ["alla", "yasjudu"], lines: [934, 935, 936], restriction: "testing-or-necessity" };
     case "ayyan-ma": return {
       kind: "stop", readings: ["ma", "ayyan"], lines: [385], restriction: "testing-or-necessity",
       sourceDisagreement: "The poem assigns Abu Amr the stop on ma; al-Wafi reports al-Nashr permits both stops for all readers.",
