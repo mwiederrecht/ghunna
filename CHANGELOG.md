@@ -11,6 +11,12 @@ sources and is tested on every word of the Qurʾān the rule touches.
   llāhi, yahdī llāhu): 2:139, 3:86, 3:144, 5:54, 6:80, 9:2, 9:3, 13:13, 14:10,
   16:31, 16:41, 22:3, 22:8, 22:78, 24:35, 29:10, 31:20, 39:61, 42:16, 66:8; and
   after tanwīn, 7:164 and 11:31. When you begin on the Name itself it is heavy.
+- Al-lahw (62:11) and al-lahab (77:31) are ordinary words, not the Name: a sun
+  lām, not the heavy lām.
+- The first long a of a-hāʾulāʾi and wa-hāʾulāʾi (5:53, 6:53, 7:49, 17:20,
+  34:40) and of wa-yā ādamu (7:19) is a separated madd, not a joined one.
+- The six-count madd of ādh-dhakarayni (6:143, 6:144) and āllāhu (10:59, 27:59)
+  is the heavy kind (muthaqqal), not the light one.
 - Beginning on ittaqū, imshū, iqḍū and iʾtū now takes i, and on uttubiʿū u.
   Where a still hamzah follows, the note names the long vowel it becomes.
 - The lām in the middle of yuḍlilhu (6:39) is no longer called a moon lām.

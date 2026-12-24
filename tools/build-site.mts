@@ -101,7 +101,7 @@ function poemLines(path: string): Map<number, string> {
   const out = new Map<number, string>();
   for (const line of readFileSync(path, "utf8").replace(/\r\n/g, "\n").split("\n")) {
     const m = line.match(/^(\d+)\. (.+)$/);
-    if (m) out.set(Number(m[1]), m[2].replace(/\s*\*\*\*\s*/, " ۞ "));
+    if (m) out.set(Number(m[1]), m[2]!.replace(/\s*\*\*\*\s*/, " ۞ "));
   }
   return out;
 }
@@ -153,7 +153,7 @@ const GROUPS: Array<{ title: Record<Lang, string>; note: Record<Lang, string>; i
   if (covered.size !== all.length) throw new Error("rules page lists unknown rules");
 }
 function ruleCard(id: RuleId, lang: Lang): string {
-  const m = RULE_META[id];
+  const m = RULE_META[id as keyof typeof RULE_META];
   const src = POEMS[m.citation.text as keyof typeof POEMS];
   const couplets = m.citation.lines.map((n) => {
     const t = src.lines.get(n);
