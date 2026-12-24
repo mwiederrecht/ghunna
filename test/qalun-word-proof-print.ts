@@ -13,14 +13,14 @@ export const PRINT_SLIPS: Record<string, string> = {
 
 const fromPrint = (s: string): string => s.replace(/^((?:وa)?)ءa~~?i/u, "$1ءa~i").replace(/^ءAءi/u, "ءA~i").replace(/^ءaءiمم/u, "ءa~iمم")
   .replace(/^سيءa/u, "سIءa").replace("ها?رiN", "هAرiN").replace(/رA~/u, "رa~").replace(/a~u$/u, "A~").replace(/~[aiuA]?/gu, "~")
-  .replace(/^\^للuء/u, "^لuء").replace("^لiا?س", "^لi^س").replace(/^~(.)(?=[aiuAIU])/u, "~$1").replace("^ءaلAنa", "^لءAنa").replace(/^فAءaلAنa/u, "فa^لءAنa");
+  .replace(/^\^للuء/u, "^لuء").replace("^لiا?س", "^لi^س").replace(/^~(.)(?=[aiuAIU])/u, "~$1").replace("^ءaلAنa", "^لءAنa").replace(/^فAءaلAنa/u, "فa^لءAنa").replace(/حيI$/u, "حيi");
 const fromDerived = (d: Derived): string => {
   // The print writes the ḍammah-kasrah pair as a wāw, the other way of 212.
   let s = d.text;
   if (/^~i/u.test(s) && d.lines.includes(212)) s = "^" + s.slice(2);
   if (/^[وي]/u.test(s) && d.lines.includes(211)) s = "^" + s.slice(2);
   return s.replace(/^~[aiu](.)\1/u, "~$1").replace(/سəيء/u, "سIء").replace(/ə(.)\1/gu, "$1").replace(/ə/gu, "")
-    .replace(/~[aiuA]?/gu, "~").replace(/a°/gu, "A").replace(/ /gu, "");
+    .replace(/~[aiuA]?/gu, "~").replace(/a°/gu, "A").replace(/ /gu, "").replace(/حيI$/u, "حيi");
 };
 export interface PrintDifference { readonly place: string; readonly derived: string; readonly printed: string }
 export interface ProofWord { readonly derived: Derived; readonly printed: readonly PrintedWord[] }

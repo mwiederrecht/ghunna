@@ -121,6 +121,9 @@ export function derive(hafs: readonly PrintedWord[]): Derived[] {
   base.forEach((d, i) => {
     if (place(d, "53:50") && d.text === "^لءUلA") { mark(d, 231, "^لuءلA"); d.tags.add("ula"); base[i - 1]!.tags.add("ula-tanwin"); }
   });
+  // yuḥyī is written with one yāʾ for its two beside a sākin; a stop has the long
+  // vowel (al-Nashr, the end of the chapter on stopping by the script).
+  for (const d of base) if (/(?:u|تa)حيi$/u.test(d.text)) d.text = d.text.replace(/i$/u, "I");
   const next = (i: number): Derived | undefined => { let j = i + 1; while (base[j]?.text === "") j++; return base[j]?.source.surah === base[i]!.source.surah ? base[j] : undefined; };
   // 420–441 first: an added yāʾ before a hamzah then keeps its sukūn.
   base.forEach((d, i) => {
@@ -200,7 +203,7 @@ const HELPING = /^(?:فaمaن|ءaن|وaءaن|فaءaن|قuل|وaقuل|ءaو|وaل
 const DAMMA_START = (s: string): boolean => /^\^[^aiuAIU]{1,2}[uU]/u.test(s) && !/^\^(?:ل(?!ءuخ)|مشU|ءتU|قضU|بنU|مرuءU)/u.test(s);
 /** A final yāʾ that is the speaker (387–388). These words end in another yāʾ:
  * the root, the plural of a construct, the feminine command, the relatives. */
-const OTHER_YA = new Set(`يAبaنI نuرI تaحزaنI فaنaسI وaنaسI يaهəددI حaيI ^بتuلI ^بلaعI ^تتaخiذI ^دخuلI ^رجiعI ^قنuتI ^لءaيدI ^لتتaرAقI ^لددAعI ^لززAنI ^للAءI ^للAتI ^للaتI ^للaذI
+const OTHER_YA = new Set(`تuحيI نuحيI لaمuحيI وaءuحيI وaيuحيI يAبaنI نuرI تaحزaنI فaنaسI وaنaسI يaهəددI حaيI ^بتuلI ^بلaعI ^تتaخiذI ^دخuلI ^رجiعI ^قنuتI ^لءaيدI ^لتتaرAقI ^لددAعI ^لززAنI ^للAءI ^للAتI ^للaتI ^للaذI
 ^لمaثAنI ^لمaوAلI ^لمuقIمI ^لمuهتaدI ءAتI ءAوI ءI ءUتI ءUحI ءUذI ءUفI ءaءuلقI ءaبتaغI ءaبغI ءaتaهتaدI ءaدرI
 ءaعصI ءaفI ءaقلiعI ءaكرiمI ءaمضI ءaنaجزI ءaووiبI ءaيدI ءiييI ءuحيI ءuخفI ءuغنI ءuلI ءuلقI بAدI بaقI بaنI
 بi^للaتI بi^للaذI بi^لننaوAصI بiءaيدI بiبaنI بiتAرiكI بiرAددI بiمuصرiخiييI بiهAدI بuغI تaءتI تaبتaغI تaبغI

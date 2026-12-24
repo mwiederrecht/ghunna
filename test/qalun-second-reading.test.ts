@@ -109,8 +109,8 @@ describe.skipIf(!existsSync(QALUN_FILE))("Qālūn, read a second time from the s
 
   // 741 and al-Taysīr ("wa-Nāfiʿ al-hāʾ wa-l-yāʾ bayna bayna") state taqlīl for
   // both transmitters. al-Nashr and al-Wāfī 741: al-Dānī read fatḥ on the way of
-  // al-Taysīr, so fatḥ comes first. The core treats 435 (at-talāqi) the same way.
-  it.fails("19:1 the hāʾ and yāʾ of the opening name fatḥ and taqlīl", () => {
+  // al-Taysīr, so fatḥ comes first.
+  it("19:1 the hāʾ and yāʾ of the opening name fatḥ and taqlīl", () => {
     expect(options("19:1:1", /taqlil|imala/u)).toEqual([["fath", "taqlil"], ["fath", "taqlil"]]);
   });
 
