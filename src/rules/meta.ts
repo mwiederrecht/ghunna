@@ -16,6 +16,24 @@ export interface RuleMeta {
   derivationAr: string;
 }
 
+/** Recitation-specific rules shared by more than one possible riwāyah. */
+export const RECITATION_RULE_META = {
+  "hamzat-qat": {
+    name: { arabic: "همزة القطع", transliteration: "hamzat al-qaṭʿ", english: "pronounced initial hamzah" },
+    citation: { text: "shatibiyyah", lines: [226] },
+    waqfDependent: true,
+    derivation: "at a fresh start the initial qaṭʿ hamzah and its vowel are pronounced",
+    derivationAr: "تُنطق همزة القطع وحركتها عند الابتداء",
+  },
+  "hadhf-hamzah": {
+    name: { arabic: "حذف الهمزة", transliteration: "ḥadhf al-hamzah", english: "hamzah deletion" },
+    citation: { text: "shatibiyyah", lines: [460] },
+    waqfDependent: false,
+    derivation: "an original hamzah is omitted in this transmitted reading",
+    derivationAr: "تحذف الهمزة في هذه القراءة المنقولة",
+  },
+} satisfies Record<"hadhf-hamzah" | "hamzat-qat", Omit<RuleMeta, "citation"> & { citation: SourceRef }>;
+
 export const RULE_META: Record<HafsRuleId, RuleMeta> = {
   "izhar-halqi": {
     name: { arabic: "الإظهار الحلقي", transliteration: "iẓhār ḥalqī", english: "clear pronunciation (throat letters)" },

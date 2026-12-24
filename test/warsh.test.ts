@@ -10,7 +10,7 @@ import { renderWarshMarkAudit } from "../tools/riwayat/mark-audit.js";
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const opts = { riwayah: WARSH_AZRAQ };
 
-describe("experimental Warsh nūn pass", () => {
+describe("Warsh pass", () => {
   it("recognizes the five explicitly implemented cases", () => {
     const examples = [
       ["مِنْ خَيْرٍ", "izhar-halqi"],
@@ -327,6 +327,6 @@ describe("experimental Warsh nūn pass", () => {
   }, 180_000);
 
   it.skipIf(!existsSync(path))("records every uncovered mark in the reproducible corpus audit", async () => {
-    expect(readFileSync("RESIDUE-WARSH.md", "utf8")).toBe(await renderWarshMarkAudit());
+    expect(readFileSync("reports/warsh-mark-audit.md", "utf8")).toBe(await renderWarshMarkAudit());
   }, 180_000);
 });

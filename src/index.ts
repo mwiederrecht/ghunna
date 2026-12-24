@@ -11,8 +11,8 @@ export { annotate, annotateTokens, annotationsAt, DerivationError } from "./engi
 export type { AnnotateOptions } from "./engine.js";
 export { tokenize, TokenizeError, isMaddLetter, isLinLetter, isSakin } from "./tokenizer.js";
 export type { Letter, Word, TokenizedVerse, Vowel, Tanwin } from "./tokenizer.js";
-export type { Annotation, RuleId, RuleName, SourceRef } from "./annotation.js";
-export { RULE_META } from "./rules/meta.js";
+export type { Annotation, RuleId, RuleName, SourceRef, TransmittedReading } from "./annotation.js";
+export { RULE_META, RECITATION_RULE_META } from "./rules/meta.js";
 export type { RuleMeta } from "./rules/meta.js";
 export { HAFS_SHATIBIYYAH, HAFS_SAKT_SITES, WARSH_AZRAQ, QALUN, SHUBAH, BAZZI, QUNBUL, DURI_ABU_AMR, SUSI } from "./riwayah.js";
 export type { RiwayahParams, SaktSite } from "./riwayah.js";

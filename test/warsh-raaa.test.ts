@@ -4,6 +4,7 @@ import { annotate } from "../src/engine.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { annotateVerse } from "../src/verse.js";
+import { tokenize } from "../src/tokenizer.js";
 
 describe("Warsh inclination of past raʾā", () => {
   const inclined = (text: string) => annotate(text, { riwayah: WARSH_AZRAQ }).filter((a) => a.rule === "taqlil" && a.citation.lines.includes(647));
@@ -43,4 +44,22 @@ describe("Warsh inclination of past raʾā", () => {
     expect(relevant("stop").map(x=>[x.rule,x.counts])).toEqual([["madd-badal",4]]);
     expect(relevant("both").map(x=>[x.rule,x.counts,x.appliesIn])).toEqual([["madd-badal",4,"waqf"],["madd-munfasil",6,"wasl"]]);
   });
+});
+
+it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("marks the optional final inclination in tarāʾā only when stopped", () => {
+  // al-Budūr, Sūrat al-Shuʿarāʾ 26:61; Ghayth, its discussion of tarāʾā.
+  const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+  for (const [maddBadal, dhawatAlYa] of [[2, "fath"], [4, "taqlil"], [6, "fath"], [6, "taqlil"]] as const) {
+    const riwayah = { ...WARSH_AZRAQ, maddBadal, dhawatAlYa };
+    const stopped = annotateVerse(26, 61, { corpus, riwayah, stopAt: 1 });
+    const word = tokenize(stopped.text, { profile: "kfgqpc" }).words[1]!;
+    const last = word.letters.at(-1)!;
+    expect(stopped.annotations.some(x => x.rule === "madd-muttasil" && x.counts === 6 && x.range[0] >= word.start && x.range[1] <= word.end)).toBe(true);
+    expect(stopped.annotations.find(x => x.rule === "madd-badal" && x.range[0] <= last.start && last.start < x.range[1])?.counts).toBe(maddBadal);
+    const inclination = stopped.annotations.find(x => x.rule === "dhawat-al-ya" && x.derivation.includes("tarāʾā"));
+    expect(inclination?.wajh?.selected, `${maddBadal}/${dhawatAlYa}`).toBe(dhawatAlYa);
+    expect(inclination?.derivation).toContain("2/fatḥ, 4/taqlīl, 6/fatḥ and 6/taqlīl");
+    expect(stopped.annotations.some(x => x.rule === "taqlil" && x.derivation.includes("rāʾ of tarāʾā"))).toBe(false);
+    expect(annotateVerse(26, 61, { corpus, riwayah }).annotations.some(x => x.rule === "dhawat-al-ya" && x.derivation.includes("tarāʾā"))).toBe(false);
+  }
 });

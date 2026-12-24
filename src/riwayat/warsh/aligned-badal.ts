@@ -32,7 +32,8 @@ export function alignedInitialBadal(verse:TokenizedVerse, opts:AnnotateOptions, 
        !HAMZA_FAMILY.has(source[0]?.base ?? -1) || source[0]?.vowel!=="fatha" || source[1]?.base!==ALEF ||
        !source[2] || source[2].shadda || next.shadda || source[2].sukun || HAMZA_FAMILY.has(source[2].base)) continue;
     if(stopped && source.length===3)continue; // stop-induced sukūn needs the combined-cause rule
-    if(existing.some(a=>a.rule.startsWith("madd-")&&a.range[0]<=madd.start&&madd.start<a.range[1]))continue;
+    // The interrogative hamzah before hamzat al-waṣl is no badal; softened, it leaves no long vowel (193).
+    if(existing.some(a=>(a.rule.startsWith("madd-")||a.rule==="hamzatayn-kalima")&&a.range[0]<=madd.start&&madd.start<a.range[1]))continue;
     const name={arabic:"مد البدل",transliteration:"madd badal",english:"substitute lengthening"};
     out.push({rule:"madd-badal",name,range:[madd.start,madd.end],
       trigger:{letters:chars.slice(madd.start,madd.end).join(""),description:name.english},

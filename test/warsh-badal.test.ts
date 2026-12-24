@@ -4,6 +4,7 @@ import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { existsSync, readFileSync } from "node:fs";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { annotateVerse } from "../src/verse.js";
+import { tokenize } from "../src/tokenizer.js";
 
 const params = { ...WARSH_AZRAQ, maddBadal: 6 as const };
 const badal = (text: string) => annotate(text, { riwayah: params }).filter((a) => a.rule === "madd-badal");
@@ -36,6 +37,20 @@ describe("Warsh fixed-hamzah badal subset", () => {
       expect(annotate(text, { riwayah: params }).some((x) => x.rule === "madd-badal" && x.citation.lines.includes(214))).toBe(false);
     }
     expect(annotate("أُوتُواْ", { riwayah: params, startFresh: true }).some((x) => x.rule === "madd-badal" && x.citation.lines.includes(214))).toBe(false); // Initial qaṭʿ, not hamzat al-waṣl.
+  });
+  it("does not lengthen the short hamzah vowel in saʾurīkum", () => {
+    // al-Budūr, al-Aʿrāf on saʾurīkum; al-Nashr vol. 1 p. 456.
+    const text = "سَأُوْرِيكُمْ";
+    const word = tokenize(text, { profile: "kfgqpc" }).words[0]!;
+    const waw = word.letters.find(x => x.base === 0x0648)!;
+    const annotations = annotate(text, { riwayah: params });
+    expect(annotations.some(a => a.rule === "madd-badal" && a.range[0] <= waw.start && waw.start < a.range[1])).toBe(false);
+    expect(annotations.some(a => a.rule === "madd-tabii" && a.range[0] <= waw.start && waw.start < a.range[1])).toBe(false);
+    const dispute = annotations.find(a => a.rule === "silent" && a.range[0] <= waw.start && waw.start < a.range[1]);
+    expect(dispute?.confidence).toBe("flagged");
+    expect(dispute?.derivation).toContain("Al-Dānī");
+    expect(dispute?.derivation).toContain("al-Nashr");
+    expect(badal("سَأُوتِيكُمْ").some(a => a.counts === 6)).toBe(true);
   });
   it("does not treat a madd before hamzah as badal", () => {
     expect(badal("شَآءَ")).toEqual([]); // hamzah follows the madd, not vice versa
@@ -80,18 +95,26 @@ describe("Warsh fixed-hamzah badal subset", () => {
       const a = badal(text).find((ann) => ann.citation.lines.includes(174))!;
       expect(a.counts).toBe(2);
       expect(a.confidence).toBe("certain");
+      expect(a.derivation).toContain("2, 4 or 6");
+      expect(a.derivation).toContain("al-Wāfī");
     }
     expect(badal("يُوَافِقُ").some((a) => a.citation.lines.includes(174))).toBe(false); // different root
   });
   it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
-    "finds the yuʾākhidh exception in three corpus verses", () => {
+    "finds the yuʾākhidh exception in all seven corpus verses", () => {
       const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8"));
       const corpus = loadRiwayahCorpus(rows);
-      for (const [s, a] of [[2, 223], [2, 285], [5, 91]] as const) {
+      for (const [s, a] of [[2, 223], [2, 285], [5, 91], [16, 61], [18, 57], [18, 72], [35, 46]] as const) {
         expect(annotateVerse(s, a, { riwayah: params, corpus }).annotations.some((ann) => ann.rule === "madd-badal" && ann.citation.lines.includes(174))).toBe(true);
       }
     }
   );
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("keeps the uncertain origin of sāla separate from its natural length", () => {
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    const annotations = annotateVerse(70, 1, { riwayah: params, corpus }).annotations;
+    expect(annotations.some(a => a.rule === "madd-tabii" && a.counts === 2 && a.confidence === "certain")).toBe(true);
+    expect(annotations.find(a => a.rule === "ibdal-hamzah" && a.citation.lines.includes(1081))?.confidence).toBe("flagged");
+  });
   it("does not claim a continuation badal at a stop where ʿāriḍ can supersede it", () => {
     const text = "اِ۬لْقُرْءَانُ";
     expect(annotate(text, { riwayah: params, mode: "stop" }).some((a) => a.rule === "madd-badal")).toBe(false);

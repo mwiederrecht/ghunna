@@ -51,8 +51,9 @@ describe("connecting alif of the definite article", () => {
   });
   it("identifies Nāfiʿ's connecting hamzah in isri and related forms", () => {
     expect(annotate("أَنِ اِ۪سْرِ بِعِبَادِي", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.confidence === "certain")).toBe(true);
-    for (const text of ["اُ۪يتِنَا قَالَ", "اَ۪تَّخَذتُّمُ قَالَ"]) {
-      expect(annotate(text, { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.confidence === "flagged")).toBe(true);
+    // Al-Wāfī on 171–175 names iʾti; ittakhadhtum still needs its aligned original.
+    for (const [text, confidence] of [["اُ۪يتِنَا قَالَ", "certain"], ["اَ۪تَّخَذتُّمُ قَالَ", "flagged"]] as const) {
+      expect(annotate(text, { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.confidence === confidence)).toBe(true);
     }
     expect(annotate("أَنِ اِ۪سْرِ بِعِبَادِي", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl" && a.citation.lines.includes(765))).toBe(true);
     expect(annotate("أَجْعَلُ قَالَ", { riwayah: WARSH_AZRAQ }).some((a) => a.rule === "hamzat-wasl")).toBe(false); // Initial qaṭʿ and a moving last consonant.

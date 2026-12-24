@@ -36,23 +36,24 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
       const dagger = letters[index + 2];
       if (lam && seat && [YEH, ALEF_MAKSURA].includes(seat.base) &&
           (lam.vowel === "fatha" || (lam.vowel === null && lam.shadda))) {
-        const stopOnly = seat.tanwin === "fath" || dagger?.base !== DAGGER_ALIF;
+        const tanwin = seat.tanwin === "fath" || lam.tanwin === "fath"; // written on either letter
+        const stopOnly = tanwin || dagger?.base !== DAGGER_ALIF;
         const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
         const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
         const lastWord = word.index === verse.words.length - 1;
-        const head = lastWord && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah) && !seat.tanwin;
+        const head = lastWord && !!opts.verseRef && RHYME_SURAHS.has(opts.verseRef.surah) && !tanwin;
         if (stopOnly && !stopped) emit(lam, "taghliz", "in connection the alif is omitted before tanwīn or the next sākin; the open lām after ṣād is heavy", true, ["taghliz"], both ? "wasl" : undefined, [359, 360]);
-        if ((!stopOnly || stopped || both) && (!lastWord || !!opts.verseRef || seat.tanwin)) {
+        if ((!stopOnly || stopped || both) && (!lastWord || !!opts.verseRef || tanwin)) {
           const selected = head || choices.dhawat === "taqlil" ? "tarqiq" : "taghliz";
           const options = head ? ["tarqiq"] : availableDhawat(choices).map((x) => x === "fath" ? "taghliz" : "tarqiq");
           const context = stopOnly && both ? "waqf" as const : undefined;
           emit(lam, selected, head ? "at this verse ending taqlīl of the alif requires a light lām" :
-            "fatḥ of this yāʾ-derived alif accompanies heavy lām; taqlīl accompanies light lām", stopOnly, options, context);
+            "fatḥ of this yāʾ-derived alif accompanies heavy lām; taqlīl accompanies light lām. Both readings are transmitted; al-Qāḍī pairs them with badal, and stricterTahrirat: false lifts that pairing", stopOnly, options, context);
           if (!head) {
             const name = { arabic: "فتح وتقليل ذوات الياء", transliteration: "fatḥ wa-taqlīl dhawāt al-yāʾ", english: "fatḥ and taqlīl of yāʾ-derived alif" };
             out.push({ rule: "dhawat-al-ya", name, range: [lam.start, (dagger?.base === DAGGER_ALIF ? dagger : seat).end],
               trigger: { letters: chars.slice(lam.start, (dagger?.base === DAGGER_ALIF ? dagger : seat).end).join(""), description: name.english },
-              derivation: "the yāʾ-derived alif takes fatḥ with heavy lām or taqlīl with light lām, subject to the badal restrictions",
+              derivation: "both fatḥ with heavy lām and taqlīl with light lām are transmitted; al-Qāḍī pairs them with badal, and stricterTahrirat: false lifts that pairing",
               citation: { text: "shatibiyyah", lines: [361, 362] }, waqfDependent: stopOnly, confidence: "certain",
               wajh: { selected: choices.dhawat, options: availableDhawat(choices) }, tahrirat: TAHRIRAT_SOURCE,
               ...(context ? { appliesIn: context } : {}) });
@@ -76,7 +77,7 @@ export function optionalLamRules(verse: TokenizedVerse, opts: AnnotateOptions): 
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
     if (stopped || both) emit(lam, atStop, "at a stop the originally open lām after ṣād, ṭāʾ or ẓāʾ has both transmitted weights", true, ["taghliz", "tarqiq"], both ? "waqf" : undefined);
-    if (!stopped) emit(lam, "taghliz", "the open lām directly follows open or sākin ṣād, ṭāʾ or ẓāʾ in connected recitation", true, ["taghliz"], both ? "wasl" : undefined);
+    if (!stopped) emit(lam, "taghliz", "the open lām directly follows open or sākin ṣād, ṭāʾ or ẓāʾ in connected recitation", true, ["taghliz"], both ? "wasl" : undefined, [359, 360]);
   }
   return out;
 }

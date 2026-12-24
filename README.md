@@ -109,7 +109,7 @@ the riwāyah parameter set (`HAFS_SHATIBIYYAH`, including the four transmitted
 sakt sites, which the engine applies as data; they are not derivable and not
 read from any hint).
 
-`RULE_META` is the original Ḥafṣ catalog. The experimental Warsh annotations
+`RULE_META` is the original Ḥafṣ catalog. The Warsh annotations
 carry their own names, derivations and citations on each result; Warsh-only
 rule IDs are not yet entries in that catalog.
 
@@ -186,4 +186,4 @@ qalqalah ṣughrā and kubrā.
 ## Status
 
 Phase 1 (core rules) + Phase 2 (waqf model) for Ḥafṣ are corpus-verified.
-Warsh remains experimental and incomplete, as described above.
+Warsh is a release candidate, as described above.

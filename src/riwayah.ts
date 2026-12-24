@@ -65,18 +65,21 @@ export interface RiwayahParams {
   ashhaduFasl?: "fasl" | "no-fasl";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
-  /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
+  /** Warsh līn-mahmūz choice in ḥarakāt. */
   maddLinMahmuz?: 4 | 6;
   /** Līn before a non-hamzah stop: qaṣr means no added extension. */
   maddLinStop?: "qasr" | 4 | 6;
-  /** Experimental Warsh badal choice in ḥarakāt. */
+  /** Warsh badal choice in ḥarakāt. */
   maddBadal?: 2 | 4 | 6;
-  /** Dhawāt al-yāʾ reading, subject to al-Azraq's taḥrīrāt. */
+  /** Dhawāt al-yāʾ reading. */
   dhawatAlYa?: "fath" | "taqlil";
   /** Optional fatḥ or taqlīl in al-tawrāh. */
   tawrah?: "fath" | "taqlil";
   /** Qālūn's hāʾ and yāʾ opening Maryam (741); the sources disagree. */
   haYaMaryam?: "fath" | "taqlil";
+  /** Apply al-Qāḍī's pairing practice (default true). False exposes the
+   * individual readings without asserting that every pairing is transmitted. */
+  stricterTahrirat?: boolean;
   /** Treatment of the final nūn in nūn wa-l-qalam. */
   noonQalam?: "idgham" | "izhar";
   /** Treatment of the final nūn in yā-sīn before wa-l-qurʾān. */
@@ -98,7 +101,7 @@ export interface RiwayahParams {
   nakhluqkum?: "complete" | "partial";
   /** Treatment of the second open hamzah in one word. */
   doubleHamzaFath?: "ibdal" | "tashil";
-  /** Matching vowels in two words: omit to follow the written form. */
+  /** Matching vowels across words. Defaults to ibdāl (206–207). */
   doubleHamzaWords?: "ibdal" | "tashil";
   /** Length before a changed cross-word hamzah, where both are transmitted. */
   maddBeforeChangedHamza?: 2 | 4;
@@ -148,8 +151,8 @@ export interface RiwayahParams {
   haantum?: "ibdal" | "tashil";
   /** Interrogative hamzah followed by the connecting hamzah of an article. */
   interrogativeWasl?: "ibdal" | "tashil";
-  /** Ibdāl length in the two interrogative āl-āna sites. */
-  alanIbdalLength?: 2 | 6;
+  /** Ibdāl length in interrogative āl-āna; four follows the obligatory-badal analysis. */
+  alanIbdalLength?: 2 | 4 | 6;
   /** The second alif of interrogative āl-āna: exception or ordinary badal. */
   alanBadal?: "qasr-only" | "three-lengths";
   /** The first madd of ʿādan al-ūlā: two transmitted badal policies. */
@@ -192,7 +195,7 @@ export interface RiwayahParams {
   raMisrStop?: "tafkhim" | "tarqiq";
   /** The two stop weights in al-qiṭr. */
   raQitrStop?: "tafkhim" | "tarqiq";
-  /** Rāʾ before an additional yāʾ omitted at a stop, al-Nashr II, 109–110. */
+  /** Stop weight of a rāʾ whose following yāʾ is dropped, as in nudhur, yasr and fa-sri. */
   raZaidahStop?: "tafkhim" | "tarqiq";
   /** The two weights of the sākin rāʾ in firq. */
   raFirq?: "tafkhim" | "tarqiq";
@@ -259,7 +262,7 @@ export const HAFS_SHATIBIYYAH: RiwayahParams = {
   saktSites: HAFS_SAKT_SITES,
 };
 
-/** Experimental partial implementation: see docs/riwayat/warsh.md. */
+/** Its coverage and limits: docs/riwayat/warsh.md. */
 export const WARSH_AZRAQ: RiwayahParams = {
   id: "warsh-azraq-shatibiyyah",
   name: { arabic: "ورش عن نافع من طريق الأزرق من الشاطبية", english: "Warsh ʿan Nāfiʿ, al-Azraq (al-Shāṭibiyyah)" },

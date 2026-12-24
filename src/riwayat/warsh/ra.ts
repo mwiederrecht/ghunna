@@ -107,6 +107,10 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       // The initial article alif's printed vowel is a connecting vowel, not
       // a lexical kasrah governing the open or ḍamm rāʾ of al-raḥīm etc.
       if (through && i === 2 && before?.base === ALEF && prev.base === LAM) continue;
+      // In li-l-raḥmān the kasrah belongs to the preposition li-; the article
+      // lām has merged into the doubled rāʾ. Abū Shāmah on 352 counts the
+      // preposition as a separate word, as in li-rasūl.
+      if (through && prev.base === LAM && ra.shadda) continue;
       // A single attached preposition is a different word in pronunciation.
       if (kasra && [BEH, LAM].includes(prev.base) && !ra.shadda &&
           letters.slice(0, i - 1).every((l) => [WAW, FEH].includes(l.base))) continue;
@@ -202,18 +206,74 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
     const between = prev && before?.vowel === "kasra" && isSakin(prev) && ![ALEF, WAW, YEH, DAGGER_ALIF].includes(prev.base);
     const qitr = /قطر$/u.test(l.map((x) => String.fromCodePoint(x.base)).join("")) && !!between;
     const misr = /مصر$/u.test(l.map((x) => String.fromCodePoint(x.base)).join("")) && !!between;
+    // Al-Wāfī on 347 explicitly preserves the lightness of both rāʾs of
+    // bi-shararin at a stop, even though the first bears fatḥah.
+    const bishararin = /بشرر$/u.test(l.map((x) => String.fromCodePoint(x.base)).join("")) &&
+      prev?.base === REH && (ra.vowel === "kasra" || ra.tanwin === "kasr");
     const inclined = prev && [ALEF, DAGGER_ALIF].includes(prev.base) && priorAnnotations.some((a) => a.rule === "taqlil" && a.range[0] <= prev.start && a.range[1] >= ra.end);
-    const light = !!prev && ((prev.base === YEH && isSakin(prev)) || prev.vowel === "kasra" ||
+    const light = bishararin || !!prev && ((prev.base === YEH && isSakin(prev)) || prev.vowel === "kasra" ||
       (!!between && !ISTILA_LETTERS.has(prev.base)) || inclined);
     const selected = qitr ? qitrChoice : misr ? misrChoice : light ? "tarqiq" : "tafkhim";
     const rule = selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", meta = RULE_META[rule];
     result.push({ rule, name: meta.name, range: [ra.start, ra.end],
       trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
-      derivation: qitr || misr ? `at a stop on ${qitr ? "qiṭr" : "Miṣr"}, either rāʾ weight is transmitted` :
-        light ? "the final rāʾ becomes sākin at the stop and is light after the preceding sound" : "the final rāʾ becomes sākin at the stop and is heavy after the preceding sound",
-      citation: { text: "shatibiyyah", lines: [355, 356, 357] }, waqfDependent: true, confidence: "certain",
+      derivation: qitr || misr ? `at a stop on ${qitr ? "qiṭr" : "Miṣr"}, either rāʾ weight is transmitted` : bishararin ? "the second rāʾ of bi-shararin remains light at a stop" :
+        light ? "the final rāʾ becomes sākin at the stop and is light after the preceding sound" : `the final rāʾ becomes sākin at the stop and is heavy after the preceding sound${
+          (ra.vowel === "kasra" || ra.tanwin === "kasr") && originalStopVowel(word, opts.riwayah?.stopHaKinayah) ? "; a stop with rawm keeps its kasrah and is light, as in connection (357)" : ""}`,
+      citation: { text: "shatibiyyah", lines: bishararin ? [347, 355] : [355, 356, 357] }, waqfDependent: true, confidence: "certain",
       ...(qitr || misr ? { wajh: { selected, options: qitr ? ["tarqiq", "tafkhim"] : ["tafkhim", "tarqiq"] } } : {}),
       ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
-  return result;
+  stoppedAddedYaRa(verse, opts, priorAnnotations, result);
+  // With an inclined alif the rāʾ has one weight, stated with the alif (315).
+  const withAlif = (a: Annotation) => a.citation.lines.includes(315);
+  return result.filter(a => withAlif(a) || !result.some(b => withAlif(b) && b.rule === a.rule &&
+    b.range[0] === a.range[0] && b.range[1] === a.range[1] && b.appliesIn === a.appliesIn));
+}
+
+/** Rāʾ whose following yāʾ is dropped: an additional yāʾ omitted at the stop,
+ * or the root yāʾ of fa-sri. Al-Nashr, rāʾ section 7 (vol. 2 pp. 110–111),
+ * gives both weights there, and says yasr is judged like fa-sri, light first. */
+function stoppedAddedYaRa(verse: TokenizedVerse, opts: AnnotateOptions, prior: readonly Annotation[], annotations: Annotation[]): void {
+  const chars = [...verse.text];
+  const sakin = (letter: Letter) => !!letter.sukun || (!letter.vowel && !letter.tanwin && !letter.shadda);
+  const preferred = opts.riwayah?.raZaidahStop;
+  if (preferred !== undefined && preferred !== "tafkhim" && preferred !== "tarqiq") throw new RangeError("raZaidahStop must be tafkhim or tarqiq");
+  for (const word of verse.words) {
+    const imperative = tanwinSkeleton(word) === "فاسر" && word.letters.at(-1)?.vowel === "kasra";
+    // Al-jawār before hamzat al-waṣl (55:24, 81:16) is written without any yāʾ.
+    // Al-Nashr II, p. 105 counts it with yasr and the same word in al-Shūrā.
+    const jawar = tanwinSkeleton(word) === "الجوار" && word.letters.at(-1)?.vowel === "kasra";
+    const end = imperative || jawar ? word.letters.length : word.letters.length - 1;
+    const ya = word.letters[end], ra = word.letters[end - 1], before = word.letters[end - 2], earlier = word.letters[end - 3];
+    if (ra?.base !== REH || !before || !imperative && !jawar && (ya?.base !== SMALL_YEH ||
+        !prior.some(a => a.rule === "ya-zaidah" && a.range[0] === ya.start && a.wajh?.selected === "hadhf"))) continue;
+    const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
+    if (!stopped) continue;
+    // A preceding original kasrah or sākin yāʾ independently keeps rāʾ
+    // light; the optional weight concerns words such as nudhur and yasr.
+    const intrinsicallyLight = before.vowel === "kasra" || (before.base === YEH && sakin(before)) ||
+      (sakin(before) && !ISTILA_LETTERS.has(before.base) && earlier?.vowel === "kasra");
+    if (intrinsicallyLight) continue;
+    for (let i = annotations.length - 1; i >= 0; i--) {
+      const a = annotations[i]!;
+      if ((a.rule !== "ra-tarqiq" && a.rule !== "ra-tafkhim") || a.range[0] !== ra.start || a.range[1] !== ra.end) continue;
+      annotations.splice(i, 1);
+    }
+    const rawm = opts.riwayah?.stopVowel === "rawm";
+    if (rawm && preferred === "tafkhim") throw new RangeError("raZaidahStop tafkhim is unavailable with rawm. Use tarqiq or stopVowel sukun");
+    const selected = rawm ? "tarqiq" : preferred ?? (imperative || tanwinSkeleton(word) === "يسر" ? "tarqiq" : "tafkhim");
+    const rule = selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", meta = RULE_META[rule];
+    annotations.push({ rule, name: meta.name, range: [ra.start, ra.end],
+      trigger: { letters: chars.slice(ra.start, ra.end).join(""), description: meta.name.english },
+      derivation: rawm ? "rawm retains the connected kasrah and its light rāʾ" :
+        imperative ? "the root yāʾ of fa-sri is dropped, so at the stop both rāʾ weights are possible; al-Nashr, volume 2, pages 110–111, judges yasr alike and calls the light rāʾ preferable" :
+        "with the additional yāʾ omitted, both rāʾ weights are transmitted; al-Nashr, volume 2, pages 109–111, prefers light for yasr and generally favours the heavy stop",
+      citation: { text: "shatibiyyah", lines: [355, 356, 357, 358] }, waqfDependent: true, confidence: "certain",
+      wajh: { selected, options: rawm ? ["tarqiq"] : ["tarqiq", "tafkhim"] }, transmittedReadings: [
+        { reading: "tafkhim", source: { work: "shatibiyyah", lines: [355, 358] }, conditions: "at a stop with sukūn, judging the rāʾ by the sound before it" },
+        { reading: "tarqiq", source: { work: "al-Nashr", location: "II, pp. 110–111" }, conditions: imperative || tanwinSkeleton(word) === "يسر" ?
+          "at a stop with sukūn, as a sign of the dropped yāʾ; preferred there for this word" :
+          "at a stop with sukūn, as a sign of the dropped yāʾ; stated there for fa-sri and yasr, whose yāʾ is dropped in the same way" }] });
+  }
 }

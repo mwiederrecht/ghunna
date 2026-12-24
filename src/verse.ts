@@ -15,6 +15,7 @@ import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
 import type { SharedAnnotateOptions, VerseReadings } from "./riwayat/common/core.js";
 import { mendedCorpus } from "./riwayat/common/text-slips.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
+import { annotateWarshVerse } from "./riwayat/warsh/verse.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
 let corpus: Map<string, string> | null = null;
@@ -57,8 +58,13 @@ export interface AnnotateVerseOptions {
   stopAt?: number;
   /** Treat the verse start as an utterance start (fresh recitation). */
   startFresh?: boolean;
+  /** A permitted way of reading the basmalah after this sūrah's last verse. */
   basmalah?: BasmalahPerformance;
+  /** Join the preceding sūrah directly to this first verse; the boundary
+   *  parameter must be "wasl". */
   previousSurahWasl?: boolean;
+  /** Warsh: the opening mīm before Allāh in Āl ʿImrān, six or two counts. */
+  openingMimAllah?: 2 | 6;
   /** Optional externally established split or joined word correspondences. */
   alignedSourceGroups?: SharedAnnotateOptions["alignedSourceGroups"];
   alignedFollowingGroups?: SharedAnnotateOptions["alignedFollowingGroups"];
@@ -88,6 +94,7 @@ export function annotateVerse(
   if (opts.corpus && textSlips(riwayah.id)) opts = { ...opts, corpus: mendedCorpus(opts.corpus, textSlips(riwayah.id)) };
   const text = opts.corpus === undefined ? getVerseText(surah, ayah) : opts.corpus.get(surah, ayah);
   if (text === undefined) throw new RangeError(`No such verse: ${surah}:${ayah}`);
+  if (riwayah.inputProfile === "kfgqpc" && !usesSharedCore(riwayah.id)) return annotateWarshVerse(surah, ayah, text, riwayah, opts, loadCorpus());
   const nextInSurah = riwayah.inputProfile === "kfgqpc" ? opts.corpus?.get(surah, ayah + 1) : undefined;
   const nextSurahText = riwayah.inputProfile === "kfgqpc" && nextInSurah === undefined ? opts.corpus?.get(surah + 1, 1) : undefined;
   const boundaryChoice = surah + 1 === 9 ? (riwayah.beforeBaraa ?? "sakt") : (riwayah.surahBoundary ?? "sakt");

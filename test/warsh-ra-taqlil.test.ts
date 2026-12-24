@@ -28,12 +28,13 @@ describe("Warsh alif before kasrah-rāʾ", () => {
       expect(annotate(text, { riwayah: WARSH_AZRAQ }).some((x) => x.rule === "taqlil" && x.citation.lines.includes(314))).toBe(true);
     }
   });
-  it("shows both permitted readings of arākahum with their badal restriction", () => {
+  it("shows both sourced readings of arākahum without an unverified badal restriction", () => {
     const text = "اَر۪يٰكَهُمْ";
     const riwayah = { ...WARSH_AZRAQ, maddBadal: 6 as const, arakahum: "fath" as const };
     expect(annotate(text, { riwayah }).find((x) => x.rule === "fath-ra")?.wajh).toEqual({ selected: "fath", options: ["fath", "taqlil"] });
     expect(annotate(text, { riwayah }).find((x) => x.rule === "fath-ra")?.confidence).toBe("certain");
-    expect(() => annotate(text, { riwayah: { ...WARSH_AZRAQ, arakahum: "fath" } })).toThrow(/taḥrīrāt/);
+    expect(annotate(text, { riwayah: { ...WARSH_AZRAQ, arakahum: "fath" } }).find((x) => x.rule === "fath-ra")?.wajh?.options).toEqual(["fath", "taqlil"]);
+    expect(annotate(text, { riwayah: { ...WARSH_AZRAQ, arakahum: "fath", stricterTahrirat: true } }).find((x) => x.rule === "fath-ra")?.wajh?.options).toEqual(["fath", "taqlil"]);
   });
   it("derives taqlīl in final, suffixed, and kāfirīn forms", () => {
     for (const text of ["اُ۬لنّ۪ارِ", "أَبْصٰ۪رِهِمْ", "اِ۬لْكٰ۪فِرِينَ", "دِيٰ۪رِنَا", "أَسْف۪ارِنَا"]) {

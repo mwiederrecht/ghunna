@@ -32,4 +32,18 @@ describe("the coupled hāʾ readings of kitābiyah and māliyah", () => {
     expect(annotateVerse(69, 19, { riwayah, corpus }).annotations.some((x) => x.rule === "silent" && x.citation.lines.includes(234))).toBe(true);
     expect(annotateVerse(69, 19, { riwayah, corpus, startFresh: true }).annotations.some((x) => x.rule === "silent" && x.citation.lines.includes(234))).toBe(false);
   });
+  it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("names both māliyah junction readings and suppresses them at a stop", () => {
+    // Al-Wāfī on line 234 explicitly couples each reading to kitābiyah.
+    const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
+    for (const [kitabiyahHa, maliyahHa, rule] of [["sukun", "sakt", "sakt"], ["naql", "idgham", "idgham-mithlayn"]] as const) {
+      const riwayah = { ...WARSH_AZRAQ, kitabiyahHa, maliyahHa };
+      const connected = annotateVerse(69, 28, { riwayah, corpus, mode: "continue" }).annotations;
+      const junction = connected.find(x => x.rule === rule && x.tahrirat?.includes("234"));
+      expect(junction?.wajh?.selected).toBe(maliyahHa);
+      expect(junction?.wajh?.options).toHaveLength(2);
+      expect(junction?.confidence).toBe("certain");
+      expect(annotateVerse(69, 28, { riwayah, corpus, mode: "stop" }).annotations.some(x => x.tahrirat?.includes("234") && (x.rule === "sakt" || x.rule === "idgham-mithlayn"))).toBe(false);
+    }
+  });
+
 });

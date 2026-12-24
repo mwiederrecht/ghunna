@@ -54,12 +54,12 @@ describe("two open hamzahs in a word", () => {
       const anns = annotateVerse(10, ayah, { riwayah: WARSH_AZRAQ, corpus }).annotations;
       const first = anns.find((a) => a.rule === "hamzatayn-kalima" && a.citation.lines.includes(193))!;
       const second = anns.find((a) => a.rule === "madd-badal" && a.citation.lines.includes(193))!;
-      expect(first.wajh).toEqual({ selected: "ibdal-2", options: ["ibdal-2", "ibdal-6", "tashil"] });
+      expect(first.wajh).toEqual({ selected: "ibdal-2", options: ["ibdal-2", "ibdal-4", "ibdal-6", "tashil"] });
       expect(second.counts).toBe(2);
-      expect(second.wajh?.options.some((x) => x.startsWith("three-lengths"))).toBe(true);
+      expect(second.wajh?.options).toEqual(["qasr-only: 2 ḥarakāt"]);
     }
     expect(annotate("اَ۬لَانْهَٰرُ", opts).some((a) => a.citation.lines.includes(193))).toBe(false); // not interrogative āl-āna
-    const riwayah = { ...WARSH_AZRAQ, alanBadal: "three-lengths" as const, maddBadal: 6 as const };
+    const riwayah = { ...WARSH_AZRAQ, alanBadal: "three-lengths" as const, alanIbdalLength: 6 as const, maddBadal: 6 as const };
     expect(annotate("ءَالَٰنَ", { riwayah }).find((a) => a.rule === "madd-badal")?.counts).toBe(6);
   });
 });
