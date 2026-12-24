@@ -43,13 +43,18 @@ The [public option table](docs/riwayat/warsh.md#options) gives names, values, de
 
 ## Reproducing the checks
 
-Run from the integration worktree with the licensed corpora available. The root-level `heavy` wrapper serializes expensive checks.
+Run from a plain checkout. Fetch the corpora first, because tests which need them are skipped without them.
 
 ```sh
-export PATH=/opt/homebrew/bin:$PATH
-../bin/heavy node --import tsx tools/riwayat/compare-hafs.ts ../wt-warsh
-../bin/heavy node_modules/.bin/tsc --noEmit
-../bin/heavy node_modules/.bin/vitest run --maxWorkers=1
+npm ci
+node tools/riwayat/fetch.mjs
+git worktree add ../hafs-base origin/riwayat/base
+ln -s "$PWD/node_modules" ../hafs-base/node_modules
+node --import tsx tools/riwayat/compare-hafs.ts ../hafs-base
+npm run typecheck
+npx vitest run --maxWorkers=3
 ```
+
+One further test checks that cited line numbers exist in the poem. It runs when `GHUNNA_SOURCES` names a folder with a `poem.md` holding al-Shāṭibiyyah as numbered lines (`1: …`).
 
 The stop, word-alignment and letter checks target defined classes. Their counts are regression checks. The underlying readings come from the source passages above. See [the remaining questions](RESIDUE-WARSH.md) before treating the output as teaching material.

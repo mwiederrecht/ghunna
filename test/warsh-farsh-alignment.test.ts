@@ -8,7 +8,8 @@ import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_ORTHOGRAPHIC_GAPS, WARSH_WORD_DIVISION_DIFFERENCES } from "../tools/riwayat/warsh-farsh-alignment.js";
 
 const warshPath="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
-const poemPath="/Users/mwiederrecht/AgentJobs/ghunna-riwayat/data/shatibiyyah/shatibiyyah-numbered.md";
+/** Folder holding poem.md, al-Shatibiyyah with one numbered line per verse ("1: …"). */
+const poemPath=process.env.GHUNNA_SOURCES?`${process.env.GHUNNA_SOURCES}/poem.md`:undefined;
 type Entry = {ref:string;word:Word};
 
 it("has unique cited farsh and explicit split/join groups",()=>{
@@ -22,11 +23,12 @@ it("has unique cited farsh and explicit split/join groups",()=>{
   }
   expect(WARSH_WORD_DIVISION_DIFFERENCES.every(x=>x.target.length!==x.hafs.length)).toBe(true);
   expect(WARSH_WORD_DIVISION_DIFFERENCES.filter(x=>x.kind==="farsh-and-division").map(x=>x.shatibiyyah)).toEqual(["1010-1011"]);
-  if(existsSync(poemPath)){
-    const poem=readFileSync(poemPath,"utf8");
-    for(const entry of WARSH_FARSH_WORD_DIFFERENCES)for(const n of entry.shatibiyyah.split("-"))
-      expect(poem,new RegExp(`^${n}(?:\\s+\\[!\\])?:`,"mu").source).toMatch(new RegExp(`^${n}(?:\\s+\\[!\\])?:`,"mu"));
-  }
+});
+
+it.skipIf(!poemPath||!existsSync(poemPath))("cites numbered lines that exist in the poem",()=>{
+  const poem=readFileSync(poemPath!,"utf8");
+  for(const entry of WARSH_FARSH_WORD_DIFFERENCES)for(const n of entry.shatibiyyah.split("-"))
+    expect(poem,`${entry.target}: line ${n}`).toMatch(new RegExp(`^${n}: `,"mu"));
 });
 
 it.skipIf(!existsSync(warshPath))("accounts for every still-unaligned Warsh word",()=>{
