@@ -18,7 +18,7 @@ describe("Public Qālūn performances", () => {
         expect(full, String(s)).toContainEqual(expect.objectContaining({rule:"madd-lazim-kalimi-muthaqqal",counts:6}));
         expect(full).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
         expect(soft).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
-        expect(soft.some(i => i.counts === 6)).toBe(false);
+        expect(soft.some(i => i.rule.startsWith("madd-lazim"))).toBe(false);
       }
     }
     expect(at(10,59,4).some(i => i.rule === "ibdal-hamzah")).toBe(false);
