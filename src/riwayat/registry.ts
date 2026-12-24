@@ -7,11 +7,14 @@ import type { AnnotateOptions } from "../engine.js";
 import type { TokenizedVerse } from "../tokenizer.js";
 import { annotateWarshPartial } from "./warsh/engine.js";
 import { annotateQalunPartial } from "./qalun/engine.js";
+import { annotateBazziPartial, annotateQunbulPartial } from "./ibn-kathir/engine.js";
 
 export type RiwayahPass = (verse: TokenizedVerse, opts: AnnotateOptions) => Annotation[];
 
 const SHARED: Readonly<Record<string, RiwayahPass>> = {
   "qalun-abu-nashit-shatibiyyah": annotateQalunPartial,
+  "bazzi-shatibiyyah": annotateBazziPartial,
+  "qunbul-shatibiyyah": annotateQunbulPartial,
 };
 
 export const usesSharedCore = (id: string) => Object.hasOwn(SHARED, id);

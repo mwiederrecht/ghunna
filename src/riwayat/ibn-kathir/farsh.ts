@@ -37,13 +37,19 @@ export interface FarshResult {
  * complete in itself. Otherwise the general rulings apply. */
 export function farshReading(reader: Transmitter, site: string, hafs: string): FarshResult {
   const named = sites.get(site);
-  if (named) {
-    if (named.word.hafs !== hafs) throw new Error(`${named.ruling.id}: expected ${named.word.hafs} at ${site}, found ${hafs}`);
-    return { forms: named.word[reader], ruling: named.ruling };
-  }
+  if (named && named.word.hafs !== hafs) throw new Error(`${named.ruling.id}: expected ${named.word.hafs} at ${site}, found ${hafs}`);
+  return farshAt(reader, site, hafs);
+}
+
+/** The same for a word whose Ḥafṣ form may be missing or spelled otherwise:
+ * `changed` compares with the form the table was written against. */
+export function farshAt(reader: Transmitter, site: string, hafs: string | undefined): FarshResult & { readonly changed: boolean } {
+  const named = sites.get(site);
+  if (named) return { forms: named.word[reader], ruling: named.ruling, changed: named.word[reader].some((form) => form !== named.word.hafs) };
+  if (hafs === undefined) return { forms: [], changed: false };
   for (const ruling of everywhere) {
     const { from, to, only } = ruling.everywhere!;
-    if (from.test(hafs) && (!only || only === reader)) return { forms: [hafs.replace(from, to)], ruling };
+    if (from.test(hafs) && (!only || only === reader)) return { forms: [hafs.replace(from, to)], ruling, changed: true };
   }
-  return { forms: [hafs] };
+  return { forms: [hafs], changed: false };
 }
