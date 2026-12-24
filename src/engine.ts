@@ -479,10 +479,16 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       let gv: "fatha" | "damma" | "kasra" | null = null;
       for (let j = fi - 1; j >= 0; j--) {
         const q = flat[j]!.letter;
+        // starting on the Name: hamzat al-waṣl is read with fatḥah
+        if (stopBetween(flat[j]!.word, p.word)) break;
         if (j === fi - 1 && q.base === LAM && q.vowel === null && q.tanwin === null && !q.shadda) continue; // bare article lām
         if (q.base === HAMZAT_WASL) continue;
         if (q.vowel !== null) { gv = q.vowel; break; }
-        if (q.tanwin !== null) { gv = q.tanwin === "kasr" ? "kasra" : q.tanwin === "damm" ? "damma" : "fatha"; break; }
+        // tanwīn before hamzat al-waṣl takes a kasrah (قَوْمًا ٱللَّهُ, 7:164)
+        if (q.tanwin !== null) { gv = "kasra"; break; }
+        // a madd letter is dropped before hamzat al-waṣl: the vowel before it
+        // decides (فِى ٱللَّهِ, يَهْدِى ٱللَّهُ)
+        if (isMaddLetter(verse.words[flat[j]!.word]!.letters, flat[j]!.idx)) continue;
         if (isPronounced(flat[j]!, verse)) break; // pronounced but vowel-less (sākin): start fresh: tafkhīm
       }
       const rule: RuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
