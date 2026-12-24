@@ -112,6 +112,25 @@ describe.skipIf(!present)("one word with a badal and a stop", () => {
   });
 });
 
+describe.skipIf(!present)("a start on the lām after naql", () => {
+  // 233 and Ghayth p. 109: the start on the bare lām, which allows only the
+  // short badal, exists where the article opens the word. Where wāw, fāʾ, bāʾ
+  // or lām is joined before it one starts on that letter, and "the three are
+  // there without dispute".
+  const badal = (s: number, a: number, letters: string) => {
+    const at = indexOf(s, a, letters);
+    return read(s, a, { stopAt: at - 1 }, { startOnNaqlArticle: "lam" }).on(at, "madd-badal")[0]!.counts;
+  };
+  it("shortens the badal where the article opens the word", () => {
+    expect(badal(2, 7, "لَاخِرِ")).toBe(2);
+    expect(badal(53, 55, "لُاولىٰ")).toBe(2);
+  });
+  it.fails("keeps the chosen badal behind a joined letter", () => {
+    expect(badal(2, 3, "وَبِالَاخِرَةِ")).toBe(4);
+    for (const [s, a] of [[53, 25], [79, 25], [92, 13]] as const) expect(badal(s, a, "وَالُاولىٰ"), `${s}:${a}`).toBe(4);
+  });
+});
+
 describe.skipIf(!present)("the connecting hamzah after the interrogative one", () => {
   // 193: "whoever softens it for them all shortens it". On tashīl no madd
   // letter is left there, so neither badal nor any other length can stand.
