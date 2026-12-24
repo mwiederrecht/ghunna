@@ -51,7 +51,7 @@ annotateVerse(36, 52, { stopAt: 5 });           // recitation-tutor: stop after 
 annotateVerse(1, 2, { startFresh: true });      // starting here: hamzat al-waṣl start-vowel derived
 ```
 
-**3. It is verified against the annotated-mushaf tradition, and the
+**3. It is compared with an independent dataset, and the
 disagreements are catalogued, not hidden.** The engine's output is compared
 over all 6,236 verses against
 [cpfair/quran-tajweed](https://github.com/cpfair/quran-tajweed) (CC-BY 4.0,
@@ -69,7 +69,8 @@ put in a group by a test on the letters of its own word (`npm run compare:rows`,
 summary in [reports/differences.md](./reports/differences.md)); a difference that fits
 no group fails the run. The 67 places fall into six groups in
 [RESIDUE.md](./RESIDUE.md), each checked against the published tajweed literature, and
-in all six the evidence favors the rules-as-written over the dataset. 108 of the
+in all six the engine's label is the one the cited lines give (whether the first lām of
+ٱللَّهُمَّ may also be called a sun lām is left open). 108 of the
 122 spans reduce to a single defect in the dataset's
 madd classifier (it branches on the hamzah's seat glyph instead of word
 identity, so it misfiles هَٰٓؤُلَآءِ and يَٰٓـَٔادَمُ as muttaṣil and تَبُوٓأَ as
