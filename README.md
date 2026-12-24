@@ -122,10 +122,10 @@ npm install ghunna
 ```
 
 ```ts
-// full package (bundled Qur'an text; 3.3 MB, 736 KB gzipped):
+// full package (bundled Qur'an text; 3.3 MB, 738 KB gzipped):
 import { annotateVerse, getVerseText } from "ghunna";
 
-// without the Qur'an text (1.8 MB, 412 KB gzipped): bring your own Tanzil-Uthmani-encoded text
+// without the Qur'an text (Ḥafṣ only; 77 KB, 20 KB gzipped): bring your own Tanzil-Uthmani-encoded text
 import { annotate, tokenize, RULE_META } from "ghunna/core";
 
 annotate("مِن رَّبِّهِمْ");  // → [{ rule: "idgham-bila-ghunnah", … }]

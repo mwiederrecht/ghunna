@@ -61,10 +61,9 @@ annotateVerse(2, 3, { riwayah: { ...WARSH_AZRAQ, maddBadal: 2, dhawatAlYa: "fath
   <h2>Limits that all seven share</h2>
   <ul>
     <li>Verse numbers are those of the edition. The verse Ḥafṣ calls 2:2 is 2:1 for Warsh.</li>
-    <li>Load the whole file. With an incomplete one, all but Warsh return an empty list and no
-      error.</li>
-    <li>The library does not check that the text belongs to the recitation. With the file of
-      another transmitter the entries are wrong, and there is no error.</li>
+    <li>Load the whole file. If verses are missing, <code>annotateVerse</code> throws an error.</li>
+    <li>Give each recitation its own text. With the file of another transmitter,
+      <code>annotateVerse</code> throws an error that names him.</li>
     <li>Words that the file prints without a vowel or a shaddah are returned as they are.</li>
   </ul>
 </section>

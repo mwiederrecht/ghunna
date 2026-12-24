@@ -306,8 +306,8 @@ function apiBody(lang: Lang): string {
 <section id="entry-core">
   <h2>${T(lang, "The corpus-free entry: <code>ghunna/core</code>", "المدخل بلا مصحف: <code>ghunna/core</code>")}</h2>
   <p>${T(lang,
-    "The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.",
-    "المحرّك والمُقطِّع وجدول الأحكام وبطاقات الحروف ومعطيات الرواية، بلا نصٍّ مُضمَّن. استعمل <code>annotate(text)</code> مع نصٍّ من عندك بترميز تنزيل العثماني.")}</p>
+    "The engine, tokenizer, rule table, letter profiles and the parameters of Ḥafṣ, without the embedded text or the other recitations. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.",
+    "المحرّك والمُقطِّع وجدول الأحكام وبطاقات الحروف ومعطيات رواية حفص، بلا نصٍّ مُضمَّن ولا روايات أخرى. استعمل <code>annotate(text)</code> مع نصٍّ من عندك بترميز تنزيل العثماني.")}</p>
   <pre><code>${esc(core.trim())}</code></pre>
 </section>
 <section id="shared-types">

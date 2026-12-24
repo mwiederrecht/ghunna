@@ -53,9 +53,9 @@ entries that differ from 0.2.0.
   al-lawāmiʿ). The same applies to it.
 - **`tokenize` takes a second argument**, `{ profile }`. `texts.map(tokenize)` no
   longer compiles. Write `texts.map((t) => tokenize(t))`.
-- **The package is larger.** `ghunna/core` grew from 70 KB to 1.8 MB (18 KB to
-  412 KB gzipped), because it carries the tables of all recitations. The full
-  CommonJS build grew from 1.5 to 3.3 MB (331 KB to 736 KB gzipped).
+- **The full package is larger.** Its CommonJS build grew from 1.5 to 3.3 MB
+  (331 KB to 738 KB gzipped), because it carries the tables of all recitations.
+  `ghunna/core` still holds Ḥafṣ only and stays small (77 KB, 20 KB gzipped).
 
 Nothing that 0.2.0 exported was removed, and `RULE_META` still holds the same 41
 rules.
@@ -64,8 +64,8 @@ rules.
 
 - Exports: the seven parameter sets above, `loadRiwayahCorpus`,
   `RECITATION_RULE_META` (names for `hamzat-qat` and `hadhf-hamzah`), and the types
-  `RiwayahCorpus` and `TransmittedReading`. `ghunna/core` has them too, except
-  `SHUBAH`.
+  `RiwayahCorpus` and `TransmittedReading`. They are in `ghunna`, not in
+  `ghunna/core`.
 - `annotateVerse` takes `corpus`, `basmalah` (joining two sūrahs),
   `previousSurahWasl` and `openingMimAllah`. The result can carry `basmalah`.
 - An annotation can carry `counts` (the length in ḥarakāt), `wajh` (the way
@@ -78,8 +78,8 @@ rules.
 - The limits of Ḥafṣ listed under 0.2.0 stand. The note on the open tāʾ covers
   only the nouns that al-Jazariyyah lists, so ghayābat (12:10, 12:15) has none in
   Ḥafṣ, though it has one in Shuʿbah.
-- The seven recitations share some limits: they need the whole text, and all but
-  Warsh return an empty list without an error when it is incomplete.
+- The seven recitations need the whole text of their own edition. A text that is
+  incomplete, or that belongs to another recitation, is refused with an error.
 
 ## 0.2.0 (24 December 2026)
 

@@ -8,8 +8,8 @@
 <section id="entry-full">
   <h2>المدخل الكامل: <code>ghunna</code></h2>
   <p>يتضمّن النص القرآني المُضمَّن (تنزيل العثماني، منقولًا كما هو). ويضيف <code>annotateVerse</code> و<code>getVerseText</code> فوق كل ما في المدخل الأساسي.</p>
-  <pre><code>import { V as Vowel, T as Tanwin, R as RuleId, a as RiwayahParams, A as Annotation, W as Word, b as AnnotateOptions, c as RiwayahCorpus } from './core-CeH8lmHj.js';
-export { B as BAZZI, D as DURI_ABU_AMR, d as DerivationError, H as HAFS_SAKT_SITES, e as HAFS_SHATIBIYYAH, L as LETTER_PROFILES, f as Letter, g as LetterProfile, M as MakhrajInfo, Q as QALUN, h as QUNBUL, i as RECITATION_RULE_META, j as RULE_META, k as RuleMeta, l as RuleName, S as SHUBAH, m as SUSI, n as SaktSite, o as SifaInfo, p as SourceRef, q as TokenizeError, r as TokenizedVerse, s as TransmittedReading, t as WARSH_AZRAQ, u as annotate, v as annotateTokens, w as annotationsAt, x as describeLetter, y as isLinLetter, z as isMaddLetter, C as isSakin, E as loadRiwayahCorpus, F as tokenize } from './core-CeH8lmHj.js';
+  <pre><code>import { V as Vowel, T as Tanwin, R as RuleId, a as RiwayahParams, A as Annotation, W as Word, b as AnnotateOptions } from './core-C6wQ81Jd.js';
+export { B as BAZZI, D as DURI_ABU_AMR, c as DerivationError, H as HAFS_SAKT_SITES, d as HAFS_SHATIBIYYAH, L as LETTER_PROFILES, e as Letter, f as LetterProfile, M as MakhrajInfo, Q as QALUN, g as QUNBUL, h as RECITATION_RULE_META, i as RULE_META, j as RuleMeta, k as RuleName, S as SHUBAH, l as SUSI, m as SaktSite, n as SifaInfo, o as SourceRef, p as TokenizeError, q as TokenizedVerse, r as TransmittedReading, s as WARSH_AZRAQ, t as annotate, u as annotateTokens, v as annotationsAt, w as describeLetter, x as isLinLetter, y as isMaddLetter, z as isSakin, C as tokenize } from './core-C6wQ81Jd.js';
 
 /** A cited lexical choice. The first reading is the table's preferred reading. */
 interface FarshReading&lt;Option extends string = string&gt; {
@@ -374,6 +374,19 @@ interface BasmalahResult extends BasmalahPerformance {
     followingVerse: VerseAnnotationResult;
 }
 
+/** Caller-supplied KFGQPC records. No corpus text is bundled here. */
+interface RiwayahCorpus {
+    readonly size: number;
+    get(surah: number, ayah: number): string | undefined;
+}
+/**
+ * Load a KFGQPC JSON array, preserving the Qur'an text exactly. The final
+ * space and Arabic-Indic verse number are metadata. Both U+0020 and U+00A0
+ * occur as separators in Warsh v10; internal spaces must not be normalized.
+ * Loading a corpus does not imply support for annotating its text profile.
+ */
+declare function loadRiwayahCorpus(input: unknown): RiwayahCorpus;
+
 /**
  * Verse-level API: ask for a verse, get its tajweed rules.
  *
@@ -433,12 +446,12 @@ interface WaqfMark {
 /** The waqf/sajdah marks of a verse (empty array if none). */
 declare function getWaqfMarks(surah: number, ayah: number): WaqfMark[];
 
-export { AnnotateOptions, type AnnotateVerseOptions, Annotation, RiwayahCorpus, RiwayahParams, RuleId, Tanwin, type VerseAnnotationResult, Vowel, type WaqfMark, type WaqfMarkKind, Word, annotateVerse, getVerseText, getWaqfMarks };</code></pre>
+export { AnnotateOptions, type AnnotateVerseOptions, Annotation, type RiwayahCorpus, RiwayahParams, RuleId, Tanwin, type VerseAnnotationResult, Vowel, type WaqfMark, type WaqfMarkKind, Word, annotateVerse, getVerseText, getWaqfMarks, loadRiwayahCorpus };</code></pre>
 </section>
 <section id="entry-core">
   <h2>المدخل بلا مصحف: <code>ghunna/core</code></h2>
-  <p>المحرّك والمُقطِّع وجدول الأحكام وبطاقات الحروف ومعطيات الرواية، بلا نصٍّ مُضمَّن. استعمل <code>annotate(text)</code> مع نصٍّ من عندك بترميز تنزيل العثماني.</p>
-  <pre><code>export { b as AnnotateOptions, A as Annotation, B as BAZZI, D as DURI_ABU_AMR, d as DerivationError, H as HAFS_SAKT_SITES, e as HAFS_SHATIBIYYAH, L as LETTER_PROFILES, f as Letter, g as LetterProfile, M as MakhrajInfo, Q as QALUN, h as QUNBUL, i as RECITATION_RULE_META, j as RULE_META, c as RiwayahCorpus, a as RiwayahParams, R as RuleId, k as RuleMeta, l as RuleName, m as SUSI, n as SaktSite, o as SifaInfo, p as SourceRef, T as Tanwin, q as TokenizeError, r as TokenizedVerse, s as TransmittedReading, V as Vowel, t as WARSH_AZRAQ, W as Word, u as annotate, v as annotateTokens, w as annotationsAt, x as describeLetter, y as isLinLetter, z as isMaddLetter, C as isSakin, E as loadRiwayahCorpus, F as tokenize } from './core-CeH8lmHj.js';</code></pre>
+  <p>المحرّك والمُقطِّع وجدول الأحكام وبطاقات الحروف ومعطيات رواية حفص، بلا نصٍّ مُضمَّن ولا روايات أخرى. استعمل <code>annotate(text)</code> مع نصٍّ من عندك بترميز تنزيل العثماني.</p>
+  <pre><code>export { b as AnnotateOptions, A as Annotation, c as DerivationError, H as HAFS_SAKT_SITES, d as HAFS_SHATIBIYYAH, L as LETTER_PROFILES, e as Letter, f as LetterProfile, M as MakhrajInfo, i as RULE_META, a as RiwayahParams, R as RuleId, j as RuleMeta, k as RuleName, m as SaktSite, n as SifaInfo, o as SourceRef, T as Tanwin, p as TokenizeError, q as TokenizedVerse, r as TransmittedReading, V as Vowel, W as Word, t as annotate, u as annotateTokens, v as annotationsAt, w as describeLetter, x as isLinLetter, y as isMaddLetter, z as isSakin, C as tokenize } from './core-C6wQ81Jd.js';</code></pre>
 </section>
 <section id="shared-types">
   <h2>الأنواع المشتركة بينهما</h2>
@@ -1030,18 +1043,5 @@ declare const LETTER_PROFILES: ReadonlyMap&lt;string, LetterProfile&gt;;
  */
 declare function describeLetter(char: string): LetterProfile;
 
-/** Caller-supplied KFGQPC records. No corpus text is bundled here. */
-interface RiwayahCorpus {
-    readonly size: number;
-    get(surah: number, ayah: number): string | undefined;
-}
-/**
- * Load a KFGQPC JSON array, preserving the Qur'an text exactly. The final
- * space and Arabic-Indic verse number are metadata. Both U+0020 and U+00A0
- * occur as separators in Warsh v10; internal spaces must not be normalized.
- * Loading a corpus does not imply support for annotating its text profile.
- */
-declare function loadRiwayahCorpus(input: unknown): RiwayahCorpus;
-
-export { type Annotation as A, BAZZI as B, isSakin as C, DURI_ABU_AMR as D, loadRiwayahCorpus as E, tokenize as F, HAFS_SAKT_SITES as H, LETTER_PROFILES as L, type MakhrajInfo as M, QALUN as Q, type RuleId as R, SHUBAH as S, type Tanwin as T, type Vowel as V, type Word as W, type RiwayahParams as a, type AnnotateOptions as b, type RiwayahCorpus as c, DerivationError as d, HAFS_SHATIBIYYAH as e, type Letter as f, type LetterProfile as g, QUNBUL as h, RECITATION_RULE_META as i, RULE_META as j, type RuleMeta as k, type RuleName as l, SUSI as m, type SaktSite as n, type SifaInfo as o, type SourceRef as p, TokenizeError as q, type TokenizedVerse as r, type TransmittedReading as s, WARSH_AZRAQ as t, annotate as u, annotateTokens as v, annotationsAt as w, describeLetter as x, isLinLetter as y, isMaddLetter as z };</code></pre>
+export { type Annotation as A, BAZZI as B, tokenize as C, DURI_ABU_AMR as D, HAFS_SAKT_SITES as H, LETTER_PROFILES as L, type MakhrajInfo as M, QALUN as Q, type RuleId as R, SHUBAH as S, type Tanwin as T, type Vowel as V, type Word as W, type RiwayahParams as a, type AnnotateOptions as b, DerivationError as c, HAFS_SHATIBIYYAH as d, type Letter as e, type LetterProfile as f, QUNBUL as g, RECITATION_RULE_META as h, RULE_META as i, type RuleMeta as j, type RuleName as k, SUSI as l, type SaktSite as m, type SifaInfo as n, type SourceRef as o, TokenizeError as p, type TokenizedVerse as q, type TransmittedReading as r, WARSH_AZRAQ as s, annotate as t, annotateTokens as u, annotationsAt as v, describeLetter as w, isLinLetter as x, isMaddLetter as y, isSakin as z };</code></pre>
 </section>

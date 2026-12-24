@@ -81,17 +81,17 @@ with the reason.
 
 - **Verse numbers are those of the edition**, not of Ḥafṣ. The verse Ḥafṣ calls
   2:2 is 2:1 for Warsh.
-- **Load the whole file.** Six of the seven need the complete text, because each
-  word is found by its place in it. With an incomplete file, or through
-  `annotate(text)`, they return an empty list and no error. Warsh does answer
-  there, with fewer certain entries.
-- **The text is not checked against the recitation.** If you pass the file of
-  another transmitter, the library reads it without an error, and the entries are
-  wrong.
+- **Load the whole file.** Each word is found by its place in the complete text, so
+  `annotateVerse` throws a `TypeError` when verses are missing. `annotate(text)`
+  has no place to go by: it throws for six of the seven, and for Warsh it answers
+  with fewer certain entries.
+- **Give each recitation its own text.** `annotateVerse` counts the verses and looks
+  at three words that only this transmitter writes in this way. With the file of
+  another transmitter it throws a `TypeError` that names him. It does not compare the
+  whole text, so a changed word elsewhere is not noticed.
 - **The library reads the letters of the edition.** Where the file has a slip, the page
   of the recitation says what is done about it.
-- **`ghunna/core` does not export `SHUBAH`** in this version. Import it from
-  `ghunna`.
+- **The seven are in `ghunna`, not in `ghunna/core`**, which holds Ḥafṣ only.
 - **`RULE_META` holds the 41 rules of Ḥafṣ.** The other labels carry their name and
   citation on the entry itself.
 
