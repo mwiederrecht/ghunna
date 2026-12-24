@@ -8,8 +8,8 @@ describe.skipIf(!hasPrints)("the output for al-Bazzī beside the signs of the pr
     "177 with 593: the added length of the sākin yāʾ before the doubled nūn is not printed.": ["maddah 28:27:7", "maddah 41:28:5"],
     "A dot for the ishmām of taʾmannā, not for a hamzah (773).": ["changed hamzah 12:11:5"],
   };
-  it("differs only where a source or a slip explains it", () => {
-    const { agreed, left, stale } = unexplained("bazzi", EXPLAINED);
+  it("differs only where a source or a slip explains it", async () => {
+    const { agreed, left, stale } = await unexplained("bazzi", EXPLAINED);
     expect(left).toEqual([]);
     expect(stale).toEqual([]);
     // Letters compared in each class.

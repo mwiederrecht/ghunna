@@ -6,7 +6,7 @@ import type { InWordHamzaPolicy } from "../common/inword-hamza.js";
 import type { Reading, ReadingItem, ReadingPass } from "../common/phonology.js";
 import { nextConsonant } from "../common/reading-rules.js";
 import { JOINED_WAW } from "./hamzas-in-word.js";
-import { crossHamzaWays, SUI_SITES, type CrossHamzaWay, type Following, type Vowel as PairVowel } from "./hamzas-across.js";
+import { crossHamzaWays, SUI_SITES, SUI_WAYS, type CrossHamzaWay, type Following, type Vowel as PairVowel } from "./hamzas-across.js";
 import type { Transmitter } from "./lexical.js";
 import { chosen } from "./options.js";
 import { kufanSite } from "./verses.js";
@@ -79,8 +79,8 @@ export const crossPolicy = (reader: Transmitter): CrossHamzaPolicy => (first, se
   if (reader === "bazzi") {
     const dropped = first.vowel === "fatha", selected = params.maddBeforeChangedHamza ?? (dropped ? 2 : 4);
     const sui = !dropped && SUI_SITES.has(kufanSite(reader, reading.verseRef.surah, reading.verseRef.ayah, first.origin.word).site);
-    return { first: dropped ? FIRST.dropped : softenTo(first.vowel), second: "keep", selected: dropped ? "isqat" : "tashil",
-      options: dropped ? ["isqat"] : sui ? ["ibdal-idgham", "tashil"] : ["tashil"], poemLines: sui ? [203, 204, 205, 208] : poemLines,
+    return { first: dropped ? FIRST.dropped : softenTo(first.vowel), second: "keep", selected: dropped ? "isqat" : sui ? `tashil-${selected}` : "tashil",
+      options: dropped ? ["isqat"] : sui ? SUI_WAYS : ["tashil"], poemLines: sui ? [203, 204, 205, 208] : poemLines,
       precedingMadd: { rule: dropped ? "madd-munfasil" : "madd-muttasil", selected, options: dropped ? [2, 4] : [4, 2], through: dropped ? "second" : "first" } };
   }
   return qunbulSame(params, after, poemLines, second.vowel);
@@ -88,11 +88,13 @@ export const crossPolicy = (reader: Transmitter): CrossHamzaPolicy => (first, se
 
 /** 206–207. Softening first, then a long vowel in place of the hamzah. */
 function qunbulSame(params: RiwayahParams, after: Following, poemLines: readonly number[], vowel: Vowel): CrossHamzaDecision {
+  // Each way is named with the length it gives: six before a sākin, two
+  // before a letter with a vowel, both where the sākin takes a passing vowel.
   const way = after === "long-alif" ? chosen("qunbul", params, "jaaAlHamza") : chosen("qunbul", params, "doubleHamzaWords");
-  const lengths = after === "long-alif" ? [2, 6] : after === "incidental" ? [6, 2] : [];
-  const options = lengths.length ? ["tashil", ...lengths.map((n) => `ibdal-${n}`)] : ["tashil", "ibdal"];
-  const selected = way === "tashil" ? way : after === "incidental" ? `ibdal-${chosen("qunbul", params, "sameHamzaMovingSakin")}` : way;
+  const lengths = after === "long-alif" ? [2, 6] : after === "incidental" ? [6, 2] : after === "sakin" ? [6] : [2];
+  const options = ["tashil", ...lengths.map((n) => `ibdal-${n}`)];
+  const selected = way === "tashil" ? way : after === "incidental" ? `ibdal-${chosen("qunbul", params, "sameHamzaMovingSakin")}` : after === "long-alif" ? way : options[1]!;
   if (selected === "tashil") return { first: "keep", second: softenTo(vowel), selected, options, poemLines };
   return { first: "keep", second: "replace-long", selected, options, poemLines,
-    ...(lengths.length ? { replacementMadd: { selected: Number(selected.at(-1)), options: lengths } } : {}) };
+    ...(lengths.length > 1 ? { replacementMadd: { selected: Number(selected.at(-1)), options: lengths } } : {}) };
 }

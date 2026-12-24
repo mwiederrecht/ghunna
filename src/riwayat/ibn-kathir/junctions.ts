@@ -1,11 +1,11 @@
-import { AIN, BEH, DAL, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, TAH, TEH, THAL, THEH, YEH, ZAH } from "../../chars.js";
+import { AIN, BEH, DAL, FEH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, TAH, TEH, THAL, THEH, WAW, YEH, ZAH } from "../../chars.js";
 import type { Annotation } from "../../annotation.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
 import { clearInDispute } from "../common/disputed-mergers.js";
 import type { HaKinayahPolicy } from "../common/ha-kinayah.js";
 import type { MergerPair } from "../common/mergers.js";
-import type { Reading, ReadingItem, ReadingPass } from "../common/phonology.js";
+import type { LexicalChoice, Reading, ReadingItem, ReadingPass, RulePass } from "../common/phonology.js";
 import { PRONOMINAL_MIM } from "../common/plural-mim.js";
 import type { MimJamPolicy } from "../common/mim-jam.js";
 import { isPronominalHa } from "../common/pronominal-ha.js";
@@ -17,9 +17,10 @@ import { ALLAI_YAISNA } from "./allai.js";
 import { doubledTa } from "./doubled-ta.js";
 import type { Transmitter } from "./lexical.js";
 import { chosen, waysOf } from "./options.js";
-import { HAYHAT_SITES, OPEN_TA_SITES } from "./stops.js";
+import { HAYHAT_SITES, OPEN_TA_SITES, RA_STOP_SITES } from "./stops.js";
 import { kufanSite } from "./verses.js";
 
+const HAMZA_KEY = -1;
 const siteOf = (reader: Transmitter, reading: Reading, word: number) =>
   reading.verseRef && reading.verseRef.ayah > 0 ? kufanSite(reader, reading.verseRef.surah, reading.verseRef.ayah, word).site : undefined;
 
@@ -27,10 +28,70 @@ const siteOf = (reader: Transmitter, reading: Reading, word: number) =>
  * ttalahhā it meets al-Bazzī's doubled tāʾ and stays (533). */
 export const ibnKathirHaPolicy = (reader: Transmitter) => (params: RiwayahParams): HaKinayahPolicy => ({
   linkAfterSakin: true, stopApproach: params.stopHaKinayah ?? "restricted",
-  isKinayah: isPronominalHa, isRootHa: isKnownRootHa,
+  isKinayah: (origin, reading) => isPronominalHa(origin, reading) && !isRadicalHa(reading, origin.word), isRootHa: isKnownRootHa,
   treatment: (origin, reading) => doubledTa(reader, siteOf(reader, reading, origin.word + 1) ?? "", false)?.keepsLink ? "sila" : "regular",
 });
-export const IBN_KATHIR_MIM: MimJamPolicy = { ...PRONOMINAL_MIM, options: ["sila"], poemLines: [111] };
+export const IBN_KATHIR_MIM: MimJamPolicy = { options: ["sila"], poemLines: [111],
+  // Yudrikkumu: the kāf of the pronoun after a kāf of the verb.
+  isMimJam: (origin, reading) => PRONOMINAL_MIM.isMimJam(origin, reading) || lettersOf(reading, origin.word).join() === [YEH, DAL, REH, KAF, KAF, MEEM].join() };
+
+const lettersOf = (reading: Reading, word: number) => reading.items.flatMap((item): number[] => !("origin" in item) || item.origin.word !== word ? [] :
+  item.kind === "hamzah" ? [HAMZA_KEY] : item.kind === "consonant" ? [item.sourceBase ?? item.base] : []);
+
+/** Words that end in a hāʾ of their root, 158 with al-Wāfī: nafqahu,
+ * yantahi, tukrihu, wajhu, wujūhu, fawākihu, ilāhu. */
+const RADICAL_HA = [[NOON, FEH, QAF], [TEH, NOON, TEH], [YEH, NOON, TEH], [TEH, KAF, REH], [WAW, JEEM], [FEH, WAW, KAF], [HAMZA_KEY, LAM]].map((stem) => [...stem, HEH].join());
+export function isRadicalHa(reading: Reading, word: number): boolean {
+  const letters = lettersOf(reading, word), bare = letters[0] === WAW && letters.length > 3 ? letters.slice(1) : letters;
+  // Al-wujūhu has the article before the same root.
+  return [letters, bare, bare[0] === LAM ? bare.slice(1) : bare].some((form) => RADICAL_HA.includes(form.join()));
+}
+
+/** What a stop leaves of a word's end (168, 370–373): a wāw or yāʾ without
+ * its fatḥah is a long vowel after ḍammah or kasrah of its own kind (huwa,
+ * hiya, niʿmatiya), and a hāʾ of the root is a letter like any other. */
+export const wordEnd: ReadingPass = (reading) => ({ ...reading, items: reading.items.map((item, i): ReadingItem => {
+  if (item.kind !== "consonant" || !item.stopTail) return item;
+  const before = reading.items[i - 1];
+  if (before?.kind === "vowel" && before.length === "short" && before.origin.word === item.origin.word && !item.geminated &&
+      (item.base === WAW && before.vowel === "damma" || item.base === YEH && before.vowel === "kasra"))
+    return { kind: "vowel", origin: item.origin, vowel: before.vowel, length: "long", carrier: item.base === WAW ? "waw" : "ya", stopTail: true };
+  return item.base === HEH && item.sourceBase === HEH && isRadicalHa(reading, item.origin.word) ? { ...item, radical: true } : item;
+}) });
+
+/** Biʾsa l-ismu: the lām of the article has a passing kasrah, so a start can
+ * do without its hamzah. Al-Nashr 1:416 allows both and puts the hamzah
+ * first. */
+export const ISMU_SITES = new Set(["49:11:29"]);
+/** How a fresh start sounds hamzat al-waṣl where the first letter after it is
+ * a lām: with fatḥah for the article, with kasrah in the verbs iltaqā,
+ * iltaqaṭa and iltaqaytum, whose lām is of the root (al-Jazariyyah 101–102). */
+export const lamStart = (reader: Transmitter): ReadingPass => (reading, params) => {
+  const choices: LexicalChoice[] = [];
+  const items = reading.items.map((item, i): ReadingItem => {
+    const lam = reading.items[i + 1];
+    if (item.kind !== "wasl" || item.state !== "realized" || lam?.kind !== "consonant" || lam.base !== LAM) return item;
+    if (lam.sakin) return lam.article ? item : { ...item, vowel: "kasra", startVowel: "kasra" };
+    if (!ISMU_SITES.has(siteOf(reader, reading, item.origin.word) ?? "")) return item;
+    const selected = params.startOnNaqlArticle ?? "hamzat-wasl";
+    choices.push({ origin: item.origin, rule: "hamzat-wasl", name: { arabic: "الابتداء بالاسم", transliteration: "al-ibtidāʾ bi-l-ismu", english: "start on al-ismu" }, selected, options: ["hamzat-wasl", "lam"], poemLines: [226],
+      description: selected === "lam" ? "a start on the lām itself, which has a passing kasrah: li-smu" : "a start with the hamzah of the article, pronounced with fatḥah, before the lām with its passing kasrah: ali-smu" });
+    return selected === "lam" ? { ...item, state: "omitted", vowel: null } : item;
+  });
+  return { ...reading, items, ...(choices.length ? { lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] } : {}) };
+};
+
+/** The rāʾ of the named verbs at a stop (al-Nashr 2:110–111). */
+export const raStops = (reader: Transmitter, general: RulePass): RulePass => (reading, params) => general(reading, params).map((entry) => {
+  const ra = reading.items.find((item) => item.kind === "consonant" && item.base === REH && item.stopTail && !item.stopMethod && item.origin.range[0] === entry.range[0]);
+  const ways = ra && "origin" in ra ? RA_STOP_SITES.get(siteOf(reader, reading, ra.origin.word) ?? "") : undefined;
+  if (!ra || !("origin" in ra) || !ways || entry.rule !== "ra-tarqiq" && entry.rule !== "ra-tafkhim") return entry;
+  const selected = ways.length > 1 ? params.raZaidahStop ?? ways[0]! : ways[0]!;
+  return { ...emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", ra.origin, ra.origin.range[1]), waqfDependent: true,
+    citation: { text: "shatibiyyah" as const, lines: [355, 356, 357] },
+    derivation: ways.length === 1 ? "this rāʾ is light at the stop: it stands between two kasrahs, that of the nūn and its own" : `both weights of this stopped rāʾ are transmitted; here it is read ${selected === "tarqiq" ? "light, for the kasrah of the verb" : "heavy, for its passing sukūn"}`,
+    ...(ways.length > 1 ? { wajh: { selected, options: [...ways] } } : {}) };
+});
 
 /** 276–285. What all readers merge, and the two places of 284–285. */
 export const MERGER_PAIRS: readonly MergerPair[] = [
@@ -77,7 +138,6 @@ export const ibnKathirSurahJoin = surahJoinPass({ regular: ["basmalah"], beforeB
 /** 376–380. Feminine tāʾs written open that the shared list does not hold:
  * the words Ibn Kathīr reads in the singular, ghayābat, yā abat, and for
  * al-Bazzī hayhāt. */
-const HAMZA_KEY = -1;
 const ABAT = [YEH, HAMZA_KEY, BEH, TEH];
 export const openTaStop = (reader: Transmitter): ReadingPass => (reading) => ({ ...reading, items: reading.items.map((item): ReadingItem => {
   if (item.kind !== "consonant" || item.base !== TEH || !item.stopTail) return item;

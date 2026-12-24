@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qalunCrossHamzaPattern } from "../src/riwayat/qalun/hamza-patterns.js";
+import { qalunCrossHamzaPattern } from "../src/riwayat/qalun/cross-hamza.js";
 
 describe("Qālūn's general two-word qaṭʿ hamzah patterns", () => {
   const connected = { stopped: false, secondStartsFresh: false, exceptional: false };

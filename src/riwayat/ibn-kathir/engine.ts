@@ -13,12 +13,13 @@ import { withMergerPartners } from "../common/merger-reading.js";
 import { mimJamRules, withMimJam } from "../common/mim-jam.js";
 import { withNakhluqkum } from "../common/nakhluqkum.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
+import { raRules } from "../common/ra.js";
 import { silenceHaJunction } from "../common/silence-ha.js";
 import { withSpecialMergers } from "../common/special-mergers.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { taamannaReading } from "../common/taamanna.js";
 import { crossPolicy, inWordPolicy, joinedWaw } from "./hamzas.js";
-import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, MERGER_PAIRS, namedTashil, openTaStop, SPECIAL_MERGERS } from "./junctions.js";
+import { allaiYaisna, clearConsonants, doubledNunLinRules, IBN_KATHIR_MIM, ibnKathirHaPolicy, ibnKathirSurahJoin, lamStart, MERGER_PAIRS, namedTashil, openTaStop, raStops, SPECIAL_MERGERS, wordEnd } from "./junctions.js";
 import type { Transmitter } from "./lexical.js";
 import { explained, joinedWays } from "./explanations.js";
 import { checkOptions } from "./options.js";
@@ -31,7 +32,7 @@ const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
     inputProfile: "kfgqpc",
     read: ibnKathirReader(reader, params),
     transforms: [
-      interrogativeWasl, namedTashil,
+      interrogativeWasl, namedTashil, wordEnd, lamStart(reader),
       (reading, chosen) => withMimJam(reading, chosen, IBN_KATHIR_MIM),
       (reading, chosen) => withHaKinayah(reading, ibnKathirHaPolicy(reader)(chosen)),
       withHadihiSila, withFeminineOpenTaStop, openTaStop(reader),
@@ -43,7 +44,7 @@ const profile = (reader: Transmitter, params: RiwayahParams): SharedProfile => {
       allaiYaisna(reader), withNakhluqkum,
       (reading, chosen) => withMergerPartners(reading, MERGER_PAIRS, chosen),
     ],
-    ...output, label: (annotations, chosen) => joinedWays(output.label!(annotations, chosen)).map(explained),
+    ...output, passes: output.passes.map((pass) => pass === raRules ? raStops(reader, pass) : pass), label: (annotations, chosen) => joinedWays(output.label!(annotations, chosen)).map(explained),
   };
 };
 export const BAZZI_PROFILE = profile("bazzi", BAZZI), QUNBUL_PROFILE = profile("qunbul", QUNBUL);
@@ -53,6 +54,8 @@ const annotator = (reader: Transmitter, own: RiwayahParams, shared: SharedProfil
     const params = opts.riwayah ?? own;
     if (params.id !== own.id) throw new RangeError(`${own.name.english} needs its own parameters`);
     checkOptions(reader, params);
+    // 100–102: the basmalah also stands between al-Nās and al-Fātiḥah.
+    if (opts.verseRef?.surah === 114 && opts.verseRef.ayah === 7 && opts.nextSurah === undefined) opts = { ...opts, nextSurah: 1 };
     return annotateWithProfile(verse, { ...opts, riwayah: params }, shared);
   };
 /** Experimental, as the other recitations on the shared core. */

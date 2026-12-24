@@ -9,7 +9,7 @@ import { waslVerbVowel } from "../common/wasl-verb-vowel.js";
 import { wordReader, type WordContext, type WordReading, type WordRule } from "../common/word-reader.js";
 import { ALLAI } from "./allai.js";
 import { doubledTa } from "./doubled-ta.js";
-import { SUI_SITES } from "./hamzas-across.js";
+import { SUI_SITES, SUI_WAYS } from "./hamzas-across.js";
 import { farshAt } from "./farsh.js";
 import { ibnKathirHaPolicy } from "./junctions.js";
 import { formLetters, place, spelled } from "./letters.js";
@@ -211,7 +211,7 @@ function suiReading(reader: Transmitter, word: WordContext, site: string, positi
   if (reader !== "bazzi" || !SUI_SITES.has(site) || word.stop || !word.next || chosen(reader, word.params, "suiIlla") !== "ibdal-idgham") return;
   const waw = positions.findIndex((p) => p.base === WAW), next = word.next[0]!;
   const merged = positions.slice(0, waw + 1).map((p, i) => i === waw ? { ...p, vowel: "kasra" as const, shadda: true, sukun: false, range: [p.range[0], positions.at(-1)!.range[1]] as const } : p);
-  return { positions: merged, crossHamzas: [{ first: originOf(merged.at(-1)!), second: originOf(next), changed: "first", selected: "ibdal-idgham", options: ["ibdal-idgham", "tashil"],
+  return { positions: merged, crossHamzas: [{ first: originOf(merged.at(-1)!), second: originOf(next), changed: "first", selected: "ibdal-idgham", options: SUI_WAYS,
     poemLines: [203, 204, 205], description: "the first hamzah becomes wāw and merges with the wāw before it" }] };
 }
 

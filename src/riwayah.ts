@@ -41,7 +41,6 @@ export interface RiwayahParams {
   anaKasra?: "ithbat" | "hadhf";
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
-  /** Qālūn's shortened vowel or sukūn in the named lexical families. */
   /** Hā antum, Ghayth on Āl ʿImrān 66 and 119: never longer than munfaṣil. */
   haAntum?: 2 | 4;
   /** Al-Wāfī on 1017, in connection before inna. */
@@ -50,6 +49,8 @@ export interface RiwayahParams {
   daaiDaani?: "hadhf" | "ithbat";
   /** Qālūn at al-talāq and al-tanād in Ghāfir (435). */
   talaqTanad?: "hadhf" | "ithbat";
+  /** Qālūn's shortened vowel or sukūn in niʿimmā (536), taʿaddū (612),
+   * yahiddī (748) and yakhiṣṣimūn (988). */
   nimma?: "ikhtilas" | "sukun";
   taaddu?: "ikhtilas" | "sukun";
   yahiddi?: "ikhtilas" | "sukun";
@@ -227,6 +228,8 @@ export const QALUN: RiwayahParams = {
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
   maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
+  // 176 and 180–181: long and middle are the two known ways at a stop.
+  maddArid: 6, maddLinStop: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };
 

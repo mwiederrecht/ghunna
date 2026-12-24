@@ -1,8 +1,8 @@
 # Ibn Kathīr through al-Bazzī and Qunbul
 
 Tables and rules for the two transmitters as al-Shāṭibiyyah transmits them,
-with al-Wāfī as its commentary. Nothing here is connected to an engine.
-Every entry carries `poemLines`. Where a way has alternatives the preferred
+with al-Wāfī as its commentary. `engine.ts` runs them on the shared core; the
+options and open points are in `docs/riwayat/ibn-kathir.md`. Every entry carries `poemLines`. Where a way has alternatives the preferred
 one stands first, and a comment names the source of the preference.
 
 ## What each module offers
@@ -26,24 +26,23 @@ one stands first, and a comment names the source of the preference.
 - `takbir.ts`: a choice of the session, never a label on a verse.
 - `alignment.ts`, `print-slips.ts`: the prints beside the Ḥafṣ print.
 
-## Wiring it to the core
+## How the core uses them
 
-Sites are Kūfan `surah:verse:word`, the word counted from zero. The Meccan
-editions divide verses differently: align with `alignSurah` and look up by
-the Ḥafṣ position. A form with a space covers two words of the text.
+Sites are Kūfan `surah:verse:word`, the word counted from zero.
 
-1. Apply `farshReading`. In connection `STOP_FORMS.joined` replaces its form
-   at the sites listed there, at a stop the reader's form does.
-2. Apply the yāʾ tables, then hamzahs in the word. Pass `fresh` for a start.
-3. At each junction take the sound after the word before any merger, and let
-   the doubled tāʾ decide first: ʿanhū ttalahhā keeps its link.
-4. Resolve hamzahs across words on the results of step 1. Take a whole way.
-   A stop between the words cancels it.
-5. A verse end joined to the next verse is a junction like any other
-   (97:4 and 26:222 receive a doubled tāʾ, 67:16 Qunbul's wāw).
+- `verses.ts`: `kufanSite` finds the site of a word in the Meccan count.
+- `letters.ts`: `place` puts the letters of a reading on the printed letters.
+- `reading.ts`: the word rule. Word reading, then yāʾs, stop, doubled tāʾ and
+  the hamzahs that a word reading changes.
+- `junctions.ts`, `hamzas.ts`: links, mergers, stops and two hamzahs, as
+  policies and passes of the core.
+- `options.ts`: each option, its ways for each transmitter, and the reason a
+  way is refused. `explanations.ts`: the texts a reader sees.
 
-The core has `poemLines` in the same shape. It needs an `everywhere` key that
-is a pattern, sites in another edition's count, and `linkAfterSakin`.
+Each place stands in one table, which the engine looks up. `usul.ts`,
+`takbir.ts`, `pronouns.ts`, `joined-sakins.ts` and the functions of
+`hamzas-in-word.ts` and `hamzas-across.ts` are the rules written a second way,
+from the word form alone. The tests hold the two against each other.
 
 ## Proof
 

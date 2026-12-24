@@ -8,7 +8,7 @@ import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_VOWEL_FAMILIES } from "../src/riwayat/qalun/vowel-farsh.js";
+import { QALUN_VOWEL_FAMILIES } from "../src/riwayat/qalun/word-families.js";
 
 describe("Nāfiʿ's udhun family", () => {
   it("sounds the dhāl sākin in definite, indefinite, possessive and dual forms", () => {

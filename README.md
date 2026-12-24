@@ -31,7 +31,9 @@ and Node; ESM + CJS.
 An experimental Warsh al-Azraq pass accepts caller-supplied KFGQPC text through
 `WARSH_AZRAQ` and `loadRiwayahCorpus`. It is incomplete and must not yet be
 used for teaching or production; see [its documentation](docs/riwayat/warsh.md)
-and [unresolved cases](RESIDUE-WARSH.md). KFGQPC text is not bundled.
+and [unresolved cases](RESIDUE-WARSH.md). KFGQPC text is not bundled. Ibn Kathīr
+through al-Bazzī and Qunbul (`BAZZI`, `QUNBUL`) is experimental in the same way:
+[documentation](docs/riwayat/ibn-kathir.md).
 
 ## Why this library is different
 

@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { annotateVerse, BAZZI, loadRiwayahCorpus, QUNBUL, type Annotation, type RiwayahCorpus, type RiwayahParams } from "../src/index.js";
 
 /* A second reading of Ibn Kathīr. The rule was written down from the books
@@ -8,6 +8,8 @@ import { annotateVerse, BAZZI, loadRiwayahCorpus, QUNBUL, type Annotation, type 
  * gives the places and the source. Places are surah:verse:word, Meccan count,
  * words from 0. Pages of al-Nashr, al-Taysīr and Ghayth are volume:page. */
 
+// Many of these ask at every word of the text.
+vi.setConfig({ testTimeout: 120_000 });
 type Reader = "bazzi" | "qunbul";
 type Options = Partial<RiwayahParams>;
 const FILES: Record<Reader, URL> = {
@@ -53,7 +55,7 @@ const beforeWasl = (next: Word | undefined) => next !== undefined && bare(next.t
 describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
   // Al-Shāṭibiyyah 373 with al-Wāfī: neither enters the plural mīm of a reader
   // who links it with a wāw. Al-Nashr 2:122 calls the other view wrong.
-  it.fails("gives no rawm or ishmām on a plural mīm before a connecting hamzah; open at 4:77:2, yudrikkumu (373)", () => {
+  it("gives no rawm or ishmām on a plural mīm before a connecting hamzah; open at 4:77:2, yudrikkumu (373)", () => {
     for (const reader of READERS) {
       const wrong: string[] = [];
       let seen = 0;
@@ -102,7 +104,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
 
   // The hāʾ of the root is no pronoun (al-Wāfī on 158: nafqahu, yantahi), so
   // 370 holds for it and the dispute of 374 does not.
-  it.fails("treats a hāʾ of the root as any last letter at a stop: 23:19, 20:108, 22:70, 67:28, 10:99 (158, 370)", () => {
+  it("treats a hāʾ of the root as any last letter at a stop: 23:19, 20:108, 22:70, 67:28, 10:99 (158, 370)", () => {
     for (const reader of READERS) {
       for (const place of ["23:19:9", "20:108:1", "67:28:4", "10:99:10"]) expect(ways(at(reader, place, "stop"), "waqf-vowel"), place).toEqual(["sukun", "rawm", "ishmam"]);
       expect(ways(at(reader, "22:70:7", "stop"), "waqf-vowel")).toEqual(["sukun", "rawm"]);
@@ -121,7 +123,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
 
   // Al-Nashr 2:110: the stop with sukūn on an-i sri, for who joins and gives the
   // nūn kasrah, is light on either view of the passing sukūn.
-  it.fails("stops on an-i sri with a light rāʾ: 20:76, 26:52 (al-Nashr 2:110)", () => {
+  it("stops on an-i sri with a light rāʾ: 20:76, 26:52 (al-Nashr 2:110)", () => {
     for (const reader of READERS) for (const place of ["20:76:5", "26:52:4"]) {
       const found = at(reader, place, "stop").filter((entry) => entry.rule.startsWith("ra-ta"));
       expect(found.map((entry) => entry.wajh?.selected ?? entry.rule.slice(3)), place).toEqual(["tarqiq"]);
@@ -129,7 +131,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
   });
   // Al-Nashr 2:111: fa-sri may be heavy for the passing sukūn or light for the
   // dropped yāʾ of the verb; both ways are named, none is refused.
-  it.fails("names both weights at a stop on fa-sri: 11:80, 15:65, 44:22 (al-Nashr 2:111)", () => {
+  it("names both weights at a stop on fa-sri: 11:80, 15:65, 44:22 (al-Nashr 2:111)", () => {
     for (const reader of READERS) for (const place of ["11:80:8", "15:65:0", "44:22:0"]) {
       const found = at(reader, place, "stop").find((entry) => entry.rule.startsWith("ra-ta"));
       expect([...found?.wajh?.options ?? []].sort(), place).toEqual(["tafkhim", "tarqiq"]);
@@ -139,7 +141,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
   // Al-Wāfī on 168: a wāw or yāʾ is a madd letter when it is sākin after its own
   // vowel. At a stop huwa ends in ū and niʿmatiya, yajziya in ī. The library
   // says so for inniya (5:30), and is silent for the rest.
-  it.fails("gives two counts at a stop on huwa, hiya, niʿmatiya and verbs like yajziya, some 720 places (168)", () => {
+  it("gives two counts at a stop on huwa, hiya, niʿmatiya and verbs like yajziya, some 720 places (168)", () => {
     for (const reader of READERS) {
       const wrong: string[] = [];
       let seen = 0;
@@ -160,7 +162,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
 describe.skipIf(!present)("second reading of Ibn Kathīr: joins between sūrahs", () => {
   // Al-Wāfī on 100–102: all read the basmalah between the end of al-Nās and the
   // beginning of al-Fātiḥah. Every other sūrah's end says so and stops.
-  it.fails("ends al-Nās as every sūrah ends, with a stop before the basmalah: 114:7 (100–102)", () => {
+  it("ends al-Nās as every sūrah ends, with a stop before the basmalah: 114:7 (100–102)", () => {
     for (const reader of READERS) {
       const last = at(reader, "114:7:2");
       expect(ways(last, "surah-boundary")).toEqual(["basmalah"]);
@@ -173,7 +175,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: starts", () => {
   // The lām of iltaqā belongs to the verb, which begins like iʿtadā. Only the
   // lām of the article takes fatḥah (al-Jazariyyah 101–102). The shared rule
   // looks at the letter lām alone.
-  it.fails("starts iltaqā with kasrah, not as an article: 3:13, 3:155, 3:166, 8:41, 8:45 (al-Jazariyyah 101–102)", () => {
+  it("starts iltaqā with kasrah, not as an article: 3:13, 3:155, 3:166, 8:41, 8:45 (al-Jazariyyah 101–102)", () => {
     for (const reader of READERS) for (const place of ["3:13:6", "3:155:5", "3:166:3", "8:41:26", "8:45:3"]) {
       const start = at(reader, place, "start").find((entry) => entry.rule === "hamzat-wasl");
       expect(start?.derivation, place).toMatch(/kasra/u);
@@ -182,7 +184,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: starts", () => {
   // Al-Nashr 1:416 on biʾsa l-ismu: a start with the hamzah comes first, and a
   // start on the lām with its kasrah is allowed. Both are named or the entry
   // hides a transmitted way.
-  it.fails("names both starts on al-ismu: 49:11 (al-Nashr 1:416)", () => {
+  it("names both starts on al-ismu: 49:11 (al-Nashr 1:416)", () => {
     for (const reader of READERS) {
       const start = at(reader, "49:11:29", "start").find((entry) => entry.rule === "hamzat-wasl");
       expect(start?.wajh?.options).toHaveLength(2);

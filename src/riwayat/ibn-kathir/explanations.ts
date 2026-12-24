@@ -50,6 +50,10 @@ export function explained(entry: Annotation): Annotation {
   if (entry.rule === "hamzatayn-kalima" || entry.rule === "hamzatayn-kalimatayn") derivation = pairText(derivation) ?? derivation;
   if (name.english === "interrogative before the article") derivation = wajh?.selected === "tashil" ? "the connecting hamzah after the question is softened between hamzah and alif" :
     "the connecting hamzah after the question becomes an alif of six counts";
+  // Al-Nashr 1:284–285 on wa-llāy yaʾisna. Each way says whose it is.
+  if (entry.citation.lines.join() === "131,965,966" && wajh) derivation = wajh.selected === "izhar" ?
+    "the sākin yāʾ, itself in place of a hamzah, is clear before the yāʾ: the way of al-Dānī and al-Shāṭibī, given for Abū ʿAmr and by analogy for al-Bazzī; the other way, from Ibn al-Bādhish and Abū Shāmah, merges the two" :
+    "the sākin yāʾ merges into its like: the way of Ibn al-Bādhish and Abū Shāmah, as the rule for any first sākin asks; the other way, from al-Dānī and al-Shāṭibī, keeps it clear; al-Nashr takes both";
   // The lengths before a sukūn of stopping, in this recitation's order.
   const option = LENGTH_OPTIONS[entry.rule as keyof typeof LENGTH_OPTIONS];
   if (option && wajh && wajh.options.length === 3) wajh = { ...wajh, options: waysOf("bazzi", option).map((way) => `${way === "qasr" ? 2 : way} ḥarakāt`) };
@@ -59,8 +63,9 @@ export function explained(entry: Annotation): Annotation {
 /** The alif of lā in 744 has one entry, which gives its length and its ways. */
 export function joinedWays(annotations: readonly Annotation[]): Annotation[] {
   const ways = annotations.filter((entry) => entry.rule === "madd-munfasil" && entry.counts === undefined);
+  const starts = annotations.filter((entry) => entry.rule === "hamzat-wasl" && entry.wajh);
   return annotations.flatMap((entry): Annotation[] => {
-    if (ways.includes(entry)) return [];
+    if (ways.includes(entry) || entry.rule === "hamzat-wasl" && !entry.wajh && starts.some((start) => start.range[0] === entry.range[0])) return [];
     // 526–535: the cause of this madd is not in the same word.
     if (entry.rule === "madd-lazim-kalimi-muthaqqal" && annotations.some((ta) => ta.rule === "idgham-mithlayn" && ta.citation.lines.some((line) => line >= 526 && line <= 535) &&
         ta.range[0] > entry.range[0] && ta.range[1] === entry.range[1]))
