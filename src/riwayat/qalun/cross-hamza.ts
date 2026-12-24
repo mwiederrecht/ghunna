@@ -39,10 +39,10 @@ export const QALUN_CROSS_HAMZA_PATTERNS: readonly HamzaPattern[] = [
     { name: "isqat-second", first: "realized", second: "omitted", precedingMaddCounts: [4] },
   ] },
   { firstVowel: "kasra", secondVowel: "kasra", poemLines: [204], readings: [
-    { name: "tashil", first: "softened-to-ya", second: "realized", precedingMaddCounts: [2, 4] },
+    { name: "tashil", first: "softened-to-ya", second: "realized", precedingMaddCounts: [4, 2] },
   ] },
   { firstVowel: "damma", secondVowel: "damma", poemLines: [204], readings: [
-    { name: "tashil", first: "softened-to-waw", second: "realized", precedingMaddCounts: [2, 4] },
+    { name: "tashil", first: "softened-to-waw", second: "realized", precedingMaddCounts: [4, 2] },
   ] },
   { firstVowel: "fatha", secondVowel: "kasra", poemLines: [209, 210], readings: [
     { name: "tashil", first: "realized", second: "softened-to-ya" },
@@ -141,5 +141,5 @@ export const qalunSuiReading: WordRule = ({ ref, index, positions, next: followi
   return { items, crossHamzas: [{ first: origin, second: { word: next.word, letter: next.letter, range: next.range },
     selected, options: ["ibdal-idgham", "tashil"], poemLines: [204, 205], description: selected === "tashil" ? "the first hamzah is softened, between hamzah and yāʾ" : "the first hamzah becomes a wāw and the wāw before it merges into it",
     ...(selected === "tashil" ? { precedingMadd: { origin, end: origin.range[1], nextBase: HAMZA, rule: "madd-muttasil" as const,
-      selected: counts, options: params.maddMunfasil === 4 ? [4] : [2, 4] } } : {}) }] };
+      selected: counts, options: params.maddMunfasil === 4 ? [4] : [4, 2] } } : {}) }] };
 };
