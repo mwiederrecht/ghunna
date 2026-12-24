@@ -251,7 +251,11 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     const sameLongAlif = [ALEF, DAGGER_ALIF].includes(original.base) && [ALEF, DAGGER_ALIF].includes(p.base) &&
       !original.vowel && !original.tanwin && !original.shadda && !p.vowel && !p.tanwin && !p.shadda &&
       source.letters[i - 1]?.vowel === "fatha" && target[i - 1]?.vowel === "fatha";
-    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && edit?.base === undefined && !edit?.role && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
+    // The muṣḥafs differ in writing some feminine endings open or closed
+    // (376–378). Each edition's own writing decides the stop.
+    const sameFeminineTa = i === n - 1 && [TEH, TEH_MARBUTA].includes(p.base) && [TEH, TEH_MARBUTA].includes(original.base) &&
+      previous?.vowel === "fatha" && target[i - 1]?.vowel === "fatha";
+    if (!wasl && !sameHamzah && !sameYa && !sameLongAlif && !sameFeminineTa && edit?.base === undefined && !edit?.role && i !== inniYah && original.base !== p.base) return { reason: "word-shape-differs" };
     // The written tāʾ's doubling in akhadhta is produced by the merger
     // policy after both consonants have been reconstructed.
     if (p.base === TEH && !original.shadda && target[i - 1]?.base === THAL &&

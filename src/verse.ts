@@ -109,10 +109,10 @@ export function annotateVerse(
       lastWarshVerse.set(opts.corpus,prepared);
     }
   }
-  const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah) : undefined;
-  const previousAligned = aligned && opts.corpus && precedingText && (ayah > 1 || previousLast) ? alignedTanzilWords(opts.corpus, loadCorpus(), previousLast ? surah - 1 : surah, previousLast || ayah - 1) : undefined;
+  const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah, shared) : undefined;
+  const previousAligned = aligned && opts.corpus && precedingText && (ayah > 1 || previousLast) ? alignedTanzilWords(opts.corpus, loadCorpus(), previousLast ? surah - 1 : surah, previousLast || ayah - 1, shared) : undefined;
   const followingAligned = shared && aligned && opts.corpus && (followingText || opts.basmalah) ? alignedTanzilWords(opts.corpus, loadCorpus(),
-    nextInSurah !== undefined ? surah : surah + 1, nextInSurah !== undefined ? ayah + 1 : 1) : undefined;
+    nextInSurah !== undefined ? surah : surah + 1, nextInSurah !== undefined ? ayah + 1 : 1, shared) : undefined;
   const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);
   const alignedPrevious = previousAligned?.[previousIndex];
   const engineOpts: AnnotateOptions & SharedAnnotateOptions = {

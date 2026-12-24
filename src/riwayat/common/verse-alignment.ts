@@ -6,6 +6,7 @@ import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA_FAMILY, SMALL_WAW, SMALL_YEH, WA
 
 type Indexed = { ayah: number; index: number; word: Word };
 const cache = new WeakMap<RiwayahCorpus, Map<number, Map<number, Array<Word | undefined>>>>();
+const closed = new WeakMap<RiwayahCorpus, Map<number, Map<number, Array<Word | undefined>>>>();
 
 const places = new WeakMap<Word, string>();
 /** Where the aligned lexical word stands: sūrah:āyah:word, Kūfan count. */
@@ -53,14 +54,60 @@ function tanwinSeatPredecessorMatches(target:Word,source:Word):boolean {
   return t.slice(0,-2).every((l,i)=>l.base===s[i]!.base&&l.vowel===s[i]!.vowel&&l.shadda===s[i]!.shadda);
 }
 
+const weakKey = (word: Word) => tanwinSkeleton(word).replace(/[اويىءآأؤإئ]/gu, "");
+
+/** Cut one lexical word where the edition writes a space in it. */
+function cut(word: Word, first: Word): [Word, Word] | undefined {
+  for (let k = 1; k < word.letters.length; k++) {
+    const head = { ...word, letters: word.letters.slice(0, k) }, tail = { ...word, letters: word.letters.slice(k) }, place = places.get(word);
+    if (place) places.set(tail, place);
+    if (tanwinSkeleton(head) === tanwinSkeleton(first)) return [head, tail];
+  }
+  return undefined;
+}
+
+/** The words an edition spells too differently to be matched on their own,
+ * placed by the matched words on both sides: as many words as the lexical
+ * text has there, one written as two, or two written as one. What is cut or
+ * joined keeps the place of its end, where a possessive yāʾ would stand. */
+function closeGaps(target: readonly Indexed[], source: readonly Indexed[], rows: Map<number, Array<Word | undefined>>): void {
+  const at = new Map(source.map((s, j) => [s.word, j] as const));
+  const known = target.map((t) => { const word = rows.get(t.ayah)?.[t.index]; return word ? at.get(word) : undefined; });
+  const set = (i: number, word: Word) => { const t = target[i]!, row = rows.get(t.ayah) ?? []; rows.set(t.ayah, row); row[t.index] = word; };
+  for (let i = 0; i < target.length; i++) {
+    if (known[i] !== undefined) continue;
+    let end = i; while (end < target.length && known[end] === undefined) end++;
+    const from = i ? known[i - 1]! + 1 : 0, to = end < target.length ? known[end]! : source.length;
+    const words = target.slice(i, end), lexical = source.slice(from, to);
+    let split = 0, joined = 0;
+    const pairs: [number, Word][] = [];
+    for (let a = 0, b = 0; a < words.length && b < lexical.length; a++, b++) {
+      const word = words[a]!.word, own = lexical[b]!.word, spare = words.length - a - (lexical.length - b);
+      const parts = spare > 0 && weakKey(own) !== weakKey(word) ? cut(own, word) : undefined;
+      if (parts) { pairs.push([i + a, parts[0]], [i + a + 1, parts[1]]); a++; split++; continue; }
+      const next = lexical[b + 1]?.word;
+      if (spare < 0 && next && weakKey(own) !== weakKey(word) && weakKey(word) === weakKey({ ...own, letters: [...own.letters, ...next.letters] })) {
+        const both = { ...own, end: next.end, letters: [...own.letters, ...next.letters] }, place = places.get(next);
+        if (place) places.set(both, place);
+        pairs.push([i + a, both]); b++; joined++; continue;
+      }
+      pairs.push([i + a, own]);
+    }
+    if (words.length - split === lexical.length - joined) for (const [k, word] of pairs) set(k, word);
+    i = end - 1;
+  }
+}
+
 /** Align complete caller-supplied Warsh sūrah streams to the already bundled
  * Tanzil stream. Return exact matches supported by one adjacent exact match, and weak
- * matches supported by two; leave isolated matches unclassified. */
-export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number): readonly (Word | undefined)[] | undefined {
+ * matches supported by two; leave isolated matches unclassified, unless
+ * `everyWord` asks for the places that follow from both neighbours. */
+export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<string, string>, surah: number, ayah: number, everyWord = false): readonly (Word | undefined)[] | undefined {
   // A complete corpus in any transmitted count (al-Dānī, al-Bayān: 6204 to
   // 6236). A partial one gives the global alignment too little to hold on to.
   if (corpus.size < 6204 || corpus.size > 6236) return undefined;
-  let bySurah = cache.get(corpus); if (!bySurah) { bySurah = new Map(); cache.set(corpus, bySurah); }
+  const store = everyWord ? closed : cache;
+  let bySurah = store.get(corpus); if (!bySurah) { bySurah = new Map(); store.set(corpus, bySurah); }
   let byAyah = bySurah.get(surah);
   if (!byAyah) {
     const warsh: Indexed[] = [], source: Indexed[] = [];
@@ -147,6 +194,7 @@ export function alignedTanzilWords(corpus: RiwayahCorpus, tanzil: ReadonlyMap<st
         naqlPredecessorMatches(target.word,source[match.sourceIndex]!.word,targetNext,sourceNext))anchored=true;
       if (anchored) row[target.index] = source[match.sourceIndex]?.word;
     }
+    if (everyWord) closeGaps(warsh, source, byAyah);
     bySurah.set(surah, byAyah);
   }
   return byAyah.get(ayah);
