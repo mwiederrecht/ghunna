@@ -16,6 +16,7 @@ import { transmittedReadings } from "./transmitted-readings.js";
 import { alignedArticleBadal, alignedInitialBadal } from "./aligned-badal.js";
 import { dhawatAlYa } from "./dhawat.js";
 import { headAyahTaqlil } from "./head-ayah.js";
+import { qatOnsetAnnotation, restoredInitialQatOnset, restoredQatOnset } from "./start-qat.js";
 import { restoredInclination } from "./stop-inclination.js";
 import { optionalLamRules } from "./lam-options.js";
 import { azraqRa } from "./ra.js";
@@ -1239,6 +1240,38 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const markers = out.filter(a => a.rule === "surah-boundary");
     transmittedReadings(markers, verse, opts);
     return [...stopped, ...markers].sort((a,b)=>a.range[0]-b.range[0]);
+  }
+  // Recover only the evidence from the connected form; its naql annotations
+  // are never emitted across the stop. The nested pass has no fresh start.
+  const freshIndexes = new Set<number>();
+  if (opts.startFresh) freshIndexes.add(0);
+  if (opts.stopAt !== undefined) freshIndexes.add(opts.stopAt + 1);
+  for (const freshIndex of freshIndexes) {
+    const freshWord = verse.words[freshIndex], original = opts.alignedSourceWords?.[freshIndex];
+    const initial = freshWord?.letters[0];
+    if (!freshWord || initial?.base !== ALEF || initial.vowel || !original) continue;
+    let evidence = restoredInitialQatOnset(freshWord, original);
+    if (!evidence && freshIndex > 0 && original.letters[0] && HAMZA_FAMILY.has(original.letters[0].base)) {
+      const { stopAt: _stopAt, startFresh: _startFresh, ...connectedOpts } = opts;
+      const connected = annotateWarshPartial(verse, { ...connectedOpts, mode: "continue", startFresh: false });
+      const naql = connected.find(a => a.rule === "naql" && a.range[0] < freshWord.start && a.range[1] === initial.end);
+      evidence = restoredQatOnset(freshWord, original, verse.words[freshIndex - 1], naql);
+    }
+    if (evidence) {
+      out.push(qatOnsetAnnotation(evidence, verse.text));
+      const long = freshWord.letters[1], sourceLong = original.letters[1];
+      const isLong = long && sourceLong && isSakin(long) && sourceLong.base === long.base &&
+        (evidence.vowel === "damma" && long.base === WAW || evidence.vowel === "kasra" && long.base === YEH);
+      if (isLong && !out.some(a => a.rule.startsWith("madd-") && a.range[0] <= long.start && long.start < a.range[1])) {
+        const meta = RULE_META["madd-badal"];
+        out.push({ rule: "madd-badal", name: meta.name, range: [long.start, long.end],
+          trigger: { letters: [...verse.text].slice(long.start, long.end).join(""), description: meta.name.english },
+          derivation: "at a fresh start the restored initial qaṭʿ hamzah precedes this original long vowel",
+          citation: { text: "shatibiyyah", lines: [171, 172, 226] }, waqfDependent: true, confidence: evidence.confidence,
+          counts: choices.badal, wajh: { selected: `${choices.badal} ḥarakāt`, options: availableBadal(choices).map(n => `${n} ḥarakāt`) },
+          tahrirat: TAHRIRAT_SOURCE });
+      }
+    }
   }
   transmittedReadings(out, verse, opts);
   out.sort((a, b) => a.range[0] - b.range[0]);

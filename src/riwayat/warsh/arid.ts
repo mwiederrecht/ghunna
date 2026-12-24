@@ -69,8 +69,9 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
       (madd?.base === SMALL_YEH && beforeMadd.vowel === "kasra" || madd?.base === SMALL_WAW && beforeMadd.vowel === "damma");
     const lexicalSmall = madd && (madd.base === SMALL_WAW && beforeMadd?.base === WAW && beforeMadd.vowel === "damma" ||
       madd.base === SMALL_YEH && beforeMadd?.base === YEH && beforeMadd.vowel === "kasra" || nabiHamzaMadd);
+    const substitutedMadd = !!madd && existing.some(a => a.rule === "ibdal-hamzah" && a.range[0] === madd.start && a.range[1] === madd.end);
     const validMadd = !!madd && (![SMALL_WAW, SMALL_YEH].includes(madd.base) || !!lexicalSmall) &&
-      (isMaddLetter(word.letters, index) || !!inclinedAlif || !!inclinedAfterHamza || implicitAlif);
+      (isMaddLetter(word.letters, index) || !!inclinedAlif || !!inclinedAfterHamza || implicitAlif || substitutedMadd);
     const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
       tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     const contextualHa = unrestrictedHaBeforeSound(word, nextWord);
@@ -95,7 +96,7 @@ export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing:
     const sourceShortHamza = !!source && !!last && madd?.base === ALEF &&
       !!source[index] && HAMZA_FAMILY.has(source[index]!.base) && source[index + 1]?.base === last.base &&
       source[index]!.vowel === beforeMadd?.vowel;
-    const removedByNaql = !!madd && !originalLongAfterNaql && (sourceShortHamza || existing.some(a =>
+    const removedByNaql = !!madd && !substitutedMadd && !originalLongAfterNaql && (sourceShortHamza || existing.some(a =>
       a.rule === "naql" && a.confidence === "certain" && a.range[0] <= madd.start && a.range[1] >= madd.end));
     if (!last || !madd || !validMadd || removedByNaql ||
         (!last.vowel && !last.tanwin) || (last.tanwin === "fath" && last.base !== TEH_MARBUTA) ||

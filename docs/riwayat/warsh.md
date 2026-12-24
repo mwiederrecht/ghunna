@@ -97,6 +97,7 @@ Construct a parameter set with `{ ...WARSH_AZRAQ, option: value }`. Defaults bel
 | `maliyahHa` | **`sakt`**, `idgham` | *māliyah halaka* (276, 234), coupled to the preceding choice as described below. |
 | `raTanwinFath`, `raHayran` | **`tafkhim`**, `tarqiq` | Specified rāʾ exceptions (346–347). |
 | `raMisrStop` | **`tafkhim`**, `tarqiq` | Stop on Miṣr (355–357). |
+| `raZaidahStop` | `tafkhim`, `tarqiq`; omitted uses the word’s preferred weight | Stop on rāʾ before a dropped additional yāʾ, including *yasr* (355–358; al-Nashr II, 109–111). |
 | `raQitrStop`, `raFirq` | **`tarqiq`**, `tafkhim` | Stop on qiṭr; *firq* (349–351, 355–357). |
 | `noonQalam` | **`idgham`**, `izhar` | Nūn wa-l-qalam (281). |
 | `nakhluqkum` | **`complete`**, `partial` | The two assimilations in *nakhluqkum*; the first is the more widely used reading (139–140). |
@@ -140,7 +141,7 @@ For *yuʾākhidh*, Ibn Barrī 79 and the wording of al-Shāṭibiyyah 174 report
 
 For verse-ending inclination in all eleven sūrahs—Ṭā-Hā, al-Najm, al-Maʿārij, al-Qiyāmah, al-Nāziʿāt, ʿAbasa, al-Aʿlā, al-Shams, al-Layl, al-Ḍuḥā, and al-ʿAlaq—al-Qāḍī and al-Ṣafāqusī prefer the later Madinan count; they also report al-Dānī's earlier Madinan approach (*al-Budūr*, Ṭā-Hā p. 207; *Ghayth*, pp. 389–390). Al-Dānī's *al-Bayān*, Ṭā-Hā pp. 182–183, counts both *minnī hudā* and *zahrata l-ḥayāti d-dunyā* in both Madinan counts, so Warsh's latter ending has fixed taqlīl. Both counts leave *fa-ammā man ṭaghā* in al-Nāziʿāt outside the verse endings, giving Warsh both readings. They differ on *ilāhi Mūsā* in Ṭā-Hā: the preferred later count leaves it non-final and permits fatḥ, while the earlier count makes it an ending. At *man tawallā* in al-Najm, the available *Ghayth* transcription assigns the count to the opposite schools from al-Dānī's *al-Bayān*, p. 233, and al-Qāḍī's *al-Budūr*, p. 309. Fatḥ at these last two words is flagged with the respective source disagreement; taqlīl is common to the cited accounts.
 
-At 19:25, *qarrī* ends in a true yāʾ and has no alif to incline. Connection is handled correctly, but an internal stop on that word currently triggers a false inclination in the separate stop-inclination module. A corpus scan of 3,361 bare final-yāʾ and maqṣūrah stop candidates found this one clearly true long-yāʾ false positive.
+At 19:25, *qarrī* ends in a true long yāʾ and has no alif to incline at a stop.
 
 The relationship of *al-jār* and *jabbārīn* to the yāʾ words has more than one transmitted practice. On 4:36 al-Qāḍī records three ways of combining *shayʾan*, *al-qurbā/al-yatāmā*, and *al-jār*; al-Ṣafāqusī (al-Nisāʾ, p. 169) gives the eight combinations with independent fatḥ or taqlīl of *al-jār*. On 5:24 al-Qāḍī records both independent choices for *Mūsā* and *jabbārīn* and a practice pairing their readings. The independent selections represented here follow one recorded practice; the competing restrictions are not asserted as universal.
 
@@ -171,3 +172,5 @@ The lām of the divine name and its unwritten long vowel are annotated in the co
 The [letter-level diagnostic](../../reports/warsh-letter-ledger.md) is provisional: it uses the engine's tokenizer and does not establish a full phonological classification. The separate [Warsh–Tanzil alignment diagnostic](../../reports/warsh-alignment-ledger.md) compares emitted length positions in aligned words; weak alignments and broad annotation-based categories still need individual adjudication.
 
 The stop-only pass restores the suppressed final alif for a limited list including *al-aʿlā*, *al-ashqā*, *hudā*, *ḍuḥā*, *musammā*, *qurā* and *muftarā* (314–315, 335–338). Its optional `wajh` is filtered by al-Qāḍī’s table under the default practice; the sourced rāʾ and verse-ending cases are fixed to taqlīl. The list is not a complete treatment of all suppressed alifs.
+
+At a fresh start, `hamzat-qat` identifies a restored initial qaṭʿ hamzah where its vowel is absent from the written Warsh form. `wajh.selected` gives `fatha`, `kasra`, or `damma`; the connected naql is evidence only and is not emitted across the stop. The label is emitted when the aligned source and the transmitted reading establish the vowel.

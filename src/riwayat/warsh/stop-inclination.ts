@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF_MAKSURA, DAGGER_ALIF, REH, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, REH, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
@@ -12,7 +12,7 @@ import { availableDhawat, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 // establish these forms independently of the silent-alif printing signs.
 const ROOTS = ["الاعلي", "الكبري", "ينسي", "اهتدي", "طوي", "الاشقي", "هدي", "سوي", "ضحي", "مسمي", "قري", "مفتري",
   "موسي", "عيسي", "ذكري", "مصفي", "مصلي", "مولي", "النصاري", "طغي", "جني", "اذي", "مثوي", "غزي",
-  "نري", "تري", "يري", "سيري", "ستري", "سنري", "بشري"];
+  "نري", "تري", "يري", "سيري", "ستري", "سنري", "بشري", "فتي", "اقصا", "طغا"];
 
 /** Ask the existing sourced dhawāt rule whether this maqṣūrah belongs to
  * its covered vocabulary, supplying the alif suppressed in connection. */
@@ -31,9 +31,9 @@ export function restoredInclination(verse: TokenizedVerse, opts: AnnotateOptions
     const both = final && opts.mode === "both" && opts.stopAt !== word.index;
     if (!stopped && !both) continue;
     const seat = word.letters.at(-1), before = word.letters.at(-2);
-    if (!seat || !before || ![ALEF_MAKSURA, YEH].includes(seat.base) || seat.vowel || seat.shadda || seat.sukun) continue;
+    if (!seat || !before || ![ALEF, ALEF_MAKSURA, YEH].includes(seat.base) || seat.vowel || seat.shadda || seat.sukun || before.vowel === "kasra" || before.vowel === "damma") continue;
     const skeleton = tanwinSkeleton(word);
-    const unprefixed = (skeleton[0] === "و" || skeleton[0] === "ف") ? skeleton.slice(1) : skeleton;
+    const unprefixed = ROOTS.includes(skeleton) ? skeleton : (skeleton[0] === "و" || skeleton[0] === "ف") ? skeleton.slice(1) : skeleton;
     // The article does not change the underlying yāʾ-derived ending.
     const root = ROOTS.find(x => unprefixed === x || (!x.startsWith("ال") && unprefixed === `ال${x}`));
     if (!root && !(seat.base === ALEF_MAKSURA && coveredDhawat(verse, word, choices))) continue;
