@@ -10,6 +10,8 @@ import { greatMergerRules, withGreatMergers, type GreatMergerPolicy } from "../s
 import { haKinayahRules, withHaKinayah } from "../src/riwayat/common/ha-kinayah.js";
 import { inclinationRules, withInclinations, type InclinationPolicy } from "../src/riwayat/common/inclination.js";
 import { HAFS_MERGER_PAIRS } from "../src/riwayat/common/mergers.js";
+import { boundariesFor } from "../src/riwayat/common/boundaries.js";
+import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { withMergerPartners } from "../src/riwayat/common/merger-reading.js";
 import { mimJamRules, withMimJam } from "../src/riwayat/common/mim-jam.js";
 import { openingReading } from "../src/riwayat/common/opening-reading.js";
@@ -64,7 +66,10 @@ describe("the great merger of al-Sūsī (116–157)", () => {
     expect(rawm.some((a) => a.rule === "madd-arid-lissukun")).toBe(false);
   });
   it("prefers rawm after a sound sākin (156)", () => {
-    expect(susi()("مِنَ اَ۬لْعِلْمِ مَا", "مِنَ ٱلْعِلْمِ مَا").find((a) => a.text.startsWith("مِ مَ"))?.wajh?.options[0]).toBe("sukun");
+    // 157 gives al-ʿilmi mā and al-ʿafwa wa-ʾmur as examples of this very rule,
+    // so neither the lips nor the fatḥah takes the shortened vowel away here.
+    expect(susi()("مِنَ اَ۬لْعِلْمِ مَا", "مِنَ ٱلْعِلْمِ مَا").find((a) => a.text.startsWith("مِ مَ"))?.wajh?.options).toEqual(["rawm", "sukun"]);
+    expect(susi()("خُذِ اِ۬لْعَفْوَ وَأْمُرْ", "خُذِ ٱلْعَفْوَ وَأْمُرْ").find((a) => a.rule === "idgham-mithlayn")?.wajh?.options).toEqual(["rawm", "sukun"]);
     expect(susi()("شَهْرُ رَمَضَانَ", "شَهْرُ رَمَضَانَ").find((a) => a.rule === "idgham-mithlayn")?.wajh).toEqual({ selected: "rawm", options: ["rawm", "sukun", "ishmam"] });
   });
   it("hides a moving mīm before bāʾ and merges qāf into kāf inside a word", () => {
@@ -72,6 +77,14 @@ describe("the great merger of al-Sūsī (116–157)", () => {
     const inside = susi()("خَلَقَكُمْ", "خَلَقَكُمْ");
     expect(inside).toContainEqual(expect.objectContaining({ rule: "idgham-riwayah", citation: { text: "shatibiyyah", lines: [132, 133, 134] } }));
     expect(inside.some((a) => a.rule === "tafkhim-istila" && a.text.startsWith("ق"))).toBe(false);
+  });
+  it("keeps both ways of a word that is also transmitted without the merger", () => {
+    const both: GreatMergerPolicy = ({ acrossWords }) => acrossWords ? { rule: "idgham-mithlayn", poemLines: [123, 124], twoWays: true } : undefined;
+    const read = (change: Partial<RiwayahParams>) => reader({}, [(reading, chosen) => withGreatMergers(reading, both, chosen)], [], params(change))("يَبْتَغِ غَيْرَ", "يَبْتَغِ غَيْرَ");
+    expect(read({}).find((a) => a.rule === "idgham-mithlayn")?.wajh).toEqual({ selected: "sukun", options: ["sukun", "rawm", "izhar"] });
+    const clear = read({ greatMergerNamed: "izhar" });
+    expect(clear.find((a) => a.rule === "izhar-riwayah")?.wajh?.selected).toBe("izhar");
+    expect(clear.some((a) => a.rule === "idgham-mithlayn")).toBe(false);
   });
   it("merges across the verse edge, is undone by a stop, and needs no printed vowel", () => {
     const read = susi();
@@ -81,6 +94,20 @@ describe("the great merger of al-Sūsī (116–157)", () => {
     // The Sūsī edition leaves the merged letter bare; the lexical word has it.
     expect(read("يَعۡلَم مَا", "يَعْلَمُ مَا")).toContainEqual(expect.objectContaining({ rule: "idgham-mithlayn" }));
   });
+});
+
+describe("the vowel before waṣl of Abū ʿAmr (495–497)", () => {
+  const read = reader({}, [], [], params({ waslSakinVowel: "qul-aw-damma" }));
+  const joined = (text: string) => read(text, text).filter((a) => a.rule === "lam-jalalah-tafkhim" || a.rule === "lam-jalalah-tarqiq").map((a) => a.rule);
+  it("has ḍammah in qul and aw before a start with ḍammah, and kasrah in the others", () => {
+    const reading = (text: string) => { const verse = tokenize(text); const read = wordReader({ params: params({ waslSakinVowel: "qul-aw-damma" }), words: [], families: [], exceptions: PLAIN_EXCEPTIONS, haPolicy: () => ({ isKinayah: isPronominalHa }) });
+      return read(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { alignedSourceWords: verse.words }).items.filter((i) => i.kind === "vowel" && i.origin.word === 0).at(-1); };
+    expect(reading("قُلِ ٱدْعُوا۟")).toMatchObject({ vowel: "damma" });
+    expect(reading("أَوِ ٱخْرُجُوا۟")).toMatchObject({ vowel: "damma" });
+    expect(reading("قُلِ ٱللَّهُ")).toMatchObject({ vowel: "kasra" });
+    expect(reading("مَنِ ٱضْطُرَّ")).toMatchObject({ vowel: "kasra" });
+  });
+  it("leaves the light lām of the Name after kasrah", () => expect(joined("قُلِ ٱللَّهُ")).toEqual(["lam-jalalah-tarqiq"]));
 });
 
 describe("the ṣilah of Ibn Kathīr (111, 159)", () => {

@@ -15,7 +15,7 @@ import { QALUN_HUWA_HIYA } from "./huwa-hiya.js";
 import { QALUN_HUZN, qalunHuzn } from "./huzn-farsh.js";
 import { QALUN_HUZUWAN_FAMILIES } from "./huzuwan.js";
 import { QALUN_NABI, QALUN_NABI_JUNCTIONS, qalunNabi, qalunNabiJunction } from "./nabi.js";
-import { qalunOpening } from "./opening.js";
+import { openingWord } from "../common/opening-words.js";
 import { qalunPlainAlan } from "./plain-alan.js";
 import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
 import { QALUN_REDUCED_VOWELS, qalunReducedVowel } from "./reduced-vowels.js";
@@ -90,7 +90,7 @@ const WORDS: readonly WordRule[] = [
   (w) => QALUN_ALAN.some((place) => isAt(w, place)) ? qalunAlan(w.positions, w.start, w.stop, w.params) : undefined,
   (w) => isAt(w, { surah: 19, ayah: 74, word: 8 }) ? withChoice(qalunRiyan(w.positions, w.start, w.stop)) : undefined,
   ({ positions, start, stop }) => withChoice(qalunAraayta(positions, start, stop)),
-  ({ positions, start, stop, params, next }) => withChoice(qalunHaAntum(positions, start, stop, params, next)),
+  ({ positions, start, stop, params }) => withChoice(qalunHaAntum(positions, start, stop, params)),
   ({ positions, start, stop }) => withChoice(qalunAllai(positions, start, stop)),
   (w) => {
     const site = QALUN_HA_WORDS.find((place) => isAt(w, place));
@@ -99,7 +99,7 @@ const WORDS: readonly WordRule[] = [
     return items && { items };
   },
   ({ ref, index, positions }) => {
-    const items = ref?.ayah === 1 ? qalunOpening(ref.surah, index, positions) : undefined;
+    const items = ref ? openingWord(ref.surah, ref.ayah, index, positions) : undefined;
     return items && { items };
   },
 ];
