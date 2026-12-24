@@ -54,4 +54,10 @@ it("names the qalqalah at the end of the letter name ṣād", () => {
   const rules = (s: number, stopAt?: number) => annotateVerse(s, 1, { corpus, riwayah: QALUN, ...(stopAt === undefined ? {} : { stopAt }) }).annotations
     .filter(i => i.rule.startsWith("qalqalah") && i.range[1] <= [...corpus.get(s, 1)!.split(" ")[0]!].length).map(i => i.rule);
   for (const s of [7, 19, 38]) { expect(rules(s), String(s)).toEqual(["qalqalah-sughra"]); expect(rules(s, 0), String(s)).toEqual(["qalqalah-kubra"]); }
+  // Ṣād itself is no letter of quṭb jad: the entry speaks of the dāl.
+  for (const s of [7, 19, 38]) for (const stopAt of [undefined, 0]) {
+    const entry = annotateVerse(s, 1, { corpus, riwayah: QALUN, ...(stopAt === undefined ? {} : { stopAt }) }).annotations.find(i => i.rule.startsWith("qalqalah"))!;
+    expect(entry.derivation, String(s)).toContain("the dāl that ends the name ṣād");
+    expect(entry.derivation, String(s)).not.toMatch(/^ص/u);
+  }
 });
