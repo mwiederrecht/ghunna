@@ -85,6 +85,14 @@ describe("the second reading", () => {
     const word = tokenize(text, { profile: "kfgqpc" }).words[5]!;
     expect(annotations.find(i => i.range[0] === word.start)).toMatchObject({ rule: "hamzat-wasl", derivation: expect.stringContaining("kasrah") });
   });
+  it("finds no article in the verb wa-lghaw (41:26)", () => {
+    expect(at(41, 25, 7).some(i => i.rule.startsWith("lam-"))).toBe(false);
+  });
+  it("starts al-ismu with the article's fatḥah (49:11)", () => {
+    const { text, annotations } = annotateVerse(49, 11, { corpus, riwayah: QALUN, stopAt: 28 });
+    const word = tokenize(text, { profile: "kfgqpc" }).words[29]!;
+    expect(annotations.find(i => i.range[0] === word.start)?.derivation).toContain("fatḥah");
+  });
   it("stops on a root hāʾ like on any letter (370)", () => {
     for (const [s, a, w, ways] of [[37, 42, 0, 3], [20, 108, 1, 3], [67, 28, 4, 3], [22, 70, 7, 2]] as const)
       expect(at(s, a, w, true).find(i => i.rule === "waqf-vowel")?.wajh?.options, `${s}:${a}`).toHaveLength(ways);
