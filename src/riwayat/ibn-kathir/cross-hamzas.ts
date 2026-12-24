@@ -74,3 +74,28 @@ export const SAME_FATH_OMISSION_ATTRIBUTION = {
   alternativeAnalysis: "second-hamza-omitted",
   source: "al-Wafi on 202–205",
 } as const;
+
+export type Transmitter = "bazzi" | "qunbul";
+type Following = "moving" | "sakin" | "in-ittaqaytunna" | "aal" | "bi-s-sui-illa";
+
+/** Pass the original vowels and the sound after the second hamza, before
+ * either change. On separation the first word takes ordinary stop rules
+ * and the second begins with a realized hamza. There is no cross-word madd. */
+export function crossHamzaWays(
+  reader: Transmitter, first: Vowel, second: Vowel, following: Following, connected: boolean,
+): readonly CrossHamzaWay[] {
+  if (!connected) return [{ first: "realized", second: "realized" }];
+  const pair = CROSS_HAMZAS.find(pair => pair.first === first && pair.second === second);
+  if (!pair) return []; // kasr–damm is absent (Wāfī 209–213).
+  if (first !== second) return pair[reader].map(way => ({ ...way, precedingCounts: [4] }));
+  if (reader === "bazzi") {
+    if (following === "bi-s-sui-illa" && first === "kasr") return [
+      { first: "waw-merged", second: "realized" }, ...pair.bazzi,
+    ];
+    return pair.bazzi;
+  }
+  const [soft, short, long] = pair.qunbul;
+  if (following === "in-ittaqaytunna" && first === "kasr") return [soft!, long!, short!];
+  if (following === "aal" && first === "fath") return [soft!, short!, long!];
+  return [soft!, following === "sakin" ? long! : short!];
+}

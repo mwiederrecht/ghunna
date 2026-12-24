@@ -44,3 +44,18 @@ describe("Ibn Kathir yāʾ source selections", () => {
     }
   });
 });
+
+it("checks the 62 disputed sites of 422 separately from the two written yas of 440–441", () => {
+  expect(YA_ZAWAID).toHaveLength(62);
+  for (const site of YA_ZAWAID) {
+    expect(site.lines).not.toContain(440);
+    if (site.bazzi.connected[0] === "retained") expect(site.bazzi.stop).toEqual(["retained"]);
+    if (site.qunbul.connected[0] === "retained" && !site.lines.includes(427)) expect(site.qunbul.stop).toEqual(["retained"]);
+  }
+  for (const verse of [15, 32]) {
+    const noun = YA_ZAWAID.find(x=>x.surah===40 && x.kufanVerse===verse)!;
+    expect(noun.lines).toContain(435);
+    for (const r of ["bazzi","qunbul"] as const)
+      expect(noun[r]).toEqual({connected:["retained"], stop:["retained"]});
+  }
+});

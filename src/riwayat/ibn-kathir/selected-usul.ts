@@ -1,4 +1,4 @@
-/** Source-checked selections, not an exhaustive Ibn Kathir profile.
+/** Source-checked selections, with the subject-specific tables in this directory.
  * These are descriptions of readings, not rules inferred from printed marks.
  * Each entry is from the cited Shatibiyyah lines and al-Wafi on those lines.
  * Alternatives are ordered as given by the cited exposition where it orders them.
@@ -54,10 +54,10 @@ export const SELECTED_USUL: readonly SelectedReading[] = [
   { id: "two-hamzas-second-sakin", lines: [225], scope: "Two hamzas in one word with a naturally sakin second hamza: replace the second with a long vowel of the first's vowel quality.", bazzi: ["second-ibdal"], qunbul: ["second-ibdal"] },
   { id: "naql", lines: [226, 229, 230, 231, 232, 233, 234], scope: "Keep the hamza in Adan al-ula, with tanwin kasra and article lam sakin when joined. Restore wasl before lam at a fresh start. See 502 and 598 for lexical transfer.", bazzi: ["no-general-transfer"], qunbul: ["no-general-transfer"] },
   { id: "stop-on-hamza", lines: [235, 254], scope: "No Hamza or Hisham stop substitutions.", bazzi: ["realize"], qunbul: ["realize"] },
-  { id: "idh", lines: [259, 260, 261], scope: "Dhal of idh before the six letters of this chapter; the agreed mergers in lines 274–276 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
-  { id: "qad", lines: [262, 263, 264, 265], scope: "Dal of qad before the eight letters of this chapter; the agreed mergers in lines 274–276 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
-  { id: "feminine-ta", lines: [266, 267, 268, 269], scope: "Sakin feminine ta before the six letters of this chapter; the agreed mergers in lines 274–276 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
-  { id: "hal-bal", lines: [270, 271, 272, 273], scope: "Lam of hal and bal before the letters of the chapter.", bazzi: ["izhar"], qunbul: ["izhar"] },
+  { id: "idh", lines: [259, 260, 261], scope: "Dhal of idh before ت ز ص د س ج; the agreed mergers in lines 274–276 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
+  { id: "qad", lines: [262, 263, 264, 265], scope: "Dal of qad before س ذ ض ظ ز ج ص ش; the agreed mergers in lines 274–276 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
+  { id: "feminine-ta", lines: [266, 267, 268, 269], scope: "Sakin feminine ta before س ث ص ز ظ ج; the agreed mergers in lines 274–276 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
+  { id: "hal-bal", lines: [270, 271, 272, 273], scope: "Lam of hal before ن ت ث and of bal before ت ظ ز س ن ط ض. The agreed mergers in 275 are separate.", bazzi: ["izhar"], qunbul: ["izhar"] },
   { id: "agreed-small-mergers", lines: [274, 275, 276], scope: "In connection: idh before dhāl or ẓāʾ; qad before ta or dal; feminine ta before ta, dal or ta emphatic; and lam of qul, bal or hal before lam or ra. A first sakin identical consonant merges except for a long-vowel letter and the stated ha-sakt exception.", bazzi: ["idgham"], qunbul: ["idgham"] },
   { id: "intrinsic-mim-before-ba", lines: [276, 1151], scope: "Ghayth 1:54 at hum bi-muminin explicitly accepts both for all readers, preferring concealment. Al-Nashr 2:25–26 reports al-Dani's choice of concealment. Excludes a linked plural mim.", bazzi: ["ikhfa-with-ghunna", "izhar"], qunbul: ["ikhfa-with-ghunna", "izhar"] },
   { id: "jazm-ba-before-fa", lines: [277], scope: "The five named occurrences of a jussive ba before fa in al-Nisa, al-Rad, al-Isra, Ta Ha and al-Hujurat.", bazzi: ["izhar"], qunbul: ["izhar"] },
@@ -69,6 +69,7 @@ export const SELECTED_USUL: readonly SelectedReading[] = [
   { id: "yalhath-dhalik", lines: [281, 282, 283, 284, 285], scope: "The tha of yalhath before dhal of dhalik in al-Araf.", bazzi: ["izhar"], qunbul: ["izhar"] },
   { id: "yuadhdhib-man-baqara", lines: [281, 282, 283, 284, 285], scope: "The sakin ba before mim in yuadhdhib man yasha in al-Baqara. Al-Wafi rejects the poem's alternative idgham for Ibn Kathir on this route.", bazzi: ["izhar"], qunbul: ["izhar"] },
   { id: "sad-yurid-labithta", lines: [282], scope: "Dal before dhal in the opening Sad of Maryam, dal before tha in yurid thawaba, and tha before ta in labithta and its cited forms.", bazzi: ["izhar"], qunbul: ["izhar"] },
+  { id: "ta-sin-mim", lines: [283], scope: "Final nun of sin before mim in the openings of al-Shuara and al-Qasas. Only Hamza reads clearly.", bazzi: ["idgham-with-ghunna"], qunbul: ["idgham-with-ghunna"] },
   { id: "ittakhadhtum-akadhtum", lines: [283], scope: "Dhal before ta in ittakhadhtum and akhadhtum and the cited singular and plural forms.", bazzi: ["izhar"], qunbul: ["izhar"] },
   { id: "nun-tanwin", lines: [286, 287, 288, 289, 290], scope: "Nun sakina and tanwin: idgham without ghunna before lam and ra, with ghunna before ya nun mim waw, except that nun before waw or ya in the same word is clear; izhar before the six throat letters, iqlab before ba and ikhfa before the remaining fifteen letters.", bazzi: ["common-nasal-rules"], qunbul: ["common-nasal-rules"] },
   { id: "inclination", lines: [291, 311, 314, 327, 334, 339, 342], scope: "No general imala, taqlil or inclination at feminine ha. Includes majraha in Hud.", bazzi: ["fath"], qunbul: ["fath"] },
@@ -90,7 +91,7 @@ export const SELECTED_USUL: readonly SelectedReading[] = [
   { id: "waykaanna", lines: [384], scope: "Both forms in al-Qasas, including waykaannahu.", bazzi: ["whole-word"], qunbul: ["whole-word"] },
   { id: "ayyan-ma", lines: [385], scope: "The poem gives ma. Al-Wafi cites al-Nashr allowing either written word at a test stop.", bazzi: ["ma", "ayyan"], qunbul: ["ma", "ayyan"] },
   { id: "wad-alnaml", lines: [385], scope: "Stop without ya in wad al-naml.", bazzi: ["no-ya"], qunbul: ["no-ya"] },
-  { id: "interrogative-ma-stop", lines: [386], scope: "Interrogative fima, mimma, amma, lima and bima at a stop; al-Wafi reports the ha first.", bazzi: ["added-ha", "no-added-ha"], qunbul: ["no-added-ha"] },
+  { id: "interrogative-ma-stop", lines: [386], scope: "Interrogative fim, mimm, amm, lim and bim at a stop, also with an attached conjunction (Taysir 1:61). Al-Wafi reports the ha first.", bazzi: ["added-ha", "no-added-ha"], qunbul: ["no-added-ha"] },
   { id: "joined-sakins-before-damma-wasl", lines: [495, 496, 497, 498], scope: "When a final sakin or tanwin joins a following word whose wasl hamza takes damma at a fresh start and whose third letter has inherent damma, give the first sakin damma. A merely incidental damma and a following article do not qualify.", bazzi: ["first-sakin-damma"], qunbul: ["first-sakin-damma"] },
   { id: "ha-antum", lines: [559, 560, 561, 562], scope: "Ha antum wherever it occurs: al-Bazzi keeps the long alif of the demonstrative particle and realizes the following hamza, with two counts when connected; Qunbul omits that alif and realizes the hamza. Al-Wafi interprets Qunbul's ha as substitution for the first interrogative hamza.", bazzi: ["ha-long-2-then-realized-hamza"], qunbul: ["ha-short-then-realized-hamza"] },
   { id: "hadin-walin-waqin-baqin-stop", lines: [794], scope: "Hadin, walin, waqin and ma inda Allahi baqin wherever they occur: tanwin in connection and a restored sakin ya on stopping. Al-Taysir 1:132 and Abu Shama on 794 confirm these four.", bazzi: ["connected-tanwin-stop-ya"], qunbul: ["connected-tanwin-stop-ya"] },

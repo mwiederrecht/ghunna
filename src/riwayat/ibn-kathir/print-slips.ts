@@ -15,27 +15,31 @@ export const PRINT_SLIPS = [
     discrepancy: "The JSON prints contain an extra dad before za; Ibn Kathir's source reading has za alone.",
     sources: ["al-Wafi on Shatibiyyah 1104", "al-Taysir, Surat al-Takwir"],
   })),
+  {
+    edition: "qunbul", surah: 10, ayah: 16, word: 7, entry: "la-adraakum-and-la-uqsim", lines: [744],
+    discrepancy: "The stream has a separate wa-la with unmarked alif before adrakum, as for al-Bazzi. Only al-Bazzi has retention as an alternative. Omit that alif for Qunbul.",
+    sources: ["al-Wafi on 744"],
+  },
+  {
+    edition: "qunbul", surah: 67, ayah: 17, word: 0, entry: "aamantum-araf-and-nushur-aamintum", lines: [191, 1076],
+    discrepancy: "No initial waw in the data at amintum after al-nushur. Supply it when joining. At a fresh start realize the first hamza, softening the second in either case.",
+    sources: ["al-Wafi on 189–191 and 1076"],
+  },
 ] as const;
 
-/** These print observations are not classified as slips. The selected
- * reading retains a final ya at a stop but reads tanwin and no ya in
- * connection (line 794, al-Wafi; al-Taysir 1:132). The small ya in the
- * Qunbul print could encode a stop form; the corpus reader must establish
- * how that notation is to be used in connection before drawing a conclusion. */
-export const QUNBUL_STOP_YA_PRINT_QUESTIONS = [
-  { surah: 13, ayah: 8, word: 14 },
-  { surah: 13, ayah: 12, word: 34 },
-  { surah: 13, ayah: 34, word: 38 },
-  { surah: 13, ayah: 35, word: 13 },
-  { surah: 13, ayah: 38, word: 19 },
-  { surah: 16, ayah: 96, word: 6 },
-].map(ref => ({ ...ref, lines: [794], entry: "hadin-walin-waqin-baqin-stop", status: "stop-versus-connection-encoding-unresolved" }));
-
-/** The source gives the same final long alif for both transmitters here.
- * The Bazzi JSON ends with U+064A without a superscript alif; the Qunbul
- * JSON adds U+0670. Whether the unmarked final yeh itself represents the
- * intended alif in this encoding is not yet established. */
-export const PRINT_ENCODING_QUESTIONS = [
+/** These observations concern representation. The source readings are
+ * fixed in each state. The small ya does not license a connected long ya.
+ * References use the count of the Meccan editions. */
+export const PRINT_NOTATION = [
+  ...[[13,8,14], [13,12,34], [13,34,38], [13,35,13], [13,38,19], [16,96,6]].map(
+    ([surah, ayah, word]) => ({
+      edition: "qunbul", surah, ayah, word, lines: [794], entry: "hadin-walin-waqin-baqin-stop",
+      observation: "Small ya in place of explicit tanwin. Read tanwin when joined and ya at a stop (Taysir 1:132).",
+    })),
   { edition: "bazzi", surah: 84, ayah: 12, word: 0, entry: "wa-yusalla-saira", lines: [1106],
-    status: "final-yeh-alif-encoding-unresolved" },
+    observation: "Final ya-shaped letter lacks the superscript alif seen in Qunbul. Both end in long a." },
+  { edition: "bazzi", surah: 75, ayah: 1, word: 0, entry: "la-adraakum-and-la-uqsim", lines: [744],
+    observation: "Fused form, with a zero-marked alif after the hamza. No vowel lengthening after the hamza." },
+  { edition: "qunbul", surah: 75, ayah: 1, word: 0, entry: "la-adraakum-and-la-uqsim", lines: [744],
+    observation: "Two print words, with zero-marked alif. Read the initial lam without alif." },
 ] as const;

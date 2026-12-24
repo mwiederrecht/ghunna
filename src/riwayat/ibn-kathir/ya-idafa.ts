@@ -1,5 +1,5 @@
 /** Possessive ya, Shatibiyyah 387–419 with al-Wafi. These records describe
- * identified lexical sites, not a way to recognize a possessive ya. Locate named exceptions in aligned columns by Kufan verse and lexical stem. */
+ * named sites in aligned columns by Kufan verse, lexical stem and occurrence. */
 export type YaVowel = "fath" | "sukun" | "omitted";
 export interface IdafaSite {
   /** The vowel is for connected recitation; an established ya is sakin at a stop. */
@@ -103,7 +103,7 @@ export const IDAFA_SITES: readonly IdafaSite[] = [
   site(6, 162, "ومماتي", "wa-mamati lillah", [416], "sukun"),
   site(29, 56, "أرضي", "inna ardi wasia", [416], "sukun"),
   site(6, 153, "صرطي", "wa-anna hadha sirati", [416], "sukun"),
-  site(27, 20, "لي", "ma li la ara al-hudhud", [416], "fath"),
+  site(27, 20, "مالي", "ma li la ara al-hudhud", [416], "fath"),
   site(38, 23, "ولي", "wa-li najatun wahida", [417], "sukun"),
   site(14, 22, "لي", "wa-ma kana li alaykum", [417], "sukun"),
   site(38, 69, "لي", "ma kana li min ilm", [417], "sukun"),
@@ -120,19 +120,41 @@ export const IDAFA_SITES: readonly IdafaSite[] = [
   site(2, 186, "بي", "wal-yuminu bi", [418], "sukun"),
   site(43, 68, "يعباد", "ya ibadi la khawf", [418], "omitted"),
   site(20, 18, "ولي", "wa-li fiha maaribu", [419], "sukun"),
-  { surah: 36, kufanVerse: 22, stem: "لي", phrase: "wa-ma liya la abudu", lines: [419], bazzi: ["fath"], qunbul: ["fath"] },
+  { surah: 36, kufanVerse: 22, stem: "ومالي", phrase: "wa-ma liya la abudu", lines: [419], bazzi: ["fath"], qunbul: ["fath"] },
 ] as const;
 
 // The other possessive stems before qat in the six classes of 390–419.
 // Only accept possessive suffixes, never the root ya of a verb or a plural
 // in construct (bani, zalimi, muttakhidhi, ...). Matching is against the
 // aligned reference spelling. A phonetic hamza substitute is not a key.
+// The farsh recapitulates the disputed ya sites by surah. Their totals
+// follow the words enumerated in the poem, independently of the six classes.
+export const IDAFA_RECAPS = [
+  { surah: 2, lines: [545], count: 8 },
+  { surah: 3, lines: [586], count: 6 },
+  { surah: 7, lines: [713], count: 7 },
+  { surah: 11, lines: [770,771], count: 18 },
+  { surah: 12, lines: [785,786], count: 22 },
+  { surah: 19, lines: [870], count: 6 },
+  { surah: 26, lines: [931], count: 13 },
+  { surah: 27, lines: [944], count: 5 },
+  { surah: 28, lines: [951], count: 12 },
+  { surah: 46, lines: [1037], count: 4 },
+] as const;
+
 const qatStems = new Set(("إني وإني فإني أني إنني لي وربي ربي مني معي بي أبي أرىني بربي نفسي بعدي نصحي لعلي يدي أنصاري برأسي لذكري عيني فٱذكروني وأمي عذابي أجري عني ولكني فطرني ضيفي توفيقي شقاقي أرهطي ليحزنني ءاباءي وحزني إخوتي سبيلي عبادي بناتي ستجدني دوني حشرتني بعبادي لأبي أوزعني ليبلوني عندي لعنتي تأمروني ذروني أمري ٱدعوني تحتي أتعدانني ورسلي دعاءي").split(" "));
-const named = new Map(IDAFA_SITES.map(x => [[x.surah, x.kufanVerse, x.stem].join("."), x]));
+const named = new Map<string, IdafaSite[]>();
+for (const x of IDAFA_SITES) {
+  const key = [x.surah, x.kufanVerse, x.stem].join(".");
+  named.set(key, [...named.get(key) ?? [], x]);
+}
 export type IdafaClass = "fath" | "kasr" | "damm" | "article" | "wasl" | "other" | "agreed";
 
-export function possessiveYa(surah: number, verse: number, stem: string, following: string) {
-  const site = named.get([surah, verse, stem].join("."));
+export function possessiveYa(surah: number, verse: number, stem: string, following: string, occurrence = 0) {
+  const choices = named.get([surah, verse, stem].join("."));
+  // Two ma'i in 9:83 belong to different chapters, and only the first
+  // aradani in 39:38 precedes the article.
+  const site = choices?.[occurrence];
   const line = site?.lines[0] ?? 0;
   const kind: IdafaClass | undefined =
     line === 391 ? "agreed" : line >= 413 ? "other" : line >= 411 ? "wasl" : line >= 407 ? "article" :
