@@ -89,11 +89,24 @@ describe.skipIf(!HERE)("stopping on the ends of words (365-386)", () => {
 
 describe.skipIf(!HERE)("inclination (291-338)", () => {
   // Al-Nashr II 80 takes the count of al-Basrah for Abu Amr, where this is a verse head, and so inclines it a little
-  // (316); al-Dani takes the first count of al-Madinah, where it is none (Ghayth on Ta Ha and al-Naziat gives both).
+  // (316); al-Dani takes the first count of al-Madinah, where it is none (Ghayth on al-Naziat gives both, and says the Maghribi teachers leave it open).
   it.fails("fa-amma man tagha names both ways, by the two counts", () => {
     for (const who of BOTH) {
       const inclined = pick(on(who, 79, 37, 2), "taqlil");
       expect([...(inclined?.wajh?.options ?? [])].sort(), who).toEqual(["fath", "taqlil"]);
+    }
+  });
+});
+
+const ASRI = [[11, 80, 8], [15, 65, 0], [20, 76, 5], [26, 52, 4], [44, 22, 0]] as const;
+describe.skipIf(!HERE)("the weight of ra (343-358)", () => {
+  // Nashr II 110-111, after "an asri": so too "fa-asri" for who cuts the hamzah. Who does not count the passing sukun makes
+  // the ra light; who counts it may make it heavy, or light to show the ya that was dropped. The same is said of yasri,
+  // where the library already names both.
+  it.fails("asri and fa-asri have both weights at a stop, like yasri", () => {
+    for (const who of BOTH) for (const [s, a, w] of ASRI) {
+      const ra = on(who, s, a, w, { stopAt: w }).find((x) => x.rule === "ra-tarqiq" || x.rule === "ra-tafkhim");
+      expect([...(ra?.wajh?.options ?? [])].sort(), `${who} ${s}:${a}`).toEqual(["tafkhim", "tarqiq"]);
     }
   });
 });
