@@ -138,7 +138,8 @@ export const YA_ZAWAID: readonly ExtraYaRow[] = [
   extra([436], "WDS", "", "2:186:8 2:186:10", { both: "Q" }),
   extra([437, 438], "W", "", `67:17:11 37:56:4 44:20:5 44:21:4 54:16:3 54:18:5 54:21:3 54:30:3 54:37:8 54:39:2 14:14:9 50:14:8 50:45:12
     36:23:14 28:34:13 22:44:10 34:45:13 35:26:6 67:18:7`),
-  extra([439], "", "S", "39:17:11", { open: "S" }),
+  // The poem opens it for al-Sūsī; al-Wāfī, after al-Nashr, holds him to leave it out.
+  extra([439], "", "S", "39:17:11", { open: "S", both: "S", stops: "S" }),
   extra([439], "DS", "", "43:61:6"),
   extra([441], "", "P", "12:12:3", { both: "P" }),
 ];
