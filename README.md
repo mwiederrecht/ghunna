@@ -44,7 +44,7 @@ teaching poems, cited down to the line:
 - *Tuḥfat al-Aṭfāl* (al-Jamzūrī, 1198 AH): `docs/sources/tuhfah.md`
 - *al-Muqaddimah al-Jazariyyah* (Ibn al-Jazarī, d. 833 AH): `docs/sources/jazariyyah.md`
 
-**2. It models stopping (waqf); no existing tool does.** Some rules exist only
+**2. It models stopping (waqf).** Some rules exist only
 at a pause (madd ʿāriḍ lil-sukūn, qalqalah kubrā, madd ʿiwaḍ); others die
 across one (idghām, madd munfaṣil). Precomputed tajweed datasets bake in one
 pause assumption; this engine makes it a parameter:
