@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { annotateVerse, tokenize, type RiwayahParams } from "../src/index.js";
 import type { Transmitter } from "../src/riwayat/ibn-kathir/lexical.js";
+import { OPTIONS, type OptionName } from "../src/riwayat/ibn-kathir/options.js";
 import { hasPrints } from "./ibn-kathir-prints.js";
 import { corpus, PARAMS } from "./ibn-kathir-signs.js";
 
@@ -133,5 +134,29 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
   });
   it("lightens a rāʾ after a sākin yāʾ at a stop, and it is heavy when joined (349–353)", () => {
     for (const [reader, place] of all("2:60:29 2:53:16 2:109:8")) { expect(word(reader, place, "stop").join(), place).toMatch(/ra-tarqiq/u); }
+  });
+  it("answers to every way of every option, and refuses the others", () => {
+    // Where each option is heard: place, state, and what it depends on.
+    const PLACES: Partial<Record<OptionName, readonly [string, State?, Partial<RiwayahParams>?]>> = {
+      maddMuttasilStop: ["2:12:11", "stop"], maddArid: ["1:2:3", "stop"], maddLinStop: ["106:3:3", "stop"], fawatihAyn: ["19:1:0"], openingMimNaql: ["3:1:0"], doubledNunLin: ["28:27:7"],
+      interrogativeWasl: ["10:59:13"], maddBeforeChangedHamza: ["7:32:4"], suiIlla: ["12:53:6"], doubleHamzaWords: ["7:32:5"], sameHamzaMovingSakin: ["33:32:6", "joined", { doubleHamzaWords: "ibdal" }],
+      jaaAlHamza: ["15:61:2"], differentHamzaDammKasr: ["2:141:18"], allaiWasl: ["33:4:11"], allaiStop: ["33:4:11", "stop"], allaiYaisna: ["65:4:0"], laanatakum: ["2:218:30"], laQasam: ["10:16:7"], yayas: ["12:80:1"],
+      suqHamza: ["38:32:4"], raahuAlaq: ["96:7:1"], waliyaDin: ["109:6:2"], irkab: ["11:42:13"], maliyahHa: ["69:28:3"], nakhluqkum: ["77:20:1"], taamanna: ["12:11:5"], interrogativeMaStop: ["4:96:7", "stop"],
+      yunadiStop: ["50:41:2", "stop"], wadiStop: ["89:9:4", "stop"], salsilaStop: ["76:4:3", "stop"], raFirq: ["26:63:10"], raMisrStop: ["12:21:4", "stop"], raQitrStop: ["34:12:9", "stop"], raZaidahStop: ["11:80:8", "stop"],
+      startOnNaqlArticle: ["49:11:29", "fresh"], stopVowel: ["1:5:3", "stop"], stopHaKinayah: ["2:1:5", "stop"], beforeBaraa: ["8:76:21"],
+    };
+    const wrong: string[] = [];
+    for (const reader of [B, Q]) for (const name of Object.keys(OPTIONS) as OptionName[]) {
+      const ways: readonly (string | number)[] = OPTIONS[name][reader], place = PLACES[name];
+      if (ways.length > 1) {
+        if (!place) { wrong.push(`${name}: no place`); continue; }
+        const heard = ways.map((way) => { try { return word(reader, place[0], place[1], { ...place[2], [name]: way }).join(); } catch (error) { return String(error); } });
+        if (new Set(heard).size !== ways.length || heard.some((one) => one.includes("Error"))) wrong.push(`${reader} ${name}: ${heard.join(" / ")}`);
+        // What a caller gets without asking is the first way.
+        if (name !== "maddBeforeChangedHamza" && word(reader, place[0], place[1], place[2]).join() !== heard[0]) wrong.push(`${reader} ${name}: another default`);
+      }
+      expect(() => word(reader, "1:1:0", "joined", { [name]: "no such way" }), name).toThrow(new RegExp(`${name} cannot be`, "u"));
+    }
+    expect(wrong).toEqual([]);
   });
 });
