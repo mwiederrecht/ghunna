@@ -15,7 +15,7 @@ const KNOWN_HA = new Set(["له", "به", "ربه", "قلبه", "زوجه", "ق�
   "خطيته", "خطياته", "اضربوه", "يتمنوه", "تجدوه", "اوتوه", "ملقوه", "ملاقوه", "احذروه", "اكتبوه", "تكتبوه", "تخفوه", "تبدوه", "عهده", "نزله", "نبذه", "اشتريه", "يتلونه", "شطره", "يعرفونه", "بنيه", "لبنيه", "عقبيه", "باخذيه", "بااخذيه", "نوحيه", "يوتيه", "لابويه", "نصليه", "نوتيه", "رااه", "راه",
   "يعيده", "افتريه", "ماله", "يده", "موزينه", "وحده", "ملايه", "هويه", "مسه", "عبده", "ملاكته", "عمله", "نعمته", "امه", "باايته", "ذريته", "ياتيه", "اخاه", "حمده", "الونه", "يمينه", "ولديه", "رزقه", "اجره", "راسه", "ملكه", "كتبه", "حملته", "نصره", "نوته", "ماويه", "اوليااه", "مواضعه", "انزله", "عبادته", "يجعله"]);
 // These final hāʾs are part of the word, not feminine hāʾ or hāʾ al-sakt.
-const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "فوكه", "وجوه", "الوجوه", "بالوجوه", "هذه", "وجه", "بوجه", "لوجه"]);
+const LEXICAL_HA = new Set(["الله", "والله", "فالله", "بالله", "تالله", "لله", "ولله", "فلله", "فواكه", "فوكه", "وجوه", "الوجوه", "بالوجوه", "وجه", "بوجه", "لوجه"]);
 const GENITIVE_NOUN_FOLLOWERS: Readonly<Record<string, string>> = { سم: "الخياط", ارض: "الله", غافر: "الذنب", وقابل: "التوب", شديد: "العقاب",
   لحن: "القول", صوت: "النبيا", حبل: "الوريد", زبر: "الاولين", نار: "السموم", غسق: "اليل", جاعل: "الملاكة", جو: "السماا",
   اصل: "الجحيم", جنب: "الله", باس: "الله" };
@@ -44,7 +44,10 @@ const lexicalHa = (word: Word) => {
   const ilah = haIndex >= 3 && l[haIndex - 1]?.base === DAGGER_ALIF &&
     l[haIndex - 2]?.base === LAM && l[haIndex - 2]?.vowel === "fatha" &&
     !!l[haIndex - 3] && [ALEF, ...HAMZA_FAMILY].includes(l[haIndex - 3]!.base) && l[haIndex - 3]?.vowel === "kasra";
-  return LEXICAL_HA.has(key) || (/^[وف]/u.test(key) && LEXICAL_HA.has(key.slice(1))) ||
+  // Yantahi and tantahi, jussives of intahā: the hāʾ is a root letter and its
+  // kasrah stood before the dropped yāʾ, so it lasts (372).
+  const intaha = /^(?:و|ف)?[يتنا]نته$/u.test(key) && last?.vowel === "kasra" && l[haIndex - 1]?.vowel === "fatha";
+  return intaha || LEXICAL_HA.has(key) || (/^[وف]/u.test(key) && LEXICAL_HA.has(key.slice(1))) ||
     (key === "تكره" && l[0]?.vowel === "damma" && l[2]?.vowel === "kasra") ||
     (/^(?:و|ف|ب|ل)?(?:ال)?اله$/u.test(key) && ilah) ||
     (key === "نفقه" && l.length === 4 && l[0]?.vowel === "fatha" &&
@@ -121,6 +124,8 @@ export function stopVowelReadingEvidence(word: Word, dropAddedYa = false, next?:
   if (last?.base === NOON && last.vowel === "kasra" && beforeNun && [ALEF, DAGGER_ALIF].includes(beforeNun.base) &&
       !beforeNun.vowel && beforeAlif?.vowel === "fatha")
     return { description: "the written kasrah of final nūn after long alif is a grammatical or fixed vowel, including dual endings; al-Wāfī on 372", lines: [372] };
+  if (last?.vowel === "kasra" && last.shadda && key === "يشاق")
+    return { description: "the kasrah of yushāqqi separates the two qāfs of the word itself and stays at a stop, so rawm is open (Abū Shāmah, p. 271)", lines: [372, 373] };
   if (last?.vowel === "damma" && /^(?:و|ف)?يقول$/u.test(key))
     return { description: "the long-wāw imperfect has its original nominative ḍammah; al-Wāfī on 506 and al-Taysīr, al-Baqarah, name Nāfiʿ's reading at ḥattā yaqūlu", lines: [372, 506] };
   if (last?.vowel === "damma" && last.shadda && /^(?:و|ف)?(?:العلي|الغني|القوي|الولي|ولي|ام|اي)$/u.test(key))
@@ -189,12 +194,24 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   // hāʾ, as in anzalnāhu (al-Ghayth, Sūrat al-Qadr).
   const naSuffix = !!before && [ALEF, DAGGER_ALIF].includes(before.base) &&
     !before.vowel && !before.tanwin && beforeWaw?.base === NOON && beforeWaw.vowel === "fatha";
-  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || STOP_HA_FORMS.has(key) || knownHaWithPrefix(key);
+  // Abū Shāmah, p. 105: the hāʾ of hādhihi is treated like that of the pronoun.
+  const hadhihi = /^(?:و|ف|ب|ل|ك)?هذه$/u.test(key);
+  const known = hadhihi || inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || STOP_HA_FORMS.has(key) || knownHaWithPrefix(key);
   if (!letter || letter.base !== HEH || !known || (letter.vowel !== "damma" && letter.vowel !== "kasra")) return null;
   if (!before) return null;
   const restricted = before.vowel === "damma" || before.vowel === "kasra" ||
     ([WAW, YEH].includes(before.base) && (before.sukun || (!before.vowel && !before.tanwin && !before.shadda)));
   return { letter, vowel: letter.vowel, restricted };
+}
+
+/** Yaḥkumu, taktumu and their like end in a mīm of the root, not in the mīm of
+ * the plural, which alone is excepted (373). Warsh gives the plural mīm a
+ * vowel only before a hamzah or a connecting hamzah, so before any other
+ * sounded letter a vowelled mīm belongs to the word. */
+function rootMim(word: Word, next?: Word): boolean {
+  if (/[ايتن](?:حكم|كتم)$/u.test(tanwinSkeleton(word))) return true;
+  const first = next?.letters[0];
+  return !!first && !HAMZA_FAMILY.has(first.base) && soundedFollowingOnset(next);
 }
 
 /** Conservative identification of an original final ḍammah/kasrah. */
@@ -209,7 +226,8 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
       (last.base === HEH && !last.tanwin && !lexicalHa(word) && !unrestrictedHaBeforeSound(word, next)) ||
       (last.base === YEH && !last.shadda && !last.tanwin && !lexicalFinalYa(skeleton)) ||
       (last.base === WAW && !last.shadda && !last.tanwin && !consonantalFinalWaw(word))) return null;
-  if (/^(?:و|ف)?(?:قل|(?:ل|م|ب|ك)?من|عن|بل|ل?قد|هل|اذ|ل?ان|لم|لن|قم|يكن)$/u.test(skeleton) ||
+  // Tanwīn marks a noun: ānin (55:43) and fānin (55:24) are not particles.
+  if (!last.tanwin && /^(?:و|ف)?(?:قل|(?:ل|م|ب|ك)?من|عن|بل|ل?قد|هل|اذ|ل?ان|لم|لن|قم|يكن)$/u.test(skeleton) ||
       (/^(?:و|ف)?(?:ام|لكن)$/u.test(skeleton) && !last.shadda) || /(?:يوماذ|حيناذ)$/u.test(skeleton)) return null;
   if (skeleton === "افمن" && !last.shadda) return null;
   // Al-Nashr II, 140 explicitly identifies the final mīm of hāʾum as
@@ -223,14 +241,11 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
   // Shaddah distinguishes imperative bashshir from the noun bashar.
   const beforeLastLetter = word.letters[word.letters.indexOf(last) - 1];
   const femininePast = /^(?:و|ف|ل)?(?:قالت|التفت|كانت|ليست|فسدت|ااتت|انزلت|اخذت|دامت|ردت|خلت|بلغت|جاات|برزت|ازلفت|وقعت|بدت|احضرت|دخلت|تراات|غلقت|ارسلت|فصلت|كسبت|اجتمعت|اشارت|خشعت|عنت|غلبت|زاغت|تبينت|علمت|اشرقت|ربت|بغت|اقبلت|ازفت|اقتربت|انشقت|رجت|بست|قضيت|حملت|فتحت|سيرت|نفعت|دكت|زلزلت|اخرجت)$/u.test(skeleton) &&
-    beforeLastLetter?.vowel === "fatha";
+    beforeLastLetter?.vowel === "fatha" && !(skeleton === "لعنت" && word.letters.at(-3)?.sukun); // the noun laʿnat (24:7)
   const imperative = /^(?:و|ف)?(?:ليتوكل|جهد|اصبر|اقم|ارجع|ليملل|ذر|اصفح|استغفر|قصص|اقصص|انبذ|سال|اصنع|اذهب|اترك|ذق|ارتقب|ليتنافس|ليستعفف|ليعمل|ليكفر|ارسل|اخرج|خذ|اضمم|انتظر|ادخل|اعبد|اعمل|اامن)$/u.test(skeleton) ||
     /^(?:و|ف)?(?:بشر|حرض|سبح|ذكر|مهل|رتل|تبتل)$/u.test(skeleton) && !!beforeLastLetter?.shadda;
   if (femininePast || last.vowel === "kasra" && (imperative ||
       !last.shadda && /^(?:و|ف)?(?:يتبدل|يتخذ|يعلم|يضلل|يطع|تطع|يرد|تخف|يشاقق|يوفق|يلعن|يستغفر|يجد|يكسب|تدخل|يرسل|يذكر|يحادد|يسكن|يدخل|يفسح|يرفع|يشاق|ينقلب|يستمع|نهلك|نجعل|تزد|يهن|يشا|تطرد|تحزن|يايس|ياياس|نتبع|توجل|يجعل|تفرح|يفتح|تتبع|تحنث|اعهد|تعبد|اقل)$/u.test(skeleton))) return null;
-  // In al-Ḥashr the jussive final qāfs of yušāqq are written together;
-  // al-Nashr II, 254 contrasts this with the unmerged yušāqiq in al-Anfāl.
-  if (skeleton === "يشاق" && last.shadda && last.vowel === "kasra" && next && tanwinSkeleton(next) === "الله") return null;
   // Wāfī on 355–357 and 373 explicitly names these imperatives: their
   // final kasrah before waṣl is introduced only to resolve the junction.
   if (last.vowel === "kasra" && /^(?:و|ف)?(?:انذر|انظر|اذكر|انحر|اقترب|ليحذر|لينظر)$/u.test(skeleton)) return null;
@@ -241,7 +256,7 @@ export function originalStopVowel(word: Word, haApproach: HaStopApproach = "rest
   // preceding hāʾ/kāf/tāʾ. A lexical mīm in aḥkami or ḥukmin is not
   // mīm al-jamʿ (al-Wāfī on 373).
   const beforeLast = last.base === MEEM ? word.letters[word.letters.indexOf(last) - 1] : undefined;
-  if (last.base === MEEM && !last.tanwin && beforeLast &&
+  if (last.base === MEEM && !last.tanwin && beforeLast && !rootMim(word, next) &&
       (beforeLast.base === HEH && (beforeLast.vowel === "damma" || beforeLast.vowel === "kasra") ||
        [KAF, TEH].includes(beforeLast.base) && beforeLast.vowel === "damma")) return null;
   if (last.vowel === "damma" || last.tanwin === "damm") return "damma";

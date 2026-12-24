@@ -66,7 +66,7 @@ it("excludes the passing kasrah in the imperative falyanẓur", () => {
   const result = annotate("فَلْيَنْظُرِ الْإِنسَانُ", { riwayah: WARSH_AZRAQ, stopAt: 0 });
   expect(result.some(a => a.rule === "waqf-vowel")).toBe(false);
   expect(() => annotate("فَلْيَنْظُرِ الْإِنسَانُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
-  expect(() => annotate("يَنْتَهِ الْقَوْمُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
+  expect(annotate("يَنْتَهِ الْقَوْمُ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 }).some(a => a.rule === "rawm")).toBe(true);
   expect(() => annotate("لِاهُ بَيْتٌ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, stopAt: 0 })).toThrow(RangeError);
   for (const text of ["وَبَشِّرِ الَّذِينَ", "أَمِ الْقَوْمُ", "لَمَنِ اشْتَرَاهُ", "وَقَالَتِ الْيَهُودُ", "فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ", "وَلَقَدِ اسْتُهْزِئَ", "وَلَكِنِ الْبِرُّ", "لَئِنِ اتَّبَعْتَ", "فَاصْبِرِ إِنَّ", "يُضْلِلِ اللَّهُ", "كَانَتُ اُمُّكِ"]) {
     expect(annotate(text, { riwayah: WARSH_AZRAQ, stopAt: 0 }).some(a => a.rule === "waqf-vowel"), text).toBe(false);
@@ -80,7 +80,7 @@ it("excludes the passing kasrah in the imperative falyanẓur", () => {
 it.skipIf(!corpus)("separates imperative and particle junction vowels from original noun vowels", () => {
   for (const [s,a,key] of [[2,24,"وبشر"],[2,101,"لمن"],[3,28,"يتخذ"],[3,142,"يعلم"],[4,114,"يشاقق"],
     [6,122,"يذكر"],[7,176,"فاقصص"],[13,32,"ياياس"],[18,29,"فليكفر"],[18,71,"اقل"],[18,41,"لم"],
-    [19,44,"تعبد"],[46,16,"اامن"],[49,14,"يدخل"],[59,4,"يشاق"],[69,18,"هاام"],[73,1,"قم"],[77,25,"نجعل"]] as const) {
+    [19,44,"تعبد"],[46,16,"اامن"],[49,14,"يدخل"],[69,18,"هاام"],[73,1,"قم"],[77,25,"نجعل"]] as const) {
     const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
     const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === key)!;
     expect(word, key).toBeDefined();
@@ -328,15 +328,16 @@ it("recognizes al-Wāfī's pronominal hāʾ examples without treating root hāʾ
   expect(options("عَقِبَيْهِ", "allow-all")).toEqual(["sukun", "rawm"]);
   expect(options("يُعِيدُهُ", "allow-all")).toEqual(["sukun", "rawm", "ishmam"]);
   expect(options("مَالِهِ", "allow-all")).toEqual(["sukun", "rawm"]);
-  expect(pronominalHaStop(tokenize("هَذِهِ", { profile: "kfgqpc" }).words[0]!)).toBeNull();
-  expect(options("هَذِهِ")).toEqual(["sukun", "rawm"]);
+  // Abū Shāmah, p. 105: its hāʾ is treated like the pronoun's.
+  expect(pronominalHaStop(tokenize("هَذِهِ", { profile: "kfgqpc" }).words[0]!)).not.toBeNull();
+  expect(options("هَذِهِ")).toEqual(["sukun", "rawm (allow-all)"]);
   expect(options("وَجْهُ")).toEqual(["sukun", "rawm", "ishmam"]);
   expect(pronominalHaStop(tokenize("وُجُوهُ", { profile: "kfgqpc" }).words[0]!)).toBeNull();
   expect(options("وُجُوهُ")).toEqual(["sukun", "rawm", "ishmam"]);
   expect(options("اَللَّهُ")).toEqual(["sukun", "rawm", "ishmam"]);
   expect(pronominalHaStop(tokenize("نَفْقَهُ", { profile: "kfgqpc" }).words[0]!)).toBeNull();
   expect(options("نَفْقَهُ")).toEqual(["sukun", "rawm", "ishmam"]);
-  expect(options("يَنْتَهِ")).toBeUndefined();
+  expect(options("يَنْتَهِ")).toEqual(["sukun", "rawm"]); // the root hāʾ of intahā, 372
 });
 
 it.skipIf(!corpus)("recognizes sourced hāʾ pronouns in internal stops", () => {
@@ -378,7 +379,7 @@ it.skipIf(!corpus)("treats the hāʾ of fawākih as lexical in its shortened spe
   expect(vowel?.wajh?.options).toContain("rawm");
 });
 
-it.skipIf(!corpus)("distinguishes lexical hāʾ in tukrihu and wajhi from the passing vowel in yantahi", () => {
+it.skipIf(!corpus)("distinguishes lexical hāʾ in tukrihu and wajhi and yantahi from the pronoun", () => {
   for (const [s,a,key] of [[10,99,"تكره"],[76,9,"لوجه"]] as const) {
     const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(s,a,base);
     const word = tokenize(verse.text, { profile: "kfgqpc" }).words.find(w => tanwinSkeleton(w) === key)!;
@@ -390,7 +391,8 @@ it.skipIf(!corpus)("distinguishes lexical hāʾ in tukrihu and wajhi from the pa
   const base = { riwayah: WARSH_AZRAQ, corpus: corpus! }, verse = annotateVerse(33,60,base);
   const word = tokenize(verse.text,{profile:"kfgqpc"}).words.find(w => tanwinSkeleton(w) === "ينته")!;
   expect(word).toBeDefined();
-  expect(annotateVerse(33,60,{...base, stopAt:word.index}).annotations.some(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)).toBe(false);
+  // The kasrah of the root hāʾ stood before the dropped yāʾ, so it lasts (372).
+  expect(annotateVerse(33,60,{...base, stopAt:word.index}).annotations.find(x => x.rule === "waqf-vowel" && x.range[0] >= word.start && x.range[1] <= word.end)?.wajh?.options).toEqual(["sukun", "rawm"]);
 });
 
 it.skipIf(!corpus)("uses sukūn alone on arjih for Warsh", () => {

@@ -526,7 +526,8 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const applied = choices.includes(stopVowel) || requested ? stopVowel : "sukun";
     if (!choices.includes(applied)) throw new RangeError(`stopVowel ${stopVowel} is not available on this ${vowel} ending`);
     const stopConfidence = stopVowelConfidence(word, opts.alignedSourceWords?.[word.index], nextWord, dropAddedYa, opts.alignedSourceWords?.[word.index + 1]);
-    const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa, nextWord);
+    const readingEvidence = stopVowelReadingEvidence(word, dropAddedYa, nextWord) ?? (h && tanwinSkeleton(word).endsWith("هذه") ?
+      { description: "the hāʾ of hādhihi is treated like the pronoun, so after kasrah rawm rests on the wider opinion alone (Abū Shāmah, p. 105)", lines: [] } : undefined);
     const repeatedEvidence = repeatedOriginalVowelEvidence(word, opts.alignedSourceWords?.[word.index]);
     const waslEvidence = alignedWaslDammaEvidence(word, nextWord, opts.alignedSourceWords?.[word.index + 1], dropAddedYa);
     const biEvidence = alignedBiGenitiveEvidence(word, opts.alignedSourceWords?.[word.index], nextWord, opts.alignedSourceWords?.[word.index + 1]);

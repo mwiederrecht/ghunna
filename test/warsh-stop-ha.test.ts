@@ -15,9 +15,9 @@ describe("stopping on sourced pronominal hāʾ forms", () => {
       expect(a.some((x) => x.rule === "ishmam" && x.citation.lines.includes(374) && x.confidence === "certain")).toBe(true);
       expect(a.some((x) => x.rule === "sila-ha-kinayah")).toBe(false);
     }
-    const demonstrative = annotate("هَٰذِهِۦ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm" }, mode: "stop" });
-    // Demonstrative hāʾ is not a masculine pronoun, but its original kasrah
-    // still admits rawm under the general stopping rule.
+    const demonstrative = annotate("هَٰذِهِۦ", { riwayah: { ...WARSH_AZRAQ, stopVowel: "rawm", stopHaKinayah: "allow-all" }, mode: "stop" });
+    // Abū Shāmah, p. 105 treats the demonstrative's hāʾ like the pronoun's,
+    // so after kasrah only the wider opinion of 375 admits rawm.
     expect(demonstrative.some(a => a.rule === "rawm" && a.citation.lines.includes(370))).toBe(true);
     expect(demonstrative.some(a => a.rule === "sila-ha-kinayah")).toBe(false);
   });

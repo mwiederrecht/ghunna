@@ -34,6 +34,8 @@ These single places have two readings, or a reading which the poem does not stat
 | Stop on *kiltā* (18:33) | The Kūfans take the alif as a dual ending, which leaves fatḥ. The Baṣrans take it as feminine, which gives taqlīl. *Al-Nashr* II, p. 79 accepts both and leans to fatḥ. Fatḥ is selected. |
 | Stop with sukūn on *nuthur*, *yasr*, *fa-sri* and *al-jawār* | The poem’s general rule gives heavy rāʾ (355, 358). *Al-Nashr* II, pp. 110–111 allows light rāʾ as a sign of the dropped yāʾ and prefers it in *yasr* and *fa-sri*. It counts *al-jawār* with *yasr* on p. 105 without repeating the choice there. |
 | Stop on *ābāʾī*, *duʿāʾī* and *shurakāʾī* | Ibn al-Jazarī applies the badal lengths by analogy and says he found no text on it (*al-Nashr* I, pp. 343–344). |
+| Stop on *kalimah* at 7:136 | *Al-Nashr* II, p. 130 lists it with tāʾ. Ghayth, al-Aʿrāf, reports a dispute over the spelling and relies on tāʾ. This edition writes hāʾ, and the stop follows it. |
+| Stop on *hādhihi* | Abū Shāmah, p. 105 joins its hāʾ to the pronoun, which leaves sukūn after kasrah (374). *Al-Nashr* II, p. 123 allows rawm on every fixed kasrah without naming this word. Rawm is offered only under `stopHaKinayah: "allow-all"`. |
 | Default badal of four counts | The poem names two first (171–172). *Al-Taysīr* reports four from the Egyptian teachers of Abū Yaʿqūb. All three lengths are available. |
 
 Al-Shāṭibiyyah gives individual readings. Some pairings depend on later authorities. The engine uses al-Qāḍī’s restrictions by default. It preserves the independent treatment of *al-jār* and *jabbārīn* documented in [the options guide](docs/riwayat/warsh.md). Disabling strict pairing gives no guarantee that two individually transmitted choices can be read together.

@@ -20,7 +20,7 @@ export function stopFeminineTa(verse: TokenizedVerse, opts: AnnotateOptions): An
     // this distinction baqarāt was mistaken for prefixed qurrat.
     const open = last.base === TEH && !word.letters.some(l=>l.base===DAGGER_ALIF) && OPEN_FORMS.some((name) => {
       const skeleton = tanwinSkeleton(word);
-      const spelling=skeleton === name || (skeleton.length === name.length + 1 && skeleton.endsWith(name) && /^[وفبلك]/u.test(skeleton));
+      const spelling=skeleton === name || skeleton.endsWith(name) && /^[وفبلك]{1,2}$/u.test(skeleton.slice(0, -name.length));
       if (!spelling) return false;
       // These nouns have a sākin middle consonant. A moving middle
       // consonant can instead be a past-tense verb, e.g. laʿanat.
@@ -30,13 +30,20 @@ export function stopFeminineTa(verse: TokenizedVerse, opts: AnnotateOptions): An
     if (last.base !== TEH_MARBUTA && !open) continue;
     const namedExample = open && /^(?:و|ف)?(?:رحمت|نعمت|بقيت)$/u.test(tanwinSkeleton(word)) &&
       !!verse.words[word.index + 1] && tanwinSkeleton(verse.words[word.index + 1]!) === "الله";
+    // Al-Aʿrāf 7:137 (7:136 here): all read the singular and the spelling is
+    // disputed. This edition writes hāʾ; al-Nashr and Ghayth rely on tāʾ.
+    const disputed = !open && opts.verseRef?.surah === 7 && tanwinSkeleton(word) === "كلمة" &&
+      !!verse.words[word.index + 1] && tanwinSkeleton(verse.words[word.index + 1]!) === "ربك";
     const name = open ? RULE_META["waqf-ta-maftuha"].name :
       { arabic: "الوقف على هاء التأنيث", transliteration: "waqf ʿalā hāʾ al-taʾnīth", english: "stop on feminine hāʾ" };
     out.push({ rule: open ? "waqf-ta-maftuha" : "waqf-ta-marbuta", name, range: [last.start, last.end],
       trigger: { letters: chars.slice(last.start, last.end).join(""), description: name.english },
       derivation: open ? `this feminine ending is written with open tāʾ, which Nāfiʿ retains at the stop${namedExample ? "; al-Wāfī on 378 names this construction" : ""}` :
-        "the feminine tāʾ marbūṭah is pronounced as hāʾ at the stop",
+        `the feminine tāʾ marbūṭah is pronounced as hāʾ at the stop${disputed ? "; the spelling of this word is disputed, and Nāfiʿ stops with tāʾ where it is written with tāʾ" : ""}`,
       citation: { text: "shatibiyyah", lines: [376, 378] },
+      ...(disputed ? { transmittedReadings: [
+        { reading: "ha", source: { work: "Ghayth al-Nafʿ", location: "al-Aʿrāf, 7:137" }, conditions: "where the word is written with hāʾ, as in this edition" },
+        { reading: "ta", source: { work: "al-Nashr", location: "II, p. 130" }, conditions: "where the word is written with tāʾ, the spelling al-Nashr lists and Ghayth relies on" }] } : {}),
       ...(open ? { otherCitations: [{ text: "jazariyyah" as const, lines: [93, 94, 95, 96, 97, 98, 99] }] } : {}),
       waqfDependent: true, confidence: "certain", ...(both ? { appliesIn: "waqf" as const } : {}) });
   }

@@ -167,6 +167,8 @@ For the recognized pronominal hāʾ vocabulary, `restricted` follows the first a
 
 ### Starts and vowel length
 
+A feminine noun written with open tāʾ keeps it at a stop (376–378), also behind two joined letters as in *wa-bi-niʿmati* (16:72). At 7:136 the spelling of *kalimah* is disputed. This edition writes hāʾ, while *al-Nashr* II, p. 130 lists the word with tāʾ, so the note names both stops.
+
 In twelve verbs the lām after hamzat al-waṣl begins the root, as in *iltaqā*, *iltaffat* and *ilʿan*. They start with kasrah (al-Jazariyyah 101) and take no label of the article’s lām.
 
 The imperatives *iʾti* and *īdhan* with their endings, and *uʾtumina*, start with a long vowel of two counts alone (174). They are recognized in a passage cut out of its verse too. A start on *al-ism* (49:11) has two ways, *a-lismu* and *lismu*. Al-Wāfī on 233 allows both to every reader and *al-Nashr* I, p. 416 prefers the first. `startOnNaqlArticle` selects between them.

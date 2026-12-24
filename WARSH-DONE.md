@@ -9,8 +9,8 @@ These are annotation counts across 6,214 verses with `WARSH_AZRAQ`. The comparis
 | Mode | Before | After |
 | --- | ---: | ---: |
 | `continue` | 153,437 | 156,066 |
-| `stop` | 154,549 | 157,225 |
-| `both` | 161,391 | 164,063 |
+| `stop` | 154,549 | 157,227 |
+| `both` | 161,391 | 164,065 |
 
 The next table lists every class that changed in these modes.
 
@@ -28,6 +28,7 @@ The next table lists every class that changed in these modes.
 | Full-yāʾ endings at 87:1, 87:11, 92:15 and 92:17 have two counts at a stop | 4 | 168–170, 335–336. |
 | The lām of *wa-lʿanhum* (33:68) and *wa-lghaw* (41:25) loses `lam-qamariyyah` | 2 | It is a root letter, not the article. |
 | Iqlāb of tanwīn into the next verse is labelled once, on the tanwīn, at 4:136, 4:156, 25:10 and 48:11 | 4 | One meeting, one label (290). |
+| *Fānin* (55:24) and *ānin* (55:43) list the ways of stopping | 2 | Tanwīn marks a noun, not a particle (370–372). |
 | *Sudan* (75:35) regains its inclined alif at the stop | 1 | 296, 337–338. |
 | Citations corrected: heavy lām in connection, inclination restored at a stop, repeated line numbers | 9, 5 and about 120 | 359–360, 296 and 367–373. The reading is unchanged. |
 
@@ -44,6 +45,10 @@ Inside the verse and at fresh starts, these classes also changed.
 - A sūrah joined to the basmalah ends as it sounds before bāʾ (20:134, 47:39, 93:11, 94:8, 96:20).
 - Rawm and ishmām are offered on a final hamzah whose written carrier is silent, as in *al-malaʾu* and *tilqāʾi* (370).
 - With tashīl, the interrogative *āl-dhakarayn* and *āllāhu* have no length on the softened hamzah (193).
+- Rawm and ishmām are offered on the root mīm of fifteen verbs like *yaḥkumu*, and on the noun *laʿnatu* (24:7). Rawm is offered on *yantahi* (33:60), *fānin* (55:24) and *ānin* (55:43) (370–373).
+- *Hādhihi* follows the pronoun at a stop: sukūn, with rawm only on the wider opinion (47 places; 374–375; Abū Shāmah, p. 105).
+- Rawm is offered on *yushāqqi* (59:4; Abū Shāmah, p. 271).
+- *Wa-bi-niʿmati* (16:72) has the note on open tāʾ (376–378).
 - Rawm asked for inside a verse no longer fails because the sūrah’s last word has none.
 - `transmittedReadings` names, for each way, the work which states it.
 
@@ -71,7 +76,7 @@ The [public option table](docs/riwayat/warsh.md#options) gives names, values, de
 - `test/warsh-stop-start-classes.test.ts` checks three classes over the whole text: the last glide at a stop, the first vowel at a start, and a named source for every reading that has another beside it.
 - `test/warsh-second-reading.test.ts` holds the findings of a separate reading of the sources, made without the engine’s output.
 - All 31,180 Ḥafṣ records are identical to `riwayat/base` at `0dd1d2f`. That baseline includes ghunna 0.1.2.
-- The full run with all corpora present has 194 test files and 1,057 tests. One is skipped and none fails. The skipped test needs the numbered poem and passes when it is supplied.
+- The full run with all corpora present has 195 test files and 1,064 tests. One is skipped and none fails. The skipped test needs the numbered poem and passes when it is supplied.
 
 ## Reproducing the checks
 

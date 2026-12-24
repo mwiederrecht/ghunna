@@ -13,10 +13,17 @@ regression checks. The readings come from the sources named here.
 - A vowel which only joins two words has neither (373). This covers the
   imperatives *wa-qtarib* (96:20), *wa-nḥar* (108:2) and *jāhid* (9:74, 66:9),
   and *iltaffat* (75:28).
-- A plural mīm and the feminine *hāʾ* have neither (373).
+- A plural mīm and the feminine *hāʾ* have neither (373). The mīm of *yaḥkumu*,
+  *taktumu* and their like belongs to the root and has both.
+- The hāʾ of *yantahi* and *tantahi* is a root letter whose kasrah lasts, also
+  before a connecting hamzah (33:60).
+- The kasrah of *yushāqqi* (59:4) parts two letters of the word itself and stays,
+  so it has rawm (Abū Shāmah, p. 271).
+- *Arjihī* has sukūn alone (*al-Taysīr*, p. 111).
 - The pronoun *hāʾ* after ḍammah, kasrah, or a sākin wāw or yāʾ has them only
   under `stopHaKinayah: "allow-all"`. After other sounds both approaches allow
-  them (374–375).
+  them (374–375). The hāʾ of *hādhihi* is treated the same way (Abū Shāmah,
+  p. 105).
 - A final hamzah keeps them when a silent alif or yāʾ carries it, as in
   *al-malaʾu* and *tilqāʾi* (370; *al-Nashr* I, pp. 448, 451).
 - An opening letter is recited as its name and ends in sukūn, so it has neither.

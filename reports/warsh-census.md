@@ -62,7 +62,7 @@ Sanity checks identify opening-letter annotations in all 29 sūrahs with fawāti
 | taqlil | 801 | 817 |
 | tashil-hamzah | 4 | 4 |
 | waqf-ta-marbuta | 5 | 122 |
-| waqf-vowel | 43 | 1939 |
+| waqf-vowel | 43 | 1941 |
 | ya-idafah | 195 | 195 |
 | ya-zaidah | 47 | 47 |
 

@@ -341,7 +341,7 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   expect(flaggedIwad).toEqual({});
   expect(flaggedEndings).toEqual({});
   expect(flaggedInternalVowels).toEqual({});
-  expect(Object.keys(unofferedHaWords).sort()).toEqual(["ارجه", "ينته"].sort());
+  expect(Object.keys(unofferedHaWords).sort()).toEqual(["ارجه"]); // al-Taysīr p. 111: still at a stop unless read with ḍammah
   expect(shortenedYuhyi["not-restored"]?.count ?? 0).toBe(0);
   expect(Object.entries(shortenedHayyOthers).filter(([key]) => key.endsWith(":not-restored"))).toEqual([]);
 }, 600_000);

@@ -14,10 +14,13 @@ const path="vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 // Rawm: 49 hamzahs on a silent carrier are added (44 of them with ishmām).
 // The opening letters and the junction vowels of jāhid and iltaffat drop
 // out: 15 with rawm, one with ishmām. Stop length drops out on seven opening
-// letters, ḥimārika, wa-bi-dārihi and fal-yuwaddi.
+// letters, ḥimārika, wa-bi-dārihi and fal-yuwaddi. The root mīm of fifteen
+// verbs like yaḥkumu and the noun laʿnatu (24:7) gain both, yantahi (33:60),
+// fānin (55:24) and ānin (55:43) gain rawm (370–373), as does yushāqqi (59:4; Abū Shāmah,
+// p. 271). The 47 places of hādhihi follow the pronoun (Abū Shāmah, p. 105).
 const expected = {
   "available:rawm": {
-    "sites": 17600,
+    "sites": 17573,
     "examples": [
       "1:1@0",
       "1:1@1",
@@ -34,7 +37,7 @@ const expected = {
     ]
   },
   "available:ishmam": {
-    "sites": 9110,
+    "sites": 9126,
     "examples": [
       "1:1@0",
       "1:4@1",
@@ -85,7 +88,7 @@ const expected = {
     ]
   },
   "available:rawm (allow-all)": {
-    "sites": 1879,
+    "sites": 1926,
     "examples": [
       "2:1@5",
       "2:18@4",
@@ -102,7 +105,7 @@ const expected = {
     ]
   },
   "waqf-vowel": {
-    "sites": 1879,
+    "sites": 1926,
     "examples": [
       "2:1@5",
       "2:18@4",
