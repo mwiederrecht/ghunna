@@ -1,6 +1,7 @@
 /** Shuʿbah, read a second time from the books. Every expectation was written
  * from al-Shāṭibiyyah (with al-Wāfī), al-Taysīr, al-Nashr or Ghayth al-Nafʿ
- * before the library was asked. A class that fails is an error of the output.
+ * before the library was asked. `it.fails` marks a class that it still gets
+ * wrong; the mark goes when the class is mended.
  *
  * Places are sūrah:āyah:word, Kūfan count, words from 0. */
 import { existsSync, readFileSync } from "node:fs";
@@ -193,6 +194,12 @@ describe.skipIf(!present)("Shuʿbah, second reading: names and explanations", ()
   // hamzah, as in the two other sūrahs; only the spelling is short.
   it("names the article of al-aykah where its alif is not written", () => {
     expect(["26:176:2", "38:13:4"].filter((p) => !rules(ask(at(p))).includes("lam-qamariyyah"))).toEqual([]);
+  });
+  // Ghayth al-Nafʿ on the same word: a connecting hamzah stands before the
+  // still lām. A reader who starts here says al-aykati; no entry tells him.
+  it.fails("names the vowel of a fresh start on al-aykah where its alif is not written", () => {
+    const start = (p: string) => ask(at(p), { mode: "stop", stopAt: at(p).index - 1 });
+    expect(["26:176:2", "38:13:4"].filter((p) => !start(p).some((a) => a.rule === "hamzat-wasl" && a.derivation.includes("fatha")))).toEqual([]);
   });
 });
 
