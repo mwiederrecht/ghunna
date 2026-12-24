@@ -50,13 +50,18 @@ export type RuleId =
   | "madd-lazim-harfi-mukhaffaf"
   | "madd-iwad"
   // structural
+  | "tashil-hamzah"
+  | "imala-kubra"
   | "hamzat-wasl"
   | "silent"
   | "sakt";
 
+/** Rule catalog of the Ḥafṣ engine and site (RULE_META). */
+export type HafsRuleId = Exclude<RuleId, "tashil-hamzah" | "imala-kubra">;
+
 export interface SourceRef {
   /** Which classical text: citation targets in docs/sources/. */
-  text: "tuhfah" | "jazariyyah";
+  text: "tuhfah" | "jazariyyah" | "shatibiyyah";
   /** Line number(s) in the numbered source file. */
   lines: number[];
 }

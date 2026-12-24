@@ -9,7 +9,7 @@
  * Rule *metadata* (names, citations, derivation text) lives in rules/meta.ts;
  * letter classes live in chars.ts; this module is the pattern logic.
  */
-import type { Annotation, RuleId } from "./annotation.js";
+import type { Annotation, HafsRuleId, RuleId } from "./annotation.js";
 import { RULE_META } from "./rules/meta.js";
 import {
   AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, GHAIN, HAH, HAMZA_FAMILY,
@@ -216,7 +216,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
   const nextLetter = (fi: number): Pos | null => (fi + 1 < flat.length ? flat[fi + 1]! : null);
 
   const emit = (
-    rule: RuleId,
+    rule: HafsRuleId,
     range: [number, number],
     triggerLetters: string,
     nextChar: string | null,
@@ -234,6 +234,13 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       citation: meta.citation,
       waqfDependent: meta.waqfDependent,
       confidence,
+    });
+  };
+
+  const emitMarked = (rule: RuleId, l: Letter, name: Annotation["name"], derivation: string, line: number) => {
+    anns.push({
+      rule, name, range: [l.start, l.end], trigger: { letters: ch(l), description: name.english }, derivation,
+      citation: { text: "shatibiyyah", lines: [line] }, waqfDependent: false, confidence: "certain",
     });
   };
 
@@ -338,6 +345,15 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       }
       emit("lam-qamariyyah", [l.start, l.end], ch(l), baseCh(w.letters[1]!));
       articleLams.add(l);
+    }
+    // the two places the text itself marks (shatibiyyah:185, 311)
+    if (l.ortho.includes(TASHIL)) {
+      emitMarked("tashil-hamzah", l, { arabic: "تسهيل الهمزة", transliteration: "tashīl", english: "softened hamzah" },
+        "the second hamzah of this word is softened: read between a hamzah and an alif, with no lengthening", 185);
+    }
+    if (l.ortho.includes(IMALA)) {
+      emitMarked("imala-kubra", l, { arabic: "إمالة كبرى", transliteration: "imālah kubrā", english: "full inclination" },
+        "the fatḥah of this rāʾ and the alif after it are inclined toward kasrah and yāʾ; the only such word for Ḥafṣ", 311);
     }
     if (l.silent === "always") {
       emit("silent", [l.start, l.end], ch(l), null);
@@ -497,7 +513,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
         if (isMaddLetter(verse.words[flat[j]!.word]!.letters, flat[j]!.idx)) continue;
         if (isPronounced(flat[j]!, verse)) break; // pronounced but vowel-less (sākin): start fresh: tafkhīm
       }
-      const rule: RuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
+      const rule: HafsRuleId = gv === "kasra" ? "lam-jalalah-tarqiq" : "lam-jalalah-tafkhim";
       emit(rule, [w.letters[p.idx - 1]!.start, heh.end], sliceText(verse, w.letters[p.idx - 1]!.start, heh.end), null);
     }
 
@@ -708,6 +724,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
     // the imālah rāʾ (11:41 مَجْر۪ىٰهَا) is muraqqaqah
     if (l.ortho.includes(IMALA)) {
       emit("ra-tarqiq", [l.start, l.end], ch(l), null);
+      anns[anns.length - 1]!.derivation = `rāʾ ${ch(l)}: its fatḥah is inclined toward kasrah here → tarqīq`;
       continue;
     }
 
@@ -879,7 +896,7 @@ const MUTAQARIB_PAIRS: ReadonlySet<string> = new Set([
 // ---------- madd analysis ----------
 
 type Emit = (
-  rule: RuleId,
+  rule: HafsRuleId,
   range: [number, number],
   trigger: string,
   next: string | null,
