@@ -60,6 +60,9 @@ import { QALUN_TAWBA_CITED } from "./tawba-cited.js";
 import { QALUN_DUF_AND_SALAWAT } from "./duf-and-salawat.js";
 import { QALUN_YUNUS_CITED } from "./yunus-cited.js";
 import { QALUN_MAJRAHA } from "./majraha.js";
+import { QALUN_HUD_CITED } from "./hud-cited.js";
+import { QALUN_YUSUF_CITED_MORE } from "./yusuf-cited-more.js";
+import { QALUN_RAD_NAHL_CITED } from "./rad-nahl-cited.js";
 import { WordTableIndex } from "./word-index.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }> & {
@@ -127,6 +130,9 @@ tables.add(QALUN_TAWBA_CITED, qalunBaqarahFarsh);
 tables.add(QALUN_DUF_AND_SALAWAT, qalunBaqarahFarsh);
 tables.add(QALUN_YUNUS_CITED, qalunBaqarahFarsh);
 tables.add(QALUN_MAJRAHA, qalunBaqarahFarsh);
+tables.add(QALUN_HUD_CITED, qalunBaqarahFarsh);
+tables.add(QALUN_YUSUF_CITED_MORE, qalunBaqarahFarsh);
+tables.add(QALUN_RAD_NAHL_CITED, qalunBaqarahFarsh);
 
 /** Resolve every table entry for a verse, including multiple entries in the
  * same verse, using this recitation's own word indices. */

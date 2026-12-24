@@ -25,7 +25,8 @@ export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, secon
     is(JEEM, BEH, TEH) || is(NOON, ZAIN, LAM, TEH);
   if (first.base === TEH && feminine && [SEEN, THEH, SAD, ZAIN, ZAH, JEEM].includes(second.base))
     return { poemLines: [266, 267, 268, 269], description: "Qālūn reads this feminine verbal tāʾ clearly before the following consonant" };
-  if (first.base === REH && second.base === LAM && (suffix(GHAIN, FEH, REH) || suffix(SAD, BEH, REH)))
+  if (first.base === REH && second.base === LAM && (suffix(GHAIN, FEH, REH) || suffix(SAD, BEH, REH) ||
+      suffix(SHEEN, KAF, REH) || suffix(YEH, NOON, SHEEN, REH) || suffix(SAD, TAH, BEH, REH) || suffix(YEH, SEEN, REH)))
     return { poemLines: [279, 280], description: "Nāfiʿ reads this jussive rāʾ clearly before lām" };
   // Al-Wāfī on 277–278 enumerates these five jussive verbs; Qālūn
   // pronounces their final bāʾ clearly before the following fāʾ.

@@ -23,7 +23,9 @@ Qālūn's `prepareHaLinks` makes a written hāʾ link a silent placeholder until
 the lexical and junction policies derive its sound. A potentially linking
 final hāʾ whose lexical identity is unknown is an explicit `ha-lexeme`
 event; known root hāʾs and joins before waṣl are handled separately. The
-Ḥafṣ reader and mīm-link handling still need a full audit with link characters
+Qālūn hāʾ-link removal audit checks all 2,153 printed links in 1,547 verses
+without changing the resulting sounds. The Ḥafṣ reader and mīm-link handling
+still need a full audit with link characters
 removed. The core is therefore not yet proven independent of every printed
 recitation sign.
 `mergedInto` and `mergedFrom` preserve the source partners of a merger; an

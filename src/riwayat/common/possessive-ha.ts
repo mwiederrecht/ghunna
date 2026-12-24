@@ -5,6 +5,7 @@ import { POSSESSIVE_HA_FAMILIES } from "./possessive-ha-families.js";
 import { POSSESSIVE_HA_ACTIONS } from "./possessive-ha-actions.js";
 import { POSSESSIVE_HA_VERBS } from "./possessive-ha-verbs.js";
 import { POSSESSIVE_HA_CORPUS } from "./possessive-ha-corpus.js";
+import { POSSESSIVE_HA_ADDITIONAL } from "./possessive-ha-additional.js";
 
 interface Stem { readonly bases: readonly number[]; readonly doubled?: readonly number[] }
 /** Unambiguous common possessed nouns. Lexical identity comes from the
@@ -35,6 +36,7 @@ const STEMS: readonly Stem[] = [
   ...POSSESSIVE_HA_ACTIONS,
   ...POSSESSIVE_HA_VERBS,
   ...POSSESSIVE_HA_CORPUS,
+  ...POSSESSIVE_HA_ADDITIONAL,
 ];
 
 export function isPossessiveHa(origin: SoundOrigin, reading: Reading): boolean {

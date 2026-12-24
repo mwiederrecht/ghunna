@@ -1,12 +1,14 @@
 import { ALEF, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, TAH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
+import { QALUN_UNALIGNED_FORMS } from "./independent-more.js";
 
 interface WordForm { readonly bases: readonly number[]; readonly vowels: readonly (Vowel | null)[]; readonly doubled?: readonly number[] }
 
 /** Fully vocalized lexical forms whose pronunciation is unchanged but for
  * which the independent verse alignment can lack a one-to-one word match. */
 const WORDS: readonly WordForm[] = [
+  ...QALUN_UNALIGNED_FORMS,
   { bases: [HEH, ALEF, REH, WAW, TEH], vowels: ["fatha", null, "damma", null, "fatha"] }, // Hārūta
   { bases: [WAW, MEEM, ALEF, REH, WAW, TEH], vowels: ["fatha", "fatha", null, "damma", null, "fatha"] }, // wa-Mārūta
   { bases: [WAW, MEEM, ALEF], vowels: ["fatha", "fatha", null] }, // wa-mā

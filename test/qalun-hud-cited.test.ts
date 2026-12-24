@@ -25,6 +25,14 @@ describe("cited Nāfiʿ readings in Yūnus and Hūd", () => {
           { riwayah: QALUN, alignedSourceWords: alignedTanzilWords(corpus, source, surah, ayah)!, verseRef: { surah, ayah } });
         expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word), `${surah}:${ayah}:${word}`).toBe(false);
         expect(reading.farshReadings?.some((entry) => entry.origin.word === word && entry.poemLines.includes(line)), `${surah}:${ayah}:${word}`).toBe(true);
+        if ((surah === 20 && word === 5) || (surah === 26 && word === 4)) {
+          const fresh = "stopAt" in boundary && boundary.stopAt === word - 1;
+          expect(reading.items.some((item) => item.kind === "wasl" && item.origin.word === word && item.state === (fresh ? "realized" : "omitted"))).toBe(true);
+        }
+        if ((surah === 20 && word === 4) || (surah === 26 && word === 3)) {
+          const stopped = "stopAt" in boundary && boundary.stopAt === word;
+          expect(reading.items.some((item) => item.kind === "vowel" && item.origin.word === word && item.vowel === "kasra" && item.origin.letter === 1)).toBe(!stopped);
+        }
       }
     }
   });
