@@ -205,6 +205,8 @@ export interface RiwayahParams {
   maLiStop?: "ma" | "lam";
   /** Stop on the whole of waykaʾanna or on its kāf (384). */
   waykaannaStop?: "whole" | "kaf";
+  /** Fa-ammā man ṭaghā for Abū ʿAmr (79:37), a verse head in one count only. */
+  manTagha?: "fath" | "taqlil";
   /** The two stop readings of tatrā (337–338) and of kiltā. */
   tatraStop?: "fath" | "imala";
   kiltaStop?: "fath" | "taqlil";
@@ -244,6 +246,8 @@ export const DURI_ABU_AMR: RiwayahParams = {
   id: "duri-abu-amr-shatibiyyah",
   name: { arabic: "الدوري عن أبي عمرو من طريق الشاطبية", english: "al-Dūrī ʿan Abī ʿAmr (al-Shāṭibiyyah)" },
   maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
+  // 176 and 180–181: long and middle are the two known ways at a stop.
+  maddArid: 6, maddLinStop: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "qul-aw-damma", mimJam: "sukun", saadDhikr: "idgham", noonYasin: "izhar", noonQalam: "izhar",
   surahBoundary: "sakt", feminineOpenTaStop: "ha",
 };

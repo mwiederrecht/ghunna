@@ -61,7 +61,7 @@ function write(reading: Reading, heard: boolean): readonly SoundedWord[] {
     const l = item.origin.letter;
     if (item.kind === "consonant") {
       const c = [TEH_MARBUTA, TEH].includes(item.sourceBase ?? 0) && !(heard && item.stopTail) ? "t" : consonant(item.base);
-      add(item.geminated && !item.mergedFrom?.some((o) => o.word !== item.origin.word || o.source) ? c + c : c, l);
+      add(item.geminated && !item.mergedFrom?.some((o) => o.word !== item.origin.word || o.source || isOwnLetter(reading.items, o, item.base)) ? c + c : c, l);
       if (!heard && item.stopTail && item.sakin) ending(item.sourceVowel, item.sourceTanwin, l);
     } else if (item.kind === "hamzah") {
       if (item.state === "realized") add("ʾ", l);
@@ -82,6 +82,9 @@ function write(reading: Reading, heard: boolean): readonly SoundedWord[] {
   }
   return out;
 }
+/** A still letter of the word that merged into its like: yudrik-kum. */
+const isOwnLetter = (items: readonly ReadingItem[], o: { readonly word: number; readonly letter: number }, base: number) =>
+  items.some((i) => i.kind === "consonant" && !!i.sakin && i.base === base && i.origin.word === o.word && i.origin.letter === o.letter);
 /** In al-layl and alladhi the lam of the article and that of the word are one
  * written, doubled letter, which follows with both sounds. */
 const endsInDoubledLam = (items: readonly ReadingItem[], lam: ReadingItem) => {

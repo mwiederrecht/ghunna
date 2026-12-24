@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ABU_AMR_OPTIONS } from "../src/riwayat/abu-amr/engine.js";
+import { soundedWords } from "../src/riwayat/abu-amr/stream.js";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 import { corpora, corpusPresent, PARAMS, readingOf, verses } from "./abu-amr-harness.js";
@@ -10,14 +11,29 @@ import { corpora, corpusPresent, PARAMS, readingOf, verses } from "./abu-amr-har
  * ABU_AMR_WHOLE_TEXT=1 for all of them. */
 const STEP = process.env.ABU_AMR_WHOLE_TEXT ? 1 : 20;
 
+/** What a stop leaves of a word: no short vowel, no tanwin but an alif for
+ * fathatan, no link of the pronoun, ha for the ta of the feminine (365, 378). */
+function stopsOf(word: string): readonly string[] {
+  if (!/[aiueæ]n?$/u.test(word) || /^(?:min|man|ʾin|ʾan|lan|ʿan)$/u.test(word)) return [word, word.replace(/[aiu]$/u, "")];
+  const bare = word.replace(/an$/u, "ā").replace(/[iu]n$/u, "").replace(/([^aiuāīū])\1[aiu]$/u, "$1$1").replace(/[aiu]$/u, "");
+  return [bare, word, bare.replace(/at$/u, "ah"), word.replace(/at(?:an|in|un|[aiu])$/u, "ah").replace(/([āē])t(?:an|in|un|[aiu])$/u, "$1h"), word.replace(/iya$/u, "ī"), word.replace(/an$/u, "ǣ"), word.replace(/an$/u, "ē"), bare.replace(/ā$/u, "ā")];
+}
+/** Stops with a test of their own (abu-amr-stops). */
+const BY_SCRIPT = /kaʾayyin$|ʾayyuha$|māli$|^ḥāšā$|^(?:wa|fa)?ʾana$|^lākinna$|^salāsil|^qawārīr/u;
+
 describe.skipIf(!corpusPresent)("every word, stopped on and started from", () => {
-  it.each(["duri", "susi"] as const)("%s", { timeout: 1_200_000 }, (who) => {
+  it.each(["duri", "susi"] as const)("%s", { timeout: 1_200_000 }, async (who) => {
     const wrong: string[] = [];
     for (const [i, { sura_no: s, aya_no: a }] of verses[who].entries()) {
       if (i % STEP) continue;
+      await new Promise((next) => setImmediate(next)); // lets the runner breathe
       const text = corpora![who].get(s, a)!, words = tokenize(text, { profile: "kfgqpc" }).words.length;
       for (let stopAt = -1; stopAt < words; stopAt++) {
-        const state = stopAt < 0 ? {} : { stopAt }, items = readingOf(who, s, a, {}, state).items;
+        const state = stopAt < 0 ? {} : { stopAt }, reading = readingOf(who, s, a, {}, state), { items } = reading;
+        if (stopAt >= 0) {
+          const full = soundedWords(reading)[stopAt]!.text, sound = soundedWords(reading, { heard: true })[stopAt]!.text;
+          if (!stopsOf(full).includes(sound) && !BY_SCRIPT.test(full)) wrong.push(`${s}:${a}:${stopAt} ${full} stopped as ${sound}`);
+        }
         const entries = annotateVerse(s, a, { corpus: corpora![who], riwayah: PARAMS[who], ...state }).annotations, at = `${s}:${a}@${stopAt}`;
         const sounded = new Set<number>();
         for (const item of items) {

@@ -40,7 +40,7 @@ export function stopRules(reading: Reading): Annotation[] {
     if ((item.kind !== "consonant" && item.kind !== "hamzah") || !item.stopTail) continue;
     const origin = item.origin;
     // A recitation can add words of its own to the shared list, and marks them.
-    if (item.kind === "consonant" && (item.feminineOpenTaStop === "ha" || isKnownFeminineOpenTa(reading, origin.word, origin.letter))) {
+    if (item.kind === "consonant" && item.feminineOpenTaStop !== "ha" && isKnownFeminineOpenTa(reading, origin.word, origin.letter)) {
       const annotation = emitRule(reading, "waqf-ta-maftuha", origin, origin.range[1]);
       annotation.citation = { text: "shatibiyyah", lines: [376, 378] };
       out.push(annotation);

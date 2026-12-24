@@ -1,4 +1,4 @@
-import { ALEF, BEH, DAL, FEH, HEH, JEEM, LAM, MEEM, QAF, REH, SAD, SEEN, SHEEN, DAD, TEH, THAL, THEH, WAW, YEH, ZAH, ZAIN, HAH, KAF } from "../../chars.js";
+import { ALEF, BEH, DAL, FEH, HEH, JEEM, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, DAD, TAH, TEH, THAL, THEH, WAW, YEH, ZAH, ZAIN, HAH, KAF } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { CrossHamzaPolicy, HamzaAction } from "../common/cross-hamza.js";
 import { withGreatMergers } from "../common/great-merger.js";
@@ -8,6 +8,10 @@ import { HAFS_MERGER_PAIRS, type MergerPair } from "../common/mergers.js";
 import type { MimJamPolicy } from "../common/mim-jam.js";
 import type { LexicalChoice, MergerChoice, Reading, ReadingItem, SoundOrigin } from "../common/phonology.js";
 import { PRONOMINAL_MIM } from "../common/plural-mim.js";
+import { isJalalahHeh } from "../common/article.js";
+import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
+import { isHadihiHa } from "../common/demonstrative-ha.js";
+import { isPronominalHa } from "../common/pronominal-ha.js";
 import { nextConsonant } from "../common/reading-rules.js";
 import { greatIdghamSites, type MergerSite, type MergerWord } from "./great-idgham-sites.js";
 import { inclinedReading } from "./inclined-words.js";
@@ -111,6 +115,38 @@ export function interrogativeWasl(reading: Reading, params: RiwayahParams): Read
   return { ...reading, items, lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] };
 }
 
+/** A ha of the word itself, as in wujuh and fawakih, is no pronoun: a stop on
+ * it has the ways of any other letter (370, 373 to 375). */
+export function rootHaStops(reading: Reading): Reading {
+  const items = reading.items.map((item, index): ReadingItem => item.kind === "consonant" && item.stopTail && item.base === HEH && item.sourceBase === HEH && !item.haKinayahStop &&
+    item.sourceVowel && !isJalalahHeh(reading, index) && !isHadihiHa(reading, index) && !isPronominalHa(item.origin, reading) ? { ...item, haKinayahStop: "allow" } : item);
+  return { ...reading, items };
+}
+
+/** At a stop the alif of hudan, musamman and riban is the word's own, which
+ * the tanwin had dropped (337, 338). It does not stand for the tanwin. Run
+ * after the inclination, which needs to know of the tanwin. */
+export function ownAlifAtStop(reading: Reading): Reading {
+  const words = new Map(soundedWords(reading).map((w) => [w.index, straight(w.text)])), chars = [...reading.text];
+  return { ...reading, items: reading.items.map((item): ReadingItem => {
+    if (item.kind !== "vowel" || item.cause !== "iwad") return item;
+    const own = /[ىي]/u.test(chars.slice(...item.origin.range).join("")) || /^riban$/u.test(words.get(item.origin.word) ?? "") || item.quality === "imala";
+    if (!own) return item;
+    const { cause: _cause, governingOrigin: _seat, ...alif } = item;
+    return alif;
+  }) };
+}
+
+/** What Abu Amr keeps clear where another reader merges (259 to 290). */
+export const clearConsonants: ClearConsonantPolicy = (reading, first, second) => {
+  const word = still(reading, first.origin), next = nextWord(reading, first.origin);
+  if (/^(?:wa|fa|ʾa|ʾafa|la)?(?:hal|bal)$/u.test(word) && [TEH, THEH, ZAH, ZAIN, SEEN, NOON, TAH, DAD].includes(second.base) && !(/hal$/u.test(word) && /^tarā/u.test(next)))
+    return { poemLines: [270, 271, 272, 273], description: "Abū ʿAmr reads the lām of hal and bal clearly before this letter; he merges it only in hal tarā" };
+  if (word === "naḫsif" && second.base === BEH) return { poemLines: [277, 278], description: "Abū ʿAmr reads the fāʾ of nakhsif clearly before the bāʾ" };
+  if (/yafʿal$/u.test(word) && /^ḏālika/u.test(next)) return { poemLines: [277, 278], description: "Abū ʿAmr reads the lām of yafʿal clearly before dhālika" };
+  return undefined;
+};
+
 /** Inclination (291 to 338, 546, 646 to 649, 738 to 741). */
 export function withAbuAmrInclinations(who: Transmitter, reading: Reading, params: RiwayahParams): Reading {
   const ref = reading.verseRef;
@@ -123,6 +159,14 @@ export function withAbuAmrInclinations(who: Transmitter, reading: Reading, param
     spans.set(item.origin.word, [Math.min(span[0], a), Math.max(span[1], b)]);
   }
   const found = new Map<string, ReturnType<InclinationPolicy>>();
+  const tagha = ref.surah === 79 && words.find((w, i) => w.text === "ṭaġā" && words[i - 1]?.text === "man");
+  if (tagha) {
+    // A verse head by the count of al-Basrah, which al-Nashr II 79 to 80 takes
+    // for him, and none by the first count of al-Madinah, which al-Dani takes
+    // (al-Ghayth on Ta Ha and on this verse) and the edition follows.
+    const selected = params.manTagha ?? "fath";
+    found.set(`${tagha.index}:${tagha.letters.at(-1)}`, { rule: "taqlil", selected, options: ["fath", "taqlil"], poemLines: [306, 307, 308] });
+  }
   for (const [i, word] of words.entries()) {
     const span = spans.get(word.index), next = words[i + 1];
     if (!span || !word.text) continue;

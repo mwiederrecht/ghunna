@@ -1,4 +1,4 @@
-import { ALEF, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SMALL_YEH, TEH, YEH, YEH_HAMZA } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, HAMZAT_WASL, HAMZA_FAMILY, HEH, LAM, MEEM, NOON, SMALL_YEH, TEH, YEH, YEH_HAMZA } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { LexicalChoice, MaddOverride, ReadingItem, SoundOrigin } from "../common/phonology.js";
@@ -107,8 +107,12 @@ function tableRule(who: Transmitter, ya: ReaderTables["possessiveYa"]): WordRule
     if (possessive) form = possessive.selected === "fath" ? form.replace(/ī$/u, "iya") : form.replace(/iya$/u, "ī");
     const replaced = who === "susi" ? replacedHamzas(form, word.ref.surah) : [];
     if (isOpeningLetters(word.positions)) return undefined;
-    const fitted = writeOn(word.positions, form, { shortened: shortenedVowels(form, lexical), wasl: found.wasl });
-    if (!fitted) return undefined;
+    if (/ʾmannā$/u.test(form)) return taamannaWord(word, replaced.length > 0);
+    const written = writeOn(word.positions, form, { shortened: shortenedVowels(form, lexical), wasl: found.wasl });
+    if (!written) return undefined;
+    // Al-ayka in al-Shu'ara and Sad has the article, though the copies write no
+    // alif (928; al-Nashr II 336). A start sounds it all the same.
+    const first = written[0]!, fitted = form === "lʾaykati" && first.base === LAM ? [{ ...first, base: HAMZAT_WASL, sukun: false }, ...written] : written;
     const choices: LexicalChoice[] = [];
     const positions = separatorAlifs(fitted.map((p, i): FittedLetter => {
       // The alif of ana returns at a stop, but not the three of al-Ahzab, which
@@ -119,7 +123,7 @@ function tableRule(who: Transmitter, ya: ReaderTables["possessiveYa"]): WordRule
       choices.push(ibdal(originOf(p), hamza.lines));
       return { ...p, role: "hamza-replaced" };
     })) as FittedLetter[];
-    choices.push(...lostHamza(found, positions));
+    choices.push(...lostHamza(found, positions), ...stillHa(found, positions, who));
     choices.push(...wayOfVowel(found, positions, who));
     if (!positions.some((p) => p.shortened)) return { positions, ...(choices.length ? { choices } : {}) };
     const shortened = new Set(positions.flatMap((p) => p.shortened ? [p.letter] : []));
@@ -132,6 +136,19 @@ function tableRule(who: Transmitter, ya: ReaderTables["possessiveYa"]): WordRule
 /** Ana, lakinna (846), and the first qawarira and salasila of al-Insan (1093
  * to 1095): an alif is written that is heard at a stop only. */
 const returningAlif = /^(?:(?:wa|fa)?ʾana|lākinna|salāsila|qawārīra)$/u;
+
+/** The pronouns he reads with a still ha (160 to 165), and the two ways that
+ * al-Duri has in yardahu: still or linked. */
+function stillHa({ row, word, options }: Found, positions: readonly FittedLetter[], who: Transmitter): LexicalChoice[] {
+  if (!row || !row.lines.some((l) => l >= 160 && l <= 165) || !options.some((o) => /[^aiuāīū]h$|ih$|ah$/u.test(o))) return [];
+  const ha = positions.filter((p) => p.base === HEH).at(-1), still = !/[iuīū]$/u.test(word), two = who === "duri" && options.length > 1;
+  if (!ha || !still && !two) return [];
+  return [{ origin: originOf(ha), rule: still ? "qasr-ha-kinayah" : "sila-ha-kinayah",
+    name: still ? { arabic: "إسكان هاء الكناية", transliteration: "iskān hāʾ al-kināyah", english: "sākin pronominal hāʾ" }
+      : { arabic: "صلة هاء الكناية", transliteration: "ṣilat hāʾ al-kināyah", english: "linked pronominal hāʾ" },
+    selected: still ? "sukun" : "sila", options: two ? ["sukun", "sila"] : ["sukun"], poemLines: row.lines,
+    description: still ? `the pronominal hāʾ is sākin in this word${two ? "; al-Dūrī also links it" : ""}` : "the pronominal hāʾ is linked with ḍammah and wāw; al-Dūrī also reads it sākin" }];
+}
 
 /** Words in which Hafs has a hamza and Abu Amr the letter that replaced it. */
 const REPLACED: Readonly<Record<number, readonly [sound: RegExp, text: string]>> = {
@@ -209,8 +226,9 @@ const haAntumRule: WordRule = (word) => {
   if (!word.source || lexicalSounds(word.source) !== "hāʾantum") return undefined;
   const positions = writeOn(word.positions, "hāʾantum"), { params } = word;
   if (!positions) return undefined;
-  const options = params.maddMunfasil === 4 ? [4, 2] : [2], selected = params.haAntum ?? params.maddMunfasil;
-  if (!options.includes(selected)) throw new RangeError("The hāʾ of hā-antum is not longer than the munfaṣil (al-Ghayth on Āl ʿImrān 66)");
+  // Al-Duri has both lengths, tied to his munfasil; al-Susi has two counts.
+  const options = params.maddMunfasilOptions?.includes(4) ? [2, 4] : [2], selected = params.haAntum ?? params.maddMunfasil;
+  if (selected > params.maddMunfasil) throw new RangeError("The hāʾ of hā-antum is not longer than the munfaṣil (al-Ghayth on Āl ʿImrān 66)");
   const hamza = positions.find((p) => p.sound === 2)!, alif = positions.filter((p) => p.letter < hamza.letter && !p.silent && p.base !== HEH).at(-1)!;
   const items = resolveWord(positions, word).map((item): ReadingItem => item.kind === "hamzah" && item.origin.letter === hamza.letter ? { ...item, state: "softened" } : item);
   return { items, choices: [{ origin: originOf(hamza), rule: "hamzatayn-kalima", name: { arabic: "همز هأنتم", transliteration: "hamz ha-antum", english: "the hamzah of hā antum" },
@@ -237,6 +255,17 @@ const ulaRule: WordRule = (word) => {
     description: original ? "start with the connecting hamzah, a sākin lām and the hamzah with ḍammah" : choice === "lam-naql" ? "start on the moving lām" :
       choice === "wasl-naql" ? "start with the connecting hamzah and the moving lām" : "transfer the hamzah's ḍammah to the lām and merge the tanwīn into it" }] };
 };
+
+/** La ta'manna. The hamza stands on or after its alif, and the two are one
+ * letter: al-Duri sounds it, al-Susi has the alif for it (214). */
+function taamannaWord(word: WordContext, replaced: boolean): WordReading | undefined {
+  const ta = word.positions[0]!, tail = word.positions.slice(-3), seat = word.positions.slice(1, -3);
+  if (!seat.length || tail.map((p) => p.base).join() !== [MEEM, NOON, ALEF].join()) return undefined;
+  const plainLetter = { tanwin: null, silent: null, sukun: false, shadda: false } as const;
+  const hamza: ReadingPosition = { ...seat[0]!, ...plainLetter, range: [seat[0]!.range[0], seat.at(-1)!.range[1]], base: ALEF_HAMZA_ABOVE, vowel: null, sukun: true, ...(replaced ? { role: "hamza-replaced" as const } : {}) };
+  return { positions: [{ ...ta, ...plainLetter, vowel: "fatha" }, hamza, ...tail.map((p, i) => ({ ...p, ...plainLetter, vowel: i < 2 ? "fatha" as const : null, shadda: i === 1 }))],
+    ...(replaced ? { choices: [ibdal(originOf(hamza), [216])] } : {}) };
+}
 
 /** The nun of la ta'manna in Yusuf (773), whichever way the hamza is written. */
 const isTaamanna = (word: readonly ReadingPosition[], index: number) => index === word.length - 2 && word[0]?.base === TEH && word[index]!.base === NOON &&

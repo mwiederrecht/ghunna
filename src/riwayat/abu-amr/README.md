@@ -24,8 +24,8 @@ choose a rule.
 | Between two surahs | `surah-boundaries.ts` | 100 to 107 |
 
 `word-readings.ts` has the shape of a table row. A row names Hafs, al-Duri
-and al-Susi in vocalised Arabic, its lines, and its places in the Basran
-count with words counted from 0. The preferred reading stands first. A row
+and al-Susi in vocalised Arabic, its lines, and its places in the
+text of al-Duri, words counted from 0. The preferred reading stands first. A row
 for places goes before a row for a word, and that before a row for a stem.
 `sounds.ts` turns a word into plain sounds. Tables and rules compare sounds,
 so a seat of the hamza or another sign for tanwin never counts as a reading.

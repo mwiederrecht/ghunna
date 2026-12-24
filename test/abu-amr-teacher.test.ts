@@ -61,8 +61,8 @@ describe.skipIf(!corpusPresent)("the great merger (116 to 157)", () => {
   it("lengths, ishmam and rawm follow the vowel and the letter before (155 to 157)", () => {
     expect(great("susi", [2, 29, 1])[0]?.wajh).toEqual({ selected: "sukun", options: ["sukun"] }); // qala rabbuka: fatha
     expect(great("susi", [2, 29, 17])[0]?.wajh?.options).toEqual(["rawm", "sukun", "ishmam"]); // nahnu nusabbihu: after a still ha
-    expect(entries("susi", [2, 29, 1], "madd-arid-lissukun")[0]?.wajh?.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
-    expect(entries("susi", [2, 29, 1], "madd-arid-lissukun", {}, { maddArid: 6 })[0]?.counts).toBe(6);
+    expect(entries("susi", [2, 29, 1], "madd-arid-lissukun")[0]?.wajh?.options).toEqual(["6 ḥarakāt", "4 ḥarakāt", "2 ḥarakāt"]);
+    expect(entries("susi", [2, 29, 1], "madd-arid-lissukun", {}, { maddArid: 4, maddLinStop: 4 })[0]?.counts).toBe(4);
   });
   it("keeps apart after tanwin, a doubled letter and the ta of the speaker (120, 121)", () => {
     const words = (s: number, a: number) => readingOf("susi", s, a).greatMergers ?? [];

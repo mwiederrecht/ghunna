@@ -1,4 +1,4 @@
-import { ALEF, HEH, NOON, TEH } from "../../chars.js";
+import { ALEF, HEH, NOON, SHEEN, TEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { LexicalChoice, Reading, ReadingItem } from "../common/phonology.js";
 import { straight } from "./sounds.js";
@@ -45,6 +45,13 @@ export function scriptStops(reading: Reading, params: RiwayahParams): Reading {
       const sounded = alif.kind === "vowel" && alif.length === "long", lines = reading.verseRef.surah === 33 ? [969] : [1093, 1094, 1095];
       name(alif.origin, "waqf-rasm", NAMES.rasm, sounded ? "alif" : "no-alif", [sounded ? "alif" : "no-alif"], lines,
         sounded ? "the written alif, silent in connection, is sounded at a stop" : "the written alif is silent in connection and at a stop as well");
+      continue;
+    }
+    if (/^ḥāšā$/u.test(text) && last.base === SHEEN) {
+      // Al-Taysir on Yusuf: an alif in connection, and none at a stop, after the writing.
+      items = items.flatMap((i): ReadingItem[] => i === last ? [{ ...last, sakin: true, stopTail: true, sourceVowel: "fatha" }] :
+        own(i) && i.kind === "vowel" && items.indexOf(i) > items.indexOf(last) ? i.length === "long" && "origin" in i && i.origin.letter !== last.origin.letter ? [{ kind: "omitted", origin: i.origin, reason: "script-stop" }] : [] : [i]);
+      name(last.origin, "waqf-rasm", NAMES.rasm, "no-alif", ["no-alif"], [779], "Abū ʿAmr sounds an alif after the shīn in connection, and stops without it as the word is written");
       continue;
     }
     if (/^(?:wa|fa)kaʾayyin$/u.test(text) && last.base === NOON) {

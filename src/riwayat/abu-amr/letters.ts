@@ -13,11 +13,18 @@ const MARK: Record<Vowel | Tanwin, string> = { fatha: "\u064e", damma: "\u064f",
 
 /** The sounds of a word given by its letters and vowels. */
 export function letterSounds(letters: readonly Letter[]): string {
-  const text = letters.map((l) => String.fromCodePoint(l.base === SMALL_YEH && (l.vowel || l.shadda) ? YEH : l.base) + (l.shadda ? "\u0651" : "") + (l.vowel ? MARK[l.vowel] : "") + (l.tanwin ? MARK[l.tanwin] : "") +
+  const text = letters.map((l, i) => String.fromCodePoint(l.base === SMALL_YEH && (l.vowel || l.shadda) ? YEH : l.base) + (l.shadda ? "\u0651" : "") + (l.vowel ? MARK[l.vowel] : "") + (l.tanwin ? MARK[l.tanwin] : "") +
     // A still consonant keeps its sign, so that it is not taken for a carrier.
-    (!l.vowel && !l.tanwin && !l.shadda && l.sukun ? "\u06e1" : l.silent ? "\u0652" : "")).join("");
+    (!l.vowel && !l.tanwin && !l.shadda && (l.sukun || diphthong(letters, i)) ? "\u06e1" : l.silent ? "\u0652" : "")).join("");
   return sounds(text);
 }
+
+/** The still waw or ya of aw and lay, also where its sign is left out because
+ * it merges (aw wazanuhum). Final ى after a fatha is an alif. */
+const diphthong = (letters: readonly Letter[], i: number) => {
+  const l = letters[i]!, before = letters[i - 1], next = letters[i + 1]?.base;
+  return (l.base === WAW || l.base === YEH) && !l.silent && before?.vowel === "fatha" && next !== DAGGER_ALIF;
+};
 
 const consonants = new Map<number, string>();
 const consonant = (base: number): string => {
@@ -46,6 +53,7 @@ export function writeOn(letters: readonly ReadingPosition[], word: string, { sho
   const memo = new Map<string, Way | null>();
   const best = (ways: readonly (Way | null)[]) => ways.reduce<Way | null>((a, b) => !b || a && a.cost <= b.cost ? a : b, null);
   const step = (cost: number, letter: FittedLetter, rest: Way | null): Way | null => rest && { cost: cost + rest.cost, letters: [letter, ...rest.letters] };
+  const c0 = word[0];
   const go = (i: number, j: number, pending: "a" | "i" | "u" | "", tanwin: boolean): Way | null => {
     const key = `${i}:${j}:${pending}:${tanwin}`, known = memo.get(key);
     if (known !== undefined) return known;
@@ -57,6 +65,8 @@ export function writeOn(letters: readonly ReadingPosition[], word: string, { sho
         const unwritten = step(3, { ...owner, base: CARRIER[pending], vowel: null, tanwin: null, shadda: false, sukun: false, silent: null }, go(i, j, "", false));
         if (!p || !blank) return unwritten;
         const last = i === letters.length - 1, next = letters[i + 1]?.base;
+        // The seat of a hamza whose vowel went to the letter before: al-luula.
+        if (p.base === ALEF && pending === "u") return best([step(1, { ...blank, silent: "always" }, go(i + 1, j, pending, false)), unwritten]);
         const seat = next === DAGGER_ALIF && [WAW, YEH, ALEF_MAKSURA, ALEF].includes(p.base) && pending === "a";
         const final = pending === "a" && p.base === YEH && last; // ى with its dots, as in tara before a still letter
         const carries = (final || (CARRIERS[pending] as readonly number[]).includes(p.base)) && !(p.base === ALEF_MAKSURA && pending === "a" && !last && !seat);
@@ -64,7 +74,9 @@ export function writeOn(letters: readonly ReadingPosition[], word: string, { sho
       }
       if (!p || !blank) return j === word.length ? { cost: 0, letters: [] } : null;
       const ways: (Way | null)[] = [];
-      // A connecting alif stands before a still letter, at the start or after a prefix.
+      // A connecting alif stands before a still letter, at the start or after a
+      // prefix, and in al-ismu (al-Hujurat 11) before a lam that moves.
+      if (wasl && p.base === ALEF && i === 0 && c0 !== "ʾ") ways.push(step(0, { ...blank, base: HAMZAT_WASL }, go(i + 1, j, "", false)));
       if (p.base === HAMZAT_WASL || wasl && p.base === ALEF && i <= 3 && /^[^aiuāīūə]{2}/u.test(word.slice(j)) && !/[āīū]$/u.test(word.slice(0, j)))
         ways.push(step(0, { ...blank, base: HAMZAT_WASL }, go(i + 1, j, "", false)));
       const seat = [ALEF, WAW, YEH, ALEF_MAKSURA, HAMZAT_WASL].includes(p.base);
@@ -79,7 +91,7 @@ export function writeOn(letters: readonly ReadingPosition[], word: string, { sho
       if (c && (own || changed)) for (const n of word[j + 1] === c ? [2, 1] : [1]) {
         const k = j + n, v = word[k] ?? "";
         // Two letters of the script, as in the Name, share the doubled sound.
-        const cost = (changed ? 1 : other === YEH && p.base === ALEF ? 3 : other ? 1 : 0) + (n === 1 && c === "y" && v === "" && word[k] === "y" ? 3 : 0) + (n === 2 && letters[i + 1] && c === "l" && consonant(letters[i + 1]!.base) === c ? 1 : 0);
+        const cost = (changed ? 1 : other === YEH && p.base === ALEF ? 3 : other ? 1 : 0) + (n === 1 && c === "y" && v === "" && word[k] === "y" ? 3 : 0) + (n === 2 && letters[i + 1] && consonant(letters[i + 1]!.base) === c ? 1 : 0);
         const letter: FittedLetter = { ...blank, base: changed ? hamzaOn(p.base) : other ?? p.base, shadda: n === 2, sound: j };
         if (v in SHORT) {
           // One hamza is written for two: a'unzila.
@@ -118,5 +130,7 @@ function readLexical(word: Word): string {
   const letters = word.letters.map((l, i): ReadingPosition => ({ word: 0, letter: i, range: [l.start, l.end], base: l.base, vowel: l.vowel, tanwin: l.tanwin,
     shadda: l.shadda, sukun: l.sukun, silent: null }));
   return letterSounds(letters.map((l, i) => ({ ...l, base: HAFS_READING_EXCEPTIONS.consonantSubstitution?.(letters, i) ?? l.base, silent: hafsSilentCarrier(letters, i) ?? null })))
+    // One letter written alone before its doubled like: yudrik-kumu.
+    .replace(/([^lʾaiuāīū])\1\1/gu, "$1$1")
     .replace(/^ʾāʿjamiyyun$/u, "ʾaʾaʿjamiyyun"); // the alif is a hamza that Hafs softens (185)
 }

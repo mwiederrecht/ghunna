@@ -6,7 +6,8 @@ gets a reading. The points on which the sources part are listed below, and
 their entries are `flagged`.
 
 The caller supplies the KFGQPC text (al-Dūrī v09, al-Sūsī v09): it is not part
-of the package. Both use the Basran count of 6,217 verses. `npm run
+of the package. Both editions
+number 6,217 verses, the first count of al-Madīnah. `npm run
 riwayat:fetch` is an optional development fetcher. Ranges are half-open Unicode
 codepoint offsets into the returned verse text.
 
@@ -62,7 +63,11 @@ Numbers are lines of [al-Shāṭibiyyah](../sources/shatibiyyah.md).
   only (291–338, 646–649, 738–741).
 - **Stops:** hāʾ on the feminine written with an open tāʾ, also in *ghayābat*,
   *bayyinat* (35:40) and *thamarat* (41:46), which he reads in the singular; the
-  yāʾ of *ka-ayyin*; the alif of the three *ayyuha* (376–386).
+  yāʾ of *ka-ayyin*; the alif of the three *ayyuha* (376–386); *ḥāsha*
+  without its last alif (al-Taysīr on Yūsuf). A hāʾ of the root, as in
+  *wujūh*, has rawm and ishmām like any other letter.
+- **Rāʾ:** merged whole into a rāʾ it has no weight of its own, for only the
+  second one sounds (118). With rawm it is weighed by what is left of its vowel.
 - **Sūrahs:** a pause without breath, a direct join, or the basmalah in its
   three ways; before Barāʾah a stop, a pause or a join (100–107).
 
@@ -75,7 +80,7 @@ refused.
 | Parameter | Values | Scope and source |
 | --- | --- | --- |
 | `maddMunfasil` | **2**, 4 | Al-Dūrī; al-Sūsī has 2 only (168–170). |
-| `haAntum` | follows `maddMunfasil`; 2 beside 4 | *Hā antum*, al-Dūrī (559–562). |
+| `haAntum` | 2 beside 2; **4** or 2 beside 4 | *Hā antum*, al-Dūrī (559–562). |
 | `maddBeforeChangedHamza` | 2, 4 | The alif before a dropped hamzah, **2** first, and before the softened hamzah of *al-lāʾī*, **4** first (208). |
 | `differentHamzaDammKasr` | **`tashil`**, `ibdal` | *yashāʾu ilā* (209–212). |
 | `dammaHamzaFasl` | **`no-fasl`**, `fasl` | *aʾunabbiʾukum*, *aʾunzila*, *aʾulqiya* (200). |
@@ -97,11 +102,13 @@ refused.
 | `bashshirIbad` | **`hadhf`**, `fath` | *fa-bashshir ʿibādi*, al-Sūsī (439). |
 | `ataniStop` | **`ithbat`**, `hadhf` | Stop on *ātāniya* (429). |
 | `maliyahHa` | **`sakt`**, `idgham` | *māliyah halaka* (276). |
+| `manTagha` | **`fath`**, `taqlil` | *fa-ammā man ṭaghā*, 79:37 (306–308); see below. |
+| `nakhluqkum` | **`complete`**, `partial` | Al-Dūrī (139–140; al-Nashr II 20). Al-Sūsī has the complete merger only. |
 | `tatraStop` | **`fath`**, `imala` | Stop on *tatran* (337–338). |
 | `kiltaStop` | **`fath`**, `taqlil` | Stop on *kiltā* (316–317). |
 | `maLiStop` | **`ma`**, `lam` | Stop inside *māli hādhā* and its three like (381). |
 | `waykaannaStop` | **`whole`**, `kaf` | Stop on *waykaʾanna* (384). |
-| `maddArid`, `maddLinStop` | **2**, 4, 6; **`qasr`**, 4, 6 | Before a letter stilled by a stop or by the great merger (176). |
+| `maddArid`, `maddLinStop` | **6**, 4, 2 (`qasr` for līn) | A long and a līn vowel before a letter stilled by a stop or by the great merger (176). |
 | `maddMuttasilStop` | **4**, 6 | Stop on a hamzah after a long vowel (176). |
 | `fawatihAyn`, `openingMimNaql` | **6**, 4; **6**, 2 | ʿAyn in the openings; the mīm before the Name in Āl ʿImrān (177–178). |
 | `raFirq`, `raQitrStop`, `raZaidahStop` | **`tarqiq`**, `tafkhim` | *firq*, *al-qiṭr*, and *yasr* at a stop (349–357). |
@@ -116,6 +123,7 @@ Combinations that no source gives are refused with the reason:
 - al-Sūsī with a separated madd of 4;
 - a separated madd of 4 with a changed hamzah's alif of 2 (208);
 - hā antum of 4 beside a separated madd of 2;
+- a līn letter longer at a stop than a long vowel (al-Nashr I 350);
 - `waslSakinVowel`, `mimJam`, `saadDhikr`, `noonYasin`, `noonQalam` and
   `feminineOpenTaStop`, which have one way.
 
@@ -132,6 +140,8 @@ The defaults stand together in every verse.
 | *al-lāʾī yaʾisna* (131) | Al-Wāfī: both. Al-Budūr: clear only in this road. | clear first |
 | *bāriʾkum* and its family (454) | The poem: sukūn first. Al-Ghayth: practice puts the shortened vowel first. | sukūn first |
 | *akramani*, *ahānani* (428) | The poem: omission is the more just. | omission first |
+| *man ṭaghā*, 79:37 (306–308) | A verse head by the count of al-Baṣrah, which al-Nashr II 79–80 takes for him: slightly inclined. None by the first count of al-Madīnah, which al-Dānī takes, with the practice al-Ghayth reports: open. | open first |
+| Starting on *al-ismu*, 49:11 | Al-Nashr I 415: with the connecting hamzah, or on the lām. | with the hamzah |
 | A stop on *tatran* and *kiltā* (316, 337) | Al-Nashr II 79–80: both, most have them open. | open first |
 | *māli*, *waykaʾanna*, *ayyan mā* (381–385) | The poem gives Abū ʿAmr *mā*, the kāf, and *mā*. Al-Nashr permits either part for all; al-Wāfī holds to the whole of *waykaʾanna*. | *mā*; the whole word |
 | *raʾā*, *naʾā* and the yāʾ of Maryam, al-Sūsī (312, 646, 738) | The poem mentions an inclination. Al-Wāfī rejects it for this road. | not offered |

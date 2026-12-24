@@ -12,7 +12,7 @@ export interface WordInContext {
   readonly ayah: number;
   /** The word before, where one place differs from another (17:72). */
   readonly previous?: string;
-  /** The last word of a verse in the Basran count. */
+  /** The last word of a verse in the count of the edition (6,217 verses). */
   readonly verseHead: boolean;
 }
 export interface InclinedWord {

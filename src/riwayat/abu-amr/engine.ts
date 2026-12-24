@@ -16,7 +16,9 @@ import { stopPerformance } from "../common/stop-performance.js";
 import { surahJoinPass } from "../common/surah-join.js";
 import { taamannaReading } from "../common/taamanna.js";
 import { abuAmrHaPolicy } from "./ha-policy.js";
-import { ABU_AMR_MERGERS, crossHamzas, interrogativeWasl, inWordHamzas, mimPolicy, raLamChoice, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
+import { withNakhluqkum } from "../common/nakhluqkum.js";
+import { clearConsonantRules } from "../common/clear-consonants.js";
+import { ABU_AMR_MERGERS, clearConsonants, crossHamzas, interrogativeWasl, inWordHamzas, mimPolicy, ownAlifAtStop, raLamChoice, rootHaStops, waslHamza, withAbuAmrGreatMergers, withAbuAmrInclinations } from "./policies.js";
 import { abuAmrReading } from "./reading.js";
 import { explained } from "./explanations.js";
 import { scriptStops } from "./script-stops.js";
@@ -35,17 +37,20 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
       ...(who === "susi" ? [waslHamza] : []),
       (reading, params) => withMimJam(reading, params, mimPolicy),
       (reading, params) => withHaKinayah(reading, abuAmrHaPolicy(params)),
-      withHadihiSila, scriptStops, withFeminineOpenTaStop, stopPerformance, taamannaReading, silenceHaJunction,
+      withHadihiSila, scriptStops, withFeminineOpenTaStop, rootHaStops, stopPerformance, taamannaReading, silenceHaJunction,
       // The merger looks at the word before the changes that follow, and the
       // inclination stays although the kasra behind it is lost (154).
       (reading, params) => withAbuAmrInclinations(who, reading, params),
+      ownAlifAtStop,
       (reading, params) => withInWordHamzas(reading, params, inWordHamzas),
       (reading, params) => withCrossHamzas(reading, params, crossHamzas(who)),
       (reading, params) => withAbuAmrGreatMergers(who, reading, params),
+      // Whoever has the great merger merges the qaf of nakhluqkum whole (al-Nashr II 20).
+      ...(who === "duri" ? [withNakhluqkum] : []),
       (reading, params) => raLamChoice(who, reading, params),
       (reading, params) => withMergerPartners(reading, ABU_AMR_MERGERS, params),
     ],
-    ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin])),
+    ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin, (reading) => clearConsonantRules(reading, clearConsonants)])),
   };
 }
 /** Every choice that is open to a caller, the preferred way first where the
@@ -55,12 +60,12 @@ export const ABU_AMR_OPTIONS = {
     interrogativeWasl: ["ibdal", "tashil"], dammaHamzaFasl: ["no-fasl", "fasl"], maddBeforeChangedHamza: [2, 4], differentHamzaDammKasr: ["tashil", "ibdal"],
     allai: ["ibdal", "tashil"], laiYaisna: ["izhar", "idgham"], ulaStart: ["original", "wasl-naql", "lam-naql"], bushraya: ["fath", "imala", "taqlil"],
     nimma: ["ikhtilas", "sukun"], taamanna: ["ishmam", "ikhtilas"], akramani: ["hadhf", "ithbat"], ataniStop: ["ithbat", "hadhf"], maliyahHa: ["sakt", "idgham"],
-    tatraStop: ["fath", "imala"], kiltaStop: ["fath", "taqlil"], maLiStop: ["ma", "lam"], waykaannaStop: ["whole", "kaf"],
-    maddArid: [2, 4, 6], maddLinStop: ["qasr", 4, 6], maddMuttasilStop: [4, 6], fawatihAyn: [6, 4], openingMimNaql: [6, 2],
+    manTagha: ["fath", "taqlil"], tatraStop: ["fath", "imala"], kiltaStop: ["fath", "taqlil"], maLiStop: ["ma", "lam"], waykaannaStop: ["whole", "kaf"],
+    maddArid: [6, 4, 2], maddLinStop: [6, 4, "qasr"], maddMuttasilStop: [4, 6], fawatihAyn: [6, 4], openingMimNaql: [6, 2],
     raFirq: ["tarqiq", "tafkhim"], raMisrStop: ["tafkhim", "tarqiq"], raQitrStop: ["tarqiq", "tafkhim"], raZaidahStop: ["tarqiq", "tafkhim"],
     stopVowel: ["sukun", "rawm", "ishmam"], stopHaKinayah: ["restricted", "allow-all"], surahBoundary: ["sakt", "wasl", "basmalah"], beforeBaraa: ["waqf", "sakt", "wasl"],
   },
-  duri: { maddMunfasil: [2, 4], haAntum: [2, 4], yardahuHa: ["sukun", "sila"], barikum: ["sukun", "ikhtilas"], raLam: ["idgham", "izhar"] },
+  duri: { maddMunfasil: [2, 4], haAntum: [2, 4], yardahuHa: ["sukun", "sila"], barikum: ["sukun", "ikhtilas"], raLam: ["idgham", "izhar"], nakhluqkum: ["complete", "partial"] },
   susi: { maddMunfasil: [2], haAntum: [2], bashshirIbad: ["hadhf", "fath"], greatMergerVowel: ["sukun", "ishmam", "rawm"], greatMergerNamed: ["idgham", "izhar"],
     raBeforeSakin: ["imala", "fath"], jalalahAfterImala: ["tafkhim", "tarqiq"] },
 } as const satisfies Record<string, Partial<{ readonly [K in keyof RiwayahParams]: readonly NonNullable<RiwayahParams[K]>[] }>>;
@@ -79,6 +84,9 @@ function check(params: RiwayahParams, own: RiwayahParams, who: Transmitter): voi
     if (key in open ? key !== "maddMunfasil" && !open[key]!.includes(value) : !(key in own))
       throw new RangeError(key in open ? `${name}: ${key} must be ${open[key]!.join(" or ")}` : `${name} has no option ${key}`);
   }
+  // Al-Nashr I 350: a lin letter is not longer at a stop than a long vowel.
+  const lin = params.maddLinStop === "qasr" || params.maddLinStop === undefined ? 2 : params.maddLinStop;
+  if (lin > (params.maddArid ?? 2)) throw new RangeError(`${name}: a līn letter of ${lin} counts at a stop does not go with a long vowel of ${params.maddArid ?? 2} (al-Nashr I 350)`);
   if (!munfasil.includes(params.maddMunfasil) || params.maddMuttasil !== 4 || params.maddLazim !== 6)
     throw new RangeError(`${name} requires munfaṣil ${munfasil.join(" or ")}, muttaṣil 4 and lāzim 6 (168–170)`);
 }

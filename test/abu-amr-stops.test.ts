@@ -76,6 +76,34 @@ describe.skipIf(!corpusPresent).each(["duri", "susi"] as const)("stops by the sc
   });
 });
 
+describe.skipIf(!corpusPresent).each(["duri", "susi"] as const)("every stop by the script in the text, %s", (who) => {
+  it("each open ta, ka-ayyin, ayyuha and mali", () => {
+    const seen: Record<string, number> = { ha: 0, ta: 0, ya: 0, alif: 0, ma: 0 }, wrong: string[] = [];
+    const noun = /(?:raḥma|niʿma|sunna|mraʾa|laʿna|maʿṣiya|baqiyya|qurra|fiṭra|šajara|janna|^bna|kalima|ġayāba|ṯamara|bayyina)t[aiu]n?$/u;
+    // What else ends in a moving ta after a short fatha: the still ta of a verb
+    // before a connecting hamza, and two verbs.
+    const verb = (text: string, next: string) => /ati$/u.test(text) && /^[^aiuāīūēǣ]{2}/u.test(next) || /^(?:sakata|lʿanata)$/u.test(text);
+    for (const { sura_no: s, aya_no: a } of verses[who]) {
+      const words = soundedWords(readingOf(who, s, a)), letters = tokenize(corpora![who].get(s, a)!, { profile: "kfgqpc" }).words;
+      for (const { index, text } of words) {
+        const open = letters[index]!.letters.at(-1)!.base === 0x062a, next = words[index + 1]?.text ?? "";
+        const want = open && /ʾabati$/u.test(text) ? "ta" : open && noun.test(text) ? "ha" : open && /^(?:lllāta|marḍāt[ai]|walāta|hayhāta)$/u.test(text) || text === "ḏāta" && /^bahjatin/u.test(next) ? "ta"
+          : /kaʾayyin$/u.test(text) ? "ya" : /^(?:yā)?ʾayyuha$/u.test(text) ? "alif" : /^(?:fa)?māli$/u.test(text) && /^(?:hāḏā|hāʾul|llaḏīna)/u.test(next) ? "ma" : undefined;
+        if (!want) { if (open && /[^āēǣ]at[aiu]n?$/u.test(text) && !verb(text, next)) wrong.push(`${s}:${a}:${index} ${text} is in no class`); continue; }
+        seen[want]!++;
+        const sound = heard(who, s, a, index), entry = at(who, s, a, index, { stop: true }).filter((x) => x.rule === "waqf-ta-maftuha" || x.rule === "waqf-rasm");
+        const right = { ha: /ah$/u, ta: /[aā]t$/u, ya: /kaʾayy$/u, alif: /ʾayyuhā$/u, ma: /mā$/u }[want]!.test(sound);
+        if (!right || entry.length !== 1 || entry[0]!.wajh?.selected !== want) wrong.push(`${s}:${a}:${index} ${text} ${want} ${sound} ${entry.map((x) => x.wajh?.selected).join()}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+    // Ha: the 41 places of al-Jazariyyah 94 to 99 (raḥmat 7, niʿmat 11, sunnat 5, imraʾat 7, laʿnat 2, maʿṣiyat 2,
+    // and one each of six others), and seven he reads in the singular: kalimat 3, ghayābat 2, bayyinat, thamarat.
+    // Ta: yā abati 8, marḍāt 4, hayhāt 2, al-lāt, dhāta bahja, wa-lāta (379, 380).
+    expect(seen).toEqual({ ha: 48, ta: 17, ya: 7, alif: 3, ma: 4 });
+  }, 60_000);
+});
+
 describe.skipIf(!corpusPresent)("hamza: every place has its ways and its label", () => {
   it.each(["duri", "susi"] as const)("a question before the article has an alif of six or is softened, %s (192 to 194, 751)", (who) => {
     for (const [s, a, w, softened] of [[6, 144, 9, "ʾa°lḏḏakarayni"], [6, 145, 7, "ʾa°lḏḏakarayni"], [10, 51, 6, "ʾa°lʾāna"], [10, 91, 0, "ʾa°lʾāna"], [10, 59, 13, "ʾa°lllahu"], [27, 61, 8, "ʾa°lllahu"], [10, 81, 7, "ʾa°lssiḥru"]] as const) {
@@ -111,8 +139,10 @@ describe.skipIf(!corpusPresent)("hamza: every place has its ways and its label",
     for (const [s, a] of [[3, 65], [3, 119], [4, 108], [47, 39]] as const) {
       const ways = (who: Who, change: Partial<RiwayahParams> = {}) => only(at(who, s, a, 0, { change }), "madd-munfasil")[0];
       expect(ways("susi")).toMatchObject({ counts: 2, wajh: { options: ["2 ḥarakāt"] } });
-      expect(ways("duri")).toMatchObject({ counts: 2, wajh: { options: ["2 ḥarakāt"] } });
-      expect(ways("duri", { maddMunfasil: 4 })).toMatchObject({ counts: 4, wajh: { options: ["4 ḥarakāt", "2 ḥarakāt"] } });
+      expect(ways("duri")).toMatchObject({ counts: 2, wajh: { selected: "2 ḥarakāt", options: ["2 ḥarakāt", "4 ḥarakāt"] } });
+      expect(ways("duri")?.tahrirat).toMatch(/2 counts hā antum has 2; with one of 4 it has 4 or 2/u);
+      expect(ways("susi")?.tahrirat).toBeUndefined();
+      expect(ways("duri", { maddMunfasil: 4 })).toMatchObject({ counts: 4, wajh: { options: ["2 ḥarakāt", "4 ḥarakāt"] } });
       expect(ways("duri", { maddMunfasil: 4, haAntum: 2 })?.counts).toBe(2);
       expect(() => ways("duri", { haAntum: 4 })).toThrow(/not longer than the munfaṣil/u);
     }
@@ -141,6 +171,62 @@ describe.skipIf(!corpusPresent)("the weight of ra at a stop", () => {
   });
 });
 
+describe.skipIf(!corpusPresent)("letters the script writes small, twice or not at all", () => {
+  it.each(["duri", "susi"] as const)("a long i on the small high ya has its length, joined and stopped, %s", (who) => {
+    let places = 0;
+    for (const { sura_no: s, aya_no: a } of verses[who]) {
+      const chars = [...corpora![who].get(s, a)!];
+      if (!chars.includes("\u06e7")) continue;
+      for (const item of readingOf(who, s, a).items) {
+        if (item.kind !== "vowel" || item.length !== "long" || !chars.slice(...item.origin.range).includes("\u06e7")) continue;
+        places++;
+        const madd = (stop: boolean) => at(who, s, a, item.origin.word, { stop }).filter((x) => x.range[0] === item.origin.range[0] && x.rule.startsWith("madd-"));
+        // Al-Susi merges the mim of Ibrahim in some places, and the long i then has six.
+        expect(madd(false).map((x) => x.counts), `${s}:${a}`).toEqual([madd(false)[0]?.rule === "madd-arid-lissukun" && who === "susi" ? 6 : 2]);
+        expect(madd(true).map((x) => [x.rule, x.counts]), `${s}:${a}`).toEqual([["madd-arid-lissukun", 6]]);
+      }
+    }
+    expect(places).toBeGreaterThan(30);
+  });
+  it("two like letters in one word merge (al-Nashr II 19)", () => {
+    for (const who of ["duri", "susi"] as const) for (const [s, a, w, sound] of [[4, 77, 2, "yudrikkumu"], [16, 76, 15, "yuwajjihhu"], [24, 33, 40, "yukrihhunna"]] as const) {
+      expect(heard(who, s, a, w, {}, false)).toBe(sound);
+      expect(only(at(who, s, a, w), "idgham-mithlayn"), sound).toHaveLength(1);
+    }
+  });
+  it("the still waw of aw merges into the next and is no long vowel (276)", () => {
+    for (const who of ["duri", "susi"] as const) {
+      const list = at(who, 83, 3, 2);
+      expect(heard(who, 83, 3, 2, {}, false)).toBe("ʾaw");
+      expect(only(list, "idgham-mithlayn")).toHaveLength(1);
+      expect(list.some((x) => x.rule.startsWith("madd-") || x.rule === "silent")).toBe(false);
+      expect(only(at(who, 83, 3, 2, { stop: true }), "idgham-mithlayn")).toEqual([]);
+    }
+  });
+  it("yardahu has two ways for al-Duri and one for al-Susi (164, 165)", () => {
+    expect(only(at("duri", 39, 8, 12), "qasr-ha-kinayah")[0]?.wajh).toEqual({ selected: "sukun", options: ["sukun", "sila"] });
+    expect(only(at("duri", 39, 8, 12, { change: { yardahuHa: "sila" } }), "sila-ha-kinayah").map((x) => x.wajh)).toEqual([{ selected: "sila", options: ["sukun", "sila"] }]);
+    expect(only(at("susi", 39, 8, 12), "qasr-ha-kinayah")[0]?.wajh).toEqual({ selected: "sukun", options: ["sukun"] });
+  });
+  it("ta'manna: the seat of the hamza is no silent letter", () => {
+    for (const [who, w] of [["duri", 5], ["susi", 4]] as const) expect(only(at(who, 12, 11, w), "silent")).toEqual([]);
+  });
+  it("aadan al-ula: the length stands on the waw that is sounded", () => {
+    for (const who of ["duri", "susi"] as const) {
+      const text = [...corpora![who].get(53, 49)!], list = at(who, 53, 49, 3);
+      expect(only(list, "madd-tabii").map((x) => text[x.range[0]])).toContain("و");
+      expect(only(list, "silent").map((x) => text[x.range[0]])).toEqual(["ا"]);
+    }
+  });
+  it("the alif of hudan at a stop is the word's own (337, 338), that of tayyiban is not", () => {
+    for (const [s, a, w] of [[2, 1, 6], [30, 38, 3], [34, 18, 7], [28, 36, 10]] as const) {
+      expect(only(at("duri", s, a, w, { stop: true }), "madd-iwad"), `${s}:${a}`).toEqual([]);
+      expect(only(at("duri", s, a, w, { stop: true }), "madd-tabii").at(-1)?.counts).toBe(2);
+    }
+    expect(only(at("duri", 2, 167, 7, { stop: true }), "madd-iwad")).toHaveLength(1); // tayyiban
+  });
+});
+
 describe.skipIf(!corpusPresent)("an explanation says what is sounded", () => {
   const says = (who: Who, s: number, a: number, w: number, rule: Annotation["rule"], change: Partial<RiwayahParams> = {}) => only(at(who, s, a, w, { change }), rule).map((x) => x.derivation).join(" / ");
   it("gives the length that is read, not that of Hafs", () => {
@@ -149,9 +235,14 @@ describe.skipIf(!corpusPresent)("an explanation says what is sounded", () => {
       expect(x.derivation).not.toMatch(/4–5|soften-|replace-w|replace-y/u);
     }
   });
-  it("tells the great merger from a stop, and an inclined ra from one with kasra", () => {
+  it("tells the great merger from a stop, and an inclined ra from one with kasra", { timeout: 60_000 }, () => {
     expect(says("susi", 2, 29, 1, "madd-arid-lissukun")).toContain("great merger");
     expect(says("duri", 6, 93, 10, "ra-tarqiq")).toContain("inclined");
+    for (const { sura_no: s, aya_no: a } of verses.duri) for (const item of readingOf("duri", s, a).items) if (item.kind === "vowel" && item.quality === "imala" && item.length === "short") {
+      const ra = annotateVerse(s, a, { corpus: corpora!.duri, riwayah: PARAMS.duri }).annotations.find((x) => x.rule === "ra-tarqiq" && x.range[0] === item.origin.range[0]);
+      if (ra) expect(ra.derivation, `${s}:${a}`).toContain("inclined");
+    }
+    expect(says("duri", 4, 77, 13, "sila-ha-kinayah")).not.toMatch(/Barrī/u);
     expect(says("susi", 2, 54, 8, "lam-jalalah-tarqiq", { jalalahAfterImala: "tarqiq" })).toContain("inclined");
   });
 });

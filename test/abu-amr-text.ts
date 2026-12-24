@@ -87,7 +87,7 @@ function align(a: readonly Token[], b: readonly Token[]): [number, number][] {
 
 let cached: Row[][] | undefined;
 /** Rows by surah. Surah 1 of the Hafs text counts the basmala as its first
- * verse, the Basran texts do not write it as a verse. */
+ * verse, the texts of Abu Amr do not write it as a verse. */
 export function alignedTexts(): readonly (readonly Row[])[] {
   if (cached) return cached;
   const duri = read("duri"), susi = read("susi"), hafs = read("hafs");

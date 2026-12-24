@@ -10,7 +10,7 @@
  * A dot above a consonant (۬) marks a vowel that is shortened. */
 export type Transmitter = "duri" | "susi";
 
-/** surah, verse and word in the text of al-Duri: the Basran verse count, and
+/** surah, verse and word in the text of al-Duri: its 6,217 verses (the first count of al-Madinah), and
  * words counted from 0. */
 export type Place = readonly [surah: number, ayah: number, word: number];
 

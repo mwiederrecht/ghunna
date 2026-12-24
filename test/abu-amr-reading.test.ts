@@ -12,6 +12,9 @@ const EXPLAINED: Record<string, string> = {
   "ʿaynsīnqāf/ʿsq": "names of the letters",
   // A merger inside the word, which the tables leave to the general rules.
   "basaṭtta/basaṭta": "ta into ta", "farraṭttum/farraṭtum": "ta into ta", "ʾaḥaṭttu/ʾaḥaṭtu": "ta into ta", "farraṭttu/farraṭtu": "ta into ta",
+  // Two like letters written apart: the transcription of the print counts both and the doubling sign.
+  "yudrikkumu/yudrikkkumu": "kaf into kaf", "yuwajjihhu/yuwajjihhhu": "ha into ha", "yukrihhunna/yukrihhhunna": "ha into ha", "biʾayyikumu/biʾayyyikumu": "one ya is a seat",
+  "ʾaw/ʾā": "the still waw is written without a sign before its like",
   "lūlǣ/llūlǣ": "tanwin into lam", "waʾanlawi/waʾallawi": "nun into lam", "ʾallan/ʾanlan": "nun into lam",
   // The last words of three surahs stand at a pause, where the link is lost and nothing merges.
   "rabbahu/rabbahū": "pause", "yarahu/yarahū": "pause", "lkitābi/lkitāb": "pause", "lʾalbābi/lʾalbāb": "pause",
