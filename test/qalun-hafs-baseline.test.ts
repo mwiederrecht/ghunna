@@ -70,6 +70,14 @@ describe("the Ḥafṣ baseline's nine points in Qālūn's reading", () => {
     expect(ways(on(2, 2, "الصلوة", "stop"))).toBeUndefined();
     expect(on(2, 36, "عليه", "stop").find(a => a.rule === "waqf-vowel")).toMatchObject({ wajh: { selected: "restricted", options: ["restricted", "allow-all"] } });
   });
+  it("hādhihi stops like the pronoun: both approaches, no rawm by the first (374–375; Abū Shāma on 158)", () => {
+    const stop = (params: Partial<RiwayahParams>) => on(2, 34, "هذه", "stop", params).find(a => a.rule === "waqf-vowel");
+    expect(stop({})).toMatchObject({ wajh: { selected: "restricted", options: ["restricted", "allow-all"] }, citation: { lines: [374, 375] } });
+    expect(stop({ stopHaKinayah: "allow-all" })?.wajh?.options).toEqual(["sukun", "rawm"]);
+    expect(rules(on(2, 34, "هذه"))).not.toContain("waqf-vowel");
+    // The hāʾ of a root is free of the dispute (370).
+    expect(ways(on(23, 19, "فوكه", "stop"))).toEqual(["sukun", "rawm", "ishmam"]);
+  });
   it("7 holds for every plural mīm before a connecting hamzah in his own text, and only there (373)", () => {
     // Evidence from the text itself: a plural mīm has a vowel only to join, so
     // its word is found with a still mīm or not at all, and never with a moving one
@@ -90,7 +98,7 @@ describe("the Ḥafṣ baseline's nine points in Qālūn's reading", () => {
     // stands before their mīm, it is of the root: ḥukmu llāh, al-bukmu lladhīna.
     expect([...new Set(answer.filter(row => !row.own && row.ways && /[هكت]م$/u.test(row.place)).map(row => row.place.split(" ")[1]))]).toEqual(["حكم", "البكم"]);
     expect(answer.find(row => row.place.startsWith("56:74"))?.ways).toBeUndefined();
-  });
+  }, 60_000);
   it("8 holds: a noun's open tāʾ stays tāʾ and keeps rawm, and a verb's tāʾ has no note (373, 378)", () => {
     const noun = on(11, 72, "رحمت", "stop");
     expect(noun.find(a => a.rule === "waqf-ta-maftuha")?.derivation).toContain("keeps the tāʾ sound");

@@ -99,7 +99,6 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       target.word.letters[target.index - 1]?.base === HAMZAT_WASL && target.word.letters[target.index + 1]?.base === YEH &&
       target.word.letters[target.index + 2]?.base === LAM;
   };
-  const hadhihi = (a: Annotation) => /^(?:وَ)?هَٰذِهِ/u.test(at(a.range[0]) ? verse.text.slice(at(a.range[0])!.word.start === 0 ? 0 : [...verse.text].slice(0, at(a.range[0])!.word.start).join("").length) : "");
   for (const a of excess(engine, core)) {
     const source = at(a.range[0]);
     let why: string | undefined;
@@ -141,9 +140,6 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     else if (a.rule === "silent" && anaBeforeWasl(a)) why = "ana-alif-before-connecting-hamzah";
     else if (a.rule === "waqf-ta-marbuta" && source?.letter.base === TEH_MARBUTA) why = "stop-on-feminine-ta";
     else if (a.rule === "taamanna" && engine.some((b) => b.rule === "ishmam" && a.range[0] <= b.range[0] && a.range[1] >= b.range[1])) why = "taamanna-options";
-    // 374–375 and al-Nashr restrict the hāʾ of the pronoun; hādhihi is a
-    // demonstrative, and no source here extends the restriction to it.
-    else if (a.rule === "rawm" && source?.letter.base === HEH && hadhihi(a)) why = "hadhihi-is-no-pronoun";
     record(why, "core", a);
   }
 }

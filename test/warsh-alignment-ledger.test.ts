@@ -81,10 +81,10 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     for(const [ref,line] of [["1:3:0:continue","108"],["2:8:5:continue","445"],["2:183:18:continue","500"],["2:249:14:continue","518"],["4:93:14:continue","605"],["4:127:12:continue","608"],["6:97:2:continue","655"],["6:116:1:continue","661"],["7:104:1:continue","693"],["7:104:15:continue","417"],["14:24:14:continue","416"],["18:73:9:continue","846"],["20:52:4:continue","874"],["21:103:5:continue","892"],["21:111:0:continue","887"],["31:17:1:continue","961"],["36:40:4:continue","706"],["40:5:2:continue","661"],["42:48:15:continue","1020"],["47:5:11:continue","1038"],["71:30:6:continue","416"],["89:20:1:continue","1111"]] as const)
       expect(result.differences.some(d=>d.ref===ref&&d.evidence.includes(line)),ref).toBe(true);
     expect(result.differences.find(d=>d.ref==="19:75:8:stop")?.evidence).toBe("different stop position in verse");
-    expect(result.differences.find(d=>d.ref==="75:3:4:stop")?.evidence).toContain("Ḥafṣ output retains a small-ṣilah madd");
+    // The Ḥafṣ engine now ends these like Warsh at a stop: no link on the hāʾ,
+    // a long final yāʾ, and an alif for the tanwīn on a hamzah.
+    for(const ref of ["75:3:4:stop","75:25:3:stop","56:37:2:stop"])expect(result.differences.some(d=>d.ref===ref),ref).toBe(false);
     expect(result.differences.find(d=>d.ref==="43:37:2:continue")?.evidence).toContain("1024");
-    expect(result.differences.find(d=>d.ref==="75:25:3:stop")?.evidence).toContain("moving final yāʾ");
-    expect(result.differences.find(d=>d.ref==="56:37:2:stop")?.evidence).toContain("stop ʿiwaḍ after");
     expect(result.differences.find(d=>d.ref==="106:5:2:continue")?.evidence).toContain("sakt boundary with stop līn");
     expect(result.differences.find(d=>d.ref==="20:29:1:continue")?.evidence).toContain("Ḥafṣ output retains final yāʾ");
     // This checks the comparison, not the correctness of either recitation.

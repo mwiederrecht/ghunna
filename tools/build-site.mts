@@ -101,7 +101,7 @@ function poemLines(path: string): Map<number, string> {
   const out = new Map<number, string>();
   for (const line of readFileSync(path, "utf8").replace(/\r\n/g, "\n").split("\n")) {
     const m = line.match(/^(\d+)\. (.+)$/);
-    if (m) out.set(Number(m[1]), m[2].replace(/\s*\*\*\*\s*/, " ۞ "));
+    if (m) out.set(Number(m[1]), m[2]!.replace(/\s*\*\*\*\s*/, " ۞ "));
   }
   return out;
 }

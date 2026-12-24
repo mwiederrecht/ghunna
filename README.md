@@ -151,12 +151,16 @@ qalqalah ṣughrā and kubrā.
 
 ## Known limits
 
-- The long a in the Name (ٱللَّه) is not written in the text and gets no madd label.
+- The long a in the Name (ٱللَّه) is not written in the text and gets no madd label,
+  joined or stopped on.
 - Tāʾ marbūṭah is read as hāʾ at a stop; no label says so.
 - The doubled or still mīm inside the names of the opening letters (as in الٓمٓ) gets
   no label of its own beyond the madd.
 - The labels at 11:41 and 41:44 cite al-Shāṭibiyyah and are not in `RULE_META`, which
   holds the 41 rules drawn from the two poems above.
+- A call sees one verse, so what joining it to the next verse does is not labelled.
+- Where two ways of reading a word are transmitted the engine gives one: al-ism (49:11),
+  ātāni at a stop (27:36), the optional silence at 69:28, rawm beside ishmām at 12:11.
 - One riwāyah only: Ḥafṣ ʿan ʿĀṣim by the way of al-Shāṭibiyyah.
 
 ## Project documents

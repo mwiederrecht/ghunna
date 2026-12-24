@@ -4,7 +4,6 @@ import type { Reading, ReadingItem } from "./phonology.js";
 import { emitRule } from "./reading-rules.js";
 import { isJalalahHeh } from "./article.js";
 import { isKnownFeminineOpenTa } from "./open-ta.js";
-import { isHadihiHa } from "./demonstrative-ha.js";
 
 /** The restricted approach to pronominal hāʾ excludes rawm/ishmām only
  * after u/i and their wāw/yāʾ. In the other contexts it is available even
@@ -21,9 +20,6 @@ export function haStopAvailable(reading: Reading, index: number): boolean {
     if (item.kind === "word-boundary" || item.kind === "verse-boundary") break;
     if (item.kind !== "omitted") earlier.push(item);
   }
-  // Hādhihi is a demonstrative, not the pronominal hāʾ governed by the
-  // disputed restriction. Its final kasrah admits rawm.
-  if (isHadihiHa(reading, index)) return true;
   const previous = earlier[0];
   if (previous?.kind === "vowel") return previous.vowel === "fatha";
   if (previous?.kind === "consonant" && previous.sakin) return previous.base !== WAW && previous.base !== YEH;

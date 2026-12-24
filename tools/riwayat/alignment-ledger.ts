@@ -51,6 +51,12 @@ export function compareHafsSources(tanzil:Word,independent:Word,nextIsBa:boolean
   return normalized.iqlab&&normalized.maddah?"both-signs":normalized.iqlab?"iqlab-sign":normalized.maddah?"maddah-sign":"different";
 }
 
+/** Nine verse ends (20:7 wa-akhfā) are written with a bare final yāʾ whose
+ * long ā Ḥafṣ sounds at the stop. */
+const isBareFinalYa=(word:Word,index:number)=>index===word.letters.length-1&&
+  [ALEF_MAKSURA,YEH].includes(word.letters[index]!.base)&&!word.letters[index]!.vowel&&word.letters[index-1]?.vowel==="fatha";
+const isLongVowel=(word:Word,index:number)=>isMaddLetter(word.letters,index)||isBareFinalYa(word,index);
+
 /** Find an inclination-family vowel at the same consonantal position as a
  * counted Ḥafṣ long vowel. This does not assert that the inclination rule is
  * correct; it separates the two engines' annotation conventions. */
@@ -63,17 +69,17 @@ function matchingInclinedVowel(target:Word,source:Word,wa:readonly Annotation[],
     if(!inclinationRules.has(a.rule)||a.range[0]>=target.end||a.range[1]<=target.start)continue;
     for(let i=0;i<target.letters.length;i++){
       const l=target.letters[i]!;
-      if(![ALEF,ALEF_MAKSURA,DAGGER_ALIF].includes(l.base)||target.letters[i+1]?.base===DAGGER_ALIF||
+      if(!([ALEF,ALEF_MAKSURA,DAGGER_ALIF].includes(l.base)||isBareFinalYa(target,i))||target.letters[i+1]?.base===DAGGER_ALIF||
         a.range[0]>l.start||a.range[1]<l.end||wa.some(m=>m.rule.startsWith("madd-")&&m.range[0]<=l.start&&m.range[1]>=l.end))continue;
       const position=targetShape.indexOf(l),direct=exactShape&&position>=0?sourceShape[position]:undefined;
       const directIndex=direct?source.letters.indexOf(direct):-1;
-      if(direct&&directIndex>=0&&isMaddLetter(source.letters,directIndex)&&
+      if(direct&&directIndex>=0&&isLongVowel(source,directIndex)&&
         ha.some(m=>m.rule.startsWith("madd-")&&m.range[0]>=source.start&&m.range[0]<=direct.start&&m.range[1]>=direct.end))return a;
       const prefix=strongPrefix(target,i);
       const matches:number[]=[];
       for(let j=0;j<source.letters.length;j++){
         const original=source.letters[j]!;
-        if(strongPrefix(source,j)!==prefix||!isMaddLetter(source.letters,j))continue;
+        if(strongPrefix(source,j)!==prefix||!isLongVowel(source,j))continue;
         if(ha.some(m=>m.rule.startsWith("madd-")&&m.range[0]>=source.start&&m.range[0]<=original.start&&m.range[1]>=original.end))matches.push(j);
       }
       if(matches.length===1)return a;
