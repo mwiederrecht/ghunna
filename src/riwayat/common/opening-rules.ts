@@ -36,6 +36,12 @@ export function openingRules(reading: Reading, params: RiwayahParams): Annotatio
       }
       out.push(annotation);
     }
+    if (nextName?.base === MEEM && (final === MEEM || final === NOON)) {
+      const annotation = emitRule(reading, "ghunnah-mushaddadah", nextName.origin, nextName.origin.range[1]);
+      annotation.derivation = "the initial mīm of this letter name carries the nasal sound of the preceding merger";
+      annotation.citation = { text: "shatibiyyah", lines: final === NOON ? [283] : [276] };
+      out.push(annotation);
+    }
     if (final !== NOON) return;
     if (nextName && YANMU.has(nextName.base)) {
       out.push(emitRule(reading, "idgham-bighunnah", name.origin, nextName.origin.range[1], nextName.base));

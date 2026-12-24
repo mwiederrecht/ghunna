@@ -23,8 +23,10 @@ export function mergerRules(reading: Reading, pairs: readonly MergerPair[]): { a
     if (item.kind !== "consonant" || item.opening || !item.sakin || item.geminated || item.article || item.base === NOON || item.base === MEEM) return;
     const next = nextConsonant(reading, index);
     if (!next || next.crossedSakt || next.crossedWasl) return;
-    if (item.lin && (next.external || next.sound.origin.word !== item.origin.word)) return;
     const base = consonantBase(next.sound);
+    // Līn wāw/yāʾ remains a consonant and can merge with its like. A madd
+    // carrier is represented as a vowel and never reaches this pass.
+    if (item.lin && (next.external || next.sound.origin.word !== item.origin.word) && item.base !== base) return;
     const pair = pairs.find((candidate) => candidate.first === item.base && candidate.second === base &&
       (!candidate.applies || candidate.applies(reading, item.origin, next.sound.origin)));
     const rule: HafsRuleId | undefined = item.base === base ? "idgham-mithlayn" : pair?.rule;

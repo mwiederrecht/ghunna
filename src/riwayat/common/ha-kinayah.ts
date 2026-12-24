@@ -2,6 +2,7 @@ import type { Annotation } from "../../annotation.js";
 import { HEH, WAW, YEH } from "../../chars.js";
 import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 import { nextConsonant } from "./reading-rules.js";
+import { isHadihiHa } from "./demonstrative-ha.js";
 
 /** The recitation supplies lexical membership and any sourced exceptions. */
 export interface HaKinayahPolicy {
@@ -77,7 +78,7 @@ export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Readin
 
 export function haKinayahRules(reading: Reading): Annotation[] {
   const chars = [...reading.text], out: Annotation[] = [];
-  for (const item of reading.items) {
+  for (const [index, item] of reading.items.entries()) {
     if (item.kind !== "consonant") continue;
     if (item.haKinayahStopDispute && item.haKinayahStopApproach) {
       const name = { arabic: "الروم والإشمام في هاء الضمير", transliteration: "rawm wa-ishmām fī hāʾ al-ḍamīr", english: "pronominal hāʾ stop approaches" };
@@ -89,11 +90,15 @@ export function haKinayahRules(reading: Reading): Annotation[] {
     }
     if (!item.haKinayah) continue;
     const sila = item.haKinayah === "sila";
-    const name = sila ? { arabic: "صلة هاء الكناية", transliteration: "ṣilat hāʾ al-kināyah", english: "linked pronominal hāʾ" } :
+    // Ordinary qaṣr remains represented in the reading; report it only when
+    // a sourced exception or transmitted alternative makes it informative.
+    if (!sila && !item.haKinayahOptions && !item.haKinayahLines) continue;
+    const demonstrative = sila && isHadihiHa(reading, index);
+    const name = demonstrative ? { arabic: "صلة هاء هذه", transliteration: "ṣilat hāʾ hādhihi", english: "linked demonstrative hāʾ" } : sila ? { arabic: "صلة هاء الكناية", transliteration: "ṣilat hāʾ al-kināyah", english: "linked pronominal hāʾ" } :
       { arabic: "قصر هاء الكناية", transliteration: "qaṣr hāʾ al-kināyah", english: "unlinked pronominal hāʾ" };
     out.push({ rule: sila ? "sila-ha-kinayah" : "qasr-ha-kinayah", name, range: [item.origin.range[0], item.origin.range[1]],
       trigger: { letters: chars.slice(...item.origin.range).join(""), description: name.english },
-      derivation: sila ? "the pronominal hāʾ is linked by the vowel selected by its context and recitation" : "the pronominal hāʾ is not linked in this context",
+      derivation: demonstrative ? "the demonstrative hāʾ links before a moving sound, as in Ibn Barrī's al-Durar line 55" : sila ? "the pronominal hāʾ is linked by the vowel selected by its context and recitation" : "the pronominal hāʾ is not linked in this context",
       citation: { text: "shatibiyyah", lines: item.haKinayahLines ? [...item.haKinayahLines] : [158, 159] }, waqfDependent: true, confidence: "certain",
       ...(item.haKinayahOptions ? { wajh: { selected: item.haKinayah, options: [...item.haKinayahOptions] } } : {}) });
   }

@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
+import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZAT_WASL, HAMZA_FAMILY, HEH, KHAH, LAM, MEEM, NOON, REH, SMALL_YEH, TAH, TEH, TEH_MARBUTA, THEH, THAL, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 import { isLinkingSakinParticle } from "../common/linking-sakin.js";
@@ -9,6 +9,7 @@ import { qalunAimmahHamzah } from "./aimmah.js";
 import { qalunHamzaWaw } from "./hamza-waw.js";
 import { qalunSeparators } from "./separators.js";
 import { qalunHuzn } from "./huzn-farsh.js";
+import { qalunAyyamSeats } from "./ayyam.js";
 
 export function alignWord(target: readonly ReadingPosition[], source: Word | undefined, ref: { surah: number; ayah: number } | undefined,
   start: boolean, inniYah?: number, next?: ReadingPosition, nextSource?: Word, previousSource?: Word): { positions?: ReadingPosition[]; reason?: string } {
@@ -91,6 +92,7 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
   const vowelFarsh = qalunVowelFarsh(target, source);
   const huzuwan = qalunHuzuwan(target, source);
   const huzn = qalunHuzn(target, source);
+  const ayyam = qalunAyyamSeats(target, source);
   // The North African spelling may place fatḥ tanwīn on its alif seat;
   // the independently aligned word places it on the preceding consonant.
   const n = target.length, final = target[n - 1], penultimate = target[n - 2];
@@ -106,6 +108,15 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     final.vowel === "fatha" && !final.tanwin && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
   for (let i = 0; i < target.length; i++) {
     let p = target[i]!, original = source.letters[i]!;
+    if (i === ayyam) { positions.push({ ...p, silent: "always" }); continue; }
+    if (ayyam !== undefined && i === ayyam + 1) {
+      positions.push({ ...p, vowel: "fatha", shadda: true, silent: null }); continue;
+    }
+    if (i === 0 && p.base === WAW && !p.vowel && original.base === WAW && original.vowel === "fatha" &&
+        target[1]?.base === AIN && source.letters[1]?.base === AIN && source.letters[1]?.vowel === "fatha" &&
+        target[2]?.base === LAM && source.letters[2]?.base === LAM && source.letters[2]?.vowel === "fatha" &&
+        target[3]?.base === ALEF_MAKSURA && source.letters[3]?.base === ALEF_MAKSURA && target.length === 4)
+      p = { ...p, vowel: "fatha" };
     if ((shiftedTanwin || shiftedSeatVowel) && i === n - 2) p = { ...p, tanwin: "fath" };
     if (shiftedTanwin && i === n - 1) p = { ...p, tanwin: null };
     if (shiftedSeatVowel && i === n - 1) p = { ...p, vowel: null };
@@ -176,8 +187,8 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     // The alif in anā has connection- and recitation-specific behavior.
     const prefix = source.letters[0] && [WAW, FEH].includes(source.letters[0]!.base) ? 1 : 0;
     if (p.base === ALEF && i === prefix + 2 && target.length === prefix + 3 &&
-        !!source.letters[prefix] && HAMZA_FAMILY.has(source.letters[prefix]!.base) &&
-        source.letters[prefix + 1]?.base === NOON && source.letters[prefix + 1]?.vowel === "fatha") {
+        !!source.letters[prefix] && HAMZA_FAMILY.has(source.letters[prefix]!.base) && source.letters[prefix]!.vowel === "fatha" &&
+        source.letters[prefix + 1]?.base === NOON && source.letters[prefix + 1]?.vowel === "fatha" && !source.letters[prefix + 1]?.shadda) {
       positions.push({ ...p, silent: "wasl", lexeme: "ana" });
       continue;
     }

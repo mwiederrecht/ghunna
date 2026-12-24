@@ -1,4 +1,4 @@
-import { AIN, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, FEH, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, NOON, TEH, WAW, YEH } from "../../chars.js";
+import { AIN, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, FEH, HAH, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, NOON, TEH, WAW, YEH } from "../../chars.js";
 import type { Reading, SoundOrigin } from "./phonology.js";
 import type { MimJamPolicy } from "./mim-jam.js";
 import { nextConsonant } from "./reading-rules.js";
@@ -39,6 +39,12 @@ export const PRONOMINAL_MIM: MimJamPolicy = {
     if (!vowel || vowel.kind !== "vowel" || vowel.length !== "short" || !suffix || suffix.kind !== "consonant" ||
         suffix.origin.word !== origin.word || vowel.origin.word !== origin.word || suffix.origin.letter + 1 !== origin.letter ||
         vowel.origin.letter !== suffix.origin.letter) return false;
+    // In ḥ-k-m the kāf is a root consonant, not the kāf of -kum. Its
+    // preceding ḥāʾ is intrinsically sākin (fa-ḥkum, yaḥkum, uḥkum).
+    if (suffix.base === KAF) {
+      const before = reading.items.slice(0, index - 2).filter((item) => item.kind === "consonant" && item.origin.word === origin.word).at(-1);
+      if (before?.kind === "consonant" && before.base === HAH && before.sourceVowel == null && before.sakin) return false;
+    }
     for (let i = index + 1; i < reading.items.length; i++) {
       const item = reading.items[i]!;
       if (item.kind === "word-boundary" || item.kind === "verse-boundary") break;

@@ -129,6 +129,8 @@ export interface InWordHamzaPair {
 export interface CrossHamzaPair {
   readonly first: SoundOrigin;
   readonly second: SoundOrigin;
+  /** Which word carries the changed sound. */
+  readonly changed?: "first" | "second";
   readonly selected: string;
   readonly options: readonly string[];
   readonly poemLines: readonly number[];

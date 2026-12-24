@@ -47,6 +47,7 @@ import { QALUN_NUZZILA_ANJAYTANA } from "./nuzzila-anjaytana.js";
 import { QALUN_NUSHUR_FARSH } from "./nushur-farsh.js";
 import { QALUN_SAD_SHURA_FARSH } from "./sad-shura-farsh.js";
 import { QALUN_AW_AMINA } from "./aw-amina.js";
+import { QALUN_NUR_GHADIBA } from "./nur-ghadiba.js";
 import { WordTableIndex } from "./word-index.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }> & {
@@ -101,6 +102,7 @@ tables.add(QALUN_NUZZILA_ANJAYTANA, qalunBaqarahFarsh);
 tables.add(QALUN_NUSHUR_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_SAD_SHURA_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_AW_AMINA, qalunBaqarahFarsh);
+tables.add(QALUN_NUR_GHADIBA, qalunBaqarahFarsh);
 
 /** Resolve every table entry for a verse, including multiple entries in the
  * same verse, using this recitation's own word indices. */

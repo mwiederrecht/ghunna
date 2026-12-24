@@ -173,7 +173,7 @@ export const WARSH_AZRAQ: RiwayahParams = {
   maddMunfasil: 6, maddMuttasil: 6, maddLazim: 6, saktSites: [], inputProfile: "kfgqpc", maddLinMahmuz: 4, maddBadal: 4, dhawatAlYa: "taqlil", noonQalam: "idgham", doubleHamzaFath: "ibdal", sawatLin: "qasr", maddArid: 6, fawatihAyn: 6, jarJabbar: "taqlil", surahBoundary: "sakt",
 };
 
-/** Parameter descriptor only: Qālūn annotation is not yet registered. */
+/** Experimental partial Qālūn implementation. */
 export const QALUN: RiwayahParams = {
   id: "qalun-abu-nashit-shatibiyyah",
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },

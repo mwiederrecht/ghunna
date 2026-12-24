@@ -23,9 +23,11 @@ import { qalunSurahJoin } from "./surah-join.js";
 import { QALUN_MERGER_PAIRS } from "./mergers.js";
 import { withHadihiSila } from "../common/demonstrative-ha.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
+import { clearConsonantRules } from "../common/clear-consonants.js";
+import { qalunClearConsonants } from "./clear-consonants.js";
 
-/** Experimental composition for corpus evaluation. It is deliberately not
- * registered until the unresolved-word and neighbour-alignment audits pass. */
+/** Experimental composition; unsupported lexical readings remain explicit
+ * in the reader and must not be treated as established. */
 export const QALUN_PROFILE: SharedProfile = {
   inputProfile: "kfgqpc",
   read: qalunReading,
@@ -43,7 +45,7 @@ export const QALUN_PROFILE: SharedProfile = {
     (reading, params) => withMergerPartners(reading, QALUN_MERGER_PAIRS, params),
   ],
   passes: [...sharedRulePasses(QALUN_MERGER_PAIRS), mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
-    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin],
+    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin, (reading) => clearConsonantRules(reading, qalunClearConsonants)],
 };
 
 export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] {

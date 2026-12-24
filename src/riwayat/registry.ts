@@ -6,11 +6,13 @@ import type { Annotation } from "../annotation.js";
 import type { AnnotateOptions } from "../engine.js";
 import type { TokenizedVerse } from "../tokenizer.js";
 import { annotateWarshPartial } from "./warsh/engine.js";
+import { annotateQalunPartial } from "./qalun/engine.js";
 
 export type RiwayahPass = (verse: TokenizedVerse, opts: AnnotateOptions) => Annotation[];
 
 const PASSES: Readonly<Record<string, RiwayahPass>> = {
   "warsh-azraq-shatibiyyah": annotateWarshPartial,
+  "qalun-abu-nashit-shatibiyyah": annotateQalunPartial,
 };
 
 export const riwayahPass = (id: string | undefined): RiwayahPass | undefined =>

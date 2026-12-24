@@ -1,0 +1,27 @@
+import { BEH, DAD, DAL, FEH, GHAIN, HAH, HEH, JEEM, KAF, KHAH, LAM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, ZAH, ZAIN } from "../../chars.js";
+import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
+
+/** Clear readings of Nāfiʿ/Qālūn, al-Wāfī 259–269 and 279–280. The
+ * predicates identify the lexical words from sounded consonants, never
+ * from the print's assimilation marks. */
+export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, second) => {
+  const bases = reading.items.filter((item) => "origin" in item && item.origin.word === first.origin.word &&
+    (item.kind === "consonant" || item.kind === "hamzah")).map((item) => item.kind === "consonant" ? item.base : -1);
+  const forms = [bases];
+  if (bases.length && [WAW, FEH].includes(bases[0]!)) forms.push(bases.slice(1));
+  const is = (...word: number[]) => forms.some((form) => form.length === word.length && form.every((base, i) => base === word[i]));
+  const suffix = (...ending: number[]) => forms.some((form) => form.length >= ending.length && ending.every((base, i) => form[form.length - ending.length + i] === base));
+  if (first.base === THAL && is(-1, THAL) && [TEH, ZAIN, SAD, DAL, SEEN, JEEM].includes(second.base))
+    return { poemLines: [259, 260, 261], description: "Nāfiʿ reads the dhāl of idh clearly before this consonant" };
+  if (first.base === DAL && (is(QAF, DAL) || is(LAM, QAF, DAL)) && [SEEN, THAL, DAD, ZAH, ZAIN, JEEM, SAD, SHEEN].includes(second.base))
+    return { poemLines: [262, 263, 264, 265], description: "Qālūn reads the dāl of qad clearly before this consonant" };
+  if (first.base === LAM && (is(BEH, LAM) || is(HEH, LAM)) && [TEH, THEH, ZAH, ZAIN, SEEN, NOON, TAH, DAD].includes(second.base))
+    return { poemLines: [270, 271, 272, 273], description: "Nāfiʿ reads the lām of bal or hal clearly before this consonant" };
+  const feminine = is(-1, NOON, BEH, TEH, TEH) || is(KAF, THAL, BEH, TEH) || is(HAH, SAD, REH, TEH) ||
+    is(KHAH, BEH, TEH) || is(KAF, NOON, TEH) || is(NOON, DAD, JEEM, TEH);
+  if (first.base === TEH && feminine && [SEEN, THEH, SAD, ZAIN, ZAH, JEEM].includes(second.base))
+    return { poemLines: [266, 267, 268, 269], description: "Qālūn reads this feminine verbal tāʾ clearly before the following consonant" };
+  if (first.base === REH && second.base === LAM && (suffix(GHAIN, FEH, REH) || suffix(SAD, BEH, REH)))
+    return { poemLines: [279, 280], description: "Nāfiʿ reads this jussive rāʾ clearly before lām" };
+  return undefined;
+};

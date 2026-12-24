@@ -1,7 +1,7 @@
 # Shared recitation core
 
-The shared reader is **experimental and incomplete**. It is not registered for
-Qālūn, and Ḥafṣ continues to use its existing engine. In particular, a reading
+The shared reader is **experimental and incomplete**. Qālūn is registered as an
+experimental profile, and Ḥafṣ continues to use its existing engine. A reading
 can contain `unresolved` events; some fresh-start vowels, cross-verse
 junctions, merger realizations and rule families are not yet established.
 
@@ -96,10 +96,11 @@ tables. The Qālūn folder currently supplies partial policies for general
 hamzah patterns, bi-s-sūʾi illā, ʿādan al-ūlā, al-tawrāh, hār, anā,
 selected hāʾ words, reduced vowels and yāʾ readings. Exceptional words and
 the full farsh remain open. `qalunReading` deliberately marks words unresolved if its
-independent alignment cannot establish an ordinary reading. It is not yet a
-production Qālūn profile. `qalun/engine.ts` composes the currently implemented
-transforms and `sharedRulePasses` for corpus evaluation, but remains outside
-the public registry while unresolved words and neighbor inputs remain open.
+independent alignment cannot establish an ordinary reading. `qalun/engine.ts`
+composes the currently implemented transforms and `sharedRulePasses`; the
+registered profile remains experimental while unresolved words remain.
+`annotateVerse` supplies the selected corpus's aligned neighboring words to the
+shared entry point, so connected verse boundaries can be read in both directions.
 Ordinary aligned-word reconstruction lives in `qalun/align-word.ts`; the
 reader composes it with separately indexed, source-cited word tables.
 `special-mergers.ts` applies sourced positional

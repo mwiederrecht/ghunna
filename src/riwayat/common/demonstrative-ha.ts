@@ -40,6 +40,7 @@ export function withHadihiSila(reading: Reading): Reading {
     const next = nextConsonant(reading, after);
     if (!next || next.crossedSakt) return;
     const link = !next.crossedWasl && (next.sound.kind === "hamzah" ? next.sound.vowel !== null : !next.sound.sakin && !next.sound.geminated);
+    if (link) replacements.set(index, { ...item, haKinayah: "sila", haKinayahLines: [158] });
     if (link && existing < 0) insertions.set(after, { kind: "vowel", origin: item.origin, vowel: "kasra", length: "long", cause: "sila-ha" });
     else if (!link && existing >= 0) {
       const previous = reading.items[existing]!;

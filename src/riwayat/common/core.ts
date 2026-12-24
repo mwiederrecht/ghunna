@@ -88,7 +88,11 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateO
         ...(previousOpts.verseRef ? { verseRef: previousOpts.verseRef } : {}) }, params);
       return applyReadingPasses(openingMimJunction(connected, params), params, profile.transforms ?? []);
     })() : undefined;
-    const connected = crossVerseJunction({ ...initial, ...(preceding ? { preceding } : {}) }, params);
+    // A predecessor's cross-word transforms may change the first sound of
+    // this verse (for example, the second of two hamzahs). Carry those
+    // resolved sounds into this verse while keeping their local origins.
+    const contextual = preceding?.following ? { ...initial, items: preceding.following.items } : initial;
+    const connected = crossVerseJunction({ ...contextual, ...(preceding ? { preceding } : {}) }, params);
     const reading = applyReadingPasses(openingMimJunction(connected, params), params, profile.transforms ?? []);
     return applyRulePasses(reading, params, profile.passes).sort((a, b) => a.range[0] - b.range[0] || a.range[1] - b.range[1]);
   });

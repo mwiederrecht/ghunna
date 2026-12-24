@@ -33,4 +33,8 @@ export const POSSESSIVE_HA_FAMILIES: readonly { readonly bases: readonly number[
   { bases: [-1, JEEM, LAM] }, // ajal
   { bases: [YEH, DAL] }, // yad
   { bases: [MEEM, LAM, KAF] }, // mulk
+  { bases: [MEEM, LAM] }, // māl
+  { bases: [WAW, LAM, YEH], doubled: [2] }, // waliyy
+  { bases: [NOON, SAD, REH] }, // naṣr
+  { bases: [WAW, HAH, DAL] }, // waḥd
 ];

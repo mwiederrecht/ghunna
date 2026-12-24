@@ -10,6 +10,7 @@ import { CORPUS_LINES } from "./corpus-data.js";
 import { annotate, annotateTokens, type AnnotateOptions } from "./engine.js";
 import { HAFS_SHATIBIYYAH, type RiwayahParams } from "./riwayah.js";
 import type { RiwayahCorpus } from "./riwayat/common/kfgqpc-corpus.js";
+import type { SharedAnnotateOptions } from "./riwayat/common/core.js";
 import { alignedTanzilWords } from "./riwayat/common/verse-alignment.js";
 import { tokenize, type TokenizedVerse } from "./tokenizer.js";
 
@@ -93,11 +94,15 @@ export function annotateVerse(
   }
   const aligned = riwayah.inputProfile === "kfgqpc" && opts.corpus ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah) : undefined;
   const previousAligned = aligned && opts.corpus && precedingText && ayah > 1 ? alignedTanzilWords(opts.corpus, loadCorpus(), surah, ayah - 1) : undefined;
+  const followingAligned = aligned && opts.corpus && followingText ? alignedTanzilWords(opts.corpus, loadCorpus(),
+    nextInSurah !== undefined ? surah : surah + 1, nextInSurah !== undefined ? ayah + 1 : 1) : undefined;
   const previousIndex = prepared?.previousIndex ?? (precedingText ? tokenize(precedingText, { profile: "kfgqpc" }).words.length - 1 : -1);
   const alignedPrevious = previousAligned?.[previousIndex];
-  const engineOpts: AnnotateOptions = {
+  const engineOpts: AnnotateOptions & SharedAnnotateOptions = {
     ...(alignedPrevious ? { alignedPreviousWord: alignedPrevious } : {}),
     ...(aligned !== undefined ? { alignedSourceWords: aligned } : {}),
+    ...(followingAligned !== undefined ? { alignedFollowingWords: followingAligned } : {}),
+    ...(previousAligned !== undefined ? { alignedPrecedingWords: previousAligned } : {}),
     ...(riwayah.inputProfile === "kfgqpc" ? { riwayah } : {}),
     ...(riwayah.inputProfile === "kfgqpc" ? { verseRef: { surah, ayah } } : {}),
     ...(followingText !== undefined ? { followingText } : {}),
