@@ -442,7 +442,9 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
         (prev.base === HAMZAT_WASL && !isRootLam(w.letters, p.idx)) ||
         // alif-less forms: لِلنَّاسِ (li- prefix), وَلَلدَّارُ (emphatic la-),
         // and the istifhām contraction ءَآلذَّكَرَيْنِ (plain alif seat)
-        (prev.base === LAM && (prev.vowel === "kasra" || prev.vowel === "fatha")) ||
+        // (only at the head of the word: the lāms of يُضْلِلْهُ, 6:39, are the root's)
+        (prev.base === LAM && (prev.vowel === "kasra" || prev.vowel === "fatha") &&
+          (p.idx === 1 || (p.idx === 2 && (w.letters[0]!.base === WAW || w.letters[0]!.base === FEH)))) ||
         (prev.base === ALEF && prev.vowel === null);
       if (isArticle) {
         const nl = p.idx + 1 < w.letters.length ? w.letters[p.idx + 1]! : null;
