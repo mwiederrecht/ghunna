@@ -94,6 +94,23 @@ export function waslHamza(reading: Reading): Reading {
   return choices.length ? { ...reading, items, lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] } : reading;
 }
 
+/** The article or the Name after an interrogative hamza (192 to 194), and
+ * al-sihr in Yunus 81, which he reads as a question (751): the connecting
+ * hamza becomes an alif of six counts, or is softened without one. */
+export function interrogativeWasl(reading: Reading, params: RiwayahParams): Reading {
+  const targets = new Map(soundedWords(reading).filter((w) => /^ʾā(?:lʾāna|lllahu|lḏḏakarayni|lssiḥru)$/u.test(straight(w.text))).map((w) => [w.index, w.letters[1]!]));
+  if (!targets.size) return reading;
+  const selected = params.interrogativeWasl ?? "ibdal", choices: LexicalChoice[] = [];
+  if (selected !== "ibdal" && selected !== "tashil") throw new RangeError("interrogativeWasl must be ibdal or tashil");
+  const items = reading.items.map((item): ReadingItem => {
+    if (item.kind !== "vowel" || item.length !== "long" || targets.get(item.origin.word) !== item.origin.letter) return item;
+    choices.push({ origin: item.origin, rule: "hamzatayn-kalima", name: { arabic: "همزة الوصل بعد الاستفهام", transliteration: "hamzat al-waṣl", english: "interrogative before the article" },
+      selected, options: ["ibdal", "tashil"], poemLines: [192, 193, 194], description: "The interrogative precedes the article. Replace waṣl with a six-count alif or soften the hamzah." });
+    return selected === "ibdal" ? item : { kind: "hamzah", state: "softened", origin: item.origin, base: ALEF, vowel: "fatha" };
+  });
+  return { ...reading, items, lexicalChoices: [...reading.lexicalChoices ?? [], ...choices] };
+}
+
 /** Inclination (291 to 338, 546, 646 to 649, 738 to 741). */
 export function withAbuAmrInclinations(who: Transmitter, reading: Reading, params: RiwayahParams): Reading {
   const ref = reading.verseRef;
@@ -213,4 +230,3 @@ export function raLamChoice(who: Transmitter, reading: Reading, params: RiwayahP
   });
   return choices.length ? { ...reading, mergerChoices: [...reading.mergerChoices ?? [], ...choices] } : reading;
 }
-void ALEF;
