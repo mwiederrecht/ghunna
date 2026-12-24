@@ -5,7 +5,8 @@
  * printed in a muṣḥaf. A caller must resolve word identity and morphology,
  * and apply earlier sound-changing treatments before invoking this function.
  */
-export type Transmitter = "duri" | "susi";
+import type { Transmitter } from "./word-readings.js";
+export type { Transmitter };
 export type Vowel = "a" | "i" | "u" | "sukun";
 export type Before = "moving" | "consonant-sukun" | "long-vowel" | "lin" | "none";
 

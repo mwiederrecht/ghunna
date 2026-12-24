@@ -33,7 +33,7 @@ describe("Abu Amr: two moving hamzas in one word", () => {
   it("inserts the separator except in aimma and preserves both damma choices", () => {
     expect(twoHamzasInWord({ secondVowel: "a", lexicalCase: "ordinary" })).toMatchObject({ second: "tashil", separatorLengths: [2] });
     expect(twoHamzasInWord({ secondVowel: "i", lexicalCase: "ordinary" })).toMatchObject({ separatorLengths: [2] });
-    expect(twoHamzasInWord({ secondVowel: "u", lexicalCase: "ordinary" })).toMatchObject({ separatorLengths: [2, 0] });
+    expect(twoHamzasInWord({ secondVowel: "u", lexicalCase: "ordinary" })).toMatchObject({ separatorLengths: [0, 2] });
     expect(twoHamzasInWord({ secondVowel: "i", lexicalCase: "aimma" })).toMatchObject({ separatorLengths: [0], lines: [199] });
   });
   it("does not insert an alif in the three interrogative a-amantum passages (189–194)", () => {

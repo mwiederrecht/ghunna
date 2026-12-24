@@ -71,6 +71,8 @@ export function twoHamzasInWord(input: {
     if (input.secondVowel !== "a") throw new RangeError("aalihatuna has fatha on its second hamza");
     return { second: "tashil", separatorLengths: [0], thirdHamza: "replace-with-alif", lines: [194, 225, 1026] };
   }
-  if (input.secondVowel === "u") return { second: "tashil", separatorLengths: [2, 0], lines: [200, 201] };
+  // Two ways (200). Al-Taysir gives only the one without the alif, and al-Nashr
+  // I 374 to 375 has it from most of those who teach it, so it stands first.
+  if (input.secondVowel === "u") return { second: "tashil", separatorLengths: [0, 2], lines: [200, 201] };
   return { second: "tashil", separatorLengths: [2], lines: [196, 197, 198] };
 }

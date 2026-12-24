@@ -1,5 +1,4 @@
 import type { Transmitter } from "./great-idgham.js";
-import { yaBushraya } from "./yusuf-farsh.js";
 
 /** These categories are lexical/morphological analyses, not printed signs.
  * The caller must establish the conditions in al-Wāfī (including an original
@@ -53,7 +52,8 @@ export function inclination(input: InclinationInput): InclinationResult {
     lines:[309,310], disagreements:[],
   };
   if (c === "bushraya") return {
-    kind:"reading", options:yaBushraya(input.connected)[t].map(quality =>
+    // Three ways for both transmitters. Fath is preferred (776).
+    kind:"reading", options:(["fath", "imala", "taqlil"] as const).map(quality =>
       option({alif:"present", quality, ra:quality})), lines:[775,776], disagreements:[],
   };
   if (c === "adra") return {
@@ -113,12 +113,14 @@ export function inclination(input: InclinationInput): InclinationResult {
   const followingAlif = input.alifFollowedByAttachedPronoun ? "moving" : input.following;
   if (input.connected && followingAlif === "unknown") return { kind: "undecided", reason: "following sound is not supplied", lines };
   if (input.connected && followingAlif === "sakin") {
-    const opts = [option({ alif: "elided", ra: finalAfterRa ? "fath" : "not-applicable", jalala: input.followingIsJalala ? "tafkhim" : "not-applicable" })];
-    if (finalAfterRa && t === "susi") {
-      opts.push(option({ alif: "elided", ra: "imala", jalala: input.followingIsJalala ? "tafkhim" : "not-applicable" }));
-      if (input.followingIsJalala) opts.push(option({ alif: "elided", ra: "imala", jalala: "tarqiq" }));
-    }
-    return { kind: "reading", options: opts, lines: [...lines, 335, 336], disagreements: [] };
+    const straight = option({ alif: "elided", ra: finalAfterRa ? "fath" : "not-applicable", jalala: input.followingIsJalala ? "tafkhim" : "not-applicable" });
+    if (!(finalAfterRa && t === "susi")) return { kind: "reading", options: [straight], lines: [...lines, 335, 336], disagreements: [] };
+    // 335 gives al-Susi two ways in the ra. The inclined one stands first: by
+    // al-Nashr II 77 al-Dani read it so and gives no other in al-Taysir.
+    const opts: InclinationOption[] = [];
+    opts.push(option({ alif: "elided", ra: "imala", jalala: input.followingIsJalala ? "tafkhim" : "not-applicable" }));
+    if (input.followingIsJalala) opts.push(option({ alif: "elided", ra: "imala", jalala: "tarqiq" }));
+    return { kind: "reading", options: [...opts, straight], lines: [...lines, 335, 336], disagreements: [] };
   }
   const quality = finalAfterRa ? "imala" : c === "duri-four-words" && t === "susi" ? "fath" : "taqlil";
   return { kind: "reading", options: [option({ alif: "present", quality, ra: finalAfterRa ? "imala" : "not-applicable" })], lines, disagreements: [] };

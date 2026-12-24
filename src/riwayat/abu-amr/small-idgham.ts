@@ -7,7 +7,7 @@ export type SmallIdghamCase =
   | "jussive-or-imperative-ba" | "jussive-or-imperative-ra" | "udh-tu" | "nabadh-tu" | "urithtumuha"
   | "yurid-thawab" | "labith-tu" | "akhadh-tu" | "irkab-maana"
   | "yalhath-dhalika" | "yuadhdhib-man-baqara" | "maliyah-halak"
-  | "yasin-wal-quran" | "nun-wal-qalam" | "ta-sin-mim";
+  | "sad-dhikr" | "yasin-wal-quran" | "nun-wal-qalam" | "ta-sin-mim";
 export interface SmallIdghamInput {
   transmitter: Transmitter;
   case: SmallIdghamCase;
@@ -62,6 +62,8 @@ export function smallIdgham(x: SmallIdghamInput): SmallIdghamResult {
     case "akhadh-tu": return a === "ذ" && b === "ت" ? reading([281, 282, 283, 284, 285]) : none(281, 282, 283, 284, 285);
     case "irkab-maana": case "yuadhdhib-man-baqara": return a === "ب" && b === "م" ? reading([281, 282, 283, 284, 285]) : none(281, 282, 283, 284, 285);
     case "yalhath-dhalika": return a === "ث" && b === "ذ" ? reading([281, 282, 283, 284, 285]) : none(281, 282, 283, 284, 285);
+    // The letter sad that ends the opening of Maryam, before dhikru rahmati (282).
+    case "sad-dhikr": return a === "د" && b === "ذ" ? reading([282]) : none(282);
     case "yasin-wal-quran": case "nun-wal-qalam":
       return a === "ن" && b === "و" ? reading([281, 282, 283, 284, 285], ["izhar"]) : none(281, 282, 283, 284, 285);
     case "ta-sin-mim": return a === "ن" && b === "م" ? reading([281, 282, 283, 284, 285]) : none(281, 282, 283, 284, 285);

@@ -57,10 +57,10 @@ describe("Abu Amr: selected inclination contexts", () => {
   });
   it("deletes the alif before a sakin and restores its quality at a stop", () => {
     const context = { lexicalCase: "eligible-final-alif-after-ra" as const, following: "sakin" as const };
-    expect(inclination(input(context))).toMatchObject({ options: [{ alif: "elided", ra: "fath" }, { alif: "elided", ra: "imala" }] });
+    expect(inclination(input(context))).toMatchObject({ options: [{ alif: "elided", ra: "imala" }, { alif: "elided", ra: "fath" }] });
     expect(inclination(input({ ...context, connected: false }))).toMatchObject({ options: [{ alif: "present", quality: "imala" }] });
     expect(inclination(input({ ...context, transmitter: "duri" }))).toMatchObject({ options: [{ alif: "elided", ra: "fath" }] });
-    expect(inclination(input({ ...context, followingIsJalala: true }))).toMatchObject({ options: [{ ra: "fath", jalala: "tafkhim" }, { ra: "imala", jalala: "tafkhim" }, { ra: "imala", jalala: "tarqiq" }] });
+    expect(inclination(input({ ...context, followingIsJalala: true }))).toMatchObject({ options: [{ ra: "imala", jalala: "tafkhim" }, { ra: "imala", jalala: "tarqiq" }, { ra: "fath", jalala: "tafkhim" }] });
   });
   it("does not infer a following sound or incline tanwin replacement", () => {
     expect(inclination(input({ following: "unknown" })).kind).toBe("undecided");

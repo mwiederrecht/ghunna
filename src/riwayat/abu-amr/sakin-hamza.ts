@@ -114,7 +114,7 @@ export function hamzaException(key: string, index: number, surah: number, underl
     key === "اقرء" ? "iqra" :
     /^(?:وتءوي|تءويه)$/u.test(key) ? "tuwi" :
     key === "ورءيا" && surah === 19 ? "riyan" :
-    key === "مءصدة" ? "musada" :
+    /^مءصد[ةت]$/u.test(key) ? "musada" :
     key === "بارءكم" ? "barikum" : undefined;
   return SAKIN_HAMZA_EXCEPTION_FAMILIES.find(x => x.family === family);
 }

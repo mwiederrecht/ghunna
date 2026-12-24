@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { greatIdgham, greatIdghamCombinations, type GreatIdghamInput } from "../src/riwayat/abu-amr/great-idgham.js";
-import { NAMED_IDENTICAL_CASES, OPTIONAL_TA_NEAR_SCOPES } from "../src/riwayat/abu-amr/great-idgham-sites.js";
+import { greatIdghamSites } from "../src/riwayat/abu-amr/great-idgham-sites.js";
 
 const input = (overrides: Partial<GreatIdghamInput> = {}): GreatIdghamInput => ({
   transmitter: "susi", boundary: "between-words", connected: true,
@@ -45,15 +45,18 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
       expect(greatIdgham(input({ first, second, lexicalCase: "deleted-root-letter" }))).toMatchObject({ readings: ["idgham", "izhar"] });
     expect(greatIdgham(input({ first: "س", second: "ش", lexicalCase: "ras-shayban" }))).toMatchObject({ readings: ["idgham", "izhar"] });
   });
-  it("retains the source-named exceptions and their transmitter readings", () => {
-    expect(NAMED_IDENTICAL_CASES.filter(site => site.lexicalCase === "deleted-root-letter").map(site => site.id)).toEqual(["yabtaghi-ghayra", "yaku-kadhiban", "yakhlu-lakum"]);
-    expect(NAMED_IDENTICAL_CASES.find(site => site.id === "huwa-sakin-ha-before-waw")?.surahs).toEqual([6, 16, 42]);
-    for (const site of NAMED_IDENTICAL_CASES) {
-      const decision = greatIdgham(input({ first: site.first, second: site.second, lexicalCase: site.lexicalCase }));
-      if (site.id === "yahzunka-kufruhu") expect(decision.kind).toBe("none");
-      else expect(decision).toMatchObject({ kind: "reading", readings: site.susi });
-      expect(site.duri).toEqual(["izhar"]);
-    }
+  it("finds the named words from their sounds", () => {
+    const readings = (phrase: string, stopAfterFirst = false) => [...greatIdghamSites(phrase.split(" ").map((sounds, i) =>
+      ({ ref: [0, 0, i] as const, sounds, joinNext: !stopAfterFirst })), "susi")].map(s => s.decision.options.some(o => o.outcome === "izhar") ? "both" : "merged");
+    // 122 to 125, 129, 138, 146 to 148
+    expect(readings("yaḥzunka kufruhū")).toEqual([]);
+    for (const both of ["yabtaġi ġayra", "yaku kāḏiban", "yaḫlu lakum", "lttawrāta ṯumma", "lzzakāta ṯumma", "waʾāti ḏā", "waltāti ṭāʾifatun", "jīti šayʾan", "lrrāsu šayban"])
+      expect(readings(both), both).toEqual(["both"]);
+    for (const one of ["yāqawmi mā", "yāqawmi man", "ʾāla lūṭin", "huwa walmalāʾikatu", "wahwa waliyyuhum", "qāla rabbi", "wanaḥnu lahū", "yuʿaḏḏibu man", "ʾinnahū huwa"])
+      expect(readings(one), one).toEqual(["merged"]);
+    for (const none of ["yuʾta saʿatan", "jiʾta šayʾan", "kunta ṯāwiyan", "daḫalta jannataka", "naḏīrun lakum", "ʾilayka qāla", "yaqūla rabbi", "yakūnu lahū", "sanaktubu mā", "wasāribun binnahāri"])
+      expect(readings(none), none).toEqual([]);
+    expect(readings("qāla rabbi", true)).toEqual([]);
   });
   it("limits same-word cases and checks the preceding sound for qaf-kaf", () => {
     const same = { boundary: "within-word" as const, first: "ك", second: "ك" };
@@ -69,13 +72,6 @@ describe("Abu Amr: great idgham on underlying sounds", () => {
     expect(greatIdgham(input({ first: "د", second: "ت", firstVowel: "a", before: "consonant-sukun" })).kind).toBe("reading");
     expect(greatIdgham(input({ first: "ن", second: "ل", before: "consonant-sukun", lexicalCase: "nahnu-lam" })).kind).toBe("reading");
     expect(greatIdgham(input({ first: "م", second: "ب" }))).toMatchObject({ readings: ["ikhfa"], lines: [152] });
-  });
-  it("keeps both transmitted outcomes for all six source-named ta junctions", () => {
-    expect(OPTIONAL_TA_NEAR_SCOPES.reduce((total, site) => total + site.count, 0)).toBe(6);
-    for (const site of OPTIONAL_TA_NEAR_SCOPES) expect(greatIdgham(input({
-      first: site.first, second: site.second, firstVowel: site.vowel, before: "long-vowel",
-      firstIsPersonalTa: site.lexicalCase === "jiti-shayan", lexicalCase: site.lexicalCase,
-    }))).toMatchObject({ kind: "reading", readings: ["idgham", "izhar"] });
   });
   it("records length and articulation possibilities without printed signs", () => {
     expect(greatIdgham(input({ first: "ل", second: "ل", before: "long-vowel" }))).toMatchObject({ precedingLength: [2, 4, 6], articulation: ["complete", "rawm", "ishmam"] });
