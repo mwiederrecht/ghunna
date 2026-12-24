@@ -19,10 +19,11 @@ it("witnesses the sourced full vowels and all three waadna forms in both prints"
   expect(SELECTED_FARSH.find(x => x.id === "an-tadilla")?.lines).toEqual([541]);
   expect(SELECTED_FARSH.find(x => x.id === "in-kanat-wahidatan")?.lines).toEqual([588]);
   expect(SELECTED_FARSH.find(x => x.id === "dual-demonstrative-nun")?.scope).toContain("fa-dhannika");
+  expect(SELECTED_FARSH.find(x => x.id === "sahirin-araf-yunus")?.lines).toEqual([693]);
   const sites = [
     [2, 50, 1, "وَٰعَدۡنَا"], [7, 142, 0, "وَوَٰعَدۡنَا"], [20, 78, 6, "وَوَٰعَدۡنَٰكُمُۥ"],
     [2, 53, 12, "بَارِئِكُمُۥ"], [2, 53, 19, "بَارِئِكُمُۥ"], [2, 66, 6, "يَأۡمُرُكُمُۥ"],
-    [2, 227, 17, "يَخَافَا"], [2, 238, 5, "وَصِيَّةٞ"], [2, 281, 65, "اَ۬ن"], [2, 281, 66, "تَضِلَّ"], [4, 11, 19, "وَٰحِدَةٗ"], [28, 32, 14, "فَذَٰٓنِّكَ"],
+    [2, 227, 17, "يَخَافَا"], [2, 238, 5, "وَصِيَّةٞ"], [2, 281, 65, "اَ۬ن"], [2, 281, 66, "تَضِلَّ"], [4, 11, 19, "وَٰحِدَةٗ"], [28, 32, 14, "فَذَٰٓنِّكَ"], [7, 111, 2, "سَٰحِرٍ"], [10, 79, 4, "سَٰحِرٍ"],
   ] as const;
   for (const path of ["vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json", "vendor/riwayat/kfgqpc/qumbul/QumbulData_v07.json"]) {
     const rows = JSON.parse(readFileSync(path, "utf8")) as Row[];

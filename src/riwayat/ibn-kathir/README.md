@@ -38,9 +38,30 @@ finds 12,144 Bazzi–Hafs and 12,185 Qunbul–Hafs exact-skeleton pairs with
 unequal print strings. Those are observations, not 12,144 or 12,185 proven
 reading differences; their sound-level source reconciliation remains open.
 After removing only a documented set of printed outcome and stop signs,
-1,862 and 1,916 of those respective pairs become textually equal; that
-observation does not establish equal sounds. The other 10,282 and 10,269 pairs
+3,217 and 3,259 of those respective pairs become textually equal; that
+observation does not establish equal sounds. The other 8,927 and 8,926 pairs
 still differ textually even under that limited comparison.
+`unreviewed-exact-hafs.json` lists every exact-skeleton print inequality in
+both comparisons, grouped by surah. Each row contains target ayah and
+zero-based word, Hafs ayah and word, and a flag for equality after removal
+of the selected signs. It deliberately includes already reviewed words:
+the flag is a textual observation, not a classification of a reading.
+Regenerate it with `IBN_KATHIR_WRITE_EXACT_REFS=1` and
+`test/ibn-kathir-alignment.test.ts` through `bin/heavy`.
+`reviewed-exact-sites.ts` identifies ten additional lexical pairs concealed
+by exact-skeleton matches. `buyut-sites.json` records all 37 pairs per
+transmitter for the line 503 rule: `test/ibn-kathir-buyut-corpus.test.ts`
+selects the written base letters, checks the independently sourced reading
+against both prints and conserves the corresponding Hafs sites. The compact
+exact-difference inventory remains conservative and still includes these
+reviewed pairs. `mim-hamza-sites.json` records a further 97 pairs per
+transmitter for five unambiguous pronominal function words before a written
+qat hamza within a verse. The lexical letters select the sites; the connected
+sila and two-count munfasil are supplied by lines 111 and 168–170. This is a
+restricted subset, not a complete plural-mim inventory. `sirat-sites.json`
+records all 45 Qunbul–Hafs pairs for the transmitter split in lines 108–109;
+the same corpus check witnesses the corresponding Bazzi words. The written
+base letters select the lexical sites, and the poem selects the reading.
 
 `ya-idafa.ts` gives the cited general contexts and named exceptions as
 continuation readings; `ya-zawaid.ts` separates continuation from stop. They

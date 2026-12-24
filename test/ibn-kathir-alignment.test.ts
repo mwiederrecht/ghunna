@@ -32,11 +32,13 @@ function corpus(path: string): Map<number, WordRef[]> {
   return surahs;
 }
 
+// This is a textual inventory only: matching after removal of signs is
+// not evidence that the two transmitted sounds or their lengths match.
+const withoutOutcomeMarks = (s: string) => s.normalize("NFD")
+  .replace(/[\u0640\u0653\u06d6-\u06dc\u06df\u06e2\u06e9\u06ea\u06ec\u06ed]/gu, "")
+  .normalize("NFC");
+
 function count(rows: ReturnType<typeof alignmentLedger>) {
-  // This is a textual inventory only: matching after removal of signs is
-  // not evidence that the two transmitted sounds or their lengths match.
-  const withoutOutcomeMarks = (s: string) => s.normalize("NFC")
-    .replace(/[\u0640\u0653\u06d6-\u06dc\u06df\u06e2\u06e9\u06ea\u06ec\u06ed]/gu, "");
   return { exact: rows.filter(x => x.strength === "exact-skeleton").length,
     weak: rows.filter(x => x.strength === "weak-skeleton").length,
     targetOnly: rows.filter(x => x.strength === "target-only").length,
@@ -50,6 +52,10 @@ function count(rows: ReturnType<typeof alignmentLedger>) {
 }
 
 describe("Ibn Kathir provisional alignment inventory", () => {
+  it("removes maddah even when Unicode would compose it with alif", () => {
+    expect(withoutOutcomeMarks("بِمَآ")).toBe(withoutOutcomeMarks("بِمَا"));
+    expect(withoutOutcomeMarks("ءَأَنذَرۡتَهُمۡ")).not.toBe(withoutOutcomeMarks("ءَانذَرۡتَهُمۡ"));
+  });
   it("retains every word on both sides of each whole-surah pair", () => {
     const corpora = [
       corpus("vendor/riwayat/kfgqpc/bazzi/BazziData_v07.json"),
@@ -59,12 +65,16 @@ describe("Ibn Kathir provisional alignment inventory", () => {
     const totals = [];
     const residuals: Record<string, unknown[]> = {};
     const bazziQunbulPrintDifferences: unknown[] = [];
+    // Compact, reference-only list of every exact-skeleton print inequality
+    // against Hafs. It intentionally includes sites already source-reviewed.
+    const exactHafs: Record<string, Record<string, number[][]>> = {};
     const names = ["bazzi-qunbul", "bazzi-hafs", "qunbul-hafs"];
     for (const [a, b] of [[0, 1], [0, 2], [1, 2]] as const) {
       const all: ReturnType<typeof alignmentLedger> = [];
       const name = names[totals.length]!;
       const pending: unknown[] = [];
       residuals[name] = pending;
+      if (name !== "bazzi-qunbul") exactHafs[name] = {};
       for (let surah = 1; surah <= 114; surah++) {
         const target = corpora[a]!.get(surah)!, source = corpora[b]!.get(surah)!;
         expect(target?.length).toBeGreaterThan(0);
@@ -81,6 +91,11 @@ describe("Ibn Kathir provisional alignment inventory", () => {
           if (name === "bazzi-qunbul" && row.printDiffers) {
             bazziQunbulPrintDifferences.push({ surah, strength: row.strength, target: ref(row.target), source: ref(row.source) });
           }
+          if (name !== "bazzi-qunbul" && row.strength === "exact-skeleton" && row.printDiffers) {
+            const list = exactHafs[name]![String(surah)] ??= [];
+            list.push([row.target!.ayah, row.target!.index, row.source!.ayah, row.source!.index,
+              Number(withoutOutcomeMarks(row.target!.print) === withoutOutcomeMarks(row.source!.print))]);
+          }
         }
       }
       totals.push(count(all));
@@ -89,6 +104,18 @@ describe("Ibn Kathir provisional alignment inventory", () => {
     if (process.env.IBN_KATHIR_WRITE_RESIDUALS === "1") {
       writeFileSync("src/riwayat/ibn-kathir/alignment-residuals.json", JSON.stringify(residuals, null, 2) + "\n");
       writeFileSync("src/riwayat/ibn-kathir/bazzi-qunbul-print-differences.json", JSON.stringify(bazziQunbulPrintDifferences, null, 2) + "\n");
+    }
+    for (const [index, name] of ["bazzi-hafs", "qunbul-hafs"].entries()) {
+      const refs = Object.values(exactHafs[name]!).flat();
+      expect(refs).toHaveLength(totals[index + 1]!.exactPrintDifferent);
+      expect(refs.filter(x => x[4] === 1)).toHaveLength(totals[index + 1]!.exactDifferentOnlyInRemovedSigns);
+    }
+    if (process.env.IBN_KATHIR_WRITE_EXACT_REFS === "1") {
+      writeFileSync("src/riwayat/ibn-kathir/unreviewed-exact-hafs.json", JSON.stringify({
+        fields: ["targetAyah", "targetWord", "hafsAyah", "hafsWord", "equalAfterRemovingSelectedSigns"],
+        status: "Print inequality inventory only; includes source-reviewed words and does not establish sound equality or difference.",
+        pairs: exactHafs,
+      }) + "\n");
     }
     console.log("Alignment inventories (Bazzi–Qunbul, Bazzi–Hafs, Qunbul–Hafs):", totals);
   }, 180000);
