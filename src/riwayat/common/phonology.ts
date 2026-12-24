@@ -107,8 +107,8 @@ export interface LexicalChoice {
 export interface AnaReading {
   readonly origin: SoundOrigin;
   readonly followingHamza: SoundOrigin;
-  readonly selected: "madd" | "qasr";
-  readonly options: readonly ("madd" | "qasr")[];
+  readonly selected: "ithbat" | "hadhf";
+  readonly options: readonly ("ithbat" | "hadhf")[];
   readonly counts: number;
 }
 

@@ -51,7 +51,7 @@ describe.each(EDITIONS)("the printed yāʾ of transmitter %s", (code, name) => {
         const last = words[index]!.letters.at(-1)!, ya = [YEH, ALEF_MAKSURA, SMALL_YEH].includes(last.base);
         seen.add(place);
         if (possessive && !possessive.both?.includes(code) && (ya && last.vowel === "fatha") !== possessive.open.includes(code)) different.push(place);
-        if (extra && !extra.both?.includes(code) && ya !== (extra.joined + extra.always + (extra.open ?? "")).includes(code)) different.push(place);
+        if (extra && !extra.both?.includes(code) && ya !== (extra.joined + extra.always).includes(code)) different.push(place);
       });
     }
     expect(different).toEqual([]);

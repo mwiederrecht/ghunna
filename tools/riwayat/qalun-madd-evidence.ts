@@ -30,7 +30,7 @@ for (const row of rows) {
   let reading: Reading = { ...qalunReading(text, readingInput(tokens, boundariesFor(tokens, {}, "continue")),
     { ...(aligned ? { alignedSourceWords: aligned } : {}), verseRef: ref, riwayah: QALUN }), verseRef: ref };
   reading = applyReadingPasses(reading, QALUN, QALUN_PROFILE.transforms ?? []);
-  const annotations = [...maddRules(reading, QALUN), ...qalunAnaRules(reading)], chars = [...text];
+  const annotations = [...maddRules(reading, QALUN), ...qalunAnaRules(reading, QALUN)], chars = [...text];
   for (const item of reading.items) {
     if (item.kind !== "vowel" || item.length !== "long" || item.opening || item.cause === "hamza-fasl") continue;
     const annotation = annotations.find((a) => a.range[0] === item.origin.range[0]);
