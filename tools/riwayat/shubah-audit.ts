@@ -31,7 +31,7 @@ let reading: Reading | undefined;
 /** The profile itself, with the final sounds kept for the checks. */
 const profile = { ...SHUBAH_PROFILE, passes: [...SHUBAH_PROFILE.passes, (r: Reading) => { reading = r; return []; }] };
 let readings = 0, entries = 0;
-const aligned = (surah: number, ayah: number) => alignedTanzilWords(corpus, source, surah, ayah);
+const aligned = (surah: number, ayah: number) => alignedTanzilWords(corpus, source, surah, ayah, true);
 for (const { sura_no: surah, aya_no: ayah } of rows.filter((_, i) => i % shards === shard)) {
   const text = corpus.get(surah, ayah)!, tokens = tokenize(text, { profile: "kfgqpc" });
   const next = corpus.get(surah, ayah + 1), previous = ayah > 1 ? corpus.get(surah, ayah - 1) : undefined;

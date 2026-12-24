@@ -36,10 +36,8 @@ non-phonological.
   the surrounding word and riwāyah, not merely their Unicode names.
   For example, Shuʿbah's 8:42 writes the first, consonantal yāʾ of *ḥayiya*
   with U+06E7 and kasra; al-Wāfī on line 719 explicitly reads two distinct
-  yāʾs. The eastern profile normalizes U+06E7 followed by a vowel or shaddah
-  to consonantal `YEH`, while unvocalized U+06E7 remains `SMALL_YEH`.
-  The older tokenizer keeps both as `SMALL_YEH`; the Ḥafṣ comparison
-  normalizes its vocalized form to the same consonant.
+  yāʾs. The tokenizer keeps the letter as `SMALL_YEH`; the reader's table and
+  the Ḥafṣ comparison read it as a consonant where it has a vowel or shaddah.
 - U+06DF, the rounded zero, often identifies a written carrier omitted in
   connected recitation, including after naql. It is also found on the wāw
   carrier in *a-unabbiʾukum* (3:15), so its base is not always initial alif.
@@ -169,18 +167,9 @@ either; and U+06DB ۛ marks a paired stop, where one stops at one member of
 the pair rather than both. These are suggestions or instructions for choosing
 a stop, not evidence for rules in uninterrupted recitation.
 
-The family profile accepts the Arabic-Indic verse number appended to an
-`aya_text` field when it is a terminal digit run preceded by whitespace. It
-keeps the original input string and source offsets, while excluding that suffix
-from words and signs. Embedded digit runs remain invalid input.
-
 The outcome signs are recorded as hints, never used to choose a recitation
-rule. In particular, the profile does not yet reconstruct an unprinted
-fatḥah from U+065C or a tanwīn implicit in a single vowel plus U+06E2
-or U+06ED (for example, fatḥ tanwīn at 59:7 or kasr tanwīn at 27:22); lexical
-information is needed to represent those cases without using outcome signs as
-rule predicates. This separate tokenizer is not wired into the existing
-annotation engine; its tokens are intended for the forthcoming shared core.
+rule. A fatḥah that U+065C replaces, or a tanwīn implied by a single vowel
+with U+06E2 or U+06ED (59:7, 27:22), comes from the aligned lexical word.
 This inventory describes the supplied files, not an
 authoritative KFGQPC encoding manual.
 
@@ -193,7 +182,7 @@ an alif with hamzah above and maddah where Tanzil writes hamzah followed by
 an alif. These comparisons concern word identity, not permission to use a
 printed maddah as a rule predicate.
 In 2:72 a small alif before standalone hamzah is its written seat, rather
-than another long-vowel position; the eastern tokenizer retains the complete
+than another long-vowel position; the tokenizer retains the complete
 seat-and-hamzah source range as one letter, matching the Tanzil convention.
 
 KFGQPC sometimes writes a single vowel plus a small mīm for tanwīn at iqlāb,

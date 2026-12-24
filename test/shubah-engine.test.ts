@@ -163,6 +163,12 @@ describe.skipIf(!present)("Shuʿbah from the outside", () => {
     for (const place of ["6:143:9", "10:51:6", "27:59:8"]) expect(get(place, "hamzatayn-kalima")?.wajh, place).toEqual({ selected: "ibdal", options: ["ibdal", "tashil"] });
     expect(rules("10:51:6", { params: { interrogativeWasl: "tashil" } })).not.toContain("madd-lazim-kalimi-mukhaffaf");
   });
+  it("follows his vowels in the weight of rāʾ and in the length before a hamzah", () => {
+    for (const place of ["3:15:18", "41:29:4", "77:6:2", "18:19:22"]) expect(rules(place), place).toContain("ra-tafkhim");
+    expect(rules("5:16:5")).toContain("ra-tarqiq");
+    for (const place of ["2:98:7", "3:37:8", "17:7:11", "24:35:15", "34:52:5"]) expect(get(place, "madd-muttasil")?.counts, place).toBe(4);
+    expect(rules("3:37:8").filter((r) => r === "madd-munfasil")).toEqual([]);
+  });
   it("names both ways of a word, the preferred first, and reads the chosen one", () => {
     const places: Partial<Record<keyof RiwayahParams, readonly [string, string][]>> = {
       nimma: [["2:271:3", "idgham-riwayah"], ["4:58:17", "idgham-riwayah"]], annaha: [["6:109:16", "farsh"]], bais: [["7:165:14", "farsh"]],
