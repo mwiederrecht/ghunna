@@ -185,6 +185,8 @@ A stop makes a last moving wāw after ḍammah, or yāʾ after kasrah, a long vo
 
 A stop also silences the small wāw or yāʾ which links a pronoun or plural mīm. An opening letter is recited as its name, so a stop on it offers neither rawm nor a second length.
 
+Tanwīn before a connecting hamzah receives a `hamzat-wasl` label which names the vowel its nūn takes. It is ḍammah where the third letter of the next word has a lasting ḍammah, as in *baʿḍin unẓur*, and kasrah otherwise (495–498). The written text shows neither.
+
 The rāʾ after *li-* and the article, as in *lil-raḥmān* and *lil-rusul*, is heavy: the preposition is a separate word (352, with Abū Shāmah).
 
 A sūrah’s last word is written for a join to the next sūrah. Joined to the basmalah it follows the bāʾ instead: *wa-qtarib* and *fa-rghab* merge into it, the mīm of *amthālakum* is concealed before it, and the alif of *ihtadā* is sounded.
