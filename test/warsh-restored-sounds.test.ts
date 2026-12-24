@@ -105,6 +105,12 @@ describe.skipIf(!corpus)("sounds restored or dropped at a stop or a start", () =
       expect(rules(on(s, a, i, { stopAt: i }).all), `${s}:${a}`).not.toContain("waqf-vowel");
   });
 
+  it("drops the long ī of akhī before the next verse's connecting hamzah and restores it at a stop (335)", () => {
+    const ya = on(20, 29, 1).word.letters.at(-1)!;
+    const at = (mode: "continue" | "stop") => rules(on(20, 29, 1, { mode }).all.filter(x => x.range[0] === ya.start));
+    expect([at("continue"), at("stop")]).toEqual([["silent"], ["madd-tabii"]]);
+  });
+
   it("names both rāʾ weights at a stop on fa-sri, light first (al-Nashr II, 110–111)", () => {
     for (const [s, a, i] of [[11,80,8],[15,65,0],[44,22,0]] as const) {
       const at = (riwayah = WARSH_AZRAQ as typeof WARSH_AZRAQ) => on(s, a, i, { stopAt: i, riwayah }).all.filter(x => x.rule.startsWith("ra-"));
