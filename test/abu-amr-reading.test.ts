@@ -22,7 +22,7 @@ describe.skipIf(!corpusPresent)("the reading of the core, word by word", () => {
   it.each(["duri", "susi"] as const)("%s", { timeout: 120_000 }, (who) => {
     const heard = new Map<string, string>(), unread: string[] = [];
     for (const { sura_no: s, aya_no: a } of verses[who]) {
-      const reading = readingOf(who, s, a, { greatMergerVowel: "sukun" });
+      const reading = readingOf(who, s, a, who === "susi" ? { greatMergerVowel: "sukun" } : {});
       for (const w of soundedWords(reading)) heard.set(`${s}:${a}:${w.index}`, w.text);
       for (const i of reading.items) if (i.kind === "unresolved") unread.push(`${s}:${a}:${i.origin.word}`);
     }
