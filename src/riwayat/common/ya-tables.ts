@@ -124,7 +124,7 @@ export const YA_ZAWAID: readonly ExtraYaRow[] = [
   extra([421, 426], NAFI + ABU_AMR, "ZPM", "27:36:4"),
   extra([426], "WDS", "Z", "54:6:4"),
   extra([427], "W", "ZP", "89:9:4", { stops: "P" }),
-  extra([428], NAFI + ABU_AMR, "Z", "89:15:10 89:16:9", { both: ABU_AMR }),
+  extra([428], NAFI, "Z", "89:15:10 89:16:9", { both: ABU_AMR }),
   extra([429], NAFI + ABU_AMR + "F", "", "27:36:7", { open: NAFI + ABU_AMR + "F", stops: "QDSF" }),
   extra([430], "WDS", "ZP", "34:13:8 22:25:15"),
   extra([430, 431], NAFI + ABU_AMR, "", "17:97:4 18:17:26 3:20:7"),
