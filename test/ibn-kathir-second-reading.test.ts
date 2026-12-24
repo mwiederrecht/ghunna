@@ -53,7 +53,7 @@ const beforeWasl = (next: Word | undefined) => next !== undefined && bare(next.t
 describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
   // Al-Shāṭibiyyah 373 with al-Wāfī: neither enters the plural mīm of a reader
   // who links it with a wāw. Al-Nashr 2:122 calls the other view wrong.
-  it.fails("gives no rawm or ishmām on a plural mīm before a connecting hamzah (373)", () => {
+  it.fails("gives no rawm or ishmām on a plural mīm before a connecting hamzah; open at 4:77:2, yudrikkumu (373)", () => {
     for (const reader of READERS) {
       const wrong: string[] = [];
       let seen = 0;
@@ -69,7 +69,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
 
   // 373: "and a passing vowel". Al-Wāfī and al-Nashr 2:122: qul-i llāhumma, lam
   // yakun-i lladhīna, fal-yanẓur-i l-insān, and yawmaʾidhin and ḥīnaʾidhin.
-  it.fails("gives no rawm or ishmām on a vowel that only joins two sākins (373)", () => {
+  it("gives no rawm or ishmām on a vowel that only joins two sākins (373)", () => {
     for (const reader of READERS) {
       // The same word stands elsewhere with its own sukūn, written or merged.
       const still = new Set<string>(), stem = (text: string) => text.replace(/^[\u0648\u0641]\u064e/u, "");
@@ -91,7 +91,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
       expect(wrong).toEqual([]);
     }
   });
-  it.fails("gives none on verbs whose sukūn or lost letter is their mark before a connecting hamzah (373)", () => {
+  it("gives none on verbs whose sukūn or lost letter is their mark before a connecting hamzah (373)", () => {
     // yuhini, yuṭiʿi, yarfaʿi, fal-yaḥdhari, waqaʿati, bussati
     for (const reader of READERS) for (const [first, second] of [["\u064a\u064f\u0647\u0650\u0646\u0650", 1], ["\u064a\u064f\u0637\u0650\u0639\u0650", 1], ["\u064a\u064e\u0631\u06e1\u0641\u064e\u0639\u0650", 1], ["\u0641\u064e\u0644\u06e1\u064a\u064e\u062d\u06e1\u0630\u064e\u0631\u0650", 1], ["\u0648\u064e\u0642\u064e\u0639\u064e\u062a\u0650", 1], ["\u0648\u064e\u0628\u064f\u0633\u0651\u064e\u062a\u0650", 1]] as const) {
       const places = [...everyWord(reader)].filter(({ word, next }) => bare(word.text) === first && beforeWasl(next)).map(({ word }) => word);
@@ -102,10 +102,20 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
 
   // The hāʾ of the root is no pronoun (al-Wāfī on 158: nafqahu, yantahi), so
   // 370 holds for it and the dispute of 374 does not.
-  it.fails("treats a hāʾ of the root as any last letter at a stop: 23:19, 22:70, 67:28, 10:99 (158, 370)", () => {
+  it.fails("treats a hāʾ of the root as any last letter at a stop: 23:19, 20:108, 22:70, 67:28, 10:99 (158, 370)", () => {
     for (const reader of READERS) {
-      for (const place of ["23:19:9", "67:28:4", "10:99:10"]) expect(ways(at(reader, place, "stop"), "waqf-vowel"), place).toEqual(["sukun", "rawm", "ishmam"]);
+      for (const place of ["23:19:9", "20:108:1", "67:28:4", "10:99:10"]) expect(ways(at(reader, place, "stop"), "waqf-vowel"), place).toEqual(["sukun", "rawm", "ishmam"]);
       expect(ways(at(reader, "22:70:7", "stop"), "waqf-vowel")).toEqual(["sukun", "rawm"]);
+    }
+  });
+
+  // 378, 380: Ibn Kathīr stops with a hāʾ on yā abati wherever it stands, also
+  // before a connecting hamzah, and on what he reads in the singular (985).
+  it("stops with a hāʾ on yā abati and on bayyinatin: 28:26, 37:102, 35:40 (378, 380, 985)", () => {
+    for (const reader of READERS) for (const place of ["28:26:2", "37:102:16", "35:40:23", "12:4:4", "41:46:7"]) {
+      const found = at(reader, place, "stop");
+      expect(found.some((entry) => entry.rule === "waqf-ta-maftuha" && entry.derivation.includes("hāʾ")), place).toBe(true);
+      expect(ways(found, "waqf-vowel"), place).toBeUndefined();
     }
   });
 
@@ -155,6 +165,35 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: joins between sūrahs"
       const last = at(reader, "114:7:2");
       expect(ways(last, "surah-boundary")).toEqual(["basmalah"]);
       expect(last.some((entry) => entry.rule === "madd-arid-lissukun")).toBe(true);
+    }
+  });
+});
+
+describe.skipIf(!present)("second reading of Ibn Kathīr: starts", () => {
+  // The lām of iltaqā belongs to the verb, which begins like iʿtadā. Only the
+  // lām of the article takes fatḥah (al-Jazariyyah 101–102). The shared rule
+  // looks at the letter lām alone.
+  it.fails("starts iltaqā with kasrah, not as an article: 3:13, 3:155, 3:166, 8:41, 8:45 (al-Jazariyyah 101–102)", () => {
+    for (const reader of READERS) for (const place of ["3:13:6", "3:155:5", "3:166:3", "8:41:26", "8:45:3"]) {
+      const start = at(reader, place, "start").find((entry) => entry.rule === "hamzat-wasl");
+      expect(start?.derivation, place).toMatch(/kasra/u);
+    }
+  });
+  // Al-Nashr 1:416 on biʾsa l-ismu: a start with the hamzah comes first, and a
+  // start on the lām with its kasrah is allowed. Both are named or the entry
+  // hides a transmitted way.
+  it.fails("names both starts on al-ismu: 49:11 (al-Nashr 1:416)", () => {
+    for (const reader of READERS) {
+      const start = at(reader, "49:11:29", "start").find((entry) => entry.rule === "hamzat-wasl");
+      expect(start?.wajh?.options).toHaveLength(2);
+    }
+  });
+  it("starts imshū, iqḍū, iʾtū, ibnū with kasrah, and udʿū, ūtumina, uḍṭurra with ḍammah", () => {
+    const wanted: Record<string, RegExp> = { "\u0671\u0645\u06e1\u0634": /kasra/u, "\u0671\u0642\u06e1\u0636": /kasra/u, "\u0671\u0626\u06e1\u062a": /kasra/u, "\u0671\u0628\u06e1\u0646\u064f\u0648": /kasra/u, "\u0671\u062f\u06e1\u0639": /damma|ḍamm/u, "\u0671\u0624\u06e1\u062a": /damma|ḍamm/u, "\u0671\u0636\u06e1\u0637\u064f\u0631": /damma|ḍamm/u };
+    for (const reader of READERS) for (const [first, vowel] of Object.entries(wanted)) {
+      const places = [...everyWord(reader)].filter(({ word }) => bare(word.text).startsWith(first)).map(({ word }) => word);
+      expect(places.length, first).toBeGreaterThan(0);
+      for (const word of places) expect(at(reader, word, "start").find((entry) => entry.rule === "hamzat-wasl")?.derivation, word.place).toMatch(vowel);
     }
   });
 });
