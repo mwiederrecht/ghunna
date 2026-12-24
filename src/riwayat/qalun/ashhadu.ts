@@ -22,7 +22,7 @@ export function qalunAshhadu(positions: readonly ReadingPosition[], start: boole
   // identity and ḍammah come from the cited reading, not a printed sign.
   const second = { ...positions[1]!, base: WAW_HAMZA, vowel: "damma" as const, tanwin: null, shadda: false, silent: null };
   const rest = positions.slice(2).map((position, i) => ({ ...position, vowel: [null, "kasra", "damma", null, null][i] as "kasra" | "damma" | null,
-    tanwin: null, shadda: false, silent: null }));
+    tanwin: null, shadda: false, silent: i === 4 ? "always" as const : null }));
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: QALUN_ASHHADU.word, utteranceStart: start },
     ...[first, ...(selected === "fasl" ? [separator] : []), second, ...rest].map((position): ReadingInputItem => ({ kind: "position", position })),
     { kind: "word-end", word: QALUN_ASHHADU.word, stop }, { kind: "verse-end" }];

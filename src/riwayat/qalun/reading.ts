@@ -33,6 +33,7 @@ import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
 import { QALUN_AHABA, qalunAhaba } from "./ahaba.js";
 import { alignWord } from "./align-word.js";
 import { QALUN_HUZN, qalunHuzn } from "./huzn-farsh.js";
+import { QALUN_ASHHADU, qalunAshhadu } from "./ashhadu.js";
 
 /** Produce only independently aligned ordinary readings. Unsupported words
  * are explicit unresolved positions and block cross-word rule predicates. */
@@ -135,6 +136,9 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   const ahabaChoice = opts.riwayah?.liAhaba ?? "ya";
   const ahaba = opts.verseRef?.surah === 19 && opts.verseRef.ayah === 18 ?
     qalunAhaba(grouped.get(5) ?? [], fresh.has(5), stoppedWords.has(5), ahabaChoice) : undefined;
+  const ashhaduChoice = opts.riwayah?.ashhaduFasl ?? "fasl";
+  const ashhadu = opts.verseRef?.surah === QALUN_ASHHADU.surah && opts.verseRef.ayah === QALUN_ASHHADU.ayah ?
+    qalunAshhadu(grouped.get(QALUN_ASHHADU.word) ?? [], fresh.has(QALUN_ASHHADU.word), stoppedWords.has(QALUN_ASHHADU.word), ashhaduChoice) : undefined;
   const plainAlanWords = new Map<number, ReadingItem[]>();
   for (const [word, positions] of grouped) {
     const sounds = qalunPlainAlan(positions, opts.alignedSourceWords?.[word], fresh.has(word), stoppedWords.has(word));
@@ -191,6 +195,10 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   }
   const seen = new Set<string>(), items: ReadingItem[] = [];
   for (const item of base.items) {
+    if (ashhadu && "origin" in item && item.origin.word === QALUN_ASHHADU.word) {
+      if (!seen.has("ashhadu")) { seen.add("ashhadu"); items.push(...ashhadu); }
+      continue;
+    }
     if (ahaba && "origin" in item && item.origin.word === 5) {
       if (!seen.has("ahaba")) { seen.add("ahaba"); items.push(...ahaba); }
       continue;
@@ -314,6 +322,12 @@ export function qalunReading(text: string, input: readonly ReadingInputItem[], o
   }
   const maddOverrides = [...[...haAntumWords.values()].map((result) => result.madd), ...(alan?.madd ? [alan.madd] : [])];
   const farshReadings: NonNullable<Reading["farshReadings"]>[number][] = [...lexicalFarsh];
+  if (ashhadu) {
+    const positions = grouped.get(QALUN_ASHHADU.word)!;
+    farshReadings.push({ origin: { word: QALUN_ASHHADU.word, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],
+      parameter: QALUN_ASHHADU.parameter, selected: QALUN_ASHHADU.readings.find((entry) => entry.option === ashhaduChoice)!,
+      readings: QALUN_ASHHADU.readings, poemLines: QALUN_ASHHADU.poemLines });
+  }
   if (ahaba) {
     const positions = grouped.get(5)!;
     farshReadings.push({ origin: { word: 5, letter: 0, range: positions[0]!.range }, end: positions.at(-1)!.range[1],

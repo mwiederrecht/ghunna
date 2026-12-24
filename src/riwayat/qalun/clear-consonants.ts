@@ -1,4 +1,4 @@
-import { BEH, DAD, DAL, FEH, GHAIN, HAH, HEH, JEEM, KAF, KHAH, LAM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, ZAH, ZAIN } from "../../chars.js";
+import { AIN, BEH, DAD, DAL, FEH, GHAIN, HAH, HEH, JEEM, KAF, KHAH, LAM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, YEH, ZAH, ZAIN } from "../../chars.js";
 import type { ClearConsonantPolicy } from "../common/clear-consonants.js";
 
 /** Clear readings of Nāfiʿ/Qālūn, al-Wāfī 259–269 and 279–280. The
@@ -23,5 +23,10 @@ export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, secon
     return { poemLines: [266, 267, 268, 269], description: "Qālūn reads this feminine verbal tāʾ clearly before the following consonant" };
   if (first.base === REH && second.base === LAM && (suffix(GHAIN, FEH, REH) || suffix(SAD, BEH, REH)))
     return { poemLines: [279, 280], description: "Nāfiʿ reads this jussive rāʾ clearly before lām" };
+  // Al-Wāfī on 277–278 enumerates these five jussive verbs; Qālūn
+  // pronounces their final bāʾ clearly before the following fāʾ.
+  if (first.base === BEH && second.base === FEH &&
+      (is(YEH, GHAIN, LAM, BEH) || is(TEH, AIN, JEEM, BEH) || is(THAL, HEH, BEH) || is(YEH, TEH, BEH)))
+    return { poemLines: [277, 278], description: "Qālūn reads this jussive bāʾ clearly before fāʾ" };
   return undefined;
 };

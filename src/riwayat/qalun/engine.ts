@@ -25,6 +25,9 @@ import { withHadihiSila } from "../common/demonstrative-ha.js";
 import { withFeminineOpenTaStop } from "../common/open-ta.js";
 import { clearConsonantRules } from "../common/clear-consonants.js";
 import { qalunClearConsonants } from "./clear-consonants.js";
+import { withQalunNakhluqkum } from "./nakhluqkum.js";
+import { withYaat } from "../common/yaat.js";
+import { qalunMaiYaPolicy } from "./mai-ya.js";
 
 /** Experimental composition; unsupported lexical readings remain explicit
  * in the reader and must not be treated as established. */
@@ -36,12 +39,14 @@ export const QALUN_PROFILE: SharedProfile = {
     (reading, params) => withHaKinayah(reading, qalunHaPolicy(params)),
     withHadihiSila,
     withFeminineOpenTaStop,
+    (reading, params) => withYaat(reading, params, qalunMaiYaPolicy),
     stopPerformance,
     (reading, params) => withInWordHamzas(reading, params, qalunInWordHamzaPolicy),
     (reading, params) => withCrossHamzas(reading, params, qalunCrossHamzaPolicy),
     qalunAnaReading,
     (reading, params) => withInclinations(reading, qalunInclinationPolicy(params)),
     (reading, params) => withSpecialMergers(reading, params, QALUN_SPECIAL_MERGERS),
+    withQalunNakhluqkum,
     (reading, params) => withMergerPartners(reading, QALUN_MERGER_PAIRS, params),
   ],
   passes: [...sharedRulePasses(QALUN_MERGER_PAIRS), mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,

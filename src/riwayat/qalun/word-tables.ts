@@ -48,6 +48,10 @@ import { QALUN_NUSHUR_FARSH } from "./nushur-farsh.js";
 import { QALUN_SAD_SHURA_FARSH } from "./sad-shura-farsh.js";
 import { QALUN_AW_AMINA } from "./aw-amina.js";
 import { QALUN_NUR_GHADIBA } from "./nur-ghadiba.js";
+import { QALUN_MAI_FARSH } from "./mai-ya.js";
+import { QALUN_NOMINAL_FARSH } from "./nominal-farsh.js";
+import { QALUN_ADDITIONAL_VERBS } from "./additional-verbs.js";
+import { QALUN_JINN_INA } from "./jinn-ina.js";
 import { WordTableIndex } from "./word-index.js";
 
 type Site = Extract<FarshEntry, { readonly surah: number }> & {
@@ -103,6 +107,10 @@ tables.add(QALUN_NUSHUR_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_SAD_SHURA_FARSH, qalunBaqarahFarsh);
 tables.add(QALUN_AW_AMINA, qalunBaqarahFarsh);
 tables.add(QALUN_NUR_GHADIBA, qalunBaqarahFarsh);
+tables.add(QALUN_MAI_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_NOMINAL_FARSH, qalunBaqarahFarsh);
+tables.add(QALUN_ADDITIONAL_VERBS, qalunBaqarahFarsh);
+tables.add(QALUN_JINN_INA, qalunBaqarahFarsh);
 
 /** Resolve every table entry for a verse, including multiple entries in the
  * same verse, using this recitation's own word indices. */

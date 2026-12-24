@@ -9,7 +9,8 @@ import { qalunHaPolicy } from "../src/riwayat/qalun/ha-kinayah.js";
 
 describe("additional object and possessed noun hāʾs", () => {
   it("links independently identified suffixes between moving sounds", () => {
-    for (const stem of ["بِمُزَحْزِحِهِ", "جَاوَزَهُ", "يَئُودُهُ", "بَعَثَهُ", "مَالَهُ", "وَلِيُّهُ", "بِنَصْرِهِ", "وَحْدَهُ"]) {
+    for (const stem of ["بِمُزَحْزِحِهِ", "جَاوَزَهُ", "يَئُودُهُ", "بَعَثَهُ", "مَالَهُ", "وَلِيُّهُ", "بِنَصْرِهِ", "وَحْدَهُ", "حِصَادِهِ",
+      "تَأْخُذُهُ", "فَأَصَابَهُ", "فَتَرَكَهُ", "حَمَلْتَهُ", "بَيْنَهُ", "ءَاخِرَهُ", "دَخَلَهُ"]) {
       const text = `${stem} كِتَابٌ`, verse = tokenize(text);
       for (const boundary of [{}, { startFresh: true }, { stopAt: 0 }]) {
         const reading = withHaKinayah(resolveReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue"))), qalunHaPolicy(QALUN));

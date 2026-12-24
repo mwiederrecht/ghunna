@@ -120,6 +120,32 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     const reading = resolveReading(verse.text, readingInput(verse, boundariesFor(verse, options, stopAt === undefined ? "stop" : "continue")));
     return PRONOMINAL_MIM.isMimJam({ word: target.word.index, letter: target.index, range: [target.letter.start, target.letter.end] }, reading);
   };
+  const openingNasalMerger = (a: Annotation) => {
+    const target = at(a.range[0]);
+    if (!target || target.letter.base !== MEEM || target.index === 0 ||
+        ![LAM, SEEN].includes(target.word.letters[target.index - 1]?.base ?? -1)) return false;
+    return target.word.letters.every((letter) => !letter.vowel && !letter.tanwin && !letter.shadda);
+  };
+  const linWawMerger = (a: Annotation) => {
+    const target = at(a.range[0]);
+    if (!target || target.letter.base !== WAW || target.index === 0 || target.word.letters[target.index - 1]?.vowel !== "fatha" ||
+        target.letter.vowel || target.letter.tanwin || target.letter.shadda) return false;
+    const tail = target.word.letters.slice(target.index + 1), next = verse.words[target.word.index + 1];
+    return tail.every((letter) => letter.base === ALEF && !letter.vowel && !letter.tanwin && !letter.shadda) && next?.letters[0]?.base === WAW;
+  };
+  const stoppedMaqsurahBeforeWasl = (a: Annotation) => {
+    const target = at(a.range[0]);
+    if (!target || target.letter.base !== ALEF_MAKSURA || stopAt !== target.word.index ||
+        target.index !== target.word.letters.length - 1 || target.index === 0 ||
+        target.word.letters[target.index - 1]?.vowel !== "fatha") return false;
+    return verse.words[target.word.index + 1]?.letters[0]?.base === HAMZAT_WASL;
+  };
+  const verseFinalBareMaqsurah = (a: Annotation) => {
+    const target = at(a.range[0]);
+    return !!target && target.letter.base === ALEF_MAKSURA && target.word.index === verse.words.length - 1 &&
+      target.index === target.word.letters.length - 1 && target.index > 0 &&
+      target.word.letters[target.index - 1]?.vowel === "fatha";
+  };
   for (const a of excess(engine, core)) {
     const source = at(a.range[0]);
     let why: string | undefined;
@@ -156,7 +182,17 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
   for (const a of excess(core, engine)) {
     const source = at(a.range[0]);
     let why: string | undefined;
-    if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterElidedYa(a)) why = "divine-name-after-elided-ya";
+    // Al-Wāfī on 276 and 283 establishes the opening-name nasal mergers;
+    // the original engine does not give their target mīm a separate label.
+    if (a.rule === "ghunnah-mushaddadah" && openingNasalMerger(a)) why = "opening-letter-nasal-merger";
+    // Al-Wāfī on 276 merges consonantal līn wāw into following wāw;
+    // a true long-vowel carrier is excluded from that rule.
+    else if (a.rule === "idgham-mithlayn" && linWawMerger(a)) why = "lin-waw-before-waw";
+    // The bare maqṣūrah is sounded ā when the preceding word is stopped;
+    // the older engine instead treats it as yāʾ and emits no natural madd.
+    else if (a.rule === "madd-tabii" && stoppedMaqsurahBeforeWasl(a)) why = "maqsurah-restored-at-stop-before-wasl";
+    else if (a.rule === "madd-tabii" && verseFinalBareMaqsurah(a)) why = "bare-verse-final-maqsurah";
+    else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterElidedYa(a)) why = "divine-name-after-elided-ya";
     else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterLinkedTanwin(a)) why = "divine-name-after-tanwin-link";
     else if (a.rule === "lam-jalalah-tafkhim" && engineSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && freshNameAfterStop(a)) why = "divine-name-fresh-start-after-stop";
     else if (a.rule === "madd-badal" && source && stopAt !== undefined && source.word.index === stopAt + 1 && source.index === 1 &&

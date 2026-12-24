@@ -39,7 +39,7 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
     const next = nextConsonant(reading, index);
     const inWord = next && !next.external && next.sound.origin.word === item.origin.word;
     let rule: HafsRuleId = "madd-tabii", end = item.origin.range[1], nextBase: number | undefined;
-    let counts = 2;
+    let counts = 2, stoppedMuttasil = false;
     if (inWord && next) {
       const sound = next.sound;
       nextBase = consonantBase(sound);
@@ -49,6 +49,11 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
       } else if (sound.kind === "hamzah" && (sound.sourceVowel != null || sound.sourceTanwin != null)) {
         rule = item.particleBoundary ? "madd-munfasil" : "madd-muttasil";
         counts = item.particleBoundary ? params.maddMunfasil : params.maddMuttasil;
+        if (rule === "madd-muttasil" && sound.stopTail && sound.stopMethod !== "rawm" && params.maddMuttasilStopOptions) {
+          counts = params.maddMuttasilStop ?? params.maddMuttasil;
+          if (!params.maddMuttasilStopOptions.includes(counts as 4 | 6)) throw new RangeError("Selected stopped muttaṣil duration is not available");
+          stoppedMuttasil = true;
+        }
         end = sound.origin.range[1];
       } else if (sound.kind === "consonant" && sound.stopTail && sound.stopMethod !== "rawm" && !sound.originalSakin) {
         rule = "madd-arid-lissukun"; counts = params.maddArid ?? 2; end = sound.origin.range[1];
@@ -71,6 +76,7 @@ export function maddRules(reading: Reading, params: RiwayahParams): Annotation[]
       annotation.wajh = { selected: String(counts), options: params.maddMunfasilOptions.map(String) };
     }
     if (rule === "madd-arid-lissukun") annotation.wajh = { selected: String(counts), options: ["2", "4", "6"] };
+    if (stoppedMuttasil) annotation.wajh = { selected: String(counts), options: params.maddMuttasilStopOptions!.map(String) };
     out.push(annotation);
   });
   return out;

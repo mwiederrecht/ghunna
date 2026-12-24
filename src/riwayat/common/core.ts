@@ -71,7 +71,7 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateO
         ...(alignedFollowingWords ? { alignedSourceWords: alignedFollowingWords } : {}),
         ...(opts.verseRef ? { verseRef: acrossSurah ? { surah: opts.nextSurah!, ayah: 1 } : { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah + 1 } } : {}) };
       const nextReading = (profile.readFollowing ?? profile.read)(nextVerse.text, readingInput(nextVerse, boundariesFor(nextVerse, {}, "continue")), nextOpts);
-      return applyReadingPasses(nextReading, params, profile.transforms ?? []);
+      return applyReadingPasses({ ...nextReading, ...(nextOpts.verseRef ? { verseRef: nextOpts.verseRef } : {}) }, params, profile.transforms ?? []);
     })() : undefined;
     const initial = { ...profile.read(verse.text, readingInput(verse, boundaries), opts),
       ...(opts.verseRef ? { verseRef: opts.verseRef } : {}), ...(opts.nextSurah !== undefined ? { nextSurah: opts.nextSurah } : {}),

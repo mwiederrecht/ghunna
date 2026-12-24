@@ -27,6 +27,9 @@ function maddVowel(word: readonly ReadingPosition[], i: number, exceptions: Read
   }
   const previous = word[j];
   if (!previous) return undefined;
+  // Some editions write final ā as maqṣūrah without a separate small alif.
+  // When a small alif follows, that next position is the sounded carrier.
+  if (p.base === ALEF_MAKSURA && word[i + 1]?.base !== DAGGER_ALIF && previous.vowel === "fatha") return "fatha";
   if ((p.base === ALEF || p.base === DAGGER_ALIF) && (previous.vowel === "fatha" || exceptions.inclinedVowel(word, j) || (p.base === DAGGER_ALIF && previous.tanwin === "fath"))) return "fatha";
   if ((p.base === YEH || p.base === ALEF_MAKSURA) && previous.vowel === "kasra") return "kasra";
   if (p.base === WAW && previous.vowel === "damma") return "damma";
@@ -133,7 +136,7 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
         else {
           const start = i === 1 ? 0 : i === 2 && positions[0]?.vowel === "fatha" && [WAW, FEH, ALEF_HAMZA_ABOVE].includes(positions[0]!.base) ? 1 : -1;
           const particleBoundary = p.base === DAGGER_ALIF && start >= 0 && [YEH, HEH].includes(positions[start]!.base) && !!after && HAMZA_FAMILY.has(after.base);
-          const carrier = [YEH, ALEF_MAKSURA, SMALL_YEH].includes(p.base) ? "ya" : [WAW, SMALL_WAW].includes(p.base) ? "waw" : "alif";
+          const carrier = p.base === ALEF_MAKSURA && long === "fatha" ? "alif" : [YEH, ALEF_MAKSURA, SMALL_YEH].includes(p.base) ? "ya" : [WAW, SMALL_WAW].includes(p.base) ? "waw" : "alif";
           const cause = [SMALL_WAW, SMALL_YEH].includes(p.base) && before?.base === HEH ? "sila-ha" :
             p.base === SMALL_WAW && before?.base === MEEM ? "sila-mim" : undefined;
           items.push({ kind: "vowel", origin, vowel: long, length: "long", carrier, ...(cause ? { cause } : {}), ...(particleBoundary ? { particleBoundary: true } : {}) });

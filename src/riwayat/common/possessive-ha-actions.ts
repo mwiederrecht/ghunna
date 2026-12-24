@@ -31,4 +31,9 @@ export const POSSESSIVE_HA_ACTIONS: readonly { readonly bases: readonly number[]
   { bases: [JEEM, WAW, ZAIN] }, // jāwaza
   { bases: [YEH, -1, DAL] }, // yaʾūdu
   { bases: [BEH, AIN, THEH] }, // baʿatha
+  { bases: [TEH, -1, KHAH, THAL] }, // taʾkhudhu
+  { bases: [-1, SAD, BEH] }, // aṣāba
+  { bases: [TEH, REH, KAF] }, // taraka
+  { bases: [HAH, MEEM, LAM, TEH] }, // ḥamalta
+  { bases: [DAL, KHAH, LAM] }, // dakhala
 ];

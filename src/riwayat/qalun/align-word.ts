@@ -10,6 +10,7 @@ import { qalunHamzaWaw } from "./hamza-waw.js";
 import { qalunSeparators } from "./separators.js";
 import { qalunHuzn } from "./huzn-farsh.js";
 import { qalunAyyamSeats } from "./ayyam.js";
+import { qalunAyyikumSeat } from "./ayyikum.js";
 
 export function alignWord(target: readonly ReadingPosition[], source: Word | undefined, ref: { surah: number; ayah: number } | undefined,
   start: boolean, inniYah?: number, next?: ReadingPosition, nextSource?: Word, previousSource?: Word): { positions?: ReadingPosition[]; reason?: string } {
@@ -93,6 +94,7 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
   const huzuwan = qalunHuzuwan(target, source);
   const huzn = qalunHuzn(target, source);
   const ayyam = qalunAyyamSeats(target, source);
+  const ayyikum = qalunAyyikumSeat(target, source);
   // The North African spelling may place fatḥ tanwīn on its alif seat;
   // the independently aligned word places it on the preceding consonant.
   const n = target.length, final = target[n - 1], penultimate = target[n - 2];
@@ -108,9 +110,12 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     final.vowel === "fatha" && !final.tanwin && !penultimate.tanwin && !originalFinal.tanwin && originalPrevious.tanwin === "fath";
   for (let i = 0; i < target.length; i++) {
     let p = target[i]!, original = source.letters[i]!;
-    if (i === ayyam) { positions.push({ ...p, silent: "always" }); continue; }
+    if (i === ayyam || i === ayyikum) { positions.push({ ...p, silent: "always" }); continue; }
     if (ayyam !== undefined && i === ayyam + 1) {
       positions.push({ ...p, vowel: "fatha", shadda: true, silent: null }); continue;
+    }
+    if (ayyikum !== undefined && i === ayyikum + 1) {
+      positions.push({ ...p, vowel: "kasra", shadda: true, silent: null }); continue;
     }
     if (i === 0 && p.base === WAW && !p.vowel && original.base === WAW && original.vowel === "fatha" &&
         target[1]?.base === AIN && source.letters[1]?.base === AIN && source.letters[1]?.vowel === "fatha" &&

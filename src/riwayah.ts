@@ -27,6 +27,9 @@ export interface RiwayahParams {
   /** Allowed durations, in preferred order, when the road offers a choice. */
   maddMunfasilOptions?: readonly number[];
   maddMuttasil: number;
+  /** A final hamzah may offer a longer muttaṣil reading at a full stop. */
+  maddMuttasilStop?: 4 | 6;
+  maddMuttasilStopOptions?: readonly (4 | 6)[];
   maddLazim: number;
   saktSites: readonly SaktSite[];
   /** Vowel used by an ordinary sākin before a connecting hamzah. */
@@ -48,6 +51,8 @@ export interface RiwayahParams {
   ataniStop?: "ithbat" | "hadhf";
   /** Qālūn's two readings of li-ahaba in Maryam. */
   liAhaba?: "ya" | "hamza";
+  /** Qālūn's separating alif in a-ushhidū (43:18). */
+  ashhaduFasl?: "fasl" | "no-fasl";
   /** Input encoding. Omitted means Tanzil, preserving existing parameter sets. */
   inputProfile?: "tanzil" | "kfgqpc";
   /** Experimental Warsh līn-mahmūz choice in ḥarakāt. */
@@ -178,6 +183,6 @@ export const QALUN: RiwayahParams = {
   id: "qalun-abu-nashit-shatibiyyah",
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
   // Shāṭibiyyah 111, 168–170: mīm and munfaṣil have alternatives.
-  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddLazim: 6,
+  maddMunfasil: 2, maddMunfasilOptions: [2, 4], maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6,
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "madd", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };

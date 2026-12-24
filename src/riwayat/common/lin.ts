@@ -16,8 +16,9 @@ export function linRules(reading: Reading, params: RiwayahParams): Annotation[] 
         !next.sound.stopTail || next.sound.geminated || next.sound.originalSakin || next.sound.stopMethod === "rawm") return;
     const annotation = emitRule(reading, "madd-lin", item.origin, next.sound.origin.range[1], consonantBase(next.sound));
     const choice = params.maddLinStop ?? "qasr";
-    if (choice !== "qasr") annotation.counts = choice;
-    annotation.wajh = { selected: String(choice), options: ["qasr", "4", "6"] };
+    const counts = choice === "qasr" ? 2 : choice;
+    annotation.counts = counts;
+    annotation.wajh = { selected: String(counts), options: ["2", "4", "6"] };
     out.push(annotation);
   });
   return out;

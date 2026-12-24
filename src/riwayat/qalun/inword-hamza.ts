@@ -4,8 +4,14 @@ import { nextConsonant } from "../common/reading-rules.js";
 
 /** General Qālūn tashīl and alif separation. Triple-hamzah words require a
  * dedicated lexical treatment and are conservatively left to that table. */
-export const qalunInWordHamzaPolicy: InWordHamzaPolicy = (first, second, reading) => {
+export const qalunInWordHamzaPolicy: InWordHamzaPolicy = (first, second, reading, params) => {
   if (!reading.verseRef || first.vowel !== "fatha") return undefined;
+  if (reading.verseRef.surah === 43 && reading.verseRef.ayah === 18 && first.origin.word === 7 &&
+      first.origin.letter === 0 && second.origin.letter === 1 && second.sourceVowel === "damma") {
+    const selected = params.ashhaduFasl ?? "fasl";
+    return { action: "soften-waw", insertAlif: selected === "fasl", selected,
+      options: ["fasl", "no-fasl"], poemLines: [1022] };
+  }
   const firstIndex = reading.items.findIndex((item) => item.kind === "hamzah" && item.origin.word === first.origin.word && item.origin.letter === first.origin.letter);
   for (let i = firstIndex - 1; i >= 0; i--) {
     const item = reading.items[i]!;

@@ -67,6 +67,18 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
       } else if (!previous) flagged = true;
     }
     const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
+    const followingInclination = reading.inclinations?.find((choice) => choice.rule === "taqlil" &&
+      choice.origin.word === item.origin.word && choice.origin.letter === item.origin.letter + 1 &&
+      choice.options.includes("fath") && choice.options.includes("taqlil"));
+    if (followingInclination) {
+      const selected = followingInclination.selected === "taqlil" ? "tarqiq" : "tafkhim";
+      const adjusted = emitRule(reading, selected === "tarqiq" ? "ra-tarqiq" : "ra-tafkhim", item.origin, item.origin.range[1]);
+      adjusted.wajh = { selected, options: ["tafkhim", "tarqiq"] };
+      adjusted.citation = { text: "shatibiyyah", lines: [...followingInclination.poemLines] };
+      adjusted.derivation = "the rāʾ follows the selected fatḥ or taqlīl of the adjoining alif";
+      out.push(adjusted);
+      return;
+    }
     if (firqChoice) {
       annotation.wajh = { selected: firqChoice, options: ["tarqiq", "tafkhim"] };
       annotation.citation = { text: "shatibiyyah", lines: [350, 351] };
