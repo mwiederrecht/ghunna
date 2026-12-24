@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, FEH, GHAIN, HAH, HAMZA_FAMILY, KAF, KHAH, LAM, MEEM, NOON, REH, SEEN, TAH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, FEH, GHAIN, HAH, HAMZA_FAMILY, KAF, KHAH, LAM, MEEM, NOON, REH, SEEN, TAH, TEH, TEH_MARBUTA, THAL, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingPosition } from "../common/reading-input.js";
@@ -13,6 +13,7 @@ export const QALUN_VOWEL_FARSH: readonly FarshEntry<"kasra" | "sukun" | "damma" 
   { everywhere: "rubwa", parameter: "fixed", readings: [{ name: "ḍammah on rāʾ", option: "damma" }], poemLines: [525] },
   { everywhere: "gharfah", parameter: "fixed", readings: [{ name: "fatḥah on ghayn", option: "fatha" }], poemLines: [518] },
   { everywhere: "mitta-family", parameter: "fixed", readings: [{ name: "kasrah on mīm", option: "kasra" }], poemLines: [574] },
+  { everywhere: "udhun-family", parameter: "fixed", readings: [{ name: "sukūn on dhāl", option: "sukun" }], poemLines: [616, 617, 618, 619] },
 ];
 
 export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
@@ -26,6 +27,14 @@ export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
   const root = offset + 2;
   if (present && source.letters[root]?.base === SEEN && source.letters[root]?.vowel === "fatha" &&
       (!word[root]?.vowel || word[root]?.vowel === "kasra")) return { index: root, selected: "kasra", entry: QALUN_VOWEL_FARSH[0]! };
+  // The independently aligned ʾudhun stem identifies the noun; the
+  // selected sukūn does not depend on its printed sukūn mark.
+  for (let i = 0; i + 2 < word.length; i++) {
+    if (HAMZA_FAMILY.has(word[i]?.base ?? -1) && HAMZA_FAMILY.has(source.letters[i]?.base ?? -1) &&
+        source.letters[i]?.vowel === "damma" && word[i + 1]?.base === THAL && source.letters[i + 1]?.base === THAL &&
+        source.letters[i + 1]?.vowel === "damma" && word[i + 2]?.base === NOON && source.letters[i + 2]?.base === NOON)
+      return { index: i + 1, selected: "sukun", entry: QALUN_VOWEL_FARSH[7]! };
+  }
   // Mittum, mittu and mitnā: identify the moving mīm and the rest of the
   // independently aligned verb, including forms where Ḥafṣ also has kasrah.
   const mim = word[offset], ta = word[offset + 1], suffix = word[offset + 2];

@@ -19,11 +19,11 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     for (let i = 1; i + 1 < target.length; i++) {
       const separator = target[i]!, second = target[i + 1]!, firstSource = source.letters[i - 1], secondSource = source.letters[i];
       if (separator.base !== DAGGER_ALIF || !firstSource || !HAMZA_FAMILY.has(firstSource.base) || firstSource.vowel !== "fatha" ||
-          !secondSource || !HAMZA_FAMILY.has(secondSource.base) || !secondSource.vowel || second.vowel || second.tanwin || second.shadda) continue;
+          !secondSource || !HAMZA_FAMILY.has(secondSource.base) || !secondSource.vowel || second.vowel && second.vowel !== secondSource.vowel || second.tanwin || second.shadda) continue;
       // The vowel-specific seat can be a bare alif, wāw or yāʾ in this
       // edition. The independently aligned second hamzah identifies it;
       // its printed zero is never used for the decision.
-      const matchingSeat = second.base === ALEF || second.base === WAW && secondSource.vowel === "damma" ||
+      const matchingSeat = HAMZA_FAMILY.has(second.base) && second.vowel === secondSource.vowel || second.base === ALEF || second.base === WAW && secondSource.vowel === "damma" ||
         second.base === YEH && secondSource.vowel === "kasra";
       if (!matchingSeat) continue;
       const expandedTarget = [...target.slice(0, i), { ...separator, role: "hamza-fasl" as const },
@@ -56,6 +56,8 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
         before?.base === LAM && before.vowel === "fatha" && (
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "fatha" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
           target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === NOON ||
+          target[i + 1]?.base === TEH && target[i + 1]?.vowel === "kasra" && target[i + 2]?.base === YEH && target[i + 3]?.base === TEH_MARBUTA ||
+          target[i + 1]?.base === TEH && target[i + 1]?.tanwin === "kasr" && i + 2 === target.length ||
           target[i + 1]?.base === MEEM && target[i + 1]?.vowel === "damma" && target[i + 2]?.base === REH && target[i + 3]?.base === NOON);
       if (p.base !== ALEF_HAMZA_ABOVE || p.vowel || p.tanwin || p.shadda || !family ||
           !first || !HAMZA_FAMILY.has(first.base) || first.vowel !== "fatha" || second?.base !== ALEF || second.vowel || second.tanwin || second.shadda) continue;
@@ -111,7 +113,7 @@ export function alignWord(target: readonly ReadingPosition[], source: Word | und
     // aligned word has tanwīn. Restore its lexical vowel and nūn, without
     // using the small mīm (an outcome sign) as input to the rule.
     const tanwinVowel = original.tanwin === "damm" ? "damma" : original.tanwin === "kasr" ? "kasra" : original.tanwin === "fath" ? "fatha" : null;
-    if (i === n - 1 && next?.base === BEH && original.tanwin && p.vowel === tanwinVowel && !p.tanwin)
+    if (i === n - 1 && (!next || next.base === BEH) && original.tanwin && p.vowel === tanwinVowel && !p.tanwin)
       p = { ...p, vowel: null, tanwin: original.tanwin };
     if (i === inniYah) p = { ...p, base: YEH, vowel: "fatha", sukun: false };
     if (i === vowelFarsh?.index) p = { ...p, vowel: vowelFarsh.selected === "sukun" ? null : vowelFarsh.selected,

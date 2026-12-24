@@ -1,4 +1,4 @@
-import { ALEF, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HEH, KAF, KHAH, MEEM, NOON, QAF, REH, SEEN, TAH, TEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, TAH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 
@@ -18,6 +18,7 @@ const WORDS: readonly WordForm[] = [
   { bases: [MEEM, BEH, SEEN, WAW, TAH, TEH, DAGGER_ALIF, NOON], vowels: ["fatha", null, "damma", null, "fatha", "fatha", null, "kasra"] }, // mabsūṭatān
   { bases: [YEH, QAF, WAW, MEEM, DAGGER_ALIF, NOON], vowels: ["fatha", "damma", null, "fatha", null, "kasra"] }, // yaqūmān
   { bases: [FEH, HAMZA, ALEF, KHAH, REH, DAGGER_ALIF, NOON], vowels: ["fatha", "fatha", null, "fatha", "fatha", null, "kasra"] }, // fa-ākharān
+  { bases: [KAF, LAM, MEEM, TEH_MARBUTA], vowels: ["fatha", "kasra", "fatha", "damma"] }, // kalimatu
 ];
 
 export function qalunIndependentWord(word: readonly ReadingPosition[]): ReadingPosition[] | undefined {

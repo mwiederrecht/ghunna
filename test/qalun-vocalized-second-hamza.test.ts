@@ -22,9 +22,10 @@ describe("Qālūn's written, vowelled second hamzah", () => {
     for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
       const raw = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { alignedSourceWords: aligned, verseRef: { surah, ayah } });
       expect(raw.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
-      const reading = withInWordHamzas(raw, QALUN, qalunInWordHamzaPolicy);
-      expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", sourceVowel: "kasra", origin: expect.objectContaining({ word }) }));
-      expect(reading.items).toContainEqual(expect.objectContaining({ kind: "vowel", cause: "hamza-fasl", origin: expect.objectContaining({ word }) }));
+      const reading = withInWordHamzas({ ...raw, verseRef: { surah, ayah } }, QALUN, qalunInWordHamzaPolicy);
+      const sounds = reading.items.filter((item) => "origin" in item && item.origin.word === word);
+      expect(sounds).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", sourceVowel: "kasra", origin: expect.objectContaining({ word }) }));
+      expect(sounds).toContainEqual(expect.objectContaining({ kind: "vowel", cause: "hamza-fasl", origin: expect.objectContaining({ word }) }));
     }
   });
 });
