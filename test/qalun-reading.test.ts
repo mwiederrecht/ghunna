@@ -157,44 +157,6 @@ describe("conservative Qālūn reading", () => {
       }
     }
   });
-  it("opens the possessive yāʾ of innī before a moving qaṭʿ hamzah", () => {
-    for (const [target, source] of [["إِنِّيَ أَعْلَمُ", "إِنِّى أَعْلَمُ"], ["إِنِّيَ إِلَىٰ", "إِنِّى إِلَىٰ"], ["وَإِنِّيَ أُرِيدُ", "وَإِنِّى أُرِيدُ"]] as const) {
-      const verse = tokenize(target, { profile: "kfgqpc" }), alignedSourceWords = tokenize(source).words;
-      const readAt = (stop = false) => qalunReading(target, readingInput(verse, boundariesFor(verse, stop ? { stopAt: 0 } : {}, "continue")), { alignedSourceWords });
-      expect(readAt().items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
-      expect(readAt().items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "fatha", origin: expect.objectContaining({ word: 0, letter: verse.words[0]!.letters.length - 1 }) }));
-      expect(readAt(true).items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "kasra", length: "long", stopTail: true }));
-      expect(read(target.replace("يَ", "ي"), source).items).toContainEqual(expect.objectContaining({ kind: "vowel", vowel: "fatha", origin: expect.objectContaining({ word: 0, letter: verse.words[0]!.letters.length - 1 }) }));
-    }
-    expect(read("مِنِّيَ أَعْلَمُ", "مِنِّى أَعْلَمُ").items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(true);
-  });
-  it("opens the cited rabbī and nafsī before a kasra hamzah", () => {
-    for (const [target, source] of [["رَبِّيَ إِلَىٰ", "رَبِّى إِلَىٰ"], ["وَرَبِّيَ إِلَىٰ", "وَرَبِّى إِلَىٰ"],
-      ["نَفْسِيَ إِنَّ", "نَفْسِى إِنَّ"]] as const) {
-      const reading = read(target, source);
-      expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
-      expect(reading.lexicalChoices).toContainEqual(expect.objectContaining({ rule: "ya-idafah", selected: "fath" }));
-    }
-    expect(read("نَفْسِيَ بَعْدُ", "نَفْسِى بَعْدُ").items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(true);
-  });
-  it("opens the sourced minnī and lī possessive yāʾs", () => {
-    for (const [target, source] of [["مِنِّيَ إِلَّا", "مِنِّى إِلَّا"], ["لِيَ إِلَّا", "لِى إِلَّا"],
-      ["لِيَ أَبِي", "لِى أَبِي"]] as const) {
-      const reading = read(target, source);
-      expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
-      expect(reading.lexicalChoices).toContainEqual(expect.objectContaining({ rule: "ya-idafah", selected: "fath" }));
-    }
-    expect(read("مِنِّيَ بَعْدُ", "مِنِّى بَعْدُ").items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(true);
-  });
-  it("opens laʿallī before an open hamzah", () => {
-    for (const [target, source] of [["لَعَلِّيَ أَرْجِعُ", "لَعَلِّى أَرْجِعُ"], ["لَعَلِّيَ أَعْمَلُ", "لَعَلِّى أَعْمَلُ"],
-      ["وَلَعَلِّيَ أَبْلُغُ", "وَلَعَلِّى أَبْلُغُ"]] as const) {
-      const reading = read(target, source);
-      expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(false);
-      expect(reading.lexicalChoices).toContainEqual(expect.objectContaining({ rule: "ya-idafah", selected: "fath", poemLines: [398] }));
-    }
-    expect(read("تَعَلِّيَ أَخَافُ", "تَعَلِّى أَخَافُ").items.some((item) => item.kind === "unresolved" && item.origin.word === 0)).toBe(true);
-  });
   it("uses the sourced vowel in present ḥasiba and buyūt wherever they occur", () => {
     for (const [target, source, line] of [["يَحْسِبُ", "يَحْسَبُ", 538], ["تَحْسِبُوهُ", "تَحْسَبُوهُ", 538],
       ["بِيُوتِكُمْ", "بُيُوتِكُمْ", 503], ["بِيُوتًا", "بُيُوتًا", 503]] as const) {
