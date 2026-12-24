@@ -81,9 +81,13 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     expect(result.families["cross-verse-naql"].notes).toHaveLength(0);
     // A seated hamzah and a standalone hamzah are the same phoneme; they
     // must not be reported as a missing substitution solely due to spelling.
-    expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":951,"yes/no":52,"no/yes":0,"no/no":331141});
+    expect(result.families["aligned-ibdal"].cells).toEqual({"yes/yes":952,"yes/no":52,"no/yes":0,"no/no":331141});
     expect(result.families["aligned-ibdal"].skippedSites).toHaveLength(result.families["aligned-ibdal"].skipped);
     expect(result.families["aligned-ibdal"].skippedSites.every(x=>x.reason.includes("annotation cites"))).toBe(true);
+    expect(result.families["aligned-ibdal"].skippedSites.map(x=>x.ref)).toEqual([
+      "4:151@111", "9:37@19", "48:10@206", "90:20@20", "104:8@22",
+    ]);
+    expect(result.families["aligned-ibdal"].notes.find(x=>x.ref==="33:53@275")?.reason).toContain("anchored spelling group");
     // Al-Wāfī 704–705 distinguishes bīsin from biʾsa. The old erroneous
     // sākin-hamzah label was removed, so this is no longer a skipped label.
     expect(result.families["aligned-ibdal"].skippedSites.some(x=>x.ref==="7:165@134")).toBe(false);

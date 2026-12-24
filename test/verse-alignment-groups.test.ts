@@ -31,6 +31,21 @@ it("does not establish a group across a different word or missing anchor", () =>
   expect(alignedTanzilGroups(target, new Map([["1|1", "محمد رسول"]]), 1, 1)).toEqual([]);
 });
 
+it("does not apply a cited position to unrelated words between the same anchors", () => {
+  const target = corpus("محمد وان كتاب"), source = new Map([["1|1", "محمد بل عجب كتاب"]]);
+  const policy = { wordGroups: () => [{ target:[{ayah:1,index:1}], source:[{ayah:1,index:1},{ayah:1,index:2}],
+    kind:"reading-and-division" as const }] };
+  expect(alignedTanzilGroups(target, source, 1, 1, policy)).toEqual([]);
+});
+
+it("keeps an ordinary one-word match when a related edition has no spelling gap", () => {
+  const target = corpus("محمد كريم كتاب"), source = new Map([["1|1", "محمد كريم كتاب"]]);
+  const policy = { wordGroups: () => [{ target:[{ayah:1,index:1}], source:[{ayah:1,index:1}],
+    kind:"orthographic" as const, allowDifferentLetters:true }] };
+  expect(alignedTanzilGroups(target, source, 1, 1, policy)).toEqual([]);
+  expect(alignedTanzilWords(target, source, 1, 1, policy)?.[1]).toBeDefined();
+});
+
 it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("exposes the five source-checked Warsh divisions without inventing word partners", () => {
   const target = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json", "utf8")));
   const source = new Map<string,string>();

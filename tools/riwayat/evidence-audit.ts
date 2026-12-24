@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, KAF, LAM, MEEM, SMALL_WAW, SMALL_YEH, TEH, WAW, YEH } from "../../src/chars.js";
-import { alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
+import { alignedTanzilGroups, alignedTanzilWords } from "../../src/riwayat/common/verse-alignment.js";
 import { NAFI_ALIGNMENT_POLICY } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { isSakin, tokenize, type Word } from "../../src/tokenizer.js";
 import { annotateVerse } from "../../src/verse.js";
@@ -149,6 +149,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
       else naqlRanges.add(range);
     }
     const aligned=alignedTanzilWords(corpus,tanzil,row.sura_no,row.aya_no,NAFI_ALIGNMENT_POLICY);
+    const groups=alignedTanzilGroups(corpus,tanzil,row.sura_no,row.aya_no,NAFI_ALIGNMENT_POLICY);
     // A verse-start carrier is checked against the previous verse's final
     // aligned word. This is the connected reading within one sūrah.
     const first=words[0]?.letters[0],previousText=row.aya_no>1?corpus.get(row.sura_no,row.aya_no-1):undefined;
@@ -407,6 +408,7 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
             a.citation.lines.includes(335) && a.citation.lines.includes(336))
             return "al-Wāfī on 335–336 describes omission of the final long vowel before the next connecting hamzah";
           if((a.derivation.startsWith("in yā ulī, al-Nashr") ||
+              a.derivation.startsWith("the written yāʾ is the seat of the preceding kasrah hamzah") ||
               a.derivation.startsWith("this written yāʾ is not pronounced; retain the hamzah") ||
               a.derivation.startsWith("the written wāw is not pronounced here; retain the preceding hamzah")) &&
               a.citation.text==="jazariyyah" && a.citation.lines.includes(7))
@@ -626,9 +628,20 @@ export async function evidenceAudit(): Promise<EvidenceResult> {
           });
         } else if(starts("ibdal-hamzah")) {
           const annotation=annotations.find(a=>a.rule==="ibdal-hamzah"&&a.range[0]===letter.start)!;
-          families["aligned-ibdal"].skipped++;
-          families["aligned-ibdal"].skippedSites.push({ref,reason:
-            `no positionally comparable aligned source; annotation cites ${annotation.citation.text} ${annotation.citation.lines.join(", ")}; ${skippedIbdalSourceDecisions[ref]??"independent adjudication remains open"}`});
+          const group=groups?.find(g=>g.kind==="orthographic"&&g.target.length===1&&g.source.length===1&&
+            g.target[0]?.ayah===row.aya_no&&g.target[0]?.index===word.index);
+          const original=group?.source[0]?.word, originalLetters=original?.letters.filter(l=>![SMALL_WAW,SMALL_YEH].includes(l.base));
+          const sourceHamza=originalLetters?.[index];
+          const confirmed=!!original&&!!sourceHamza&&HAMZA_FAMILY.has(sourceHamza.base)&&sourceHamza.sukun&&
+            index>0&&target[index-1]?.vowel===originalLetters?.[index-1]?.vowel&&independentIbdalCorresponds(word,original,index);
+          if(confirmed){
+            record("aligned-ibdal",ref,true,true,()=>"");
+            families["aligned-ibdal"].notes.push({ref,reason:"the anchored spelling group supplies the source word; matching surrounding letters and the preceding vowel establish the sākin first-radical hamzah (214–215; al-Wāfī on 214–215)"});
+          }else{
+            families["aligned-ibdal"].skipped++;
+            families["aligned-ibdal"].skippedSites.push({ref,reason:
+              `no positionally comparable aligned source; annotation cites ${annotation.citation.text} ${annotation.citation.lines.join(", ")}; ${skippedIbdalSourceDecisions[ref]??"independent adjudication remains open"}`});
+          }
         }
       }
       const first=word.letters[0]; if(first?.base!==ALEF) continue;

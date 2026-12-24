@@ -47,7 +47,15 @@ export function findAlignmentGroups(target: readonly AlignmentGroupWord[], sourc
         pairs[right]!.sourceIndex !== si + sn + right - ti - tn) return;
     if (!named && (left !== ti - 1 || right !== ti + tn)) return;
     const tw = target.slice(ti, ti + tn), sw = source.slice(si, si + sn);
-    if (!named) {
+    if (named) {
+      // Even a cited exception must retain its consonantal identity. This
+      // tolerates vowel-letter spelling, the nūn–lām merger and final tāʾ
+      // variants, but rejects an unrelated word at the same reference.
+      const consonants = (words: readonly AlignmentGroupWord[]) => words.map(x => tanwinSkeleton(x.word)).join("")
+        .replace(/[اوي]/gu, "").replace(/نل/gu, "ل").replace(/ة/gu, "ت");
+      const key = consonants(tw);
+      if (!key || key !== consonants(sw)) return;
+    } else {
       if (tw.map(x => tanwinSkeleton(x.word)).join("") !== sw.map(x => tanwinSkeleton(x.word)).join("")) return;
       const clean = (words: readonly AlignmentGroupWord[]) => words.flatMap(x => x.word.letters.filter(l =>
         ![DAGGER_ALIF, SMALL_WAW, SMALL_YEH].includes(l.base)));
@@ -64,6 +72,9 @@ export function findAlignmentGroups(target: readonly AlignmentGroupWord[], sourc
     const ti = indexOf(target, spec.target[0]!), si = indexOf(source, spec.source[0]!);
     if (ti < 0 || si < 0 || spec.target.some((r,j) => indexOf(target,r) !== ti+j) ||
         spec.source.some((r,j) => indexOf(source,r) !== si+j)) continue;
+    // A policy shared by related recitations must not turn an ordinary
+    // exact one-to-one match in another edition into a spelling gap.
+    if (spec.kind === "orthographic" && pairs[ti]?.strength === "exact" && pairs[ti]?.sourceIndex === si) continue;
     add(ti, spec.target.length, si, spec.source.length, spec.kind,
       spec.kind === "reading-and-division" || spec.allowDifferentLetters === true);
   }

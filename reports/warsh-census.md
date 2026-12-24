@@ -55,7 +55,7 @@ Sanity checks identify opening-letter annotations in all 29 sūrahs with fawāti
 | sakt | 1 | 0 |
 | sila-ha-kinayah | 2140 | 2112 |
 | sila-mim-jam | 887 | 877 |
-| silent | 8339 | 8330 |
+| silent | 8343 | 8334 |
 | surah-boundary | 113 | 0 |
 | taamanna | 1 | 1 |
 | tafkhim-istila | 14001 | 14001 |

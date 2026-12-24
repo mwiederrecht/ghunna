@@ -1,5 +1,5 @@
 import type { Annotation } from "../../annotation.js";
-import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, DAGGER_ALIF, DAL, FEH, HAH, HEH, HAMZA_FAMILY, KAF, LAM, MEEM, NOON, REH, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, WAW_HAMZA, YEH } from "../../chars.js";
+import { ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, BEH, DAGGER_ALIF, DAL, FEH, HAH, HEH, HAMZA, HAMZA_FAMILY, KAF, LAM, MEEM, NOON, REH, SEEN, SMALL_WAW, SMALL_YEH, TEH, TEH_MARBUTA, THAL, WAW, WAW_HAMZA, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { RULE_META } from "../../rules/meta.js";
 import { isSakin, tokenize, type TokenizedVerse } from "../../tokenizer.js";
@@ -55,6 +55,18 @@ export function orthographicSilence(verse: TokenizedVerse, opts: AnnotateOptions
         derivation: mala ? "this written yāʾ is not pronounced; retain the hamzah on the preceding alif. Al-Dānī and al-Shāṭibī identify the yāʾ as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 454 identifies the alif in his analysis of the spelling" :
           "this written yāʾ is not pronounced; retain the hamzah on the preceding alif. Some rasm authorities identify the yāʾ as extra, while Ibn al-Jazarī in al-Nashr vol. 1 p. 452 identifies the alif in his analysis of the spelling",
         citation: meta.citation, waqfDependent: false, confidence: "flagged" });
+    }
+    // Al-Nashr I:451 describes the written yāʾ as the seat of a final
+    // kasrah hamzah after a long alif. KFGQPC writes the hamzah separately;
+    // its following sākin yāʾ is a seat, not a second pronounced letter.
+    const endYa=letters.at(-1), endHamza=letters.at(-2), longAlif=letters.at(-3), beforeAlif=letters.at(-4);
+    if(endYa?.base===YEH && endYa.sukun && !endYa.vowel && !endYa.tanwin && !endYa.shadda &&
+      endHamza?.base===HAMZA && endHamza.vowel==="kasra" && longAlif?.base===ALEF &&
+      !longAlif.vowel && !longAlif.tanwin && beforeAlif?.vowel==="fatha") {
+      out.push({rule:"silent",name:meta.name,range:[endYa.start,endYa.end],
+        trigger:{letters:chars.slice(endYa.start,endYa.end).join(""),description:meta.name.english},
+        derivation:"the written yāʾ is the seat of the preceding kasrah hamzah, which remains pronounced; it adds no separate yāʾ sound (Ibn al-Jazarī, al-Nashr, vol. 1 p. 451)",
+        citation:meta.citation,waqfDependent:false,confidence:"certain"});
     }
     // The conventional alif in miʾah is a spelling seat, not a vowel.
     for(let i=1;i+2<letters.length;i++){
