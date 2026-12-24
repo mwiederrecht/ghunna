@@ -1,45 +1,44 @@
-/** Identified against the cited reading, never used to derive a rule. Verse
- * and word references use the edition's own count and zero-based word index. */
-export const PRINT_SLIPS = [
-  {
-    edition: "qunbul", surah: 4, ayah: 135, word: 13,
-    entry: "nuzzila-unzila-nisa", lines: [610],
-    comparison: { bazzi: { ayah: 135, word: 13 }, hafs: { ayah: 136, word: 13 } },
-    discrepancy: "The printed second verb gives the zay fath and places kasra on nun; the selected reading has zay kasra in the passive verb.",
-    sources: ["al-Wafi on Shatibiyyah 610", "Siraj al-Qari 1:195", "al-Nashr 2:252"],
-  },
-  ...(["bazzi", "qunbul"] as const).map(edition => ({
-    edition, surah: 81, ayah: 24, word: 4,
-    entry: "bizanin-addalaka-yawmu", lines: [1104],
-    comparison: { bazzi: { ayah: 24, word: 4 }, hafs: { ayah: 24, word: 4 } },
-    discrepancy: "The JSON prints contain an extra dad before za; Ibn Kathir's source reading has za alone.",
-    sources: ["al-Wafi on Shatibiyyah 1104", "al-Taysir, Surat al-Takwir"],
-  })),
-  {
-    edition: "qunbul", surah: 10, ayah: 16, word: 7, entry: "la-adraakum-and-la-uqsim", lines: [744],
-    discrepancy: "The stream has a separate wa-la with unmarked alif before adrakum, as for al-Bazzi. Only al-Bazzi has retention as an alternative. Omit that alif for Qunbul.",
-    sources: ["al-Wafi on 744"],
-  },
-  {
-    edition: "qunbul", surah: 67, ayah: 17, word: 0, entry: "aamantum-araf-and-nushur-aamintum", lines: [191, 1076],
-    discrepancy: "No initial waw in the data at amintum after al-nushur. Supply it when joining. At a fresh start realize the first hamza, softening the second in either case.",
-    sources: ["al-Wafi on 189–191 and 1076"],
-  },
-] as const;
+import type { Transmitter } from "./lexical.js";
 
-/** These observations concern representation. The source readings are
- * fixed in each state. The small ya does not license a connected long ya.
- * References use the count of the Meccan editions. */
-export const PRINT_NOTATION = [
-  ...[[13,8,14], [13,12,34], [13,34,38], [13,35,13], [13,38,19], [16,96,6]].map(
-    ([surah, ayah, word]) => ({
-      edition: "qunbul", surah, ayah, word, lines: [794], entry: "hadin-walin-waqin-baqin-stop",
-      observation: "Small ya in place of explicit tanwin. Read tanwin when joined and ya at a stop (Taysir 1:132).",
-    })),
-  { edition: "bazzi", surah: 84, ayah: 12, word: 0, entry: "wa-yusalla-saira", lines: [1106],
-    observation: "Final ya-shaped letter lacks the superscript alif seen in Qunbul. Both end in long a." },
-  { edition: "bazzi", surah: 75, ayah: 1, word: 0, entry: "la-adraakum-and-la-uqsim", lines: [744],
-    observation: "Fused form, with a zero-marked alif after the hamza. No vowel lengthening after the hamza." },
-  { edition: "qunbul", surah: 75, ayah: 1, word: 0, entry: "la-adraakum-and-la-uqsim", lines: [744],
-    observation: "Two print words, with zero-marked alif. Read the initial lam without alif." },
-] as const;
+/** Places where one of the two digital Meccan prints does not write the
+ * reading of this table letter for letter. Evidence for tests, never a rule.
+ * A slip contradicts the sources. A notation is another way to write the
+ * reading. `printed` is a lexical form, sites are Kūfan. */
+export interface PrintSite {
+  readonly edition: Transmitter;
+  readonly kind: "slip" | "notation";
+  readonly sites: string;
+  readonly printed: string;
+  readonly poemLines: readonly number[];
+  readonly note: string;
+}
+const at = (edition: Transmitter, kind: PrintSite["kind"], sites: string, printed: string, poemLines: readonly number[], note: string): PrintSite =>
+  ({ edition, kind, sites, printed, poemLines, note });
+
+export const PRINT_SITES: readonly PrintSite[] = [
+  at("qunbul", "slip", "4:136:13", "أُنِزَلَ", [610], "Kasrah on nūn and fatḥah on zāy. The passive has them the other way round (al-Wāfī on 610, al-Nashr 2:252)."),
+  at("bazzi", "slip", "81:24:4", "بِضظَنِينٖ", [1104], "Both ḍād and ẓāʾ. Ibn Kathīr reads ẓāʾ (al-Wāfī on 1104)."),
+  at("qunbul", "slip", "81:24:4", "بِضظَنِينٖ", [1104], "Both ḍād and ẓāʾ. Ibn Kathīr reads ẓāʾ (al-Wāfī on 1104)."),
+  at("qunbul", "slip", "10:16:7", "وَلَا", [744], "An alif without a mark of silence. Qunbul has no alif here (al-Wāfī on 744)."),
+  at("qunbul", "slip", "20:71:1", "ءَاٰمَنتُم", [190], "The sign of a softened second hamzah, as for al-Bazzī. Qunbul drops the first and realises the second (al-Wāfī on 189–191)."),
+  at("qunbul", "slip", "67:16:0", "امِنتُم", [191, 1076], "The wāw that replaces the first hamzah in connection is missing."),
+  at("qunbul", "notation", "33:4:11 58:2:11", "ٱلَّٰيِٕ", [965], "The hamzah below a seat of yāʾ."),
+  at("qunbul", "notation", "65:4:0 65:4:11", "وَٱلَّٰيِٕ", [965], "The hamzah below a seat of yāʾ."),
+  at("qunbul", "notation", "84:12:0", "وَيُصَلَّيٰ", [1106], "A dagger alif over yāʾ."),
+  at("qunbul", "notation", "75:1:0", "لَاأُقسِمُ", [744], "Two words, the alif marked silent."),
+  at("bazzi", "notation", "75:1:0", "لَأُاقسِمُ", [744], "One word, a silent alif after the hamzah."),
+  at("bazzi", "notation", "8:42:28", "حَِييَ", [719], "Both vowels stand before the small first yāʾ."),
+  at("bazzi", "notation", "2:220:21", "لَاعنَتَكُم", [509], "The bare seat of the softened hamzah, his first way."),
+  at("bazzi", "notation", "12:80:1", "ٱستَٰيَسُوا", [782], "A dagger alif, his first way."),
+  at("bazzi", "notation", "12:110:2", "ٱستَٰيَسَ", [782], "A dagger alif, his first way."),
+  ...(["bazzi", "qunbul"] as const).flatMap(edition => [
+    at(edition, "notation", "12:110:10", "فَنُۨجِي", [784], "The second nūn written small."),
+    at(edition, "notation", "22:23:18 35:33:9", "وَلُؤلُوٕٖا", [895], "The hamzah below the wāw, and a silent alif."),
+    at(edition, "notation", "43:38:2", "جَاءَٰنَا", [1024], "The alif of the dual as a dagger alif."),
+  ]),
+  at("bazzi", "notation", "84:12:0", "وَيُصَلَّي", [1106], "No dagger alif over the final letter."),
+  at("qunbul", "notation", "13:7:14 13:33:38", "هَادِ", [794], "A small yāʾ in place of the tanwīn. Tanwīn in connection, yāʾ at a stop (al-Taysīr 1:132)."),
+  at("qunbul", "notation", "13:11:34", "وَالِ", [794], "As hādin."),
+  at("qunbul", "notation", "13:34:13 13:37:19", "وَاقِ", [794], "As hādin."),
+  at("qunbul", "notation", "16:96:6", "بَاقِ", [794], "As hādin."),
+];

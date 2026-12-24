@@ -7,18 +7,18 @@ export interface ZaidaSite {
   readonly kufanVerse: number;
   readonly stem: string;
   readonly phrase: string;
-  readonly lines: readonly number[];
+  readonly poemLines: readonly number[];
   readonly bazzi: { readonly connected: readonly YaPresence[]; readonly stop: readonly YaPresence[] };
   readonly qunbul: { readonly connected: readonly YaPresence[]; readonly stop: readonly YaPresence[] };
   readonly note?: string;
 }
 const retained = { connected: ["retained"], stop: ["retained"] } as const;
 const omitted = { connected: ["omitted"], stop: ["omitted"] } as const;
-const both = (surah: number, kufanVerse: number, stem: string, phrase: string, lines: readonly number[]): ZaidaSite => ({ surah, kufanVerse, stem, phrase, lines: [421, ...lines], bazzi: retained, qunbul: retained });
-const bazziOnly = (surah: number, kufanVerse: number, stem: string, phrase: string, lines: readonly number[]): ZaidaSite => ({ surah, kufanVerse, stem, phrase, lines: [421, ...lines], bazzi: retained, qunbul: omitted });
+const both = (surah: number, kufanVerse: number, stem: string, phrase: string, poemLines: readonly number[]): ZaidaSite => ({ surah, kufanVerse, stem, phrase, poemLines: [421, ...poemLines], bazzi: retained, qunbul: retained });
+const bazziOnly = (surah: number, kufanVerse: number, stem: string, phrase: string, poemLines: readonly number[]): ZaidaSite => ({ surah, kufanVerse, stem, phrase, poemLines: [421, ...poemLines], bazzi: retained, qunbul: omitted });
 
 const neither = (surah: number, kufanVerse: number, stem: string, phrase: string, line: number): ZaidaSite => ({
-  surah, kufanVerse, stem, phrase, lines: [line], bazzi: omitted, qunbul: omitted,
+  surah, kufanVerse, stem, phrase, poemLines: [line], bazzi: omitted, qunbul: omitted,
 });
 
 // 422 counts 62 loci for the seven readers, excluding 440. Abu Shama
@@ -43,22 +43,24 @@ export const YA_ZAWAID: readonly ZaidaSite[] = [
   both(18, 39, "ترن", "in tarani ana aqalla", [426]),
   both(27, 36, "أتمدونن", "atumiddunani bi-malin", [426]),
   bazziOnly(54, 6, "ٱلداع", "yawma yadu al-dai", [426]),
-  { surah: 89, kufanVerse: 9, stem: "بٱلواد", phrase: "jabu al-sakhra bil-wadi", lines: [421, 427], bazzi: retained,
+  // Al-Nashr 2:191: retention at the stop is the way of al-Taysīr for Qunbul,
+  // omission that of the majority.
+  { surah: 89, kufanVerse: 9, stem: "بٱلواد", phrase: "jabu al-sakhra bil-wadi", poemLines: [421, 427], bazzi: retained,
     qunbul: { connected: ["retained"], stop: ["retained", "omitted"] } },
   bazziOnly(89, 15, "أكرمن", "fa-yaqulu rabbi akramani", [428]),
   bazziOnly(89, 16, "أهنن", "fa-yaqulu rabbi ahanani", [428]),
-  { surah: 27, kufanVerse: 36, stem: "ءاتىن", phrase: "fa-ma ataniya allahu khayr", lines: [429], bazzi: omitted, qunbul: omitted },
+  { surah: 27, kufanVerse: 36, stem: "ءاتىن", phrase: "fa-ma ataniya allahu khayr", poemLines: [429], bazzi: omitted, qunbul: omitted },
   both(34, 13, "كٱلجواب", "wa-jifanin kal-jawabi", [430]),
   both(22, 25, "وٱلباد", "sawa al-akifu fihi wal-badi", [430]),
-  { surah: 17, kufanVerse: 97, stem: "ٱلمهتد", phrase: "fa-huwa al-muhtadi", lines: [430], bazzi: omitted, qunbul: omitted },
-  { surah: 18, kufanVerse: 17, stem: "ٱلمهتد", phrase: "fa-huwa al-muhtadi", lines: [430], bazzi: omitted, qunbul: omitted },
-  { surah: 3, kufanVerse: 20, stem: "ٱتبعن", phrase: "wa-man ittaba-ani", lines: [431], bazzi: omitted, qunbul: omitted },
+  { surah: 17, kufanVerse: 97, stem: "ٱلمهتد", phrase: "fa-huwa al-muhtadi", poemLines: [430], bazzi: omitted, qunbul: omitted },
+  { surah: 18, kufanVerse: 17, stem: "ٱلمهتد", phrase: "fa-huwa al-muhtadi", poemLines: [430], bazzi: omitted, qunbul: omitted },
+  { surah: 3, kufanVerse: 20, stem: "ٱتبعن", phrase: "wa-man ittaba-ani", poemLines: [431], bazzi: omitted, qunbul: omitted },
   both(12, 66, "تؤتون", "hatta tutuni mawthiqan", [432]),
-  { surah: 12, kufanVerse: 90, stem: "يتق", phrase: "innahu man yattaqi wa-yasbir", lines: [421, 434], bazzi: omitted, qunbul: retained },
-  { surah: 12, kufanVerse: 12, stem: "يرتع", phrase: "nartai wa-nalab", lines: [441], bazzi: omitted, qunbul: omitted,
+  { surah: 12, kufanVerse: 90, stem: "يتق", phrase: "innahu man yattaqi wa-yasbir", poemLines: [421, 434], bazzi: omitted, qunbul: retained },
+  { surah: 12, kufanVerse: 12, stem: "يرتع", phrase: "nartai wa-nalab", poemLines: [441], bazzi: omitted, qunbul: omitted,
     note: "The poem reports alternatives for Qunbul; al-Wafi says retention is outside the route of the poem and its source and selects omission in both modes." },
- neither(7, 195, "كيدون", "thumma kiduni", 431),
-  neither(11, 46, "تسلن", "fala tasalni ma laysa", 432),
+  neither(7, 195, "كيدون", "thumma kiduni", 431),
+  neither(11, 46, "تسءلن", "fala tasalni ma laysa", 432),
   neither(11, 78, "تخزون", "wa-la tukhzuni", 433),
   neither(14, 22, "أشركتمون", "ashraktumuni", 433),
   neither(6, 80, "هدىن", "wa-qad hadani", 433),
@@ -84,5 +86,5 @@ export const YA_ZAWAID: readonly ZaidaSite[] = [
 ] as const;
 
 // Abu Shama on 440 explicitly excludes both written yas from the count.
-export const KAHF_WRITTEN_YA = both(18, 70, "تسلني", "fala tasalni an shay", [440]);
+export const KAHF_WRITTEN_YA = both(18, 70, "تسءلني", "fala tasalni an shay", [440]);
 export const AGREED_YA = both(28, 22, "يهديني", "an yahdiyani sawa al-sabil", [441]);

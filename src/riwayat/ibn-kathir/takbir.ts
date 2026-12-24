@@ -5,7 +5,7 @@
  * reporting a disagreement over Qunbul. The availability of an application
  * switch does not assert that omission is a second reading from that route. */
 export const TAKBIR = {
-  lines: [1126, 1127, 1128, 1129, 1130, 1131, 1132, 1133],
+  poemLines: [1126, 1127, 1128, 1129, 1130, 1131, 1132, 1133],
   bazzi: { transmission: "takbir", formulas: ["allahu akbar", "la ilaha illa allah wa-allahu akbar", "la ilaha illa allah wa-allahu akbar wa-lillahi al-hamd"] },
   qunbul: { transmission: "takbir-or-omission", formulas: ["allahu akbar"] },
   // Wafi 1127–28 ties both ends to the same understanding of the occasion.

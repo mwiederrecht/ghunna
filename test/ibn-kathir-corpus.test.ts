@@ -1,280 +1,183 @@
-import { readFileSync } from "node:fs";
-import { it, expect } from "vitest";
-import { alignSurah, SPANS, type Location } from "../src/riwayat/ibn-kathir/alignment.js";
-import { PRINT_SLIPS, PRINT_NOTATION } from "../src/riwayat/ibn-kathir/print-slips.js";
-import { lexicalStop } from "../src/riwayat/ibn-kathir/stops.js";
-import { linkAtBoundary, lexicalWord, linkingSuffix, linkReading, consonants } from "../src/riwayat/ibn-kathir/pronouns.js";
-import { BAZZI_DOUBLED_TA, doubledTa } from "../src/riwayat/ibn-kathir/bazzi-doubled-ta.js";
-import { SELECTED_FARSH } from "../src/riwayat/ibn-kathir/selected-farsh.js";
-import { SELECTED_USUL } from "../src/riwayat/ibn-kathir/selected-usul.js";
-import { IDAFA_RECAPS, IDAFA_SITES, possessiveYa } from "../src/riwayat/ibn-kathir/ya-idafa.js";
-import { YA_ZAWAID, AGREED_YA, KAHF_WRITTEN_YA } from "../src/riwayat/ibn-kathir/ya-zawaid.js";
-import { PERFORMANCE_RULES, READING_WITNESSES, LEXICAL_WITNESSES } from "./ibn-kathir-witnesses.js";
+import { describe, expect, it } from "vitest";
+import { SPANS } from "../src/riwayat/ibn-kathir/alignment.js";
+import { DOUBLED_TA, doubledTa } from "../src/riwayat/ibn-kathir/doubled-ta.js";
+import { FARSH } from "../src/riwayat/ibn-kathir/farsh-table.js";
+import { crossHamzas, crossHamzaWays } from "../src/riwayat/ibn-kathir/hamzas-across.js";
+import { inWordHamzas } from "../src/riwayat/ibn-kathir/hamzas-in-word.js";
+import { joinsWithDamma } from "../src/riwayat/ibn-kathir/joined-sakins.js";
+import { lexicalForm, TRANSMITTERS, type Transmitter } from "../src/riwayat/ibn-kathir/lexical.js";
+import { PRINT_SITES } from "../src/riwayat/ibn-kathir/print-slips.js";
+import { linkAtBoundary } from "../src/riwayat/ibn-kathir/pronouns.js";
+import { IDAFA_RECAPS, IDAFA_SITES } from "../src/riwayat/ibn-kathir/ya-idafa.js";
+import { AGREED_YA, KAHF_WRITTEN_YA, YA_ZAWAID } from "../src/riwayat/ibn-kathir/ya-zawaid.js";
+import { hasPrints, printedSecondInWord, readings, remainingSigns, type Reading } from "./ibn-kathir-prints.js";
 
-interface Word extends Location { raw: string }
-function load(file: string) {
-  const surahs = new Map<number, Word[]>();
-  const verses = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/" + file, "utf8"));
-  for (const verse of verses) {
-    const surah = verse.sura_no ?? verse.sora;
-    const words = surahs.get(surah) ?? [];
-    let word = 0;
-    const fields = verse.aya_text.trim().split(/\s+/u) as string[];
-    if (!/^[٠-٩]+$/u.test(fields.pop()!)) throw Error("verse suffix");
-    for (const raw of fields) {
-      if (/^[ۖ-ۭ]+$/u.test(raw)) continue;
-      if (!/[ء-يٱٮ]/u.test(raw)) throw Error("empty word");
-      words.push({ ayah: verse.aya_no, word: word++, raw });
+const VOWEL = "[\u064e-\u0650]", HAMZA = "[\u0621\u0623-\u0626]";
+
+describe.skipIf(!hasPrints)("the tables against the two Meccan prints", () => {
+  const all = hasPrints ? readings() : { bazzi: [], qunbul: [] } as Record<Transmitter, Reading[]>;
+  const neighbor = (list: Reading[], i: number) => list[i]?.surah;
+  const pairs = (reader: Transmitter) => all[reader].map((here, i) => {
+    const next = all[reader][i + 1];
+    return next && neighbor(all[reader], i) === next.surah ? crossHamzas(here.forms[0]!, next.forms[0]!) : undefined;
+  });
+
+  it("predicts every word of both prints from the Ḥafṣ word, the tables and the rules", () => {
+    for (const reader of TRANSMITTERS) {
+      const list = all[reader], met = pairs(reader), problems: string[] = [];
+      const notations = new Map(PRINT_SITES.filter(entry => entry.edition === reader)
+        .flatMap(entry => entry.sites.split(" ").map(site => [site, entry.printed] as const)));
+      for (const [i, here] of list.entries()) {
+        let forms = [...here.forms];
+        const next = list[i + 1]?.surah === here.surah ? list[i + 1] : undefined;
+        if (next && joinsWithDamma(forms[0]!, next.forms[0]!)) forms = forms.map(form => form.replace(/\u0650$/u, "\u064f"));
+        const inside = inWordHamzas(reader, here.site, here.forms[0]!, false);
+        if (inside && !inside.second.includes("alif-6")) {
+          forms = forms.map(printedSecondInWord);
+          if (inside.first === "waw") forms = forms.map(form => form.slice(1));
+        }
+        // Al-Bazzī changes the first of two equal hamzahs, Qunbul the second.
+        // Both change the second of two unequal ones.
+        const ahead = met[i], behind = met[i - 1];
+        if (ahead && ahead.first === ahead.second && reader === "bazzi")
+          forms = forms.map(form => ahead.afterLongWaw ? form.replace(/\u0621\u0650$/u, "\u0650\u0651") : form.replace(new RegExp(HAMZA + VOWEL + "$", "u"), ""));
+        if (behind) {
+          const { second } = crossHamzaWays(reader, behind).ways[0]!;
+          // A new wāw or yāʾ keeps the vowel of the hamzah. Softening and a
+          // long vowel leave none.
+          if (second !== "realised") forms = forms.map(form => form.replace(new RegExp(`^${HAMZA}(${VOWEL})\u0627?`, "u"),
+            (_, vowel: string) => "\u0627" + (behind.first !== behind.second && behind.first !== "fath" ? vowel : "")));
+        }
+        if (doubledTa(reader, here.site, true)) forms = forms.map(form => form.replace("\u062a\u064e", "\u062a\u064e\u0651"));
+        // Notation of the KFGQPC prints for single letters.
+        if (reader === "qunbul") forms = forms.map(form => form.replace(/\u0633(?=\u0650\u0651?\u0631\u064e\u0670\u0637|\u064f\u0637|\u0637|\u064e\u064a\u0637)/u, here.hafs.includes("\u0635") ? "\u0635" : "\u0633"));
+        forms = forms.map(form => form.replaceAll(" ", ""));
+        const notation = notations.get(here.site);
+        if (notation) {
+          notations.delete(here.site);
+          if (forms.includes(here.printed)) problems.push(`${here.site} needs no entry among the print sites`);
+          forms = [notation];
+        }
+        if (!forms.some(form => form === here.printed || form.includes("(?:") && new RegExp(`^${form}$`, "u").test(here.printed)))
+          problems.push([here.site, here.hafs, forms.join("|"), here.printed].join(" "));
+      }
+      expect(problems).toEqual([]);
+      expect([...notations.keys()]).toEqual([]);
+      expect(list.reduce((sum, here) => sum + here.words.length, 0)).toBe(reader === "bazzi" ? 77432 : 77433);
     }
-    surahs.set(surah, words);
-  }
-  return surahs;
-}
-function indexWitnesses() {
-  const all = new Map<string, { entry: string; edit: string }>();
-  for (const [entry, groups] of Object.entries(LEXICAL_WITNESSES)) {
-    for (const group of groups.split("; ")) {
-      const [edit, ...refs] = group.split(" ");
-      for (const ref of refs) {
-        if (all.has(ref)) throw Error("duplicate witness " + ref);
-        all.set(ref, { entry, edit: edit! });
-      }
+  }, 60000);
+
+  it("finds the hamzah pairs of two words in the numbers of al-Nashr 1:382–388", () => {
+    for (const reader of TRANSMITTERS) {
+      const counts: Record<string, number> = {};
+      for (const pair of pairs(reader)) if (pair) counts[`${pair.first}-${pair.second}`] = (counts[`${pair.first}-${pair.second}`] ?? 0) + 1;
+      // Of the disputed places Ibn Kathīr reads a hamzah in Zakariyyāʾ and
+      // a fatḥah in mina sh-shuhadāʾi an, and no hamzah in al-nabī.
+      expect(counts).toEqual({
+        "kasr-kasr": 15, "fath-fath": 29, "damm-damm": 1,
+        "fath-damm": 1, "fath-kasr": 17 + 2, "damm-fath": 11, "kasr-fath": 15 + 1, "damm-kasr": 22 + 1,
+      });
     }
-  }
-  return all;
-}
+  });
 
-function comparison(raw: string) {
-  return raw.replace(/[ـٓۖ-ۦ۩-ْۭ]/gu, "").replace(/ۧ/gu, "ي").replace(/ٮ/gu, "ي")
-    .replace(/^([ء-يٱ][ً-ِ]?)ّ/u, "$1")
-    .replace(/([كت]ّ?ُ|ه[ُِ])مُ$/u, "$1م");
-}
-
-function applyEdit(word: string, edit: string) {
-  if (edit === "=") return word;
-  const [, pos, old, replacement] = /^(\d+)([^>]*)>(.*)$/u.exec(edit)!;
-  const index = Number(pos);
-  if (index > word.length || !word.startsWith(old!, index)) throw Error("wrong reference " + word + " " + edit);
-  return word.slice(0, index) + replacement + word.slice(index + old!.length);
-}
-
-const spanEvidence: Record<string,string[]> = {
-  "aw-amina-ahlulqura": ["أَوَأَمِنَ", "أَوأَمِنَ"],
-  "min-tahtiha-sabiqun": ["تَحتَهَا", "مِنتَحتِهَا"],
-  "wa-ma liya la abudu": ["وَمَالِيَ", "وَمَالِيَ"],
-  "zinati-kawakibi-yasmaun": ["أَوَءَابَاؤُنَا", "أَوَءَابَاؤُنَا"],
-  "wa-an-yazhar-ghafir": ["أَوأَن", "وَأَن"],
-  "la-adraakum-and-la-uqsim": ["لَاأُقسِمُ", "لَأُاقسِمُ", "لَاأُقسِمُ"],
-};
-
-it("conserves all three streams and accounts for every lexical difference and link", () => {
-  const editions = {
-    hafs: load("hafs/hafsData_v18.json"), bazzi: load("bazzi/BazziData_v07.json"), qunbul: load("qumbul/QumbulData_v07.json"),
-  };
-  const index = indexWitnesses();
-  const entries = new Map([...SELECTED_USUL, ...SELECTED_FARSH].map(x => [x.id, x]));
-  const discrepancies = new Map([...PRINT_SLIPS,...PRINT_NOTATION].map(site=>[
-    [site.edition,site.surah,site.ayah,site.word].join("."), site.entry,
-  ]));
-  const counts: Record<string, number> = {};
-  const count = (id: string) => { counts[id] = (counts[id] ?? 0) + 1; };
-  const problems: string[] = [];
-  const namedYa = new Set(IDAFA_SITES.map(x => x.phrase));
-  const sequence = new Map<string, number>();
-  const zaida = [...YA_ZAWAID, KAHF_WRITTEN_YA, AGREED_YA];
-  const seenZaida = new Set<string>();
-  const classes: Record<string, number> = {};
-  const ta = new Set(BAZZI_DOUBLED_TA.map(x => [x.surah, x.ayah, x.word].join(".")));
-  for (let surah = 1; surah <= 114; surah++) {
-    const streams = { hafs: editions.hafs.get(surah)!, bazzi: editions.bazzi.get(surah)!, qunbul: editions.qunbul.get(surah)! };
-    const rows = alignSurah(surah, streams);
-    for (const key of ["hafs", "bazzi", "qunbul"] as const) {
-      let i = 0;
-      for (const row of rows) for (const w of row[key]) {
-        if (streams[key][i++] !== w) throw Error("lost or reused word");
-        count(key);
+  it("derives every link of hāʾ and mīm from the sounds around it", () => {
+    for (const reader of TRANSMITTERS) {
+      const problems: string[] = [], counts: Record<string, number> = {};
+      const words = all[reader].flatMap(here => here.words.map((word, k) => ({ ...word, site: here.site, surah: here.surah, last: k === here.words.length - 1 })));
+      for (const [i, word] of words.entries()) {
+        const next = words[i + 1]?.surah === word.surah ? words[i + 1]! : undefined;
+        const sound = next ? lexicalForm(next.raw) : "";
+        const junction = next && word.last && doubledTa(reader, next.site, false) ? "bazzi-ta"
+          : sound.startsWith("\u0671") ? "sakin" : /^[\u0621\u0623-\u0626]/u.test(sound) ? "hamza" : "moving";
+        const link = linkAtBoundary(word.raw, junction);
+        const carrier = link && "carrier" in link ? link.carrier : undefined;
+        const printed = /[\u0645\u0647][\u064f\u0650\u0651]+([\u06e5\u06e6])[\u0653\u06d6-\u06dc\u06e4]*$/u.exec(word.raw)?.[1];
+        if (printed !== (carrier && { waw: "\u06e5", ya: "\u06e6" }[carrier])) problems.push(`${word.site} ${word.raw} ${next?.raw} ${carrier}`);
+        if (link?.suffix === "mim" && !/\u0645\u064f/u.test(word.raw)) problems.push(`${word.site} ${word.raw} mīm without ḍammah`);
+        // 2 counts before a hamzah: the prints leave the link without madd.
+        if (link && junction === "hamza" && word.raw.endsWith("\u0653")) problems.push(`${word.site} ${word.raw} lengthened`);
+        if (link) counts[`${link.suffix}-${junction}`] = (counts[`${link.suffix}-${junction}`] ?? 0) + 1;
       }
-      expect(i).toBe(streams[key].length);
+      expect(problems).toEqual([]);
+      for (const suffix of ["ha", "mim", "demonstrative"]) for (const junction of ["moving", "hamza", "sakin"])
+        expect(counts[`${suffix}-${junction}`]).toBeGreaterThan(0);
+      expect(counts["ha-bazzi-ta"]).toBe(reader === "bazzi" ? 1 : undefined);
     }
-    const text = (i: number) => rows[i]?.hafs.map(w => w.raw).join("") ?? "";
-    for (const [id,[s,v,pattern]] of Object.entries(READING_WITNESSES)) {
-      if (s !== surah) continue;
-      for (const key of ["bazzi","qunbul"] as const) {
-        if (!rows.some(r => r.hafs[0]?.ayah === v && r[key].some(x=>pattern.test(comparison(x.raw))))) {
-          problems.push("witness " + key + " " + id + " " + s + "." + v);
-        }
+  });
+
+  it("shows al-Bazzī's thirty-one doubled tāʾs and no other", () => {
+    for (const reader of TRANSMITTERS) {
+      const doubled: string[] = [];
+      for (const [i, here] of all[reader].entries()) {
+        const before = all[reader][i - 1], attached = /^[\u0641\u0644][\u064e\u0650]\u062a[\u064e\u0651]{2}/u.test(here.raw);
+        // An ordinary initial shaddah follows a tāʾ, dāl or assimilated letter.
+        const ordinary = !!before && /[\u062a\u062f]$/u.test(before.printed) && before.surah === here.surah;
+        if ((/^\u062a[\u064e\u0651]{2}/u.test(here.raw) && !ordinary) || attached) doubled.push(here.site);
+        const rule = doubledTa(reader, here.site, false);
+        if (rule?.precedingCounts) expect(before!.raw).toMatch(/\u0653/u);
+        if (rule?.keepsSukun) expect(before!.raw).not.toMatch(/\u0650[\u06d6-\u06dc]?$/u);
       }
+      expect(doubled.sort()).toEqual(reader === "bazzi" ? DOUBLED_TA.map(entry => entry.site).sort() : []);
     }
-    const additions = zaida.filter(x => x.surah===surah);
-    for (const [i, row] of rows.entries()) {
-      const anchor = row.hafs[0]!;
-      const ref = [surah, anchor.ayah, anchor.word].join(".");
-      const witness = index.get(ref);
-      if (witness && !entries.has(witness.entry)) throw Error("missing " + witness.entry);
-      if (witness) index.delete(ref);
-      if (row.entry) count("span");
-      count("columns");
-      const h = comparison(text(i)), prior = comparison(text(i-1)), after = comparison(text(i+1));
-      const stem = consonants(h);
-      const stop = lexicalStop("bazzi",text(i));
-      if (stop) count(stop.id);
-      if (stop?.id==="hadin-walin-waqin-baqin-stop" || stop?.id==="interrogative-ma-stop")
-        console.log(stop.id,ref,text(i));
-      if (surah===8 && anchor.ayah===70 && stem==="ٱلأسرى") {
-        for (const r of [row.bazzi,row.qunbul]) if (!/ٱلأَسرَى/u.test(comparison(r[0]!.raw))) problems.push("723 " + ref);
-        count("asra");
-      }
+  });
 
-      const yaKey = [surah,anchor.ayah,stem].join(".");
-      const ordinal = sequence.get(yaKey) ?? 0;
-      sequence.set(yaKey, ordinal + 1);
-      const idafa = possessiveYa(surah,anchor.ayah,stem,after,ordinal);
-      if (idafa) {
-        if (idafa.kind!=="agreed") count("ya."+surah);
-        classes[idafa.kind] = (classes[idafa.kind] ?? 0) + 1;
-        if ("phrase" in idafa) namedYa.delete(idafa.phrase);
+  it("accounts for each possessive and added yāʾ, in the numbers of the poem", () => {
+    for (const reader of TRANSMITTERS) {
+      const classes: Record<string, number> = {}, recaps: Record<number, number> = {};
+      const named = new Set(IDAFA_SITES.map(entry => entry.phrase + entry.surah)), added = new Set([...YA_ZAWAID, KAHF_WRITTEN_YA, AGREED_YA]);
+      for (const here of all[reader]) {
+        if (here.idafa) {
+          classes[here.idafa.kind] = (classes[here.idafa.kind] ?? 0) + 1;
+          if (here.idafa.kind !== "agreed") recaps[here.surah] = (recaps[here.surah] ?? 0) + 1;
+          if ("phrase" in here.idafa) named.delete(here.idafa.phrase + here.surah);
+        }
+        if (here.zaida) {
+          added.delete(here.zaida);
+          expect(/[\u064a\u06e6]\u064e?[\u06d6-\u06dc]?$/u.test(here.raw), here.site).toBe(here.zaida[reader].connected[0] === "retained");
+        }
       }
-      const z = additions.find(x=>x.kufanVerse===anchor.ayah && x.stem===stem);
-      if (z) seenZaida.add(z.phrase + z.surah);
-      for (const key of ["bazzi", "qunbul"] as const) {
-        const raw = row[key].map(x => x.raw).join("");
-        const b = comparison(raw);
-        if (b===h && raw!==text(i) && !row.entry) {
-          // Equal lexical strings can hide a change of pronunciation. Require
-          // a context for every remaining sign delta before accepting equality.
-          const clean = (x:string) => x.replace(/[ـۖ-ۛ۞۩]/gu,"");
-          let left = clean(text(i)), right = clean(raw);
-          const here = row[key][0]!;
-          const before = rows[i-1]?.[key].at(-1);
-          const next = rows[i+1]?.[key][0];
-          const hereTa = doubledTa(key,surah,here.ayah,here.word,false);
-          const nextTa = next && doubledTa(key,surah,next.ayah,next.word,false);
-          const suffix = linkingSuffix(raw);
-          if (suffix) {
-            const unlinked = (w:string) => suffix==="mim" ? w.replace(/م[ُۡ]?[ۥ]?$/u,"م") : w.replace(/[ۥۦ]ٓ?$/u,"");
-            left=unlinked(left); right=unlinked(right);
-          }
-          if (z) { left=left.replace(/ۦ$/u,""); right=right.replace(/ۦ$/u,""); }
-          if (stem==="إبرهيم") left=left.replace("ۧ","ي");
-          if (/صرط|يبصط|بصطة|ٱلمصيطرون/u.test(stem)) {
-            left=left.replace("صۜ","ص"); right=right.replace("صۜ","ص");
-          }
-          if (hereTa) right=right.replace(/^تّ/u,"ت");
-          if (nextTa?.precedingCounts===6) right=right.replace(/ٓ$/u,"");
-          if (/^[أإء]/u.test(after) || /^([أوف]َ)?[يه]َٰٓ[أءؤإٔ]/u.test(left)) {
-            if (left!==right) left=left.replace(/^((?:[أوف]َ)?[يه]َٰ)ٓ(?=[أءؤإٔ])/u,"$1").replace(/ٓ(?=(?:اْ?)?$)/u,"");
-          }
-          if (before && linkingSuffix(before.raw)==="mim" && h.startsWith("م")) left=left.replace(/^مّ/u,"م");
-          if ((h==="يَلهَث" && consonants(after)==="ذلك") || (key==="bazzi" && h==="ٱركَب" && consonants(after)==="معنا")) right=right.replace(/ۡ$/u,"");
-          const previous = before ? comparison(before.raw) : "";
-          // Losing tanwin, or moving a jussive lam, removes the next
-          // word's assimilation (651, 816, 920). Qul before ra adds it (275,887).
-          if (/[ٍٖ]$/u.test(prior) && !/[ٍٖ]$/u.test(previous) && /^[مل]/u.test(h)) left=left.replace("ّ","");
-          if (prior.endsWith("ل") && previous===prior+"ُ" && h.startsWith("ل")) left=left.replace("ّ","");
-          if (previous==="قُل" && prior!=="قُل" && h.startsWith("ر")) right=right.replace("ّ","");
-          if ((prior==="يَلهَث" && stem==="ذلك") || (key==="bazzi" && prior==="ٱركَب" && stem==="معنا")) left=left.replace("ّ","");
-          if (h==="مَرقَدِنَا") left=left.replace("ۜ","");
-          if ((h==="مَن" && after==="رَاقٖ") || (h==="بَل" && after==="رَانَ")) left=left.replace("ۡۜ","");
-          if ((prior==="مَن" && h==="رَاقٖ") || (prior==="بَل" && h==="رَانَ")) right=right.replace("ّ","");
-          if(left!==right) problems.push([ref,key,"marks",text(i),raw,prior,after].join(" "));
-        }
-        if (row.entry) {
-          const span = spanEvidence[row.entry];
-          if (!span || span[0]!==h || (key==="qunbul" && span[2] || span[1])!==b) problems.push("span " + ref);
-        }
-        const sin = /صرط|يبصط|بصطة|ٱلمصيطرون/u.test(stem);
-        if (raw.includes("صۜ") !== (key==="qunbul" && sin)) problems.push("sin " + ref);
-        if (sin) count(stem.includes("صرط")?"108":"514/1048");
-        if (key==="qunbul" && raw.startsWith("ۥ") !== (witness?.entry==="aamantum-araf-and-nushur-aamintum" && surah===7)) problems.push("waw " + ref);
-        if (key==="qunbul" && raw !== row.bazzi.map(x=>x.raw).join("")) count("B-Q");
-        if (raw !== text(i)) count(key + ".different");
-        for (const [k,w] of row[key].entries()) {
-          const following = row[key][k+1] ?? rows[i+1]?.[key][0];
-          const printKey = [key,surah,w.ayah,w.word].join(".");
-          const discrepancy = discrepancies.get(printKey);
-          if (discrepancy) {
-            const evidence = witness?.entry ?? row.entry ?? stop?.id;
-            if (discrepancy!==evidence && !(discrepancy==="la-adraakum-and-la-uqsim" && stem==="ولا" && consonants(after)==="أدرىكم") &&
-                !(discrepancy==="aamantum-araf-and-nushur-aamintum" && prior==="ٱلنُّشُورُ" && key==="qunbul")) {
-              problems.push("print " + printKey + " " + discrepancy + " " + stem + " " + consonants(after));
-            }
-            discrepancies.delete(printKey);
-          }
-          const neighbor = following && [surah, following.ayah, following.word].join(".");
-          const doubled = key === "bazzi" && neighbor && ta.has(neighbor);
-          const next = following ? lexicalWord(following.raw) : "";
-          const junction = doubled ? "bazzi-ta" : next.startsWith("ٱ") ? "sakin" : /^[إأء]/u.test(next) ? "hamza" : "moving";
-          const link = linkAtBoundary(w.raw, junction);
-          const suffix = link?.suffix;
-          const expected = link?.carrier === "waw" ? "ۥ" : link?.carrier === "ya" ? "ۦ" : "";
-          const seen = /[مه][ُِّ]+([ۥۦ])/u.exec(w.raw)?.[1] ?? "";
-          if (seen !== expected) problems.push([ref,key,"link",w.raw,following?.raw,expected].join(" "));
-          if (suffix) {
-            count(key + "." + suffix + "." + junction);
-            if (linkReading(suffix, "stop").carrier) throw Error("link at stop");
-            if (suffix === "mim" && !lexicalWord(w.raw).endsWith("مُ")) problems.push("mim " + w.raw);
-          }
-          if (key === "bazzi" && ta.delete([surah,w.ayah,w.word].join("."))) {
-            const rule = doubledTa(key,surah,w.ayah,w.word,false)!;
-            if (rule.precedingCounts===6 && !rows[i-1]?.bazzi.at(-1)?.raw.includes("ٓ")) problems.push("ta length " + ref);
-            if (rule.retainSukun && /ِ[ۖ-ۜ]*$/u.test(rows[i-1]?.bazzi.at(-1)?.raw ?? "")) problems.push("ta kasra " + ref);
-            if (!/ت[َّ]{2}/u.test(w.raw)) problems.push("ta " + ref + " " + w.raw);
-          }
-        }
-        if (idafa) {
-          const realization = b.endsWith("يَ") || b.endsWith("ىَ") ? "fath" : b.endsWith("ي") ? "sukun" : "omitted";
-          if (!idafa[key].some(v=>v===realization)) problems.push([ref,key,"idafa",b,idafa.kind,idafa[key]].join(" "));
-        }
-        if (z) {
-          const present = /[يۦ]َ?[ۖ-ۜ]?$/u.test(raw);
-          if (present !== (z[key].connected[0]==="retained")) problems.push([ref,key,"zaida",raw,z.phrase].join(" "));
-        }
-        if (witness) {
-          const ways = witness.edit.split("/");
-          const edit = (key === "qunbul" && ways[1]) || ways[0]!;
-          if (applyEdit(h, edit) !== b) problems.push([ref,witness.entry,h,b,edit].join(" "));
-          continue;
-        }
-        if (b === h) continue;
-        if (/قُرءَ[ٰا]ن/u.test(h) && b === h.replace("رءَ","رَ")) { count("502"); continue; }
-        if (h.includes("بُيُوت") && b === h.replace("بُيُوت","بِيُوت")) { count("503"); continue; }
-        if (idafa && (h.endsWith("ي") && b===h+"َ" || b.endsWith("ي") && h===b+"َ")) { count("idafa"); continue; }
-        if (h.endsWith("ِ") && b===h.slice(0,-1)+"ُ" && after.startsWith("ٱ")) {count("495");continue;}
-        if ((/[ءئؤأ][َُِ]ا?$/u.test(prior) || /زَكَرِيَّا$/u.test(prior)) && /^[ءأإ]/u.test(h) &&
-            /^ا/u.test(b) && (b.slice(1)===h.slice(2) || b.slice(1)===h.slice(1) || (h.startsWith("ءَا") && [h.slice(3), "َ"+h.slice(3)].includes(b.slice(1))))) { count("second"); continue; }
-        if (key==="bazzi" && /ء[َُِ]$/u.test(h) && /^[أإء]/u.test(after) && b===h.slice(0,-2)) {count("first"); continue;}
-        if (/^(?:أَ[ءئؤ]|ءَأ)/u.test(h) && ["", "ا", "ي", "ى", "و"].some(seat=> b === h.slice(0,2)+seat+h.slice(4))) {count("183"); continue;}
-        if (h==="فَأَلقِه" && b===h+"ِ") {count("160");continue;}
-        if (key==="qunbul" && stem==="ءأمنتم" && prior==="ٱلنُّشُورُ" && b==="امِنتُم") {count("1076");continue;}
-        if (row.entry) { count(row.entry); continue; }
-        if (h.includes("رَٰءتُم") && b===h.replace("ء","ٔ")) { count("214"); continue; }
-        if (key==="bazzi" && /^(فَ|لِ)تَ/u.test(h) && b===h.replace("تَ","تَّ")) { count("prefix-ta");continue; }
-        if (h==="بِٱلسُّوءِ" && b==="بِٱلسُّوِّ") { count("205");continue; }
-        if (h==="عِوَجَا" && b==="عِوَجٗا") { count("830");continue; }
-        if ((h==="أَنسَىٰنِيهُ" || h==="عَلَيهُ") && b===h.slice(0,-1)+"ِ") { count("844");continue; }
-        if (z && h==="ءَاتَىٰنَِ" && b===h.slice(0,-1)) { count("429"); continue; }
-        if (stop?.id==="hadin-walin-waqin-baqin-stop" && key==="qunbul" && raw.includes("ِۦ") && b===h.slice(0,-1)+"ِ") {count("794");continue;}
-        if (/لَّٰٓ?ٔ?ِ?ي/u.test(h) && /^و?َ?ٱلَّٰي/u.test(b)) {count("965");continue;}
-        problems.push([ref,key,h,b,prior,after].join(" "));
-      }
+      // 389–419: ninety-nine, fifty-two, ten, fourteen, seven and thirty.
+      // The four of 391 are agreed and outside the count.
+      expect(classes).toEqual({ fath: 99, kasr: 52, damm: 10, article: 14, wasl: 7, other: 30, agreed: 4 });
+      for (const { surah, count } of IDAFA_RECAPS) expect(recaps[surah]).toBe(count);
+      expect([...named]).toEqual([]);
+      expect([...added]).toEqual([]);
     }
-  }
+  });
 
-  // Bidirectional proof. No extinct evidence key, duplicate, unnamed
-  // exemption or table entry without a witness or performance domain.
-  const evidence = [...Object.keys(LEXICAL_WITNESSES),...Object.keys(READING_WITNESSES),...PERFORMANCE_RULES];
-  expect(evidence.sort()).toEqual([...entries.keys()].sort());
-  for (const {surah, lines, count} of IDAFA_RECAPS)
-    if (counts["ya."+surah]!==count) problems.push("ya at " + lines + " expected " + count + " observed " + counts["ya."+surah]);
-  expect([...namedYa]).toEqual([]);
-  expect(zaida.filter(x=>!seenZaida.has(x.phrase+x.surah))).toEqual([]);
-  expect(classes).toEqual({fath:99, kasr:52, damm:10, article:14, wasl:7, other:30, agreed:4});
+  it("leaves no sign unexplained on the words whose letters and vowels agree with Ḥafṣ", () => {
+    for (const reader of TRANSMITTERS) {
+      const problems: string[] = [];
+      let compared = 0;
+      for (const [i, here] of all[reader].entries()) {
+        if (here.printed !== here.hafs || here.raw === here.rawHafs) continue;
+        compared++;
+        const [left, right] = remainingSigns(reader, all[reader], i);
+        if (left !== right) problems.push(`${here.site} ${here.rawHafs} ${here.raw} ${left} ${right}`);
+      }
+      expect(problems).toEqual([]);
+      expect(compared).toBeGreaterThan(10000);
+    }
+  });
 
-  console.log(counts, "residuals",problems.length);
-  expect([...discrepancies.keys()]).toEqual([]);
-  expect([...index.keys()]).toEqual([]);
-  expect(counts.asra).toBe(1);
-  expect(ta.size).toBe(0);
-  expect(counts.span).toBe(Object.keys(SPANS).length);
-  expect(problems.slice(0,240)).toEqual([]);
-}, 120000);
+  it("marks sīn for Qunbul exactly where his table reads it", () => {
+    for (const reader of TRANSMITTERS) for (const here of all[reader]) {
+      const sin = here.hafs.includes("\u0635") && !here.forms[0]!.includes("\u0635") && here.forms[0]!.includes("\u0633");
+      expect(here.raw.includes("\u0635\u06dc"), here.site).toBe(sin);
+    }
+  });
+
+  it("meets every entry of the farsh table in the text", () => {
+    for (const reader of TRANSMITTERS) {
+      const sites = new Set(FARSH.flatMap(ruling => ruling.words.flatMap(word => word.sites.split(" "))));
+      const general = new Set(FARSH.filter(ruling => ruling.everywhere && (ruling.everywhere.only ?? reader) === reader));
+      for (const here of all[reader]) {
+        sites.delete(here.site);
+        if (here.ruling) general.delete(here.ruling);
+      }
+      expect([...sites]).toEqual([]);
+      expect([...general].map(ruling => ruling.id)).toEqual([]);
+    }
+    for (const site of Object.keys(SPANS)) expect(FARSH.some(ruling => ruling.words.some(word => word.sites.split(" ").includes(site)))).toBe(true);
+  });
+});

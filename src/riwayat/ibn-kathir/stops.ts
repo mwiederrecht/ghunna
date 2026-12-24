@@ -1,42 +1,71 @@
-import type { Transmitter } from "./cross-hamzas.js";
-import { consonants, lexicalWord } from "./pronouns.js";
-import { SELECTED_USUL } from "./selected-usul.js";
+import { consonants, lexicalForm, type Transmitter } from "./lexical.js";
 
-const entries = new Map(SELECTED_USUL.map(entry => [entry.id, entry]));
+export interface StopRuling {
+  readonly id: string;
+  readonly poemLines: readonly number[];
+  readonly note: string;
+  readonly bazzi: readonly string[];
+  readonly qunbul: readonly string[];
+}
+const both = (id: string, poemLines: readonly number[], ways: readonly string[], note: string): StopRuling => ({ id, poemLines, note, bazzi: ways, qunbul: ways });
+const apart = (id: string, poemLines: readonly number[], bazzi: readonly string[], qunbul: readonly string[], note: string): StopRuling => ({ id, poemLines, note, bazzi, qunbul });
 
-/** On an underlying lexical word. The caller supplies feminine singular
- * membership from the common open-ta rule after applying the farsh
- * (a word read as a sound feminine plural must retain its ta).
- * Interrogative mā is apocopated even after a conjunction. Taysīr 1:61
- * includes fa-lima and fa-bima. An ordinary lam of negation is sakin.
- * 794 applies wherever the indefinite noun occurs (Taysīr 1:132),
- * including al-Zumar beyond the examples listed by al-Wāfī. */
+/** Shāṭibiyyah 365–386 and the stops named in the farsh, with al-Wāfī.
+ * Ways stand in order of preference. */
+export const STOPS = {
+  performance: both("performance", [365, 367, 368, 369, 370, 371, 372, 373, 374, 375], ["sukun", "rawm-on-kasra-or-damma", "ishmam-on-damma"],
+    "Neither rawm nor ishmām on the feminine hāʾ, the plural mīm or a helping vowel. On the hāʾ of the pronoun one school forbids them after ḍammah, kasrah, wāw and yāʾ, the other allows them."),
+  script: both("script", [376, 377], ["follow-rasm"], "Accepted practice for Ibn Kathīr at a testing or forced stop, unless a ruling below differs."),
+  openTa: both("open-ta", [378], ["ha"], "The feminine hāʾ written as open tāʾ. A word read as a plural and the words of 379 keep tāʾ."),
+  hayhat: apart("hayhat", [379], ["ha"], ["ta"], "Both words in al-Muʾminūn."),
+  lat: both("lat-mardat-dhat-walat", [379], ["ta"], "Al-Lāt, marḍāt, dhāta bahjah and wa-lāta."),
+  yaAbat: both("ya-abat", [380], ["ha"], "Wherever it occurs."),
+  kaain: both("kaain", [380], ["nun"], "With wāw or fāʾ."),
+  maLam: both("ma-lam", [381], ["lam", "ma"], "In al-Nisāʾ, al-Kahf, al-Furqān and al-Maʿārij. The poem gives the lām. Al-Wāfī quotes al-Nashr for either. Start again from the whole expression."),
+  ayyuha: both("ayyuha", [382, 383], ["ha-without-alif"], "The short spellings in al-Nūr, al-Zukhruf and al-Raḥmān. Joined, the hāʾ has fatḥah."),
+  waykaanna: both("waykaanna", [384], ["whole-word"], "Both words in al-Qaṣaṣ."),
+  ayyanMa: both("ayyan-ma", [385], ["ma", "ayyan"], "In al-Isrāʾ. The poem gives mā. Al-Wāfī quotes al-Nashr for either."),
+  wadAlNaml: both("wad-alnaml", [385], ["no-ya"], "Wādi l-namli."),
+  interrogativeMa: apart("interrogative-ma", [386], ["added-ha", "no-added-ha"], ["no-added-ha"], "Fīma, mimma, ʿamma, lima and bima, also after a conjunction (al-Taysīr 1:61)."),
+  fourWithYa: both("hadin-walin-waqin-baqin", [794], ["ya"], "Hādin, wālin, wāqin and bāqin wherever they occur (al-Taysīr 1:132), with tanwīn in connection."),
+} as const satisfies Record<string, StopRuling>;
+
+/** The stop on a lexical reading, where the word alone settles it. The caller
+ * says whether an open tāʾ is the feminine singular ending in the reading. */
 export function lexicalStop(reader: Transmitter, word: string, feminineOpenTa = false) {
-  const key = lexicalWord(word);
-  const stem = consonants(key);
-  function stop(id: string) {
-    const entry = entries.get(id)!;
-    return { id, lines: entry.lines, ways: entry[reader] };
-  }
-  if (/^(?:[وف]َ)?(?:فِيمَ|مِمَّ|عَمَّ|لِمَ|بِمَ)$/u.test(key)) return stop("interrogative-ma-stop");
-  if (/^(?:هَاد|وَال|وَاق|بَاق)[ٍٖ]$/u.test(word.replace(/[ـۖ-ۜ]/gu,""))) return stop("hadin-walin-waqin-baqin-stop");
-  if (stem === "هيهت" || stem === "هيهات") return stop("hayhat-stop");
-  if (stem === "يأبت" || stem === "ياأبت") return stop("ya-abat-stop");
-  if (/^(?:[وف]?ٱللت|[وف]?ٱللات|[وف]?مرضات|[وف]?ذات|ولات)$/u.test(stem)) return stop("lat-mardat-dhat-walat");
-  if (feminineOpenTa && stem.endsWith("ت")) return stop("feminine-open-ta-stop");
+  const key = lexicalForm(word), stem = consonants(key);
+  const stop = (ruling: StopRuling) => ({ id: ruling.id, poemLines: ruling.poemLines, ways: ruling[reader] });
+  if (/^(?:[وف]َ)?(?:فِيمَ|مِمَّ|عَمَّ|لِمَ|بِمَ)$/u.test(key.normalize("NFC"))) return stop(STOPS.interrogativeMa);
+  if (/^(?:هَاد|وَال|وَاق|بَاق)[\u064d\u0656]$/u.test(key)) return stop(STOPS.fourWithYa);
+  if (stem === "هيهات") return stop(STOPS.hayhat);
+  if (stem === "يأبت") return stop(STOPS.yaAbat);
+  if (/^(?:[وف]?ٱللت|[وف]?مرضات|[وف]?ذات|ولات)$/u.test(stem)) return stop(STOPS.lat);
+  if (feminineOpenTa && stem.endsWith("ت")) return stop(STOPS.openTa);
+  return undefined;
 }
 
-/** Wāfī 168–170, 176 and 370–373. Al-Budūr, al-Baqara at bi-mā
- * unzila, gives the stop lengths for a reader with four in connection.
- * A final established hamza retains the original cause. Rawm preserves
- * the connected length. Apply to a final consonant bearing its own vowel,
- * after excluding the endings in 373–375. */
-export function stoppedMadd(cause: "muttasil" | "arid", final: "fath" | "kasr" | "damm") {
-  const counts = cause === "muttasil" ? [4, 6] : [6, 4, 2];
-  return {
-    lines: [168, 169, 170, 176, 370, 371, 372, 373],
-    sukun: counts,
-    rawm: final === "fath" ? [] : [cause === "muttasil" ? 4 : 2],
-    ishmam: final === "damm" ? counts : [],
-  };
+/** Words whose final letter differs between connection and stop. Forms are
+ * lexical, preferred first, sites Kūfan. */
+export interface StopForm {
+  readonly sites: string;
+  readonly poemLines: readonly number[];
+  readonly joined: string;
+  readonly bazzi: readonly string[];
+  readonly qunbul: readonly string[];
 }
+const form = (sites: string, poemLines: readonly number[], joined: string, bazzi: readonly string[], qunbul = bazzi): StopForm => ({ sites, poemLines, joined, bazzi, qunbul });
+export const STOP_FORMS: readonly StopForm[] = [
+  form("18:38:0", [839], "لَٰكِنَّ", ["لَٰكِنَّا"]),
+  form("33:10:15", [969], "ٱلظُّنُونَ", ["ٱلظُّنُونَا"]),
+  form("33:66:10", [969], "ٱلرَّسُولَ", ["ٱلرَّسُولَا"]),
+  form("33:67:7", [969], "ٱلسَّبِيلَ", ["ٱلسَّبِيلَا"]),
+  form("76:4:3", [1093, 1094], "سَلَٰسِلَ", ["سَلَٰسِل", "سَلَٰسِلَا"], ["سَلَٰسِل"]),
+  form("76:15:7", [1094], "قَوَارِيرٗا", ["قَوَارِيرَا"]),
+  form("76:16:0", [1095], "قَوَارِيرَ", ["قَوَارِير"]),
+  form("27:81:2", [942], "بِهَٰدِي", ["بِهَٰدِي"]),
+  form("30:53:2", [942], "بِهَٰدِ", ["بِهَٰد"]),
+  form("50:41:2", [1045], "يُنَادِ", ["يُنَادِي", "يُنَاد"]),
+];
+/** 521: the final alif of anā is silent in connection before every hamzah of
+ * separation and sounds at a stop. */
+export const ANA = { poemLines: [521], joined: "no-alif", stop: "alif" } as const;

@@ -7,12 +7,12 @@ export interface IdafaSite {
   readonly kufanVerse: number;
   readonly stem: string;
   readonly phrase: string;
-  readonly lines: readonly number[];
+  readonly poemLines: readonly number[];
   readonly bazzi: readonly YaVowel[];
   readonly qunbul: readonly YaVowel[];
 }
-const site = (surah: number, kufanVerse: number, stem: string, phrase: string, lines: readonly number[], bazzi: YaVowel, qunbul: YaVowel = bazzi): IdafaSite => ({
-  surah, kufanVerse, stem, phrase, lines, bazzi: [bazzi], qunbul: [qunbul],
+const site = (surah: number, kufanVerse: number, stem: string, phrase: string, poemLines: readonly number[], bazzi: YaVowel, qunbul: YaVowel = bazzi): IdafaSite => ({
+  surah, kufanVerse, stem, phrase, poemLines, bazzi: [bazzi], qunbul: [qunbul],
 });
 
 /** Apply only to possessive ya sites in the chapter, after checking the
@@ -20,10 +20,10 @@ const site = (surah: number, kufanVerse: number, stem: string, phrase: string, l
  * outcome mark in a printed edition. The poem separately names four agreed
  * sakin exceptions before fath hamza, outside its counted 99. */
 export const IDAFA_GENERAL = [
-  { context: "qat-hamza-fath", lines: [390, 391, 392, 393, 394, 395, 396, 397, 398, 399], bazzi: "fath", qunbul: "fath" },
-  { context: "qat-hamza-kasr", lines: [400, 401, 402, 403, 404, 405], bazzi: "sukun", qunbul: "sukun" },
-  { context: "qat-hamza-damm", lines: [405, 406], bazzi: "sukun", qunbul: "sukun" },
-  { context: "wasl-hamza-with-article", lines: [407, 408, 409, 410], bazzi: "fath", qunbul: "fath" },
+  { context: "qat-hamza-fath", poemLines: [390, 391, 392, 393, 394, 395, 396, 397, 398, 399], bazzi: "fath", qunbul: "fath" },
+  { context: "qat-hamza-kasr", poemLines: [400, 401, 402, 403, 404, 405], bazzi: "sukun", qunbul: "sukun" },
+  { context: "qat-hamza-damm", poemLines: [405, 406], bazzi: "sukun", qunbul: "sukun" },
+  { context: "wasl-hamza-with-article", poemLines: [407, 408, 409, 410], bazzi: "fath", qunbul: "fath" },
 ] as const;
 
 /** Named exceptions and distinctive readings; long lists of identical
@@ -67,6 +67,7 @@ export const IDAFA_SITES: readonly IdafaSite[] = [
   site(40, 36, "لعلي", "laalli ablughu al-asbab", [398], "fath"),
   site(9, 83, "معي", "maiya abadan", [398, 399], "fath"),
   site(67, 28, "معي", "maiya aw rahimana", [398, 399], "fath"),
+  // The poem gives Ibn Kathīr both. Al-Wāfī on 399 divides them so.
   site(28, 78, "عندي", "ala ilmin indi a-walam", [399], "sukun", "fath"),
   site(71, 6, "دعاءي", "duai illa firara", [403], "fath"),
   site(12, 38, "ءاباءي", "millata abai ibrahima", [403], "fath"),
@@ -99,7 +100,8 @@ export const IDAFA_SITES: readonly IdafaSite[] = [
   site(22, 26, "بيتي", "bayti lil-taifin wal-qaimin", [414], "sukun"),
   site(41, 47, "شركاءي", "ayna shurakai qalu adhannak", [415], "fath"),
   site(19, 5, "وراءي", "al-mawaliya min warai", [415], "fath"),
-  { surah: 109, kufanVerse: 6, stem: "ولي", phrase: "wa-liya din", lines: [415], bazzi: ["fath", "sukun"], qunbul: ["sukun"] },
+  // Al-Taysīr 1:225: the sukūn is the well-known way of al-Bazzī.
+  { surah: 109, kufanVerse: 6, stem: "ولي", phrase: "wa-liya din", poemLines: [415], bazzi: ["sukun", "fath"], qunbul: ["sukun"] },
   site(6, 162, "ومماتي", "wa-mamati lillah", [416], "sukun"),
   site(29, 56, "أرضي", "inna ardi wasia", [416], "sukun"),
   site(6, 153, "صرطي", "wa-anna hadha sirati", [416], "sukun"),
@@ -120,7 +122,7 @@ export const IDAFA_SITES: readonly IdafaSite[] = [
   site(2, 186, "بي", "wal-yuminu bi", [418], "sukun"),
   site(43, 68, "يعباد", "ya ibadi la khawf", [418], "omitted"),
   site(20, 18, "ولي", "wa-li fiha maaribu", [419], "sukun"),
-  { surah: 36, kufanVerse: 22, stem: "ومالي", phrase: "wa-ma liya la abudu", lines: [419], bazzi: ["fath"], qunbul: ["fath"] },
+  { surah: 36, kufanVerse: 22, stem: "ومالي", phrase: "wa-ma liya la abudu", poemLines: [419], bazzi: ["fath"], qunbul: ["fath"] },
 ] as const;
 
 // The other possessive stems before qat in the six classes of 390–419.
@@ -130,16 +132,16 @@ export const IDAFA_SITES: readonly IdafaSite[] = [
 // The farsh recapitulates the disputed ya sites by surah. Their totals
 // follow the words enumerated in the poem, independently of the six classes.
 export const IDAFA_RECAPS = [
-  { surah: 2, lines: [545], count: 8 },
-  { surah: 3, lines: [586], count: 6 },
-  { surah: 7, lines: [713], count: 7 },
-  { surah: 11, lines: [770,771], count: 18 },
-  { surah: 12, lines: [785,786], count: 22 },
-  { surah: 19, lines: [870], count: 6 },
-  { surah: 26, lines: [931], count: 13 },
-  { surah: 27, lines: [944], count: 5 },
-  { surah: 28, lines: [951], count: 12 },
-  { surah: 46, lines: [1037], count: 4 },
+  { surah: 2, poemLines: [545], count: 8 },
+  { surah: 3, poemLines: [586], count: 6 },
+  { surah: 7, poemLines: [713], count: 7 },
+  { surah: 11, poemLines: [770,771], count: 18 },
+  { surah: 12, poemLines: [785,786], count: 22 },
+  { surah: 19, poemLines: [870], count: 6 },
+  { surah: 26, poemLines: [931], count: 13 },
+  { surah: 27, poemLines: [944], count: 5 },
+  { surah: 28, poemLines: [951], count: 12 },
+  { surah: 46, poemLines: [1037], count: 4 },
 ] as const;
 
 const qatStems = new Set(("إني وإني فإني أني إنني لي وربي ربي مني معي بي أبي أرىني بربي نفسي بعدي نصحي لعلي يدي أنصاري برأسي لذكري عيني فٱذكروني وأمي عذابي أجري عني ولكني فطرني ضيفي توفيقي شقاقي أرهطي ليحزنني ءاباءي وحزني إخوتي سبيلي عبادي بناتي ستجدني دوني حشرتني بعبادي لأبي أوزعني ليبلوني عندي لعنتي تأمروني ذروني أمري ٱدعوني تحتي أتعدانني ورسلي دعاءي").split(" "));
@@ -155,7 +157,7 @@ export function possessiveYa(surah: number, verse: number, stem: string, followi
   // Two ma'i in 9:83 belong to different chapters, and only the first
   // aradani in 39:38 precedes the article.
   const site = choices?.[occurrence];
-  const line = site?.lines[0] ?? 0;
+  const line = site?.poemLines[0] ?? 0;
   const kind: IdafaClass | undefined =
     line === 391 ? "agreed" : line >= 413 ? "other" : line >= 411 ? "wasl" : line >= 407 ? "article" :
     site || qatStems.has(stem) ? (/^[ءأ]ُ/u.test(following) ? "damm" : /^(?:إ|[ءئ]ِ)/u.test(following) ? "kasr" :
@@ -163,6 +165,6 @@ export function possessiveYa(surah: number, verse: number, stem: string, followi
   if (!kind) return;
   const general = IDAFA_GENERAL.find(x => x.context === "qat-hamza-" + kind);
   if (!site && !general) return;
-  const connected = site ?? { lines: general!.lines, bazzi: [general!.bazzi], qunbul: [general!.qunbul] };
+  const connected = site ?? { poemLines: general!.poemLines, bazzi: [general!.bazzi], qunbul: [general!.qunbul] };
   return { kind, ...connected, stopped: connected.bazzi[0] === "omitted" ? "omitted" : "sukun" } as const;
 }
