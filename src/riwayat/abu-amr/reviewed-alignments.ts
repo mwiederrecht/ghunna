@@ -7,7 +7,7 @@ export interface ReviewedAlignment {
   duri: readonly [number, number, number];
   susi: readonly [number, number, number];
   hafs: readonly [number, number, number];
-  analysis: "nun-vs-ya" | "ya-vs-nun" | "ya-vs-ta" | "ta-vs-ya" | "ta-vs-nun" | "nun-vs-ba" | "khataya-vs-khatiatikum" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "wara-two-hamzas-omission" | "yuha-vs-nuhi" | "nunshir-vs-nunshiz" | "atbana-vs-ittabaat" | "witaan-vs-watan" | "zha-vs-dad";
+  analysis: "nun-vs-ya" | "ya-vs-nun" | "ya-vs-ta" | "ta-vs-ya" | "ta-vs-nun" | "nun-vs-ba" | "khataya-vs-khatiatikum" | "feminine-vs-pronoun" | "interrogative-encoding" | "yaqdi-vs-yaquss" | "anjaytana-vs-anjana" | "two-hamzas-omission" | "wara-two-hamzas-omission" | "yuha-vs-nuhi" | "nunshir-vs-nunshiz" | "atbana-vs-ittabaat" | "witaan-vs-watan" | "zha-vs-dad" | "tha-vs-ba";
   beforeOffset?: number;
   afterOffset?: number;
   explanation: string;
@@ -27,6 +27,43 @@ const earlyVariant = (farshId: string, lines: readonly number[], duri: readonly 
 
 /** Source-named variants; each keeps its poem line and analysis. */
 export const REVIEWED_ALIGNMENTS: readonly ReviewedAlignment[] = [
+  earlyVariant("yawma-nanfukhu-ta-ha", [883], [20,100,1], [20,102,1], "nun-vs-ya"),
+  earlyVariant("li-yuhsinakum-anbiya", [890], [21,79,4], [21,80,4], "ya-vs-ta"),
+  earlyVariant("fa-kaayyin-ahlaktuha-hajj", [900], [22,43,3], [22,45,3], "ta-vs-nun"),
+  earlyVariant("nahshuruhum-furqan", [920,921], [25,17,1], [25,17,1], "nun-vs-ya"),
+  earlyVariant("fama-yastatiuna-furqan", [921], [25,19,5], [25,19,5], "ya-vs-ta"),
+  earlyVariant("nushuran-furqan", [688,689], [25,48,4], [25,48,4], "nun-vs-ba"),
+  earlyVariant("yukhfuna-naml", [937], [27,25,11], [27,25,11], "ya-vs-ta"),
+  earlyVariant("yulinuna-naml", [937], [27,25,13], [27,25,13], "ya-vs-ta"),
+  earlyVariant("qalilan-ma-yadhdhakkarun-naml", [677,941], [27,64,15], [27,62,15], "ya-vs-ta"),
+  earlyVariant("nushuran-naml", [688,689], [27,65,9], [27,63,9], "nun-vs-ba"),
+  earlyVariant("bima-yafalun-naml", [943], [27,90,17], [27,88,17], "ya-vs-ta"),
+  earlyVariant("amma-yamaluna-naml", [769], [27,95,10], [27,93,10], "ya-vs-ta"),
+  earlyVariant("afala-yaqilun-qasas", [950], [28,60,14], [28,60,14], "ya-vs-ta"),
+  earlyVariant("naqulu-dhuqu-ankabut", [955], [29,55,8], [29,55,8], "nun-vs-ya"),
+  earlyVariant("thumma-ilayhi-yurjaun-rum", [955], [30,10,7], [30,11,7], "ya-vs-ta"),
+  earlyVariant("la-tanfau-rum", [960], [30,57,2], [30,57,2], "ta-vs-ya"),
+  earlyVariant("bima-yamalun-khabiran-ahzab", [964], [33,2,10], [33,2,10], "ya-vs-ta"),
+  earlyVariant("bima-yamalun-basiran-ahzab", [964], [33,9,19], [33,9,19], "ya-vs-ta"),
+  earlyVariant("an-takuna-lahum-ahzab", [973], [33,36,11], [33,36,11], "ta-vs-ya"),
+  earlyVariant("la-tahillu-laka-ahzab", [973,974], [33,52,1], [33,52,1], "ta-vs-ya"),
+  earlyVariant("lanan-kathiran-ahzab", [974], [33,68,7], [33,68,7], "tha-vs-ba"),
+  earlyVariant("hal-yujza-al-kafuru-saba", [979], [34,17,5], [34,17,5], "ya-vs-nun"),
+  earlyVariant("nahshuruhum-saba", [667], [34,40,1], [34,40,1], "nun-vs-ya"),
+  earlyVariant("naqulu-lil-malaika-saba", [667], [34,40,4], [34,40,4], "nun-vs-ya"),
+  earlyVariant("kadhalika-yujza-kullu-fatir", [984], [35,36,15], [35,36,15], "ya-vs-nun"),
+  earlyVariant("la-tanfau-ghafir", [960], [40,52,2], [40,52,2], "ta-vs-ya"),
+  earlyVariant("qalilan-ma-yatadhakkarun-ghafir", [1014], [40,58,12], [40,58,12], "ya-vs-ta"),
+  earlyVariant("wa-yalamu-ma-yafalun-shura", [1018], [42,23,11], [42,25,11], "ya-vs-ta"),
+  earlyVariant("kal-muhli-taghli-dukhan", [1029], [44,43,1], [44,45,1], "ta-vs-ya"),
+  earlyVariant("yutaqabbalu-ahqaf", [1034], [46,15,2], [46,16,2], "ya-vs-nun"),
+  earlyVariant("yutajawazu-ahqaf", [1034], [46,15,7], [46,16,7], "ya-vs-nun"),
+  earlyVariant("la-tara-illa-masakinahum-ahqaf", [1036], [46,24,7], [46,25,7], "ta-vs-ya"),
+  earlyVariant("li-yuminu-fath", [1041], [48,9,0], [48,9,0], "ya-vs-ta"),
+  { ...earlyVariant("yuazziruhu-fath", [1041], [48,9,3], [48,9,3], "ya-vs-ta"), afterOffset: 3 },
+  { ...earlyVariant("yuwaqqiruhu-fath", [1041], [48,9,4], [48,9,4], "ya-vs-ta"), beforeOffset: 2, afterOffset: 2 },
+  { ...earlyVariant("yusabbihuhu-fath", [1041], [48,9,5], [48,9,5], "ya-vs-ta"), beforeOffset: 3 },
+  earlyVariant("bima-yamaluna-basiran-fath", [1043], [48,24,17], [48,24,17], "ya-vs-ta"),
   earlyVariant("jaa-ajaluhum-yunus", [202,203,204,205,208], [10,49,15], [10,49,15], "two-hamzas-omission"),
   earlyVariant("jaa-amruna-hud-first", [202,203,204,205,208], [11,40,2], [11,40,2], "two-hamzas-omission"),
   earlyVariant("jaa-amruna-hud-second", [202,203,204,205,208], [11,57,1], [11,58,1], "two-hamzas-omission"),

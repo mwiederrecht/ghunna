@@ -18,7 +18,7 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(row).toBeDefined();
       return row!.aya_text.trim().split(/\s+/u).filter(w => /[\u0621-\u064a]/u.test(w)).map(key);
     };
-    expect(REVIEWED_ALIGNMENTS).toHaveLength(91);
+    expect(REVIEWED_ALIGNMENTS).toHaveLength(128);
     for (const site of REVIEWED_ALIGNMENTS) {
       expect(SELECTED_FARSH.find(entry => entry.id === site.farshId)?.lines).toContain(site.lines[0]);
       const d = words(0, site.duri), s = words(1, site.susi), h = words(2, site.hafs);
@@ -50,6 +50,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
         // The Abu Amr print encodes the two letter shapes together here.
         // Al-Wafi on 1104 identifies the pronounced letter as zha.
         expect([d[di], h[hi]]).toEqual(["بضظنين", "بضنين"]);
+      } else if (site.analysis === "tha-vs-ba") {
+        expect([d[di], h[hi]]).toEqual(["كثيرا", "كبيرا"]);
       } else if (site.analysis === "anjaytana-vs-anjana") {
         expect(d[di]).toBe("انجيتنا");
         expect(h[hi]).toBe("انجينا");
@@ -96,8 +98,8 @@ describe.skipIf(paths.some(path => !existsSync(path)))("reviewed source-backed a
       expect(contains(duriOnly, site.duri)).toBe(true);
       expect(contains(hafsOnly, site.hafs)).toBe(true);
     }
-    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(92);
-    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(96);
+    expect(duriOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toHaveLength(55);
+    expect(hafsOnly.filter(ref => !REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toHaveLength(59);
     for (const surah of [2, 3, 4, 5, 6, 7, 17]) {
       expect(duriOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.duri)))).toBe(true);
       expect(hafsOnly.filter(ref => ref.surah === surah).every(ref => REVIEWED_ALIGNMENTS.some(site => contains([ref], site.hafs)))).toBe(true);
