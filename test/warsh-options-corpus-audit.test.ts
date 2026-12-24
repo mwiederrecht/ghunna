@@ -132,4 +132,6 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
     expect.soft(actual.errors,label).toBe(spec.errors);expect.soft(actual.rules,label).toEqual(spec.rules);
     if(spec.refs)expect.soft(actual.refs,label).toEqual(spec.refs);
   }
-},600_000);
+// This single aggregate checks all 50 variants for every verse, plus
+// the default performances. Allow for single-worker runs on a busy Mac.
+}, 1_800_000);

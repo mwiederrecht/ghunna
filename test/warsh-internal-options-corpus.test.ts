@@ -322,4 +322,6 @@ for(const row of rows){
 }
 expect(failures).toEqual([]);expect(failureCount).toBe(0);expect(outsideWord).toEqual([]);
 expect(words).toBe(77427);expect(freshCandidates).toBe(1314);expect(result).toEqual(expected);
-},420_000);
+// Two full readings at each word plus the fresh-start comparisons.
+// Use the same single-worker budget as the verse options audit.
+}, 1_800_000);
