@@ -15,7 +15,7 @@ describe("Qālūn descriptor and input profile", () => {
     expect(coreExport).toBe(QALUN);
     expect(QALUN).toMatchObject({ inputProfile: "kfgqpc", maddMunfasil: 2, maddMuttasil: 4,
       maddLazim: 6, mimJam: "sukun", surahBoundary: "basmalah" });
-    expect(annotate("هَٰا۬نتُمْ", { riwayah: QALUN })).toContainEqual(expect.objectContaining({rule: "tashil-hamzah"}));
+    expect(annotate("هَٰا۬نتُمْ", { riwayah: QALUN })).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
   });
 
   it.skipIf(!existsSync(path))("tokenizes the supplied corpus with valid source ranges", () => {

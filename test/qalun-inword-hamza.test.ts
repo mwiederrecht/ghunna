@@ -17,10 +17,10 @@ function result(text: string, verseRef = { surah: 2, ayah: 5 }) {
 describe("Qālūn's one-word hamzah policy", () => {
   it("softens all three second-vowel patterns with a separating alif", () => {
     for (const text of ["أَأَنذَرْتَ", "أَإِنَّ", "أَأُنْزِلَ"])
-      expect(result(text)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", counts: 2, wajh: { selected: "soften-with-alif", options: ["soften-with-alif"] } }));
+      expect(result(text)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", counts: 2, wajh: { selected: "tashil-fasl", options: ["tashil-fasl"] } }));
   });
   it("does not insert the alif in aʾimmah", () => {
-    expect(result("أَئِمَّةً", { surah: 9, ayah: 12 })).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", wajh: { selected: "soften-without-alif", options: ["soften-without-alif"] } }));
+    expect(result("أَئِمَّةً", { surah: 9, ayah: 12 })).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", wajh: { selected: "tashil-no-fasl", options: ["tashil-no-fasl"] } }));
     expect(result("أَئِمَّةً", { surah: 9, ayah: 12 })[0]?.counts).toBeUndefined();
   });
   it("leaves triple-hamzah verses and unrelated words to their own rules", () => {
@@ -50,7 +50,7 @@ describe("Qālūn's one-word hamzah policy", () => {
       expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened" }));
       expect(reading.items.some((item) => item.kind === "vowel" && item.cause === "hamza-fasl")).toBe(false);
-      expect(inWordHamzaRules(reading)).toContainEqual(expect.objectContaining({ wajh: { selected: "soften-without-alif", options: ["soften-without-alif"] } }));
+      expect(inWordHamzaRules(reading)).toContainEqual(expect.objectContaining({ wajh: { selected: "tashil-no-fasl", options: ["tashil-no-fasl"] } }));
     }
   });
 });

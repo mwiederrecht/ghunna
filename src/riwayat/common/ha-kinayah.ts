@@ -60,7 +60,9 @@ export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Readin
     const choice = policy.choice?.(item.origin, reading);
     if (choice && !choice.options.includes(choice.selected)) throw new RangeError("Selected hāʾ reading is not among its options");
     const override = choice?.selected ?? policy.treatment?.(item.origin, reading) ?? "regular";
-    const state = afterMoving && (override === "sila" || (override === "regular" && (beforeMoving || policy.linkAfterSakin))) ? "sila" : "qasr";
+    // Al-Bazzī links ʿanhu before his doubled tāʾ in ʿAbasa (533).
+    const beforeDoubled = !next.crossedWasl && next.sound.kind === "consonant" && next.sound.geminated && !next.sound.sakin;
+    const state = (afterMoving || override === "sila" && beforeDoubled) && (override === "sila" || (override === "regular" && (beforeMoving || policy.linkAfterSakin))) ? "sila" : "qasr";
     if (choice && state !== choice.selected) throw new RangeError("Selected hāʾ reading is incompatible with the following sound");
     const lines = policy.poemLines?.(item.origin, reading);
     replacements.set(index, { ...item, haKinayah: state, ...(choice ? { haKinayahOptions: choice.options } : {}), ...(lines ? { haKinayahLines: lines } : {}) });

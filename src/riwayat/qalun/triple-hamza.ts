@@ -1,8 +1,8 @@
 import { ALEF, DAGGER_ALIF, HAMZA, HEH, LAM, MEEM, NOON, TEH } from "../../chars.js";
 import type { FarshEntry } from "../common/farsh.js";
-import type { ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { LexicalChoice, ReadingItem } from "../common/phonology.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 
 type Site = Extract<FarshEntry<"tashil-no-fasl">, { readonly surah: number }> & { readonly bases: readonly number[] };
 const names = [{ name: "tashīl without a separating alif", option: "tashil-no-fasl" }] as const;
@@ -15,16 +15,12 @@ export const QALUN_TRIPLE_HAMZA: readonly Site[] = [
   { surah: 43, ayah: 58, word: 1, parameter: "tripleHamza", readings: names, poemLines: [192, 194], bases: [HAMZA, ALEF, DAGGER_ALIF, LAM, HEH, TEH, NOON, ALEF] },
 ];
 
-export function qalunTripleHamza(site: Site, positions: readonly ReadingPosition[], start: boolean, stop: boolean): ReadingItem[] | undefined {
+export function qalunTripleHamza(site: Site, positions: readonly ReadingPosition[], start: boolean, stop: boolean): { items: ReadingItem[]; choice: LexicalChoice } | undefined {
   if (positions.length !== site.bases.length || positions.some((p, i) => p.base !== site.bases[i])) return undefined;
   const normalized = positions.map((p, i) => i === 0 || i === 1 ? { ...p, base: HAMZA, vowel: "fatha" as const, shadda: false, silent: null } :
     i === 2 ? { ...p, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null } : p);
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
   const items: ReadingItem[] = [];
-  for (const item of resolveReading("", input).items) {
-    if (item.kind === "verse-boundary" || item.kind === "word-boundary") continue;
+  for (const item of resolveWord(normalized, { start, stop })) {
     if (item.kind === "hamzah" && item.origin.letter === 1) { items.push({ ...item, state: "softened" }); continue; }
     if (item.kind === "vowel" && item.origin.letter === 2 && item.length === "long") {
       items.push({ kind: "hamzah", origin: item.origin, base: HAMZA, state: "replaced", vowel: null });
@@ -33,5 +29,9 @@ export function qalunTripleHamza(site: Site, positions: readonly ReadingPosition
     }
     items.push(item);
   }
-  return items;
+  const second = positions[1]!;
+  return { items, choice: { origin: { word: second.word, letter: second.letter, range: second.range }, rule: "hamzatayn-kalima",
+    name: { arabic: "الهمزات الثلاث", transliteration: "al-hamazāt al-thalāth", english: "three hamzahs in one word" },
+    selected: "tashil-no-fasl", options: ["tashil-no-fasl"], poemLines: site.poemLines,
+    description: "the second hamzah is softened without a separating alif; the third is replaced by alif" } };
 }

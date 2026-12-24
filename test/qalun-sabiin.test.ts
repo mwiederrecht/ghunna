@@ -5,7 +5,9 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_SABIIN } from "../src/riwayat/qalun/sabiin.js";
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+
+const QALUN_SABIIN = QALUN_FARSH.filter((row) => row.poemLines[0] === 460);
 
 const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
 const corpus = loadRiwayahCorpus(rows);

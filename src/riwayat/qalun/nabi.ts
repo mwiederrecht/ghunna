@@ -1,8 +1,8 @@
 import { ALEF, BEH, FEH, HAMZA, HAMZAT_WASL, LAM, NOON, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { LexicalChoice, ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 
 /** Al-Wāfī on 458–459: these two instances have yāʾ replacement only in
  * connection; on stopping Qālūn restores the hamzah. */
@@ -38,10 +38,7 @@ export function qalunNabi(positions: readonly ReadingPosition[], start: boolean,
     if (i === 0 && p.base === NOON) return { ...p, shadda: false };
     return p;
   });
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: positions[0]!.word, stop }, { kind: "verse-end" }];
-  return resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  return resolveWord(normalized, { start, stop });
 }
 
 export function qalunNabiJunction(positions: readonly ReadingPosition[], start: boolean, stop: boolean):
@@ -50,12 +47,8 @@ export function qalunNabiJunction(positions: readonly ReadingPosition[], start: 
       [LAM, NOON, BEH, YEH].some((base, i) => positions[i + 1]?.base !== base)) return undefined;
   const normalized = positions.map((p, i) => i === 0 && p.base === ALEF ? { ...p, base: HAMZAT_WASL, vowel: null } :
     i === 4 && stop ? { ...p, vowel: null, tanwin: null, shadda: false, sukun: false, silent: null } : p);
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: positions[0]!.word, stop }, { kind: "verse-end" }];
   const items: ReadingItem[] = [];
-  for (const item of resolveReading("", input).items) {
-    if (item.kind === "verse-boundary" || item.kind === "word-boundary") continue;
+  for (const item of resolveWord(normalized, { start, stop })) {
     if ("origin" in item && item.origin.letter === 4 && !stop && item.kind === "consonant")
       items.push({ kind: "hamzah", origin: item.origin, base: HAMZA, state: "replaced", vowel: null });
     items.push(item);
@@ -64,7 +57,7 @@ export function qalunNabiJunction(positions: readonly ReadingPosition[], start: 
         sourceVowel: "kasra", sourceTanwin: null, stopTail: true });
   }
   const y = positions[4]!;
-  return { items, ...(!stop ? { choice: { origin: { word: y.word, letter: y.letter, range: y.range }, rule: "ibdal-hamzah" as const,
+  return { items, ...(!stop ? { choice: { origin: { word: y.word, letter: y.letter, range: y.range }, rule: "hamzatayn-kalimatayn" as const,
     name: { arabic: "النبيء", transliteration: "al-nabīʾ", english: "the hamzah of al-nabīʾ" },
     selected: "ibdal-idgham", options: ["ibdal-idgham"], description: "the hamzah is replaced by yāʾ and merged in connection",
     poemLines: [458, 459] } } : {}) };

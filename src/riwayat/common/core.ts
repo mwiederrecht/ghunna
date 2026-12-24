@@ -1,7 +1,7 @@
 import { spanSources, type WordSpan } from "./word-spans.js";
 import type { Annotation } from "../../annotation.js";
 import type { AnnotateOptions } from "../../engine.js";
-import { HAFS_SHATIBIYYAH } from "../../riwayah.js";
+import { HAFS_SHATIBIYYAH, type RiwayahParams } from "../../riwayah.js";
 import { tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import { applyReadingPasses, applyRulePasses, type Reading, type ReadingPass, type RulePass } from "./phonology.js";
 import type { ReadingInputItem } from "./reading-input.js";
@@ -35,6 +35,7 @@ import { withMimJam } from "./mim-jam.js";
 import { PRONOMINAL_MIM } from "./plural-mim.js";
 import { withFeminineOpenTaStop } from "./open-ta.js";
 import { hafsSalasilStop } from "./salasil-stop.js";
+import { RECITATION_PASSES, recitationLabels } from "./recitation-labels.js";
 import { withHaKinayah } from "./ha-kinayah.js";
 import { HAFS_HA_POLICY } from "./hafs-ha.js";
 
@@ -47,6 +48,8 @@ export interface SharedProfile {
   readonly readPreceding?: (text: string, input: readonly ReadingInputItem[], opts: AnnotateOptions) => Reading;
   readonly transforms?: readonly ReadingPass[];
   readonly passes: readonly RulePass[];
+  /** Final names of the labels. Ḥafṣ leaves them as the passes emit them. */
+  readonly label?: (annotations: readonly Annotation[], params: RiwayahParams) => Annotation[];
 }
 
 /** The verse API owns this small cache alongside its private tokens.
@@ -95,7 +98,7 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateO
       cache.profile = profile;
     }
   }
-  const annotate = (reading: Reading) => applyRulePasses(reading, params, profile.passes)
+  const annotate = (reading: Reading) => (profile.label ?? ((all) => [...all]))(applyRulePasses(reading, params, profile.passes), params)
     .sort((a, b) => a.range[0] - b.range[0] || a.range[1] - b.range[1]);
   return runModes(verse, opts, (boundaries, mode) => {
     const cached = cache?.[mode];
@@ -152,6 +155,11 @@ export function sharedRulePasses(pairs: readonly MergerPair[]): readonly RulePas
     (reading) => { const result = nasalAnalysis(reading); return [...result.annotations, ...ghunnah(reading, result.mergedTargets)]; },
     (reading) => { const result = mergerRules(reading, pairs); return [...result.annotations, ...qalqalah(reading, result.consumed)]; },
 ]; }
+
+/** What a recitation profile normally starts from: the ordinary families,
+ * the sounds the Ḥafṣ catalogue leaves unnamed, and the common names. */
+export const recitationOutput = (pairs: readonly MergerPair[], passes: readonly RulePass[]): Pick<SharedProfile, "passes" | "label"> =>
+  ({ passes: [...sharedRulePasses(pairs), ...RECITATION_PASSES, ...passes], label: recitationLabels });
 
 const HAFS_PROFILE: SharedProfile = {
   inputProfile: "tanzil", read: (text, input) => resolveReading(text, input),

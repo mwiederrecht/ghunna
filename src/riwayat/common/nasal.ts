@@ -11,7 +11,7 @@ export function nasalAnalysis(reading: Reading): { annotations: Annotation[]; me
   reading.items.forEach((item, index) => {
     const tanwin = item.kind === "tanwin";
     const noon = item.kind === "consonant" && item.base === NOON && item.sakin && !item.geminated && !item.opening;
-    const mim = item.kind === "consonant" && item.base === MEEM && item.sakin && !item.geminated && !item.opening;
+    const mim = item.kind === "consonant" && !item.greatMerger && item.base === MEEM && item.sakin && !item.geminated && !item.opening;
     if (!tanwin && !noon && !mim) return;
     if (!("origin" in item)) return;
     const next = nextConsonant(reading, index);

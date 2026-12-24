@@ -73,7 +73,7 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
     }
     let initialWaslVowel: Vowel | undefined;
     let last = positions.length - 1;
-    while (last >= 0 && positions[last]!.silent === "always") last--;
+    while (last >= 0 && (positions[last]!.silent === "always" || positions[last]!.silent === "link")) last--;
     const silaAtStop = word.stop && last > 0 && [SMALL_WAW, SMALL_YEH].includes(positions[last]!.base) && [HEH, MEEM].includes(positions[last - 1]!.base) ? last : -1;
     if (silaAtStop >= 0) last--;
     const opening = isOpeningLetters(positions);
@@ -83,11 +83,11 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       return;
     }
     positions.forEach((p, i) => {
-      const origin: SoundOrigin = { word: p.word, letter: p.letter, range: p.range };
+      const origin: SoundOrigin = { word: p.word, letter: p.letter, range: p.range }, before0 = positions[i - 1];
       // In al-layl and the relative pronouns the article and the initial
       // lexical lām share one written, doubled lām. Preserve both origins so
       // the article pass can name the assimilation (Tuhfat al-Aṭfāl 26–27).
-      if (i === 1 && positions[0]?.base === HAMZAT_WASL && p.base === LAM && p.shadda && p.vowel === "fatha")
+      if (before0?.base === HAMZAT_WASL && p.base === LAM && p.shadda && p.vowel === "fatha")
         items.push({ kind: "omitted", origin, reason: "sun-article-lam", base: LAM, mergedInto: origin });
       if (p.linkingUnresolved) items.push({ kind: "unresolved", origin, reason: "wasl-junction-vowel" });
       const nextIsTanwinSeat = i === last - 1 && p.tanwin === "fath" &&
@@ -99,6 +99,13 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       // hamzah bearing fatḥ-tanwīn keeps its fatḥah before unwritten ā.
       const iwadConsonant = stopped && p.tanwin === "fath" && p.base !== TEH_MARBUTA;
       if (i === silaAtStop) { items.push({ kind: "omitted", origin, reason: "sila-at-stop", base: p.base }); return; }
+      if (p.silent === "link") { items.push({ kind: "omitted", origin, reason: "written-link", base: p.base }); return; }
+      // A sākin hamzah read as the madd letter of the vowel before it.
+      if (p.role === "hamza-replaced" && before?.vowel) {
+        items.push({ kind: "hamzah", origin, state: "replaced", vowel: null, base: p.base },
+          { kind: "vowel", origin, vowel: before.vowel, length: "long", carrier: before.vowel === "damma" ? "waw" : before.vowel === "kasra" ? "ya" : "alif", cause: "hamza-replacement" });
+        return;
+      }
       if (p.silent === "always" || (p.silent === "wasl" && !stopped)) {
         items.push({ kind: "omitted", origin, reason: p.silent === "always" ? "silent-always" : "silent-in-connection", base: p.base,
           ...(p.lexeme ? { lexeme: p.lexeme } : {}) }); return;

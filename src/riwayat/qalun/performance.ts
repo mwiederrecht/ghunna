@@ -14,7 +14,7 @@ export function interrogativeWasl(reading: Reading, params: RiwayahParams): Read
         article?.kind !== "omitted" || article.reason !== "sun-article-lam" ||
         target?.kind !== "consonant" || ![LAM, THAL].includes(target.base)) return item;
     const selected = params.interrogativeWasl ?? "ibdal";
-    choices.push({ origin: item.origin, rule: selected === "ibdal" ? "ibdal-hamzah" : "tashil-hamzah",
+    choices.push({ origin: item.origin, rule: "hamzatayn-kalima",
       name: {arabic: "همزة الوصل بعد الاستفهام", transliteration: "hamzat al-waṣl", english: "interrogative before the article"},
       selected, options: ["ibdal", "tashil"], poemLines: [192, 193, 194],
       description: "The interrogative precedes the article. Replace waṣl with a six-count alif or soften the hamzah." });

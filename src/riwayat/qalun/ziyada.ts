@@ -1,8 +1,8 @@
 import { AIN, ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, DAL, GHAIN, HAMZAT_WASL, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, REH, SEEN, SMALL_YEH, TEH, WAW, WAW_HAMZA, YEH } from "../../chars.js";
 import type { Vowel } from "../../tokenizer.js";
 import type { LexicalChoice, ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 
 interface Site {
   readonly surah: number; readonly ayah: number; readonly word: number;
@@ -48,11 +48,7 @@ export function qalunZiyada(site: Site, positions: readonly ReadingPosition[], s
   const ya = positions[n] ?? positions[n - 1]!;
   const omit = stop || site.paired && pair === "hadhf";
   const extra: ReadingPosition = { ...ya, base: SMALL_YEH, vowel: null, tanwin: null, shadda: false, sukun: false, silent: omit ? "always" : null };
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: site.word, utteranceStart: start },
-    ...[...stem, extra].map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: site.word, stop }, { kind: "verse-end" }];
-  const items = resolveReading("", input, { softenedHamza: () => false, inclinedVowel: () => false }).items
-    .filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary")
+  const items = resolveWord([...stem, extra], { start, stop })
     .map((item): ReadingItem => omit && item.kind === "omitted" && item.base === SMALL_YEH ? { ...item, reason: "ya-omitted" } : item);
   return { items, choice: { origin: { word: site.word, letter: ya.letter, range: ya.range }, rule: "ya-zaidah",
     name: { arabic: "ياء زائدة", transliteration: "yāʾ zāʾidah", english: "extra yāʾ" },

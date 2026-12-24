@@ -13,14 +13,15 @@ export interface ReadingPosition {
   readonly tanwin: Tanwin | null;
   readonly shadda: boolean;
   readonly sukun: boolean;
-  readonly silent: "always" | "wasl" | null;
+  /** `link` is a written ṣilah letter: a policy, not the print, decides it. */
+  readonly silent: "always" | "wasl" | "link" | null;
   /** A lexical classifier has identified a temporary junction vowel. */
   readonly underlyingSakin?: boolean;
   readonly linkingUnresolved?: boolean;
   /** Lexical identity supplied independently of printed outcome marks. */
   readonly lexeme?: "ana";
   /** A recitation-specific reader independently identifies the separator. */
-  readonly role?: "hamza-fasl";
+  readonly role?: "hamza-fasl" | "hamza-replaced";
 }
 
 export type ReadingInputItem =

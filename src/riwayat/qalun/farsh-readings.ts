@@ -1,68 +1,19 @@
-import { ALEF, HAMZAT_WASL, HEH, SMALL_WAW, SMALL_YEH, YEH } from "../../chars.js";
-import type { Tanwin, Vowel } from "../../tokenizer.js";
-import type { FarshEntry } from "../common/farsh.js";
-import type { ReadingPosition } from "../common/reading-input.js";
-import { qalunSeparators } from "./separators.js";
+import { form, type FarshSite } from "../common/farsh-table.js";
 
-interface Spelling {
-  readonly soundBases?: readonly number[];
-  readonly wasl?: readonly number[];
-  readonly linkingFinal?: boolean;
-  readonly silentFinal?: boolean;
-  readonly expandHamzaAlif?: readonly number[];
-  readonly expandHamzaYa?: readonly number[];
-  readonly yaIdafah?: { readonly letter: number; readonly nextBases: readonly number[]; readonly lines: readonly number[] };
-}
-export type FixedSite = Extract<FarshEntry<"fixed">, { readonly surah: number }> & Spelling & {
-  readonly bases: readonly number[];
-  readonly vowels: readonly (Vowel | null)[];
-  readonly tanwins: readonly (Tanwin | null)[];
-  readonly doubled: readonly number[];
-};
-
-/** Source transcription, independent of the target's vocalization. One
- * a/i/u per moving letter, A/I/U for tanwīn, dot for no vowel. A star
- * BEFORE a slot doubles its consonant. Coordinates are (sūrah, Madanī
- * āyah, zero-based word). A row may cover several occurrences. */
-function form(poemLines: [number, ...number[]], sites: [number, number, number][], skeleton: string,
-  pattern: string, name: string, spelling: Spelling = {}): FixedSite[] {
-  const bases = [...skeleton].map(c => c.codePointAt(0)!);
-  const vowels: (Vowel | null)[] = [], tanwins: (Tanwin | null)[] = [], doubled: number[] = [];
-  for (const c of pattern) {
-    if (c === "*") { doubled.push(vowels.length); continue; }
-    if (!"aiuAIU.".includes(c)) throw new Error("Invalid farsh vowel for " + name);
-    vowels.push(c === "a" ? "fatha" : c === "i" ? "kasra" : c === "u" ? "damma" : null);
-    tanwins.push(c === "A" ? "fath" : c === "I" ? "kasr" : c === "U" ? "damm" : null);
-  }
-  if (vowels.length !== bases.length) throw new Error("Wrong number of vowels for " + name);
-  return sites.map(([surah, ayah, word]) => ({ surah, ayah, word, parameter: "fixed",
-    readings: [{ name, option: "fixed" }], poemLines, bases, vowels, tanwins, doubled, ...spelling }));
-}
-
-export function fixedPositions(site: FixedSite, word: readonly ReadingPosition[], stop: boolean): ReadingPosition[] | undefined {
-  const hasLink = (a: readonly number[]) => a.at(-2) === HEH && [SMALL_WAW, SMALL_YEH].includes(a.at(-1) ?? -1);
-  const actual = word.map(p => p.base);
-  const n = site.bases.length - Number(hasLink(site.bases));
-  if (actual.length - Number(hasLink(actual)) !== n || site.bases.slice(0, n).some((base, i) => actual[i] !== base)) return undefined;
-  const normalized: ReadingPosition[] = [];
-  word.forEach((p, i) => {
-    const junction = site.linkingFinal && i === n - 1;
-    const base = site.wasl?.includes(i) ? HAMZAT_WASL : site.soundBases?.[i] ?? p.base;
-    const slot: ReadingPosition = { ...p, base, vowel: junction && stop ? null : site.vowels[i] ?? null,
-      tanwin: site.tanwins[i] ?? null, shadda: site.doubled.includes(i), sukun: false,
-      silent: site.silentFinal && i === n - 1 ? "always" : null, ...(junction ? { underlyingSakin: true } : {}) };
-    if (site.expandHamzaYa?.includes(i)) normalized.push({ ...slot, base: YEH, vowel: null });
-    normalized.push(slot);
-    if (site.expandHamzaAlif?.includes(i)) normalized.push({ ...slot, base: ALEF, vowel: null });
-  });
-  return qalunSeparators(normalized);
-}
-
-export const FIXED_READINGS: readonly FixedSite[] = [
+/** Nāfiʿ's readings of single words in the farsh of al-Shāṭibiyyah
+ * (445–1120), and the uṣūl words which change a word's vowels. */
+export const QALUN_FARSH: readonly FarshSite[] = [
+  ...form([108], [[1, 3, 0]], "ملك", "aii", "maliki"),
   ...form([445], [[2, 8, 5]], "يخٰدعون", "ua.iu.a", "yukhādiʿūn"),
   ...form([446], [[2, 9, 11]], "يكذبون", "ua*iu.a", "yukadhdhibūn"),
+  ...form([456, 457], [[2, 57, 15]], "يغفر", "u.a.", "yughfar"),
+  ...form([456, 457], [[7, 161, 15]], "تغفر", "u.a.", "tughfar"),
+  ...form([460, 461], [[2, 61, 6], [22, 17, 5]], "والصٰبين", "a..*a.i.a", "wa-l-ṣābīna", {wasl: [1]}),
+  ...form([460, 461], [[5, 71, 5]], "والصٰبون", "a..*a.u.a", "wa-l-ṣābūna", {wasl: [1]}),
   ...form([463], [[2, 80, 6]], "خطيءٰتهۥ", "ai.a.uu.", "khaṭīʾātuhu"),
   ...form([462], [[2, 84, 48]], "يعملون", "a.au.a", "yaʿmalūn"),
+  ...form([465], [[2, 84, 10]], "تظٰهرون", "a*a.au.a", "taẓẓāharūna"),
+  ...form([465], [[66, 4, 8]], "تظٰهرا", "a*a.aa.", "taẓẓāharā"),
   ...form([473], [[2, 97, 7]], "وميكٰئل", "ai.a.ia", "wa-mīkāʾila"),
   ...form([479], [[2, 118, 6]], "تسءل", "a.a.", "lā tasʾal"),
   ...form([484], [[2, 124, 6]], "واتخذوا", "a.*aau..", "wa-ttakhadhū", {wasl: [1]}),
@@ -507,6 +458,8 @@ export const FIXED_READINGS: readonly FixedSite[] = [
   ...form([1091], [[74, 55, 1]], "تذكرون", "a.uu.a", "tadhkurūna"),
   ...form([1092], [[75, 7, 1]], "برق", "aaa", "baraqa"),
   ...form([1092], [[75, 36, 5]], "تمنىٰ", "u.a..", "tumnā"),
+  ...form([1093], [[76, 4, 3]], "سلٰسلا", "aa.iA.", "salāsilan"),
+  ...form([1094, 1095], [[76, 15, 7], [76, 16, 0]], "قواريرا", "aa.i.A.", "qawārīran"),
   ...form([1096], [[76, 21, 0]], "عٰليهم", "a.i.i.", "ʿālīhim"),
   ...form([618], [[77, 6, 2]], "نذرا", "uuA.", "nudhuran"),
   ...form([1098], [[77, 23, 0]], "فقدرنا", "aa*a.a.", "fa-qaddarnā"),

@@ -29,5 +29,5 @@ export function withSpecialMergers(reading: Reading, params: RiwayahParams, site
     changes.set(next.index, { ...next.sound, geminated: selected === "idgham", sakin: false });
     choices.push({ first: item.origin, second: next.sound.origin, selected, options, poemLines: site.poemLines });
   });
-  return { ...reading, items: reading.items.map((item, i) => changes.get(i) ?? item), mergerChoices: choices };
+  return { ...reading, items: reading.items.map((item, i) => changes.get(i) ?? item), mergerChoices: [...(reading.mergerChoices ?? []), ...choices] };
 }

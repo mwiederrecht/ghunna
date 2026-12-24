@@ -11,7 +11,7 @@ describe("the two transmitted ways of nakhluqkum", () => {
     const corpus = loadRiwayahCorpus(rows);
     for (const selected of ["complete", "partial"] as const) for (const stopAt of [undefined, 1, 0]) {
       const annotations = annotateVerse(77, 20, { corpus, riwayah: { ...QALUN, nakhluqkum: selected }, ...(stopAt === undefined ? {} : { stopAt }) }).annotations;
-      const found = annotations.find((a) => a.rule === "idgham-mutaqaribayn" && a.wajh?.options.includes("partial"));
+      const found = annotations.find((a) => a.rule === "idgham-riwayah" && a.wajh?.options.includes("partial"));
       expect(found?.wajh).toEqual({ selected, options: ["complete", "partial"] });
       expect(found?.citation).toEqual({ text: "shatibiyyah", lines: [139, 140] });
       if (selected === "partial") expect(found?.derivation).toContain("istiʿlāʾ");

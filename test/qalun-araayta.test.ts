@@ -16,7 +16,7 @@ describe("Qālūn's interrogative araʾayta", () => {
       const reading = read(text, stop);
       expect(reading.items.some((item) => item.kind === "unresolved")).toBe(false);
       expect(reading.items).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened" }));
-      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "tashil-hamzah", citation: { text: "shatibiyyah", lines: [638] } }));
+      expect(lexicalRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima", citation: { text: "shatibiyyah", lines: [638] } }));
     }
   });
   it("does not depend on the treatment mark or apply to ordinary raʾayta", () => {

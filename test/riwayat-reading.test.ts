@@ -111,6 +111,6 @@ describe("reading resolver", () => {
     const stopped = withMergerPartners(read("مِنْ رَبِّهِمْ", "continue", { stopAt: 0 }), HAFS_MERGER_PAIRS);
     expect(stopped.mergers).toEqual([]);
     expect(withMergerPartners(read("ٱلرَّحْمَٰنِ"), HAFS_MERGER_PAIRS).mergers).toContainEqual(expect.objectContaining({ rule: "lam-shamsiyyah" }));
-    expect(withMergerPartners(read("الٓمٓ"), HAFS_MERGER_PAIRS).mergers).toContainEqual(expect.objectContaining({ rule: "idgham-mithlayn" }));
+    expect(withMergerPartners(read("الٓمٓ"), HAFS_MERGER_PAIRS).mergers).toContainEqual(expect.objectContaining({ rule: "idgham-shafawi" }));
   });
 });

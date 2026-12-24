@@ -13,7 +13,7 @@ function vowelAfter(reading: Reading, index: number): "fatha" | "damma" | "kasra
   for (let i = index + 1; i < reading.items.length; i++) {
     const x = reading.items[i]!;
     if (!("origin" in x) || !sameOrigin(item.origin, x.origin)) break;
-    if (x.kind === "vowel" && x.length === "short") return x.quality === "imala" ? "kasra" : x.vowel;
+    if (x.kind === "vowel" && x.length === "short") return x.quality === "imala" || x.quality === "taqlil" ? "kasra" : x.vowel;
     if (x.kind === "tanwin") return x.vowel === "fath" ? "fatha" : x.vowel === "damm" ? "damma" : "kasra";
   }
   return undefined;
@@ -33,6 +33,9 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
     if (item.kind !== "consonant" || item.base !== REH) return;
+    // Merged into another letter (yaghfir lakum) the rāʾ is not heard.
+    const target = item.mergedInto && nextConsonant(reading, index)?.sound;
+    if (target && (target.kind !== "consonant" || target.base !== REH)) return;
     if (item.geminated) out.push(emitRule(reading, "ra-takrir", item.origin, item.origin.range[1]));
     const ownVowel = vowelAfter(reading, index);
     let rule: HafsRuleId = ownVowel === "kasra" ? "ra-tarqiq" : "ra-tafkhim";
@@ -92,7 +95,9 @@ export function raRules(reading: Reading, params?: RiwayahParams): Annotation[] 
     }
     const annotation = emitRule(reading, rule, item.origin, item.origin.range[1]);
     const followingInclination = reading.inclinations?.find((choice) => choice.rule === "taqlil" &&
-      choice.origin.word === item.origin.word && choice.origin.letter === item.origin.letter + 1 &&
+      choice.origin.word === item.origin.word && choice.origin.letter > item.origin.letter &&
+      !reading.items.some((x) => (x.kind === "consonant" || x.kind === "hamzah") && x.origin.word === item.origin.word &&
+        x.origin.letter > item.origin.letter && x.origin.letter <= choice.origin.letter) &&
       choice.options.includes("fath") && choice.options.includes("taqlil"));
     if (followingInclination) {
       const selected = followingInclination.selected === "taqlil" ? "tarqiq" : "tafkhim";

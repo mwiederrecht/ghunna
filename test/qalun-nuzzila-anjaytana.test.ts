@@ -5,8 +5,8 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["4:139:1", "6:64:11", "6:65:2"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["4:139:1", "6:64:11", "6:65:2"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("cited nuzzila and anjaytanā forms", () => {
   it("resolves each form in connection, at a stop and at a start", () => {

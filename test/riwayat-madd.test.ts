@@ -31,7 +31,9 @@ describe("shared madd causes", () => {
       expect(annotateShared(tokenize(text)).some((a) => a.rule === "madd-iwad")).toBe(false);
     }
     expect(annotateShared(tokenize("رَحْمَةً"), { mode: "stop" }).some((a) => a.rule === "madd-iwad")).toBe(false);
-    expect(annotateShared(tokenize("إِنشَآءً"), { mode: "stop" }).some((a) => a.rule === "madd-iwad")).toBe(false);
+    // Ghayth al-Nafʿ on bināʾan (al-Baqarah 22): the stop has an alif after
+    // the hamzah, although the spelling does not write it.
+    expect(annotateShared(tokenize("إِنشَآءً"), { mode: "stop" })).toContainEqual(expect.objectContaining({ rule: "madd-iwad", counts: 2 }));
   });
   it("recognizes līn before a consonant made sākin at a stop", () => {
     for (const text of ["خَوْفٍ", "بَيْتٍ", "قَوْمٍ"]) {

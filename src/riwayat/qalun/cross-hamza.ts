@@ -32,8 +32,8 @@ export const qalunCrossHamzaPolicy: CrossHamzaPolicy = (first, second, reading, 
   if (preceding && params.maddMunfasil === 4 && selectedCount === 2)
     throw new RangeError("Qālūn's shortened changed-hamzah madd is unavailable with four-count munfaṣil");
   return { first: action(selected.first), second: action(selected.second),
-    selected: isInterpretation ? "elision" : selected.name,
-    options: isInterpretation ? ["elision"] : pattern.readings.map((reading) => reading.name), poemLines: pattern.poemLines,
+    selected: isInterpretation ? "isqat" : selected.name,
+    options: isInterpretation ? ["isqat"] : pattern.readings.map((reading) => reading.name), poemLines: pattern.poemLines,
     ...(preceding ? { precedingMadd: { rule: selected.first === "omitted" ? "madd-munfasil" as const : "madd-muttasil" as const,
       selected: selectedCount, options: params.maddMunfasil === 4 ? [4] : preceding, through: selected.first === "omitted" ? "second" as const : "first" as const } } : {}) };
 };

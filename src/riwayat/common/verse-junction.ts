@@ -29,7 +29,7 @@ export function crossVerseJunction(reading: Reading, params?: Pick<RiwayahParams
         x.kind === "consonant" && x.origin.word === item.origin.word);
       const previous = sameWord.at(-1);
       const before = items[i - 1];
-      const article = following.items.some((x) => "origin" in x && x.origin.word === 0 &&
+      const article = following.items.some((x) => "origin" in x && x.origin.word === first.origin.word &&
         (x.kind === "consonant" && x.article || x.kind === "omitted" && x.reason === "sun-article-lam"));
       const min = item.base === NOON && previous?.base === MEEM && (sameWord.length === 1 || sameWord.length === 2 && [WAW, FEH].includes(sameWord[0]!.base));
       const pluralMim = item.base === MEEM && PRONOMINAL_MIM.isMimJam(item.origin, reading);

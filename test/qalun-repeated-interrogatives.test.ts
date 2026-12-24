@@ -5,8 +5,8 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["13:5:7", "17:49:5", "17:98:10", "23:83:6", "32:9:5", "37:16:5", "37:53:5", "56:50:7", "27:69:3", "79:11:0"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["13:5:7", "17:49:5", "17:98:10", "23:83:6", "32:9:5", "37:16:5", "37:53:5", "56:50:7", "27:69:3", "79:11:0"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's declarative members of repeated interrogatives", () => {
   it("uses one hamzah at each cited site in connection, stop and start", () => {

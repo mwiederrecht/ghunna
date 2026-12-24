@@ -1,8 +1,8 @@
 import { ALEF, DAGGER_ALIF, FEH, HAMZA_FAMILY, KAF, REH, WAW, YEH, ZAIN } from "../../chars.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 
 /** Al-Wāfī on 553: Nāfiʿ reads the final hamzah in every occurrence. */
 export const QALUN_ZAKARIYYA: FarshEntry<"hamza"> = {
@@ -18,9 +18,5 @@ export function qalunZakariyya(positions: readonly ReadingPosition[], start: boo
       positions[offset + 3]?.vowel !== "fatha" || !positions[offset + 3]?.shadda) return undefined;
   const normalized = positions.map((p, i) => ({ ...p, silent: null,
     ...(i === offset && !offset ? { shadda: false } : {}) }));
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: positions[0]!.word, stop }, { kind: "verse-end" }];
-  return resolveReading("", input, { softenedHamza: () => false, inclinedVowel: () => false }).items
-    .filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  return resolveWord(normalized, { start, stop });
 }

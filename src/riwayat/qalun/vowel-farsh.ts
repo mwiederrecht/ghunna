@@ -2,6 +2,7 @@ import { ALEF, ALEF_HAMZA_ABOVE, BEH, DAGGER_ALIF, FEH, GHAIN, HAH, HAMZA_FAMILY
 import type { Word } from "../../tokenizer.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingPosition } from "../common/reading-input.js";
+import type { WordFamily } from "../common/word-reader.js";
 
 /** The keys describe lexical families, not the output signs on a printed
  * word. The predicates below identify those keys from aligned lexical forms. */
@@ -16,7 +17,7 @@ export const QALUN_VOWEL_FARSH: readonly FarshEntry<"kasra" | "sukun" | "damma" 
   { everywhere: "udhun-family", parameter: "fixed", readings: [{ name: "sukūn on dhāl", option: "sukun" }], poemLines: [616, 617] },
 ];
 
-export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
+function vowelFarsh(word: readonly ReadingPosition[], source: Word):
   { index: number; selected: "kasra" | "sukun" | "damma" | "fatha"; entry: FarshEntry<"kasra" | "sukun" | "damma" | "fatha"> } | undefined {
   if (word.length !== source.letters.length) return undefined;
   let offset = word[0] && [WAW, FEH].includes(word[0]!.base) ? 1 : 0;
@@ -64,3 +65,9 @@ export function qalunVowelFarsh(word: readonly ReadingPosition[], source: Word):
   }
   return undefined;
 }
+
+/** One family for each table entry, so that a word is reported once. */
+export const QALUN_VOWEL_FAMILIES: readonly WordFamily[] = QALUN_VOWEL_FARSH.map((entry) => ({ entry, edits: (target, source) => {
+  const found = vowelFarsh(target, source);
+  return found?.entry === entry ? [{ index: found.index, vowel: found.selected === "sukun" ? null : found.selected }] : undefined;
+} }));

@@ -5,8 +5,8 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["11:67:6", "25:38:1", "29:38:1", "53:50:0"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["11:67:6", "25:38:1", "29:38:1", "53:50:0"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Qālūn's tanwīn on thamūd", () => {
   it("sounds tanwīn in connection and ʿiwaḍ at a stop at all four sites", () => {

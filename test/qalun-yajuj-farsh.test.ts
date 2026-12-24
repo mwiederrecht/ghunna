@@ -5,8 +5,8 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["18:90:4", "18:90:5", "21:95:3", "21:95:4"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["18:90:4", "18:90:5", "21:95:3", "21:95:4"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's yājūj and mājūj", () => {
   it("sounds the long alif and no hamzah at all four cited words", () => {

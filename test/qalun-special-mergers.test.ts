@@ -44,6 +44,6 @@ describe("Qālūn's sourced special mergers", () => {
     expect(reading(site, "يَلْهَثْ أَوْ", "idgham").mergerChoices).toHaveLength(0);
     expect(reading(site, "يَلْهَثْ ذَّٰلِكَ", "idgham", true).mergerChoices).toHaveLength(0);
     const original = reading(site, "يَلْهَثْ ذَّٰلِكَ", "idgham");
-    expect(withSpecialMergers(original, QALUN, [{ ...site, word: site.word - 1 }]).mergerChoices).toHaveLength(0);
+    expect(withSpecialMergers(original, QALUN, [{ ...site, word: site.word - 1 }]).mergerChoices).toEqual(original.mergerChoices);
   });
 });

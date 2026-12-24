@@ -1,8 +1,8 @@
 import { ALEF, ALEF_MAKSURA, DAGGER_ALIF, HAMZA, NOON, SMALL_YEH, TEH, YEH } from "../../chars.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { LexicalChoice, ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 
 export type AtaniStop = "ithbat" | "hadhf";
 /** Al-Wāfī on 427–429: two stops for Qālūn, in the order stated there. */
@@ -22,11 +22,7 @@ export function qalunAtani(positions: readonly ReadingPosition[], start: boolean
   const ya = positions[6] ?? positions[5]!;
   const extra: ReadingPosition = { ...ya, base: YEH, vowel: "fatha", tanwin: null, shadda: false, sukun: false,
     silent: stop && selected === "hadhf" ? "always" : null };
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: ya.word, utteranceStart: start },
-    ...[...stem, extra].map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: ya.word, stop }, { kind: "verse-end" }];
-  const items = resolveReading("", input, { softenedHamza: () => false, inclinedVowel: () => false }).items
-    .filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary")
+  const items = resolveWord([...stem, extra], { start, stop })
     .map((item): ReadingItem => stop && selected === "hadhf" && item.kind === "omitted" && item.base === YEH ? { ...item, reason: "ya-omitted" } : item);
   return { items, choice: { origin: { word: ya.word, letter: ya.letter, range: ya.range }, rule: "ya-zaidah",
     name: { arabic: "ياء زائدة", transliteration: "yāʾ zāʾidah", english: "extra yāʾ" },

@@ -5,8 +5,8 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["3:48:15", "2:283:17", "2:283:20", "3:133:0", "3:146:3"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["3:48:15", "2:283:17", "2:283:20", "3:133:0", "3:146:3"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Qālūn's cited verbal farsh", () => {
   it("resolves each word in connection and across stops and starts", () => {

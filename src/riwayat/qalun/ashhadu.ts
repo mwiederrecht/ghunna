@@ -1,7 +1,7 @@
 import { ALEF, ALEF_HAMZA_ABOVE, DAGGER_ALIF, DAL, HEH, SHEEN, WAW, WAW_HAMZA } from "../../chars.js";
 import type { ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 import { QALUN_READING_EXCEPTIONS } from "./reading-exceptions.js";
 
 /** Al-Wāfī on 1022: Qālūn softens the second, ḍammah hamzah with or
@@ -23,8 +23,5 @@ export function qalunAshhadu(positions: readonly ReadingPosition[], start: boole
   const second = { ...positions[1]!, base: WAW_HAMZA, vowel: "damma" as const, tanwin: null, shadda: false, silent: null };
   const rest = positions.slice(2).map((position, i) => ({ ...position, vowel: [null, "kasra", "damma", null, null][i] as "kasra" | "damma" | null,
     tanwin: null, shadda: false, silent: i === 4 ? "always" as const : null }));
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: QALUN_ASHHADU.word, utteranceStart: start },
-    ...[first, ...(selected === "fasl" ? [separator] : []), second, ...rest].map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: QALUN_ASHHADU.word, stop }, { kind: "verse-end" }];
-  return resolveReading("", input, QALUN_READING_EXCEPTIONS).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  return resolveWord([first, ...(selected === "fasl" ? [separator] : []), second, ...rest], { start, stop }, QALUN_READING_EXCEPTIONS);
 }

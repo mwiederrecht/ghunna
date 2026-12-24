@@ -1,5 +1,6 @@
 import { FEH, HAH, HEH, LAM, MEEM, NOON, WAW, YEH, ZAIN } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
+import type { LetterEdit } from "../common/align-word.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { ReadingPosition } from "../common/reading-input.js";
 
@@ -11,7 +12,7 @@ export const QALUN_HUZN: FarshEntry<"yuhzinu"> = {
   everywhere: "yuhzinu", parameter: "fixed", readings: [{ name: "yuḥzinu", option: "yuhzinu" }], poemLines: [578],
 };
 
-export function qalunHuzn(word: readonly ReadingPosition[], source: Word): { head: number; zay: number } | undefined {
+export function qalunHuzn(word: readonly ReadingPosition[], source: Word): LetterEdit[] | undefined {
   if (word.length !== source.letters.length) return undefined;
   let offset = 0;
   const letters = source.letters;
@@ -21,5 +22,5 @@ export function qalunHuzn(word: readonly ReadingPosition[], source: Word): { hea
   if (letters[offset]?.vowel !== "fatha" || letters[offset + 2]?.vowel !== "damma") return undefined;
   if (word.length === offset + 6 && letters[offset + 4]?.base === HEH && letters[offset + 5]?.base === MEEM)
     return undefined;
-  return { head: offset, zay: offset + 2 };
+  return [{ index: offset, vowel: "damma" }, { index: offset + 2, vowel: "kasra" }];
 }

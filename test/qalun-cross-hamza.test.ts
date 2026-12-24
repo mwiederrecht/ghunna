@@ -26,7 +26,7 @@ describe("Qālūn's general two-word hamzah policy", () => {
     expect(() => read(softened, { ...QALUN, maddMunfasil: 4, maddBeforeChangedHamza: 2 })).toThrow(RangeError);
   });
   it("treats the two open-hamzah analyses as one surface reading", () => {
-    expect(crossHamzaRules(read("جَآءَ أَمْرُنَا"))).toContainEqual(expect.objectContaining({ wajh: { selected: "elision", options: ["elision"] } }));
+    expect(crossHamzaRules(read("جَآءَ أَمْرُنَا"))).toContainEqual(expect.objectContaining({ wajh: { selected: "isqat", options: ["isqat"] } }));
   });
   it("excludes a stop, connecting hamzah and the separately treated exception", () => {
     expect(crossHamzaRules(read("جَآءَ أَمْرُنَا", QALUN, { surah: 2, ayah: 1 }, 0))).toEqual([]);

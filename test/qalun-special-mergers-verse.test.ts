@@ -13,7 +13,7 @@ describe("the two Qālūn junction choices in their verses", () => {
       const text = corpus.get(site.surah, site.ayah)!, word = tokenize(text, { profile: "kfgqpc" }).words[site.word]!;
       for (const selected of ["izhar", "idgham"] as const) {
         const riwayah = { ...QALUN, [site.parameter]: selected };
-        const atWord = (a: { rule: string; range: [number, number] }) => a.range[0] >= word.start && a.range[0] < word.end && (a.rule === "izhar-riwayah" || a.rule === "idgham-mutajanisayn");
+        const atWord = (a: { rule: string; range: [number, number] }) => a.range[0] >= word.start && a.range[0] < word.end && (a.rule === "izhar-riwayah" || a.rule === "idgham-riwayah");
         const joined = annotateVerse(site.surah, site.ayah, { corpus, riwayah }).annotations.filter(atWord);
         expect(joined, `${site.parameter}:${selected}`).toContainEqual(expect.objectContaining({ wajh: { selected, options: ["izhar", "idgham"] } }));
         expect(annotateVerse(site.surah, site.ayah, { corpus, riwayah, stopAt: site.word }).annotations.filter(atWord)).toEqual([]);

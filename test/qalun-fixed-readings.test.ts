@@ -10,14 +10,14 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS, fixedPositions } from "../src/riwayat/qalun/fixed-readings.js";
-import { fixedWords } from "../src/riwayat/qalun/word-tables.js";
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+import { farshPositions } from "../src/riwayat/common/farsh-table.js";
 
 describe("Qālūn’s fixed readings in the Madanī division", () => {
   const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")));
   it("retains the source reading through junctions, stops and restarts, only at the cited location", () => {
     const seen = new Set<string>();
-    for (const site of FIXED_READINGS) {
+    for (const site of QALUN_FARSH) {
       const { surah, ayah, word } = site, key = [surah, ayah, word].join(":");
       expect(seen.has(key), key).toBe(false);
       seen.add(key);
@@ -28,9 +28,10 @@ describe("Qālūn’s fixed readings in the Madanī division", () => {
         expect(reading.items.some(i => i.kind === "unresolved" && i.origin.word === word), key).toBe(false);
         expect(reading.farshReadings?.find(f => f.origin.word === word)?.selected.name, key).toBe(site.readings[0].name);
         const slots = input.flatMap(i => i.kind === "position" && i.position.word === word ? [i.position] : []);
-        expect(fixedWords({surah: 1, ayah: 1}, new Map([[word, slots]]), new Set()).has(word), key).toBe(false);
+        const elsewhere = qalunReading(text, input, { verseRef: { surah, ayah: 400 } });
+        expect(elsewhere.farshReadings?.some(f => f.origin.word === word && f.selected.name === site.readings[0].name) ?? false, key).toBe(false);
         const stripped = slots.map(p => ({ ...p, vowel: null, tanwin: null, shadda: false }));
-        expect(fixedPositions(site, stripped, state.stopAt === word), key).toEqual(fixedPositions(site, slots, state.stopAt === word));
+        expect(farshPositions(site, stripped, state.stopAt === word), key).toEqual(farshPositions(site, slots, state.stopAt === word));
       }
     }
   }, 30000);
@@ -215,7 +216,7 @@ describe("cited Nāfiʿ forms in Hūd and Yūsuf", () => {
         }
         if (ayah === 13 || ayah === 36 || ayah === 38) {
           const stopped = "stopAt" in boundary && boundary.stopAt === word;
-          expect(reading.lexicalChoices?.some((choice) => choice.origin.word === word && choice.rule === "ya-idafah") ?? false).toBe(!stopped);
+          expect(reading.lexicalChoices?.some((choice) => choice.origin.word === word && choice.rule === "ya-idafah" && choice.selected === (stopped ? "sukun" : "fath"))).toBe(true);
         }
         if (ayah === 47 || ayah === 64) {
           const stopped = "stopAt" in boundary && boundary.stopAt === word;

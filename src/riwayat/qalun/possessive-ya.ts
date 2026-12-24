@@ -1,6 +1,7 @@
 import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, DAD, DAGGER_ALIF, DAL, FEH, HAH, HAMZA, HAMZAT_WASL, HAMZA_FAMILY, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, WAW, YEH, ZAIN } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { ReadingPosition } from "../common/reading-input.js";
+import type { OpenedYa, WordContext } from "../common/word-reader.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
 
 type Stem = { readonly bases: readonly number[]; readonly next: "fatha" | "kasra" | "damma"; readonly lines: readonly number[]; readonly doubled?: readonly number[] };
@@ -138,4 +139,25 @@ export function qalunWaslYah(word: readonly ReadingPosition[], source: Word, nex
   if (ref?.surah === 20 && ((ref.ayah === 13 && word[0]?.word === 10 && has([THAL, KAF, REH])) ||
       (ref.ayah === 39 && word[0]?.word === 2 && has([AIN, YEH, NOON])))) return { index: last, lines: [400] };
   return undefined;
+}
+
+/** Al-Wāfī on 1017. Rabbī before inna in Fuṣṣilat has both ways. */
+const fussilat = ({ ref, index }: WordContext) => ref?.surah === 41 && ref.ayah === 49 && index === 18;
+
+/** The possessive yāʾ that Nāfiʿ opens at this word's junction, if any. */
+export function qalunOpenYa(w: WordContext): OpenedYa | undefined {
+  const { positions, source, nextSource, ref } = w, next = w.next?.[0];
+  if (!source) return undefined;
+  const ahdi = qalunAhdiYah(positions, source, nextSource);
+  if (ahdi !== undefined) return { index: ahdi, lines: [407, 408, 409, 410] };
+  const mamati = qalunMamatiYah(positions, source, nextSource);
+  if (mamati !== undefined) return { index: mamati, lines: [413, 419] };
+  const named = qalunPossessiveYah(positions, source, nextSource) ?? qalunWaslYah(positions, source, nextSource, ref);
+  if (named) return named;
+  const index = qalunInniYah(positions, source, next, nextSource);
+  if (index === undefined) return undefined;
+  if (fussilat(w)) return { index, lines: [1017], ways: { selected: w.params.rabbiFussilat ?? "fath", options: ["fath", "sukun"] } };
+  const vowel = next?.vowel ?? nextSource?.letters[0]?.vowel;
+  const laalli = positions.some((p, i) => p.base === LAM && positions[i + 1]?.base === AIN && positions[i + 2]?.base === LAM);
+  return { index, lines: vowel === "kasra" ? [400] : vowel === "damma" ? [405, 406] : laalli ? [398] : [390, 391] };
 }

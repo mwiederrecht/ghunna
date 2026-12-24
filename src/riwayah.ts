@@ -79,6 +79,11 @@ export interface RiwayahParams {
   yalhath?: "izhar" | "idgham";
   /** Qālūn's two transmitted readings at irkab maʿanā. */
   irkab?: "izhar" | "idgham";
+  /** The great merger: full sukūn, with ishmām, or rawm instead of merging
+   * (Shāṭibiyyah 155). Rawm and ishmām apply where the vowel allows them. */
+  greatMergerVowel?: "sukun" | "ishmam" | "rawm";
+  /** The final dāl of the opening ṣād before dhikr in Maryam (282). */
+  saadDhikr?: "izhar" | "idgham";
   /** Two transmitted ways of merging qāf into kāf in nakhluqkum. */
   nakhluqkum?: "complete" | "partial";
   /** Treatment of the second open hamzah in one word. */

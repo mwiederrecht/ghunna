@@ -16,8 +16,8 @@ describe("Public Qālūn performances", () => {
       for (const stop of [undefined,w-1,w]) {
         const full = at(s,a,w,{},stop), soft = at(s,a,w,{interrogativeWasl:"tashil"},stop);
         expect(full, String(s)).toContainEqual(expect.objectContaining({rule:"madd-lazim-kalimi-muthaqqal",counts:6}));
-        expect(full).toContainEqual(expect.objectContaining({rule:"ibdal-hamzah"}));
-        expect(soft).toContainEqual(expect.objectContaining({rule:"tashil-hamzah"}));
+        expect(full).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
+        expect(soft).toContainEqual(expect.objectContaining({rule: "hamzatayn-kalima"}));
         expect(soft.some(i => i.counts === 6)).toBe(false);
       }
     }

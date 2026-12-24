@@ -3,6 +3,7 @@ import type { Reading, ReadingItem } from "./phonology.js";
 import type { HaKinayahPolicy } from "./ha-kinayah.js";
 import { isHadihiHa } from "./demonstrative-ha.js";
 import { isJalalahHeh } from "./article.js";
+import { isKnownRootHa } from "./root-ha.js";
 import { nextConsonant } from "./reading-rules.js";
 
 /** Written small letters are evidence of a link, not its cause. Retain their
@@ -30,7 +31,7 @@ export function prepareHaLinks(reading: Reading, policy: HaKinayahPolicy): Readi
       if (link.kind === "vowel") replacements.set(written, { kind: "omitted", origin: link.origin, reason: "written-ha-link",
         base: link.vowel === "damma" ? SMALL_WAW : SMALL_YEH });
     }
-    if (policy.isKinayah(item.origin, reading) || policy.isRootHa?.(item.origin, reading) || isHadihiHa(reading, index) || isJalalahHeh(reading, index)) return;
+    if (policy.isKinayah(item.origin, reading) || (policy.isRootHa ?? isKnownRootHa)(item.origin, reading) || isHadihiHa(reading, index) || isJalalahHeh(reading, index)) return;
     // A known waṣl or other non-moving successor prevents ṣilah regardless
     // of the hāʾ's lexical identity, so no guess is required at that join.
     const next = nextConsonant(reading, cursor);

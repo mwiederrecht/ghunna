@@ -8,8 +8,8 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { nasalAnalysis } from "../src/riwayat/common/nasal.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["7:56:4", "25:48:4", "27:65:9"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["7:56:4", "25:48:4", "27:65:9"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's nushuran before bayna", () => {
   it("derives tanwīn and iqlāb independently of the printed mīm in all three sites", () => {

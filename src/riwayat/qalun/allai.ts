@@ -1,8 +1,8 @@
 import { ALEF, DAGGER_ALIF, FEH, HAMZAT_WASL, LAM, WAW, YEH, YEH_HAMZA } from "../../chars.js";
 import type { FarshEntry } from "../common/farsh.js";
 import type { LexicalChoice, ReadingItem } from "../common/phonology.js";
-import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
-import { resolveReading } from "../common/resolve-reading.js";
+import type { ReadingPosition } from "../common/reading-input.js";
+import { resolveWord } from "../common/resolve-word.js";
 
 /** Al-Wāfī on Shāṭibiyyah 965–966: Qālūn realizes the hamzah and does
  * not pronounce the yāʾ written after it, in connection or at a stop. */
@@ -22,10 +22,7 @@ export function qalunAllai(positions: readonly ReadingPosition[], start: boolean
     i === offset + 1 ? { ...p, vowel: "fatha" as const, shadda: true, silent: null } :
     i === offset + 3 ? { ...p, vowel: "kasra" as const, shadda: false, silent: null } :
     i === offset + 4 ? { ...p, vowel: null, tanwin: null, shadda: false, sukun: false, silent: "always" as const } : p);
-  const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
-    ...normalized.map((position): ReadingInputItem => ({ kind: "position", position })),
-    { kind: "word-end", word: positions[0]!.word, stop }, { kind: "verse-end" }];
-  const items = resolveReading("", input).items.filter((item) => item.kind !== "verse-boundary" && item.kind !== "word-boundary");
+  const items = resolveWord(normalized, { start, stop });
   const y = positions[offset + 4]!;
   return { items, choice: { origin: { word: y.word, letter: y.letter, range: y.range }, rule: "silent",
     name: { arabic: "اللائي", transliteration: "al-lāʾī", english: "al-lāʾī" }, selected: "hamza-only", options: ["hamza-only"],

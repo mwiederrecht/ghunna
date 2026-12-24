@@ -122,8 +122,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
   };
   const openingNasalMerger = (a: Annotation) => {
     const target = at(a.range[0]);
-    if (!target || target.letter.base !== MEEM || target.index === 0 ||
-        ![LAM, SEEN].includes(target.word.letters[target.index - 1]?.base ?? -1)) return false;
+    if (!target || target.letter.base !== LAM || target.word.letters[target.index + 1]?.base !== MEEM) return false;
     return target.word.letters.every((letter) => !letter.vowel && !letter.tanwin && !letter.shadda);
   };
   const linWawMerger = (a: Annotation) => {
@@ -148,8 +147,9 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
   };
   const coalescedSunLam = (a: Annotation) => {
     const target = at(a.range[0]);
-    return !!target && target.index === 1 && target.letter.base === LAM && target.letter.shadda &&
-      target.letter.vowel === "fatha" && target.word.letters[0]?.base === HAMZAT_WASL;
+    return !!target && target.letter.base === LAM && target.letter.shadda && target.letter.vowel === "fatha" &&
+      target.word.letters[target.index - 1]?.base === HAMZAT_WASL && target.word.letters[target.index + 1]?.base === YEH &&
+      target.word.letters[target.index + 2]?.base === LAM;
   };
   for (const a of excess(engine, core)) {
     const source = at(a.range[0]);
@@ -182,14 +182,17 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
       source.word.letters.some((letter, i) => [SMALL_WAW, SMALL_YEH].includes(letter.base) && source.word.letters[i - 1]?.base === HEH) &&
       core.some((candidate) => candidate.rule === "madd-arid-lissukun" && candidate.range[0] === a.range[0])) why = "arid-after-dropping-ha-sila";
     else if (a.rule === "tafkhim-istila" && source?.letter.base === SAD && ((surah === 2 && ayah === 245) || (surah === 7 && ayah === 69))) why = "sad-read-as-sin";
+    // The preferred merger of qāf into kāf is complete (139–140), so no
+    // elevated letter is heard; the original engine marks the written qāf.
+    else if (a.rule === "tafkhim-istila" && surah === 77 && ayah === 20 && source?.letter.base === 0x0642) why = "qaf-fully-merged-into-kaf";
     record(why, "engine", a);
   }
   for (const a of excess(core, engine)) {
     const source = at(a.range[0]);
     let why: string | undefined;
-    // Al-Wāfī on 276 and 283 establishes the opening-name nasal mergers;
-    // the original engine does not give their target mīm a separate label.
-    if (a.rule === "ghunnah-mushaddadah" && openingNasalMerger(a)) why = "opening-letter-nasal-merger";
+    // Al-Wāfī on 276 merges the mīm of lām into the next mīm; the original
+    // engine names only the length of the two letters there.
+    if (a.rule === "idgham-shafawi" && openingNasalMerger(a)) why = "opening-letter-nasal-merger";
     // Al-Wāfī on 276 merges consonantal līn wāw into following wāw;
     // a true long-vowel carrier is excluded from that rule.
     else if (a.rule === "madd-iwad" && source && HAMZA_FAMILY.has(source.letter.base) &&
@@ -202,7 +205,7 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     // the older engine instead treats it as yāʾ and emits no natural madd.
     else if (a.rule === "madd-tabii" && stoppedMaqsurahBeforeWasl(a)) why = "maqsurah-restored-at-stop-before-wasl";
     else if (a.rule === "madd-tabii" && verseFinalBareMaqsurah(a)) why = "bare-verse-final-maqsurah";
-    else if (a.rule === "lam-shamsiyyah" && coalescedSunLam(a)) why = "coalesced-article-and-lexical-lam";
+    else if (a.rule === "lam-shamsiyyah" && coalescedSunLam(a)) why = "article-of-layl-in-one-written-lam";
     else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterElidedYa(a)) why = "divine-name-after-elided-ya";
     else if (a.rule === "lam-jalalah-tarqiq" && engineSpans.has(`lam-jalalah-tafkhim:${a.range[0]}:${a.range[1]}`) && nameAfterLinkedTanwin(a)) why = "divine-name-after-tanwin-link";
     else if (a.rule === "lam-jalalah-tafkhim" && engineSpans.has(`lam-jalalah-tarqiq:${a.range[0]}:${a.range[1]}`) && freshNameAfterStop(a)) why = "divine-name-fresh-start-after-stop";

@@ -1,93 +1,132 @@
 # Shared recitation core
 
-`annotateVerse(surah, ayah, { corpus, riwayah: QALUN })` uses the supplied
-Madanī verse division. Qālūn is experimental. Ḥafṣ and Warsh keep their own
-passes. A caller can choose `mode`, `startFresh`, a zero-based `stopAt` word
-and the recitation's named parameters. A rule range is half-open in Unicode
-codepoints of the returned text. Never index that text with another
-edition's offsets.
+`annotateVerse(surah, ayah, { corpus, riwayah: QALUN })` reads a verse of a
+KFGQPC corpus in the recitation's own verse count. Qālūn runs on this core.
+Ḥafṣ and Warsh keep their own passes. A caller can choose `mode`, `startFresh`,
+a zero-based `stopAt` word and the recitation's named parameters. A range is
+half-open in Unicode codepoints of the returned text. Never index that text
+with another edition's offsets.
 
-## Reading contract
+The printed signs of a muṣḥaf (maddah, small mīm, dots, zeros) are kept by the
+tokenizer as `hints` and select nothing. They are outside evidence in tests.
 
-1. Tokenize each verse with its recitation's input profile. `boundariesFor`
-   makes a stop and the following start inseparable. `readingInput` keeps
-   lexical spelling, letter indices and original ranges. A reader establishes
-   underlying vowels, silent carriers and lexical shaddah independently of
-   treatment marks. `alignedSourceWords` can contain holes. Explicit
-   `WordSpan.letterPairs` map a target word and letter to a source word and
-   letter across divisions. Only fully paired target words are projected.
-2. Apply word readings before resolving the junction. Use a `FarshEntry`
-   with a nonempty list of poem lines, a parameter, and preferred reading
-   first. Use `indexFarsh` for lexical keys or positions and `WordTableIndex`
-   for positional resolvers. Qālūn's `fixed-readings.ts` groups forms with
-   the same reading, and `word-tables.ts` indexes them once. A missing
-   reading is an explicit `unresolved` event that blocks lookahead.
-3. `resolveReading` emits a `Reading` of consonants, vowels, hamzahs, waṣl,
-   tanwīn, omitted positions and boundaries. More than one sound can share
-   an origin. `ReadingPass` transforms these immutable streams. The profile
-   chooses the order of links, stops, changed hamzahs, inclinations and
-   mergers. Use `withGreatMergers` before `withMergerPartners` to assimilate
-   moving consonants under a reader's policy. The deleted vowel remains an
-   omitted event. A hāʾ policy can set `linkAfterSakin` for Ibn Kathīr.
-4. `annotateWithProfile` prepares neighbors with their own alignments and
-   references. External partners have `source: "following"` or `"preceding"`.
-   A changed second hamzah belongs to the receiving verse. Each `RulePass`
-   emits only local ranges. `sharedRulePasses` supplies the ordinary families.
-   Add the corresponding output pass when adding a selectable treatment.
-5. `both` merges the two concrete runs. Unequal details at one range get
-   `contexts`, and a rule unique to one run gets `appliesIn`. The verse API
-   retains only its last tokenized verse per corpus and its two readings,
-   keyed by context and parameters. An explicit alignment group bypasses
-   this cache.
+## From text to entries
 
-At a normal Qālūn sūrah boundary the verse ends in the stop form by
-default. Pass `basmalah: { text, afterSurah, afterBasmalah }` to select
-stop/stop, stop/join or join/join. The middle text and following verse each
-have their own annotations. Before Barāʾah choose `beforeBaraa` from
-`waqf`, `sakt` and `wasl`. For incoming direct waṣl use
-`previousSurahWasl: true` on verse one.
+1. **Tokens.** `kfgqpc-tokenizer.ts` reads the Maghribī editions (Qālūn, Warsh)
+   and the Mashriqī ones (Shuʿbah, al-Dūrī, al-Sūsī, al-Bazzī, Qunbul), whose
+   sukūn, pause marks and *hamzat al-waṣl* are written differently.
+2. **Alignment.** `verse-alignment.ts` pairs each word of a complete corpus, in
+   any transmitted verse count, with the bundled Tanzil word. `WordSpan` pairs
+   letters where one word stands for several, or crosses a verse edge.
+3. **Reader.** `word-reader.ts` turns each word into sounds. It asks the
+   recitation's `words` rules first; the first that knows the word decides it.
+   Otherwise `align-word.ts` accepts the word if it agrees with the aligned
+   lexical word, apart from known spelling conventions
+   (`spelling-carriers.ts`) and the recitation's `families` of changed letters.
+   A word nobody establishes becomes `unresolved`, and rules do not look
+   across it.
+4. **Sound stream.** `resolve-reading.ts` gives consonants, vowels, hamzahs,
+   *waṣl*, tanwīn, omitted letters and boundaries (`phonology.ts`). Several
+   sounds can share one written origin. A stop and the following start are one
+   fact (`boundaries.ts`), so any word can be stopped on or started from.
+5. **Transforms** change the stream in the order the profile gives: links of
+   hāʾ and mīm, yāʾ, stops, changed hamzahs, inclinations, mergers.
+6. **Neighbours.** `core.ts` reads the verse before and after with their own
+   alignment. A sound changed across the edge belongs to the verse it is in.
+7. **Rule passes** read the final stream and emit entries. `both` merges the
+   connected and the stopped run; entries that differ carry `contexts`.
 
-## Adding a profile
+`annotateShared` is the core with Ḥafṣ parameters. It exists only to be
+compared with the finished Ḥafṣ engine.
 
-This example wires an existing lexical reader, pair table, hāʾ policy and
-parameters into the shared engine. The example leaves additional passes to
-the reader's module.
+## One label for one phenomenon
 
-```ts
-import type { TokenizedVerse } from "../../tokenizer.js";
-import { annotateWithProfile, sharedRulePasses,
-  type SharedAnnotateOptions, type SharedProfile } from "../common/core.js";
-import { withHaKinayah, haKinayahRules } from "../common/ha-kinayah.js";
-import { withMergerPartners } from "../common/merger-reading.js";
-import { stopPerformance } from "../common/stop-performance.js";
-import { lexicalRules } from "../common/lexical-readings.js";
-import { read, pairs, haPolicy, params } from "./reading.js";
+`recitation-labels.ts` is the policy for every recitation other than Ḥafṣ. It
+follows Warsh's published names.
 
-const profile: SharedProfile = {
-  inputProfile: "kfgqpc",
-  read,
-  transforms: [
-    reading => withHaKinayah(reading, haPolicy),
-    stopPerformance,
-    (reading, choice) => withMergerPartners(reading, pairs, choice),
-  ],
-  passes: [
-    ...sharedRulePasses(pairs),
-    haKinayahRules,
-    lexicalRules,
-  ],
-};
+| Phenomenon | Entry |
+| --- | --- |
+| Ways of stopping on a final vowel | one `waqf-vowel` with `sukun`, `rawm`, `ishmam` |
+| Merger of a letter into its like | `idgham-mithlayn`; plural and root mīm, `idgham-shafawi` |
+| Merger into a near letter | `idgham-riwayah` with `idghamFamily` |
+| Clear where another reader merges | `izhar-riwayah` |
+| Link of hāʾ or mīm | `sila-ha-kinayah`, `sila-mim-jam` |
+| Its absence | named only where the poem names an exception or gives a choice (`qasr-ha-kinayah`; `sila-mim-jam` with `sukun` selected) |
+| Two hamzahs | `hamzatayn-kalima`, `hamzatayn-kalimatayn`, on the hamzah that changes |
+| Long vowel dropped before *waṣl* | `silent` |
+| Unwritten alif of the divine Name | `madd-tabii`, at a stop `madd-arid-lissukun` |
+| Merger from the end of the last verse | its merger label on the first letter; ikhfāʾ, iqlāb and iẓhār are named in the verse that ends |
+| Lengths with a choice | `wajh` options written `2 ḥarakāt` and so on |
 
-export function annotateReader(verse: TokenizedVerse,
-  options: SharedAnnotateOptions = {}) {
-  const riwayah = options.riwayah ?? params;
-  if (riwayah.id !== params.id) throw new RangeError("Unexpected reader");
-  return annotateWithProfile(verse, { ...options, riwayah }, profile);
-}
+No second ghunnah label stands where a merger already carries it. The relatives
+*alladhī*, *allatī* have no article, so they have no `lam-shamsiyyah`;
+*al-layl* has.
+
+## Adding a recitation
+
+First see what is left to read:
+
+```sh
+node --import tsx tools/riwayat/reader-gaps.ts shouba/ShoubaData08
 ```
 
-Register the pass in `riwayat/registry.ts` and expose its parameters through
-the package entry points. Test through the verse API as well as the reader.
-`tools/riwayat/compare-shared.ts` compares the shared Ḥafṣ profile with
-the production engine. `qalun-reading-audit.ts --all-stops --list` checks
-coverage, origin ranges and independence from printed zeros at corpus scale.
+With no tables the reader already establishes all but these words, and each of
+them is a reading of its own that needs a source:
+
+| Corpus | Words | Left to tables |
+| --- | ---: | ---: |
+| Shuʿbah | 77,431 | 491 |
+| Qunbul | 77,433 | 1,002 |
+| al-Bazzī | 77,432 | 1,008 |
+| al-Dūrī | 77,426 | 1,112 |
+| al-Sūsī | 77,468 | 2,275 |
+
+1. Add the parameters to `riwayah.ts`.
+2. Write the farsh table with `form(lines, places, letters, vowels, name)` from
+   `farsh-table.ts`: the poem lines, the places in the recitation's own count,
+   and one vowel sign for each letter. Words changed everywhere are a
+   `WordFamily`, which returns `LetterEdit`s for the letters that differ. A
+   sākin hamzah read as a madd letter is `{ index, role: "hamza-replaced" }`.
+3. Words with a softened hamzah or another state are a `WordRule` returning
+   `items` (use `resolveWord`). Return `positions` whenever vowels and letters
+   say it all.
+4. Choose transforms and policies:
+
+| Trait | Where |
+| --- | --- |
+| Link after a sākin (Ibn Kathīr, 159) | `HaKinayahPolicy.linkAfterSakin` |
+| Plural mīm: ways, and its vowel before *waṣl* (111–115) | `MimJamPolicy.options`, `junctionVowel` |
+| Great merger (116–157) | `withGreatMergers`; the policy names letters and lines, the core gives lengths, rawm and ishmām |
+| Imālah and taqlīl (291–338) | `withInclinations`; the letter before the alif and the weight of rāʾ follow |
+| Doubled first letter (al-Bazzī, 526–535) | a `LetterEdit` with `shadda`, if the word is not a start; the madd before it follows |
+| Openings (177, 281–283, 738–741) | `openingReading`, `withInclinations`, `noonYasin`, `noonQalam`, `saadDhikr` |
+| Hamzahs of one word, of two words (183–213) | `withInWordHamzas`, `withCrossHamzas` |
+| Yāʾ (387–444) | `ReaderTables.openYa`, `withYaat` |
+| Small mergers (255–285) | `MergerPair` table, `withSpecialMergers`, `clearConsonantRules` |
+
+5. Compose the profile and register it in `registry.ts`:
+
+```ts
+const READER: ReaderTables = { params: SHUBAH, words: [farshTable(FARSH)], families: FAMILIES,
+  exceptions: PLAIN_EXCEPTIONS, haPolicy };
+export const PROFILE: SharedProfile = {
+  inputProfile: "kfgqpc", read: wordReader(READER),
+  transforms: [(r) => withHaKinayah(r, haPolicy()), stopPerformance,
+    (r, chosen) => withMergerPartners(r, PAIRS, chosen)],
+  ...recitationOutput(PAIRS, [haKinayahRules, inclinationRules, lexicalRules]),
+};
+```
+
+`test/riwayat-recitation-profiles.test.ts` has a small working profile for each
+trait above. A table entry gives the preferred reading first.
+
+## Checks
+
+- `compare-hafs.ts BASELINE` compares all 31,180 records of the finished Ḥafṣ
+  engine byte by byte.
+- `compare-shared.ts` compares the core with Ḥafṣ parameters against that
+  engine, joined and stopped; `--all-stops` stops on every word. Each
+  difference is assigned to a named cause or counted as unexplained.
+- `compare-warsh.ts BASELINE` compares Warsh in a given mode.
+- `qalun-reading-audit.ts --all-stops --list` lists Qālūn words without a
+  reading.

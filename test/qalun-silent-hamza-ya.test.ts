@@ -9,7 +9,7 @@ import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { alignWord } from "../src/riwayat/qalun/align-word.js";
+import { alignWord } from "../src/riwayat/common/align-word.js";
 
 describe("the extra spelling yāʾ after hamzah", () => {
   it("leaves the carrier silent in the independently aligned noun families", () => {
@@ -33,6 +33,6 @@ describe("the extra spelling yāʾ after hamzah", () => {
     }
     const near = tokenize("شُرَكَائِي"), input = readingInput(near, boundariesFor(near, {}, "continue"));
     const positions = input.flatMap((item) => item.kind === "position" ? [item.position] : []);
-    expect(alignWord(positions, near.words[0]!, undefined, false).positions?.at(-1)?.silent).toBeNull();
+    expect(alignWord(positions, near.words[0]!, { start: false, families: [] }).positions?.at(-1)?.silent).toBeNull();
   });
 });

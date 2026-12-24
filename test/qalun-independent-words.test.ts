@@ -1,4 +1,4 @@
-import { qalunIndependentWord } from "../src/riwayat/qalun/independent-words.js";
+import { unalignedWord } from "../src/riwayat/common/align-word.js";
 import { ALEF, HEH, TEH_MARBUTA } from "../src/chars.js";
 import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
 import { QALUN } from "../src/riwayah.js";
@@ -89,7 +89,7 @@ describe("unaligned fa-ākharān", () => {
       expect(reading.items.some((item) => item.kind === "hamzah" && item.origin.word === 6 && item.state === "realized")).toBe(true);
       expect(reading.items.filter((item) => item.kind === "vowel" && item.origin.word === 6 && item.length === "long")).toHaveLength(2);
       const positions = input.filter((item) => item.kind === "position" && item.position.word === 6).map((item) => item.kind === "position" ? item.position : never());
-      expect(qalunIndependentWord([{ ...positions[0]!, base: ALEF }, ...positions.slice(1)])).toBeUndefined();
+      expect(unalignedWord([{ ...positions[0]!, base: ALEF }, ...positions.slice(1)])).toBeUndefined();
     }
   });
 });

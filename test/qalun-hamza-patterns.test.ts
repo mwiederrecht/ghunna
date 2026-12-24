@@ -9,9 +9,9 @@ describe("Qālūn's general two-word qaṭʿ hamzah patterns", () => {
     expect(qalunCrossHamzaPattern("kasra", "fatha", connected)?.readings[0]?.second).toBe("replaced-by-ya");
   });
   it("keeps the two cited alternatives for disputed analyses and actual options", () => {
-    expect(qalunCrossHamzaPattern("fatha", "fatha", connected)?.readings.map((r) => r.name)).toEqual(["omit-first", "omit-second"]);
+    expect(qalunCrossHamzaPattern("fatha", "fatha", connected)?.readings.map((r) => r.name)).toEqual(["isqat-first", "isqat-second"]);
     expect(qalunCrossHamzaPattern("fatha", "fatha", connected)?.readings.map((r) => r.precedingMaddCounts)).toEqual([[2, 4], [4]]);
-    expect(qalunCrossHamzaPattern("damma", "kasra", connected)?.readings.map((r) => r.name)).toEqual(["soften-second", "replace-second"]);
+    expect(qalunCrossHamzaPattern("damma", "kasra", connected)?.readings.map((r) => r.name)).toEqual(["tashil", "ibdal-waw"]);
   });
   it("does not supply a treatment at a stop, a fresh start, an exception or a near miss", () => {
     expect(qalunCrossHamzaPattern("kasra", "kasra", { ...connected, stopped: true })).toBeUndefined();

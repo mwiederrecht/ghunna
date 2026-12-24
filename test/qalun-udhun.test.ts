@@ -8,7 +8,7 @@ import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { qalunVowelFarsh } from "../src/riwayat/qalun/vowel-farsh.js";
+import { QALUN_VOWEL_FAMILIES } from "../src/riwayat/qalun/vowel-farsh.js";
 
 describe("Nāfiʿ's udhun family", () => {
   it("sounds the dhāl sākin in definite, indefinite, possessive and dual forms", () => {
@@ -28,6 +28,6 @@ describe("Nāfiʿ's udhun family", () => {
     }
     const text = "أَذِنَ", verse = tokenize(text), input = readingInput(verse, boundariesFor(verse, {}, "continue"));
     const positions = input.flatMap((item) => item.kind === "position" ? [item.position] : []);
-    expect(qalunVowelFarsh(positions, verse.words[0]!)).toBeUndefined();
+    expect(QALUN_VOWEL_FAMILIES.flatMap((family) => family.edits(positions, verse.words[0]!, { start: false }) ?? [])).toEqual([]);
   });
 });

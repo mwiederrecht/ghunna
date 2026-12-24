@@ -1,12 +1,12 @@
 import type { Annotation } from "../../annotation.js";
-import { AIN, ALEF, HAH, HEH, IKHFA_LETTERS, KAF, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TAH, WAW, YANMU, YEH } from "../../chars.js";
+import { AIN, ALEF, DAL, HAH, HEH, IKHFA_LETTERS, KAF, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, TAH, THAL, WAW, YANMU, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { Reading, SoundOrigin } from "./phonology.js";
 import { emitRule, localEnd, nextConsonant } from "./reading-rules.js";
 
 const TWO = new Set([REH, HEH, YEH, TAH, HAH]);
 const SIX = new Set([LAM, MEEM, SAD, KAF, SEEN, QAF, NOON]);
-const FINAL = new Map([[LAM, MEEM], [MEEM, MEEM], [SAD, 0x062f], [KAF, 0x0641], [SEEN, NOON], [QAF, 0x0641], [NOON, NOON], [AIN, NOON]]);
+const FINAL = new Map([[LAM, MEEM], [MEEM, MEEM], [SAD, DAL], [KAF, 0x0641], [SEEN, NOON], [QAF, 0x0641], [NOON, NOON], [AIN, NOON]]);
 
 export function openingRules(reading: Reading, params: RiwayahParams): Annotation[] {
   const out: Annotation[] = [], chars = [...reading.text];
@@ -36,11 +36,19 @@ export function openingRules(reading: Reading, params: RiwayahParams): Annotatio
       }
       out.push(annotation);
     }
-    if (nextName?.base === MEEM && (final === MEEM || final === NOON)) {
-      const annotation = emitRule(reading, "ghunnah-mushaddadah", nextName.origin, nextName.origin.range[1]);
-      annotation.derivation = "the initial mīm of this letter name carries the nasal sound of the preceding merger";
-      annotation.citation = { text: "shatibiyyah", lines: final === NOON ? [283] : [276] };
+    // 276. The mīm of lām merges into mīm. Sīn's nūn before it is named below.
+    if (nextName?.base === MEEM && final === MEEM) {
+      const annotation = emitRule(reading, "idgham-shafawi", name.origin, nextName.origin.range[1], MEEM);
+      annotation.citation = { text: "shatibiyyah", lines: [276] };
       out.push(annotation);
+    }
+    if (final === DAL && !nextName && params.saadDhikr === "idgham") {
+      const next = nextConsonant(reading, name.lastIndex);
+      if (next?.sound.kind === "consonant" && next.sound.base === THAL && !next.crossedSakt) {
+        const annotation = emitRule(reading, "idgham-mutajanisayn", name.origin, localEnd(name.origin, next), THAL);
+        annotation.citation = { text: "shatibiyyah", lines: [282] };
+        out.push(annotation);
+      }
     }
     if (final !== NOON) return;
     if (nextName && YANMU.has(nextName.base)) {

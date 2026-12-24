@@ -24,7 +24,7 @@ describe("Qālūn's two readings of a-ushhidū", () => {
         expect(sounds).toContainEqual(expect.objectContaining({ kind: "hamzah", state: "softened", sourceVowel: "damma" }));
         expect(sounds.some((item) => item.kind === "vowel" && item.cause === "hamza-fasl")).toBe(ashhaduFasl === "fasl");
         expect(inWordHamzaRules(reading)).toContainEqual(expect.objectContaining({ rule: "hamzatayn-kalima",
-          wajh: { selected: ashhaduFasl, options: ["fasl", "no-fasl"] } }));
+          wajh: { selected: `tashil-${ashhaduFasl}`, options: ["tashil-fasl", "tashil-no-fasl"] } }));
         expect(raw.farshReadings).toContainEqual(expect.objectContaining({ parameter: "ashhaduFasl", selected: expect.objectContaining({ option: ashhaduFasl }), poemLines: [1022] }));
       }
     }

@@ -1,7 +1,7 @@
 import type { Annotation } from "../../annotation.js";
 import { QALUN } from "../../riwayah.js";
 import type { TokenizedVerse } from "../../tokenizer.js";
-import { annotateWithProfile, sharedRulePasses, type SharedAnnotateOptions, type SharedProfile } from "../common/core.js";
+import { annotateWithProfile, recitationOutput, type SharedAnnotateOptions, type SharedProfile } from "../common/core.js";
 import { withMimJam, mimJamRules } from "../common/mim-jam.js";
 import { PRONOMINAL_MIM } from "../common/plural-mim.js";
 import { withHaKinayah, haKinayahRules } from "../common/ha-kinayah.js";
@@ -11,6 +11,7 @@ import { withInclinations, inclinationRules } from "../common/inclination.js";
 import { withSpecialMergers } from "../common/special-mergers.js";
 import { withMergerPartners } from "../common/merger-reading.js";
 import { taamannaReading } from "../common/taamanna.js";
+import { silenceHaJunction } from "../common/silence-ha.js";
 import { stopPerformance } from "../common/stop-performance.js";
 import { lexicalRules } from "../common/lexical-readings.js";
 import { interrogativeWasl, vowelPerformances } from "./performance.js";
@@ -44,7 +45,7 @@ export const QALUN_PROFILE: SharedProfile = {
     withFeminineOpenTaStop,
     (reading, params) => withYaat(reading, params, qalunMaiYaPolicy),
     (reading, params) => withYaat(reading, params, qalunOrdinaryPossessiveYa),
-    stopPerformance, taamannaReading,
+    stopPerformance, taamannaReading, silenceHaJunction,
     (reading, params) => withInWordHamzas(reading, params, qalunInWordHamzaPolicy),
     (reading, params) => withCrossHamzas(reading, params, qalunCrossHamzaPolicy),
     qalunAnaReading,
@@ -53,8 +54,8 @@ export const QALUN_PROFILE: SharedProfile = {
     withQalunNakhluqkum,
     (reading, params) => withMergerPartners(reading, QALUN_MERGER_PAIRS, params),
   ],
-  passes: [...sharedRulePasses(QALUN_MERGER_PAIRS), mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
-    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin, (reading) => clearConsonantRules(reading, qalunClearConsonants)],
+  ...recitationOutput(QALUN_MERGER_PAIRS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules,
+    qalunAnaRules, inclinationRules, lexicalRules, qalunSurahJoin, (reading) => clearConsonantRules(reading, qalunClearConsonants)]),
 };
 
 export function annotateQalunPartial(verse: TokenizedVerse, opts: SharedAnnotateOptions = {}): Annotation[] {

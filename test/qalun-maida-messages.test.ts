@@ -11,8 +11,8 @@ import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { withHaKinayah } from "../src/riwayat/common/ha-kinayah.js";
 import { qalunHaPolicy } from "../src/riwayat/qalun/ha-kinayah.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
-const sites = FIXED_READINGS.filter(s => ["5:55:0", "5:69:13", "6:125:17"].includes([s.surah, s.ayah, s.word].join(":")));
+import { QALUN_FARSH } from "../src/riwayat/qalun/farsh-readings.js";
+const sites = QALUN_FARSH.filter(s => ["5:55:0", "5:69:13", "6:125:17"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's cited message forms", () => {
   it("resolves each word and independently links the suffixed hāʾ", () => {

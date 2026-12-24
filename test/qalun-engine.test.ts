@@ -61,10 +61,10 @@ describe("experimental Qālūn pass composition", () => {
     for (const [target, source] of [["أَخَذْتُّمْ", "أَخَذْتُمْ"], ["أَخَذْتَّ", "أَخَذْتَ"],
       ["اَتَّخَذْتُّمُ", "ٱتَّخَذْتُمُ"]] as const) {
       for (const opts of [{ startFresh: true }, { mode: "stop" as const }]) {
-        expect(run(target, source, opts)).toContainEqual(expect.objectContaining({ rule: "idgham-mutajanisayn",
+        expect(run(target, source, opts)).toContainEqual(expect.objectContaining({ rule: "idgham-riwayah", idghamFamily: "mutajanisayn",
           citation: { text: "shatibiyyah", lines: [283] } }));
       }
     }
-    expect(run("إِذْ تَبَرَّأَ", "إِذْ تَبَرَّأَ").some((a) => a.rule === "idgham-mutajanisayn")).toBe(false);
+    expect(run("إِذْ تَبَرَّأَ", "إِذْ تَبَرَّأَ").some((a) => a.rule === "idgham-riwayah")).toBe(false);
   });
 });
