@@ -136,8 +136,7 @@ describe.skipIf(!hasPrints)("a teacher's questions on Ibn Kathīr", () => {
   it("lightens a rāʾ after a sākin yāʾ at a stop, and it is heavy when joined (349–353)", () => {
     for (const [reader, place] of all("2:60:29 2:53:16 2:109:8")) { expect(word(reader, place, "stop").join(), place).toMatch(/ra-tarqiq/u); }
   });
-  // 33:68 waits for the shared core.
-  it.fails("hears the lām of the verb as a letter of its root, not as the article, in all twelve words", () => {
+  it("hears the lām of the verb as a letter of its root, not as the article, in all twelve words", () => {
     // Iltaqā, iltaqaṭa, iltaqama, iltamasa, iltaffa, laʿana and laghā.
     const words = "3:13:6 3:155:5 3:166:3 8:41:26 8:45:3 28:7:0 33:68:5 37:142:0 41:25:7 54:12:3 57:13:13 75:28:0".split(" ");
     const root = /^\u0671\u0644\u06e1(?:\u062a\u064e[\u0642\u0641]|\u062a\u064e\u0645\u0650|\u0639\u064e\u0646\u06e1|\u063a\u064e\u0648\u06e1)/u;
