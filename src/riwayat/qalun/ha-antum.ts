@@ -17,6 +17,10 @@ export function qalunHaAntum(positions: readonly ReadingPosition[], start: boole
   const bases = [HEH, DAGGER_ALIF, ALEF, NOON, TEH, MEEM];
   if (positions.length !== bases.length || positions.some((p, i) => p.base !== bases[i])) return undefined;
   if (params.maddMunfasil !== 2 && params.maddMunfasil !== 4) throw new RangeError("Qālūn munfaṣil must be 2 or 4");
+  // Ghayth, Āl ʿImrān 66 and 119. The two hāʾs can be short/short,
+  // short/medium or medium/medium. A linked mīm follows munfaṣil.
+  const length = params.haAntum ?? params.maddMunfasil;
+  if (length !== 2 && length !== 4) throw new RangeError("Invalid length for hā antum");
   const normalized = positions.map((p, i) => i === 0 ? { ...p, vowel: "fatha" as const } :
     i === 2 ? { ...p, base: ALEF_HAMZA_ABOVE, vowel: "fatha" as const, sukun: false, silent: null } : p);
   const input: ReadingInputItem[] = [{ kind: "verse-start" }, { kind: "word-start", word: positions[0]!.word, utteranceStart: start },
@@ -28,6 +32,6 @@ export function qalunHaAntum(positions: readonly ReadingPosition[], start: boole
   return { items, choice: { origin: { word: h.word, letter: h.letter, range: h.range }, rule: "tashil-hamzah",
     name: { arabic: "تسهيل الهمز", transliteration: "tashīl al-hamz", english: "softened hamzah" },
     selected: "tashil", options: ["tashil"], description: "the hamzah of hā antum is softened after the retained alif", poemLines: [559, 560] },
-    madd: { origin: { word: a.word, letter: a.letter, range: a.range }, end: h.range[1], rule: "madd-munfasil", selected: params.maddMunfasil,
+    madd: { origin: { word: a.word, letter: a.letter, range: a.range }, end: h.range[1], rule: "madd-munfasil", selected: length,
       options: [2, 4], poemLines: [559, 560], description: "the alif of hā antum is retained before the softened hamzah" } };
 }

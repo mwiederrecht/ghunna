@@ -16,7 +16,9 @@ function action(value: HamzaTreatment): HamzaAction {
  * lexical treatment; without a verse reference no general rule is applied. */
 export const qalunCrossHamzaPolicy: CrossHamzaPolicy = (first, second, reading, params) => {
   if (!reading.verseRef || first.vowel === null || second.vowel === null) return undefined;
-  const exceptional = reading.verseRef.surah === 12 && reading.verseRef.ayah === 53 && first.vowel === "kasra" && second.vowel === "kasra";
+  const exceptional = reading.verseRef.surah === 12 && reading.verseRef.ayah === 53 &&
+    (first.origin.word === 6 || reading.items.filter(i => i.kind === "consonant" && i.origin.word === first.origin.word)
+      .map(i => i.kind === "consonant" ? String.fromCodePoint(i.base) : "").join("") === "بس") && first.vowel === "kasra" && second.vowel === "kasra";
   const pattern = qalunCrossHamzaPattern(first.vowel, second.vowel, { stopped: false, secondStartsFresh: false, exceptional });
   if (!pattern) return undefined;
   const alternative = pattern.alternatives === "recitation" && params.differentHamzaDammKasr === "ibdal" ? 1 : 0;

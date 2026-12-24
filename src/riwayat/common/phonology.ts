@@ -15,7 +15,7 @@ export interface SoundOrigin {
 /** A sound after the recitation-specific reading has resolved its spelling. */
 export type Sound = (
   | { readonly kind: "consonant"; readonly origin: SoundOrigin; readonly base: number; readonly geminated: boolean; readonly article: boolean; readonly sakin?: boolean; readonly originalSakin?: boolean; readonly lin?: boolean; readonly opening?: boolean; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly lexeme?: "taamanna"; readonly performance?: "ishmam" | "ikhtilas"; readonly feminineOpenTaStop?: "ha"; readonly haKinayah?: "sila" | "qasr"; readonly haKinayahStop?: "allow" | "restricted"; readonly haKinayahStopDispute?: boolean; readonly haKinayahStopApproach?: "restricted" | "allow-all"; readonly haKinayahOptions?: readonly ("sila" | "qasr")[]; readonly haKinayahLines?: readonly number[]; readonly mimJam?: "sukun" | "sila" | "junction" | "stop"; readonly sourceBase?: number; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null; readonly retainedQualities?: readonly ("itbaq" | "istila")[] }
-  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly carrier?: "alif" | "ya" | "waw"; readonly stopTail?: boolean; readonly quality?: "imala" | "taqlil"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
+  | { readonly kind: "vowel"; readonly origin: SoundOrigin; readonly vowel: Vowel; readonly length: "short" | "long"; readonly carrier?: "alif" | "ya" | "waw"; readonly stopTail?: boolean; readonly quality?: "imala" | "taqlil" | "ishmam"; readonly intensity?: "rawm" | "ikhtilas"; readonly opening?: boolean; readonly particleBoundary?: boolean; readonly lexeme?: "ana"; readonly cause?: "iwad" | "wasl-surface" | "sila-ha" | "sila-mim" | "hamza-fasl" | "hamza-replacement"; readonly governingOrigin?: SoundOrigin }
   | { readonly kind: "hamzah"; readonly origin: SoundOrigin; readonly state: "realized" | "softened" | "replaced" | "omitted"; readonly vowel: Vowel | null; readonly base?: number; readonly stopTail?: boolean; readonly stopMethod?: "rawm" | "ishmam"; readonly sourceVowel?: Vowel | null; readonly sourceTanwin?: Tanwin | null }
   | { readonly kind: "tanwin"; readonly origin: SoundOrigin; readonly vowel: Tanwin; readonly linkingVowel?: Vowel }
   | { readonly kind: "wasl"; readonly origin: SoundOrigin; readonly state: "realized" | "omitted"; readonly vowel: Vowel | null; readonly startVowel?: Vowel; readonly naql?: boolean }
@@ -43,6 +43,7 @@ export interface Reading {
   /** The selected recitation's own verse numbering, when supplied. */
   readonly verseRef?: { readonly surah: number; readonly ayah: number };
   readonly nextSurah?: number;
+  readonly surahPerformance?: boolean;
   readonly saktAfterWord?: ReadonlySet<number>;
   readonly mergers?: readonly Merger[];
   readonly mergerChoices?: readonly MergerChoice[];

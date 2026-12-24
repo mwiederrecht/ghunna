@@ -35,7 +35,11 @@ export const HAFS_READING_EXCEPTIONS: ReadingExceptions = {
         w[1]?.base === SAD && !w[1]?.vowel && w[2]?.base === TAH && w[3]?.base === TEH_MARBUTA && w[3]?.tanwin === "fath") return SEEN;
     return undefined;
   },
-  taamanna: (word, index) => index === 3 && word.length === 5 && word[0]?.base === TEH &&
-    !!word[1] && HAMZA_FAMILY.has(word[1]!.base) && word[2]?.base === MEEM && word[3]?.base === NOON &&
-    word[3]?.shadda === true && word[4]?.base === ALEF,
+  taamanna: isTaamanna,
 };
+
+export function isTaamanna(word: readonly ReadingPosition[], index: number): boolean {
+  return index === 3 && word.length === 5 && word[0]?.base === TEH &&
+    !!word[1] && HAMZA_FAMILY.has(word[1]!.base) && word[2]?.base === MEEM && word[3]?.base === NOON &&
+    word[3]?.shadda === true && word[4]?.base === ALEF;
+}

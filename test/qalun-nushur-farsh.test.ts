@@ -8,7 +8,8 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { nasalAnalysis } from "../src/riwayat/common/nasal.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_NUSHUR_FARSH } from "../src/riwayat/qalun/nushur-farsh.js";
+import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
+const sites = FIXED_READINGS.filter(s => ["7:56:4", "25:48:4", "27:65:9"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's nushuran before bayna", () => {
   it("derives tanwīn and iqlāb independently of the printed mīm in all three sites", () => {
@@ -16,7 +17,7 @@ describe("Nāfiʿ's nushuran before bayna", () => {
     const corpus = loadRiwayahCorpus(rows), source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
       const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
     }));
-    for (const site of QALUN_NUSHUR_FARSH) {
+    for (const site of sites) {
       const original = corpus.get(site.surah, site.ayah)!, aligned = alignedTanzilWords(corpus, source, site.surah, site.ayah)!;
       for (const text of [original, original.replaceAll("ۢ", "")]) {
         const verse = tokenize(text, { profile: "kfgqpc" });

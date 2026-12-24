@@ -134,7 +134,9 @@ describe("conservative Qālūn reading", () => {
       const withoutMaddah = read(target.replaceAll("ٓ", ""), source);
       expect(maddRules(withoutMaddah, QALUN)).toContainEqual(expect.objectContaining({ rule: "madd-badal", counts: 2 }));
     }
-    expect(read("اَلْأٓكِلُ", "ٱلْـَٔاكِلُ").items.some((item) => item.kind === "unresolved")).toBe(true);
+    // A different stem can share the same hamzah + ā carrier (e.g. 37:66).
+    expect(maddRules(read("اَلْأٓكِلُ", "ٱلْـَٔاكِلُ"), QALUN)).toContainEqual(expect.objectContaining({rule: "madd-badal", counts: 2}));
+    expect(read("اَلْأٓكِلُ", "ٱلْـَٔاخِرُ").items.some(item => item.kind === "unresolved")).toBe(true);
   });
   it("expands the same carrier in the independently aligned Ādam family", () => {
     for (const [target, source] of [["أٓدَمَ", "ءَادَمَ"], ["لِأٓدَمَ", "لِءَادَمَ"], ["وَأٓدَمَ", "وَءَادَمَ"]] as const) {
@@ -220,12 +222,12 @@ describe("conservative Qālūn reading", () => {
     }
     expect(read("هُزُوًا", "هُزُوًا").farshReadings).toBeUndefined();
   });
-  it("derives initial yāʾ gemination from a merger and removes it at a fresh start", () => {
+  it("keeps the partner of an incomplete nūn–yāʾ merger without lexical gemination", () => {
     const text = "مَنْ يَّقُولُ", verse = tokenize(text, { profile: "kfgqpc" });
     const alignedSourceWords = tokenize("مَنْ يَقُولُ").words;
     const readAt = (stop = false) => qalunReading(text, readingInput(verse, boundariesFor(verse, stop ? { stopAt: 0 } : {}, "continue")), { alignedSourceWords });
     const linked = withMergerPartners(readAt(), HAFS_MERGER_PAIRS);
-    expect(linked.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x064a, geminated: true, mergedFrom: [expect.objectContaining({ word: 0 })] }));
+    expect(linked.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x064a, geminated: false, mergedFrom: [expect.objectContaining({ word: 0 })] }));
     expect(readAt(true).items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x064a, geminated: false }));
   });
 });

@@ -12,8 +12,8 @@ export function linRules(reading: Reading, params: RiwayahParams): Annotation[] 
     const prev = reading.items[index - 1];
     if (!prev || prev.kind !== "vowel" || prev.vowel !== "fatha" || prev.origin.word !== item.origin.word) return;
     const next = nextConsonant(reading, index);
-    if (!next || next.external || next.sound.kind !== "consonant" || next.sound.origin.word !== item.origin.word ||
-        !next.sound.stopTail || next.sound.geminated || next.sound.originalSakin || next.sound.stopMethod === "rawm") return;
+    if (!next || next.external || next.sound.origin.word !== item.origin.word ||
+        !next.sound.stopTail || next.sound.kind === "consonant" && (next.sound.geminated || next.sound.originalSakin) || next.sound.kind === "hamzah" && !next.sound.sourceVowel && !next.sound.sourceTanwin || next.sound.stopMethod === "rawm") return;
     const annotation = emitRule(reading, "madd-lin", item.origin, next.sound.origin.range[1], consonantBase(next.sound));
     const choice = params.maddLinStop ?? "qasr";
     const counts = choice === "qasr" ? 2 : choice;

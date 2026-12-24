@@ -5,12 +5,12 @@ import type { LexicalChoice, MaddOverride, ReadingItem } from "../common/phonolo
 import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
 import { resolveReading } from "../common/resolve-reading.js";
 
-/** Al-Wāfī on Shāṭibiyyah 171–175 and 229: Nāfiʿ transfers the second
+/** Al-Wāfī on Shāṭibiyyah 192–193 and 229: Nāfiʿ transfers the second
  * lexical hamzah to lām. The interrogative waṣl has ibdāl or tashīl;
  * ibdāl permits 6 or 2 before the temporarily moving lām. */
 export const QALUN_ALAN: readonly FarshEntry<"ibdal" | "tashil">[] = [
-  { surah: 10, ayah: 51, word: 6, parameter: "interrogativeWasl", readings: [{ name: "alif replacement", option: "ibdal" }, { name: "softening", option: "tashil" }], poemLines: [171, 175, 229] },
-  { surah: 10, ayah: 91, word: 0, parameter: "interrogativeWasl", readings: [{ name: "alif replacement", option: "ibdal" }, { name: "softening", option: "tashil" }], poemLines: [171, 175, 229] },
+  { surah: 10, ayah: 51, word: 6, parameter: "interrogativeWasl", readings: [{ name: "alif replacement", option: "ibdal" }, { name: "softening", option: "tashil" }], poemLines: [192, 193, 229] },
+  { surah: 10, ayah: 91, word: 0, parameter: "interrogativeWasl", readings: [{ name: "alif replacement", option: "ibdal" }, { name: "softening", option: "tashil" }], poemLines: [192, 193, 229] },
 ];
 
 export function qalunAlan(positions: readonly ReadingPosition[], start: boolean, stop: boolean, params: RiwayahParams):
@@ -42,8 +42,8 @@ export function qalunAlan(positions: readonly ReadingPosition[], start: boolean,
   const choice: LexicalChoice = { origin: { word: a.word, letter: a.letter, range: a.range },
     rule: selected === "ibdal" ? "ibdal-hamzah" : "tashil-hamzah",
     name: { arabic: "آلآن", transliteration: "āl-āna", english: "interrogative āl-āna" }, selected, options: ["ibdal", "tashil"],
-    description: "the following hamzah transfers its fatḥah to lām; the interrogative waṣl is replaced or softened", poemLines: [171, 175, 229] };
+    description: "the following hamzah transfers its fatḥah to lām; the interrogative waṣl is replaced or softened", poemLines: [192, 193, 229] };
   return { items, choice, ...(selected === "ibdal" ? { madd: { origin: { word: a.word, letter: a.letter, range: a.range },
-    end: lam.range[1], rule: "madd-lazim-kalimi-mukhaffaf" as const, selected: length, options: [6, 2], poemLines: [171, 175, 229],
+    end: lam.range[1], rule: "madd-lazim-kalimi-mukhaffaf" as const, selected: length, options: [6, 2], poemLines: [192, 193, 229],
     description: "the lām's original sukūn permits six counts and its transferred fatḥah permits two" } } : {}) };
 }

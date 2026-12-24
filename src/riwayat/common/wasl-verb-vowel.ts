@@ -1,26 +1,14 @@
-import { AIN, BEH, DAD, DAL, FEH, GHAIN, HAH, HEH, JEEM, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SAD, SEEN, SHEEN, TAH, TEH, THAL, THEH, WAW, WAW_HAMZA, YEH_HAMZA, ZAH, ZAIN } from "../../chars.js";
+import { DAD, HAMZA_FAMILY, MEEM, QAF, SHEEN, TEH, WAW } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
 
-// Al-Wāfī on 495–498 distinguishes original from temporary ḍammah. The
-// explicitly identified stems below are shared lexical data, not print marks.
-const ORIGINAL_DAMMA_STEMS = [
-  [DAL, AIN, WAW], [NOON, QAF, SAD], [KHAH, REH, JEEM],
-  [AIN, BEH, DAL], [NOON, ZAH, REH], [SEEN, TEH, HEH],
-  [DAD, TAH, REH], [QAF, TEH, LAM], [DAL, KHAH, LAM],
-  [THAL, KAF, REH], [SEEN, JEEM, DAL], [DAL, AIN], [WAW_HAMZA, TEH, MEEM],
-  [SEEN, TEH, DAD], [SEEN, KAF, NOON], [NOON, SAD, REH], [HAH, KAF, MEEM],
-  [MEEM, KAF, THEH], [SHEEN, KAF, REH], [QAF, NOON, TEH], [SEEN, TEH, HAH],
-  [KHAH, LAM, FEH], [QAF, AIN, DAL], [JEEM, TEH, THEH], [NOON, FEH, KHAH],
-  [SHEEN, DAL, DAL], [SEEN, LAM, KAF], [TEH, LAM], [BEH, TEH, LAM],
-  [HAH, SHEEN, REH], [REH, KAF, DAD],
-  [SEEN, TEH, JEEM], [NOON, SHEEN, ZAIN], [KAF, FEH, REH], [GHAIN, DAL, WAW],
-] as const;
-const TEMPORARY_DAMMA_STEMS = [[MEEM, SHEEN, WAW], [QAF, DAD, WAW], [TEH, QAF, WAW], [YEH_HAMZA, TEH, WAW]] as const;
-const startsWithStem = (word: readonly ReadingPosition[], stem: readonly number[]) =>
-  stem.every((base, i) => word[i + 1]?.base === base);
-
-/** Return undefined when the original vowel has not yet been established. */
+/** Al-Wāfī 495–498. A ḍammah on the third letter requires initial
+ * ḍammah unless it arose before the plural wāw of the defective verb.
+ * Count from waṣl itself, including after a prefixed conjunction. */
 export function waslVerbVowel(word: readonly ReadingPosition[]): "damma" | "kasra" | undefined {
-  return TEMPORARY_DAMMA_STEMS.some((stem) => startsWithStem(word, stem)) ? "kasra" :
-    ORIGINAL_DAMMA_STEMS.some((stem) => startsWithStem(word, stem)) ? "damma" : undefined;
+  if (word[2]?.vowel !== "damma") return undefined;
+  const a = word[1]?.base, b = word[2]?.base;
+  if (word[3]?.base === WAW &&
+      (a === MEEM && (b === DAD || b === SHEEN) || (a === QAF && b === DAD) ||
+       a === TEH && b === QAF || HAMZA_FAMILY.has(a ?? -1) && b === TEH)) return "kasra";
+  return "damma";
 }

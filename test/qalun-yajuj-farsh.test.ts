@@ -5,13 +5,14 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_YAJUJ_FARSH } from "../src/riwayat/qalun/yajuj-farsh.js";
+import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
+const sites = FIXED_READINGS.filter(s => ["18:90:4", "18:90:5", "21:95:3", "21:95:4"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's yājūj and mājūj", () => {
   it("sounds the long alif and no hamzah at all four cited words", () => {
     const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
     const corpus = loadRiwayahCorpus(rows);
-    for (const site of QALUN_YAJUJ_FARSH) {
+    for (const site of sites) {
       const text = corpus.get(site.surah, site.ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: site.word }, { stopAt: site.word - 1 }]) {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: site.surah, ayah: site.ayah } });

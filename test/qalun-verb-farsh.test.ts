@@ -5,13 +5,14 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_VERB_FARSH } from "../src/riwayat/qalun/verb-farsh.js";
+import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
+const sites = FIXED_READINGS.filter(s => ["3:48:15", "2:283:17", "2:283:20", "3:133:0", "3:146:3"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Qālūn's cited verbal farsh", () => {
   it("resolves each word in connection and across stops and starts", () => {
     const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
     const corpus = loadRiwayahCorpus(rows);
-    for (const site of QALUN_VERB_FARSH) {
+    for (const site of sites) {
       const text = corpus.get(site.surah, site.ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: site.word }, site.word ? { stopAt: site.word - 1 } : { startFresh: true }]) {
         const read = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: site.surah, ayah: site.ayah } });

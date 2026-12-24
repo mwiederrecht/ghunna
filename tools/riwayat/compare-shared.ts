@@ -192,6 +192,11 @@ function explain(core: readonly Annotation[], engine: readonly Annotation[], ver
     if (a.rule === "ghunnah-mushaddadah" && openingNasalMerger(a)) why = "opening-letter-nasal-merger";
     // Al-Wāfī on 276 merges consonantal līn wāw into following wāw;
     // a true long-vowel carrier is excluded from that rule.
+    else if (a.rule === "madd-iwad" && source && HAMZA_FAMILY.has(source.letter.base) &&
+      source.letter.tanwin === "fath" && source.index === source.word.letters.length - 1 &&
+      source.word.letters[source.index - 1]?.base === ALEF && a.counts === 2 &&
+      (source.word.index === stopAt || mode === "stop" && source.word.index === verse.words.length - 1))
+      why = "unwritten-iwad-after-hamzah"; // Ghayth, bināʾan at 2:22
     else if (a.rule === "idgham-mithlayn" && linWawMerger(a)) why = "lin-waw-before-waw";
     // The bare maqṣūrah is sounded ā when the preceding word is stopped;
     // the older engine instead treats it as yāʾ and emits no natural madd.

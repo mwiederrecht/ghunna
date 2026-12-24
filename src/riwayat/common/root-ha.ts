@@ -5,6 +5,10 @@ import type { Reading, ReadingItem, SoundOrigin } from "./phonology.js";
 export function isKnownRootHa(origin: SoundOrigin, reading: Reading): boolean {
   const sounds = reading.items.filter((item): item is Extract<ReadingItem, { kind: "consonant" | "hamzah" }> =>
     (item.kind === "consonant" || item.kind === "hamzah") && item.origin.word === origin.word);
+  // Root hāʾ in wajh, ilāh and the verbs kariha and tashābaha.
+  // The separate suffixed forms wajhahu, ilāhuhu etc. end in two hāʾs.
+  const key = sounds.map(s => s.kind === "hamzah" ? "ء" : String.fromCodePoint(s.base)).join("");
+  if (/^[وف]?[بلك]?(?:ل?وجه|ل?ءله|كره|تشبه|سفه)$/u.test(key)) return true;
   const index = sounds.findIndex((item) => item.kind === "consonant" && item.base === HEH && item.origin.letter === origin.letter);
   if (index < 0 || index !== sounds.length - 1) return false;
   const stem = sounds.slice(0, index), forms = [stem];

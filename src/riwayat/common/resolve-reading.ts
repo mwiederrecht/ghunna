@@ -95,8 +95,9 @@ export function resolveReading(text: string, input: readonly ReadingInputItem[],
       const stopped = word.stop && (i === last || nextIsTanwinSeat);
       const before = positions[i - 1];
       const after = positions[i + 1];
-      const hamzaAfterAlif = HAMZA_FAMILY.has(p.base) && i > 0 && maddVowel(positions, i - 1, exceptions) === "fatha";
-      const iwadConsonant = stopped && p.tanwin === "fath" && p.base !== TEH_MARBUTA && !hamzaAfterAlif;
+      // Ghayth on bināʾan (2:22). Even after a long alif, a final
+      // hamzah bearing fatḥ-tanwīn keeps its fatḥah before unwritten ā.
+      const iwadConsonant = stopped && p.tanwin === "fath" && p.base !== TEH_MARBUTA;
       if (i === silaAtStop) { items.push({ kind: "omitted", origin, reason: "sila-at-stop", base: p.base }); return; }
       if (p.silent === "always" || (p.silent === "wasl" && !stopped)) {
         items.push({ kind: "omitted", origin, reason: p.silent === "always" ? "silent-always" : "silent-in-connection", base: p.base,

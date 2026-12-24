@@ -3,7 +3,7 @@ import type { RiwayahParams } from "../../riwayah.js";
 import type { InclinationPolicy } from "../common/inclination.js";
 import type { ReadingItem } from "../common/phonology.js";
 
-/** Al-Wāfī on Shāṭibiyyah 323 and 546 gives full imālah in hār and fatḥ or
+/** Al-Wāfī on Shāṭibiyyah 323–324 and 546 gives full imālah in hār and fatḥ or
  * taqlīl in al-tawrāh. Match sounds and endings, not printed outcome signs. */
 export function qalunInclinationPolicy(params: RiwayahParams): InclinationPolicy {
   const selected = params.tawrah ?? "fath";
@@ -14,7 +14,7 @@ export function qalunInclinationPolicy(params: RiwayahParams): InclinationPolicy
     if (sounds.length === 2 && sounds[0]?.kind === "consonant" && sounds[0].base === HEH &&
         sounds[1]?.kind === "consonant" && sounds[1].base === REH && sounds[0].origin.letter < vowel.origin.letter &&
         vowel.origin.letter < sounds[1].origin.letter && (sounds[1].sourceVowel === "kasra" || sounds[1].sourceTanwin === "kasr"))
-      return { rule: "imala-kubra", selected: "imala", options: ["imala"], poemLines: [323] };
+      return { rule: "imala-kubra", selected: "imala", options: ["imala"], poemLines: [323, 324] };
     const r = sounds.findIndex((item) => item.kind === "consonant" && item.base === REH && item.origin.letter < vowel.origin.letter);
     if (r < 2 || sounds[r - 1]?.kind !== "consonant" || sounds[r - 1]!.base !== WAW ||
         sounds[r - 2]?.kind !== "consonant" || sounds[r - 2]!.base !== TEH) return undefined;

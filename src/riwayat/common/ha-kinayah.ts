@@ -8,6 +8,8 @@ import { isHadihiHa } from "./demonstrative-ha.js";
 export interface HaKinayahPolicy {
   readonly isKinayah: (origin: SoundOrigin, reading: Reading) => boolean;
   readonly isRootHa?: (origin: SoundOrigin, reading: Reading) => boolean;
+  /** Ibn Kathīr also links after a still letter (Shāṭibiyyah 159). */
+  readonly linkAfterSakin?: boolean;
   readonly treatment?: (origin: SoundOrigin, reading: Reading) => "regular" | "sila" | "qasr";
   readonly choice?: (origin: SoundOrigin, reading: Reading) => { readonly selected: "sila" | "qasr"; readonly options: readonly ("sila" | "qasr")[] } | undefined;
   readonly poemLines?: (origin: SoundOrigin, reading: Reading) => readonly number[] | undefined;
@@ -58,7 +60,7 @@ export function withHaKinayah(reading: Reading, policy: HaKinayahPolicy): Readin
     const choice = policy.choice?.(item.origin, reading);
     if (choice && !choice.options.includes(choice.selected)) throw new RangeError("Selected hāʾ reading is not among its options");
     const override = choice?.selected ?? policy.treatment?.(item.origin, reading) ?? "regular";
-    const state = afterMoving && (override === "sila" || (override === "regular" && beforeMoving)) ? "sila" : "qasr";
+    const state = afterMoving && (override === "sila" || (override === "regular" && (beforeMoving || policy.linkAfterSakin))) ? "sila" : "qasr";
     if (choice && state !== choice.selected) throw new RangeError("Selected hāʾ reading is incompatible with the following sound");
     const lines = policy.poemLines?.(item.origin, reading);
     replacements.set(index, { ...item, haKinayah: state, ...(choice ? { haKinayahOptions: choice.options } : {}), ...(lines ? { haKinayahLines: lines } : {}) });

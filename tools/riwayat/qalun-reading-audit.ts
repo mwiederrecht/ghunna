@@ -22,7 +22,8 @@ const started = Date.now(), reasons = new Map<string, number>(), examples = new 
 const anaEvidence = new Map<string, number>();
 const allStops = process.argv.includes("--all-stops");
 const listUnresolved = process.argv.includes("--list");
-const unresolved: Array<{ ref: string; word: number; reason: string; range: readonly [number, number] }> = [];
+const unresolved: Array<{ mode: string; ref: string; word: number; reason: string; range: readonly [number, number] }> = [];
+const missing = new Set<string>();
 let words = 0, resolvedWords = 0, readings = 0, zeroInvariantVerses = 0;
 for (const row of rows) {
   const ref = `${row.sura_no}:${row.aya_no}`, text = corpus.get(row.sura_no, row.aya_no)!;
@@ -50,16 +51,6 @@ for (const row of rows) {
       if (JSON.stringify(qalunReading(text, altered, opts)) !== JSON.stringify(reading)) throw new Error(`Printed zero affected the reading at ${ref}`);
       zeroInvariantVerses++;
       resolvedWords += tokens.words.length - unknownWords.size;
-      for (const [word, reason] of unknownWords) {
-        reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
-        if (listUnresolved) {
-          const sourceWord = tokens.words[word]!;
-          unresolved.push({ ref, word, reason, range: [sourceWord.start, sourceWord.end] });
-        }
-        const refs = examples.get(reason) ?? [];
-        if (refs.length < 3) refs.push(`${ref}:${word}`);
-        examples.set(reason, refs);
-      }
       // Outcome signs are read here only as external evidence, after deriving
       // the reading. Their corpus-specific semantics are not assumed.
       for (const choice of qalunAnaReading(reading, QALUN).anaReadings ?? []) {
@@ -68,9 +59,23 @@ for (const row of rows) {
         anaEvidence.set(key, (anaEvidence.get(key) ?? 0) + 1);
       }
     }
+    for (const [word, reason] of unknownWords) {
+      const key = ref + ":" + word + ":" + reason;
+      if (missing.has(key)) continue;
+      missing.add(key);
+      reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
+      if (listUnresolved) {
+        const sourceWord = tokens.words[word]!;
+        unresolved.push({ ref, mode, ...boundaries, word, reason, range: [sourceWord.start, sourceWord.end] });
+      }
+      const refs = examples.get(reason) ?? [];
+      if (refs.length < 3) refs.push(`${ref}:${word}`);
+      examples.set(reason, refs);
+    }
     readings++;
   }
 }
 console.log(JSON.stringify({ verses: corpus.size, words, resolvedWords, readings, zeroInvariantVerses, elapsedMs: Date.now() - started,
   unresolvedWords: Object.fromEntries(reasons), examples: Object.fromEntries(examples),
   ...(listUnresolved ? { unresolved } : {}), anaPrintedEvidence: Object.fromEntries(anaEvidence) }, null, 2));
+if (missing.size) process.exitCode = 1;

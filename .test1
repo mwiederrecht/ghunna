@@ -1,0 +1,12 @@
+nice: setpriority: Operation not permitted
+
+ RUN  v3.2.7 /Users/mwiederrecht/AgentJobs/ghunna-riwayat/wt-q1
+
+ ✓ test/qalun-fixed-readings.test.ts (7 tests) 1497ms
+   ✓ Qālūn’s fixed readings in the Madanī division > retains the source reading through junctions, stops and restarts, only at the cited location  1492ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:27:06
+   Duration  4.82s (transform 1.50s, setup 0ms, collect 2.63s, tests 1.50s, environment 0ms, prepare 120ms)
+

@@ -1,4 +1,4 @@
-import { ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, DAGGER_ALIF, DAL, FEH, KAF, LAM, MEEM, NOON, QAF, WAW } from "../../chars.js";
+import { ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, DAGGER_ALIF, DAL, FEH, TEH, KAF, LAM, MEEM, NOON, QAF, WAW } from "../../chars.js";
 import type { ReadingPosition } from "./reading-input.js";
 
 /** Independently recognizable particles whose last consonant is intrinsically
@@ -7,6 +7,15 @@ import type { ReadingPosition } from "./reading-input.js";
 export function isLinkingSakinParticle(word: readonly ReadingPosition[]): boolean {
   const offset = word[0] && [WAW, FEH].includes(word[0]!.base) && word[0]!.vowel === "fatha" ? 1 : 0;
   const stem = word.slice(offset), a = stem[0], b = stem[1];
+  // Feminine perfect ending -at before waṣl (495–496, qālat ukhruj).
+  if (stem.at(-1)?.base === TEH && !stem.at(-1)?.tanwin && !stem.at(-1)?.shadda &&
+      stem.at(-2)?.vowel === "fatha" && (stem.at(-1)?.vowel === "kasra" || stem.at(-1)?.vowel === "damma") &&
+      stem.length >= 4 && (a?.vowel === "fatha" || a?.vowel === "damma")) {
+    // Open feminine nouns (378) have a lexical case vowel. A stop
+    // on one of them must not be treated as a stopped verb.
+    const key = stem.map(p => String.fromCodePoint(p.base)).join("");
+    return !/(?:رحمت|نعمت|لعنت|كلمت|سنت|معصيت|بقيت|قرت|فطرت|شجرت|جنت|بنت|مرأت)$/u.test(key);
+  }
   // The nūn in lākin is intrinsically sākin; its connection vowel is
   // governed by the following waṣl (al-Wāfī on 495–498).
   if (stem.length === 4 && a?.base === LAM && a.vowel === "fatha" && b?.base === DAGGER_ALIF &&

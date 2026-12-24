@@ -15,7 +15,7 @@ export function surahJoinPass(policy: SurahJoinPolicy): RulePass {
     if (!reading.verseRef || !Number.isInteger(reading.nextSurah) || reading.nextSurah < 1 || reading.nextSurah > 114)
       throw new RangeError("nextSurah requires a verse reference and a valid surah number");
     const finalBoundary = [...reading.items].reverse().find((item) => item.kind === "word-boundary");
-    if (!finalBoundary || finalBoundary.kind !== "word-boundary" || finalBoundary.stop) return [];
+    if (!finalBoundary || finalBoundary.kind !== "word-boundary" || finalBoundary.stop && !reading.surahPerformance) return [];
     const beforeBaraa = reading.nextSurah === 9;
     const options: readonly Join[] = beforeBaraa ? policy.beforeBaraa : policy.regular;
     const selected: Join = beforeBaraa ? (params.beforeBaraa ?? options[0]!) : (params.surahBoundary ?? options[0]!);

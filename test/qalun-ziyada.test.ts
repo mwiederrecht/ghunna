@@ -11,7 +11,7 @@ describe("Qālūn's extra yāʾs", () => {
   it("keeps each cited yāʾ in connection and omits it at a stop", () => {
     const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
     const corpus = loadRiwayahCorpus(rows);
-    for (const [surah, ayah, word] of [[3, 20, 7], [7, 178, 4], [18, 17, 26], [18, 63, 4], [18, 65, 7],
+    for (const [surah, ayah, word] of [[3, 20, 7], [17, 97, 4], [18, 17, 26], [18, 63, 4], [18, 65, 7],
       [18, 24, 18], [18, 38, 13], [18, 39, 3], [17, 62, 7], [20, 91, 8], [27, 37, 4], [11, 105, 1], [40, 38, 4], [42, 30, 2],
       [89, 4, 2], [89, 16, 2], [89, 18, 2], [50, 41, 3], [54, 8, 2]] as const) {
       const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });

@@ -11,7 +11,7 @@ export type ClearConsonantPolicy = (reading: Reading, first: Consonant, second: 
 export function clearConsonantRules(reading: Reading, policy: ClearConsonantPolicy): Annotation[] {
   const out: Annotation[] = [];
   reading.items.forEach((item, index) => {
-    if (item.kind !== "consonant" || !item.sakin || item.geminated || item.opening || item.article) return;
+    if (item.kind !== "consonant" || !item.sakin || item.geminated || item.article || item.opening && item.base !== 0x062f) return;
     const next = nextConsonant(reading, index);
     if (!next || next.crossedSakt || next.crossedWasl || next.sound.kind !== "consonant") return;
     const treatment = policy(reading, item, next.sound);

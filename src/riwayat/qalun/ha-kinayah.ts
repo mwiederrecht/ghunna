@@ -6,8 +6,7 @@ import type { HaKinayahPolicy } from "../common/ha-kinayah.js";
 import type { Reading, ReadingItem, SoundOrigin } from "../common/phonology.js";
 import type { ReadingInputItem, ReadingPosition } from "../common/reading-input.js";
 import { resolveReading } from "../common/resolve-reading.js";
-import { isFunctionWordPronominalHa } from "../common/pronominal-ha.js";
-import { isPossessiveHa } from "../common/possessive-ha.js";
+import { isPronominalHa } from "../common/pronominal-ha.js";
 import { isKnownRootHa } from "../common/root-ha.js";
 
 type Site = Extract<FarshEntry<"qasr" | "sila">, { readonly surah: number }> & {
@@ -70,7 +69,7 @@ export function qalunHaPolicy(params: RiwayahParams): HaKinayahPolicy {
   return {
     stopApproach: params.stopHaKinayah ?? "restricted",
     isKinayah: (origin, reading) => !!locate(origin, reading) || yarahu(origin, reading) ||
-      isFunctionWordPronominalHa(origin, reading) || isPossessiveHa(origin, reading),
+      isPronominalHa(origin, reading),
     isRootHa: isKnownRootHa,
     treatment: (origin, reading) => locate(origin, reading) ? "qasr" : "regular",
     choice: (origin, reading) => {

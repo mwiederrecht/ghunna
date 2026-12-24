@@ -5,13 +5,14 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_NUZZILA_ANJAYTANA } from "../src/riwayat/qalun/nuzzila-anjaytana.js";
+import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
+const sites = FIXED_READINGS.filter(s => ["4:139:1", "6:64:11", "6:65:2"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("cited nuzzila and anjaytanā forms", () => {
   it("resolves each form in connection, at a stop and at a start", () => {
     const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
     const corpus = loadRiwayahCorpus(rows);
-    for (const site of QALUN_NUZZILA_ANJAYTANA) {
+    for (const site of sites) {
       const text = corpus.get(site.surah, site.ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: site.word }, { stopAt: site.word - 1 }]) {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: site.surah, ayah: site.ayah } });

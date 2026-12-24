@@ -5,13 +5,14 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_REPEATED_DECLARATIVES } from "../src/riwayat/qalun/repeated-interrogatives.js";
+import { FIXED_READINGS } from "../src/riwayat/qalun/fixed-readings.js";
+const sites = FIXED_READINGS.filter(s => ["13:5:7", "17:49:5", "17:98:10", "23:83:6", "32:9:5", "37:16:5", "37:53:5", "56:50:7", "27:69:3", "79:11:0"].includes([s.surah, s.ayah, s.word].join(":")));
 
 describe("Nāfiʿ's declarative members of repeated interrogatives", () => {
   it("uses one hamzah at each cited site in connection, stop and start", () => {
     const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
     const corpus = loadRiwayahCorpus(rows);
-    for (const site of QALUN_REPEATED_DECLARATIVES) {
+    for (const site of sites) {
       const text = corpus.get(site.surah, site.ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
       for (const boundary of [{}, { stopAt: site.word }, site.word ? { stopAt: site.word - 1 } : { startFresh: true }]) {
         const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: site.surah, ayah: site.ayah } });

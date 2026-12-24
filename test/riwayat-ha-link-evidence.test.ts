@@ -10,19 +10,19 @@ import { prepareHaLinks } from "../src/riwayat/common/ha-link-evidence.js";
 import { qalunHaPolicy } from "../src/riwayat/qalun/ha-kinayah.js";
 
 describe("printed hāʾ links as external evidence", () => {
-  it("derives known links identically and leaves unknown lexical hāʾs unresolved", () => {
+  it("distinguishes suffixed verbs from a final root hāʾ regardless of link signs", () => {
     const policy = qalunHaPolicy(QALUN);
-    for (const spelling of ["جَاوَزَهُ", "جَاوَزَهُۥ"]) for (const boundary of [{}, { startFresh: true }, { stopAt: 0 }]) {
+    for (const spelling of ["جَاوَزَهُ", "جَاوَزَهُۥ", "نَكَرَهُ", "نَكَرَهُۥ", "وَجْهَهُ", "أَجْرُهُ", "رَبَّهُ"]) for (const boundary of [{}, { startFresh: true }, { stopAt: 0 }]) {
       const verse = tokenize(`${spelling} كِتَابٌ`);
       const raw = resolveReading(verse.text, readingInput(verse, boundariesFor(verse, boundary, "continue")));
       const result = withHadihiSila(withHaKinayah(prepareHaLinks(raw, policy), policy));
       expect(result.items.some((item) => item.kind === "unresolved" && item.reason === "ha-lexeme")).toBe(false);
       expect(result.items.some((item) => item.kind === "vowel" && item.cause === "sila-ha" && item.origin.word === 0)).toBe(!("stopAt" in boundary));
     }
-    for (const spelling of ["نَكَرَهُ", "نَكَرَهُۥ"]) {
+    for (const spelling of ["وَجْهُ", "وَجْهُۥ"]) {
       const verse = tokenize(`${spelling} كِتَابٌ`), raw = resolveReading(verse.text, readingInput(verse, boundariesFor(verse, {}, "continue")));
       const result = prepareHaLinks(raw, policy);
-      expect(result.items.some((item) => item.kind === "unresolved" && item.reason === "ha-lexeme")).toBe(true);
+      expect(result.items.some((item) => item.kind === "unresolved" && item.reason === "ha-lexeme")).toBe(false);
       expect(result.items.some((item) => item.kind === "vowel" && item.cause === "sila-ha")).toBe(false);
     }
     const name = tokenize("ٱللَّهِ كِتَابٌ"), raw = resolveReading(name.text, readingInput(name, boundariesFor(name, {}, "continue")));

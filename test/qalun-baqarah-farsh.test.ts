@@ -34,7 +34,7 @@ describe("Qālūn's first Baqarah farsh words", () => {
         for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
           const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")), { verseRef: { surah: 2, ayah } });
           expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word)).toBe(false);
-          expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word }), poemLines: [498] }));
+          expect(reading.farshReadings).toContainEqual(expect.objectContaining({ origin: expect.objectContaining({ word }), poemLines: [word === 1 ? 498 : 499] }));
           if (word === lakinWord) expect(reading.items).toContainEqual(expect.objectContaining({ kind: "consonant", base: 0x0646,
             geminated: false, origin: expect.objectContaining({ word }), ...(boundary.stopAt === word ? { sakin: true } : {}) }));
         }

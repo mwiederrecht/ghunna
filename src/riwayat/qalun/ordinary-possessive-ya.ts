@@ -1,4 +1,4 @@
-import { AIN, BEH, DAL, FEH, HEH, HAMZA_FAMILY, JEEM, KAF, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TEH, WAW, YEH } from "../../chars.js";
+import { AIN, BEH, DAL, FEH, HAMZA_FAMILY, HEH, JEEM, KAF, LAM, MEEM, NOON, QAF, REH, SEEN, SHEEN, TEH, WAW, YEH } from "../../chars.js";
 import type { YaPolicy } from "../common/yaat.js";
 import type { ReadingItem } from "../common/phonology.js";
 
@@ -7,7 +7,7 @@ import type { ReadingItem } from "../common/phonology.js";
 export const qalunOrdinaryPossessiveYa: YaPolicy = (sound, reading) => {
   if (reading.lexicalChoices?.some((choice) => choice.rule === "ya-idafah" && choice.origin.word === sound.origin.word &&
       choice.origin.letter === sound.origin.letter)) return undefined;
-  if (sound.kind === "omitted" || sound.kind === "consonant" && sound.stopTail) return undefined;
+  if (sound.kind === "omitted" || sound.stopTail || reading.items.some(i => "origin" in i && i.origin.word === sound.origin.word && i.origin.letter > sound.origin.letter)) return undefined;
   const action = sound.kind === "vowel" && sound.length === "long" && sound.carrier === "ya" ? "sukun" :
     sound.kind === "consonant" && !sound.geminated && sound.sourceVowel === "fatha" ? "open" : undefined;
   if (!action) return undefined;
@@ -41,8 +41,34 @@ export const qalunOrdinaryPossessiveYa: YaPolicy = (sound, reading) => {
     matches([REH, BEH], ["fatha", "kasra"], [1]) ||
     matches([BEH, YEH, NOON], ["fatha", null, "kasra"]) ||
     matches([LAM, SEEN, NOON], ["kasra", "fatha", "kasra"]);
-  if (!known) return undefined;
+  const key = stem.map(i => i.kind === "hamzah" ? "ء" : String.fromCodePoint(i.base)).join("");
+  // 391–392, 402, 404–406 name the exceptions to opening before qaṭʿ.
+  // Distinguish an object suffix -nī from the final radical of a verb.
+  const lines = /^(?:[وف])?(?:ءرن|تفتن|تبعن|ترحمن)$/u.test(key) ? [391] :
+    /^(?:[وف])?(?:ذرون|دعون|ذكرون|ءوزعن)$/u.test(key) ? [392] :
+    key === "ءخوت" ? [402] :
+    /^(?:[وف])?(?:يصدقن|ءنظرن|ءخرتن|ذريت|يدعونن)$/u.test(key) ? [404,405] :
+    key === "بعهد" || key === "ءتون" ? [406] : undefined;
+  if (!known && !lines) return undefined;
   const selected = action === "open" ? "fath" : "sukun";
   return { rule: "ya-idafah", action, selected, options: [selected],
-    description: "the independently established possessive yāʾ is read as shown", poemLines: [390, 391] };
+    description: "the independently established possessive yāʾ is read as shown", poemLines: lines ?? [387, 388, 389] };
+};
+
+/** Al-Wāfī on Shāṭibiyyah 413–419: Qālūn keeps these nine yāʾs sākin. */
+export const QALUN_MAI_SITES = [
+  { surah: 7, ayah: 104, word: 15 }, { surah: 9, ayah: 84, word: 15 },
+  { surah: 18, ayah: 66, word: 4 }, { surah: 18, ayah: 71, word: 6 }, { surah: 18, ayah: 74, word: 7 },
+  { surah: 21, ayah: 24, word: 11 }, { surah: 26, ayah: 62, word: 3 }, { surah: 26, ayah: 118, word: 6 },
+  { surah: 28, ayah: 34, word: 7 },
+] as const;
+
+/** Retain the named possessive-yāʾ choice as well as its sounded long ī. */
+export const qalunMaiYaPolicy: YaPolicy = (sound, reading) => {
+  if (sound.origin.letter !== 2 || !QALUN_MAI_SITES.some((site) => site.surah === reading.verseRef?.surah &&
+      site.ayah === reading.verseRef.ayah && site.word === sound.origin.word)) return undefined;
+  const stem = reading.items.filter((item) => item.kind === "consonant" && item.origin.word === sound.origin.word);
+  if (stem[0]?.kind !== "consonant" || stem[0].base !== MEEM || stem[1]?.kind !== "consonant" || stem[1].base !== AIN) return undefined;
+  return { rule: "ya-idafah", action: "sukun", selected: "sukun", options: ["sukun"],
+    description: "Qālūn retains the possessive yāʾ sākin in this cited word", poemLines: [413, 419] };
 };

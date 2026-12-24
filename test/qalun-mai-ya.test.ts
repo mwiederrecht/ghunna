@@ -9,7 +9,7 @@ import { boundariesFor } from "../src/riwayat/common/boundaries.js";
 import { readingInput } from "../src/riwayat/common/reading-input.js";
 import { withYaat } from "../src/riwayat/common/yaat.js";
 import { qalunReading } from "../src/riwayat/qalun/reading.js";
-import { QALUN_MAI_SITES, qalunMaiYaPolicy } from "../src/riwayat/qalun/mai-ya.js";
+import { QALUN_MAI_SITES, qalunMaiYaPolicy } from "../src/riwayat/qalun/ordinary-possessive-ya.js";
 import { annotateVerse } from "../src/verse.js";
 
 describe("Qālūn's cited sākin yāʾs of maʿī", () => {

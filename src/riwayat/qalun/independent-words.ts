@@ -1,30 +1,23 @@
-import { ALEF, ALEF_HAMZA_BELOW, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HEH, KAF, KHAH, LAM, MEEM, NOON, QAF, REH, SEEN, TAH, TEH, TEH_MARBUTA, WAW, YEH } from "../../chars.js";
-import type { Vowel } from "../../tokenizer.js";
+import { ALEF, ALEF_HAMZA_ABOVE, DAL, HAH, LAM, WAW } from "../../chars.js";
 import type { ReadingPosition } from "../common/reading-input.js";
-import { QALUN_UNALIGNED_FORMS } from "./independent-more.js";
+import { qalunSeparators } from "./separators.js";
 
-interface WordForm { readonly bases: readonly number[]; readonly vowels: readonly (Vowel | null)[]; readonly doubled?: readonly number[] }
-
-/** Fully vocalized lexical forms whose pronunciation is unchanged but for
- * which the independent verse alignment can lack a one-to-one word match. */
-const WORDS: readonly WordForm[] = [
-  ...QALUN_UNALIGNED_FORMS,
-  { bases: [HEH, ALEF, REH, WAW, TEH], vowels: ["fatha", null, "damma", null, "fatha"] }, // Hārūta
-  { bases: [WAW, MEEM, ALEF, REH, WAW, TEH], vowels: ["fatha", "fatha", null, "damma", null, "fatha"] }, // wa-Mārūta
-  { bases: [WAW, MEEM, ALEF], vowels: ["fatha", "fatha", null] }, // wa-mā
-  { bases: [BEH, HEH, ALEF], vowels: ["kasra", "fatha", null] }, // bi-hā
-  { bases: [ALEF_HAMZA_BELOW, NOON], vowels: ["kasra", "fatha"], doubled: [1] }, // inna
-  { bases: [TEH, REH, ALEF_MAKSURA], vowels: ["fatha", "fatha", null] }, // tarā
-  { bases: [KAF, YEH, FEH], vowels: ["fatha", null, "fatha"] }, // kayfa
-  { bases: [YEH, DAL, DAGGER_ALIF, HEH], vowels: ["fatha", "fatha", null, "damma"] }, // yadāhu
-  { bases: [MEEM, BEH, SEEN, WAW, TAH, TEH, DAGGER_ALIF, NOON], vowels: ["fatha", null, "damma", null, "fatha", "fatha", null, "kasra"] }, // mabsūṭatān
-  { bases: [YEH, QAF, WAW, MEEM, DAGGER_ALIF, NOON], vowels: ["fatha", "damma", null, "fatha", null, "kasra"] }, // yaqūmān
-  { bases: [FEH, HAMZA, ALEF, KHAH, REH, DAGGER_ALIF, NOON], vowels: ["fatha", "fatha", null, "fatha", "fatha", null, "kasra"] }, // fa-ākharān
-  { bases: [KAF, LAM, MEEM, TEH_MARBUTA], vowels: ["fatha", "kasra", "fatha", "damma"] }, // kalimatu
-];
-
+/** Ordinary lexical spellings in gaps between alignment anchors. This
+ * path is used only at a known corpus location with no contrary witness.
+ * Do not guess an unidentified initial alif or a missing first vowel. */
 export function qalunIndependentWord(word: readonly ReadingPosition[]): ReadingPosition[] | undefined {
-  const entry = WORDS.find((form) => form.bases.length === word.length && form.bases.every((base, i) =>
-    word[i]?.base === base && word[i]?.vowel === form.vowels[i] && !word[i]?.tanwin && !!word[i]?.shadda === !!form.doubled?.includes(i)));
-  return entry ? word.map((position) => ({ ...position, silent: null })) : undefined;
+  const first = word[0];
+  if (!first || !first.vowel || first.base === ALEF) return undefined;
+  const slots = word.map((p, i): ReadingPosition => {
+    if (i === 0) return { ...p, shadda: false };
+    // At the end of al-Ikhlāṣ the next bāʾ of the basmalah causes
+    // iqlāb. Aḥadun is nominative with tanwīn, also before a pause.
+    if (word.length === 3 && p.vowel === "damma" && first.base === ALEF_HAMZA_ABOVE &&
+        word[1]?.base === HAH && i === 2 && p.base === DAL) return { ...p, vowel: null, tanwin: "damm" };
+    // Law before waṣl bears a temporary junction vowel (495–496).
+    if (first.base === LAM && word.length === 2 && p.base === WAW && p.vowel === "kasra")
+      return { ...p, underlyingSakin: true };
+    return p;
+  });
+  return qalunSeparators(slots);
 }

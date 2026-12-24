@@ -17,13 +17,13 @@ export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, secon
     return { poemLines: [262, 263, 264, 265], description: "Qālūn reads the dāl of qad clearly before this consonant" };
   if (first.base === LAM && (is(BEH, LAM) || is(HEH, LAM)) && [TEH, THEH, ZAH, ZAIN, SEEN, NOON, TAH, DAD].includes(second.base))
     return { poemLines: [270, 271, 272, 273], description: "Nāfiʿ reads the lām of bal or hal clearly before this consonant" };
-  const feminine = is(-1, NOON, BEH, TEH, TEH) || is(KAF, THAL, BEH, TEH) || is(HAH, SAD, REH, TEH) ||
-    is(KHAH, BEH, TEH) || is(KAF, NOON, TEH) || is(NOON, DAD, JEEM, TEH) ||
-    is(-1, NOON, ZAIN, LAM, TEH) || is(JEEM, -1, TEH) || is(HAH, REH, MEEM, TEH) ||
-    is(HAH, MEEM, LAM, TEH) || is(-1, QAF, LAM, TEH) || is(MEEM, DAD, TEH) ||
-    is(REH, HAH, BEH, TEH) || is(BEH, AIN, DAL, TEH) || is(KHAH, LAM, TEH) ||
-    is(JEEM, BEH, TEH) || is(NOON, ZAIN, LAM, TEH);
-  if (first.base === TEH && feminine && [SEEN, THEH, SAD, ZAIN, ZAH, JEEM].includes(second.base))
+  // 266–269. Feminine tāʾ is a final still suffix following fatḥah,
+  // including after the feminine verbal endings of defective verbs.
+  const across = second.origin.source === "following" || second.origin.word !== first.origin.word;
+  const previous = reading.items[reading.items.indexOf(first) - 1];
+  if (across && first.base === TEH && first.originalSakin && previous?.kind === "vowel" &&
+      previous.vowel === "fatha" && previous.length === "short" &&
+      [SEEN, THEH, SAD, ZAIN, ZAH, JEEM].includes(second.base))
     return { poemLines: [266, 267, 268, 269], description: "Qālūn reads this feminine verbal tāʾ clearly before the following consonant" };
   if (first.base === REH && second.base === LAM && (suffix(GHAIN, FEH, REH) || suffix(SAD, BEH, REH) ||
       suffix(SHEEN, KAF, REH) || suffix(YEH, NOON, SHEEN, REH) || suffix(SAD, TAH, BEH, REH) || suffix(YEH, SEEN, REH)))
@@ -37,6 +37,13 @@ export const qalunClearConsonants: ClearConsonantPolicy = (reading, first, secon
     return { poemLines: [277, 278], description: "Nāfiʿ reads the jussive lām of yafʿal clearly before dhāl" };
   if (first.base === FEH && second.base === BEH && is(NOON, KHAH, SEEN, FEH))
     return { poemLines: [277, 278], description: "Nāfiʿ reads the fāʾ of nakhsif clearly before bāʾ" };
+  if (first.opening && first.base === DAL && second.base === THAL && reading.verseRef?.surah === 19)
+    return { poemLines: [282], description: "Nāfiʿ keeps the final dāl of ṣād distinct before dhikr" };
+  if (first.base === DAL && second.base === THEH && is(YEH, REH, DAL))
+    return { poemLines: [282], description: "Nāfiʿ reads dāl clearly in yurid thawāba" };
+  if (first.base === THEH && second.base === TEH && bases.some((base, i) =>
+      base === LAM && bases[i + 1] === BEH && bases[i + 2] === THEH && bases[i + 3] === TEH))
+    return { poemLines: [282], description: "Nāfiʿ reads thāʾ clearly in the singular and plural forms of labithta" };
   if (first.base === THAL && second.base === TEH && (is(AIN, THAL, TEH) || is(NOON, BEH, THAL, TEH, HEH)))
     return { poemLines: [279, 280], description: "Nāfiʿ reads dhāl clearly before tāʾ in this cited word" };
   if (first.base === THEH && second.base === TEH && is(-1, REH, THEH, TEH, MEEM, HEH))

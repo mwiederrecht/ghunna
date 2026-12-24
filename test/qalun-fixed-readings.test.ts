@@ -1,0 +1,87 @@
+import { alignedTanzilWords } from "../src/riwayat/common/verse-alignment.js";
+import { QALUN } from "../src/riwayah.js";
+import { CORPUS_LINES } from "../src/corpus-data.js";
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { tokenize } from "../src/tokenizer.js";
+import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
+import { boundariesFor } from "../src/riwayat/common/boundaries.js";
+import { readingInput } from "../src/riwayat/common/reading-input.js";
+import { qalunReading } from "../src/riwayat/qalun/reading.js";
+import { FIXED_READINGS, fixedPositions } from "../src/riwayat/qalun/fixed-readings.js";
+import { fixedWords } from "../src/riwayat/qalun/word-tables.js";
+
+describe("Qālūn’s fixed readings in the Madanī division", () => {
+  const corpus = loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")));
+  it("retains the source reading through junctions, stops and restarts, only at the cited location", () => {
+    const seen = new Set<string>();
+    for (const site of FIXED_READINGS) {
+      const { surah, ayah, word } = site, key = [surah, ayah, word].join(":");
+      expect(seen.has(key), key).toBe(false);
+      seen.add(key);
+      const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      for (const state of [{}, { stopAt: word }, word ? { stopAt: word - 1 } : { startFresh: true }]) {
+        const input = readingInput(verse, boundariesFor(verse, state, "continue"));
+        const reading = qalunReading(text, input, { verseRef: {surah, ayah} });
+        expect(reading.items.some(i => i.kind === "unresolved" && i.origin.word === word), key).toBe(false);
+        expect(reading.farshReadings?.find(f => f.origin.word === word)?.selected.name, key).toBe(site.readings[0].name);
+        const slots = input.flatMap(i => i.kind === "position" && i.position.word === word ? [i.position] : []);
+        expect(fixedWords({surah: 1, ayah: 1}, new Map([[word, slots]]), new Set()).has(word), key).toBe(false);
+        const stripped = slots.map(p => ({ ...p, vowel: null, tanwin: null, shadda: false }));
+        expect(fixedPositions(site, stripped, state.stopAt === word), key).toEqual(fixedPositions(site, slots, state.stopAt === word));
+      }
+    }
+  }, 30000);
+  it.each([
+    [2, 8, 5, 3, "kasra", false], // 445, yukhādiʿūna
+    [2, 9, 11, 2, "kasra", true], // 446, yukadhdhibūna
+    [2, 176, 9, 3, "damma", true], // 499, wa-lākin al-birru
+    [78, 37, 0, 1, "damma", true], // 1100, rabbu
+    [85, 22, 2, 4, "damma", false], // 1107, maḥfūẓu
+    [111, 4, 1, 1, "fatha", true], // 1120, ḥammālatu
+  ] as const)("realizes the cited consonant at %i:%i:%i", (surah, ayah, word, letter, sourceVowel, geminated) => {
+    const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+    const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, {}, "continue")), { verseRef: {surah, ayah} });
+    expect(reading.items.find(i => i.kind === "consonant" && i.origin.word === word && i.origin.letter === letter))
+      .toMatchObject({sourceVowel, geminated});
+  });
+});
+
+describe("further cited Nāfiʿ words", () => {
+  it("derives each sounded form at the join, stop and start", () => {
+    const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
+    const corpus = loadRiwayahCorpus(rows), source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
+      const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
+    }));
+    for (const [surah, ayah, word, line] of [[7, 25, 9, 682], [7, 144, 6, 698], [8, 11, 1, 715], [8, 18, 4, 717],
+      [10, 33, 2, 661], [10, 96, 4, 661], [14, 21, 8, 489], [42, 30, 9, 489]] as const) {
+      const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
+        const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")),
+          { riwayah: QALUN, alignedSourceWords: alignedTanzilWords(corpus, source, surah, ayah)!, verseRef: { surah, ayah } });
+        expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word), `${surah}:${ayah}:${word}`).toBe(false);
+        expect(reading.farshReadings?.some((entry) => entry.origin.word === word && entry.poemLines.includes(line)), `${surah}:${ayah}:${word}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("cited repeated verb readings", () => {
+  it("resolves each Qālūn site and cites its distinct poem line", () => {
+    const rows = JSON.parse(readFileSync("vendor/riwayat/kfgqpc/qaloon/QaloonData_v10.json", "utf8")) as { sura_no: number; aya_no: number }[];
+    const corpus = loadRiwayahCorpus(rows), source = new Map(CORPUS_LINES.split("\n").filter(Boolean).map((line) => {
+      const a = line.indexOf("|"), b = line.indexOf("|", a + 1); return [line.slice(0, b), line.slice(b + 1)] as const;
+    }));
+    const sites = [[12, 109, 6, 783], [16, 43, 6, 783], [21, 7, 5, 783], [21, 25, 7, 783],
+      [10, 45, 1, 667], [25, 17, 1, 921], [34, 40, 1, 667], [8, 66, 14, 722], [8, 67, 9, 722]] as const;
+    for (const [surah, ayah, word, line] of sites) {
+      const text = corpus.get(surah, ayah)!, verse = tokenize(text, { profile: "kfgqpc" });
+      for (const boundary of [{}, { stopAt: word }, { stopAt: word - 1 }]) {
+        const reading = qalunReading(text, readingInput(verse, boundariesFor(verse, boundary, "continue")),
+          { riwayah: QALUN, alignedSourceWords: alignedTanzilWords(corpus, source, surah, ayah)!, verseRef: { surah, ayah } });
+        expect(reading.items.some((item) => item.kind === "unresolved" && item.origin.word === word), `${surah}:${ayah}:${word}`).toBe(false);
+        expect(reading.farshReadings?.some((entry) => entry.origin.word === word && entry.poemLines.includes(line)), `${surah}:${ayah}:${word}`).toBe(true);
+      }
+    }
+  });
+});

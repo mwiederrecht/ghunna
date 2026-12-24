@@ -41,6 +41,12 @@ export interface RiwayahParams {
   /** Two Qālūn readings of bi-s-sūʾi illā. */
   suiIlla?: "ibdal-idgham" | "tashil";
   /** Qālūn's shortened vowel or sukūn in the named lexical families. */
+  /** Al-Ghayth at Āl ʿImrān 66 and 119. Short hā is also possible with four-count munfaṣil. */
+  haAntum?: 2 | 4;
+  /** Al-Wāfī on 1017, in connection before inna. */
+  rabbiFussilat?: "fath" | "sukun";
+  /** The two added yāʾs of al-dāʿi idhā daʿāni share a reading (436). */
+  daaiDaani?: "hadhf" | "ithbat";
   nimma?: "ikhtilas" | "sukun";
   taaddu?: "ikhtilas" | "sukun";
   yahiddi?: "ikhtilas" | "sukun";
@@ -148,6 +154,8 @@ export interface RiwayahParams {
   raMisrStop?: "tafkhim" | "tarqiq";
   /** The two stop weights in al-qiṭr. */
   raQitrStop?: "tafkhim" | "tarqiq";
+  /** Rāʾ before an additional yāʾ omitted at a stop, al-Nashr II, 109–110. */
+  raZaidahStop?: "tafkhim" | "tarqiq";
   /** The two weights of the sākin rāʾ in firq. */
   raFirq?: "tafkhim" | "tarqiq";
   /** The two transmissions in taʾmannā, Yūsuf 12:11. */

@@ -1,3 +1,4 @@
+import { spanSources, type WordSpan } from "./word-spans.js";
 import type { Annotation } from "../../annotation.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { HAFS_SHATIBIYYAH } from "../../riwayah.js";
@@ -22,6 +23,7 @@ import { stopRules } from "./stops.js";
 import { openingRules } from "./opening-rules.js";
 import { linRules } from "./lin.js";
 import { articulationRules } from "./articulation.js";
+import { greatMergerRules } from "./great-merger.js";
 import { withMergerPartners } from "./merger-reading.js";
 import { stopPerformance } from "./stop-performance.js";
 import { saktRules } from "./sakt.js";
@@ -49,39 +51,83 @@ export interface SharedProfile {
 
 /** Optional neighbour alignments belong to those verses, not the current
  * verse. Corpus adapters can provide them without changing sound origins. */
+/** The verse API owns this small cache alongside its private tokens.
+ * Reuse concrete sound streams across repeat calls and mode "both".
+ * Each pass emits fresh annotations. No caller-owned result is cached. */
+export interface VerseReadings {
+  key?: string;
+  profile?: SharedProfile;
+  continue?: Reading;
+  stop?: Reading;
+}
 export interface SharedAnnotateOptions extends AnnotateOptions {
+  readonly readings?: VerseReadings;
+  readonly precedingRef?: {surah: number; ayah: number};
+  readonly followingRef?: {surah: number; ayah: number};
+  readonly joinBasmalah?: boolean;
+  readonly alignedSourceGroups?: readonly WordSpan[];
+  readonly alignedFollowingGroups?: readonly WordSpan[];
+  readonly alignedPrecedingGroups?: readonly WordSpan[];
   readonly alignedFollowingWords?: readonly (Word | undefined)[];
   readonly alignedPrecedingWords?: readonly (Word | undefined)[];
 }
 
 export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateOptions, profile: SharedProfile): Annotation[] {
   const params = opts.riwayah ?? HAFS_SHATIBIYYAH;
+  if (opts.verseRef) {
+    const { ayah } = opts.verseRef;
+    const current = spanSources(ayah, opts.alignedSourceWords, opts.alignedSourceGroups);
+    const following = spanSources(opts.nextSurah ? 1 : ayah + 1, opts.alignedFollowingWords, opts.alignedFollowingGroups);
+    const preceding = spanSources(ayah - 1, opts.alignedPrecedingWords, opts.alignedPrecedingGroups);
+    opts = { ...opts, ...(current ? {alignedSourceWords: current} : {}), ...(following ? {alignedFollowingWords: following} : {}),
+      ...(preceding ? {alignedPrecedingWords: preceding} : {}) };
+  }
   if ((verse.profile ?? "tanzil") !== profile.inputProfile || (params.inputProfile ?? "tanzil") !== profile.inputProfile)
     throw new RangeError("Tokenized input and recitation profile do not match");
-  return runModes(verse, opts, (boundaries) => {
+  const cache = opts.readings;
+  if (cache) {
+    const key = JSON.stringify([opts.verseRef, opts.nextSurah, opts.followingText, opts.precedingText, opts.precedingRef,
+      opts.followingRef, opts.saktAfterWord, opts.stopAt, opts.startFresh, params]);
+    if (cache.key !== key || cache.profile !== profile) {
+      delete cache.continue;
+      delete cache.stop;
+      cache.key = key;
+      cache.profile = profile;
+    }
+  }
+  const annotate = (reading: Reading) => applyRulePasses(reading, params, profile.passes)
+    .sort((a, b) => a.range[0] - b.range[0] || a.range[1] - b.range[1]);
+  return runModes(verse, opts, (boundaries, mode) => {
+    const cached = cache?.[mode];
+    if (cached) return annotate(cached);
     const sakt = opts.saktAfterWord ?? (opts.verseRef ? params.saktSites.filter((site) => site.surah === opts.verseRef!.surah && site.ayah === opts.verseRef!.ayah).map((site) => site.afterWord) : []);
     const acrossSurah = opts.nextSurah !== undefined && opts.nextSurah !== opts.verseRef?.surah;
-    const boundaryChoice = opts.nextSurah === 9 ? params.beforeBaraa : params.surahBoundary;
+    const boundaryChoice = opts.nextSurah === 9 ? params.beforeBaraa ?? "waqf" : params.surahBoundary;
+    const surahPerformance = acrossSurah && !boundaries.isStopAfter(verse.words.length - 1);
+    // Resolve the actual end vowel, even in continue mode. Selecting
+    // basmalah alone separates the two sūrahs unless a join is specified.
+    if (surahPerformance && boundaryChoice && boundaryChoice !== "wasl" && !opts.joinBasmalah)
+      boundaries = boundariesFor(verse, opts, "stop");
     const canFollow = opts.followingText && verse.words.length > 0 && !boundaries.isStopAfter(verse.words.length - 1) &&
-      (!acrossSurah || boundaryChoice === "wasl");
+      (!acrossSurah || boundaryChoice === "wasl" || opts.joinBasmalah);
     const following = canFollow ? (() => {
       const nextVerse = tokenize(opts.followingText!, { profile: profile.inputProfile });
-      const { alignedSourceWords: _aligned, alignedFollowingWords, alignedPrecedingWords: _previous, followingText: _following, stopAt: _stop, verseRef: _ref, ...remaining } = opts;
+      const { alignedSourceGroups: _groups, nextSurah: _nextSurah, alignedSourceWords: _aligned, alignedFollowingWords, alignedPrecedingWords: _previous, followingText: _following, stopAt: _stop, verseRef: _ref, ...remaining } = opts;
       const nextOpts: AnnotateOptions = { ...remaining, startFresh: false,
         ...(alignedFollowingWords ? { alignedSourceWords: alignedFollowingWords } : {}),
-        ...(opts.verseRef ? { verseRef: acrossSurah ? { surah: opts.nextSurah!, ayah: 1 } : { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah + 1 } } : {}) };
+        ...(opts.verseRef ? { verseRef: opts.followingRef ?? (acrossSurah ? { surah: opts.nextSurah!, ayah: 1 } : { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah + 1 }) } : {}) };
       const nextReading = (profile.readFollowing ?? profile.read)(nextVerse.text, readingInput(nextVerse, boundariesFor(nextVerse, {}, "continue")), nextOpts);
       return applyReadingPasses({ ...nextReading, ...(nextOpts.verseRef ? { verseRef: nextOpts.verseRef } : {}) }, params, profile.transforms ?? []);
     })() : undefined;
     const initial = { ...profile.read(verse.text, readingInput(verse, boundaries), opts),
       ...(opts.verseRef ? { verseRef: opts.verseRef } : {}), ...(opts.nextSurah !== undefined ? { nextSurah: opts.nextSurah } : {}),
-      ...(following ? { following } : {}), saktAfterWord: new Set(sakt) };
-    const preceding = opts.precedingText && !opts.startFresh && opts.verseRef?.ayah !== 1 ? (() => {
+      ...(following ? { following } : {}), ...(surahPerformance ? {surahPerformance} : {}), saktAfterWord: new Set(sakt) };
+    const preceding = opts.precedingText && !opts.startFresh && (opts.precedingRef || opts.verseRef?.ayah !== 1) ? (() => {
       const previousVerse = tokenize(opts.precedingText!, { profile: profile.inputProfile });
-      const { alignedSourceWords: _aligned, alignedFollowingWords: _next, alignedPrecedingWords, followingText: _following, precedingText: _preceding, stopAt: _stop, verseRef: _ref, ...remaining } = opts;
+      const { alignedSourceGroups: _groups, nextSurah: _nextSurah, alignedSourceWords: _aligned, alignedFollowingWords: _next, alignedPrecedingWords, followingText: _following, precedingText: _preceding, stopAt: _stop, verseRef: _ref, ...remaining } = opts;
       const previousOpts: AnnotateOptions = { ...remaining, startFresh: false,
         ...(alignedPrecedingWords ? { alignedSourceWords: alignedPrecedingWords } : {}),
-        ...(opts.verseRef && opts.verseRef.ayah > 1 ? { verseRef: { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah - 1 } } : {}) };
+        ...(opts.precedingRef ? {verseRef: opts.precedingRef} : opts.verseRef && opts.verseRef.ayah > 1 ? { verseRef: { surah: opts.verseRef.surah, ayah: opts.verseRef.ayah - 1 } } : {}) };
       const previous = (profile.readPreceding ?? profile.read)(previousVerse.text, readingInput(previousVerse, boundariesFor(previousVerse, {}, "continue")), previousOpts);
       const previousSakt = previousOpts.verseRef ? params.saktSites.filter((site) => site.surah === previousOpts.verseRef!.surah && site.ayah === previousOpts.verseRef!.ayah).map((site) => site.afterWord) : [];
       const connected = crossVerseJunction({ ...previous, following: initial, saktAfterWord: new Set(previousSakt),
@@ -94,14 +140,15 @@ export function annotateWithProfile(verse: TokenizedVerse, opts: SharedAnnotateO
     const contextual = preceding?.following ? { ...initial, items: preceding.following.items } : initial;
     const connected = crossVerseJunction({ ...contextual, ...(preceding ? { preceding } : {}) }, params);
     const reading = applyReadingPasses(openingMimJunction(connected, params), params, profile.transforms ?? []);
-    return applyRulePasses(reading, params, profile.passes).sort((a, b) => a.range[0] - b.range[0] || a.range[1] - b.range[1]);
+    if (cache) cache[mode] = reading;
+    return annotate(reading);
   });
 }
 
 /** The ordinary rule families, independent of the spelling reader. A profile
  * can add lexical families or supply a different merger table as needed. */
 export function sharedRulePasses(pairs: readonly MergerPair[]): readonly RulePass[] { return [
-    istilaa, articleRules, waslRules, maddRules, linRules, raRules, silenceRules, jalalahRules, stopRules, openingRules, articulationRules, saktRules, taamannaRules,
+    istilaa, articleRules, waslRules, maddRules, linRules, raRules, silenceRules, jalalahRules, stopRules, openingRules, articulationRules, saktRules, taamannaRules, greatMergerRules,
     (reading) => { const result = nasalAnalysis(reading); return [...result.annotations, ...ghunnah(reading, result.mergedTargets)]; },
     (reading) => { const result = mergerRules(reading, pairs); return [...result.annotations, ...qalqalah(reading, result.consumed)]; },
 ]; }

@@ -10,9 +10,14 @@ import { annotateQalunPartial } from "./qalun/engine.js";
 
 export type RiwayahPass = (verse: TokenizedVerse, opts: AnnotateOptions) => Annotation[];
 
+const SHARED: Readonly<Record<string, RiwayahPass>> = {
+  "qalun-abu-nashit-shatibiyyah": annotateQalunPartial,
+};
+
+export const usesSharedCore = (id: string) => Object.hasOwn(SHARED, id);
 const PASSES: Readonly<Record<string, RiwayahPass>> = {
   "warsh-azraq-shatibiyyah": annotateWarshPartial,
-  "qalun-abu-nashit-shatibiyyah": annotateQalunPartial,
+  ...SHARED,
 };
 
 export const riwayahPass = (id: string | undefined): RiwayahPass | undefined =>
