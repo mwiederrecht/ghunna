@@ -55,7 +55,7 @@ const beforeWasl = (next: Word | undefined) => next !== undefined && bare(next.t
 describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
   // Al-Shāṭibiyyah 373 with al-Wāfī: neither enters the plural mīm of a reader
   // who links it with a wāw. Al-Nashr 2:122 calls the other view wrong.
-  it("gives no rawm or ishmām on a plural mīm before a connecting hamzah; open at 4:77:2, yudrikkumu (373)", () => {
+  it("gives no rawm or ishmām on a plural mīm before a connecting hamzah (373)", () => {
     for (const reader of READERS) {
       const wrong: string[] = [];
       let seen = 0;
@@ -139,8 +139,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: stops", () => {
   });
 
   // Al-Wāfī on 168: a wāw or yāʾ is a madd letter when it is sākin after its own
-  // vowel. At a stop huwa ends in ū and niʿmatiya, yajziya in ī. The library
-  // says so for inniya (5:30), and is silent for the rest.
+  // vowel. At a stop huwa ends in ū and niʿmatiya, yajziya in ī.
   it("gives two counts at a stop on huwa, hiya, niʿmatiya and verbs like yajziya, some 720 places (168)", () => {
     for (const reader of READERS) {
       const wrong: string[] = [];
@@ -173,8 +172,7 @@ describe.skipIf(!present)("second reading of Ibn Kathīr: joins between sūrahs"
 
 describe.skipIf(!present)("second reading of Ibn Kathīr: starts", () => {
   // The lām of iltaqā belongs to the verb, which begins like iʿtadā. Only the
-  // lām of the article takes fatḥah (al-Jazariyyah 101–102). The shared rule
-  // looks at the letter lām alone.
+  // lām of the article takes fatḥah (al-Jazariyyah 101–102).
   it("starts iltaqā with kasrah, not as an article: 3:13, 3:155, 3:166, 8:41, 8:45 (al-Jazariyyah 101–102)", () => {
     for (const reader of READERS) for (const place of ["3:13:6", "3:155:5", "3:166:3", "8:41:26", "8:45:3"]) {
       const start = at(reader, place, "start").find((entry) => entry.rule === "hamzat-wasl");
