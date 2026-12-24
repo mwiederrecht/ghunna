@@ -7,8 +7,11 @@ type Word = { surah: number; ayah: number; word: number; print: string };
 const ref = (x: Word) => `${x.surah}:${x.ayah}:${x.word}`;
 // Additional unambiguous second- and third-person function-word pronouns, with optional wa/fa.
 // The printed vowel and small waw play no role in selecting these sites.
-function isSelectedPronoun(s: string): boolean {
+function isSelectedPronoun(s: string, preceding?: string): boolean {
   const base = [...s.normalize("NFKD")].filter(c => /\p{L}/u.test(c) && !/[\u06e5-\u06e8]/u.test(c)).join("");
+  const previousBase = preceding && [...preceding.normalize("NFKD")].filter(c => /\p{L}/u.test(c) && !/[\u06e5-\u06e8]/u.test(c)).join("");
+  // In the phrase summun bukmun, bukm is an adjective, not bi-kum.
+  if (/^(?:و|ف)?بكم$/u.test(base) && previousBase === "صم") return false;
   return /^(?:و|ف)?(?:لكم|بكم|منكم|عنكم|عليكم|اليكم|لديكم|فيكم|معكم|عندكم|بينكم|اليهم|لديهم|فيهم|معهم|عندهم|بينهم)$/u.test(base);
 }
 function startsMoving(s: string): boolean {
@@ -33,6 +36,9 @@ function words(path: string): Word[] {
 }
 
 it("anchors additional plural-mim function words before written initial consonants or qat hamza", () => {
+  expect(isSelectedPronoun("بكم", "صم")).toBe(false);
+  expect(isSelectedPronoun("وبكم", "صم")).toBe(false);
+  expect(isSelectedPronoun("بكم", "الله")).toBe(true);
   const mim = SELECTED_USUL.find(x => x.id === "mim-jam-moving")!;
   expect(mim.lines).toEqual([111]);
   expect(mim.bazzi).toEqual(["mim-damma-with-waw"]);
@@ -53,7 +59,8 @@ it("anchors additional plural-mim function words before written initial consonan
     for (let i = 0; i + 1 < all.length; i++) {
       const current = all[i]!, next = all[i + 1]!;
       // This audit covers within-verse joins only, never a stop.
-      if (current.surah === next.surah && current.ayah === next.ayah && isSelectedPronoun(current.print) && startsMoving(next.print)) {
+      const previous = i > 0 && all[i - 1]!.surah === current.surah ? all[i - 1]!.print : undefined;
+      if (current.surah === next.surah && current.ayah === next.ayah && isSelectedPronoun(current.print, previous) && startsMoving(next.print)) {
         selected.set(ref(current), { current, next });
       }
     }

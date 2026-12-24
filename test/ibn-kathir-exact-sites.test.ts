@@ -15,9 +15,20 @@ it("anchors readings that a letter-skeleton match alone would hide", () => {
   const buyut = JSON.parse(readFileSync("src/riwayat/ibn-kathir/buyut-sites.json", "utf8")) as Partitioned & { entry: string; lines: number[] };
   const mim = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-hamza-sites.json", "utf8")) as Partitioned & { entries: string[] };
   const mimMoving = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-moving-sites.json", "utf8")) as Partitioned & { entries: string[] };
-  const mimExtra = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-extra-sites.json", "utf8")) as Partitioned & { entries: string[] };
+  type WithNeighbors = Partitioned & { entries: string[]; unresolvedNeighbors: Record<string, number[][]>; withoutExactPair: Record<string, number[][]> };
+  const mimExtra = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-extra-sites.json", "utf8")) as WithNeighbors;
+  const mimNoun = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-noun-sites.json", "utf8")) as WithNeighbors;
+  const mimVerb = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-verb-sites.json", "utf8")) as WithNeighbors & { resolvedGap: { entries: string[]; lines: number[] } };
   const buyutMim = JSON.parse(readFileSync("src/riwayat/ibn-kathir/buyut-mim-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  const pronounMerge = JSON.parse(readFileSync("src/riwayat/ibn-kathir/pronoun-merge-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  const mimNeighbors = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-neighbor-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  const mimMeeting = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-meeting-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  const mimFollowing = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-following-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  const mimFollowingOverlap = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-following-overlap-sites.json", "utf8")) as { pairs: Record<string, number[][]>; alreadyAccounted: Record<string, number[][]> };
+  const mimBa = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-ba-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
+  const mimOverlap = JSON.parse(readFileSync("src/riwayat/ibn-kathir/mim-overlap-sites.json", "utf8")) as { pairs: Record<string, number[][]> };
   const munfasil = JSON.parse(readFileSync("src/riwayat/ibn-kathir/munfasil-sites.json", "utf8")) as Partitioned & { entries: string[] };
+  const munfasilExtra = JSON.parse(readFileSync("src/riwayat/ibn-kathir/munfasil-extra-sites.json", "utf8")) as Partitioned & { entries: string[] };
   const ha = JSON.parse(readFileSync("src/riwayat/ibn-kathir/ha-hamza-sites.json", "utf8")) as { entries: string[]; pairs: Record<string, number[][]> };
   const haMoving = JSON.parse(readFileSync("src/riwayat/ibn-kathir/ha-moving-sites.json", "utf8")) as Partitioned & { entries: string[] };
   const sirat = JSON.parse(readFileSync("src/riwayat/ibn-kathir/sirat-sites.json", "utf8")) as { entry: string; lines: number[]; pairs: number[][] };
@@ -26,7 +37,12 @@ it("anchors readings that a letter-skeleton match alone would hide", () => {
   expect(mim.entries).toEqual(["mim-jam-moving", "munfasil"]);
   expect(mimMoving.entries).toEqual(["mim-jam-moving"]);
   expect(mimExtra.entries).toEqual(["mim-jam-moving"]);
+  expect(mimNoun.entries).toEqual(["mim-jam-moving"]);
+  expect(mimVerb.entries).toEqual(["mim-jam-moving"]);
+  expect(mimVerb.resolvedGap.entries).toEqual(["mim-jam-moving", "taqulu-yulhidun-nadharuhum"]);
+  expect(mimVerb.resolvedGap.lines).toEqual([111, 708, 709]);
   expect(munfasil.entries).toEqual(["munfasil"]);
+  expect(munfasilExtra.entries).toEqual(["munfasil"]);
   expect(ha.entries).toEqual(["ha-kinaya-before-moving", "munfasil"]);
   expect(haMoving.entries).toEqual(["ha-kinaya-before-moving"]);
   expect(sirat.entry).toBe("sirat");
@@ -55,15 +71,37 @@ it("anchors readings that a letter-skeleton match alone would hide", () => {
     expect(mim.pairs[name]).toHaveLength(97);
     expect(mimMoving.pairs[name]).toHaveLength(183);
     expect(mimExtra.fullyExplained[name]).toHaveLength(669);
+    expect(mimNoun.fullyExplained[name]).toHaveLength(524);
+    expect(mimVerb.fullyExplained[name]).toHaveLength(128);
+    expect(mimVerb.withoutExactPair[name]).toEqual([[7, 186, 6]]);
     expect(buyutMim.pairs[name]).toHaveLength(9);
+    expect(pronounMerge.pairs[name]).toHaveLength(3);
+    expect(mimNeighbors.pairs[name]).toHaveLength(6);
+    expect(mimMeeting.pairs[name]).toHaveLength(197);
+    expect(mimFollowing.pairs[name]).toHaveLength(183);
+    expect(mimFollowingOverlap.pairs[name]).toHaveLength(12);
+    expect(mimFollowingOverlap.alreadyAccounted[name]).toHaveLength(2);
+    expect(mimBa.pairs[name]).toHaveLength(68);
+    expect(mimOverlap.pairs[name]).toHaveLength(11);
     expect(munfasil.pairs[name]).toHaveLength(462);
+    expect(munfasilExtra.fullyExplained[name]).toHaveLength(430);
     expect(ha.pairs[name]).toHaveLength(52);
     expect(haMoving.pairs[name]).toHaveLength(114);
     const siratPairs = name === "qunbul-hafs" ? sirat.pairs : [];
-    for (const partition of [buyut, mim, mimMoving, mimExtra, munfasil, haMoving]) {
+    for (const partition of [buyut, mim, mimMoving, mimExtra, mimNoun, mimVerb, munfasil, munfasilExtra, haMoving]) {
       expect(partition.fullyExplained[name]!.length + partition.otherDifferences[name]!.length).toBe(partition.pairs[name]!.length);
     }
-    const complete = [...buyut.fullyExplained[name]!, ...buyutMim.pairs[name]!, ...mim.fullyExplained[name]!, ...mimMoving.fullyExplained[name]!, ...mimExtra.fullyExplained[name]!, ...munfasil.fullyExplained[name]!, ...ha.pairs[name]!, ...haMoving.fullyExplained[name]!, ...siratPairs];
+    const complete = [...buyut.fullyExplained[name]!, ...buyutMim.pairs[name]!, ...mim.fullyExplained[name]!, ...mimMoving.fullyExplained[name]!, ...mimExtra.fullyExplained[name]!, ...mimNoun.fullyExplained[name]!, ...mimVerb.fullyExplained[name]!, ...mimNeighbors.pairs[name]!, ...mimMeeting.pairs[name]!, ...mimFollowing.pairs[name]!, ...mimFollowingOverlap.pairs[name]!, ...mimBa.pairs[name]!, ...mimOverlap.pairs[name]!, ...munfasil.fullyExplained[name]!, ...munfasilExtra.fullyExplained[name]!, ...ha.pairs[name]!, ...haMoving.fullyExplained[name]!, ...pronounMerge.pairs[name]!, ...siratPairs];
+    const fullyAccounted = new Set(complete.map(row => row.slice(0, 5).join(":")));
+    for (const pair of mimFollowingOverlap.alreadyAccounted[name]!) {
+      expect(fullyAccounted.has(pair.slice(0, 5).join(":"))).toBe(true);
+    }
+    for (const source of [mimExtra, mimNoun]) {
+      expect(source.withoutExactPair[name]).toHaveLength(0);
+      for (const pair of [...source.pairs[name]!, ...source.unresolvedNeighbors[name]!]) {
+        expect(fullyAccounted.has(pair.slice(0, 5).join(":"))).toBe(true);
+      }
+    }
     residual[name] = remainingExactHafs(rows, complete);
     expect(Object.values(residual[name]!).flat())
       .toHaveLength(before - REVIEWED_EXACT_LEXICAL_SITES.length - complete.length);

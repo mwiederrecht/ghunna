@@ -9,6 +9,10 @@ general alternatives. The list is not an exhaustive tahrirat table.
 
 `takbir.ts` describes an optional session feature, not a verse label; the
 route evidence for the two transmitters is distinguished there.
+`source-questions.ts` preserves the unresolved route question for an
+intrinsic sakin mim before ba: Ghayth reports ikhfa and izhar, while al-Budur
+describes ikhfa. This is separate from plural mim which Ibn Kathir links
+before a moving consonant.
 
 `alignmentLedger` inventories both sides of a whole-surah pairwise alignment
 using the present shared matcher. The corpus test supplies coarse letter-only
@@ -72,16 +76,42 @@ pronouns followed within the verse by an initial waw or fa, which is a moving
 consonant. The six preposition stems and the following consonant select these
 sites; the connected sila follows from lines 158–159.
 `mim-moving-sites.json` adds 183 pairs per transmitter for the five selected
-pronouns followed within the verse by an initial waw or fa. The *buyut*, mim
-before hamza, and ha-before-waw-or-fa inventories separately list pairs with
-further printed differences: respectively 10, 2, and 1 per transmitter. Those
-pairs remain in the exact-difference residual even though the named reading is
-attested there.
+pronouns followed within the verse by an initial waw or fa.
+`mim-extra-sites.json` checks further unambiguous function-word pronouns before
+initial consonants or qat hamza. For each transmitter it records 669 pairs
+fully accounted for, 193 with further printed differences, four uncertain
+following-word correspondences and no selected words without an exact pair.
+`mim-neighbor-sites.json` checks those four correspondences and two from the
+noun-stem class against their cited farsh readings; one involves the Ghafir
+one-to-two-word span. `mim-meeting-sites.json` jointly accounts for 197 of
+the remaining pairs when the next word begins with mim. `mim-ba-sites.json`
+accounts for 68 further pairs before ba, including the last *buyut* overlap.
+`mim-following-sites.json` separately checks 183 following-word print
+differences per transmitter in those mim meetings. The remaining 14 are
+checked in `mim-following-overlap-sites.json`: two were already accounted for,
+and the other twelve combine the merger with a cited second reading.
+`mim-overlap-sites.json` checks the last 11 against their preceding mergers or
+named vowel readings. The intermediate inventories retain their conservative
+`otherDifferences` lists; the final residual subtracts only the checked pairs.
+`mim-noun-sites.json` checks possessive suffixes on a fixed set of noun stems:
+524 fully accounted pairs per transmitter and 82 with other print differences;
+its two differing following words are checked in `mim-neighbor-sites.json`.
+`mim-verb-sites.json` checks plural objects on fixed verb stems: 128 exact
+pairs per transmitter are fully accounted for, 46 retain other differences,
+and *wa-nadharuhum* is checked against its sourced non-exact alignment.
+The selector excludes the adjective *bukm* after *summ* by lexical context.
+The *buyut*, mim-before-hamza, and ha-before-waw-or-fa inventories record
+respectively 10, 2, and 1 pairs per transmitter with additional differences.
+Joint source checks in `buyut-mim-sites.json`, `pronoun-merge-sites.json` and
+`mim-ba-sites.json` account for those overlaps.
 `munfasil-sites.json` records 462 pairs per transmitter for five lexical
 long-vowel particles followed within the verse by written qat hamza. The
 source gives Ibn Kathir two counts; 450 pairs per transmitter have no other
 printed difference after the specific Hafs maddah is removed. Twelve pairs
 per transmitter retain further differences and remain in the residual.
+`munfasil-extra-sites.json` adds 430 fully accounted pairs per transmitter
+for further lexical long-vowel words; its other differences remain flagged.
+The selector excludes the adverb *idhan* before *abadan* by lexical context.
 `remaining-exact-hafs.json` records the conservative exact-skeleton residual
 after only those fully checked pairs are subtracted; regenerate it with
 `IBN_KATHIR_WRITE_EXACT_REMAINDER=1` and

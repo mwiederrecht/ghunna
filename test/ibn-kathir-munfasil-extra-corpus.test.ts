@@ -10,7 +10,11 @@ function base(s: string) {
   return [...s.normalize("NFKD")].filter(c => /\p{L}/u.test(c) && !/[\u06e5-\u06e8]/u.test(c)).join("");
 }
 // These particles have a lexical long vowel; no printed length mark selects a site.
-function selectedParticle(s: string) { return /^(?:و|ف)?(?:لا|اذا|هذا|لما|بما|مما|كما|فيما|قالوا|موسى|عيسى|كلما|انما)$/u.test(base(s)); }
+function selectedParticle(s: string, following?: string) {
+  // Idhan abadan in al-Kahf is the tanwined adverb, not conditional idha.
+  if (base(s) === "اذا" && following && base(following) === "ابدا") return false;
+  return /^(?:و|ف)?(?:لا|اذا|هذا|لما|بما|مما|كما|فيما|قالوا|موسى|عيسى|كلما|انما)$/u.test(base(s));
+}
 function initialQat(s: string) { return /^[أإ]/u.test(s.normalize("NFC")); }
 function comparable(s: string) {
   const letters = base(s).replace(/[ءـ]/gu, "").replace(/ى/gu, "ي");
@@ -29,6 +33,8 @@ function words(path: string): Word[] {
 }
 
 it("checks additional lexical long-vowel words before a written qat hamza", () => {
+  expect(selectedParticle("اذا", "ابدا")).toBe(false);
+  expect(selectedParticle("اذا", "اراد")).toBe(true);
   const entry = SELECTED_USUL.find(x => x.id === "munfasil")!;
   expect(entry.lines).toEqual([168, 169, 170]);
   expect(entry.bazzi).toEqual(["2"]); expect(entry.qunbul).toEqual(["2"]);
@@ -41,7 +47,7 @@ it("checks additional lexical long-vowel words before a written qat hamza", () =
     const selected = new Map<string, { current: Word; next: Word }>(), all = corpora[index]!;
     for (let i = 0; i + 1 < all.length; i++) {
       const current = all[i]!, next = all[i + 1]!;
-      if (current.surah === next.surah && current.ayah === next.ayah && selectedParticle(current.print) && initialQat(next.print)) selected.set(ref(current), { current, next });
+      if (current.surah === next.surah && current.ayah === next.ayah && selectedParticle(current.print, next.print) && initialQat(next.print)) selected.set(ref(current), { current, next });
     }
     const matched = new Set<string>(), pairs: number[][] = [], complete: number[][] = [], other: number[][] = [], neighbor: number[][] = [];
     for (const [surahText, rows] of Object.entries(inventory.pairs[name]!)) {
