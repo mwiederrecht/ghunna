@@ -47,7 +47,7 @@ Inside the verse and at fresh starts, these classes also changed.
 - With tashīl, the interrogative *āl-dhakarayn* and *āllāhu* have no length on the softened hamzah (193).
 - Rawm and ishmām are offered on the root mīm of fifteen verbs like *yaḥkumu*, and on the noun *laʿnatu* (24:7). Rawm is offered on *yantahi* (33:60), *fānin* (55:24) and *ānin* (55:43) (370–373).
 - *Hādhihi* follows the pronoun at a stop: sukūn, with rawm only on the wider opinion (47 places; 374–375; Abū Shāmah, p. 105).
-- Rawm is offered on *yushāqqi* (59:4; Abū Shāmah, p. 271).
+- Rawm is offered on *yushāqqi* (59:4), as on every doubled last letter: the sākin its kasrah meets is in the word itself (Abū Shāmah, p. 271; *al-Nashr* II, p. 122).
 - *Wa-bi-niʿmati* (16:72) has the note on open tāʾ (376–378).
 - Rawm asked for inside a verse no longer fails because the sūrah’s last word has none.
 - `transmittedReadings` names, for each way, the work which states it.
@@ -93,7 +93,7 @@ Ten points were settled for Ḥafṣ. Each has its own answer for Warsh, held in
 - `test/warsh-stop-start-classes.test.ts` checks three classes over the whole text: the last glide at a stop, the first vowel at a start, and a named source for every reading that has another beside it.
 - `test/warsh-second-reading.test.ts` holds the findings of a separate reading of the sources, made without the engine’s output.
 - All 31,180 Ḥafṣ records are identical to `riwayat/base` at `c571115`, which includes ghunna 0.2.0. So are the 77,881 stops inside its verses.
-- The full run with all corpora and the numbered poem has 206 test files and 1,122 tests. None is skipped and none fails.
+- The full run with all corpora and the numbered poem has 206 test files and 1,123 tests. None is skipped and none fails.
 
 ## Reproducing the checks
 

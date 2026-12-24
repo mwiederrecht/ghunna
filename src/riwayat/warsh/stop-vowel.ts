@@ -125,7 +125,7 @@ export function stopVowelReadingEvidence(word: Word, dropAddedYa = false, next?:
       !beforeNun.vowel && beforeAlif?.vowel === "fatha")
     return { description: "the written kasrah of final nūn after long alif is a grammatical or fixed vowel, including dual endings; al-Wāfī on 372", lines: [372] };
   if (last?.vowel === "kasra" && last.shadda && key === "يشاق")
-    return { description: "the kasrah of yushāqqi separates the two qāfs of the word itself and stays at a stop, so rawm is open (Abū Shāmah, p. 271)", lines: [372, 373] };
+    return { description: "the kasrah of yushāqqi separates the two qāfs of the word itself and stays at a stop, so rawm is open (Abū Shāmah, p. 271; the rule in al-Nashr II, p. 122)", lines: [372, 373] };
   if (last?.vowel === "damma" && /^(?:و|ف)?يقول$/u.test(key))
     return { description: "the long-wāw imperfect has its original nominative ḍammah; al-Wāfī on 506 and al-Taysīr, al-Baqarah, name Nāfiʿ's reading at ḥattā yaqūlu", lines: [372, 506] };
   if (last?.vowel === "damma" && last.shadda && /^(?:و|ف)?(?:العلي|الغني|القوي|الولي|ولي|ام|اي)$/u.test(key))

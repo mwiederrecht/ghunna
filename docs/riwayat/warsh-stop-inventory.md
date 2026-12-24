@@ -17,8 +17,11 @@ regression checks. The readings come from the sources named here.
   *taktumu* and their like belongs to the root and has both.
 - The hāʾ of *yantahi* and *tantahi* is a root letter whose kasrah lasts, also
   before a connecting hamzah (33:60).
-- The kasrah of *yushāqqi* (59:4) parts two letters of the word itself and stays,
-  so it has rawm (Abū Shāmah, p. 271).
+- A vowel which meets a sākin inside its own word lasts, because that sākin is
+  still there at the stop (*al-Nashr* II, p. 122). So every doubled last letter
+  with ḍammah or kasrah has rawm, *yushāqqi* (59:4) included (Abū Shāmah,
+  p. 271). *Yawmaʾidhin* and *ḥīnaʾidhin* have none: their kasrah only met the
+  tanwīn, which the stop removes.
 - *Arjihī* has sukūn alone (*al-Taysīr*, p. 111).
 - The pronoun *hāʾ* after ḍammah, kasrah, or a sākin wāw or yāʾ has them only
   under `stopHaKinayah: "allow-all"`. After other sounds both approaches allow

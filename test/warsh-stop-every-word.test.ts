@@ -124,4 +124,25 @@ describe.skipIf(!corpus)("stops on every word", () => {
     expect(found.map(x => [x.last.shadda, options(x).includes("rawm")])).toEqual(found.map(x => [x.last.shadda, x.last.shadda]));
     expect(found.some(x => x.last.shadda)).toBe(true);
   }, 60_000);
+
+  // Al-Nashr II, p. 122: a vowel which meets a sākin of its own word lasts,
+  // since that sākin is still there at the stop. Only one which meets the next
+  // word's sākin, takes its hamzah's vowel, or meets the tanwīn of idhin passes.
+  it("refuses a kasrah only for a sākin outside the word, never for a doubled last letter (373)", () => {
+    const doubled: string[] = [], inside: string[] = [];
+    const OPENINGS = new Set([2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68]);
+    let seen = 0;
+    for (const x of sites()) {
+      const vowel = x.last.vowel ?? (x.last.tanwin === "kasr" ? "kasra" : x.last.tanwin === "damm" ? "damma" : null);
+      const opening = x.word.index === 0 && (x.a === 1 && OPENINGS.has(x.s) || x.s === 42 && x.a <= 2);
+      if (!vowel || vowel === "fatha" || x.last.base === MARBUTA || opening) continue;
+      if (x.last.shadda) { seen++; if (!options(x).includes("rawm")) doubled.push(x.ref); }
+      const nextVowelled = !!x.next?.letters[0]?.vowel && ![ALEF, WASL].includes(x.next.letters[0].base);
+      if (vowel === "kasra" && nextVowelled && !options(x).some(o => o.startsWith("rawm")) &&
+          !/(?:يوماذ|حيناذ)$/u.test(tanwinSkeleton(x.word))) inside.push(`${x.ref} ${tanwinSkeleton(x.word)}`);
+    }
+    expect(doubled).toEqual([]);
+    expect(inside).toEqual([]);
+    expect(seen).toBeGreaterThan(1000);
+  }, 120_000);
 });
