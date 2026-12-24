@@ -53,7 +53,7 @@ export function qalunHaAntum(positions: readonly ReadingPosition[], start: boole
     name: { arabic: "همز هأنتم", transliteration: "hamz ha-antum", english: "the hamzah of hā antum" },
     selected: "tashil", options: ["tashil"], description: "the hamzah of hā antum is softened after the retained alif", poemLines: [559, 560] },
     madd: { origin: { word: a.word, letter: a.letter, range: a.range }, end: h.range[1], rule: "madd-munfasil", selected: length,
-      options: params.maddMunfasil === 2 ? [2] : [2, 4], poemLines: [559, 560], description: "the alif of hā antum is retained before the softened hamzah: 2 counts with a separated madd of 2, and 2 or 4 with a separated madd of 4" } };
+      options: [2, 4], poemLines: [559, 560], description: "the alif of hā antum is kept before the softened hamzah. Three sets are transmitted: both this and the separated madd 2; this 2 and the separated madd 4; both 4" } };
 }
 
 /** Al-Wāfī on Shāṭibiyyah 965–966: Qālūn realizes the hamzah and does
@@ -102,7 +102,7 @@ export function qalunNabi(positions: readonly ReadingPosition[], start: boolean,
     positions[i + 1]?.base === BEH && positions[i + 1]?.vowel === "damma" && positions[i + 2]?.base === WAW &&
     positions[i + 3]?.base === HAMZA && positions[i + 4]?.base === TEH_MARBUTA);
   if (root < 0 && !nubuwwa) return undefined;
-  const prefix = positions[0] && [WAW, FEH].includes(positions[0]!.base) ? 1 : 0;
+  const prefix = positions[0] && [WAW, FEH, BEH].includes(positions[0]!.base) ? 1 : 0;
   const final = positions.at(-1), penultimate = positions.at(-2);
   const shiftedTanwin = final?.base === ALEF && final.tanwin === "fath" && penultimate?.base === HAMZA && !penultimate.tanwin;
   const normalized = positions.map((p, i) => {

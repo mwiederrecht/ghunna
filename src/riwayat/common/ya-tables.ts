@@ -90,13 +90,6 @@ export const YA_IDAFAH: Readonly<Record<"fatha" | "kasra" | "damma" | "article" 
     row([419], "QWZPDSHNBFR", "36:22:1"),
   ],
 };
-/** Places before qaṭʿ that the poem names as sākin for everyone. */
-export const YA_IDAFAH_AGREED: readonly YaRow[] = [
-  row([391], "", "7:143:8 9:49:6 11:47:15 19:43:9"),
-  row([404, 405], "", "7:14:1 12:33:6 15:36:2 28:34:9 38:79:2 40:41:6 40:43:3 46:15:38 63:10:13"),
-  row([406], "", "2:40:8 18:96:15"),
-];
-
 export interface ExtraYaRow {
   readonly lines: readonly number[];
   readonly places: readonly string[];
@@ -143,12 +136,12 @@ export const YA_ZAWAID: readonly ExtraYaRow[] = [
   extra([441], "", "P", "12:12:3", { both: "P" }),
 ];
 
-export type YaIdafahPlace = { readonly row: YaRow; readonly disputed: boolean };
 const index = <T>(rows: readonly T[], places: (row: T) => readonly string[]) =>
   new Map(rows.flatMap((entry) => places(entry).map((place) => [place, entry] as const)));
-const idafah = index(Object.values(YA_IDAFAH).flat(), (entry) => entry.places), agreed = index(YA_IDAFAH_AGREED, (entry) => entry.places);
+const idafah = index(Object.values(YA_IDAFAH).flat(), (entry) => entry.places);
 const zawaid = index(YA_ZAWAID, (entry) => entry.places);
 
-export const yaIdafahAt = (place: string): YaRow | undefined => idafah.get(place) ?? agreed.get(place);
+/** Disputed places only. A yāʾ that all open (niʿmatiya llatī) or all keep
+ * still (manī) is no point of difference, and has no entry (387–388). */
+export const yaIdafahAt = (place: string): YaRow | undefined => idafah.get(place);
 export const extraYaAt = (place: string): ExtraYaRow | undefined => zawaid.get(place);
-export const ALL_TRANSMITTERS = [...ALL] as readonly Transmitter[];

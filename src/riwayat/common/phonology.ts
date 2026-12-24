@@ -44,6 +44,7 @@ export interface Reading {
   readonly verseRef?: { readonly surah: number; readonly ayah: number };
   readonly nextSurah?: number;
   readonly surahPerformance?: boolean;
+  readonly basmalahWay?: "basmalah-waqf-waqf" | "basmalah-waqf-wasl" | "basmalah-wasl-wasl";
   readonly saktAfterWord?: ReadonlySet<number>;
   readonly mergers?: readonly Merger[];
   readonly greatMergers?: readonly GreatMerger[];

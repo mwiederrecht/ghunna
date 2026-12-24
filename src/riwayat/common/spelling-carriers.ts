@@ -1,4 +1,4 @@
-import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA_FAMILY, HEH, KAF, LAM, MEEM, NOON, QAF, REH, SEEN, SMALL_WAW, TEH, WAW, YEH } from "../../chars.js";
+import { ALEF, ALEF_MAKSURA, BEH, DAGGER_ALIF, FEH, HAMZA_FAMILY, HAMZAT_WASL, HEH, KAF, LAM, MEEM, NOON, QAF, REH, SEEN, SMALL_WAW, TEH, WAW, YEH } from "../../chars.js";
 import type { Word } from "../../tokenizer.js";
 import type { LetterEdit } from "./align-word.js";
 import type { ReadingPosition } from "./reading-input.js";
@@ -6,10 +6,24 @@ import type { ReadingPosition } from "./reading-input.js";
 /* Letters of the KFGQPC spelling that carry no sound. Each is recognized by
  * its letters and vowels or by the aligned word, never by a printed zero. */
 
+/** An alif that the letters around it leave without a sound: after kasrah or
+ * ḍammah (miʾah); after fatḥah before a still single letter inside the word,
+ * where no long ā can stand (tāyʾasū, li-shāyʾin, la-aʾadhbaḥannahu); and
+ * after the open root wāw of a verb (yaʿfuwa, nadʿuwa), not of a dual (daʿawā). */
+function isSilentAlif(word: readonly ReadingPosition[], i: number): boolean {
+  const p = word[i]!, before = word[i - 1], next = word[i + 1];
+  if (p.base !== ALEF || p.vowel || p.tanwin || p.shadda || p.silent || !before) return false;
+  if (!next) return before.base === WAW && before.vowel === "fatha" && word[i - 2]?.vowel === "damma";
+  if (before.vowel === "kasra" || before.vowel === "damma") return HAMZA_FAMILY.has(next.base);
+  return before.vowel === "fatha" && i + 2 < word.length && !next.vowel && !next.tanwin && !next.shadda && !next.silent && next.base !== LAM &&
+    ![ALEF, DAGGER_ALIF, HAMZAT_WASL].includes(next.base) && !HAMZA_FAMILY.has(next.base) && !(word[i + 2]?.base === DAGGER_ALIF);
+}
+
 /** Orthographic final alifs after plural ū, after a final hamzah on its
  * seat, and in the written form of ribā.
  * The decision uses letter and vowel structure, not the printed zero. */
 export function separatorAlifs(positions: readonly ReadingPosition[]): ReadingPosition[] {
+  if (positions.some((_, i) => isSilentAlif(positions, i))) positions = positions.map((p, i) => isSilentAlif(positions, i) ? { ...p, silent: "always" } : p);
   const n = positions.length, last = positions[n - 1], before = positions[n - 2], prior = positions[n - 3], earlier = positions[n - 4];
   if (!last || last.base !== ALEF || last.vowel || last.tanwin || last.shadda || !before) return [...positions];
   const plural = before.base === WAW && !before.vowel && !before.tanwin && !before.shadda && (prior?.vowel === "damma" || prior?.vowel === "fatha");
@@ -26,7 +40,9 @@ export function separatorAlifs(positions: readonly ReadingPosition[]): ReadingPo
 export function hamzaWaw(word: readonly ReadingPosition[], index: number): ReadingPosition | undefined {
   const p = word[index], previous = word[index - 1], lam = word[index + 1], after = word[index + 2], next = word[index + 3];
   if (!p || p.base !== WAW || p.vowel || p.tanwin || p.shadda || !previous || !HAMZA_FAMILY.has(previous.base) || previous.vowel !== "damma") return undefined;
-  const silent = lam?.base === LAM && !!after && (
+  // In masʾūlūn the hamzah stands inside the word and its wāw is a true ū.
+  const initial = word.slice(0, index - 1).every((letter) => [WAW, FEH, LAM, BEH, KAF, YEH, ALEF, DAGGER_ALIF].includes(letter.base));
+  const silent = initial && lam?.base === LAM && !!after && (
     lam.vowel === "damma" && after.base === WAW && !after.vowel && !after.tanwin && !after.shadda ||
     lam.vowel === "kasra" && after.base === YEH && !after.vowel && !after.tanwin && !after.shadda ||
     lam.vowel === "fatha" && [ALEF, DAGGER_ALIF].includes(after.base) && !!next && (next.base === TEH || HAMZA_FAMILY.has(next.base)));
@@ -44,6 +60,7 @@ const STEMS: readonly (readonly number[])[] = [
   [TEH, LAM, QAF, ALEF, -1], // tilqāʾ
   [-1, YEH, TEH, ALEF, -1], // ītāʾ
   [-1, ALEF, NOON, ALEF, -1], // ānāʾ
+  [NOON, BEH, -1], // nabaʾ
   [WAW, REH, ALEF, -1], // warāʾ
   [ALEF, LAM, SEEN, YEH, -1], // al-sayyiʾ
 ];
@@ -102,5 +119,12 @@ export function spellingSeats(target: readonly ReadingPosition[], source: Word):
   const ayyam = ayyamSeat(target, source), ayyikum = ayyikumSeat(target, source);
   if (ayyam !== undefined) edits.push({ index: ayyam, silent: "always" }, { index: ayyam + 1, vowel: "fatha", shadda: true });
   if (ayyikum !== undefined) edits.push({ index: ayyikum, silent: "always" }, { index: ayyikum + 1, vowel: "kasra", shadda: true });
+  // Both editions can write the yāʾ after the hamzah of nabaʾi (6:34) and
+  // inside a-fa-in (3:144, 21:34). It is the hamzah's seat, not an ī.
+  const extra = extraHamzaYa(target), n = target.length;
+  if (extra !== undefined && target.length === source.letters.length) edits.push({ index: extra, silent: "always" });
+  if (n >= 5 && target[n - 1]!.base === NOON && !target[n - 1]!.vowel && target[n - 2]!.base === YEH && !target[n - 2]!.vowel &&
+      HAMZA_FAMILY.has(target[n - 3]!.base) && target[n - 3]!.vowel === "kasra" && target[n - 4]!.base === FEH && HAMZA_FAMILY.has(target[n - 5]!.base))
+    edits.push({ index: n - 2, silent: "always" });
   return edits;
 }

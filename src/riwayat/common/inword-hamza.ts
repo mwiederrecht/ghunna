@@ -2,7 +2,7 @@ import type { Annotation } from "../../annotation.js";
 import { WAW, YEH } from "../../chars.js";
 import type { RiwayahParams } from "../../riwayah.js";
 import type { InWordHamzaPair, Reading, ReadingItem, SoundOrigin } from "./phonology.js";
-import type { HamzaAction } from "./cross-hamza.js";
+import { HAMZA_TEXT, type HamzaAction } from "./cross-hamza.js";
 
 type Hamzah = Extract<ReadingItem, { kind: "hamzah" }>;
 export interface InWordHamzaDecision {
@@ -79,7 +79,7 @@ export function inWordHamzaRules(reading: Reading): Annotation[] {
     const name = { arabic: "الهمزتان من كلمة", transliteration: "al-hamzatān min kalimah", english: "two hamzahs in one word" };
     return { rule: "hamzatayn-kalima", name, range: [pair.first.range[0], pair.second.range[1]],
       trigger: { letters: chars.slice(pair.first.range[0], pair.second.range[1]).join(""), description: name.english },
-      derivation: `the second hamzah is treated as ${pair.action}${pair.insertedAlif ? " after a separating alif" : " without a separating alif"}`,
+      derivation: `the second hamzah ${HAMZA_TEXT[pair.action as HamzaAction]}, ${pair.insertedAlif ? "with" : "without"} a separating alif before it`,
       citation: { text: "shatibiyyah", lines: [...pair.poemLines] }, waqfDependent: false, confidence: "certain",
       ...(pair.insertedAlif ? { counts: 2 } : {}), wajh: { selected: pair.selected, options: [...pair.options] } };
   });
