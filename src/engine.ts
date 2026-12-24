@@ -400,7 +400,7 @@ function runPass(verse: TokenizedVerse, cfg: PassConfig): Annotation[] {
       // preposition lām (لِلنَّاسِ; the first lām may carry a shaddah from a
       // preceding idghām: لِّلنَّاسِ).
       const isArticle =
-        prev.base === HAMZAT_WASL ||
+        (prev.base === HAMZAT_WASL && !isRootLam(w.letters, p.idx)) ||
         // alif-less forms: لِلنَّاسِ (li- prefix), وَلَلدَّارُ (emphatic la-),
         // and the istifhām contraction ءَآلذَّكَرَيْنِ (plain alif seat)
         (prev.base === LAM && (prev.vowel === "kasra" || prev.vowel === "fatha")) ||

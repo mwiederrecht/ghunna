@@ -10,6 +10,10 @@ import { annotateVerse, getVerseText } from "../src/verse.js";
 const START: [number, number, string][] = [
   [3, 13, "ٱلْتَقَتَا"], [3, 155, "ٱلْتَقَى"], [3, 166, "ٱلْتَقَى"], [8, 41, "ٱلْتَقَى"], [8, 44, "ٱلْتَقَيْتُمْ"],
 ];
+const ATTACHED: [number, number, string][] = [
+  [28, 8, "فَٱلْتَقَطَهُۥٓ"], [33, 68, "وَٱلْعَنْهُمْ"], [37, 142, "فَٱلْتَقَمَهُ"], [41, 26, "وَٱلْغَوْا۟"],
+  [54, 12, "فَٱلْتَقَى"], [57, 13, "فَٱلْتَمِسُوا۟"], [75, 29, "وَٱلْتَفَّتِ"],
+];
 
 describe("a root lām after hamzat al-waṣl is not the article", () => {
   it.each(START)("%i:%i %s starts with kasrah (jazariyyah:101)", (surah, ayah, word) => {
@@ -29,6 +33,10 @@ describe("a root lām after hamzat al-waṣl is not the article", () => {
 
   it.each(["ٱلْعَنْهُمْ", "ٱلْغَوْا۟", "ٱلْتَمِسُوا۟"])("%s alone starts with kasrah", (word) => {
     expect(annotate(word, { startFresh: true })[0]!.derivation).toContain("pronounced with kasrah");
+  });
+
+  it.each([...START, ...ATTACHED])("%i:%i %s has no label of the article's lām", (_s, _a, word) => {
+    expect(annotate(word).filter((a) => a.rule.startsWith("lam-"))).toEqual([]);
   });
 
   it.each(["ٱلْعَنْكَبُوتِ", "ٱلْعَنَتَ", "ٱلْغَوْرِ", "ٱلْحَمْدُ", "ٱلَّذِينَ", "ٱلَّتِى", "ٱلتَّقْوَىٰ"])("%s keeps the article's fatḥah", (word) => {
