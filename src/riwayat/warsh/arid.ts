@@ -5,6 +5,7 @@ import { RULE_META } from "../../rules/meta.js";
 import { isMaddLetter, tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import { originalStopVowel, unrestrictedHaBeforeSound } from "./stop-vowel.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
+import { openingWords } from "./fawatih.js";
 
 /** Confirm a stop-induced madd already emitted for an aligned naql-badal
  * form. The two texts must independently agree on the final consonant and
@@ -13,15 +14,15 @@ export function confirmNaqlArid(verse: TokenizedVerse, opts: AnnotateOptions, ex
   for (const word of verse.words) {
     const [initial, madd, last] = word.letters;
     const source = opts.alignedSourceWords?.[word.index]?.letters;
-    if (word.letters.length !== 3 || source?.length !== 3 || initial?.base !== ALEF || madd?.base !== DAGGER_ALIF ||
-        !last || !source[0] || !HAMZA_FAMILY.has(source[0].base) || source[0].vowel !== "fatha" ||
-        source[1]?.base !== ALEF || !isMaddLetter(source, 1) || source[2]?.base !== last.base ||
+    const sameLong = madd?.base === DAGGER_ALIF ? source?.[1]?.base === ALEF : madd?.base === WAW && source?.[1]?.base === WAW;
+    if (word.letters.length !== 3 || source?.length !== 3 || initial?.base !== ALEF || !madd || !sameLong ||
+        !last || !source[0] || !HAMZA_FAMILY.has(source[0].base) || !isMaddLetter(source, 1) || source[2]?.base !== last.base ||
         source[2].vowel !== last.vowel || source[2].tanwin !== last.tanwin ||
         !existing.some(a => a.rule === "silent" && a.confidence === "certain" && a.range[0] === initial.start)) continue;
     for (const a of existing) if (a.rule === "madd-arid-lissukun" && a.confidence === "flagged" &&
       a.range[0] === madd.start && a.range[1] === last.end) {
       a.confidence = "certain";
-      a.derivation = "the aligned original confirms the long alif and the final vocalized consonant, which becomes sākin at a stop";
+      a.derivation = "the aligned original confirms the long vowel and the final vocalized consonant, which becomes sākin at a stop";
     }
   }
 }
@@ -30,10 +31,11 @@ export function confirmNaqlArid(verse: TokenizedVerse, opts: AnnotateOptions, ex
 export function aridMadd(verse: TokenizedVerse, opts: AnnotateOptions, existing: readonly Annotation[]): Annotation[] {
   const count = opts.riwayah?.maddArid ?? 6;
   const chars = [...verse.text], out: Annotation[] = [];
+  const opening = new Set(openingWords(verse, opts).map(w => w.index));
   for (const word of verse.words) {
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
     const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
-    if (!stopped && !both) continue;
+    if ((!stopped && !both) || opening.has(word.index)) continue;
     const writtenLast = word.letters.at(-1), before = word.letters.at(-2);
     const deletedYa = writtenLast?.base === SMALL_YEH && existing.some((a) => a.rule === "ya-zaidah" && a.range[0] === writtenLast.start && a.wajh?.selected === "hadhf");
     const suffix = deletedYa || (writtenLast && [SMALL_WAW, SMALL_YEH].includes(writtenLast.base) && before?.base === HEH);

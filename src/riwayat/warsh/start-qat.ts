@@ -52,6 +52,16 @@ export function restoredInitialQatOnset(word: Word, original?: Word): RestoredQa
   return { range: [initial.start, initial.end], vowel: source.vowel, confidence: "certain", lines: key === "اذن" ? [226, 898, 899] : [226] };
 }
 
+/** An initial hamzah changed only because it met the hamzah before it. At a
+ * fresh start it is sounded in full (212), with the vowel of the same word
+ * in the aligned text. */
+export function sourceQatOnset(word: Word, original: Word): RestoredQatOnset | undefined {
+  const initial = word.letters[0], source = original.letters[0];
+  if (initial?.base !== ALEF || initial.vowel || !source?.vowel || !HAMZA_FAMILY.has(source.base) ||
+      tanwinSkeleton(word) !== tanwinSkeleton(original)) return undefined;
+  return { range: [initial.start, initial.end], vowel: source.vowel, confidence: "certain", lines: [212] };
+}
+
 /** Public annotation for a restored initial qaṭʿ, separate from connected naql. */
 export function qatOnsetAnnotation(evidence: RestoredQatOnset, text: string): Annotation {
   const meta = RECITATION_RULE_META["hamzat-qat"];

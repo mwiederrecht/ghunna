@@ -107,6 +107,10 @@ export function azraqRa(verse: TokenizedVerse, opts: AnnotateOptions, priorAnnot
       // The initial article alif's printed vowel is a connecting vowel, not
       // a lexical kasrah governing the open or ḍamm rāʾ of al-raḥīm etc.
       if (through && i === 2 && before?.base === ALEF && prev.base === LAM) continue;
+      // In li-l-raḥmān the kasrah belongs to the preposition li-; the article
+      // lām has merged into the doubled rāʾ. Abū Shāmah on 352 counts the
+      // preposition as a separate word, as in li-rasūl.
+      if (through && prev.base === LAM && ra.shadda) continue;
       // A single attached preposition is a different word in pronunciation.
       if (kasra && [BEH, LAM].includes(prev.base) && !ra.shadda &&
           letters.slice(0, i - 1).every((l) => [WAW, FEH].includes(l.base))) continue;

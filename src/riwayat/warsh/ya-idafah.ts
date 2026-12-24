@@ -3,6 +3,7 @@ import { HAMZA_FAMILY, LAM, NOON, YEH } from "../../chars.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { tokenize, type TokenizedVerse } from "../../tokenizer.js";
 import { tanwinSkeleton } from "../common/tanwin-key.js";
+import { availableBadal, TAHRIRAT_SOURCE, type Choices } from "./tahrirat.js";
 
 /** The fourteen yāʾāt before the definite article in Shāṭibiyyah 407–410.
  * The two-word identities prevent confusing a root yāʾ with possession. */
@@ -37,7 +38,7 @@ const OTHER_FORMS: Readonly<Record<string, number>> = {
   "لي|فاعتزلون": 418, "بي|لعلهم": 418, "ولي|فيها": 419, "لي|لا": 419,
 };
 
-export function yaIdafahArticle(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
+export function yaIdafahArticle(verse: TokenizedVerse, opts: AnnotateOptions, choices: Choices): Annotation[] {
   const chars = [...verse.text], out: Annotation[] = [];
   const following = opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined;
   for (const word of verse.words) {
@@ -65,6 +66,17 @@ export function yaIdafahArticle(verse: TokenizedVerse, opts: AnnotateOptions): A
           "the first-person suffix yāʾ is sākin at the stop",
         citation: { text: "shatibiyyah", lines }, waqfDependent: true, confidence: "certain",
         wajh: { selected, options: [selected] }, ...(context ? { appliesIn: context } : {}) });
+      // Al-Nashr I, pp. 343–344 on ābāʾī ibrāhīm and duʿāʾī illā: at the stop
+      // the long yāʾ returns after hamzah, with the three badal lengths.
+      if (selected === "sukun" && previous && HAMZA_FAMILY.has(previous.base) && previous.vowel === "kasra") {
+        const badal = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
+        out.push({ rule: "madd-badal", name: badal, range: [ya.start, ya.end],
+          trigger: { letters: chars.slice(ya.start, ya.end).join(""), description: badal.english },
+          derivation: "at the stop this yāʾ is a long vowel after hamzah. Ibn al-Jazarī, al-Nashr I, pp. 343–344, applies the three badal lengths by analogy",
+          citation: { text: "shatibiyyah", lines: [171, 172] }, waqfDependent: true, confidence: "certain", counts: choices.badal,
+          wajh: { selected: `${choices.badal} ḥarakāt`, options: availableBadal(choices).map(n => `${n} ḥarakāt`) }, tahrirat: TAHRIRAT_SOURCE,
+          ...(context ? { appliesIn: context } : {}) });
+      }
     };
     if (both) { emit("fath", "wasl"); emit("sukun", "waqf"); }
     else emit(stopped ? "sukun" : "fath");

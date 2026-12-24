@@ -5,7 +5,7 @@ import { openingMimAllahWeight, openingMimBeforeAllah } from "./opening-mim-wasl
 import { verseFinalConsonantBeforeWasl, verseFinalConsonantNaql, verseFinalLongBeforeWasl, verseFinalMim, verseFinalNoon, verseFinalTwoHamza, verseInitialJunction, type WarshJunctionOptions } from "./verse-junction.js";
 import { AIN, ALEF, ALEF_HAMZA_ABOVE, ALEF_MAKSURA, BEH, DAGGER_ALIF, DAL, FEH, HAMZA, HAMZA_FAMILY, HAMZAT_WASL, HEH, IKHFA_LETTERS, ISTILA_LETTERS, KAF, LAM, LAM_REH, MEEM, NOON, QAF, QALQALAH_LETTERS, QAMARI_LETTERS, REH, SAD, SEEN, SHAMSI_LETTERS, SMALL_WAW, SMALL_YEH, TAH, TEH, THAL, THROAT_LETTERS, WAW, YANMU, YEH, ZAH } from "../../chars.js";
 import { RULE_META } from "../../rules/meta.js";
-import { isMaddLetter, isSakin, tokenize, type TokenizedVerse, type Word } from "../../tokenizer.js";
+import { isMaddLetter, isSakin, tokenize, type Letter, type TokenizedVerse, type Word } from "../../tokenizer.js";
 import type { AnnotateOptions } from "../../engine.js";
 import { ARTICLE_NAQL_EXCEPTIONS, NAQL_META } from "./naql.js";
 import { raAlifTaqlil } from "./ra-taqlil.js";
@@ -16,7 +16,7 @@ import { transmittedReadings } from "./transmitted-readings.js";
 import { alignedArticleBadal, alignedInitialBadal } from "./aligned-badal.js";
 import { dhawatAlYa } from "./dhawat.js";
 import { headAyahTaqlil } from "./head-ayah.js";
-import { qatOnsetAnnotation, restoredInitialQatOnset, restoredQatOnset } from "./start-qat.js";
+import { qatOnsetAnnotation, restoredInitialQatOnset, restoredQatOnset, sourceQatOnset } from "./start-qat.js";
 import { restoredInclination } from "./stop-inclination.js";
 import { optionalLamRules } from "./lam-options.js";
 import { azraqRa } from "./ra.js";
@@ -82,6 +82,16 @@ const haCitations=(word:Word,natural=false):number[]=>{
     /^(?:و|ف)?ارجه$/u.test(key)?[166,167]:[];
   return [158,159,...specific,...(natural?[168]:[])];
 };
+
+/** The small wāw or yāʾ linking a pronoun or plural mīm belongs to
+ * connected recitation only, so it falls silent at a stop. */
+function droppedLink(verse: TokenizedVerse, link: Letter, lines: number[]): Annotation {
+  const meta = RULE_META.silent;
+  return { rule: "silent", name: meta.name, range: [link.start, link.end],
+    trigger: { letters: [...verse.text].slice(link.start, link.end).join(""), description: meta.name.english },
+    derivation: "the linking vowel of this ending is omitted at a stop",
+    citation: { text: "shatibiyyah", lines }, waqfDependent: true, confidence: "certain" };
+}
 
 /**
  * Evaluate each performance separately so that an ending, its junction
@@ -170,7 +180,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...waslIbdal(verse, opts));
   out.push(...changedBadal(verse, opts, choices));
   out.push(...stopFeminineTa(verse, opts));
-  out.push(...yaIdafahArticle(verse, opts));
+  out.push(...yaIdafahArticle(verse, opts, choices));
   out.push(...yaZaidah(verse, opts));
   out.push(...qasrHaKinayah(verse, opts));
   out.push(...riwayahConsonants(verse, opts));
@@ -178,7 +188,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   out.push(...identicalConsonants(verse, opts, out));
   const chars = [...verse.text];
   const sounding = (start: number, end: number) => chars.slice(start, end).filter((c) => ![0x06d6, 0x06de, 0x06e9, 0x200f].includes(c.codePointAt(0)!)).join("");
-  const emitIbdalLazim = (alif: TokenizedVerse["words"][number]["letters"][number], next: TokenizedVerse["words"][number]["letters"][number], context?: "wasl" | "waqf", uncertain = false) => {
+  // The range ends on the doubled letter itself, which in āl-dhakarayn and
+  // āllāh follows the written article lām merged into it.
+  const emitIbdalLazim = (alif: Letter, next: Letter, context?: "wasl" | "waqf", uncertain = false) => {
     const rule = next.shadda ? "madd-lazim-kalimi-muthaqqal" : "madd-lazim-kalimi-mukhaffaf";
     const meta = RULE_META[rule];
     out.push({ rule, name: meta.name, range: [alif.start, next.end],
@@ -483,7 +495,9 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const nextWord = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ?
       tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     const unrestrictedHa = unrestrictedHaBeforeSound(word, nextWord);
-    const vowel = originalStopVowel(word, haApproach, dropAddedYa, nextWord) ?? (h && stopVowel === "sukun" ? h.vowel : null);
+    // An opening letter is recited as its name, whose last consonant is sākin.
+    const vowel = openingIndexes.has(word.index) ? null :
+      originalStopVowel(word, haApproach, dropAddedYa, nextWord) ?? (h && stopVowel === "sukun" ? h.vowel : null);
     if (!vowel) {
       if (stopVowel !== "sukun") throw new RangeError(`stopVowel ${stopVowel} is unavailable or not established for word ${word.index}`);
       continue;
@@ -630,10 +644,12 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   // two-count cases before a known moving non-hamzah.
   for (const word of verse.words) {
     const small = word.letters.at(-1), ha = word.letters.at(-2);
+    if (small?.base === SMALL_WAW && ha?.base === MEEM && ha.vowel === "damma" &&
+        (opts.stopAt === word.index || word.index === verse.words.length - 1 && opts.mode === "stop")) out.push(droppedLink(verse, small, [111, 112]));
     if (!small || !ha || ha.base !== HEH ||
         !((small.base === SMALL_WAW && ha.vowel === "damma") || (small.base === SMALL_YEH && ha.vowel === "kasra"))) continue;
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
-    if (stopped) continue;
+    if (stopped) { out.push(droppedLink(verse, small, haCitations(word))); continue; }
     const following = verse.words[word.index + 1] ?? (word.index === verse.words.length - 1 && opts.followingText ? tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
     const first = following?.letters[0];
     if (!first || first.base === ALEF || HAMZA_FAMILY.has(first.base)) continue;
@@ -668,7 +684,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       const selected = interrogativeWasl === "tashil" ? "tashil" : `ibdal-${alanLength}`;
       out.push({ rule: "hamzatayn-kalima", name, range: [alif.start, alif.end],
         trigger: { letters: sounding(alif.start, alif.end), description: name.english },
-        derivation: "al-Budūr gives these connected pairs: ibdāl-2 with 2, ibdāl-6 with 2, 4 or 6, and tashīl with 2, 4 or 6 on the later vowel. At a stop, each of those three treatments combines with 2, 4 or 6. In isolation Gháyth also reports ibdāl-4 with 2 or 4 in a different badal analysis",
+        derivation: "al-Budūr gives these connected pairs: ibdāl-2 with 2, ibdāl-6 with 2, 4 or 6, and tashīl with 2, 4 or 6 on the later vowel. At a stop, each of those three treatments combines with 2, 4 or 6. In isolation Ghayth also reports ibdāl-4 with 2 or 4 in a different badal analysis",
         citation: { text: "shatibiyyah", lines: [174, 192, 193] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged",
         ...(interrogativeWasl === "ibdal" ? { counts: alanLength } : {}),
         wajh: { selected, options: [selected] } });
@@ -697,7 +713,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         "the connecting hamzah after the interrogative hamzah is softened between hamzah and alif, without inserted alif",
       citation: { text: "shatibiyyah", lines: [192, 193, 194] }, waqfDependent: false, confidence: confirmed ? "certain" : "flagged",
       ...(interrogativeWasl === "ibdal" ? { counts: 6 } : {}), wajh: { selected: interrogativeWasl, options: ["ibdal", "tashil"] } });
-    if (interrogativeWasl === "ibdal" && letters[2]) emitIbdalLazim(alif, letters[2]!);
+    if (interrogativeWasl === "ibdal" && letters[2]) emitIbdalLazim(alif, letters[3]?.shadda ? letters[3] : letters[2]);
   }
   for (const word of verse.words) {
     const bases = word.letters.filter((l) => l.base !== SMALL_WAW && l.base !== SMALL_YEH).map((l) => String.fromCodePoint(l.base)).join("");
@@ -784,7 +800,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       source[0].vowel === "fatha" && !!source[1] && HAMZA_FAMILY.has(source[1].base) && source[1].vowel === "fatha" &&
       !!source[2] && source[2].base === word.letters[2]?.base && isSakin(source[2]) &&
       (startsAfterStop || out.some(a => a.rule === "naql" && a.range[1] === word.letters[0]?.end && a.confidence === "certain"));
-    // Gháyth al-Nafʿ on Fuṣṣilat explicitly transmits both treatments of
+    // Ghayth al-Nafʿ on Fuṣṣilat explicitly transmits both treatments of
     // aʿjamiyyun, with six counts before the sākin ʿayn on ibdāl.
     const ajami=bases==="ءاعجمي";
     const ajamiAyn = word.letters[2];
@@ -798,7 +814,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     const emitHamzatayn = (selected: "ibdal" | "tashil", context?: "wasl" | "waqf") => { out.push({ rule: "hamzatayn-kalima",
       name: { arabic: "الهمزتان من كلمة", transliteration: "hamzatān min kalimah", english: "two hamzahs in one word" },
       range: [alif.start, alif.end], trigger: { letters: trigger, description: "second open hamzah" },
-      derivation: (selected === "ibdal" ? "the second open hamzah is replaced by alif before a fixed sākin; the alif is prolonged six counts" : "the second open hamzah is softened between hamzah and alif, without idkhāl") + (ajami ? "; Gháyth al-Nafʿ on Fuṣṣilat explicitly gives Warsh both treatments" : ""),
+      derivation: (selected === "ibdal" ? "the second open hamzah is replaced by alif before a fixed sākin; the alif is prolonged six counts" : "the second open hamzah is softened between hamzah and alif, without idkhāl") + (ajami ? "; Ghayth al-Nafʿ on Fuṣṣilat explicitly gives Warsh both treatments" : ""),
       citation: { text: "shatibiyyah", lines: ajami ? [183, 184, 185] : naqlPairConfirmed ? [183, 184, 226] : [183, 184] }, waqfDependent: stopSensitive, confidence: sourcePairConfirmed || naqlPairConfirmed || ajamiConfirmed ? "certain" : "flagged",
       ...(selected === "ibdal" ? { counts: 6 } : {}),
       wajh: { selected, options: context === "waqf" || stopped ? ["tashil"] : ["ibdal", "tashil"] },
@@ -1253,12 +1269,13 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       const naql = connected.find(a => a.rule === "naql" && a.range[0] < freshWord.start && a.range[1] === initial.end);
       evidence = restoredQatOnset(freshWord, original, verse.words[freshIndex - 1], naql);
     }
+    evidence ??= sourceQatOnset(freshWord, original);
     if (evidence) {
       out.push(qatOnsetAnnotation(evidence, verse.text));
       const long = freshWord.letters[1], sourceLong = original.letters[1];
       const isLong = long && sourceLong && isSakin(long) && sourceLong.base === long.base &&
         (evidence.vowel === "damma" && long.base === WAW || evidence.vowel === "kasra" && long.base === YEH);
-      if (isLong && !out.some(a => a.rule.startsWith("madd-") && a.range[0] <= long.start && long.start < a.range[1])) {
+      if (isLong && !out.some(a => (a.rule.startsWith("madd-") || a.rule === "silent") && a.range[0] <= long.start && long.start < a.range[1])) {
         const meta = RULE_META["madd-badal"];
         out.push({ rule: "madd-badal", name: meta.name, range: [long.start, long.end],
           trigger: { letters: [...verse.text].slice(long.start, long.end).join(""), description: meta.name.english },

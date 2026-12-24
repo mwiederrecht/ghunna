@@ -38,7 +38,7 @@ export function stopFeminineTa(verse: TokenizedVerse, opts: AnnotateOptions): An
         "the feminine tāʾ marbūṭah is pronounced as hāʾ at the stop",
       citation: { text: "shatibiyyah", lines: [376, 378] },
       ...(open ? { otherCitations: [{ text: "jazariyyah" as const, lines: [93, 94, 95, 96, 97, 98, 99] }] } : {}),
-      waqfDependent: true, confidence: open && !namedExample ? "flagged" : "certain", ...(both ? { appliesIn: "waqf" as const } : {}) });
+      waqfDependent: true, confidence: "certain", ...(both ? { appliesIn: "waqf" as const } : {}) });
   }
   return out;
 }
