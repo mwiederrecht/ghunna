@@ -10,7 +10,7 @@ import type { AnnotateOptions } from "../../engine.js";
 import { ARTICLE_NAQL_EXCEPTIONS, NAQL_META } from "./naql.js";
 import { raAlifTaqlil } from "./ra-taqlil.js";
 import { exceptionalArticleLam, LAM_TAGHLIZ_META } from "./lam.js";
-import { availableBadal, availableLin, TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
+import { applyQadiPassageChoices, availableBadal, availableLin, TAHRIRAT_SOURCE, warshChoices } from "./tahrirat.js";
 import { fixedHamzaBadal } from "./badal.js";
 import { transmittedReadings } from "./transmitted-readings.js";
 import { alignedArticleBadal, alignedInitialBadal } from "./aligned-badal.js";
@@ -26,7 +26,7 @@ import { aridMadd, confirmNaqlArid } from "./arid.js";
 import { mimRules } from "./mim.js";
 import { jalalahLam } from "./jalalah.js";
 import { iwadMadd } from "./iwad.js";
-import { interrogativeAlanReadings, specialMadd } from "./special-madd.js";
+import { specialMadd } from "./special-madd.js";
 import { openHamzaIbdal } from "./open-hamza.js";
 import { specialHamza } from "./special-hamza.js";
 import { WASL_PLURAL_FORMS } from "./wasl-plural-lexicon.js";
@@ -62,7 +62,6 @@ import { fawatihConsonants } from "./fawatih-consonants.js";
 import { identicalConsonants } from "./mithlayn.js";
 import { kitabiyahJunction } from "./ha-sakt.js";
 import { stopLinMadd } from "./stop-lin.js";
-import { stoppedAddedYaRa } from "./stop-ra.js";
 import { restrictDirectLamBadal } from "./start-naql.js";
 import { restoredWaslMadd } from "./stop-wasl-madd.js";
 import { ridaNaql } from "./rida.js";
@@ -85,10 +84,8 @@ const haCitations=(word:Word,natural=false):number[]=>{
 };
 
 /**
- * Adjacent written word-final nūn or explicit tanwīn + word-initial consonant.
- * Hamzat al-waṣl and invisible word-initial consonants require further work;
- * no inference is made from mushaf outcome hints. This pass is incomplete and
- * its annotations are flagged until the profile and full rule set are audited.
+ * Evaluate each performance separately so that an ending, its junction
+ * and its reading choices always come from the same performance.
  */
 export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOptions): Annotation[] {
   if (opts.mode === "both") {
@@ -657,7 +654,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
     if (bases === "ءالٰن" && letters[0]?.vowel === "fatha" && letters[2]?.vowel === "fatha") {
       const alif = letters[1]!, lam = letters[2]!, longAlif = letters[3]!;
       const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
-      const readings = interrogativeAlanReadings(interrogativeWasl, alanLength, alanBadal, choices, stopped);
+      const badalLength = alanBadal === "qasr-only" ? 2 : choices.badal;
       const original = opts.alignedSourceWords?.[word.index]?.letters;
       const confirmed = !!original && original.length === letters.length + 1 && !!original[0] &&
         HAMZA_FAMILY.has(original[0].base) && original[0].vowel === "fatha" && original[1]?.base === ALEF &&
@@ -674,13 +671,13 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
         derivation: "al-Budūr gives these connected pairs: ibdāl-2 with 2, ibdāl-6 with 2, 4 or 6, and tashīl with 2, 4 or 6 on the later vowel. At a stop, each of those three treatments combines with 2, 4 or 6. In isolation Gháyth also reports ibdāl-4 with 2 or 4 in a different badal analysis",
         citation: { text: "shatibiyyah", lines: [174, 192, 193] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged",
         ...(interrogativeWasl === "ibdal" ? { counts: alanLength } : {}),
-        wajh: { selected, options: readings.firstOptions } });
+        wajh: { selected, options: [selected] } });
       const badalName = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
       if (!stopped) out.push({ rule: "madd-badal", name: badalName, range: [lam.start, longAlif.end],
         trigger: { letters: sounding(longAlif.start, longAlif.end), description: badalName.english },
         derivation: "the second alif has two counts with short ibdāl of the connecting hamzah; with long ibdāl or tashīl it permits two, four or six counts",
-        citation: { text: "shatibiyyah", lines: [174, 193, 226] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged", counts: readings.badalLength,
-        wajh: { selected: `${alanBadal}: ${readings.badalLength} ḥarakāt`, options: readings.secondOptions },
+        citation: { text: "shatibiyyah", lines: [174, 193, 226] }, waqfDependent: true, confidence: confirmed ? "certain" : "flagged", counts: badalLength,
+        wajh: { selected: `${alanBadal}: ${badalLength} ḥarakāt`, options: [`${alanBadal}: ${badalLength} ḥarakāt`] },
         tahrirat: TAHRIRAT_SOURCE });
       continue;
     }
@@ -1184,7 +1181,6 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
   }
   out.push(...raaa(verse, opts, choices, out));
   out.push(...azraqRa(verse, opts, out));
-  stoppedAddedYaRa(verse, opts, out);
   confirmNaqlArid(verse, opts, out);
   out.push(...aridMadd(verse, opts, out));
   out.push(...stopLinMadd(verse, opts, out));
@@ -1273,6 +1269,7 @@ export function annotateWarshPartial(verse: TokenizedVerse, opts: AnnotateOption
       }
     }
   }
+  applyQadiPassageChoices(verse, opts, out, choices);
   transmittedReadings(out, verse, opts);
   out.sort((a, b) => a.range[0] - b.range[0]);
   return out;

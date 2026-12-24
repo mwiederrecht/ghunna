@@ -10,6 +10,8 @@ import { openingWords } from "./fawatih.js";
 /** Al-Wāfī on 177–178: in Āl ʿImrān the final mīm of the
  * letter-name acquires fatḥ to separate two sukūns before Allāh. */
 export function openingMimBeforeAllah(verse: TokenizedVerse, opts: AnnotateOptions, annotations: Annotation[]): Annotation[] {
+  const count = (opts as WarshJunctionOptions).openingMimAllah;
+  if (count !== undefined && count !== 2 && count !== 6) throw new RangeError("openingMimAllah must be 2 or 6");
   if (opts.verseRef?.surah !== 3 || opts.verseRef.ayah !== 1) return annotations;
   const opening = openingWords(verse, opts).at(-1);
   const mim = opening?.letters.at(-1);
@@ -17,16 +19,15 @@ export function openingMimBeforeAllah(verse: TokenizedVerse, opts: AnnotateOptio
   const next = inside ?? (opening && opts.followingText && opts.mode !== "stop" ?
     tokenize(opts.followingText, { profile: "kfgqpc" }).words[0] : undefined);
   if (!opening || mim?.base !== MEEM || !next || tanwinSkeleton(next) !== "الله" || opts.stopAt === opening.index) return annotations;
-  const count = (opts as WarshJunctionOptions).openingMimAllah ?? 6;
-  if (count !== 2 && count !== 6) throw new RangeError("openingMimAllah must be 2 or 6");
+  const length = count ?? 6;
   return annotations.map(a => a.rule === "madd-lazim-harfi-mukhaffaf" && a.range[0] === mim.start && a.range[1] === mim.end ? {
     ...a, rule: count === 2 ? "madd-tabii" : a.rule,
     name: count === 2 ? RULE_META["madd-tabii"].name : a.name,
     trigger: { ...a.trigger, description: count === 2 ? RULE_META["madd-tabii"].name.english : a.trigger.description },
-    counts: count, waqfDependent: true,
+    counts: length, waqfDependent: true,
     derivation: "the final mīm of the opening letter-name takes fatḥ to separate two sukūns before Allāh; six or two counts are transmitted",
     citation: { text: "shatibiyyah" as const, lines: [176, 177, 178] },
-    wajh: { selected: `${count} ḥarakāt`, options: ["6 ḥarakāt", "2 ḥarakāt"] },
+    wajh: { selected: `${length} ḥarakāt`, options: ["6 ḥarakāt", "2 ḥarakāt"] },
   } : a);
 }
 

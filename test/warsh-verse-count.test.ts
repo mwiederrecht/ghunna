@@ -75,6 +75,15 @@ it.skipIf(!corpus)('marks restored verse-ending alifs as stop-dependent',()=>{
   const reading=v.annotations.find(x=>x.rule==='taqlil'&&x.citation.lines.includes(306)&&x.range[0]>=last.start&&x.range[1]<=last.end);
   expect(reading?.waqfDependent,`${s}:${a}`).toBe(true);
   expect(reading?.citation.lines,`${s}:${a}`).toContain(335);
+  const end=last.letters.at(-1)!;
+  // 168–170 and 335–336. Both written seats represent the restored
+  // alif, including full yāʾ in al-Aʿlā and al-Layl.
+  const length=v.annotations.filter(x=>x.range[0]===end.start&&(x.rule.startsWith('madd-')||x.rule==='silent'));
+  expect(length.map(x=>[x.rule,x.counts]),`${s}:${a}`).toEqual([['madd-tabii',2]]);
+  if(end.base===YEH){
+   const joined=annotateVerse(s,a,{riwayah:WARSH_AZRAQ,corpus:corpus!});
+   expect(joined.annotations.filter(x=>x.range[0]<=end.start&&x.range[1]>=end.end).map(x=>x.rule)).toEqual(['silent']);
+  }
  }
 });
 it.skipIf(!corpus)('uses the later Madinan count for the disputed endings',()=>{
@@ -92,11 +101,11 @@ it.skipIf(!corpus)('uses the later Madinan count for the disputed endings',()=>{
  const w=tokenize(v.text,{profile:'kfgqpc'}).words.find(x=>tanwinSkeleton(x).endsWith('الدنيا'))!;
  expect(v.annotations.find(a=>a.rule==='taqlil'&&a.range[0]<w.end&&a.range[1]>w.start)?.wajh).toEqual({selected:'taqlil',options:['taqlil']});
 });
-it.skipIf(!corpus)('identifies the count disagreements at ilāhi Mūsā and man tawallā',()=>{
+it.skipIf(!corpus)('uses the preferred later Madinan count at ilāhi Mūsā and man tawallā',()=>{
  // Al-Qāḍī, al-Budūr, Ṭā-Hā and al-Najm; al-Dānī, al-Bayān,
  // Ṭā-Hā p. 182 and al-Najm; al-Ṣafāqusī, Ghayth pp. 389–390.
- // In the available Ghayth transcription, man tawallā is assigned to
- // the opposite counting schools from al-Dānī and al-Qāḍī.
+ // Al-Budūr gives both readings of Mūsā. For man tawallā the mnemonic
+ // on p. 390 and Ghayth's al-Najm list correct the reversal on p. 389.
  for(const [s,a,stem,previous] of [[20,86,'موسي','اله'],[53,28,'تولي','من']] as const)
   for(const selected of ['taqlil','fath'] as const){
    const v=annotateVerse(s,a,{riwayah:{...WARSH_AZRAQ,maddBadal:6,dhawatAlYa:selected},corpus:corpus!});
@@ -104,7 +113,9 @@ it.skipIf(!corpus)('identifies the count disagreements at ilāhi Mūsā and man 
    const w=words.find(x=>tanwinSkeleton(x).endsWith(stem)&&x.index>0&&tanwinSkeleton(words[x.index-1]!).endsWith(previous))!;
    const reading=v.annotations.find(x=>x.rule==='dhawat-al-ya'&&x.range[0]<w.end&&x.range[1]>w.start)!;
    expect(reading.wajh,`${s}:${a}`).toEqual({selected,options:['fath','taqlil']});
-   expect(reading.confidence,`${s}:${a}`).toBe(selected==='fath'?'flagged':'certain');
+   expect(reading.confidence,`${s}:${a}`).toBe('certain');
+   expect(reading.derivation).toContain('later Madinan');
+   expect(reading.tahrirat).toContain(s===20?'explicitly permits both':'al-Najm list');
    expect(reading.tahrirat,`${s}:${a}`).toContain('al-Dānī');
   }
 });

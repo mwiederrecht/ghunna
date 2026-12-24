@@ -5,6 +5,7 @@ import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { alignedTanzilWords, alignmentTargetText } from "../src/riwayat/common/verse-alignment.js";
 import { alignWords } from "../src/riwayat/common/word-alignment.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
+import { QALOON_ALIGNMENT_POLICY } from "../tools/riwayat/qaloon-farsh-alignment.js";
 import { NAFI_ALIGNMENT_POLICY } from "../src/riwayat/warsh/aligned-farsh.js";
 import { normalizeHafsEvidenceText } from "../tools/riwayat/independent-ibdal.js";
 import { compareHafsSources } from "../tools/riwayat/alignment-ledger.js";
@@ -30,7 +31,7 @@ it.skipIf(!editions.every(([,path])=>existsSync(path)))(
     const issues:string[]=[];
     for(const [name,path] of editions){
       const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
-      const policy=name==="warsh"||name==="qaloon"?NAFI_ALIGNMENT_POLICY:name==="shubah"?SHUBAH_ALIGNMENT_POLICY:
+      const policy=name==="warsh"?NAFI_ALIGNMENT_POLICY:name==="qaloon"?QALOON_ALIGNMENT_POLICY:name==="shubah"?SHUBAH_ALIGNMENT_POLICY:
         name==="susi"?SOOSI_ALIGNMENT_POLICY:name==="duri"?DOORI_ALIGNMENT_POLICY:undefined;
       for(let surah=1;surah<=114;surah++){
         const target:Entry[]=[],source:Entry[]=[];

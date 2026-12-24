@@ -88,3 +88,30 @@ it.skipIf(!corpus)("flags the connected combination disputed in Ghayth", () => {
   expect(first?.confidence).toBe("flagged");
   expect(first?.derivation).toContain("teacher forbids");
 });
+
+it.skipIf(!corpus)("offers only badal lengths compatible with a later four-count first alif", () => {
+  // Ghayth, Yūnus pp. 294–296. Only the middle group of āman-tum
+  // permits four on the first alif. A pause at bihi separates the groups.
+  const riwayah = { ...WARSH_AZRAQ, alanIbdalLength: 4 as const };
+  const earlier = (stopAt?: number) => annotateVerse(10,51,{ corpus:corpus!,riwayah,
+    ...(stopAt === undefined ? {} : { stopAt }) }).annotations.find(a =>
+      a.rule === "madd-badal" && !a.citation.lines.includes(193))!;
+  expect(earlier().wajh).toEqual({ selected:"4 ḥarakāt", options:["4 ḥarakāt"] });
+  expect(earlier(5).wajh).toEqual({ selected:"4 ḥarakāt", options:["4 ḥarakāt","6 ḥarakāt"] });
+  expect(() => annotateVerse(10,51,{ corpus:corpus!, riwayah:{...riwayah,maddBadal:6} })).toThrow(/maddBadal/);
+});
+
+it.skipIf(!corpus)("distinguishes al-Budūr's medium, long, short reading from Ghayth's objection", () => {
+  // Al-Budūr, Yūnus, case 3 explicitly allows this one. Ghayth
+  // pp. 295–296 lists it among the additions refused by his teacher.
+  const riwayah = { ...WARSH_AZRAQ, alanIbdalLength: 6 as const };
+  for (const [ayah,stopAt] of [[51,undefined],[51,5],[91,undefined]] as const) {
+    const first = annotateVerse(10,ayah,{ corpus:corpus!,riwayah,...(stopAt === undefined ? {} : { stopAt }) })
+      .annotations.find(a=>a.rule==="hamzatayn-kalima"&&a.citation.lines.includes(193))!;
+    if(ayah===51 && stopAt===undefined) {
+      expect(first.confidence).toBe("flagged");
+      expect(first.derivation).toContain("al-Budūr");
+      expect(first.derivation).toContain("Ghayth");
+    } else expect(first.confidence).toBe("certain");
+  }
+});

@@ -10,11 +10,8 @@ export const STOP_HA_FORMS = new Set([
   // Context-checked Warsh spellings whose aligned independent source uses
   // a different orthography or cannot be aligned word for word.
   "اتيه", "تكفروه", "توتوه", "رسلته", "نوخره", "ترزقنه", "لفتيته", "صحبه", "يستذنوه", "وناابجانبه", "فسنوتيه",
-]);
-
-// Additional possessive/object forms checked against the independent aligned
-// Tanzil text. Al-Wāfī 374–375 supplies their stop-vowel alternatives.
-export const STOP_HA_ALIGNED_FORMS = new Set([
+  // Other possessive/object forms checked against the independent aligned
+  // Tanzil text. Al-Wāfī 374–375 supplies their stop-vowel alternatives.
   "بمزحزحه", "فامتعه", "اضطره", "اثمه", "فحسبه", "بولده", "وااتيه", "تاخذه",
   "ياوده", "واصابه", "يتخبطه", "وليه", "اجله", "فنادته", "لتحسبوه", "تقاته",
   "تلقوه", "تاكله", "فنبذوه", "فردوه", "لعلمه", "فجزااه", "بيته", "يدركه",

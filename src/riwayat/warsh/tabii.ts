@@ -57,7 +57,12 @@ export function naturalMadd(verse: TokenizedVerse, opts: AnnotateOptions, existi
     // The inclination rule independently identifies the sounded alif even
     // when the edition does not write its governing fatḥah. Its inclination
     // is not itself a numeric length; the ordinary madd still needs a count.
-    const inclinedVowel = [ALEF,DAGGER_ALIF,ALEF_MAKSURA].includes(madd.base) && next?.base!==DAGGER_ALIF &&
+    // A full final yāʾ can also be the seat of a restored alif. Require
+    // the stop, preceding fatḥah and the independently derived inclination.
+    // A true long ī after kasrah and a consonantal yāʾ are separate cases.
+    const restoredAlif = stopped && !next && madd.base === YEH && previous?.vowel === "fatha" &&
+      !madd.vowel && !madd.sukun && !madd.tanwin && !madd.shadda;
+    const inclinedVowel = (restoredAlif || [ALEF,DAGGER_ALIF,ALEF_MAKSURA].includes(madd.base)) && next?.base!==DAGGER_ALIF &&
       existing.some(a=>["taqlil","dhawat-al-ya","fath-ra","imala-kubra"].includes(a.rule) &&
         a.range[0]<=madd.start && a.range[1]>=madd.end);
     const silentWaslOnly=both && existing.some(a=>a.rule==="silent"&&a.appliesIn==="wasl"&&a.range[0]<=madd.start&&madd.start<a.range[1]);

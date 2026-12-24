@@ -119,7 +119,12 @@ export async function letterLedger(riwayah: RiwayahParams = WARSH_AZRAQ): Promis
             ["dhawat-al-ya","taqlil","fath-ra","imala-kubra"].includes(a.rule) && a.range[0]<=letter.start && a.range[1]>=letter.end);
           const boundaryPause=word.index===tokens.words.length-1 && i===word.letters.length-1 && [SMALL_WAW,SMALL_YEH].includes(letter.base) &&
             !!previous && [HEH,MEEM].includes(previous.base) && (mode==="stop"||!sameSurah);
-          const endingAlif = letter.base===ALEF_MAKSURA && i===word.letters.length-1 && previous?.vowel==="fatha" && !letter.sukun && !letter.tanwin;
+          // The aligned final maqṣūrah, with or without a dagger alif, identifies
+          // endings written on full yāʾ, independently of the madd pass.
+          const originalAlif = sourceLetters?.at(-1)?.base===ALEF_MAKSURA ||
+            sourceLetters?.at(-1)?.base===DAGGER_ALIF && sourceLetters.at(-2)?.base===ALEF_MAKSURA;
+          const endingAlif = (letter.base===ALEF_MAKSURA || letter.base===YEH && originalAlif) &&
+            i===word.letters.length-1 && previous?.vowel==="fatha" && !letter.sukun && !letter.tanwin && !letter.vowel && !letter.shadda;
           // Qaṣr in sawʾāt describes unextended līn, not a separately
           // counted long vowel (al-Wāfī on 182). Its annotation includes the
           // following hamzah, but its initial wāw must not become a madd

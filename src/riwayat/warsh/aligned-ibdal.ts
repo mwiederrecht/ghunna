@@ -11,8 +11,9 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
   const canonical = (cp: number) => [ALEF, ALEF_HAMZA_ABOVE, ALEF_HAMZA_BELOW, HAMZAT_WASL, DAGGER_ALIF].includes(cp) ? ALEF : [YEH, ALEF_MAKSURA, 0x06d2].includes(cp) ? YEH : cp;
   for (const word of verse.words) {
     const target = word.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
-    const ref=opts.verseRef;
-    const disputed=word.index===2 && (ref?.surah===90&&ref.ayah===20 || ref?.surah===104&&ref.ayah===8);
+    // The lexical ruling at 1114 applies to both occurrences. Line 220
+    // explains the two possible roots in the discussion of al-Sūsī.
+    const disputed = target.map(l => String.fromCodePoint(l.base)).join("") === "موصدة";
     if(disputed&&target.length===5&&target[0]?.base===MEEM&&target[0].vowel==="damma"&&
       target[1]?.base===WAW&&!target[1].vowel&&!target[1].shadda){
       const letter=target[1];
@@ -20,7 +21,7 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
         const name={arabic:"إبدال الهمز",transliteration:"ibdāl al-hamz",english:"substitution of a hamzah"};
         out.push({rule:"ibdal-hamzah",name,range:[letter.start,letter.end],
           trigger:{letters:chars.slice(letter.start,letter.end).join(""),description:name.english},
-          derivation:"Nāfiʿ reads this form without hamzah; its derivation from hamzah or wāw is disputed",
+          derivation:"Nāfiʿ reads a sākin wāw here (1114). Only the analysis as hamzah substitution is uncertain. Al-Wāfī on 220 distinguishes the roots āṣada and awṣada when discussing al-Sūsī",
           citation:{text:"shatibiyyah",lines:[220,1114]},waqfDependent:false,confidence:"flagged"});
       }
       continue;
@@ -36,6 +37,15 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
     if (!source) continue;
     const original = source.letters.filter(l => ![SMALL_WAW, SMALL_YEH].includes(l.base));
     if (target.length !== original.length) continue;
+    // The checks below use the prefix, the preceding vowel, the root and
+    // the remainder. Every position they consult must have a counterpart.
+    if (!opts.alignedSourceWords?.[word.index] && spelling) {
+      const grouped = spelling.target[0]!.word;
+      if (grouped.letters.length !== word.letters.length || grouped.letters.some((l,i) =>
+          l.base !== word.letters[i]!.base) || !target.every((letter,i) =>
+            spelling.letterPairs?.some(([tw,tl,sw,sl]) => tw === 0 && sw === 0 &&
+              word.letters[tl] === letter && source.letters[sl] === original[i]))) continue;
+    }
     // These are lexical farsh readings, rather than the general rule for a
     // sākin first radical. Wāfī on 1081 gives more than one etymology for
     // sāla; its spelling and sound are fixed, but its derivation is not.
@@ -55,10 +65,6 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
     }
     for (let i = 1; i < original.length; i++) {
       const hamza = original[i]!, letter = target[i]!;
-      // A spelling group is not itself a letter correspondence. Require
-      // its established pair before using the source hamzah at this index.
-      if (!opts.alignedSourceWords?.[word.index] && spelling && !spelling.letterPairs?.some(
-        ([tw,tl,sw,sl]) => tw===0 && sw===0 && word.letters[tl]===letter && source.letters[sl]===hamza)) continue;
       const before=original[i-1]?.vowel;
       const replacement = before === "fatha" && [ALEF,DAGGER_ALIF].includes(letter.base) ? "alif" :
         before === "damma" && letter.base === WAW ? "wāw" : undefined;

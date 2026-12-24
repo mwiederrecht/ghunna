@@ -80,6 +80,12 @@ These are positional correspondences only. In particular, no group lends
 source vowels to another reading, and the separately sourced stop/start rules
 decide how a paired letter is pronounced at a stop.
 
+## Qālūn and split words
+
+The Qālūn audit uses `QALOON_ALIGNMENT_POLICY`. Of 118 target words without a one-word match, 106 have a separate reading, ten belong to six divided or joined phrases and two have different spellings (7:136 and 39:66). The ten comprise four phrases with a reading difference (7:97, 37:17, 40:26 and 56:51) plus two changes of division alone (15:32 and 72:16). The policy preserves Qālūn’s sākin wāw at 7:97, 37:17 and 56:51 (al-Wāfī on 692 and 995–996). Each of those three groups has two target words and one source word. Source vowels remain unavailable to the one-word API. This policy is for alignment only.
+
+## Exclusions from positional comparison
+
 The five *aligned-ibdāl* exclusions are decisions, not five unanswered
 reading questions. At 4:151@111 and 48:10@206, al-Wāfī gives Nāfiʿ's nūn
 against Ḥafṣ's yāʾ (611–612 and 1041), and the separate substitution rule

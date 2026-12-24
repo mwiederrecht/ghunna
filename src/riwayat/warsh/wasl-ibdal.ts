@@ -36,7 +36,9 @@ export function waslIbdal(verse: TokenizedVerse, opts: AnnotateOptions): Annotat
     const knownShape = third?.base === TEH || (third?.base === THAL && fourth?.base === NOON);
     if (!anchored && (source || !knownShape)) continue;
     const stopped = opts.stopAt === word.index || (word.index === verse.words.length - 1 && opts.mode === "stop");
-    const both = word.index === verse.words.length - 1 && opts.mode === "both" && opts.stopAt !== word.index;
+    // Only a stop on the immediately following consonant can introduce
+    // ʿāriḍ (176). The initial vowel of uʾtumina survives a stop on its nūn.
+    const beforeStop = stopped && !fourth;
     const rawm = opts.riwayah?.stopVowel === "rawm" && originalStopVowel(word, opts.riwayah?.stopHaKinayah);
     if (!fresh) {
       const previous = word.index > 0 ? verse.words[word.index - 1] : opts.precedingText ?
@@ -52,9 +54,9 @@ export function waslIbdal(verse: TokenizedVerse, opts: AnnotateOptions): Annotat
         derivation: `in connection the connecting hamzah drops and the sākin first radical is replaced by ${sound} matching the preceding ${vowel}`,
         citation, waqfDependent: true, confidence });
       const madd = { arabic: "المد الطبيعي", transliteration: "madd ṭabīʿī", english: "natural lengthening" };
-      if (!stopped || rawm) out.push({ rule: "madd-tabii", name: madd, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: madd.english },
+      if (!beforeStop || rawm) out.push({ rule: "madd-tabii", name: madd, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: madd.english },
         derivation: `in connection the substituted ${sound} has its natural two-count length after the preceding ${vowel}`,
-        citation: { text: "shatibiyyah", lines: [168, 214] }, waqfDependent: true, confidence, counts: 2, ...(both && !rawm ? { appliesIn: "wasl" as const } : {}) });
+        citation: { text: "shatibiyyah", lines: [168, 214] }, waqfDependent: true, confidence, counts: 2 });
       continue;
     }
     const trigger = chars.slice(replacement.start, replacement.end).join("");
@@ -65,9 +67,9 @@ export function waslIbdal(verse: TokenizedVerse, opts: AnnotateOptions): Annotat
       derivation: "after the connecting hamzah at a fresh start, the sākin root hamzah is replaced by the corresponding madd letter",
       citation, waqfDependent: true, confidence });
     const madd = { arabic: "مد البدل", transliteration: "madd badal", english: "substitute lengthening" };
-    if (!stopped || rawm) out.push({ rule: "madd-badal", name: madd, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: madd.english },
+    if (!beforeStop || rawm) out.push({ rule: "madd-badal", name: madd, range: [replacement.start, replacement.end], trigger: { letters: trigger, description: madd.english },
       derivation: "this badal after a newly pronounced hamzat al-waṣl is restricted to two counts",
-      citation, waqfDependent: true, confidence, counts: 2, wajh: { selected: "2 ḥarakāt", options: ["2 ḥarakāt"] }, ...(both && !rawm ? { appliesIn: "wasl" as const } : {}) });
+      citation, waqfDependent: true, confidence, counts: 2, wajh: { selected: "2 ḥarakāt", options: ["2 ḥarakāt"] } });
   }
   return out;
 }

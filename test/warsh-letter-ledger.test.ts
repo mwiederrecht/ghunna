@@ -98,6 +98,17 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
     // The class-by-class comparison adds 568 omitted maqṣūrah alifs and
     // the hamzah of aw-amina per mode; five unextended sawʾāt wāws are
     // correctly līn rather than long vowels (al-Wāfī on 182, 335–336, 692).
+    // 872–873. The alif at 20:11 stays long before wāw.
+    expect(result.locations["silent-annotation"]?.["79:16:continue"]).toContain(54);
+    for (const mode of ["continue", "stop"])
+      expect(result.locations["vocalized-consonant-candidate"]?.[`20:12:${mode}`]).toContain(1);
+    // 307, 315, 335–336. The full yāʾ seats are silent in connection
+    // and long at a stop. Reversing only these four stopped classes and
+    // the three Ṭuwā changes above reproduces the prior ledger digest.
+    for (const [ref,offset] of [["87:1",34],["87:11",28],["92:15",35],["92:17",27]] as const) {
+      expect(result.locations["silent-annotation"]?.[`${ref}:continue`]).toContain(offset);
+      expect(result.locations["long-vowel-with-ruling"]?.[`${ref}:stop`]).toContain(offset);
+    }
     expect(createHash("sha256").update(renderLedger(result)).digest("hex"))
-      .toBe("446c7c0dbb773d807c0155788d916c2c4688c8c40f0b810ad9ef39b4032c813d");
+      .toBe("1b124ea938cbd850077fc782f260114037144ea488ca21418db4d18ec7077f94");
   }, 180_000);

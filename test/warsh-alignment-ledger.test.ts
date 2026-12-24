@@ -56,7 +56,11 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
         "33:14:8:continue:maddah-sign","33:14:8:stop:maddah-sign",
       ]);
     }
-    const known=new Set(["weak alignment","different verse numbering; cause unresolved","different stop position in verse","divine-name written-length convention","anā before qaṭʿ difference","līn-mahmūz lengthening present","inclination annotation present","changed hamzah annotation present","ṣilah or yāʾ annotation present","unclassified"]);
+    const restored = "restored alif on full yāʾ with two counts and verse-ending taqlīl (168, 307, 315, 335–336)";
+    expect(result.differences.filter(d=>d.evidence===restored).map(d=>d.ref)).toEqual([
+      "87:1:3:stop","87:11:1:stop","92:15:3:stop","92:17:1:stop",
+    ]);
+    const known=new Set([restored,"weak alignment","different verse numbering; cause unresolved","different stop position in verse","divine-name written-length convention","anā before qaṭʿ difference","līn-mahmūz lengthening present","inclination annotation present","changed hamzah annotation present","ṣilah or yāʾ annotation present","unclassified"]);
     expect(result.differences.every(d=>(known.has(d.evidence)||d.evidence.startsWith("farsh ")||d.evidence.startsWith("weak alignment; ")||d.evidence.startsWith("sakt boundary")||d.evidence.startsWith("Ḥafṣ output retains")||d.evidence.startsWith("moving final yāʾ")||d.evidence.startsWith("stop ʿiwaḍ after")||d.evidence.startsWith("changed hamzah and mīm ṣilah")||d.evidence.startsWith("inclination and opened possessive yāʾ")||d.evidence.startsWith("opened possessive yāʾ")||d.evidence.startsWith("mīm ṣilah before qaṭʿ")||d.evidence.startsWith("additional yāʾ in connection")||d.evidence.startsWith("pronominal hāʾ linkage")||d.evidence.startsWith("sākin first-radical hamzah")||d.evidence.startsWith("sākin hamzah replacement and additional yāʾ")||d.evidence.startsWith("second cross-word hamzah")||d.evidence.startsWith("second same-word hamzah replaced")||d.evidence.startsWith("same long vowel, represented by an inclination-family annotation")) && d.target!==d.hafs)).toBe(true);
     const broad=new Set(["changed hamzah annotation present","ṣilah or yāʾ annotation present","inclination annotation present","unclassified"]);
     expect(result.differences.filter(d=>broad.has(d.evidence))).toEqual([]);

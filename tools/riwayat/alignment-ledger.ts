@@ -280,6 +280,16 @@ export async function alignmentLedger():Promise<AlignmentLedger> {
           const differentStopPosition=mode==="stop"&&
             (target[i+1]?.ayah!==w.ayah)!==(source[pair.sourceIndex+1]?.ayah!==h.ayah);
           const hLast=h.word.letters.at(-1),hPrevious=h.word.letters.at(-2);
+          // The source spelling establishes the long alif even when its
+          // Ḥafṣ output supplies no length. Verify the two word endings,
+          // the next waṣl and both target annotations independently.
+          const restoredAlif = mode==="stop" && wn===hn+1 && !differentStopPosition &&
+            nextTarget?.ayah!==w.ayah && nextSource?.word.letters[0]?.base===HAMZAT_WASL &&
+            tLast?.base===YEH && tBefore?.vowel==="fatha" && hLast?.base===ALEF_MAKSURA &&
+            hPrevious?.vowel==="fatha" && tBefore.base===hPrevious.base &&
+            wa.some(a=>a.rule==="taqlil" && a.range[1]===tLast.end && a.citation.lines.includes(335)) &&
+            wa.some(a=>a.rule==="madd-tabii" && a.range[0]===tLast.start && a.counts===2) &&
+            !ha.some(a=>a.rule.startsWith("madd-") && a.range[0]<=hLast.start && a.range[1]>=hLast.end);
           const hafsStopSila=mode==="stop"&&wn<hn&&target[i+1]?.ayah!==w.ayah&&source[pair.sourceIndex+1]?.ayah!==h.ayah&&
             !!hLast&&[SMALL_WAW,SMALL_YEH].includes(hLast.base)&&hPrevious?.base===HEH&&
             ha.some(a=>a.rule==="madd-tabii"&&a.range[0]===hLast.start);
@@ -301,6 +311,7 @@ export async function alignmentLedger():Promise<AlignmentLedger> {
           const weakEvidence=sourceProof==="unavailable"?"":sourceProof==="different"?"; Ḥafṣ source forms differ":
             sourceProof==="exact"?"; Ḥafṣ normalized source features agree":`; Ḥafṣ source sign explains spelling (${sourceProof})`;
           const evidence=pair.strength==="weak"?`weak alignment${weakEvidence}${weakCandidate?`; ${weakCandidate}`:""}`:
+            restoredAlif?"restored alif on full yāʾ with two counts and verse-ending taqlīl (168, 307, 315, 335–336)":
             differentStopPosition?"different stop position in verse":multiple ?? farsh ?? (divine && wn>hn?"divine-name written-length convention":
             boundaryIwad?"sakt boundary with stop ʿiwaḍ (Shāṭibiyyah 103–104)":
             boundarySila?"sakt boundary suppresses ṣilah (Shāṭibiyyah 103–104, 158–159)":

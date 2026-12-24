@@ -16,6 +16,10 @@ describe("Warsh two hamzahs across words", () => {
     }
     expect(annotate("جَآءَ احَدٞ", { riwayah: { ...WARSH_AZRAQ, doubleHamzaWords: "tashil" } }).find((a) => a.rule === "hamzatayn-kalimatayn")?.wajh?.selected).toBe("tashil");
   });
+  it("uses the same default for matching vowels whether the second kasrah is written or omitted", () => {
+    for (const text of ["السَّمَاءِ الَّا", "السَّمَاءِ اِلَّا"])
+      expect(rules(text)[0]?.wajh?.selected).toBe("ibdal");
+  });
   it("distinguishes the vowel combinations", () => {
     expect(rules("وَجَآءَ ا۪خْوَةُ")[0]?.wajh?.selected).toBe("tashil");
     expect(rules("جَآءَ اُ۟مَّةٗ")[0]?.wajh?.selected).toBe("tashil");

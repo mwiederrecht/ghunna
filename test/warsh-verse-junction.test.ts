@@ -9,6 +9,11 @@ import { annotateVerse } from "../src/verse.js";
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 const corpus = existsSync(path) ? loadRiwayahCorpus(JSON.parse(readFileSync(path, "utf8"))) : undefined;
 describe.skipIf(!corpus)("Warsh verse and sūrah junctions", () => {
+  it("rejects invalid opening and boundary parameters even away from their sites", () => {
+    const options = { corpus: corpus!, riwayah: WARSH_AZRAQ };
+    expect(() => annotateVerse(1, 1, { ...options, openingMimAllah: 4 as 2 })).toThrow(/openingMimAllah/);
+    expect(() => annotateVerse(1, 1, { ...options, previousSurahWasl: 0 as unknown as boolean })).toThrow(/previousSurahWasl/);
+  });
   it("derives the last-word rule on reported joined sites, and omits it at a stop", () => {
     for (const [surah, ayah, rule] of [[2, 19, "idgham-bighunnah"], [4, 175, "idgham-bighunnah"], [104, 9, "naql"]] as const) {
       const riwayah = { ...WARSH_AZRAQ, surahBoundary: "wasl" as const };

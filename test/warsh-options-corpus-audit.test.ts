@@ -120,7 +120,12 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
   // classes account for these totals. The natural alifs follow al-Wāfī on
   // 168–170; the 568 dropped maqṣūrah alifs follow 335–336, and aw-amina
   // follows 226 and 692. The comparison covers all verses and three modes.
-  expect.soft(defaultTotals).toEqual({continue:153437,stop:154549,both:161391});
+  // 872–873 removes both projections of the spurious Ṭuwā merger
+  // at 20:11 → 12. Only the incoming projection was present in stop.
+  // At 79:16, silent replaces hamzat-wasl one for one (335–336).
+  // 87:1,11 and 92:15,17 each restore one inclined alif of two counts
+  // at a stop (168–170, 307, 315, 335–336), also present in both.
+  expect.soft(defaultTotals).toEqual({continue:153437-2,stop:154549-1+4,both:161391-2+4});
   for(const [i,spec] of cases.entries()){
     const actual=found[i]!;const label=`${spec.key}=${spec.value} (${spec.mode})`;
     expect.soft(actual.verses,label).toBe(spec.verses);expect.soft(actual.ranges,label).toBe(spec.ranges);

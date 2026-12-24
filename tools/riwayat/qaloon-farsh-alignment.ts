@@ -1,3 +1,6 @@
+import type { AlignmentPolicy } from "../../src/riwayat/common/verse-alignment.js";
+import { NAFI_ALIGNMENT_POLICY } from "../../src/riwayat/warsh/aligned-farsh.js";
+
 /** Qālūn differences independently checked against al-Wāfī on these
  * Shāṭibiyyah lines. References are sūrah:āyah:zero-based word. */
 import type { FarshWordDifference, WordDivisionDifference } from "./warsh-farsh-alignment.js";
@@ -27,3 +30,24 @@ export const QALOON_WORD_DIVISION_DIFFERENCES:readonly WordDivisionDifference[] 
   {target:["37:17:0","37:17:1"],hafs:["37:17:0"],kind:"farsh-and-division",shatibiyyah:"995-996"},
   {target:["56:51:0","56:51:1"],hafs:["56:48:0"],kind:"farsh-and-division",shatibiyyah:"995-996"},
 ];
+
+const position = (ref: string) => {
+  const [, ayah, index] = ref.split(":").map(Number);
+  return { ayah: ayah!, index: index! };
+};
+
+/** Qālūn has sākin wāw in both aw ābāʾunā phrases (996), unlike
+ * Warsh. In aw amina (692) both have underlying sukūn but only Warsh
+ * transfers the following vowel. Pair positions without borrowing vowels. */
+export const QALOON_ALIGNMENT_POLICY: AlignmentPolicy = {
+  ...NAFI_ALIGNMENT_POLICY,
+  wordGroups(surah) {
+    const shared = NAFI_ALIGNMENT_POLICY.wordGroups!(surah).filter(g =>
+      g.kind === "orthographic" || g.kind === "reading-and-division" || g.allowDifferentLetters);
+    const divisions = QALOON_WORD_DIVISION_DIFFERENCES.filter(g => g.target[0]!.startsWith(`${surah}:`));
+    return [...shared, ...divisions.map(g => ({
+      target: g.target.map(position), source: g.hafs.map(position),
+      kind: g.kind === "division" ? "division" as const : "reading-and-division" as const,
+    }))];
+  },
+};

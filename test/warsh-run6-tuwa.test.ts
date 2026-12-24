@@ -18,3 +18,19 @@ it.skipIf(!existsSync(path))("does not lengthen the consonantal wāw of ṭuwā"
   const near=annotateVerse(2,59,{riwayah:WARSH_AZRAQ,corpus}),w=tokenize(near.text,{profile:"kfgqpc"}).words.find(w=>[...near.text].slice(w.start,w.end).join("").includes("مُوس"))!;
   expect(near.annotations.some(x=>x.rule==="madd-tabii"&&x.range[0]===w.letters[1]!.start&&x.counts===2)).toBe(true);
 });
+
+it.skipIf(!existsSync(path))("follows Nāfiʿ’s untanwīned Ṭuwā on both sides of each junction (872–873)",()=>{
+  const corpus=loadRiwayahCorpus(JSON.parse(readFileSync(path,"utf8")));
+  for(const [s,a] of [[20,11],[79,16]] as const){
+    const opts={corpus,riwayah:WARSH_AZRAQ};
+    const joined=annotateVerse(s,a,opts), next=annotateVerse(s,a+1,opts);
+    const end=tokenize(joined.text,{profile:"kfgqpc"}).words.at(-1)!.letters.at(-1)!;
+    const ending=joined.annotations.filter(x=>x.range[0]===end.start);
+    // Before wa- the alif sounds. Before idhhab it drops (335–336).
+    expect(ending.map(x=>x.rule)).toEqual([s===20?"madd-tabii":"silent"]);
+    if(s===20) expect(ending[0]?.counts).toBe(2);
+    expect(next.annotations.some(x=>x.rule==="idgham-bighunnah"&&x.range[0]===tokenize(next.text,{profile:"kfgqpc"}).words[0]!.letters[0]!.start)).toBe(false);
+    const stop=annotateVerse(s,a,{...opts,mode:"stop"});
+    expect(stop.annotations.filter(x=>x.range[0]===end.start).map(x=>[x.rule,x.counts])).toEqual([["madd-tabii",2]]);
+  }
+});

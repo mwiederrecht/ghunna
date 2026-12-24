@@ -4,7 +4,7 @@ import { tanwinSkeleton } from "../common/tanwin-key.js";
 import { waslFormKey } from "../common/wasl-key.js";
 import { WASL_PLURAL_FORMS } from "./wasl-plural-lexicon.js";
 import { PLURAL_OBJECT_STEMS } from "./plural-object-forms.js";
-import { STOP_HA_ALIGNED_FORMS, STOP_HA_FORMS } from "./stop-ha-forms.js";
+import { STOP_HA_FORMS } from "./stop-ha-forms.js";
 import { STOP_VOWEL_EVIDENCE } from "./stop-vowel-evidence.js";
 import { stopVowelFormKey } from "./stop-vowel-key.js";
 
@@ -184,7 +184,7 @@ export function pronominalHaStop(word: Word): { letter: Letter; vowel: "damma" |
   // hāʾ, as in anzalnāhu (al-Ghayth, Sūrat al-Qadr).
   const naSuffix = !!before && [ALEF, DAGGER_ALIF].includes(before.base) &&
     !before.vowel && !before.tanwin && beforeWaw?.base === NOON && beforeWaw.vowel === "fatha";
-  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || STOP_HA_FORMS.has(key) || STOP_HA_ALIGNED_FORMS.has(key) || knownHaWithPrefix(key);
+  const known = inna || questionLahu || pluralVerb || compoundSuffix || naSuffix || STOP_HA_FORMS.has(key) || knownHaWithPrefix(key);
   if (!letter || letter.base !== HEH || !known || (letter.vowel !== "damma" && letter.vowel !== "kasra")) return null;
   if (!before) return null;
   const restricted = before.vowel === "damma" || before.vowel === "kasra" ||

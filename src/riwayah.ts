@@ -46,7 +46,7 @@ export interface RiwayahParams {
   nakhluqkum?: "complete" | "partial";
   /** Treatment of the second open hamzah in one word. */
   doubleHamzaFath?: "ibdal" | "tashil";
-  /** Matching vowels in two words: omit to follow the written form. */
+  /** Matching vowels across words. Defaults to ibdāl (206–207). */
   doubleHamzaWords?: "ibdal" | "tashil";
   /** Special third reading in hāʾulāʾi in at 2:30 (Madani count). */
   haulaiIn?: "ibdal" | "tashil" | "ibdal-ya";

@@ -14,7 +14,7 @@ import { restoredInitialQatOnset, restoredQatOnset } from "../src/riwayat/warsh/
 const path = "vendor/riwayat/kfgqpc/warsh/warshData_v10.json";
 
 it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agrees at verse ends", async () => {
-  const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no: number; aya_no: number }[];
+  const rows = JSON.parse(readFileSync(path, "utf8")) as { sura_no: number; aya_no: number; aya_text: string }[];
   const corpus = loadRiwayahCorpus(rows);
   const tanzil = new Map(CORPUS_LINES.split("\n").map(line => {
     const first = line.indexOf("|"), second = line.indexOf("|", first + 1);
@@ -116,7 +116,8 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
       const maq = stopWord.letters.at(-1), nextWord = words[index + 1], originalWord = source?.[index];
       for (const inclination of stopped.annotations.filter(a=>["taqlil","dhawat-al-ya","fath-ra"].includes(a.rule) &&
         a.range[0]>=stopWord.start && a.range[1]<=stopWord.end && a.appliesIn!=="wasl")) {
-        const vowel=stopWord.letters.filter(l=>[ALEF,ALEF_MAKSURA,DAGGER_ALIF].includes(l.base) &&
+        const vowel=stopWord.letters.filter((l,i)=>([ALEF,ALEF_MAKSURA,DAGGER_ALIF].includes(l.base) ||
+          l.base===YEH && l===maq && stopWord.letters[i-1]?.vowel==="fatha") &&
           inclination.range[0]<=l.start && inclination.range[1]>=l.end && !l.vowel && !l.tanwin && !l.shadda).at(-1);
         if (!vowel) continue;
         inclinedStopVowels++;
@@ -320,7 +321,12 @@ it.skipIf(!existsSync(path))("keeps remote words unchanged at every stop and agr
   console.log("Verse-end stop annotations:", endingCounts);
   console.log("Flagged verse-end vowel contexts:", flaggedEndings);
   expect(failures).toEqual([]);
-  expect(stops).toBe(77427);
+  // Independently count whitespace fields containing a base letter,
+  // excluding verse numbers and detached pause signs in the supplied text.
+  const textWords = rows.reduce((total, row) => total + row.aya_text.split(/\s+/u)
+    .filter(field => /[\u0621-\u063a\u0641-\u064a]/u.test(field)).length, 0);
+  expect(textWords).toBe(77427);
+  expect(stops).toBe(textWords);
   expect(freshFailures).toEqual([]);
   expect(firstWordWaslChecked).toBeGreaterThan(0);
   expect(restoredQatChecked).toBeGreaterThan(0);

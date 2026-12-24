@@ -138,11 +138,17 @@ describe.skipIf(!corpus)("stop and fresh-start corrections", () => {
     expect(relaxed?.wajh?.options).toEqual(["2 ḥarakāt", "4 ḥarakāt", "6 ḥarakāt"]);
   });
   it("offers both rāʾ weights where the additional yāʾ is omitted", () => {
-    for (const [s,a] of [[54,16],[89,4]] as const) {
+    for (const [s,a] of [[54,16],[54,18],[54,21],[54,30],[54,37],[54,39],[89,4]] as const) {
       const w = wordAt(s,a,w => w.letters.at(-1)?.base === SMALL_YEH && w.letters.at(-2)?.base === REH);
       const ra = w.letters.at(-2)!;
       const ann = stop(s,a,w).find(x => (x.rule === "ra-tarqiq" || x.rule === "ra-tafkhim") && x.range[0] === ra.start);
       expect(ann?.wajh?.options, `${s}:${a}`).toEqual(expect.arrayContaining(["tarqiq", "tafkhim"]));
+      expect(ann?.wajh?.selected).toBe(s===89 ? "tarqiq" : "tafkhim");
+      const light = (x: typeof ann) => x?.range[0]===ra.start && x.rule==="ra-tarqiq";
+      expect(annotateVerse(s,a,base).annotations.some(light)).toBe(true);
+      const rawm = { ...WARSH_AZRAQ, stopVowel: "rawm" as const };
+      expect(stop(s,a,w,rawm).find(light)?.wajh).toEqual({selected:"tarqiq",options:["tarqiq"]});
+      expect(() => stop(s,a,w,{...rawm,raZaidahStop:"tafkhim"})).toThrow(/rawm/);
       for (const selected of ["tarqiq", "tafkhim"] as const) {
         const choice = stop(s,a,w,{ ...WARSH_AZRAQ, raZaidahStop: selected })
           .find(x => (x.rule === "ra-tarqiq" || x.rule === "ra-tafkhim") && x.range[0] === ra.start);

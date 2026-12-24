@@ -46,6 +46,12 @@ it.skipIf(!existsSync(path))("substitutes a sākin first radical after the prece
   const unaligned=annotate(raw,{riwayah:WARSH_AZRAQ,startFresh:true});
   expect(unaligned.find(x=>x.rule==="ibdal-hamzah")?.confidence).toBe("flagged");
   expect(unaligned.find(x=>x.rule==="madd-badal")?.confidence).toBe("flagged");
+  // 174 fixes this badal to qaṣr even when ordinary badal is six.
+  const isolated=annotate(raw,{riwayah:{...WARSH_AZRAQ,maddBadal:6},startFresh:true,mode:"stop"});
+  expect(isolated.find(x=>x.rule==="madd-badal")).toMatchObject({counts:2,wajh:{options:["2 ḥarakāt"]}});
+  const stopped=annotateVerse(2,282,{riwayah:WARSH_AZRAQ,corpus,stopAt:15});
+  expect(stopped.annotations.filter(x=>x.rule.startsWith("madd-")&&x.range[0]===candidate.letters[1]!.start)
+    .map(x=>[x.rule,x.counts])).toEqual([["madd-tabii",2]]);
 });
 
 it.skipIf(!existsSync(path))("drops the preceding word's final madd in connection and restores it at a stop", () => {

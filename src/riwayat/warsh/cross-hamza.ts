@@ -56,7 +56,7 @@ export function crossHamza(verse: TokenizedVerse, opts: AnnotateOptions): Annota
       (bighaiIn || preceding === "النساا" && third === "اتقيتن" || preceding === "للنبيا" && third === "اراد");
     let selected: string, options: string[], counts: number | undefined;
     if (same) {
-      selected = (haulaiIn ? haulaiChoice : undefined) ?? selectedSame ?? (second.vowel ? "tashil" : "ibdal");
+      selected = (haulaiIn ? haulaiChoice : undefined) ?? selectedSame ?? "ibdal";
       options = haulaiIn ? ["ibdal", "tashil", "ibdal-ya"] : ["ibdal", "tashil"];
       // In awliyāʾu ulāʾika the original long wāw follows the hamzah;
       // al-Wāfī treats the resulting vowel as short, not as a new lāzim.

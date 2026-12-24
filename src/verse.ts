@@ -99,6 +99,9 @@ export function annotateVerse(
   const followingText = nextInSurah ?? (nextSurahText !== undefined && boundaryChoice === "wasl" ? nextSurahText :
     opts.basmalah?.afterSurah === "join" ? opts.basmalah.text : undefined);
   let previousSurahLast = 0;
+  if (riwayah.inputProfile === "kfgqpc" && opts.previousSurahWasl !== undefined && typeof opts.previousSurahWasl !== "boolean") {
+    throw new RangeError("previousSurahWasl must be true or false");
+  }
   if (opts.previousSurahWasl) {
     if (riwayah.inputProfile !== "kfgqpc" || !opts.corpus || ayah !== 1 || surah <= 1 || opts.startFresh) {
       throw new RangeError("previousSurahWasl requires a non-fresh first verse and a preceding Warsh sūrah");

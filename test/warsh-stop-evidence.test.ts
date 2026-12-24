@@ -1,10 +1,16 @@
+import { ALEF, WAW } from "../src/chars.js";
+import { CORPUS_LINES } from "../src/corpus-data.js";
+import { waslFormKey } from "../src/riwayat/common/wasl-key.js";
+import { PLURAL_OBJECT_STEMS } from "../src/riwayat/warsh/plural-object-forms.js";
+import { STOP_VOWEL_EVIDENCE } from "../src/riwayat/warsh/stop-vowel-evidence.js";
+import { stopVowelFormKey } from "../src/riwayat/warsh/stop-vowel-key.js";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { annotate } from "../src/engine.js";
 import { WARSH_AZRAQ } from "../src/riwayah.js";
 import { loadRiwayahCorpus } from "../src/riwayat/common/kfgqpc-corpus.js";
 import { tanwinSkeleton } from "../src/riwayat/common/tanwin-key.js";
-import { pronominalHaStop } from "../src/riwayat/warsh/stop-vowel.js";
+import { pronominalHaStop, soundedFollowingOnset } from "../src/riwayat/warsh/stop-vowel.js";
 import { tokenize } from "../src/tokenizer.js";
 import { annotateVerse } from "../src/verse.js";
 
@@ -464,3 +470,22 @@ it.skipIf(!corpus)("offers the original vowel after a moving consonant even with
     }
   }
 });
+
+it("can reconstruct each plural stem and locate each cited ending before a sounded onset", () => {
+  const missingStems = new Set(PLURAL_OBJECT_STEMS);
+  const missingVowels = new Map(STOP_VOWEL_EVIDENCE);
+  for (const line of CORPUS_LINES.split("\n")) {
+    const [s, a, text] = line.split("|");
+    if (!text) continue;
+    const words = tokenize(text).words;
+    for (const word of words) {
+      if (word.letters.at(-1)?.base === ALEF && word.letters.at(-2)?.base === WAW)
+        missingStems.delete(waslFormKey({ ...word, letters: word.letters.slice(0, -1) }));
+      if (!soundedFollowingOnset(words[word.index + 1])) continue;
+      const key = stopVowelFormKey(word);
+      if (missingVowels.get(key) === `${s}:${a}`) missingVowels.delete(key);
+    }
+  }
+  expect([...missingStems]).toEqual([]);
+  expect([...missingVowels]).toEqual([]);
+}, 30_000);

@@ -9,7 +9,7 @@ import { alignedTanzilWords, alignmentTargetText } from "../../src/riwayat/commo
 import { NAFI_ALIGNMENT_POLICY } from "../../src/riwayat/warsh/aligned-farsh.js";
 import { tanwinSkeleton } from "../../src/riwayat/common/tanwin-key.js";
 import { WARSH_FARSH_WORD_DIFFERENCES, WARSH_ORTHOGRAPHIC_GAPS, WARSH_WORD_DIVISION_DIFFERENCES,type WordDivisionDifference } from "./warsh-farsh-alignment.js";
-import { QALOON_FARSH_WORD_DIFFERENCES, QALOON_WORD_DIVISION_DIFFERENCES } from "./qaloon-farsh-alignment.js";
+import { QALOON_ALIGNMENT_POLICY, QALOON_FARSH_WORD_DIFFERENCES, QALOON_WORD_DIVISION_DIFFERENCES } from "./qaloon-farsh-alignment.js";
 import { SHUBAH_ALIGNMENT_POLICY,SHUBAH_FARSH_WORD_DIFFERENCES, SHUBAH_WORD_DIVISION_DIFFERENCES } from "./shubah-farsh-alignment.js";
 import { DOORI_ALIGNMENT_POLICY,ABU_AMR_FARSH_WORD_DIFFERENCES,DOORI_FARSH_WORD_DIFFERENCES,SOOSI_FARSH_WORD_DIFFERENCES,ABU_AMR_WORD_DIVISION_DIFFERENCES,DOORI_WORD_DIVISION_DIFFERENCES,SOOSI_WORD_DIVISION_DIFFERENCES } from "./abu-amr-farsh-alignment.js";
 import { SOOSI_ALIGNMENT_POLICY } from "./soosi-alignment.js";
@@ -142,7 +142,7 @@ for (const [name,path] of Object.entries(files)) {
     for(let i=0;i<target.length;i++) {
       const pair=pairs[i],word=target[i]!,ref=`${surah}:${word.ayah}:${word.index}`;
       const apiWord=alignedTanzilWords(corpus,tanzil,surah,word.ayah,
-        name==="warsh"||name==="qaloon"?NAFI_ALIGNMENT_POLICY:name==="shouba"?SHUBAH_ALIGNMENT_POLICY:
+        name==="warsh"?NAFI_ALIGNMENT_POLICY:name==="qaloon"?QALOON_ALIGNMENT_POLICY:name==="shouba"?SHUBAH_ALIGNMENT_POLICY:
           name==="soosi"?SOOSI_ALIGNMENT_POLICY:name==="doori"?DOORI_ALIGNMENT_POLICY:undefined)?.[word.index];
       const sameCitedReading=name==="warsh"||name==="qaloon"&&sameNafiWord.has(ref);
       const sourceFits=(refs:readonly string[],grouped=false):boolean=>{

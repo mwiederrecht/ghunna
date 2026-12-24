@@ -20,6 +20,14 @@ export interface WarshJunctionOptions extends AnnotateOptions {
   junctionStart?: boolean;
 }
 
+/** Nāfiʿ has no tanwīn on the proper name Ṭuwā in either sūrah.
+ * The aligned Ḥafṣ ending has fatḥ tanwīn on wāw (872–873). */
+function tuwaAlif(word: Word, source: Word | undefined): boolean {
+  return !!source && tanwinSkeleton(word) === "طوي" && tanwinSkeleton(source) === "طوي" &&
+    word.letters[0]?.vowel === "damma" && source.letters[1]?.tanwin === "fath" &&
+    word.letters[2]?.base === ALEF_MAKSURA && !word.letters.some(l => l.tanwin);
+}
+
 /** Nūn sākinah or tanwīn at a supplied following-verse junction. Source
  * alignment can restore a tanwīn omitted by the KFGQPC spelling; outcome
  * hints and following shaddah are never used to select the rule. */
@@ -33,6 +41,7 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
   if (!last || !next || !nextWord) return [];
   const aligned = opts.alignedSourceWords?.[word.index];
   const original = aligned && tanwinSkeleton(aligned) === tanwinSkeleton(word) ? aligned : undefined;
+  if (tuwaAlif(word, original)) return [];
   const originalLast = original?.letters.at(-1), originalPrior = original?.letters.at(-2);
   const originalTanwin = originalLast?.tanwin ?? ([ALEF, ALEF_MAKSURA].includes(originalLast?.base ?? -1) ? originalPrior?.tanwin : null);
   const writtenTanwin = last.tanwin ?? ([ALEF, ALEF_MAKSURA].includes(last.base) ? prior?.tanwin : null);
@@ -130,14 +139,15 @@ export function verseFinalLongBeforeWasl(verse: TokenizedVerse, opts: WarshJunct
       tanwinSkeleton(word) !== tanwinSkeleton(source) || tanwinSkeleton(next) !== tanwinSkeleton(nextSource) ||
       nextSource.letters[0]?.base !== HAMZAT_WASL || openingWords(verse, opts).some(w => w.index === word.index)) return [];
   const letters = source.letters, last = letters.at(-1), prior = letters.at(-2), before = letters.at(-3);
-  if (!last || last.tanwin || prior?.tanwin) return [];
+  const tuwa = tuwaAlif(word, source);
+  if (!last || last.tanwin || prior?.tanwin && !tuwa) return [];
   let target = word.letters.at(-1);
   if (last.base === ALEF && prior?.base === WAW && before?.vowel === "damma" && !prior.vowel && !prior.shadda) {
     target = word.letters.at(-2); // the following written alif is a separator
     if (target?.base !== WAW) return [];
   } else if (last.base === DAGGER_ALIF && prior?.base === ALEF_MAKSURA) {
     if (target?.base !== DAGGER_ALIF && target?.base !== ALEF_MAKSURA && target?.base !== YEH) return [];
-  } else if (last.base === ALEF_MAKSURA && prior?.vowel === "fatha") {
+  } else if (last.base === ALEF_MAKSURA && (prior?.vowel === "fatha" || tuwa)) {
     if (target?.base !== ALEF_MAKSURA && target?.base !== YEH && target?.base !== DAGGER_ALIF) return [];
   } else if (last.base === ALEF && prior?.vowel === "fatha") {
     if (target?.base !== ALEF) return [];
@@ -149,7 +159,7 @@ export function verseFinalLongBeforeWasl(verse: TokenizedVerse, opts: WarshJunct
   return [{ rule: "silent", name: meta.name, range: [target.start, target.end],
     trigger: { letters: [...verse.text].slice(target.start, target.end).join(""), description: meta.name.english },
     derivation: "the final long vowel is omitted in connection before the next word's connecting hamzah and its following sākin",
-    citation: { text: "shatibiyyah", lines: [335, 336] }, waqfDependent: true, confidence: "certain" }];
+    citation: { text: "shatibiyyah", lines: tuwa ? [335, 336, 872, 873] : [335, 336] }, waqfDependent: true, confidence: "certain" }];
 }
 
 /** Project the independently derived two-hamzah rule back onto the first

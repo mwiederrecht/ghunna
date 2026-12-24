@@ -9,7 +9,7 @@ const choices: (keyof RiwayahParams)[] = [
   "sameHamzaMovingSakin", "differentHamzaDammKasr", "jaaAlHamza", "allaiWasl", "allaiStop", "araayta",
   "araaytaStop", "haantum", "interrogativeWasl", "alanIbdalLength", "alanBadal", "ulaBadal",
   "startOnNaqlArticle", "jarJabbar", "arakahum", "lamAlifSeparated", "lamStop", "mahyaya", "kitabiyahHa",
-  "maliyahHa", "raTanwinFath", "raHayran", "raMisrStop", "raQitrStop", "raFirq", "noonQalam",
+  "maliyahHa", "raTanwinFath", "raHayran", "raMisrStop", "raQitrStop", "raZaidahStop", "raFirq", "noonQalam",
   "nakhluqkum", "taamanna", "surahBoundary", "beforeBaraa", "stopVowel", "stopHaKinayah",
 ];
 describe("Warsh parameter validation", () => {

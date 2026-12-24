@@ -25,8 +25,10 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("uses t
   const options = { riwayah: WARSH_AZRAQ, verseRef:{surah:33,ayah:53}, alignedSourceWords:words };
   const at = verse.words[29]!.letters[1]!.start;
   expect(alignedSakinIbdal(verse,options,[]).some(a=>a.range[0]===at)).toBe(false);
-  const withoutPair = groups.map(g=>g.letterPairs ? {...g,letterPairs:g.letterPairs.filter(([tw,tl])=>tw!==0 || tl!==1)} : g);
-  expect(alignedSakinIbdal(verse,{...options,alignedSourceGroups:withoutPair},[]).some(a=>a.range[0]===at)).toBe(false);
+  for (const omitted of [0,1,2,3]) {
+    const withoutPair = groups.map(g=>g.letterPairs ? {...g,letterPairs:g.letterPairs.filter(([tw,tl])=>tw!==0 || tl!==omitted)} : g);
+    expect(alignedSakinIbdal(verse,{...options,alignedSourceGroups:withoutPair},[]).some(a=>a.range[0]===at)).toBe(false);
+  }
   const recovered = alignedSakinIbdal(verse,{...options,alignedSourceGroups:groups},[]).filter(a=>a.range[0]===at);
   expect(recovered).toHaveLength(1);
   expect(recovered[0]!.citation.lines).toEqual([214,215]);
@@ -49,4 +51,16 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("keeps 
     for(const line of lines)expect(reading!.citation.lines,`${s}:${a}`).toContain(line);
     expect(reading!.confidence).toBe("certain");
   }
+  // 1114 settles the wāw. Al-Wāfī on 220 only discusses the two
+  // possible roots here, in explaining al-Sūsī's reading.
+  for (const [s,a,offset] of [[90,20,20],[104,8,22]] as const) {
+    const annotations=annotateVerse(s,a,{corpus,riwayah:WARSH_AZRAQ}).annotations;
+    const analysis=annotations.find(x=>x.rule==="ibdal-hamzah"&&x.range[0]===offset);
+    expect(analysis?.citation.lines).toContain(1114);
+    expect(analysis?.confidence).toBe("flagged");
+    expect(annotations.find(x=>x.rule==="madd-tabii"&&x.range[0]===offset)).toMatchObject({ counts:2,confidence:"certain" });
+  }
+  // A different five-letter word at the same index has no such ruling.
+  const different=tokenize("فِي مَا مُوسِرَةٌ",{profile:"kfgqpc"});
+  expect(alignedSakinIbdal(different,{riwayah:WARSH_AZRAQ,verseRef:{surah:90,ayah:20}},[])).toEqual([]);
 });
