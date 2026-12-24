@@ -138,7 +138,7 @@ export function withAbuAmrInclinations(who: Transmitter, reading: Reading, param
     const options = [...new Set(r.reading.options.map(sound))];
     if (options.length === 1 && options[0] === "fath") continue;
     const wanted = r.word.case === "bushraya" ? params.bushraya : r.word.case === "tatra" ? params.tatraStop : r.word.case === "kilta" ? params.kiltaStop
-      : following === "sakin" ? params.raBeforeSakin : undefined;
+      : following === "sakin" && options.length > 1 ? params.raBeforeSakin : undefined;
     const selected = wanted ?? options[0]!;
     if (!options.includes(selected)) throw new RangeError(`${selected} is not transmitted here`);
     const rule = selected === "imala" || options.includes("imala") && selected === "fath" ? "imala-kubra" as const : "taqlil" as const;

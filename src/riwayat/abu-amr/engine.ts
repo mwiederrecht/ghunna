@@ -48,6 +48,23 @@ function profile(who: Transmitter, own: RiwayahParams): SharedProfile {
     ...explained(recitationOutput(ABU_AMR_MERGERS, [mimJamRules, haKinayahRules, inWordHamzaRules, crossHamzaRules, inclinationRules, lexicalRules, surahJoin])),
   };
 }
+/** Every choice that is open to a caller, the preferred way first where the
+ * parameter is left out. The page in docs/riwayat has the lines of each. */
+export const ABU_AMR_OPTIONS = {
+  both: {
+    interrogativeWasl: ["ibdal", "tashil"], dammaHamzaFasl: ["no-fasl", "fasl"], maddBeforeChangedHamza: [2, 4], differentHamzaDammKasr: ["tashil", "ibdal"],
+    allai: ["ibdal", "tashil"], laiYaisna: ["izhar", "idgham"], ulaStart: ["original", "wasl-naql", "lam-naql"], bushraya: ["fath", "imala", "taqlil"],
+    nimma: ["ikhtilas", "sukun"], taamanna: ["ishmam", "ikhtilas"], akramani: ["hadhf", "ithbat"], ataniStop: ["ithbat", "hadhf"], maliyahHa: ["sakt", "idgham"],
+    tatraStop: ["fath", "imala"], kiltaStop: ["fath", "taqlil"], maLiStop: ["ma", "lam"], waykaannaStop: ["whole", "kaf"],
+    maddArid: [2, 4, 6], maddLinStop: ["qasr", 4, 6], maddMuttasilStop: [4, 6], fawatihAyn: [6, 4], openingMimNaql: [6, 2],
+    raFirq: ["tarqiq", "tafkhim"], raMisrStop: ["tafkhim", "tarqiq"], raQitrStop: ["tarqiq", "tafkhim"], raZaidahStop: ["tarqiq", "tafkhim"],
+    stopVowel: ["sukun", "rawm", "ishmam"], stopHaKinayah: ["restricted", "allow-all"], surahBoundary: ["sakt", "wasl", "basmalah"], beforeBaraa: ["waqf", "sakt", "wasl"],
+  },
+  duri: { maddMunfasil: [2, 4], haAntum: [2, 4], yardahuHa: ["sukun", "sila"], barikum: ["sukun", "ikhtilas"], raLam: ["idgham", "izhar"] },
+  susi: { maddMunfasil: [2], haAntum: [2], bashshirIbad: ["hadhf", "fath"], greatMergerVowel: ["sukun", "ishmam", "rawm"], greatMergerNamed: ["idgham", "izhar"],
+    raBeforeSakin: ["imala", "fath"], jalalahAfterImala: ["tafkhim", "tarqiq"] },
+} as const satisfies Record<string, Partial<{ readonly [K in keyof RiwayahParams]: readonly NonNullable<RiwayahParams[K]>[] }>>;
+
 const FIXED = ["waslSakinVowel", "mimJam", "saadDhikr", "noonYasin", "noonQalam", "feminineOpenTaStop"] as const satisfies readonly (keyof RiwayahParams)[];
 const PROFILES = { duri: profile("duri", DURI_ABU_AMR), susi: profile("susi", SUSI) };
 
@@ -56,6 +73,12 @@ function check(params: RiwayahParams, own: RiwayahParams, who: Transmitter): voi
   if (params.id !== own.id) throw new RangeError(`${name}'s profile requires ${name}'s parameters`);
   // What Abu Amr reads in one way only is not open to choice.
   for (const key of FIXED) if (params[key] !== own[key]) throw new RangeError(`${name} has only one way for ${key}: ${String(own[key])}`);
+  const open: Readonly<Record<string, readonly unknown[]>> = { ...ABU_AMR_OPTIONS.both, ...ABU_AMR_OPTIONS[who] };
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === own[key as keyof RiwayahParams]) continue;
+    if (key in open ? key !== "maddMunfasil" && !open[key]!.includes(value) : !(key in own))
+      throw new RangeError(key in open ? `${name}: ${key} must be ${open[key]!.join(" or ")}` : `${name} has no option ${key}`);
+  }
   if (!munfasil.includes(params.maddMunfasil) || params.maddMuttasil !== 4 || params.maddLazim !== 6)
     throw new RangeError(`${name} requires munfaṣil ${munfasil.join(" or ")}, muttaṣil 4 and lāzim 6 (168–170)`);
 }
