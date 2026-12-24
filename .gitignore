@@ -3,3 +3,4 @@ dist/
 site/public/
 vendor/reference/
 paper/
+reports/*.tsv

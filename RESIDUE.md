@@ -27,23 +27,38 @@ standard muttasil examples; nothing treats تبوأ/تنوأ/السوأى as mun
 R-007: Hafs reads طسم with full idgham (all readers except Hamzah and Abu
 Ja'far); the fawatih ikhfa' sites likewise. No claim required revision.
 
-State of the corpus diff (continuation mode, 2026-07-11): **99.80 %** agreement
-over the mapped rule categories; **108 disagreement sites** across all 6,236
-verses, all catalogued below in six groups — every group now verified against
-the published tajweed literature (sources cited per entry), and in every case
-the evidence favors the rules-as-written over the oracle. (Systematic
-conventions — the un-annotated basmalah prefix, verse-boundary pause
-assumptions, the oracle's plain-ṭabīʿī annotation scope — are classified
-separately by the harness and are not residue.)
+State of the comparison (version 0.2.0, December 2026): **99.78 %** agreement reading on,
+**99.80 %** stopping at each verse end, over the mapped rule categories; **67 places**,
+**122 spans** that only one side has, across all 6,236 verses, the same in both readings.
+A word whose rule the two sides name differently gives two spans.
 
-**The one unifying oracle defect (R-003/R-004, 90 of the 108 sites) —
+| group | places | spans |
+|---|---|---|
+| R-001 | 4 | 4 |
+| R-002 | 5 | 5 |
+| R-003 | 51 | 102 |
+| R-004 | 3 | 6 |
+| R-005 | 1 | 2 |
+| R-008 | 3 | 3 |
+| total | 67 | 122 |
+
+In every one of these groups the evidence favors the rules-as-written over the oracle.
+R-006 and R-009 record faults of the engine, since corrected, and R-007 is a difference
+of scope. `npm run compare:rows` puts every difference in a group by a test on the
+letters of its own word, including the differences of extent and the spans set aside as
+differences of scope (the un-annotated basmalah prefix, verse boundaries, natural madd,
+the opening letters), and fails on any that fits none. The result is in
+`reports/differences.md`. Text below dated 2026-07 keeps its date; its counts have been
+brought up to the present state.
+
+**The one unifying oracle defect (R-003/R-004, 54 of the 67 places, 108 of the 122 spans) —
 CONFIRMED from the oracle's own source (2026-07-11):** cpfair ships its
 decision trees (`rule_trees/madd_muttasil.start.json`,
 `madd_munfasil.start.json`), and they branch on the *character form of the
 hamzah*, not on word identity: the attribute `1_has_initial_hamza` (hamzah
 seated on alif, أ) routes to munfaṣil, while `1_base_is_isolated_hamza` (ء) and
 `1_has_non_initial_hamza` (seats ؤ/ئ/ـٔ) route to muttaṣil. That reproduces its
-correct outputs (يَٰٓأَيُّهَا، هَٰٓأَنتُمْ munfaṣil; جَآءَ muttaṣil) *and* all 90
+correct outputs (يَٰٓأَيُّهَا، هَٰٓأَنتُمْ munfaṣil; جَآءَ muttaṣil) *and* all 54
 errors in both directions (هَٰٓؤُلَآءِ، يَٰٓـَٔادَمُ wrongly muttaṣil; تَبُوٓأَ،
 تَنُوٓأُ، ٱلسُّوٓأَىٰ wrongly munfaṣil).
 
@@ -58,7 +73,7 @@ approaches.
 (KFGQPC-convention inline markup; disputed verses vendored at
 `vendor/oracle2-disputed.json`) was consulted at every residue site. It merges
 muttaṣil and munfaṣil into one length-group class (`madda_obligatory`), so it
-is *neutral* on the 90 R-003/R-004 sites; its findings on the other groups are
+is *neutral* on the 54 R-003/R-004 places; its findings on the other groups are
 recorded per entry below. Notably it exhibits the same glyph-keyed behavior as
 cpfair (17:7), consistent with both datasets descending from printed-color
 conventions rather than rule derivation.
@@ -114,9 +129,7 @@ dropped it. Engine correct.
 > reference was right to call both shamsiyyah. Fixed in `src/engine.ts`
 > (`isJalalahLam`). The same day's review also found that the particle rule of
 > R-003 missed six prefixed forms (أَهَٰٓؤُلَآءِ, وَهَٰٓؤُلَآءِ, وَيَٰٓـَٔادَمُ), now fixed,
-> so R-003 has 51 sites and the total is 64 places, 119 spans. The counts
-> elsewhere in this file and in the README predate these fixes;
-> `npm run compare` writes the current list to `reports/`.
+> so R-003 has 51 sites.
 
 **Sites:** 3:26, 5:114, 8:32, 10:10, 39:46 (all ٱللَّهُمَّ)
 **Rules-as-written:** ٱللَّهُمَّ is lafẓ al-jalālah + suffixed mīm; its doubled
@@ -143,10 +156,11 @@ print's actual color distinction better than either dataset does. (Possible
 future enhancement: also emit an "assimilated first lām" span to mirror the
 print's gray.)
 
-## R-003 — al-munfaṣil al-ḥukmī sites the oracle calls muttaṣil: 45 sites — **verified**
+## R-003 — al-munfaṣil al-ḥukmī sites the oracle calls muttaṣil: 51 sites — **verified**
 
-**Sites:** يَٰٓـَٔادَمُ (2:33, 2:35, 20:117, 20:120) and هَٰٓؤُلَآءِ (41 occurrences,
-first madd).
+**Sites:** يَٰٓـَٔادَمُ (2:33, 2:35, 20:117, 20:120), وَيَٰٓـَٔادَمُ (7:19), and the first madd of
+هَٰٓؤُلَآءِ (46 occurrences, among them أَهَٰٓؤُلَآءِ at 5:53, 6:53, 7:49 and 34:40, and وَهَٰٓؤُلَآءِ
+at 17:20).
 **Rules-as-written:** the vocative يَا and deictic هَا are written joined to the
 following hamzah-initial word but are separate words in ruling → **madd
 munfaṣil ḥukmī** (tuhfah:44 "كُلٌّ بِكِلْمَةٍ").
@@ -236,3 +250,24 @@ in dispute. Kept in the
 `fawatih` classification bucket rather than as failures; recorded here because
 the underlying phenomenon (rules applying to letter-*names*, not letters) is a
 genuinely interesting formalization point.
+
+## R-008 — The echo at the end of the name ṣād: 3 sites
+
+**Sites:** 7:1 الٓمٓصٓ، 19:1 كٓهيعٓصٓ، 38:1 صٓ
+**Rules-as-written:** the letter is recited by its name, صَادْ, which ends in a still
+dāl, one of the five letters of qalqalah (jazariyyah:23, 38).
+**Oracle:** marks the six-count madd of the name and nothing more, as with R-007: the
+dāl is recited but not written.
+**Verdict:** engine correct; a limit of marking written letters only.
+
+## R-009 — The pronoun's long vowel at a stop — **RESOLVED 2026-12-24 (our bug)**
+
+**Sites:** 28 verse ends such as أَهْلِهِۦ, and every such word inside a verse when a
+reader stops on it.
+**Original fault:** when the word is stopped on, the pronoun's hāʾ is still and its
+lengthened vowel is not read. The engine kept a two-count madd there.
+**Why the comparison did not show it:** the harness set these spans aside as natural
+madd at a word end, outside the oracle's scope. The label was given by category. Tested
+word by word, the 28 did not meet the definition of a natural madd at a stop.
+**Resolution:** the madd is no longer given at a stop. The spans set aside are now
+tested on every run in the same way as the disagreements.

@@ -18,17 +18,17 @@
 | madd_6 | 44 | 104 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
 | madd_munfasil | 0 | 3169 | 51 | 3 | 0 | 0 | 0 | 0 | 98.32% |
 | madd_muttasil | 0 | 1946 | 4 | 51 | 0 | 0 | 0 | 0 | 97.25% |
-| qalqalah | 3417 | 417 | 0 | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| qalqalah | 3417 | 417 | 3 | 0 | 0 | 0 | 0 | 0 | 99.92% |
 | silent | 4173 | 1 | 0 | 0 | 0 | 0 | 62 | 0 | 100.00% |
 
-- Spans compared: 60116
+- Spans compared: 60119
 - Matched exactly: 41324 (68.74%)
 - Matched with a different extent: 18673 (31.06%)
-- Unmatched: 119, at 64 places
+- Unmatched: 122, at 67 places
 - Agreement, exact or overlapping: 99.80%
 - Set aside as differences of scope: 30002 (basmalah 672, verse-boundary 231, plain-tabii 29093, fawatih 6)
-- Agreement if every set-aside span is counted as a disagreement: 66.58%
-- Categories with no unmatched span: 13 of 18
+- Agreement if every set-aside span is counted as a disagreement: 66.57%
+- Categories with no unmatched span: 12 of 18
 
 ## Every unmatched span, by place
 
@@ -50,6 +50,7 @@
 - 5:114 "َ ٱللَّ": reference lam_shamsiyyah [29,30)
 - 6:53 "َهَٰٓؤُلَا": engine madd_munfasil [59,63); reference madd_muttasil [59,61)
 - 6:89 " هَٰٓؤُل": reference madd_muttasil [99,101); engine madd_munfasil [99,103)
+- 7:1 "ٓمٓصٓ": engine qalqalah [44,46)
 - 7:19 "َيَٰٓـَٔ": reference madd_muttasil [4,6); engine madd_munfasil [4,9)
 - 7:38 " هَٰٓؤُلَا": engine madd_munfasil [230,234); reference madd_muttasil [230,232)
 - 7:49 "َهَٰٓؤُل": reference madd_muttasil [4,6); engine madd_munfasil [4,8)
@@ -72,6 +73,7 @@
 - 17:20 "َهَٰٓؤُل": reference madd_muttasil [33,35); engine madd_munfasil [33,37)
 - 17:102 " هَٰٓؤُلَا": engine madd_munfasil [37,41); reference madd_muttasil [37,39)
 - 18:15 "هَٰٓؤُل": reference madd_muttasil [2,4); engine madd_munfasil [2,6)
+- 19:1 "يعٓصٓ": engine qalqalah [45,47)
 - 20:117 " يَٰٓـَٔ": reference madd_muttasil [12,14); engine madd_munfasil [12,17)
 - 20:120 " يَٰٓـَٔ": reference madd_muttasil [41,43); engine madd_munfasil [41,46)
 - 21:44 " هَٰٓؤُل": reference madd_muttasil [18,20); engine madd_munfasil [18,22)
@@ -85,6 +87,7 @@
 - 29:47 " هَٰٓؤُلَا": engine madd_munfasil [109,113); reference madd_muttasil [109,111)
 - 30:10 "سُّوٓأَىٰٓ": engine madd_muttasil [50,54); reference madd_munfasil [50,52)
 - 34:40 "َهَٰٓؤُل": reference madd_muttasil [66,68); engine madd_munfasil [66,70)
+- 38:1 "مِ صٓ وَ": engine qalqalah [39,41)
 - 38:15 " هَٰٓؤُل": reference madd_muttasil [16,18); engine madd_munfasil [16,20)
 - 39:46 "ِ ٱللَّ": reference lam_shamsiyyah [6,7)
 - 39:51 " هَٰٓؤُل": reference madd_muttasil [69,71); engine madd_munfasil [69,73)
