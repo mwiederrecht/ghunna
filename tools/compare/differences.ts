@@ -99,7 +99,7 @@ function nothingLengthens(a: At, i: number): boolean {
 }
 const pronounEnd = (a: At, i: number) => i === a.units.length - 1 && /[\u06E5\u06E6]/.test(a.units[i]!.base) && a.units[i - 1]?.base === "ه";
 
-type Right = "ghunna" | "reference" | "both";
+type Right = "ghunna" | "reference" | "both" | "open";
 interface Group { id: string; title: string; right: Right; source: string; test: (a: At) => boolean }
 const v = (x: string) => (a: At) => a.row.verdict === x;
 const G: Group[] = [];
@@ -109,7 +109,7 @@ const group = (id: string, verdict: string, right: Right, source: string, title:
 // ---- unmatched ----
 group("R-001 incomplete merging", "engine-only", "ghunna", "tuhfah 32-33; al-Mizan p. 141", "still ṭāʾ before tāʾ in one word: merged, the heaviness kept; the reference has nothing",
   (a) => a.row.cat === "idghaam_mutajanisayn" && a.units[a.i]!.base === "ط" && a.units[a.i]!.marks === "" && a.units[a.i + 1]?.base === "ت");
-group("R-002 allahumma", "reference-only", "ghunna", "jazariyyah 43", "the reference calls the lām of the Name a sun lām, in this word only",
+group("R-002 allahumma", "reference-only", "open", "jazariyyah 43", "the reference calls the lām of the Name a sun lām, in this word only; the cited line gives our heavy or light label and does not settle this one",
   (a) => a.row.cat === "lam_shamsiyyah" && a.skeleton === "\u0671للهم" && has(a.units[a.units.length - 1], SHADDA) && has(a.units[2], SHADDA));
 const particle = (a: At) => /^[أوف]?(هؤلاء|يادم|يءادم)$/.test(a.skeleton) && a.units[a.i]?.base === DAGGER && /[هي]/.test(a.units[a.i - 1]!.base) && isHamza(a.units[a.i + 1]);
 group("R-003 particle hā or yā", "engine-only", "ghunna", "tuhfah 44", "hā and yā are words of their own: separated madd; the reference says joined madd",
