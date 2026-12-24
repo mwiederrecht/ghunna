@@ -71,9 +71,49 @@ describe.skipIf(!HERE)("stopping on the ends of words (365-386)", () => {
       expect(stop?.wajh?.options, `${who} ${s}:${a}`).toEqual(["sukun", "rawm", "ishmam"].slice(0, ways));
     }
   });
+  // Al-Taysir on Yusuf: "with an alif in connection; when he stops he drops it, following the codex"; Nashr II 295.
+  it.fails("hasha li-llah loses its last alif at a stop, and the first may be lengthened", () => {
+    for (const who of BOTH) for (const [s, a, w] of [[12, 31, 22], [12, 51, 9]] as const) {
+      const stop = on(who, s, a, w, { stopAt: w });
+      expect(stop.filter((x) => x.rule === "madd-tabii"), `${who} ${s}:${a}`).toEqual([]);
+      expect(pick(stop, "madd-arid-lissukun")?.wajh?.options).toHaveLength(3);
+      expect(on(who, s, a, w).filter((x) => x.rule === "madd-tabii")).toHaveLength(2);
+    }
+  });
   // 373 with Nashr II 122: a vowel lent by the join, and the mim of the plural, stop with sukun alone.
   it("a vowel lent by the join has sukun alone", () => {
     for (const who of BOTH) for (const [s, a, w] of [[2, 218, 13], [98, 1, 1], [2, 174, 2], [2, 166, 13], [2, 54, 10], [14, 51, 2]] as const)
       expect(rules(on(who, s, a, w, { stopAt: w })), `${who} ${s}:${a}`).not.toContain("waqf-vowel");
+  });
+});
+
+describe.skipIf(!HERE)("inclination (291-338)", () => {
+  // Al-Nashr II 80 takes the count of al-Basrah for Abu Amr, where this is a verse head, and so inclines it a little
+  // (316); al-Dani takes the first count of al-Madinah, where it is none (Ghayth on Ta Ha and al-Naziat gives both).
+  it.fails("fa-amma man tagha names both ways, by the two counts", () => {
+    for (const who of BOTH) {
+      const inclined = pick(on(who, 79, 37, 2), "taqlil");
+      expect([...(inclined?.wajh?.options ?? [])].sort(), who).toEqual(["fath", "taqlil"]);
+    }
+  });
+});
+
+describe.skipIf(!HERE)("what goes with what", () => {
+  // Nashr I 350: the three lengths of a lin letter belong to who gives six to a long vowel at a stop; with four there it
+  // has four or two, with two there it has two only.
+  const pair = (maddArid: 2 | 4 | 6, maddLinStop: "qasr" | 4 | 6) => () => on("d", 2, 2, 2, { stopAt: 2 }, { maddArid, maddLinStop });
+  it.fails("a lin letter is not longer at a stop than a long vowel", () => {
+    for (const [arid, lin] of [[2, 4], [2, 6], [4, 6]] as const) expect(pair(arid, lin), `${arid} with ${lin}`).toThrow(RangeError);
+  });
+  it("the pairs the authors allow are accepted", () => {
+    for (const [arid, lin] of [[2, "qasr"], [4, "qasr"], [4, 4], [6, "qasr"], [6, 4], [6, 6]] as const) expect(pair(arid, lin)).not.toThrow();
+  });
+  // 208 with al-Wafi, and al-Ghayth on 3:66.
+  it("beside a munfasil of four the alif before a dropped hamzah has four, and ha antum two or four", () => {
+    const d = (p: Partial<RiwayahParams>) => () => on("d", 11, 40, 2, {}, p);
+    expect(d({ maddMunfasil: 4, maddBeforeChangedHamza: 2 })).toThrow(RangeError);
+    for (const p of [{ maddMunfasil: 4, maddBeforeChangedHamza: 4 }, { maddBeforeChangedHamza: 2 }, { maddBeforeChangedHamza: 4 }] as const) expect(d(p)).not.toThrow();
+    expect(() => on("d", 3, 65, 0, {}, { maddMunfasil: 2, haAntum: 4 })).toThrow(RangeError);
+    expect(() => on("s", 2, 3, 2, {}, { maddMunfasil: 4 })).toThrow(RangeError);
   });
 });
