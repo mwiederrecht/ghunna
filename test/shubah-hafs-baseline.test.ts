@@ -96,6 +96,11 @@ describe.skipIf(!present)("the points of the Ḥafṣ baseline, for Shuʿbah", (
     expect(ways("2:35:13")).toBe("restricted allow-all");
     expect(ways("2:35:13", { stopHaKinayah: "allow-all", stopVowel: "rawm" })).toBe("sukun rawm");
   });
+  it("yushāqqi (59:4) keeps its kasrah for rawm: the still letter it meets is merged inside the word (Abū Shāma I, 271, on 373; al-Nashr II, 122)", () => {
+    expect(ways("59:4:6")).toBe("sukun rawm");
+    // Yushāqiqi, not merged, only borrows its kasrah to join.
+    for (const place of ["4:115:1", "8:13:6"]) expect(ways(place), place).toBeUndefined();
+  });
   it("no plural mīm of the text shows its joining vowel at a stop (373)", () => {
     // The text tells the two kinds apart. A plural mīm has a vowel nowhere but
     // before a connecting hamzah; the mīm of a verb or noun has it elsewhere too.
