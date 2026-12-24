@@ -8,9 +8,9 @@ These are annotation counts across 6,214 verses with `WARSH_AZRAQ`. The comparis
 
 | Mode | Before | After |
 | --- | ---: | ---: |
-| `continue` | 153,437 | 156,070 |
+| `continue` | 153,437 | 156,066 |
 | `stop` | 154,549 | 157,225 |
-| `both` | 161,391 | 164,067 |
+| `both` | 161,391 | 164,063 |
 
 The next table lists every class that changed in these modes.
 
@@ -27,6 +27,7 @@ The next table lists every class that changed in these modes.
 | A stop on a word whose long vowel is itself a badal no longer offers a shorter length | 24 at verse ends | *Al-Nashr* I, p. 361; *Ghayth*, p. 58. |
 | Full-yāʾ endings at 87:1, 87:11, 92:15 and 92:17 have two counts at a stop | 4 | 168–170, 335–336. |
 | The lām of *wa-lʿanhum* (33:68) and *wa-lghaw* (41:25) loses `lam-qamariyyah` | 2 | It is a root letter, not the article. |
+| Iqlāb of tanwīn into the next verse is labelled once, on the tanwīn, at 4:136, 4:156, 25:10 and 48:11 | 4 | One meeting, one label (290). |
 | *Sudan* (75:35) regains its inclined alif at the stop | 1 | 296, 337–338. |
 | Citations corrected: heavy lām in connection, inclination restored at a stop, repeated line numbers | 9, 5 and about 120 | 359–360, 296 and 367–373. The reading is unchanged. |
 
@@ -70,7 +71,7 @@ The [public option table](docs/riwayat/warsh.md#options) gives names, values, de
 - `test/warsh-stop-start-classes.test.ts` checks three classes over the whole text: the last glide at a stop, the first vowel at a start, and a named source for every reading that has another beside it.
 - `test/warsh-second-reading.test.ts` holds the findings of a separate reading of the sources, made without the engine’s output.
 - All 31,180 Ḥafṣ records are identical to `riwayat/base` at `0dd1d2f`. That baseline includes ghunna 0.1.2.
-- The full run on `4050102` with all corpora present has 193 test files and 1,056 tests. One is skipped and none fails. The skipped test needs the numbered poem and passes when it is supplied.
+- The full run with all corpora present has 194 test files and 1,057 tests. One is skipped and none fails. The skipped test needs the numbered poem and passes when it is supplied.
 
 ## Reproducing the checks
 

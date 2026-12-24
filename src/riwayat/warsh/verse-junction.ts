@@ -66,7 +66,8 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
   const originalNoon = originalLast?.base === NOON && (sakin(originalLast) || minParticle && sourceWasl);
   const writtenNoon = last.base === NOON && (sakin(last) || minParticle && sourceWasl) && (!originalLast || originalNoon);
   if (!tanwin && !originalNoon && !writtenNoon) return [];
-  const carrier = last.tanwin ? last : [ALEF, ALEF_MAKSURA].includes(last.base) && prior && (prior.tanwin || originalTanwin && originalLast?.base === ALEF && originalPrior?.tanwin) ? prior : last;
+  // Where the small mīm is printed, the fatḥah of the tanwīn stands on the alif itself (4:136).
+  const carrier = last.tanwin || last.vowel ? last : [ALEF, ALEF_MAKSURA].includes(last.base) && prior && (prior.tanwin || originalTanwin && originalLast?.base === ALEF && originalPrior?.tanwin) ? prior : last;
   const sourceNext = opts.alignedNextWord;
   const sourceArticleHamza = sourceNext?.letters[0]?.base === HAMZAT_WASL && sourceNext.letters[1]?.base === LAM &&
     !!sourceNext.letters[2] && HAMZA_FAMILY.has(sourceNext.letters[2]!.base);

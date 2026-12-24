@@ -76,7 +76,8 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
       const noon = last?.base === NOON && (last.sukun || !last.vowel && !last.tanwin && !last.shadda);
       if (!tanwin && !noon) continue;
       const targetLast = word.letters.at(-1)!, targetPrior = word.letters.at(-2);
-      const carrier = targetLast.tanwin ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
+      // A tanwīn written with the small mīm keeps its fatḥah on the alif (4:136).
+      const carrier = targetLast.tanwin || targetLast.vowel ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
       checked++;
       const joined = annotateVerse(surah, ayah, { corpus: corpus!, riwayah });
       const stopped = annotateVerse(surah, ayah, { corpus: corpus!, riwayah, mode: "stop" });
@@ -111,7 +112,7 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
       const mim = !tanwin && last?.base === MEEM && (last.sukun || !last.vowel && !last.tanwin && !last.shadda);
       if (!tanwin && !noon && !mim) continue;
       const targetLast = word.letters.at(-1)!, targetPrior = word.letters.at(-2);
-      const carrier = targetLast.tanwin ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
+      const carrier = targetLast.tanwin || targetLast.vowel ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
       const expected = mim ? next.base === MEEM ? "idgham-shafawi" : next.base === BEH ? "ikhfa-shafawi" : "izhar-shafawi" :
         THROAT_LETTERS.has(next.base) ? "izhar-halqi" : YANMU.has(next.base) ? "idgham-bighunnah" : LAM_REH.has(next.base) ? "idgham-bila-ghunnah" : next.base === BEH ? "iqlab" : IKHFA_LETTERS.has(next.base) ? "ikhfa-haqiqi" : undefined;
       if (!expected) continue;
@@ -151,7 +152,7 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
       const head = first.annotations.find(a => a.rule === "hamzat-wasl" && a.range[0] === nextWord.letters[0]?.start);
       if (!head || !head.derivation.includes("article") && !head.derivation.includes("relative pronoun")) continue;
       const targetLast = word.letters.at(-1)!, targetPrior = word.letters.at(-2);
-      const carrier = targetLast.tanwin ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
+      const carrier = targetLast.tanwin || targetLast.vowel ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
       checked++;
       const joined = annotateVerse(surah, ayah, { corpus: corpus!, riwayah });
       const stopped = annotateVerse(surah, ayah, { corpus: corpus!, riwayah, mode: "stop" });
@@ -190,7 +191,7 @@ describe.skipIf(!corpus)("plain-consonant verse junction census", () => {
       const noon = last?.base === NOON && (last.sukun || !last.vowel && !last.tanwin && !last.shadda);
       if (!tanwin && !noon) continue;
       const targetLast = word.letters.at(-1)!, targetPrior = word.letters.at(-2);
-      const carrier = targetLast.tanwin ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
+      const carrier = targetLast.tanwin || targetLast.vowel ? targetLast : targetLast.base === ALEF && targetPrior && (targetPrior.tanwin || last?.base === ALEF && previous?.tanwin) ? targetPrior : targetLast;
       checked++;
       const joined = annotateVerse(surah, ayah, { corpus: corpus!, riwayah });
       const stopped = annotateVerse(surah, ayah, { corpus: corpus!, riwayah, mode: "stop" });

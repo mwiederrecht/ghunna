@@ -136,7 +136,8 @@ it.skipIf(!existsSync(path))("audits selectable Warsh options across connection 
   // the yāʾ of akhī drops at 20:29 in connection. Sudan (75:35) regains its
   // inclined alif at the stop (296, 337–338).
   // The root lām of wa-lʿanhum (33:68) and wa-lghaw (41:25) loses the article's label.
-  expect.soft(defaultTotals).toEqual({continue:153437-2+2636-3+3+1-2,stop:154549-1+4+2636-3+41+1-2,both:161391-2+4+2636-3+41+1+1-2});
+  // 290: one iqlāb label, not two, at four verse ends in connection.
+  expect.soft(defaultTotals).toEqual({continue:153437-2+2636-3+3+1-2-4,stop:154549-1+4+2636-3+41+1-2,both:161391-2+4+2636-3+41+1+1-2-4});
   for(const [i,spec] of cases.entries()){
     const actual=found[i]!;const label=`${spec.key}=${spec.value} (${spec.mode})`;
     expect.soft(actual.verses,label).toBe(spec.verses);expect.soft(actual.ranges,label).toBe(spec.ranges);

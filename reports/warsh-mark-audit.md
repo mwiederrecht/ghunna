@@ -46,7 +46,7 @@ No uncovered marks in this limited comparison.
 
 ## Derived sites without the expected mark
 
-18 selected-category annotations have no corresponding mark: 4:136@171 iqlab, 4:137@0 iqlab, 4:156@288 iqlab, 4:157@0 iqlab, 6:70@259 madd-munfasil, 17:7@113 madd-muttasil, 25:10@132 iqlab, 25:11@0 iqlab, 32:10@0 iqlab, 37:37@0 iqlab, 37:46@0 iqlab, 43:58@76 iqlab, 48:11@321 iqlab, 48:12@0 iqlab, 50:5@0 iqlab, 74:51@1 iqlab, 80:15@0 iqlab, 85:21@0 iqlab. At 43:58 the position-aligned Tanzil word confirms tanwīn before bāʾ, so the iqlāb is retained despite the missing small mīm (Shāṭibiyyah 290, al-Wāfī c172). At 6:70 the edition expects a pause before *ulāʾika* and prints no maddah; the default joins the words, which makes the madd separated (168–170). The mark itself is not used as a rule trigger.
+14 selected-category annotations have no corresponding mark: 4:137@0 iqlab, 4:157@0 iqlab, 6:70@259 madd-munfasil, 17:7@113 madd-muttasil, 25:11@0 iqlab, 32:10@0 iqlab, 37:37@0 iqlab, 37:46@0 iqlab, 43:58@76 iqlab, 48:12@0 iqlab, 50:5@0 iqlab, 74:51@1 iqlab, 80:15@0 iqlab, 85:21@0 iqlab. At 43:58 the position-aligned Tanzil word confirms tanwīn before bāʾ, so the iqlāb is retained despite the missing small mīm (Shāṭibiyyah 290, al-Wāfī c172). At 6:70 the edition expects a pause before *ulāʾika* and prints no maddah; the default joins the words, which makes the madd separated (168–170). The mark itself is not used as a rule trigger.
 
 ## Cross-word ibdāl madd without a written maddah
 

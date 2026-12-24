@@ -21,7 +21,7 @@ Sanity checks identify opening-letter annotations in all 29 sūrahs with fawāti
 | ikhfa-haqiqi | 6249 | 5781 |
 | ikhfa-shafawi | 496 | 496 |
 | imala-kubra | 1 | 1 |
-| iqlab | 590 | 574 |
+| iqlab | 586 | 574 |
 | ishmam-vowel | 3 | 3 |
 | izhar-halqi | 1871 | 1816 |
 | izhar-mutajanisayn | 2 | 2 |
@@ -66,4 +66,4 @@ Sanity checks identify opening-letter annotations in all 29 sūrahs with fawāti
 | ya-idafah | 195 | 195 |
 | ya-zaidah | 47 | 47 |
 
-The text contains 6335 maddah signs and 575 small mīm signs. Among continuation annotations, 2034 are marked as muttaṣil (2029 overlap a maddah), and 590 are iqlāb (574 overlap a small mīm). These overlap figures are diagnostics, not precision or recall. The full comparison is in [the mark audit](warsh-mark-audit.md).
+The text contains 6335 maddah signs and 575 small mīm signs. Among continuation annotations, 2034 are marked as muttaṣil (2029 overlap a maddah), and 586 are iqlāb (574 overlap a small mīm). These overlap figures are diagnostics, not precision or recall. The full comparison is in [the mark audit](warsh-mark-audit.md).

@@ -138,23 +138,21 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))(
       expect(fresh.annotations.some(x=>x.rule==="ibdal-hamzah"&&x.range[0]===Number(offset)),site.ref).toBe(true);
       expect(fresh.annotations.some(x=>x.rule==="madd-badal"&&x.range[0]===Number(offset)&&x.counts===2),site.ref).toBe(true);
     }
+    // At 4:136, 4:156, 25:10 and 48:11 the rule stands on the alif, where the
+    // sign is printed, so those endings agree and are not listed.
     // 43:58 has source-confirmed tanwīn without a printed small mīm;
     // 8:76's sign represents joining into Barāʾah, not the default sakt.
     // The other entries are the new two-sided verse-junction projections:
     // tanwīn meets bāʾ in connection (Shāṭibiyyah 290; al-Wāfī on 286–290).
     expect(result.families.iqlab.mixed.map(({ref,cell})=>({ref,cell}))).toEqual([
-      { ref: "4:136@171", cell: "yes/no" },
       { ref: "4:137@0", cell: "yes/no" },
-      { ref: "4:156@288", cell: "yes/no" },
       { ref: "4:157@0", cell: "yes/no" },
       { ref: "8:76@208", cell: "no/yes" },
-      { ref: "25:10@132", cell: "yes/no" },
       { ref: "25:11@0", cell: "yes/no" },
       { ref: "32:10@0", cell: "yes/no" },
       { ref: "37:37@0", cell: "yes/no" },
       { ref: "37:46@0", cell: "yes/no" },
       { ref: "43:58@76", cell: "yes/no" },
-      { ref: "48:11@321", cell: "yes/no" },
       { ref: "48:12@0", cell: "yes/no" },
       { ref: "50:5@0", cell: "yes/no" },
       { ref: "74:51@1", cell: "yes/no" },
