@@ -25,6 +25,8 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("uses t
   const options = { riwayah: WARSH_AZRAQ, verseRef:{surah:33,ayah:53}, alignedSourceWords:words };
   const at = verse.words[29]!.letters[1]!.start;
   expect(alignedSakinIbdal(verse,options,[]).some(a=>a.range[0]===at)).toBe(false);
+  const withoutPair = groups.map(g=>g.letterPairs ? {...g,letterPairs:g.letterPairs.filter(([tw,tl])=>tw!==0 || tl!==1)} : g);
+  expect(alignedSakinIbdal(verse,{...options,alignedSourceGroups:withoutPair},[]).some(a=>a.range[0]===at)).toBe(false);
   const recovered = alignedSakinIbdal(verse,{...options,alignedSourceGroups:groups},[]).filter(a=>a.range[0]===at);
   expect(recovered).toHaveLength(1);
   expect(recovered[0]!.citation.lines).toEqual([214,215]);
@@ -35,4 +37,16 @@ it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("uses t
     letters:item.word.letters.map(letter=>({...letter,silent:"always" as const,ortho:[0x06df],hints:[0x06df,0x06e2]}))}}))}));
   const text = corpus.get(33,53)!;
   expect(annotate(text,{...options,alignedSourceGroups:poisoned})).toEqual(annotate(text,{...options,alignedSourceGroups:groups}));
+});
+
+it.skipIf(!existsSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json"))("keeps the separately sourced ibdāl readings when positional comparison is unavailable", () => {
+  const corpus=loadRiwayahCorpus(JSON.parse(readFileSync("vendor/riwayat/kfgqpc/warsh/warshData_v10.json","utf8")));
+  // Al-Wāfī on 611–612 and 1041 establishes nūn versus Ḥafṣ's yāʾ;
+  // 214–215 gives the substitution. On 224 he names al-nasīʾ itself.
+  for(const [s,a,offset,lines] of [[4,151,111,[214,215]],[48,10,206,[214,215]],[9,37,19,[224]]] as const){
+    const reading=annotateVerse(s,a,{corpus,riwayah:WARSH_AZRAQ}).annotations.find(x=>x.rule==="ibdal-hamzah"&&x.range[0]===offset);
+    expect(reading,`${s}:${a}@${offset}`).toBeDefined();
+    for(const line of lines)expect(reading!.citation.lines,`${s}:${a}`).toContain(line);
+    expect(reading!.confidence).toBe("certain");
+  }
 });

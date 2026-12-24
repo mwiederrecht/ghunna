@@ -57,19 +57,42 @@ from one edition to the other.
 - **39:66:6:** source *jīʾa* at 39:69:6 has an additional written alif;
   al-Nashr I:452 discusses that spelling. It is not a second long vowel.
 
-No group establishes source vowels for another reading merely because its
-words occur in the same position. Full letter projections at the split/join
-boundaries remain to be established case by case, and stop forms remain with
-the stop/start package.
+Each group can expose `letterPairs`, ordered pairs of group-relative word and
+letter indices. Pairs establish written positions, not equal vowels, sounds,
+or stop forms. When concatenated base letters are identical, every position
+is paired automatically. Different sequences require an explicit, cited
+policy and exact base-letter shapes on both sides; if either shape changes,
+the projection is withheld. An unpaired letter has no asserted counterpart. The eight Warsh
+groups have been checked as follows:
 
-The remaining *aligned-ibdāl* exclusions are individually identified in the
-full evidence audit: 4:151@111 and 48:10@206 have a person-prefix farsh
-change (611–612 and 1041); 9:37@19 has the separately stated *al-nasīʾ*
-treatment (224); and 90:20@20 and 104:8@22 retain the disputed hamzah versus
-wāw etymology. Al-Wāfī on 220 reports Abū ʿAmr's hamzated root *āṣada* and
-the other derivation *awṣada* with original wāw; on 1114 he gives Nāfiʿ's
-pronounced wāw. The sound is established, but that linguistic disagreement
-does not establish an original hamzah for an aligned-ibdāl claim. The compact
-report gives counts; omit `--summary`
-to inspect each reason. Those exclusions do not license source vowels to be
-copied into a different reading.
+| Target | Letter correspondence and its limit |
+| --- | --- |
+| 15:7 | All four letters of *law-mā* pair in order across the source's two words. |
+| 37:17 | All nine letters pair across the two target words and the one source word. Al-Wāfī on 995–996 decides the conjunction's reading, not its position. |
+| 40:26 | Only the two letters of *an* pair. Target *wa-* and source *aw* are different conjunction readings (1010–1011), so their letters are unpaired. |
+| 41:50 | All eleven written positions, including the small final yāʾ, pair across the source word break. A paired hamzah does not transfer its source vowel. |
+| 72:16 | The wāw and hamzah of *wa-an* and the two letters of *law* pair in order. The target nūn is unpaired: the source writes the nūn–lām assimilation without it (286). |
+| 7:136 | The four positions of *kalimat* pair, including the differently written final tāʾ; its stopping treatment is a separate rule. |
+| 33:53 | The four positions pair, including Warsh's wāw with the source's sākin hamzah (214–215). The ibdāl consumer requires that pair as well as the surrounding-letter and vowel checks. |
+| 39:66 | Four positions pair; the extra source alif in *jīʾa* is unpaired (al-Nashr I:452). |
+
+These are positional correspondences only. In particular, no group lends
+source vowels to another reading, and the separately sourced stop/start rules
+decide how a paired letter is pronounced at a stop.
+
+The five *aligned-ibdāl* exclusions are decisions, not five unanswered
+reading questions. At 4:151@111 and 48:10@206, al-Wāfī gives Nāfiʿ's nūn
+against Ḥafṣ's yāʾ (611–612 and 1041), and the separate substitution rule
+applies (214–215). At 9:37@19 he explicitly gives replacement and assimilation
+in *al-nasīʾ* (224). These three readings are established; the positional
+matrix still says “uncompared” because the different word shapes do not meet
+its equal-length predicate. Treating them as equal-length comparisons would
+misstate what that matrix proves.
+
+At 90:20@20 and 104:8@22, al-Wāfī on 220 reports Abū ʿAmr's hamzated root
+*āṣada* and the other derivation *awṣada* with original wāw; on 1114 he gives
+Nāfiʿ's pronounced wāw. The sound is established, but that linguistic
+disagreement does not establish an original hamzah for an aligned-ibdāl
+claim. The compact report gives counts; omit `--summary` to inspect each
+reason. These exclusions do not license source vowels to be copied into a
+different reading.

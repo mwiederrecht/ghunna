@@ -55,6 +55,10 @@ export function alignedSakinIbdal(verse: TokenizedVerse, opts: AnnotateOptions, 
     }
     for (let i = 1; i < original.length; i++) {
       const hamza = original[i]!, letter = target[i]!;
+      // A spelling group is not itself a letter correspondence. Require
+      // its established pair before using the source hamzah at this index.
+      if (!opts.alignedSourceWords?.[word.index] && spelling && !spelling.letterPairs?.some(
+        ([tw,tl,sw,sl]) => tw===0 && sw===0 && word.letters[tl]===letter && source.letters[sl]===hamza)) continue;
       const before=original[i-1]?.vowel;
       const replacement = before === "fatha" && [ALEF,DAGGER_ALIF].includes(letter.base) ? "alif" :
         before === "damma" && letter.base === WAW ? "wāw" : undefined;
