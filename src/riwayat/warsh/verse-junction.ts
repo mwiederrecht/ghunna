@@ -143,6 +143,21 @@ export function verseFinalNoon(verse: TokenizedVerse, opts: WarshJunctionOptions
     citation: { text: "shatibiyyah", lines: araayta && rule === "naql" ? [line, 638] : prophetFarsh ? [line, 458, 459] : baraaRelative ? [line, 735] : [line] }, waqfDependent: true, confidence: "certain" }];
 }
 
+/** The same meeting inside a verse: the text shows the tanwīn but not the
+ * vowel its nūn takes before a connecting hamzah (495–498). */
+export function tanwinBeforeWasl(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): Annotation[] {
+  const chars = [...verse.text], out: Annotation[] = [];
+  for (const [index, word] of verse.words.entries()) {
+    const next = verse.words[index + 1], source = opts.alignedSourceWords?.[index + 1];
+    if (!next || opts.stopAt === index || source?.letters[0]?.base !== HAMZAT_WASL || !word.letters.slice(-2).some(l => l.tanwin)) continue;
+    const { stopAt: _stopAt, nextSurah: _nextSurah, ...connected } = opts;
+    out.push(...verseFinalNoon({ ...verse, words: verse.words.slice(0, index + 1) }, { ...connected, mode: "continue",
+      followingText: chars.slice(next.start).join(""), alignedNextWord: source }, existing)
+      .filter(a => a.rule === "hamzat-wasl").map(a => ({ ...a, waqfDependent: false })));
+  }
+  return out;
+}
+
 /** A source-confirmed final long vowel is dropped before a connecting
  * hamzah; the initial hamzah is dropped too. */
 export function verseFinalLongBeforeWasl(verse: TokenizedVerse, opts: WarshJunctionOptions, existing: readonly Annotation[]): Annotation[] {
@@ -168,7 +183,7 @@ export function verseFinalLongBeforeWasl(verse: TokenizedVerse, opts: WarshJunct
   } else if (last.base === WAW && !last.vowel && prior?.vowel === "damma") {
     if (target?.base !== WAW) return [];
   } else if ([YEH, ALEF_MAKSURA].includes(last.base) && !last.vowel && prior?.vowel === "kasra") {
-    if (target?.base !== YEH) return []; // the aligned text writes final ī without dots
+    if (target?.base !== YEH || target.vowel) return []; // Nāfiʿ opens some of them, as dhikriya (412); the aligned text writes final ī without dots
   } else return [];
   if (!target || existing.some(a => a.rule === "silent" && a.range[0] <= target!.start && target!.start < a.range[1])) return [];
   const meta = RULE_META.silent;

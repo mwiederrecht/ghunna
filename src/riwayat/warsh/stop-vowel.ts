@@ -133,6 +133,11 @@ export function stopVowelReadingEvidence(word: Word, dropAddedYa = false, next?:
 /** The written ṣilah letter after a hāʾ drops at the stop. */
 export function originalStopLetter(word: Word, dropAddedYa = false): Letter | undefined {
   const last = word.letters.at(-1), before = word.letters.at(-2);
+  // In al-malaʾu and tilqāʾi the alif or yāʾ after the hamzah is only its
+  // carrier (al-Nashr I, pp. 448, 451); the hamzah is the last sound.
+  if (last && before && HAMZA_FAMILY.has(before.base) && !last.vowel && !last.tanwin &&
+      (last.base === ALEF && (before.vowel === "damma" || before.tanwin === "damm") ||
+       last.base === YEH && !!last.sukun && before.vowel === "kasra")) return before;
   return last && (([SMALL_WAW, SMALL_YEH].includes(last.base) && before?.base === HEH) ||
     (dropAddedYa && last.base === SMALL_YEH)) ? before : last;
 }
@@ -251,7 +256,7 @@ export function stopVowelConfidence(word: Word, source?: Word, next?: Word, drop
   // Once ineligible endings have been excluded, an ordinary sounded onset
   // cannot supply a transferred vowel or force two sukūns to be resolved.
   if (soundedFollowingOnset(next)) return "certain";
-  const last=originalStopLetter(word, dropAddedYa), original=source?.letters.at(-1);
+  const last=originalStopLetter(word, dropAddedYa), original=source && originalStopLetter(source);
   if (last?.base === WAW && lexicalLaghw(tanwinSkeleton(word)) && (last.vowel === "damma" || last.vowel === "kasra")) return "certain";
   if (last?.base === YEH && lexicalFinalYa(tanwinSkeleton(word)) && (last.vowel === "damma" || last.vowel === "kasra")) return "certain";
   // Both are declinable nouns. The latter is Nāfiʿ's specifically named

@@ -18,7 +18,7 @@ There are 22 flagged annotations per mode across 6,214 verses. They concern writ
 
 ## Choices which need a warning
 
-The defaults avoid the following disputed combinations. A triple at 10:51 gives the length in *āmantum*, the first alif of *āl-āna*, then the second alif. These earlier-word conditions end at a pause before *āl-āna*. They do not apply to 10:91.
+The defaults avoid the following disputed combinations. The derivation and `transmittedReadings` of the annotation name both sides. A triple at 10:51 gives the length in *āmantum*, the first alif of *āl-āna*, then the second alif. These earlier-word conditions end at a pause before *āl-āna*. They do not apply to 10:91.
 
 | Condition | Evidence and treatment |
 | --- | --- |
@@ -26,6 +26,15 @@ The defaults avoid the following disputed combinations. A triple at 10:51 gives 
 | 10:51, connected 4/6/2 | Al-Qāḍī permits it in *al-Budūr*, Yūnus, case three. *Ghayth*, pp. 295–296 reports the earlier permission and rejects it. The first alif is flagged. |
 | 10:51, preceding six and first alif four, stopping on *āl-āna* | *Ghayth*, p. 292 mentions two remaining ways without naming the pair. The isolated stopped lengths in *al-Nashr* I, pp. 357–358 do not decide this combination. The first alif is flagged. Do not advertise the three general stop lengths as verified for this setting. |
 | 2:30, shorter stopped *ʿāriḍ* after a longer badal | Al-Qāḍī gives 18 combinations at *ṣādiqīn*. Al-Ṣafāqusī gives 27 there. Strict pairing rejects the shorter stop. With `stricterTahrirat: false` the disputed stop is flagged. |
+
+These single places have two readings, or a reading which the poem does not state. The output names both and says which it selects.
+
+| Place | Evidence and treatment |
+| --- | --- |
+| Stop on *kiltā* (18:33) | The Kūfans take the alif as a dual ending, which leaves fatḥ. The Baṣrans take it as feminine, which gives taqlīl. *Al-Nashr* II, p. 79 accepts both and leans to fatḥ. Fatḥ is selected. |
+| Stop with sukūn on *nuthur*, *yasr*, *fa-sri* and *al-jawār* | The poem’s general rule gives heavy rāʾ (355, 358). *Al-Nashr* II, pp. 110–111 allows light rāʾ as a sign of the dropped yāʾ and prefers it in *yasr* and *fa-sri*. It counts *al-jawār* with *yasr* on p. 105 without repeating the choice there. |
+| Stop on *ābāʾī*, *duʿāʾī* and *shurakāʾī* | Ibn al-Jazarī applies the badal lengths by analogy and says he found no text on it (*al-Nashr* I, pp. 343–344). |
+| Default badal of four counts | The poem names two first (171–172). *Al-Taysīr* reports four from the Egyptian teachers of Abū Yaʿqūb. All three lengths are available. |
 
 Al-Shāṭibiyyah gives individual readings. Some pairings depend on later authorities. The engine uses al-Qāḍī’s restrictions by default. It preserves the independent treatment of *al-jār* and *jabbārīn* documented in [the options guide](docs/riwayat/warsh.md). Disabling strict pairing gives no guarantee that two individually transmitted choices can be read together.
 

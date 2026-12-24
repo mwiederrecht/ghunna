@@ -94,7 +94,9 @@ const OPTION_WAYS: readonly { rules: readonly string[]; line: number; ways: Reco
     ishmam: { source: poem(369, 370), conditions: "on an original ḍammah" },
     "rawm (allow-all)": { source: poem(375), conditions: "on the opinion that allows it for the pronoun after every sound" },
     "ishmam (allow-all)": { source: poem(375), conditions: "on the opinion that allows it for the pronoun after every sound" } } },
-  { rules: ["taamanna"], line: 773, ways: { ikhtilas: { source: poem(773) }, ishmam: { source: poem(774) } } },
+  { rules: ["taamanna"], line: 773, ways: {
+    ikhtilas: { source: poem(773), conditions: "the reading of most authorities and the one al-Dānī prefers (al-Taysīr, p. 127)" },
+    ishmam: { source: poem(774), conditions: "Ibn al-Jazarī’s choice, with full merging (al-Nashr I, p. 304)" } } },
 ];
 
 const TWO_HAMZAH_RULES = ["hamzatayn-kalima", "hamzatayn-kalimatayn", "tashil-hamzah", "ibdal-hamzah", "madd-tabii", "madd-muttasil",
@@ -114,7 +116,9 @@ function hamzahWay(option: string, lines: readonly number[], options: readonly s
   if (has(638) && options.includes("ibdal-dani")) return { source: wafi("183–184"),
     conditions: option === "tashil" ? "at a stop" : "at a stop, reported from al-Dānī, with four counts on the yāʾ" };
   if (has(192)) return { source: poem(192, 193), ...(option === "ibdal" ? { conditions: "preferred for every reader" } : {}) };
-  if (has(212) && options.includes("ibdal-waw")) return { source: poem(option === "tashil" ? 211 : 212) };
+  if (has(212) && options.includes("ibdal-waw")) return option === "tashil" ?
+    { source: poem(211), conditions: "nearer to analogy; the reading of most later authorities (al-Nashr I, p. 388)" } :
+    { source: poem(212), conditions: "the reading of most early authorities" };
   if (has(206)) return option === "tashil" ? { source: poem(206) } : option === "ibdal-ya" ? { source: poem(207) } :
     option === "ibdal" ? { source: poem(206) } : { source: wafi("206–207"), conditions: option === "ibdal-6" ?
       "counting the original sukūn of the next letter" : "counting the temporary vowel of the next letter" };

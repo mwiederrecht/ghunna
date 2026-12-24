@@ -4,19 +4,40 @@ The target is Warsh from Nāfiʿ through al-Azraq, using al-Shāṭibiyyah and t
 
 ## Output changes
 
-These are annotation counts across 6,214 verses with `WARSH_AZRAQ`. The comparison starts at the integration snapshot `a6832ad`. A result in `both` can contain two contexts in a single annotation.
+These are annotation counts across 6,214 verses with `WARSH_AZRAQ`. The comparison starts at `ffea8af`.
 
-| Mode | Before | After | Explanation |
-| --- | ---: | ---: | --- |
-| `continue` | 153,437 | 153,435 | Remove two projections of a merger. Replace one connecting-hamzah label with silence. |
-| `stop` | 154,549 | 154,552 | Remove one incoming merger and restore four two-count lengths. |
-| `both` | 161,391 | 161,393 | Remove two projections, replace one label and add four lengths. |
+| Mode | Before | After |
+| --- | ---: | ---: |
+| `continue` | 153,437 | 156,073 |
+| `stop` | 154,549 | 157,227 |
+| `both` | 161,391 | 164,070 |
 
-The counts follow from three changes to the default verse performances.
+The next table lists every class that changed in these modes.
 
-- At 20:11–12, *Ṭuwā* has no tanwīn for Nāfiʿ (872–873). Its alif sounds before wāw. Remove `idgham-bighunnah` on both sides in connection. Stopping at the end of 20:12 still includes its incoming junction, so the stop result there also loses that label.
-- At 79:16–17, the same alif drops before hamzat al-waṣl (335–336). At 79:16 the final letter receives `silent` in connection. The connecting hamzah belongs to the next word. The stop restores the alif.
-- At 87:1, 87:11, 92:15 and 92:17, the printed seat is a full yāʾ. The independently aligned word ends in maqṣūrah. With the following connecting hamzah the alif drops. At a stop add `madd-tabii` of two alongside the existing taqlīl (168–170, 306–308, 315, 335–336). These four vowels explain four new positional differences with the unchanged Ḥafṣ output.
+| Class | Places | Reason |
+| --- | --- | --- |
+| Elevated letters with sukūn or tanwīn receive `tafkhim-istila` | 2,636 | The seven letters are elevated by nature, whatever vowel they carry (1155). |
+| Rāʾ after *li-* and the article is heavy | 14 | The preposition is a separate word, so its kasrah does not lighten the rāʾ (352, with Abū Shāmah). |
+| *Āl-dhakarayn* (6:144, 6:145) and *āllāhu* (10:59, 27:61) are `muthaqqal` | 4 | A doubled letter follows the long vowel (176, 192). |
+| *Usārā* (2:84) and *asrā* (8:68, 17:1) lose a second, optional inclination label | 3 | The alif after rāʾ has taqlīl alone (314). |
+| *Ṭuwā* loses `idgham-bighunnah` in the join of 20:11 and 20:12 | 2 labels | Nāfiʿ reads it without tanwīn (872–873). |
+| Alif or yāʾ dropped before the next verse’s hamzat al-waṣl is `silent` at 20:29, 20:41 and 79:16 | 3 | 335–336, 411. |
+| The link of a plural mīm or a pronoun is `silent` where the word is stopped on | 41 at verse ends | 111–112, 158–159. |
+| A stop on a word whose long vowel is itself a badal no longer offers a shorter length | 24 at verse ends | *Al-Nashr* I, p. 361; *Ghayth*, p. 58. |
+| Full-yāʾ endings at 87:1, 87:11, 92:15 and 92:17 have two counts at a stop | 4 | 168–170, 335–336. |
+| Citations corrected: heavy lām in connection, inclination restored at a stop, repeated line numbers | 9, 6 and about 120 | 359–360, 296 and 367–373. The reading is unchanged. |
+
+Inside the verse and at fresh starts, these classes also changed.
+
+- A last moving wāw after ḍammah or yāʾ after kasrah is a long vowel of two counts at a stop, as in *huwa* and *hiya* (*al-Nashr* I, p. 352). After hamzah it has the three badal lengths (I, pp. 343–344).
+- Every alif written as yāʾ regains its inclination at a stop, except in the five words of 296. *Al-aqṣā*, *aqṣā* and *ṭaghā* belong with them. *Kiltā* names both readings.
+- A stop on an opening letter offers neither rawm nor a second length.
+- No stop lengthening where a moving letter stands before the last one: *ḥimārika*, *wa-bi-dārihi* and *fal-yuwaddi* (176).
+- Both weights of rāʾ at a stop on *fa-sri*, and on *al-jawār* in all three sūrahs (*al-Nashr* II, pp. 105, 110–111).
+- No rawm on the vowel which only joins two words in *jāhid* (9:74, 66:9) and *iltaffat* (75:28) (373).
+- A fresh start names the vowel wherever the first letter is printed without one (360 starts).
+- A sūrah joined to the basmalah ends as it sounds before bāʾ (20:134, 47:39, 93:11, 94:8, 96:20).
+- `transmittedReadings` names, for each way, the work which states it.
 
 ## Readings and choices
 
@@ -28,7 +49,7 @@ The counts follow from three changes to the default verse performances.
 | Matching hamzahs across words | Default to ibdāl even when the second vowel is written. The caller can select tashīl. The named combinations have separate choices. | 206–208 and al-Wāfī |
 | Sākin root hamzah after hamzat al-waṣl | In connection the preceding vowel determines the substitute. At a fresh start the badal is fixed at two. Stopping farther into the word preserves that initial length. Check *uʾtumina* at 2:282. | 168, 174, 176, 214–215 |
 | *Aw amina* at 7:97 | Keep naql to the originally sākin wāw. The next hamzah drops in connection. There is no long vowel on the conjunction. | 226, 692 |
-| Rāʾ with omitted additional yāʾ | Keep both weights with sukūn. Use heavy by default at 54:16, 18, 21, 30, 37, 39 and light at 89:4. Rawm preserves the light reading. An independent kasrah keeps the rāʾ light, as at 67:18. | 355–358 and *al-Nashr* II, pp. 109–110 |
+| Rāʾ with a dropped yāʾ | Keep both weights with sukūn. Use heavy by default in *nuthur* and *al-jawār*, light in *yasr* and *fa-sri*. Rawm preserves the light reading. An independent kasrah keeps the rāʾ light, as at 67:18. | 355–358 for heavy, *al-Nashr* II, pp. 105 and 110–111 for light |
 | Verse counting | Both fatḥ and taqlīl are supported at 20:86 and 53:28 under the preferred later Madinan count. The engine records the evidence for each. | *Al-Bayān* pp. 182–183, 233, *al-Budūr* pp. 207, 309, *Ghayth* pp. 389–390 and al-Najm |
 
 The [public option table](docs/riwayat/warsh.md#options) gives names, values, defaults and local restrictions. The default badal is four, optional inclination is taqlīl, līn before hamzah is four and ordinary ʿāriḍ is six. These are implementation choices within the transmission.
