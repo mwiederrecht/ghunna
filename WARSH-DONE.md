@@ -69,7 +69,8 @@ The [public option table](docs/riwayat/warsh.md#options) gives names, values, de
 - [Alignment groups](docs/riwayat/alignment.md) preserve separate word and letter positions. Eight Warsh groups cover ten target words and 42 paired letters. In *yuʾdhī* at 33:53 the rule needs all four aligned positions before using the original hamzah. The Qālūn audit also exposes the three split conjunctions without importing their source vowels.
 - `test/warsh-stop-start-classes.test.ts` checks three classes over the whole text: the last glide at a stop, the first vowel at a start, and a named source for every reading that has another beside it.
 - `test/warsh-second-reading.test.ts` holds the findings of a separate reading of the sources, made without the engine’s output.
-- All 31,180 Ḥafṣ records are identical to `riwayat/base`.
+- All 31,180 Ḥafṣ records are identical to `riwayat/base` at `0dd1d2f`. That baseline includes ghunna 0.1.2.
+- The full run on `4050102` with all corpora present has 193 test files and 1,056 tests. One is skipped and none fails. The skipped test needs the numbered poem and passes when it is supplied.
 
 ## Reproducing the checks
 
