@@ -1,7 +1,7 @@
 /**
  * Riwāyah/ṭarīq parameter sets. Ḥafṣ ʿan ʿĀṣim via al-Shāṭibiyyah is the
- * shipped default (ASSUMPTIONS A-001). Nothing riwāyah-specific may live in
- * engine logic: only here.
+ * shipped default (ASSUMPTIONS A-001). The seven others need a KFGQPC text that
+ * the caller supplies: docs/riwayat/README.md.
  */
 
 export interface SaktSite {
@@ -262,14 +262,15 @@ export const HAFS_SHATIBIYYAH: RiwayahParams = {
   saktSites: HAFS_SAKT_SITES,
 };
 
-/** Its coverage and limits: docs/riwayat/warsh.md. */
+/** Rules, options and limits: docs/riwayat/warsh.md.
+ * Status, the same for all seven recitations: docs/riwayat/README.md. */
 export const WARSH_AZRAQ: RiwayahParams = {
   id: "warsh-azraq-shatibiyyah",
   name: { arabic: "ورش عن نافع من طريق الأزرق من الشاطبية", english: "Warsh ʿan Nāfiʿ, al-Azraq (al-Shāṭibiyyah)" },
   maddMunfasil: 6, maddMuttasil: 6, maddLazim: 6, saktSites: [], inputProfile: "kfgqpc", maddLinMahmuz: 4, maddBadal: 4, dhawatAlYa: "taqlil", noonQalam: "idgham", doubleHamzaFath: "ibdal", sawatLin: "qasr", maddArid: 6, fawatihAyn: 6, jarJabbar: "taqlil", surahBoundary: "sakt",
 };
 
-/** Experimental partial Qālūn implementation. */
+/** Rules, options and limits: docs/riwayat/qalun.md; status: docs/riwayat/README.md. */
 export const QALUN: RiwayahParams = {
   id: "qalun-abu-nashit-shatibiyyah",
   name: { arabic: "قالون عن نافع من طريق أبي نشيط من الشاطبية", english: "Qālūn ʿan Nāfiʿ, Abū Nashīṭ (al-Shāṭibiyyah)" },
@@ -280,7 +281,8 @@ export const QALUN: RiwayahParams = {
   saktSites: [], inputProfile: "kfgqpc", waslSakinVowel: "follow-start", mimJam: "sukun", anaKasra: "ithbat", tawrah: "fath", surahBoundary: "basmalah", yalhath: "izhar", irkab: "izhar", feminineOpenTaStop: "ta",
 };
 
-/** Experimental Shuʿbah implementation: see docs/riwayat/shubah.md. */
+
+/** Rules, options and limits: docs/riwayat/shubah.md; status: docs/riwayat/README.md. */
 export const SHUBAH: RiwayahParams = {
   id: "shubah-shatibiyyah",
   name: { arabic: "شعبة عن عاصم من طريق الشاطبية", english: "Shuʿbah ʿan ʿĀṣim (al-Shāṭibiyyah)" },
@@ -289,8 +291,10 @@ export const SHUBAH: RiwayahParams = {
   maddArid: 6, maddLinStop: 6,
   noonYasin: "idgham", noonQalam: "idgham", surahBoundary: "basmalah", feminineOpenTaStop: "ta",
 };
-/** Experimental: Ibn Kathīr through al-Bazzī and Qunbul. What each option can
- * be, and which way comes first, is in src/riwayat/ibn-kathir/options.ts. */
+
+/** Ibn Kathīr through al-Bazzī and Qunbul. What each option can be, and which
+ * way comes first, is in src/riwayat/ibn-kathir/options.ts. Rules and limits:
+ * docs/riwayat/ibn-kathir.md; status: docs/riwayat/README.md. */
 const IBN_KATHIR: Omit<RiwayahParams, "id" | "name"> = {
   // Shāṭibiyyah 111, 158–159, 168–170, 176, 378, 495–498.
   maddMunfasil: 2, maddMuttasil: 4, maddMuttasilStopOptions: [4, 6], maddLazim: 6, maddArid: 6, saktSites: [], inputProfile: "kfgqpc",
@@ -298,7 +302,9 @@ const IBN_KATHIR: Omit<RiwayahParams, "id" | "name"> = {
 };
 export const BAZZI: RiwayahParams = { id: "bazzi-shatibiyyah", name: { arabic: "البزي عن ابن كثير من الشاطبية", english: "al-Bazzī ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "izhar" };
 export const QUNBUL: RiwayahParams = { id: "qunbul-shatibiyyah", name: { arabic: "قنبل عن ابن كثير من الشاطبية", english: "Qunbul ʿan Ibn Kathīr (al-Shāṭibiyyah)" }, ...IBN_KATHIR, irkab: "idgham" };
-/** Experimental. Al-Dūrī joins at the pace of two or four counts (168–170). */
+
+/** Al-Dūrī joins at the pace of two or four counts (168–170). Rules, options and
+ * limits: docs/riwayat/abu-amr.md; status: docs/riwayat/README.md. */
 export const DURI_ABU_AMR: RiwayahParams = {
   id: "duri-abu-amr-shatibiyyah",
   name: { arabic: "الدوري عن أبي عمرو من طريق الشاطبية", english: "al-Dūrī ʿan Abī ʿAmr (al-Shāṭibiyyah)" },
@@ -309,7 +315,7 @@ export const DURI_ABU_AMR: RiwayahParams = {
   surahBoundary: "sakt", feminineOpenTaStop: "ha",
 };
 
-/** Experimental. Al-Sūsī has the great merger and two counts only. */
+/** Al-Sūsī has the great merger and two counts only. */
 const { maddMunfasilOptions: _alDuriHasTwo, ...SHARED_BY_BOTH } = DURI_ABU_AMR;
 export const SUSI: RiwayahParams = {
   ...SHARED_BY_BOTH,

@@ -1,0 +1,70 @@
+<!-- title: The recitations | nav: recitations -->
+<section style="padding-bottom: 8px">
+  <p class="label">The recitations</p>
+  <h1>Ḥafṣ, and seven more transmitters.</h1>
+  <p class="lede">Ḥafṣ is the default and needs nothing else. Since version 1.0.0 the library
+  also reads Warsh, Qālūn, Shuʿbah, al-Bazzī, Qunbul, al-Dūrī and al-Sūsī, all by the way of
+  al-Shāṭibiyyah. For these you supply the text.</p>
+</section>
+
+<section id="which">
+  <h2>Which recitations, and which text</h2>
+  <div class="scroller">{{recitations}}</div>
+  <p style="margin-top:1.2em">Each name in the first column leads to a page that tells what the transmitter reads, his
+  options with their sources, and the known limits.</p>
+</section>
+
+<section id="status">
+  <h2>What was compared</h2>
+  <p>The status <b>compared</b> means this. The output was compared with a separate derivation
+  made from the books: every verse joined to the next and stopped on at its end, and every word
+  stopped on and begun from. The differences that remained were examined one by one. That
+  derivation was also made by an AI, and it is not in the repository.</p>
+  <p><b>No qualified reader has reviewed the output of these seven recitations.</b> Check it with
+  a qualified teacher before you teach from it.</p>
+</section>
+
+<section id="call">
+  <h2>Calling it</h2>
+  <pre><code><span class="k">import</span> { readFileSync } <span class="k">from</span> "node:fs";
+<span class="k">import</span> { annotateVerse, loadRiwayahCorpus, WARSH_AZRAQ } <span class="k">from</span> "ghunna";
+
+<span class="k">const</span> corpus = loadRiwayahCorpus(readFileSync("warshData_v10.json", "utf8"));
+<span class="k">const</span> { text, annotations } = annotateVerse(2, 3, { riwayah: WARSH_AZRAQ, corpus });
+<span class="c">// 21 annotations, among them:</span>
+<span class="c">// madd-munfasil  counts: 6</span>
+<span class="c">// naql</span>
+<span class="c">// madd-badal     counts: 4   wajh.options: 4 or 6, as the other choices stand</span>
+<span class="c">// ra-tarqiq</span>
+
+<span class="c">// another transmitted way</span>
+annotateVerse(2, 3, { riwayah: { ...WARSH_AZRAQ, maddBadal: 2, dhawatAlYa: "fath", maddArid: 2 }, corpus });</code></pre>
+  <p>An annotation can carry <code>counts</code>, the length in ḥarakāt, and <code>wajh</code>, the
+  way selected and the ways open beside it. A value the transmitter does not read is refused with
+  the reason.</p>
+</section>
+
+<section id="text">
+  <h2>The text</h2>
+  <p>The Qurʾān text of these recitations is the work of the King Fahd Glorious Qurʾān Printing
+  Complex. It is not in the package. The Complex offered the files on its page for developers;
+  on 24 December 2026 that page no longer answered, and an
+  <a href="https://web.archive.org/web/20250907020432/https://qurancomplex.gov.sa/en/techquran/dev/">archived
+  copy</a> remains. The library was built on the copies in a
+  <a href="https://github.com/thetruetruth/quran-data-kfgqpc">third party's repository</a>. Take the
+  versions named above; newer ones may not load.</p>
+  <p>We found no licence for the text files, and the Complex's page says "all rights reserved".
+  If you want to publish the text, ask the Complex.</p>
+</section>
+
+<section id="limits">
+  <h2>Limits that all seven share</h2>
+  <ul>
+    <li>Verse numbers are those of the edition. The verse Ḥafṣ calls 2:2 is 2:1 for Warsh.</li>
+    <li>Load the whole file. With an incomplete one, all but Warsh return an empty list and no
+      error.</li>
+    <li>The library does not check that the text belongs to the recitation. With the file of
+      another transmitter the entries are wrong, and there is no error.</li>
+    <li>Words that the file prints without a vowel or a shaddah are returned as they are.</li>
+  </ul>
+</section>

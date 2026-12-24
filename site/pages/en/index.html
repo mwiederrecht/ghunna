@@ -6,11 +6,11 @@
   rule annotations out: every span carries its trigger letters, a derivation in English
   and Arabic, and a citation to the line of the source poem it comes from.</p>
   <div class="facts">
-    <span><b>43</b> rules</span>
+    <span><b>8</b> transmitters</span>
+    <span><b>43</b> rules for Ḥafṣ</span>
     <span><b>3</b> classical poems, cited to the line</span>
-    <span><b>99.78%</b> agreement with an independent dataset</span>
+    <span><b>99.78%</b> agreement with an independent dataset (Ḥafṣ)</span>
     <span><b>67</b> places of divergence, each one examined and documented</span>
-    <span><b>188</b> tests</span>
     <span><b>0</b> runtime dependencies</span>
   </div>
 </section>
@@ -31,9 +31,10 @@
 <span class="c">//   waqfDependent: false,</span>
 <span class="c">//   confidence: "certain",</span>
 <span class="c">// }</span></code></pre>
-  <p>The scope is riwāyat Ḥafṣ ʿan ʿĀṣim by ṭarīq al-Shāṭibiyyah. The library is pure
+  <p>The default is Ḥafṣ ʿan ʿĀṣim by al-Shāṭibiyyah, with the text included.
+  <a href="/recitations">Seven more transmitters</a> need a text that you supply. The library is pure
   TypeScript, runs identically in the browser and in Node, and ships as ESM and CJS. These pages
-  describe version 0.2.0.</p>
+  describe version 1.0.0.</p>
 </section>
 
 <section id="derived">
@@ -61,7 +62,7 @@
 
 <section id="verified">
   <h2>Compared with independent data</h2>
-  <p>The engine's output over all 6,236 verses is compared with one independent dataset;
+  <p>The Ḥafṣ output over all 6,236 verses is compared with one independent dataset;
   a second was consulted at the disputed places. Agreement over the mapped categories is 99.78% in
   continuation mode and 99.80% in stop mode. The 67 places of disagreement are not
   averaged away: each one is classified, researched against the published tajweed
@@ -69,6 +70,8 @@
   engine's label is the one the cited lines give, and 54 of the 67 places reduce to a
   single identifiable defect in the reference dataset's madd classifier. One point in one
   group is left open.</p>
+  <p>The seven other recitations were compared with something else, and no qualified reader has
+  reviewed them: <a href="/recitations#status">what was compared</a>.</p>
   <p><a href="/verification">Method and results in full.</a></p>
 </section>
 

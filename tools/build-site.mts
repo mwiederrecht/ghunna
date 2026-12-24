@@ -9,7 +9,8 @@
  * The nav id is the filename; the route and per-language labels come from NAV
  * below. Three pages are generated per language so they cannot drift from the
  * code: /rules (RULE_META + poems), /sources (poem transcriptions), /api (the
- * shipped .d.ts). SEO: per-page <title>/description, canonical, Open Graph,
+ * shipped .d.ts). {{recitations}} in a page becomes the table of
+ * docs/riwayat/README.md, the one place where a recitation's status is stated. SEO: per-page <title>/description, canonical, Open Graph,
  * hreflang alternates, sitemap.xml, robots.txt.
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
@@ -53,6 +54,7 @@ const NAV: Array<{ group: Record<Lang, string>; items: Array<{ id: string; route
   { group: { en: "The rules", ar: "الأحكام" }, items: [
     { id: "rules", route: "/rules", label: { en: "Rule catalog", ar: "فهرس الأحكام" } },
     { id: "waqf", route: "/waqf", label: { en: "The waqf model", ar: "نموذج الوقف" } },
+    { id: "recitations", route: "/recitations", label: { en: "The recitations", ar: "الروايات" } },
     { id: "sources", route: "/sources", label: { en: "The sources", ar: "المصادر" } },
   ]},
   { group: { en: "Verification", ar: "التحقّق" }, items: [
@@ -74,10 +76,11 @@ const DESC: Record<Lang, Record<string, string>> = {
     index: "ghunna, the tajweed library: a derivation engine for classical tajweed. Vocalized Uthmani text in, rule annotations out, every span cited to the line of Tuhfat al-Atfal or al-Muqaddimah al-Jazariyyah.",
     start: "Install ghunna and annotate a verse. Options, input contract, the whole-verse output shape, and the per-letter view with annotationsAt.",
     api: "The full ghunna API, reproduced from the shipped TypeScript declaration files so the reference cannot drift from the code.",
-    architecture: "How the ghunna engine is built: a letter model, a rule interpreter, and declarative rule data with citations. About 2,300 lines, zero runtime dependencies.",
+    architecture: "How the ghunna engine is built: a letter model, a rule interpreter, and declarative rule data with citations. Zero runtime dependencies.",
     rules: "Every tajweed rule ghunna derives, generated from RULE_META: Arabic name, transliteration, English and Arabic derivation, and the cited couplet.",
     waqf: "How ghunna models stopping (waqf). Several rules exist only at a pause and several die across one, so recitation context is a parameter, not a baked-in assumption.",
-    sources: "The two source poems in full: Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah, the line-numbered citation targets for every rule ghunna emits.",
+    recitations: "The seven transmitters ghunna reads beside Hafs: Warsh, Qalun, Shubah, al-Bazzi, Qunbul, al-Duri and al-Susi. How to call each, the text it needs, what was compared, and the limits.",
+    sources: "The two source poems in full: Tuhfat al-Atfal and al-Muqaddimah al-Jazariyyah, the line-numbered citation targets for the rules of Hafs.",
     verification: "How ghunna's output was verified over the whole Qur'an against an independent dataset, with 99.8% agreement and every disagreement documented.",
     residue: "The 67 places where ghunna disagrees with the reference dataset, in six groups, each examined against the published tajweed literature, and the faults found in ghunna itself.",
     assumptions: "Every open scholarly or engineering question ghunna answered by adopting a policy, logged with the diff signature that would expose it if wrong.",
@@ -86,10 +89,11 @@ const DESC: Record<Lang, Record<string, string>> = {
     index: "غُنّة، مكتبة التجويد: محرّك يستنبط أحكام التجويد الكلاسيكي. يدخله النص العثماني المشكول فتخرج منه الأحكام، كلُّ موضعٍ مُحالٌ إلى بيته من تحفة الأطفال أو المقدمة الجزرية.",
     start: "تثبيت غُنّة واستنباط أحكام آية. الخيارات، وعقد الإدخال، وشكل مخرجات الآية كاملة، والعرض حرفًا حرفًا عبر annotationsAt.",
     api: "واجهة غُنّة كاملة، منقولة من ملفات التصريح التي تُشحن مع الحزمة، فلا يمكن للمرجع أن يفارق الكود.",
-    architecture: "كيف بُني محرّك غُنّة: نموذج للحروف، ومفسّر للأحكام، وبيانات أحكام تصريحية مع الإحالات. نحو ٢٣٠٠ سطر، وبلا اعتماديّات وقت التشغيل.",
+    architecture: "كيف بُني محرّك غُنّة: نموذج للحروف، ومفسّر للأحكام، وبيانات أحكام تصريحية مع الإحالات. بلا اعتماديّات وقت التشغيل.",
     rules: "كلُّ حكمٍ تستنبطه غُنّة، مُولَّدٌ من جدول الأحكام: الاسم العربي، ونقحرته، والاستنباط بالعربية والإنجليزية، والبيت المُحال إليه.",
     waqf: "كيف تنمذج غُنّة الوقف. بعض الأحكام لا يكون إلا عند الوقف وبعضها يزول به، فحال التلاوة معطًى لا افتراضٌ مُثبَّت.",
-    sources: "المنظومتان المصدر كاملتين: تحفة الأطفال والمقدمة الجزرية، وهما مرجع الإحالة المرقّم لكل حكمٍ تُخرجه غُنّة.",
+    recitations: "الرواة السبعة الذين تقرأ لهم غُنّة مع حفص: ورش وقالون وشعبة والبزي وقنبل والدوري والسوسي. كيف تُستدعى كل رواية، والنص الذي تحتاج إليه، وبماذا قورنت، وحدودها.",
+    sources: "المنظومتان المصدر كاملتين: تحفة الأطفال والمقدمة الجزرية، وهما مرجع الإحالة المرقّم لأحكام رواية حفص.",
     verification: "كيف تم التحقق من مخرجات غُنّة على القرآن كاملًا بمقارنتها بمجموعة بيانات مستقلة، بنسبة اتفاق ٩٩٫٨٪ وتوثيق كل موضع اختلاف.",
     residue: "المواضع الـ٦٧ التي تخالف فيها غُنّة مجموعة البيانات المرجعية، في ست مجموعات، كلٌّ منها مبحوثٌ في المراجع المنشورة، ومعها الأخطاء التي وُجِدت في غُنّة نفسها.",
     assumptions: "كلُّ مسألةٍ علميةٍ أو هندسيةٍ مفتوحة أجابت عنها غُنّة بتبنّي سياسة، مُسجَّلةً مع أثرها المتوقَّع في المقارنة لو كانت خطأً.",
@@ -156,16 +160,16 @@ const isHafsRule = (id: RuleId): id is HafsRuleId => Object.hasOwn(RULE_META, id
 // What a rule leaves out: said on the site, beside the card's own template.
 const EXTRA: Partial<Record<RuleId, Record<Lang, string>>> = {
   rawm: {
-    en: "Not offered on a tāʾ marbūṭah, on a plural mīm, or on a vowel that is only there to reach the next word (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). On the pronoun hāʾ the library follows the view Ibn al-Jazarī calls the most balanced: not after u, i, wāw or yāʾ. Other views are transmitted. Known gaps in 0.2.0: it is still offered on lākini and jāhidi before a connecting hamzah, and is missing on fawākihu, wujūhu and wujūhi, whose hāʾ belongs to the word.",
-    ar: "لا يُعرَض على التاء المربوطة، ولا على ميم الجمع، ولا على حركةٍ عارضةٍ للوصل (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). وفي هاء الضمير تتبع المكتبةُ المذهبَ الذي عدّه ابن الجزري أعدلَ المذاهب: المنعُ بعد الضمّ والكسر والواو والياء، وفيها مذاهبُ أخرى منقولة. ومن النقص المعروف في 0.2.0: ما زال يُعرَض على «لكنِ» و«جاهدِ» قبل همزة الوصل، ويغيب عن «فواكهُ» و«وجوهُ» و«وجوهِ» وهاؤها من أصل الكلمة.",
+    en: "Not offered on a tāʾ marbūṭah, on a plural mīm, or on a vowel that is only there to reach the next word (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). On the pronoun hāʾ the library follows the view Ibn al-Jazarī calls the most balanced: not after u, i, wāw or yāʾ. Other views are transmitted. A hāʾ that belongs to the word itself has it: fawākihu, wujūhu and wujūhi. So has yushāqqi (59:4), whose qāf is doubled. Version 0.2.0 lacked it on these four words and offered it wrongly on lākini and jāhidi before a connecting hamzah.",
+    ar: "لا يُعرَض على التاء المربوطة، ولا على ميم الجمع، ولا على حركةٍ عارضةٍ للوصل (قُلِ ٱللَّهُمَّ، يَوْمَئِذٍ). وفي هاء الضمير تتبع المكتبةُ المذهبَ الذي عدّه ابن الجزري أعدلَ المذاهب: المنعُ بعد الضمّ والكسر والواو والياء، وفيها مذاهبُ أخرى منقولة. ويُعرَض على الهاء التي هي من أصل الكلمة: «فواكهُ» و«وجوهُ» و«وجوهِ»، وعلى «يُشَاقِّ» (٥٩:٤) لأن قافها مشدّدة. وكان الإصدار 0.2.0 لا يعرضه على هذه الكلمات الأربع، ويعرضه خطأً على «لكنِ» و«جاهدِ» قبل همزة الوصل.",
   },
   ishmam: {
-    en: "Left out in the same places as rawm. It is also given at 12:11, inside the word تَأْمَ۫نَّا, whether one stops or not; rawm is transmitted there too and is not labelled. Known gap in 0.2.0: it is missing on fawākihu and wujūhu.",
-    ar: "يمتنع حيث يمتنع الرَّوم. ويُذكَر أيضًا داخل كلمة تَأْمَ۫نَّا (١٢:١١) وصلًا ووقفًا؛ والرَّومُ منقولٌ فيها كذلك ولا تذكره المكتبة. ومن النقص المعروف في 0.2.0: يغيب عن «فواكهُ» و«وجوهُ».",
+    en: "Left out in the same places as rawm. It is also given at 12:11, inside the word تَأْمَ۫نَّا, whether one stops or not; rawm is transmitted there too and is not labelled. It is given on fawākihu and wujūhu, which version 0.2.0 lacked.",
+    ar: "يمتنع حيث يمتنع الرَّوم. ويُذكَر أيضًا داخل كلمة تَأْمَ۫نَّا (١٢:١١) وصلًا ووقفًا؛ والرَّومُ منقولٌ فيها كذلك ولا تذكره المكتبة. ويُذكَر على «فواكهُ» و«وجوهُ»، وكان غائبًا عنهما في الإصدار 0.2.0.",
   },
   "waqf-ta-maftuha": {
-    en: "Given only on the nouns the poem lists. Verbs that end in tāʾ (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ) get no note.",
-    ar: "يُذكَر في الأسماء التي عدّتها المنظومة وحدها. ولا تنبيهَ على الأفعال المنتهية بالتاء (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ).",
+    en: "Given only on the nouns the poem lists. Verbs that end in tāʾ (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ) get no note, and neither does غَيَٰبَتِ (12:10, 12:15), which the list does not name.",
+    ar: "يُذكَر في الأسماء التي عدّتها المنظومة وحدها. ولا تنبيهَ على الأفعال المنتهية بالتاء (أَنْعَمْتَ، حَسُنَتْ، لَعَنَتْ)، ولا على غَيَٰبَتِ (١٢:١٠ و١٢:١٥) لأن المنظومة لم تعدّها.",
   },
   sakt: {
     en: "Labelled at four places: 18:1, 36:52, 75:27 and 83:14. If one stops there instead, the label is not given. The silence at 69:28 is optional in transmission and is not labelled.",
@@ -197,8 +201,8 @@ function rulesBody(lang: Lang): string {
   <p class="label">${T(lang, "Rule catalog", "فهرس الأحكام")} <span class="n">${count}</span></p>
   <h1>${T(lang, "Every rule, with its line.", "كلُّ حكمٍ ببيته.")}</h1>
   <p class="lede">${T(lang,
-    "The cards on this page are generated from <code>RULE_META</code>, the table the package ships. Notes on what a rule leaves out, and the two labels at the end, are written by hand and describe version 0.2.0.",
-    "بطاقاتُ هذه الصفحة مُولَّدةٌ من <code>RULE_META</code>، الجدول الذي يُشحن مع الحزمة. أما التنبيهاتُ على ما يستثنيه الحكم، والحكمان في آخر الصفحة، فمكتوبةٌ باليد وتصف الإصدار 0.2.0.")}</p>
+    "The cards on this page are generated from <code>RULE_META</code>, the table the package ships. Notes on what a rule leaves out, and the two labels at the end, are written by hand and describe version 1.0.0. The catalog is that of Ḥafṣ; the labels of the <a href=\"" + relHref(lang, "recitations") + "\">other recitations</a> carry their name and citation on the annotation itself.",
+    "بطاقاتُ هذه الصفحة مُولَّدةٌ من <code>RULE_META</code>، الجدول الذي يُشحن مع الحزمة. أما التنبيهاتُ على ما يستثنيه الحكم، والحكمان في آخر الصفحة، فمكتوبةٌ باليد وتصف الإصدار 1.0.0. وهذا فهرسُ رواية حفص؛ وأحكامُ <a href=\"" + relHref(lang, "recitations") + "\">الروايات الأخرى</a> تحمل اسمها وإحالتها في الموضع نفسه.")}</p>
   <p>${T(lang,
     "Each entry gives the canonical Arabic name, transliteration and English gloss, the derivation template in English and Arabic, the citation into the source poem, and the cited couplets verbatim. In the templates, <code>{t}</code> is replaced with the trigger letters and <code>{n}</code> with the following letter at annotation time. Entries marked <i>waqf-dependent</i> change with the recitation mode described in <a href=\"" + relHref(lang, "waqf") + "\">the waqf model</a>.",
     "كلُّ مدخلٍ يذكر الاسم العربي المعتمد، ونقحرته وترجمته، وقالب الاستنباط بالعربية والإنجليزية، والإحالة إلى المنظومة، والبيت المُحال إليه نصًّا. في القوالب يحلّ <code>{t}</code> محلّ الحرف المُوجِب و<code>{n}</code> محلّ الحرف التالي عند الاستنباط. والمداخل الموسومة <i>متعلّق بالوقف</i> تتغيّر بحسب حال التلاوة الموصوفة في <a href=\"" + relHref(lang, "waqf") + "\">نموذج الوقف</a>.")}</p>
@@ -249,8 +253,8 @@ function sourcesBody(lang: Lang): string {
   <p class="label">${T(lang, "The sources", "المصادر")}</p>
   <h1>${T(lang, "The two poems, in full.", "المنظومتان كاملتين.")}</h1>
   <p class="lede">${T(lang,
-    "Every rule in the catalog cites one of these two texts, to the line, except two labels for one word each, which cite al-Shāṭibiyyah (lines 185 and 311). The transcriptions below are the library's canonical citation targets.",
-    "كلُّ حكمٍ في الفهرس يُحيل إلى إحدى هاتين المنظومتين ببيته، إلا حكمين لكلمةٍ واحدةٍ لكلٍّ منهما يُحيلان إلى الشاطبية (البيتان ١٨٥ و٣١١). والنصّان أدناه هما مرجع الإحالة المعتمد.")}</p>
+    "Every rule in the catalog of Ḥafṣ cites one of these two texts, to the line, except two labels for one word each, which cite al-Shāṭibiyyah (lines 185 and 311). The transcriptions below are the library's canonical citation targets. The seven other recitations cite al-Shāṭibiyyah and the books on it: <a href='https://github.com/mwiederrecht/ghunna/blob/main/docs/riwayat/README.md#sources'>the list, with the status of each</a>.",
+    "كلُّ حكمٍ في الفهرس يُحيل إلى إحدى هاتين المنظومتين ببيته، إلا حكمين لكلمةٍ واحدةٍ لكلٍّ منهما يُحيلان إلى الشاطبية (البيتان ١٨٥ و٣١١). والنصّان أدناه هما مرجع الإحالة المعتمد. أما الروايات السبع الأخرى فتُحيل إلى الشاطبية وكتبها: <a href='https://github.com/mwiederrecht/ghunna/blob/main/docs/riwayat/README.md#sources'>القائمة وحالُ كلِّ كتاب</a>.")}</p>
   <p>${T(lang,
     "Hemistichs are separated by ۞. The transcriptions are also shipped in the repository under <code>docs/sources/</code>, and the rule catalog quotes the relevant couplets beside each rule.",
     "الأشطر مفصولة بعلامة ۞. والنصّان مشحونان أيضًا في المستودع تحت <code>docs/sources/</code>، وفهرس الأحكام يقتبس البيت المناسب بجانب كل حكم.")}</p>
@@ -278,12 +282,16 @@ function sourcesBody(lang: Lang): string {
 function apiBody(lang: Lang): string {
   const index = readFileSync("dist/index.d.ts", "utf8").replace(/\r\n/g, "\n");
   const core = readFileSync("dist/core.d.ts", "utf8").replace(/\r\n/g, "\n");
+  // the types both entries share are in a file of their own
+  const sharedFile = /from '\.\/(core-[\w-]+)\.js'/.exec(core)?.[1];
+  if (!sharedFile) throw new Error("dist/core.d.ts names no shared declaration file");
+  const shared = readFileSync(`dist/${sharedFile}.d.ts`, "utf8").replace(/\r\n/g, "\n");
   return `<section style="padding-bottom: 8px">
   <p class="label">${T(lang, "API reference", "مرجع الواجهة")}</p>
   <h1>${T(lang, "The interface, verbatim.", "الواجهة نصًّا.")}</h1>
   <p class="lede">${T(lang,
-    "The two blocks below are the declaration files the npm package ships, reproduced without editing. The reference cannot drift from the code because it is the code's own type declaration.",
-    "الكتلتان أدناه هما ملفّا التصريح اللذان تُشحن بهما حزمة npm، منقولان بلا تعديل. ولا يمكن للمرجع أن يفارق الكود لأنه تصريح الكود نفسه.")}</p>
+    "The three blocks below are the declaration files the npm package ships, reproduced without editing. The reference cannot drift from the code because it is the code's own type declaration.",
+    "الكتل الثلاث أدناه هي ملفّات التصريح التي تُشحن بها حزمة npm، منقولةً بلا تعديل. ولا يمكن للمرجع أن يفارق الكود لأنه تصريح الكود نفسه.")}</p>
   <p>${T(lang,
     "For a guided introduction, read <a href=\"" + relHref(lang, "start") + "\">getting started</a>. For the meaning of each rule identifier, see <a href=\"" + relHref(lang, "rules") + "\">the rule catalog</a>.",
     "لمدخلٍ موجَّه، اقرأ <a href=\"" + relHref(lang, "start") + "\">البداية</a>. ولمعنى كل مُعرِّف حكم، انظر <a href=\"" + relHref(lang, "rules") + "\">فهرس الأحكام</a>.")}</p>
@@ -301,7 +309,43 @@ function apiBody(lang: Lang): string {
     "The engine, tokenizer, rule table, letter profiles and riwāyah parameters, without the embedded text. Use <code>annotate(text)</code> with your own Tanzil-Uthmani-encoded input.",
     "المحرّك والمُقطِّع وجدول الأحكام وبطاقات الحروف ومعطيات الرواية، بلا نصٍّ مُضمَّن. استعمل <code>annotate(text)</code> مع نصٍّ من عندك بترميز تنزيل العثماني.")}</p>
   <pre><code>${esc(core.trim())}</code></pre>
+</section>
+<section id="shared-types">
+  <h2>${T(lang, "The types both share", "الأنواع المشتركة بينهما")}</h2>
+  <p>${T(lang,
+    "The annotation, the tokenizer's letters, and the options of every recitation. The last line gives each name a short alias, which the two entries above turn back.",
+    "نوعُ الموضع، وحروفُ المُقطِّع، وخياراتُ كلِّ رواية. والسطرُ الأخير يعطي كلَّ اسمٍ رمزًا قصيرًا يردّه المدخلان أعلاه إلى أصله.")}</p>
+  <pre><code>${esc(shared.trim())}</code></pre>
 </section>`;
+}
+
+// ---- the table of recitations, from docs/riwayat/README.md ----
+const RECITATION_AR: Record<string, { name: string; text: string }> = {
+  WARSH_AZRAQ: { name: "ورش عن نافع، من طريق الأزرق", text: "ورش، الإصدار 10" },
+  QALUN: { name: "قالون عن نافع، من طريق أبي نشيط", text: "قالون، الإصدار 10" },
+  SHUBAH: { name: "شعبة عن عاصم", text: "شعبة، الإصدار 08" },
+  BAZZI: { name: "البزّي عن ابن كثير", text: "البزّي، الإصدار 07" },
+  QUNBUL: { name: "قنبل عن ابن كثير", text: "قنبل، الإصدار 07" },
+  DURI_ABU_AMR: { name: "الدوري عن أبي عمرو", text: "الدوري، الإصدار 09" },
+  SUSI: { name: "السوسي عن أبي عمرو", text: "السوسي، الإصدار 09" },
+};
+const STATUS_AR: Record<string, string> = { compared: "قورنت" };
+function recitationsTable(lang: Lang): string {
+  const rows = readFileSync("docs/riwayat/README.md", "utf8").replace(/\r\n/g, "\n").split("\n")
+    .filter((l) => /^\| .*`[A-Z_]+`/.test(l)).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+  if (rows.length !== Object.keys(RECITATION_AR).length) throw new Error("docs/riwayat/README.md: unexpected table of recitations");
+  const cells = rows.map(([name, exported, page, text, verses, status]) => {
+    const id = exported!.replace(/`/g, ""), ar = RECITATION_AR[id];
+    if (!ar || (lang === "ar" && !STATUS_AR[status!])) throw new Error(`no Arabic for ${id} or its status "${status}"`);
+    const files = [...page!.matchAll(/\(([\w.-]+\.md)\)/g)].map((m) => m[1]!);
+    const file = lang === "ar" ? files.at(-1)! : files[0]!;
+    const json = /`([^`]+)`/.exec(text!)![1]!;
+    return `<tr><td><a href="https://github.com/mwiederrecht/ghunna/blob/main/docs/riwayat/${file}">${T(lang, esc(name!), ar.name)}</a></td><td class="mono">${id}</td><td>${T(lang, esc(text!.split(",")[0]!), ar.text)}<br><span class="mono" dir="ltr">${json}</span></td><td class="mono">${verses}</td><td>${T(lang, esc(status!), STATUS_AR[status!] ?? "")}</td></tr>`;
+  });
+  return `<table class="canon">
+    <tr><th>${T(lang, "recitation", "الرواية")}</th><th>${T(lang, "export", "الاسم في الكود")}</th><th>${T(lang, "KFGQPC text", "نص المجمع")}</th><th>${T(lang, "verses", "الآيات")}</th><th>${T(lang, "status", "الحال")}</th></tr>
+    ${cells.join("\n    ")}
+  </table>`;
 }
 
 // href helper: English routes at /, Arabic at /ar
@@ -397,7 +441,7 @@ for (const lang of ["en", "ar"] as Lang[]) {
     const src = readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n");
     const head = src.match(/<!--\s*title:\s*([^|]+?)\s*(?:\|.*?)?-->/);
     const titleText = head ? head[1]! : (TITLE[lang][id] ?? id);
-    const body = head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim();
+    const body = (head ? src.slice(src.indexOf("-->") + 3).trim() : src.trim()).replace("{{recitations}}", () => recitationsTable(lang));
     const outPath = lang === "en"
       ? join(OUT, id + ".html")
       : join(OUT, "ar", id === "index" ? "index.html" : id + ".html");

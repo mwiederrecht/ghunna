@@ -72,7 +72,7 @@ export interface AnnotateVerseOptions {
   alignedPrecedingGroups?: SharedAnnotateOptions["alignedPrecedingGroups"];
 }
 
-/** Number of ayat per surah (1-indexed surah). */
+/** Text of a verse in the bundled Tanzil edition (Ḥafṣ). */
 export function getVerseText(surah: number, ayah: number): string {
   const text = loadCorpus().get(`${surah}|${ayah}`);
   if (text === undefined) {
@@ -82,8 +82,9 @@ export function getVerseText(surah: number, ayah: number): string {
 }
 
 /**
- * Annotate one verse of the Qur'an (Ḥafṣ ʿan ʿĀṣim, ṭarīq al-Shāṭibiyyah).
- * Continuation (waṣl) mode: waqf modes arrive with the Phase 2 stop model.
+ * Annotate one verse of the Qur'an. Without options: Ḥafṣ ʿan ʿĀṣim by
+ * al-Shāṭibiyyah, joined to what follows. Another recitation needs `riwayah` and
+ * its `corpus` (docs/riwayat/README.md).
  */
 export function annotateVerse(
   surah: number,

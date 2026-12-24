@@ -1,8 +1,11 @@
 # Ibn Kathīr through al-Bazzī and Qunbul, by al-Shāṭibiyyah
 
-**Experimental.** Two parameter sets, `BAZZI` and `QUNBUL`, run on the
+Its status is in one place for all seven recitations: [what was compared, and with what](README.md#status). No qualified reader has reviewed the output.
+
+Two parameter sets, `BAZZI` and `QUNBUL`, run on the
 [shared core](architecture.md). The caller supplies the KFGQPC text of
-al-Bazzī (v07) or Qunbul (v07), which is not part of the package. Verses are
+al-Bazzī (v07) or Qunbul (v07), which is not part of the package: see
+[the text](README.md#the-text). Verses are
 numbered as in those prints, in the Meccan count (6,220 verses).
 
 ```ts
@@ -146,6 +149,16 @@ to the basmalah and stopping there is refused (107).
 - **The takbīr** at the end of the Qurʾan (1126–1133) is a choice of the
   session and stands in no entry.
 
+## Known limits
+
+- With the default options no entry is `flagged`. The disputes above are told on
+  this page and in the entry, not by a flag.
+- The takbīr has no entry.
+- 3:143 and 56:65 have a single tāʾ for al-Bazzī, 12:12 has no yāʾ for Qunbul and
+  28:78 has one way for each. The other report is not offered as an option.
+- A word reading alone has no entry of its own: the reading is in the sounds.
+- The [limits that all seven share](README.md#limits-that-all-seven-share).
+
 ## Slips of the printed text
 
 `annotateVerse` shows and annotates these words mended, so the ranges count in
@@ -158,7 +171,7 @@ the text it returns. The mending applies only where the edition holds the slip.
 | 20:70 | Qunbul | the dot of a softened second hamzah | one hamzah | 190 |
 | 81:24 | both | ḍād and ẓāʾ together | ẓāʾ | 1104 |
 
-## Proof
+## How it is checked
 
 With the KFGQPC files present, `npx vitest run test/ibn-kathir` runs over the
 whole text of both transmitters:

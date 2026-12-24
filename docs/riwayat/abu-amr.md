@@ -1,14 +1,15 @@
 # Abū ʿAmr al-Baṣrī through al-Dūrī and al-Sūsī, via al-Shāṭibiyyah
 
-**Experimental.** Two parameter sets, `DURI_ABU_AMR` and `SUSI`, run on the
+Its status is in one place for all seven recitations: [what was compared, and with what](README.md#status). No qualified reader has reviewed the output.
+
+Two parameter sets, `DURI_ABU_AMR` and `SUSI`, run on the
 [shared recitation core](architecture.md). Every word of both printed texts
 gets a reading. The points on which the sources part are listed below, and
 their entries are `flagged`.
 
 The caller supplies the KFGQPC text (al-Dūrī v09, al-Sūsī v09): it is not part
-of the package. Both editions
-number 6,217 verses, the first count of al-Madīnah. `npm run
-riwayat:fetch` is an optional development fetcher. Ranges are half-open Unicode
+of the package, see [the text](README.md#the-text). Both editions
+number 6,217 verses, the first count of al-Madīnah. Ranges are half-open Unicode
 codepoint offsets into the returned verse text.
 
 ```ts
@@ -130,10 +131,10 @@ Combinations that no source gives are refused with the reason:
 
 The defaults stand together in every verse.
 
-## Stops, beside the frozen Ḥafṣ baseline
+## Stops, beside Ḥafṣ
 
-What was mended in Ḥafṣ was asked again for both transmitters. They agree in
-every row.
+What ghunna 0.2.0 mended in Ḥafṣ was asked again for both transmitters. They
+agree in every row.
 
 | Point | Abū ʿAmr | Source |
 | --- | --- | --- |
@@ -191,6 +192,18 @@ A verb's tāʾ has no note.
 - `ikhtilas` names a shortened vowel that is not before a merger, `waqf-rasm` a
   stop that differs from the writing or that the readers dispute.
 
+## Known limits
+
+- With the default options al-Dūrī has two `flagged` places, *akramani* (89:16) and
+  *ahānani* (89:18), and al-Sūsī these two and *fa-bashshir ʿibādi* (39:16). The
+  other disputes above are told on this page and in the entry, not by a flag.
+- For al-Sūsī the inclination that the poem mentions in *raʾā* before a still letter,
+  *naʾā* and the yāʾ of Maryam is not offered.
+- Repeating Barāʾah from its end is not modelled.
+- Al-Sūsī's file has three words against its reading: 7:143, 14:37 and 36:27 (numbers
+  of the Kūfan count). The library follows the sources there.
+- The [limits that all seven share](README.md#limits-that-all-seven-share).
+
 ## Evidence
 
 `npx vitest run test/abu-amr-*.test.ts`. The tests that read the texts are
@@ -203,7 +216,7 @@ skipped without them.
   against entry, each difference with its reason.
 - `abu-amr-whole-text`: every word stopped on and started from has a reading,
   one length on each long vowel, and no sounded letter called silent.
-- `abu-amr-hafs-baseline`: the points of the frozen Ḥafṣ baseline, and every
+- `abu-amr-hafs-baseline`: the points of the table above, and every
   plural mīm and every Name in the text.
 - `abu-amr-teacher`, `abu-amr-stops`, `abu-amr-labels`, `abu-amr-second-reading`: the rules in three places with a near
   miss, the options and the refused combinations.

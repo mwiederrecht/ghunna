@@ -1,8 +1,7 @@
 # Abu Amr through al-Duri and al-Susi
 
 What the two transmitters read by al-Shatibiyyah, as tables and pure
-functions. Part 1, these tables and rules with their proof, is settled. Part 2
-connects them to the shared core. Nothing reads a sign of a printed mushaf to
+functions, and their connection to the shared core. Nothing reads a sign of a printed mushaf to
 choose a rule.
 
 ## The parts

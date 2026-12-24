@@ -1,13 +1,12 @@
 # Qālūn ʿan Nāfiʿ, Abū Nashīṭ via al-Shāṭibiyyah
 
-**Experimental. Do not use this output for teaching or production.** Every word
-of the text has a reading and every entry cites its source, but no entry has
-been certified by anyone. `certain` records that the sources used here settle a
-point, `flagged` that they do not.
+Its status is in one place for all seven recitations: [what was compared, and with what](README.md#status). No qualified reader has reviewed the output.
+
+Every word of the text has a reading and every entry cites its source. `certain`
+says that the sources used here settle a point, `flagged` that they do not.
 
 The input is KFGQPC Qālūn v10 with its Madani verse count (6,214 verses). The
-caller supplies the licensed corpus; it is not part of the package.
-`npm run riwayat:fetch` is a development fetcher that checks pinned hashes.
+caller supplies it; it is not part of the package: see [the text](README.md#the-text).
 
 ```ts
 import { annotateVerse, loadRiwayahCorpus, QALUN } from "ghunna";
@@ -132,3 +131,10 @@ These entries are `flagged`, name both ways, and say who holds which.
 The reader follows the sources at four places of the v10 text: 17:62 *qāla*
 with a sukūn, 34:23 *al-shafāʿah* without its shaddah, 51:47 *bi-aydin* with a
 fatḥah on the silent yāʾ, 58:10 *wa-ʿalā* without the fatḥah of its wāw.
+
+## Known limits
+
+- With the default options four places are `flagged`: the hāʾ and the yāʾ of 19:1, and
+  *al-talāq* (40:14) and *al-tanād* (40:32).
+- A possessive yāʾ on which all readers agree has no entry.
+- The [limits that all seven share](README.md#limits-that-all-seven-share).

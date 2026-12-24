@@ -19,16 +19,6 @@ word belongs to a group, the one-word API deliberately returns `undefined`
 for it. Recitation rules receive the groups separately as
 `alignedSourceGroups`; Warsh removes source outcome hints before use.
 
-At the alignment merge, the exact weak-source count was 1,297, not 1,293:
-the two *āl-āna* words at 10:51:6 and 10:91:0 each add a connected and a
-stopped row. The later explicit natural-length labels change the count to
-1,291: five word differences disappear in both modes (2:27:5, 2:257:9,
-4:46:17, 5:23:11 and 9:76:5), while two weak rows become differences in
-both modes (2:241:16 with mīm ṣilah and 6:125:7 with hamzah substitution).
-The remaining word-level differences do not by themselves prove a letter
-correspondence. The alif lengths follow al-Wāfī on 168–170 and 291–294;
-the other two treatments are described on 112 and 214–215 respectively.
-
 ## Warsh gaps and their evidence
 
 The following are edition word positions, not verse-text offsets. A group

@@ -10,7 +10,7 @@ function run(text: string, source: string, options: Parameters<typeof annotateQa
   });
 }
 
-describe("experimental Qālūn pass composition", () => {
+describe("Qālūn pass composition", () => {
   it("uses shared nasal rules with the Qālūn reader", () => {
     for (const [target, source] of [["مَنْ يَّقُولُ", "مَنْ يَقُولُ"], ["مِنْ رَبِّهِمْ", "مِنْ رَبِّهِمْ"],
       ["مِنْ قَبْلُ", "مِنْ قَبْلُ"]] as const) {

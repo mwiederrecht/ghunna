@@ -1,13 +1,85 @@
 # Changelog
 
-## Not yet released
+## 1.0.0 (not yet released)
+
+Seven more transmitters, all by the way of al-Shāṭibiyyah. Ḥafṣ stays the
+default, and its bundled text is the same.
+
+**New recitations**
+
+| Recitation | Export | What it brings |
+| --- | --- | --- |
+| Warsh, by al-Azraq | `WARSH_AZRAQ` | The hamzah's vowel moved to the letter before it (naql), madd badal and līn before hamzah, taqlīl, light rāʾs and heavy lāms, and the pairing of these choices by al-Qāḍī |
+| Qālūn, by Abū Nashīṭ | `QALUN` | The plural mīm still or linked, separated madd of 2 or 4, softened hamzahs, naql in a few words |
+| Shuʿbah | `SHUBAH` | His 368 word readings, inclination, his own mergers, no light pause at the four places of Ḥafṣ |
+| al-Bazzī | `BAZZI` | The plural mīm and the pronoun hāʾ linked, 31 verbs with a doubled tāʾ, the added hāʾ when stopping on *fīma* and its like |
+| Qunbul | `QUNBUL` | The same links, and his own treatment of two hamzahs |
+| al-Dūrī | `DURI_ABU_AMR` | Inclination and taqlīl, mergers of still letters, separated madd of 2 or 4 |
+| al-Sūsī | `SUSI` | The great merger, and the still hamzah replaced |
+
+Load the text of the recitation and pass both:
+`annotateVerse(2, 3, { riwayah: WARSH_AZRAQ, corpus: loadRiwayahCorpus(json) })`.
+The text is that of the King Fahd Complex. It is **not in the package**; where to
+get it, and on what terms, is in
+[docs/riwayat](https://github.com/mwiederrecht/ghunna/blob/main/docs/riwayat/README.md).
+The same page says what the output was compared with. No qualified reader has
+reviewed it. Each transmitter has a page with his options and known limits.
+
+**Ḥafṣ: three corrections at a stop**
+
+Over every verse in the three modes, and a stop on every word, these are the only
+entries that differ from 0.2.0.
 
 - Rawm is no longer offered on lākini and jāhidi before a connecting hamzah
-  (2:253, 9:73 and others); the i is only there to reach the next word.
+  (2:253, 3:198, 4:162, 4:166, 7:143, 9:73, 9:88, 19:38, 39:20, 66:9). The i is
+  only there to reach the next word.
 - Rawm and ishmām are offered on a hāʾ that belongs to the word itself:
   fawākihu (23:19, 37:42), wujūhu (20:111, 67:27), wujūhi (22:72, rawm only).
-- Rawm is offered on yushāqqi (59:4): the qāf is doubled, so its i has its cause
+- Rawm is offered on yushāqqi (59:4). The qāf is doubled, so its i has its cause
   in the word itself.
+
+**If you use only Ḥafṣ: what can break**
+
+- **`RuleId` has 29 new values.** None of them appears in Ḥafṣ output, but a
+  `switch` that must cover every `RuleId`, or a `Record<RuleId, …>`, no longer
+  compiles until it has them. They are `naql`, `taqlil`, `farsh`, `ikhtilas`,
+  `taamanna`, `madd-lin-mahmuz`, `lam-taghliz`, `lam-tarqiq`, `fath-ra`,
+  `dhawat-al-ya`, `ibdal-hamzah`, `hadhf-hamzah`, `tahqiq-hamzah`,
+  `hamzatayn-kalima`, `hamzatayn-kalimatayn`, `hamzat-qat`, `sila-mim-jam`,
+  `sila-ha-kinayah`, `qasr-ha-kinayah`, `idgham-riwayah`, `izhar-riwayah`,
+  `izhar-mutajanisayn`, `ya-idafah`, `ya-zaidah`, `ishmam-vowel`, `waqf-vowel`,
+  `waqf-rasm`, `waqf-ta-marbuta` and `surah-boundary`.
+- **`SourceRef.text` has one new value, `durar`** (Ibn Barrī's al-Durar
+  al-lawāmiʿ). The same applies to it.
+- **`tokenize` takes a second argument**, `{ profile }`. `texts.map(tokenize)` no
+  longer compiles. Write `texts.map((t) => tokenize(t))`.
+- **The package is larger.** `ghunna/core` grew from 70 KB to 1.8 MB (18 KB to
+  412 KB gzipped), because it carries the tables of all recitations. The full
+  CommonJS build grew from 1.5 to 3.3 MB (331 KB to 736 KB gzipped).
+
+Nothing that 0.2.0 exported was removed, and `RULE_META` still holds the same 41
+rules.
+
+**New for code**
+
+- Exports: the seven parameter sets above, `loadRiwayahCorpus`,
+  `RECITATION_RULE_META` (names for `hamzat-qat` and `hadhf-hamzah`), and the types
+  `RiwayahCorpus` and `TransmittedReading`. `ghunna/core` has them too, except
+  `SHUBAH`.
+- `annotateVerse` takes `corpus`, `basmalah` (joining two sūrahs),
+  `previousSurahWasl` and `openingMimAllah`. The result can carry `basmalah`.
+- An annotation can carry `counts` (the length in ḥarakāt), `wajh` (the way
+  selected and the ways open), `transmittedReadings`, `otherCitations`, `tahrirat`,
+  `idghamFamily`, `boundaryWays`, and in mode `both` `contexts`. All are optional.
+- `RiwayahParams` has many new options, all optional.
+
+**Known limits**
+
+- The limits of Ḥafṣ listed under 0.2.0 stand. The note on the open tāʾ covers
+  only the nouns that al-Jazariyyah lists, so ghayābat (12:10, 12:15) has none in
+  Ḥafṣ, though it has one in Shuʿbah.
+- The seven recitations share some limits: they need the whole text, and all but
+  Warsh return an empty list without an error when it is incomplete.
 
 ## 0.2.0 (24 December 2026)
 

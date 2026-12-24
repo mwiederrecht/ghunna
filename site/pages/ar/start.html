@@ -9,10 +9,10 @@
 <section id="install">
   <h2>التثبيت والاستيراد</h2>
   <pre><code>npm install ghunna</code></pre>
-  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 1.5 MB in the ESM build)</span>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (3.3 MB, 736 KB gzipped)</span>
 <span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
 
-<span class="c">// corpus-free core (about 70 KB): annotate your own text</span>
+<span class="c">// without the Qurʾān text (1.8 MB, 412 KB gzipped): annotate your own text</span>
 <span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
   <p>كلتا الصيغتين تُشحن بـ ESM وCJS مع تصريحات الأنواع كاملةً. ولا اعتماديّات وقت
   التشغيل.</p>
@@ -26,16 +26,19 @@
 <span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
   <p>وكلُّ موضعٍ على هذه الصورة:</p>
   <pre><code>{
-  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 43 identifiers, see the catalog</span>
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 43 for Hafs, see the catalog</span>
   name: { arabic; transliteration; english };
   range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
   trigger: { letters; description };
   derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
-  citation: { text: "tuhfah" | "jazariyyah" | "shatibiyyah"; lines: number[] };
+  citation: { text: "tuhfah" | "jazariyyah" | "shatibiyyah" | "durar"; lines: number[] };
   waqfDependent: boolean;
   appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
   confidence: "certain" | "flagged";
 }</code></pre>
+  <p>وفي <a href="/ar/recitations">الروايات الأخرى</a> قد يحمل الموضعُ أيضًا <code>counts</code>
+  و<code>wajh</code>. والبرنامجُ الذي يعدّد كلَّ <code>RuleId</code> عليه أن يضيف المُعرِّفات التسعة
+  والعشرين الجديدة في 1.0.0؛ ولا يُخرِج حفصٌ شيئًا منها.</p>
   <p>النطاقات مؤشِّراتُ نقاطٍ رمزية (codepoints) لا وحدات UTF-16. فكرِّر النص بـ
   <code>[...text]</code> أو ما يكافئه قبل التقطيع.</p>
 </section>
@@ -101,8 +104,9 @@ annotateVerse(1, 2,   { startFresh: true }); <span class="c">// utterance start:
 <section id="contract">
   <h2>عقد الإدخال</h2>
   <ul>
-    <li>الإدخال نصٌّ عربيٌّ عثمانيٌّ مشكولٌ بترميز تنزيل العثماني، والمصحف المُضمَّن هو
-      ذلك النص نفسه منقولًا كما هو.</li>
+    <li>الإدخال في رواية حفصٍ نصٌّ عربيٌّ عثمانيٌّ مشكولٌ بترميز تنزيل العثماني، والمصحف المُضمَّن هو
+      ذلك النص نفسه منقولًا كما هو. أما الروايات الأخرى فتأخذ نصَّ مجمع الملك فهد عبر
+      <code>loadRiwayahCorpus</code>.</li>
     <li>تُحفَظ رتبة العلامات المركَّبة، فلا تُطبِّق التطبيع NFC على الإدخال؛ فالتطبيع
       يعيد ترتيب العلامات ويُتلِف فروقًا يعتمد عليها المُقطِّع.</li>
     <li>النقاط الرمزية المجهولة، والعلامات بلا حرفٍ حامل، والإدخال الفارغ تُطلِق

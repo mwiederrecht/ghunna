@@ -9,10 +9,10 @@
 <section id="install">
   <h2>Install and import</h2>
   <pre><code>npm install ghunna</code></pre>
-  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (about 1.5 MB in the ESM build)</span>
+  <pre><code><span class="c">// full package: includes the Tanzil Uthmani text (3.3 MB, 736 KB gzipped)</span>
 <span class="k">import</span> { annotateVerse, getVerseText } <span class="k">from</span> "ghunna";
 
-<span class="c">// corpus-free core (about 70 KB): annotate your own text</span>
+<span class="c">// without the Qurʾān text (1.8 MB, 412 KB gzipped): annotate your own text</span>
 <span class="k">import</span> { annotate, tokenize, RULE_META } <span class="k">from</span> "ghunna/core";</code></pre>
   <p>Both builds are shipped as ESM and CJS with full type declarations. There are no
   runtime dependencies.</p>
@@ -26,16 +26,19 @@
 <span class="c">// result.riwayah      "hafs-shatibiyyah"</span></code></pre>
   <p>Each annotation has the shape:</p>
   <pre><code>{
-  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 43 identifiers, see the catalog</span>
+  rule: RuleId;                  <span class="c">// e.g. "ikhfa-haqiqi"; 43 for Hafs, see the catalog</span>
   name: { arabic; transliteration; english };
   range: [start, end];           <span class="c">// codepoint indices into text, end exclusive</span>
   trigger: { letters; description };
   derivation: string;            <span class="c">// filled template, English; derivationAr in RULE_META</span>
-  citation: { text: "tuhfah" | "jazariyyah" | "shatibiyyah"; lines: number[] };
+  citation: { text: "tuhfah" | "jazariyyah" | "shatibiyyah" | "durar"; lines: number[] };
   waqfDependent: boolean;
   appliesIn?: "wasl" | "waqf";   <span class="c">// present in mode "both"</span>
   confidence: "certain" | "flagged";
 }</code></pre>
+  <p>In the <a href="/recitations">other recitations</a> an annotation can also carry
+  <code>counts</code> and <code>wajh</code>. A program that lists every <code>RuleId</code> must
+  add the 29 identifiers that are new in 1.0.0; Ḥafṣ emits none of them.</p>
   <p>Ranges are codepoint indices, not UTF-16 units. Iterate the text with
   <code>[...text]</code> or an equivalent codepoint-aware method before slicing.</p>
 </section>
@@ -113,8 +116,9 @@ annotate("مِن رَّبِّهِمْ");
 <section id="contract">
   <h2>Input contract</h2>
   <ul>
-    <li>Input is vocalized Uthmani Arabic in the Tanzil Uthmani encoding. The bundled
-      corpus is exactly that text, carried intact.</li>
+    <li>For Ḥafṣ, input is vocalized Uthmani Arabic in the Tanzil Uthmani encoding. The bundled
+      corpus is exactly that text, carried intact. The other recitations take the text of
+      the King Fahd Complex through <code>loadRiwayahCorpus</code>.</li>
     <li>Combining-mark order is preserved. Do not NFC-normalize the input; normalization
       reorders marks and destroys distinctions the tokenizer depends on.</li>
     <li>Unknown codepoints, marks without a base letter, and empty input throw

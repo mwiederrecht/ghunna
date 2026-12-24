@@ -1,4 +1,4 @@
-/** Compare already-derived partial Qālūn madd outcomes with printed maddah. */
+/** Compare already-derived Qālūn madd outcomes with printed maddah. */
 import { readFileSync } from "node:fs";
 import { CORPUS_LINES } from "../../src/corpus-data.js";
 import { QALUN } from "../../src/riwayah.js";
